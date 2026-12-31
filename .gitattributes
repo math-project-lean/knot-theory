@@ -1,0 +1,4 @@
+* -text
+*.gz binary
+*.py text eol=lf
+README.md text eol=lf

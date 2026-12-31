@@ -1,0 +1,65 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bytes": 2755114243,
+  "checked_modules": 13720,
+  "clock": "time.monotonic_ns",
+  "clock_delta_ns": 2160,
+  "command": [
+    "lake",
+    "--no-cache",
+    "build"
+  ],
+  "comparison": {
+    "all_new": 991,
+    "all_originals": 969,
+    "distinct_aux": 89,
+    "initial_literal_differences": 113,
+    "method": "Explicit name pairs, alpha-conversion of bound names while preserving BinderInfo, and exact TYPE/VALUE classes for generated proofs. See the complete first comparison and the subsequent matching table.",
+    "new_aux": 117,
+    "ordinary_pairs": 874,
+    "original_aux": 95,
+    "original_coverage": 333007
+  },
+  "declarations": 333029,
+  "dependencies": {
+    "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+    "LeanSearchClient": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+    "Qq": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+    "aesop": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+    "batteries": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+    "importGraph": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+    "mathlib": "c55e6e786f49471c72fbddbec5415808896aec1e",
+    "plausible": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+    "proofwidgets": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+  },
+  "direct": 333019,
+  "elapsed_ns": 21934563425466,
+  "elapsed_scope": "one complete lake invocation in a fresh tree",
+  "end_kst": "2026-12-31 22:19:40.064043944 KST",
+  "external_dependencies_built_from_source": true,
+  "initial_dependency_objects": 0,
+  "initial_project_objects": 0,
+  "local_evidence_sha256": "16b7af7fa85f7467e0ec4aa1439d9862c5aee5a407ee42713926746b06b3f41d",
+  "measured_hms": "06:05:34.563425466",
+  "measured_log_sha256": "09c0f267078deb4977704584b8b0b334486b99d892d53b2843599a014809bfcb",
+  "measured_seconds": "21934.563425466",
+  "named_terms": 95438,
+  "paper_sha256": {
+    "paper/paper.pdf": "a568f605544c12e74ee98bd24af71411d5f04c76a5f14af03620b6c36c43504d",
+    "paper/paper.tex": "5be4679c2202bc0ade446b23b97c19f73dd624d632185fef5af34bd8bd5a75af"
+  },
+  "prior_interrupted_attempt_included": false,
+  "project_lean": 9247,
+  "proof_values": 327593,
+  "source_sha256": "94c6b9c0f2ab750487095e71dbc462d4de1e2b0f86268a7af79e32533b9c74ab",
+  "start_kst": "2026-12-31 16:14:05.500616318 KST",
+  "structural": 10,
+  "suggestion_lines": 20450,
+  "target": "KnotHolonomy.ProofExecution20261113.ReplayedSectionComplete.all_six",
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "warning_lines": 30675
+}

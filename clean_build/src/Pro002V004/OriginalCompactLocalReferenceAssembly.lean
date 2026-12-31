@@ -1,0 +1,13 @@
+import Pro002V004.CompactSplit20261204V001.Part01
+import Pro002V004.CompactSplit20261204V001.Part02
+import Pro002V004.CompactSplit20261204V001.Part03
+import Pro002V004.CompactSplit20261204V001.Part04
+import Pro002V004.CompactSplit20261204V001.Part05
+import Pro002V004.CompactSplit20261204V001.Part06
+import Pro002V004.CompactSplit20261204V001.Part07
+import Pro002V004.CompactSplit20261204V001.Part08
+import Pro002V004.CompactSplit20261204V001.Part09
+import Pro002V004.CompactSplit20261204V001.Part10
+import Pro002V004.CompactSplit20261204V001.Part11
+
+/- All current provider declarations are supplied by the normally validated split modules. -/

@@ -1,0 +1,356 @@
+import KnotHolonomy.ProofExecution20261113.OriginalCenteredCoverRowsRetainTheirRestrictedPhysicalEnergyAndVanishing
+
+noncomputable section
+set_option autoImplicit false
+set_option Elab.async false
+set_option debug.skipKernelTC false
+set_option maxHeartbeats 2000000
+open Set Filter Function MeasureTheory Manifold Bundle Module
+open KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry
+open KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors
+open KnotHolonomy.Dots.Development.ImmersedCobordism
+open scoped _root_.Topology ContDiff Manifold BigOperators Bundle ENNReal NNReal InnerProductSpace
+open KnotHolonomy.ProofExecution20261113
+open OriginalThreeNativeWeakCurvaturesReadOneActualFiniteEndStrip
+open OriginalUnweightedCoreCurvaturesConvergeOnTheirActualSignedEndPieces
+open OriginalNativeCompactInteriorHolonomyEnergy B2853PhysicalInteriorBudget
+open KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Analysis.SU2BoundaryPlane
+open OriginalASDDataToCoulombQuotient OriginalASDLinearizationToNativeFredholm
+open OriginalPerturbedPhysicalZeroSuppliesItsActualOrientedCurvedProjection
+open OriginalCoulombGaugeHasItsActualFourCoordinateRows (PairValues nativePairRead positiveProjectedPair)
+open OriginalPhysicalCoulombHasItsSameLocalW16 (physicalVolume)
+open scoped Matrix Matrix.Norms.Elementwise MatrixOrder
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 350000
+set_option maxHeartbeats 7500000
+set_option backward.isDefEq.respectTransparency false
+open OriginalFullPerturbedBodyHasItsActualEnergyControl
+open OriginalAffineWeakConnectionEntersItsActualCoulombGraph (OriginalNativeAffineWeakRows)
+open OriginalWeakGaugeRowsHaveTheirActualConjugateCurvature (curvatureRow)
+open OriginalNativeCurvatureObservationsFeedTheirActualInnerPlateau (nativeObservedEnergyDensity)
+open OriginalCompletedConfigurationSuppliesItsActualCenteredCoverWeakRows
+open OriginalCompletedConfigurationSuppliesItsActualCenteredCoverWeakRows.MeasureSupport
+open OriginalWeakGaugeRowsHaveTheirActualConjugateCurvature (actualAd)
+open OriginalDeckConnectionHasItsActualSmallEnergyCoulombGauge (integerDeck integerRotationEntry integerLift)
+set_option maxRecDepth 18000
+set_option synthInstance.maxHeartbeats 1200000
+set_option maxHeartbeats 22000000
+open KnotHolonomy.ProofExecution20261113.OriginalCenteredCoverGramIntertwinesItsActualDeckRotations
+open KnotHolonomy.ProofExecution20261113.OriginalCompletedCoverRowsKeepTheirActualReferenceAndDeckSymmetry
+open KnotHolonomy.ProofExecution20261113.OriginalOrientedCoverReadsTheActualSelfDualPartInEveryPositiveLinearFrame
+open KnotHolonomy.ProofExecution20261113.OriginalPhysicalReadBoundsAllActualCoverComponentsOnCompactWindows
+open OriginalCenteredCoverRowsRetainTheirRestrictedPhysicalEnergyAndVanishing
+
+namespace KnotHolonomy.ProofExecution20261113.OriginalCenteredSequencesUseOnlyTheirLocalPhysicalEnergyAndVanishing
+
+universe u
+
+private theorem centered_maps_and_gram
+    {Knot : Representative} {disk : ImmersedDisk Knot} {ν : ℕ} {omega : ℝ}
+    (S : ASDSetup.Raw.{u} disk ν omega) (hG : S.GeometryConditions)
+    (s : Completion.Surface disk) (c : Model 4) (R : ℝ) (O : Set (Model 4))
+    (hc : ASDGeometry.normalProjection c = 0)
+    (hU : Metric.closedBall c R ⊆ ASDGeometry.uniformizingSource S.completion ν (S.atlas.charts s).chart)
+    (hO : O ⊆ Metric.ball c R) (m : ℤ) :
+    let gC := actualCoverSmoothMetric ν (S.metricData.surfaceMetrics s)
+      (S.metricData.normalConnections s) (hG.metric.2.1.2.1 s)
+    let gram := CovariantSobolev.metricGram gC
+    let r := fun z => c + integerDeck ν m (z - c)
+    MapsTo (integerDeck ν m) O (Metric.ball c R) ∧
+      r = integerDeck ν m ∧
+      ∀ z ∈ O, ∀ i j : Fin 4,
+        gram (r z) i j = ∑ p : Fin 4, ∑ q : Fin 4,
+          integerRotationEntry ν m i p * gram z p q * integerRotationEntry ν m j q := by
+  intro gC gram r
+  obtain ⟨_,heq,hball,_,hg⟩ :=
+    the_actual_centered_deck_preserves_balls_and_conjugates_the_original_cover_gram_through_the_axis
+      S hG s c hc m
+  refine ⟨?_,funext heq,?_⟩
+  · intro z hz
+    rw [← heq z]
+    exact (hball R z).mpr (hO hz)
+  · intro z hz
+    exact (hg z (hU (Metric.ball_subset_closedBall (hO hz)))).2
+
+private theorem zero_components_in_every_linear_frame :
+  ∀ {Knot : Representative} {disk : ImmersedDisk Knot} {ν : ℕ} {omega : ℝ}
+    (S : ASDSetup.Raw.{u} disk ν omega),
+    let G := S.completion
+    letI := G.ambientT2
+    letI := G.ambientCharts
+    letI := G.ambientManifold
+    let E := S.bundle
+    letI : MeasurableSpace (ASDGeometry.Complement G) := borel _
+    ∀ (hG : S.GeometryConditions) (s : Completion.Surface disk) (R : ℝ),
+      let C := S.atlas.charts s
+      let c := C.chart.chart.symm (Completion.surfaceMap disk s)
+      let U := ASDGeometry.uniformizingSource G ν C.chart
+      let U₀ := ASDAdjoint.OffAxisSource (G := G) ν C.chart
+      let α := S.metricData.normalConnections s
+      let B := S.metricData.surfaceMetrics s
+      let gC := actualCoverSmoothMetric ν B α (hG.metric.2.1.2.1 s)
+      let gram := CovariantSobolev.metricGram gC
+      0 < ν → 0 < R → R < Real.pi → Metric.closedBall c R ⊆ U →
+      Measurable gram ∧ (∀ i j : Fin 4, ContDiff ℝ ∞ (fun z => gram z i j)) ∧
+      (∀ z, (gram z).PosDef) ∧
+      ∀ (K : Set (Model 4)) (P : Matrix (Fin 4) (Fin 4) ℝ), IsCompact K →
+        ∀ (H : ASDClosedGraph.TwoForm E) (z : ↥U₀),
+          let q := ASDAdjoint.coverPoint ν C.chart z
+          z.val ∈ K → ‖readOriginalFullCurvature S H q‖ ≤ 0 →
+          ∀ i j : Fin 4,
+            ‖∑ a : Fin 4, ∑ b : Fin 4, (P a i * P b j) • actualOrdered S s H z a b‖ ≤ 0 := by
+  intro Knot disk ν omega S G
+  let _ := G.ambientT2
+  let _ := G.ambientCharts
+  let _ := G.ambientManifold
+  intro E
+  let _ : MeasurableSpace (ASDGeometry.Complement G) := borel _
+  intro hG s R C c U U₀ α B gC gram hν hR hπ hU
+  obtain ⟨hgm,hgs,hgp,components⟩ :=
+    the_original_physical_read_controls_all_cover_components_uniformly_on_compact_windows
+      S hG s R hν hR hπ hU
+  refine ⟨hgm,hgs,hgp,?_⟩
+  intro K P hK
+  obtain ⟨B₀,_hB₀,hcomp⟩ := components K P hK
+  intro H z q hz hzero i j
+  exact (hcomp H z 0 hz hzero i j).trans (mul_zero (16 * B₀)).le
+
+theorem the_actual_centered_sequence_uses_only_the_local_physical_energy_and_self_dual_vanishing :
+  ∀ {Knot : Representative} {disk : ImmersedDisk Knot} {ν : ℕ} {omega : ℝ}
+    (S : ASDSetup.Raw.{u} disk ν omega),
+    let G := S.completion
+    letI := G.ambientT2
+    letI := G.ambientCharts
+    letI := G.ambientManifold
+    let E := S.bundle
+    let J := S.adjoint
+    let V := ASDAdjoint.AdjointModel
+    letI := J.fiberBundle
+    letI := J.vectorBundle
+    letI := J.smoothBundle
+    letI : MeasurableSpace (ASDGeometry.Complement G) := borel _
+    let e := S4StereographicMetric.basis
+    ∀ (hG : S.GeometryConditions) (s : Completion.Surface disk) (R : ℝ),
+      let C := S.atlas.charts s
+      let c := C.chart.chart.symm (Completion.surfaceMap disk s)
+      let U := ASDGeometry.uniformizingSource G ν C.chart
+      let U₀ := ASDAdjoint.OffAxisSource (G := G) ν C.chart
+      let α := S.metricData.normalConnections s
+      let B := S.metricData.surfaceMetrics s
+      let gC := actualCoverSmoothMetric ν B α (hG.metric.2.1.2.1 s)
+      let gram := CovariantSobolev.metricGram gC
+      let W : Set (ASDGeometry.Complement G) :=
+        {p | p.val ∈ C.chart.chart.target ∧ dist (C.chart.chart.symm p.val) c < R}
+      ASDGeometry.normalProjection c = 0 → 0 < ν → 0 < R → R < Real.pi →
+      Metric.closedBall c R ⊆ U →
+      ∀ (K₀ O : Set (Model 4)), IsCompact K₀ → K₀ ⊆ Metric.ball c R → IsOpen O → O ⊆ K₀ →
+      c ∈ O →
+      ∀ (x : ℕ → S.Configuration) (F : ℕ → ASDClosedGraph.TwoForm E)
+        (f : ℕ → Lp ActualReadVector 2 S.measure) (E₀ : ℝ),
+        0 ≤ E₀ → E₀ < 4 * Real.pi^2 →
+        (∀ n, sameNativeWeakCurvature S (x n) (F n)) →
+        (∀ n, (fun q => f n q) =ᵐ[S.measure] readOriginalFullCurvature S (F n)) →
+        (∀ n, (ν : ℝ) * (∫ q in W, ‖f n q‖ ^ 2 / 2 ∂S.measure) ≤ E₀) →
+        (∀ n, ∀ᵐ q ∂S.measure, q ∈ W → readOriginalFullCurvature S
+          (ASDClosedGraph.selfDualPart E S.metricData.metric (F n)) q = 0) →
+        ∃ (sgn₀ : ℝ) (A : ℕ → Fin 4 → Model 4 → V) (D : ℕ → Fin 4 → Fin 4 → Model 4 → V),
+          let μ₀ := (volume : Measure (Model 4)).restrict K₀
+          let raw := fun n => nativeObservedEnergyDensity gram (A n) (D n)
+          let hctr := fun (m : ℤ) (z : Model 4) => c + integerDeck ν m (z - c)
+          (sgn₀ = 1 ∨ sgn₀ = -1) ∧ Measurable gram ∧
+          (∀ i j : Fin 4, ContDiff ℝ ∞ (fun z => gram z i j)) ∧ (∀ z, (gram z).PosDef) ∧
+          (∀ n : ℕ,
+            ∃ (a : ASDAdjoint.CovariantTensor E 1) (da : ASDAdjoint.CovariantTensor E 2)
+              (Fref : ASDClosedGraph.TwoForm E)
+              (BC : Model 4 → Model 4 →L[ℝ] V →L[ℝ] V)
+              (L : (V →L[ℝ] V) →L[ℝ] V),
+              let Γ := originalCoverChristoffelLinear gC
+              let r := fun i z => L (BC z (e i))
+              let h := originalActualOffAxisCoverTensor E J C 1 a
+              let k := originalActualOffAxisCoverTensor E J C 2 da
+              let Ar : Fin 4 → Model 4 → V := fun i z => r i z + h z ![e i]
+              let Dr : Fin 4 → Fin 4 → Model 4 → V := fun i j z =>
+                fderiv ℝ (r j) z (e i) + k z ![e i,e j] - BC z (e i) (h z ![e j]) +
+                  ∑ l : Fin 4, (Γ z (e i) (e j)).ofLp l • h z ![e l]
+              ASDDomains.PhysicalRealization E J S.atlas S.metricData.metric S.measure
+                S.reference.val.val S.nativeAdjoint 1 (S.order - 1) (fun _ => 1) (x n) a ∧
+              CovariantWeakSobolev.WeakCovariantDerivative V S.metricData.metric S.nativeAdjoint.val
+                ASDDomains.coefficientBasis a da ∧
+              ASDClosedGraph.CurvatureRepresents E S.reference.val.val Fref ∧
+              ASDClosedGraph.WeakCurvatureIdentity E S.measure a da Fref (F n) ∧
+              ASDAdjoint.CoverConnectionCondition E C J S.reference.val.val S.nativeAdjoint BC ∧
+              Function.LeftInverse L originalModelCommutatorBilinear ∧
+              (∀ i z, z ∈ Metric.ball c R → originalModelCommutatorBilinear (r i z) = BC z (e i)) ∧
+              A n = Ar ∧ D n = Dr) ∧
+          (∀ n, OriginalNativeAffineWeakRows K₀ O (A n) (D n)) ∧
+          (∀ n i, MemLp (A n i) 4 μ₀) ∧
+          (∀ n i j, MemLp (D n i j) 2 μ₀) ∧
+          (∀ n, ∀ᵐ z ∂μ₀, ∃ hz : z ∈ U₀, ∀ i j,
+            curvatureRow (fun i => A n i z) (fun i j => D n i j z) i j =
+              actualOrdered S s (F n) ⟨z,hz⟩ i j) ∧
+          (∀ (m : ℤ) z, z ∈ O → hctr m z ∈ O → ∀ i j : Fin 4,
+            gram (hctr m z) i j = ∑ p : Fin 4, ∑ q : Fin 4,
+              integerRotationEntry ν m i p * gram z p q * integerRotationEntry ν m j q) ∧
+          (∀ n (m : ℤ) i, A n i =ᵐ[(volume : Measure (Model 4)).restrict O] fun z =>
+            ∑ j, integerRotationEntry ν m j i • actualAd (integerLift ν C.ell m)⁻¹ (A n j (hctr m z))) ∧
+          (∀ n, IntegrableOn (raw n) K₀ (volume : Measure (Model 4))) ∧
+          (∀ n, (∫ z in K₀, raw n z) ≤ E₀) ∧
+          (∀ L : (Model 4) ≃L[ℝ] (Model 4),
+            let P : Matrix (Fin 4) (Fin 4) ℝ := fun a i => (L (S4StereographicMetric.basis i)).ofLp a
+            let h := fun x : (Model 4) => Pᵀ * (gram (L x) * P)
+            0 < sgn₀ * P.det → P.det = LinearMap.det L.toLinearEquiv.toLinearMap → h (L.symm c) = 1 →
+            ∃ M : ℝ, 0 ≤ M ∧ ∀ n : ℕ, ∀ᵐ x ∂(volume : Measure (Model 4)).restrict K₀,
+              let F := curvatureRow (fun i => A n i x) (fun i j => D n i j x)
+              let FL := fun (i j : Fin 4) => ∑ a : Fin 4, ∑ b : Fin 4, (P a i * P b j) • F a b
+              ∀ l : Fin 6, ‖positiveProjectedPair (Pᵀ * (gram x * P)) (nativePairRead FL) l‖ ≤ M) := by
+  classical
+  intro Knot disk ν omega S G
+  let _ := G.ambientT2
+  let _ := G.ambientCharts
+  let _ := G.ambientManifold
+  intro E J V
+  let _ := J.fiberBundle
+  let _ := J.vectorBundle
+  let _ := J.smoothBundle
+  let _ : MeasurableSpace (ASDGeometry.Complement G) := borel _
+  intro e hG s R C c U U₀ α B gC gram W hc hν hR hπ hU K₀ O hK hKΩ hO hOK _hcO
+    x F f E₀ _hE _hsmall hx hf hmass hself
+  choose A D rows using fun n =>
+    the_actual_centered_rows_retain_the_restricted_physical_energy_and_vanishing_on_the_same_window
+      S hG s R hc hν hR hπ hU K₀ O hK hKΩ hO hOK
+      (x n) (F n) (f n) (hx n) (hf n) (hself n)
+  let μ₀ := (volume : Measure (Model 4)).restrict K₀
+  let hctr := fun (m : ℤ) (z : Model 4) => c + integerDeck ν m (z - c)
+  have rot := centered_maps_and_gram S hG s c R O hc hU (hOK.trans hKΩ)
+  have hrow (n : ℕ) : ∀ᵐ z ∂μ₀, ∃ hz : z ∈ U₀, ∀ i j,
+      curvatureRow (fun i => A n i z) (fun i j => D n i j z) i j =
+        actualOrdered S s (F n) ⟨z,hz⟩ i j :=
+    (rows n).2.2.2.2.1
+  obtain ⟨σ,hσ,_,orient⟩ :=
+    the_same_original_oriented_cover_reads_the_actual_self_dual_part_in_all_positive_coordinates
+      S hG s c R hR hU
+  obtain ⟨hgm,hgs,hgp,components⟩ :=
+    zero_components_in_every_linear_frame S hG s R hν hR hπ hU
+  let H := fun n => ASDClosedGraph.selfDualPart E S.metricData.metric (F n)
+  have hpull (n : ℕ) : ∀ᵐ z ∂μ₀, ∃ hz : z ∈ U₀,
+      ‖readOriginalFullCurvature S (H n) (ASDAdjoint.coverPoint ν C.chart ⟨z,hz⟩)‖ ≤ 0 :=
+    (rows n).2.2.2.2.2.2.2.1
+  refine ⟨σ,A,D,hσ,hgm,hgs,hgp,(fun n => (rows n).1),
+    (fun n => (rows n).2.1), (fun n => (rows n).2.2.1),
+    (fun n => (rows n).2.2.2.1), hrow, ?_, ?_,
+    (fun n => (rows n).2.2.2.2.2.1), ?_, ?_⟩
+  · intro m z hz _
+    exact (rot m).2.2 z hz
+  · intro n m i
+    have heq : hctr m = integerDeck ν m := (rot m).2.1
+    have hdeck := (rows n).2.2.2.2.2.2.2.2.2 m (rot m).1 i
+    rw [← heq] at hdeck
+    exact hdeck
+  · intro n
+    exact (rows n).2.2.2.2.2.2.1.trans (hmass n)
+  intro L P h hdet _ _
+  have hcomp := components K₀ P hK
+  refine ⟨0,le_rfl,?_⟩
+  intro n
+  filter_upwards [ae_restrict_mem (μ := (volume : Measure (Model 4))) hK.measurableSet, hrow n, hpull n] with z hz hpair hbound
+  obtain ⟨hoff,hpair⟩ := hpair
+  obtain ⟨_,hbound⟩ := hbound
+  let w : ↥U₀ := ⟨z,hoff⟩
+  have heq : curvatureRow (fun i => A n i z) (fun i j => D n i j z) =
+      actualOrdered S s (F n) w := funext fun i => funext fun j => hpair i j
+  intro row FL l
+  unfold FL row
+  rw [heq]
+  exact (congrArg (fun v : ASDAdjoint.AdjointModel => ‖v‖) (orient L (F n) w hdet (hKΩ hz) l)).le.trans
+    (hcomp (H n) w hz hbound (ASDGeometry.pairFirst l) (ASDGeometry.pairSecond l))
+
+private theorem checkedExpected :
+  ∀ {Knot : Representative} {disk : ImmersedDisk Knot} {ν : ℕ} {omega : ℝ}
+    (S : ASDSetup.Raw.{u} disk ν omega),
+    let G := S.completion
+    letI := G.ambientT2
+    letI := G.ambientCharts
+    letI := G.ambientManifold
+    let E := S.bundle
+    let J := S.adjoint
+    let V := ASDAdjoint.AdjointModel
+    letI := J.fiberBundle
+    letI := J.vectorBundle
+    letI := J.smoothBundle
+    letI : MeasurableSpace (ASDGeometry.Complement G) := borel _
+    let e := S4StereographicMetric.basis
+    ∀ (hG : S.GeometryConditions) (s : Completion.Surface disk) (R : ℝ),
+      let C := S.atlas.charts s
+      let c := C.chart.chart.symm (Completion.surfaceMap disk s)
+      let U := ASDGeometry.uniformizingSource G ν C.chart
+      let U₀ := ASDAdjoint.OffAxisSource (G := G) ν C.chart
+      let α := S.metricData.normalConnections s
+      let B := S.metricData.surfaceMetrics s
+      let gC := actualCoverSmoothMetric ν B α (hG.metric.2.1.2.1 s)
+      let gram := CovariantSobolev.metricGram gC
+      let W : Set (ASDGeometry.Complement G) :=
+        {p | p.val ∈ C.chart.chart.target ∧ dist (C.chart.chart.symm p.val) c < R}
+      ASDGeometry.normalProjection c = 0 → 0 < ν → 0 < R → R < Real.pi →
+      Metric.closedBall c R ⊆ U →
+      ∀ (K₀ O : Set (Model 4)), IsCompact K₀ → K₀ ⊆ Metric.ball c R → IsOpen O → O ⊆ K₀ →
+      c ∈ O →
+      ∀ (x : ℕ → S.Configuration) (F : ℕ → ASDClosedGraph.TwoForm E)
+        (f : ℕ → Lp ActualReadVector 2 S.measure) (E₀ : ℝ),
+        0 ≤ E₀ → E₀ < 4 * Real.pi^2 →
+        (∀ n, sameNativeWeakCurvature S (x n) (F n)) →
+        (∀ n, (fun q => f n q) =ᵐ[S.measure] readOriginalFullCurvature S (F n)) →
+        (∀ n, (ν : ℝ) * (∫ q in W, ‖f n q‖ ^ 2 / 2 ∂S.measure) ≤ E₀) →
+        (∀ n, ∀ᵐ q ∂S.measure, q ∈ W → readOriginalFullCurvature S
+          (ASDClosedGraph.selfDualPart E S.metricData.metric (F n)) q = 0) →
+        ∃ (sgn₀ : ℝ) (A : ℕ → Fin 4 → Model 4 → V) (D : ℕ → Fin 4 → Fin 4 → Model 4 → V),
+          let μ₀ := (volume : Measure (Model 4)).restrict K₀
+          let raw := fun n => nativeObservedEnergyDensity gram (A n) (D n)
+          let hctr := fun (m : ℤ) (z : Model 4) => c + integerDeck ν m (z - c)
+          (sgn₀ = 1 ∨ sgn₀ = -1) ∧ Measurable gram ∧
+          (∀ i j : Fin 4, ContDiff ℝ ∞ (fun z => gram z i j)) ∧ (∀ z, (gram z).PosDef) ∧
+          (∀ n : ℕ,
+            ∃ (a : ASDAdjoint.CovariantTensor E 1) (da : ASDAdjoint.CovariantTensor E 2)
+              (Fref : ASDClosedGraph.TwoForm E)
+              (BC : Model 4 → Model 4 →L[ℝ] V →L[ℝ] V)
+              (L : (V →L[ℝ] V) →L[ℝ] V),
+              let Γ := originalCoverChristoffelLinear gC
+              let r := fun i z => L (BC z (e i))
+              let h := originalActualOffAxisCoverTensor E J C 1 a
+              let k := originalActualOffAxisCoverTensor E J C 2 da
+              let Ar : Fin 4 → Model 4 → V := fun i z => r i z + h z ![e i]
+              let Dr : Fin 4 → Fin 4 → Model 4 → V := fun i j z =>
+                fderiv ℝ (r j) z (e i) + k z ![e i,e j] - BC z (e i) (h z ![e j]) +
+                  ∑ l : Fin 4, (Γ z (e i) (e j)).ofLp l • h z ![e l]
+              ASDDomains.PhysicalRealization E J S.atlas S.metricData.metric S.measure
+                S.reference.val.val S.nativeAdjoint 1 (S.order - 1) (fun _ => 1) (x n) a ∧
+              CovariantWeakSobolev.WeakCovariantDerivative V S.metricData.metric S.nativeAdjoint.val
+                ASDDomains.coefficientBasis a da ∧
+              ASDClosedGraph.CurvatureRepresents E S.reference.val.val Fref ∧
+              ASDClosedGraph.WeakCurvatureIdentity E S.measure a da Fref (F n) ∧
+              ASDAdjoint.CoverConnectionCondition E C J S.reference.val.val S.nativeAdjoint BC ∧
+              Function.LeftInverse L originalModelCommutatorBilinear ∧
+              (∀ i z, z ∈ Metric.ball c R → originalModelCommutatorBilinear (r i z) = BC z (e i)) ∧
+              A n = Ar ∧ D n = Dr) ∧
+          (∀ n, OriginalNativeAffineWeakRows K₀ O (A n) (D n)) ∧
+          (∀ n i, MemLp (A n i) 4 μ₀) ∧
+          (∀ n i j, MemLp (D n i j) 2 μ₀) ∧
+          (∀ n, ∀ᵐ z ∂μ₀, ∃ hz : z ∈ U₀, ∀ i j,
+            curvatureRow (fun i => A n i z) (fun i j => D n i j z) i j =
+              actualOrdered S s (F n) ⟨z,hz⟩ i j) ∧
+          (∀ (m : ℤ) z, z ∈ O → hctr m z ∈ O → ∀ i j : Fin 4,
+            gram (hctr m z) i j = ∑ p : Fin 4, ∑ q : Fin 4,
+              integerRotationEntry ν m i p * gram z p q * integerRotationEntry ν m j q) ∧
+          (∀ n (m : ℤ) i, A n i =ᵐ[(volume : Measure (Model 4)).restrict O] fun z =>
+            ∑ j, integerRotationEntry ν m j i • actualAd (integerLift ν C.ell m)⁻¹ (A n j (hctr m z))) ∧
+          (∀ n, IntegrableOn (raw n) K₀ (volume : Measure (Model 4))) ∧
+          (∀ n, (∫ z in K₀, raw n z) ≤ E₀) ∧
+          (∀ L : (Model 4) ≃L[ℝ] (Model 4),
+            let P : Matrix (Fin 4) (Fin 4) ℝ := fun a i => (L (S4StereographicMetric.basis i)).ofLp a
+            let h := fun x : (Model 4) => Pᵀ * (gram (L x) * P)
+            0 < sgn₀ * P.det → P.det = LinearMap.det L.toLinearEquiv.toLinearMap → h (L.symm c) = 1 →
+            ∃ M : ℝ, 0 ≤ M ∧ ∀ n : ℕ, ∀ᵐ x ∂(volume : Measure (Model 4)).restrict K₀,
+              let F := curvatureRow (fun i => A n i x) (fun i j => D n i j x)
+              let FL := fun (i j : Fin 4) => ∑ a : Fin 4, ∑ b : Fin 4, (P a i * P b j) • F a b
+              ∀ l : Fin 6, ‖positiveProjectedPair (Pᵀ * (gram x * P)) (nativePairRead FL) l‖ ≤ M) := the_actual_centered_sequence_uses_only_the_local_physical_energy_and_self_dual_vanishing.{u}
+
+end KnotHolonomy.ProofExecution20261113.OriginalCenteredSequencesUseOnlyTheirLocalPhysicalEnergyAndVanishing

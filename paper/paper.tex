@@ -1,0 +1,2232 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tikz}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Unbounded clasp and unknotting numbers among genus-one double-twist knots},pdfauthor={},pdfsubject={Double-twist knots, relative charges and the positive clasp number}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cs}{\operatorname{cs}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+
+\title[Unbounded clasp and unknotting numbers]{Unbounded clasp and unknotting numbers\newline
+among genus-one double-twist knots}
+\author{}
+\date{31 December 2026}
+\keywords{Double-twist knots, four-dimensional clasp number, unknotting number,
+singular instantons, Chern--Simons action}
+\begin{document}
+
+\begin{abstract}
+We exhibit double-twist knots of Seifert genus and smooth four-ball
+genus one for which the positive four-dimensional clasp number grows
+at least linearly in the twist parameter. In particular the ordinary
+clasp number and the unknotting number are unbounded at these genera.
+The proof uses one disk realizing the minimum positive count and the
+single meridional frequency $2/(21m)$. Two estimates on the longitude
+action separate the energy budget of a hypothetical counterexample
+from every nonzero charge on the ends. This gives compactness in the
+gauge quotient. An index-one calculation and a local regularization
+then give a compact one-manifold with precisely one boundary point.
+We describe the argument together with its Lean formalization.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Can unknotting complexity be arbitrarily large at fixed genus?
+Ito~\cite[Question~1]{Ito} asks this for ordinary unknotting number,
+including genus one. His result concerns the variant in which crossing
+changes are positive-to-negative and the genus never increases.
+Feller--Park~\cite[Question~1.6]{FP} ask whether the four-dimensional
+clasp number is unbounded among knots of four-ball genus one.
+We prove the corresponding unboundedness for a concrete family of
+Seifert genus one, by bounding even the positive clasp number.
+
+For an oriented knot $K\subset S^3=\partial B^4$, let $u(K)$ be the
+ordinary unknotting number. Let $c_4(K)$ minimize the total number of
+transverse double points of a proper, self-transverse, smoothly immersed
+spanning disk in oriented $B^4$. Let $c_{4,+}(K)$ minimize its positive
+double points, with no restriction on the negative count. Double-point
+signs use the sheet orientations and the ambient orientation. Write
+$g(K)$ and $g_4(K)$ for Seifert genus and smooth four-ball genus.
+
+We use the oriented double-twist family $K_m$ specified by
+Figure~\ref{fig:convention} and the coordinates in
+Section~\ref{sec:geometry}. The choice of mirror matters for
+$c_{4,+}$. Throughout, the two genera, the two clasp numbers and
+the unknotting number refer to this one family.
+
+\begin{theorem}\label{thm:main}
+For every integer $m\ge2$,
+\begin{equation}\label{eq:main}
+ g(K_m)=g_4(K_m)=1,\qquad
+ \left\lceil\frac m{87}\right\rceil
+ \le c_{4,+}(K_m)\le c_4(K_m)\le u(K_m)\le m.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:unbounded}
+The positive clasp number, clasp number, and ordinary unknotting number
+are unbounded among knots with $g=g_4=1$.
+\end{corollary}
+\begin{proof}
+Let $m\to\infty$ in~\eqref{eq:main}.
+\end{proof}
+
+\subsection{One disk and one parameter}
+The main estimate is for $c_{4,+}$. Take a disk $D$ realizing that
+minimum on the indicated representative, and write $P=P(D)$ for its
+positive count. Assume for contradiction that $P<m/87$. Put
+\[
+  \omega_*=\frac{1}{2\pi}\arcsin\frac1{2m},\qquad
+  \omega=\frac{2}{21m},\qquad \omega_h=\frac{3}{10\pi m}.
+\]
+For each frequency in $(\omega_*,\omega_h]$ there is a unique
+irreducible character. Write $\beta$ for its continuous longitude
+argument, zero at birth. At the indicated interior frequency we prove
+\begin{equation}\label{eq:two-sided}
+  8P\omega^2<8\,\frac m{87}\omega^2
+  <e:=-\frac1{\pi^2}\int_{2\pi\omega_*}^{2\pi\omega}\beta(t)\,dt
+  <\frac{\omega}{6}.
+\end{equation}
+The lower bound separates the two flat limits. The upper bound
+keeps all the nonzero integer translates of their difference away
+from the energy budget. This second comparison is essential since
+the translation step itself decreases with $m$.
+
+\subsection{Where the contradiction occurs}
+The failure of the estimate would place the entire unperturbed
+solution space below this gap. A sequence escaping along the ends
+would have to carry one of the prohibited charges. We first use
+this observation to obtain representatives converging in the
+original configuration space. We then cut down the equation near the
+compact zero set. At the diagonal connection the stabilizer acts
+on one remaining complex direction by a circle of rotations.
+Its quotient supplies a single half-interval. The other points of
+the regularized quotient have open interval charts. This violates
+the parity of the boundary of a compact one-manifold.
+
+The order of the argument is useful. The charge estimates concern
+the original flat ends and the original equation. The finite-dimensional
+changes of the equation take place only after compactness has been
+proved. In particular, no count of trajectories, limiting sequence
+of rational frequencies or integer grading at the birth is needed.
+
+For comparison, Daemi--Scaduto~\cite[Theorem~3]{DS} obtain for their
+double-twist family $D_{m,m}$ the bound
+$c_{4,+}(D_{m,m})\ge2(2m-1)/(2m+1)$, which rounds up to two for
+$m\ge2$. Their connected-sum applications allow the genus to grow.
+The convention in Figure~\ref{fig:convention} specifies the family
+used here independently of that notation.
+
+\subsection{Guide to the proof}
+Sections~\ref{sec:geometry}--\ref{sec:phase} give the geometric
+reduction and the scalar estimates. Section~\ref{sec:periods}
+identifies the scalar action with a relative integral on the
+complement. Section~\ref{sec:disk} fixes the disk, cone and reference
+connection used for the index and compactness arguments.
+Sections~\ref{sec:physical-index}--\ref{sec:regular} explain those
+arguments and the local change of the equation.
+Section~\ref{sec:finish} concludes the proof.
+
+The accompanying Lean development proves the six assertions
+in~\eqref{eq:main} together. We give the mathematical argument
+and identify the precise uses of the longer analytic results in
+that development. Appendix~\ref{app:formal} gives starting points
+for reading the formal proof, including the comparison of
+domains and the application to the chosen disk.
+
+\section{The family and the minimizing disk}\label{sec:geometry}
+\subsection{A signed representative}
+Use a positively oriented spatial chart and view the projection
+from positive height. In local box coordinates take the two strands
+\[
+  b_\epsilon(s)=
+   \bigl(2s-1,\,\epsilon\cos\phi(s),\,\epsilon\sin\phi(s)\bigr),
+       \qquad \epsilon=\pm1,\quad 0\le s\le1.
+\]
+Here $\phi$ decreases by $\pi$ on each of $2m$ consecutive cells,
+starting at zero, and is constant near the two outside endpoints.
+One can take $\phi(s)=-\pi\sum_{j=0}^{2m-1}
+\eta((2m+2)s-1-j)$, with $\eta$ a smooth transition from zero
+to one on $[0,1]$, strictly increasing on the interior.
+Place the boxes by
+\[
+  (x,y,z)\longmapsto(x-3,y,z),\qquad
+  (x,y,z)\longmapsto(3-y,x,z),
+\]
+respectively. Join the adjacent upper and lower endpoints and
+take the two outer caps as drawn. Start along the first strand
+of the left box from its upper left endpoint. These choices give
+one oriented component.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  knot/.style={draw=black!86,line width=1.12pt,line cap=round},
+  tip/.style={knot,->}]
+ \def\twistbox{%
+   \foreach \i in {0,1,2,3}{
+      \begin{scope}[shift={(\i,0)}]
+       \draw[knot] (0,.59) .. controls (.43,.59) and (.57,-.59) .. (1,-.59);
+       \fill[white] (.5,0) circle[radius=.108cm];
+       \draw[knot] (0,-.59) .. controls (.43,-.59) and (.57,.59) .. (1,.59);
+      \end{scope}
+   }}
+ \begin{scope}[shift={(-4.55,0)}]\twistbox\end{scope}
+ \begin{scope}[shift={(2.55,-2)},rotate=90]\twistbox\end{scope}
+ \draw[knot] (-.55,.59) .. controls (.34,.59) and (.61,2.47) .. (1.36,2.47)
+    .. controls (1.81,2.47) and (1.96,2.30) .. (1.96,2);
+ \draw[knot] (1.96,-2) .. controls (1.96,-2.30) and (1.81,-2.47) .. (1.36,-2.47)
+    .. controls (.61,-2.47) and (.34,-.59) .. (-.55,-.59);
+ \draw[knot] (-4.55,.59) .. controls (-5.22,.59) and (-5.22,1.32) .. (-5.22,1.82)
+    .. controls (-5.22,2.73) and (-4.92,2.92) .. (-4.03,2.92)
+    -- (2.14,2.92) .. controls (2.98,2.92) and (3.14,2.70) .. (3.14,2);
+ \draw[knot] (-4.55,-.59) .. controls (-5.22,-.59) and (-5.22,-1.32) .. (-5.22,-1.82)
+    .. controls (-5.22,-2.73) and (-4.92,-2.92) .. (-4.03,-2.92)
+    -- (2.14,-2.92) .. controls (2.98,-2.92) and (3.14,-2.70) .. (3.14,-2);
+ \draw[tip,>=stealth,->] (-.73,2.92)--(-1.43,2.92);
+ \draw[tip,>=stealth,->] (-1.43,-2.92)--(-.73,-2.92);
+ \node[anchor=south,font=\small] at (-2.55,.91) {first box};
+ \node[anchor=west,font=\small] at (3.37,0) {second box};
+\end{tikzpicture}
+\caption{The representative for $m=2$. Each box has $2m$ half-turns.
+The second is drawn in the rotated coordinates above. The breaks
+mark underpasses.}\label{fig:convention}
+\end{figure}
+
+We denote the two-box numerator closure above by $K_m$. Its
+continued fraction in the Kauffman--Lambropoulou convention of the
+formalization is $[2m,-2m]$. In the second box the reciprocal
+includes a reflection, so the two \emph{placed} words both have
+decreasing phase. In the alternative coordinate convention called
+\texttt{tran} in the code the same curve has coefficients
+$(-2m,2m)$. Positive followed by negative in that latter convention
+gives the reflected curve. The fraction without a specification of
+the turns would be insufficient to recover the signed assertion.
+
+\subsection{Classical invariants}
+\begin{proposition}\label{prop:surface}
+In the ordered basis with the positive push-off in the first slot
+the surface of $K_m$ has pairing
+\begin{equation}\label{eq:pairing}
+ V_m=\begin{pmatrix}-m&-1\\0&-m\end{pmatrix}.
+\end{equation}
+Moreover $g(K_m)=g_4(K_m)=1$ and $u(K_m)\le m$.
+\end{proposition}
+\begin{proof}
+Plumb the two twisted annuli along the square between the boxes,
+using the order of the cores fixed below. Reading the boundary
+past the four sides of the square gives the two inner connectors and
+the two outer caps of Figure~\ref{fig:convention}. The surface has
+Euler characteristic $-1$ and one boundary component. Its core
+circles intersect once and give an integral basis.
+Each full negative turn of a band contributes $-1$ to the linking
+of its core with its parallel. The other band is disjoint from
+this computation away from the plumbing square. Of the two
+off-diagonal push-offs, one separates into the two balls of the
+plumbing, hence has linking zero. The difference of the two entries
+is the oriented intersection of the cores. Choose their orientations
+so that the nonzero entry is $-1$ and order them as in
+\eqref{eq:pairing}. Equivalently, the four degrees computed with the
+parallel in the other slot are $-m,0,-1,-m$ in row order.
+Moving the push-off to the first slot transposes that matrix.
+This last comparison uses the same two curves. An ambient reflection
+would also change the sign of linking.
+
+The symmetric form $V_m+V_m^{t}$ has eigenvalues $-2m\pm1$.
+Pushing the interior of the surface into a radial collar gives
+$g_4(K_m)\le g(K_m)\le1$. Indeed the radial projection recovers
+the embedding, and an inward displacement with positive inward
+derivative on the boundary gives transversality there. Conversely,
+the signature inequality~\cite[Theorem~1.4 and Corollary~1.5]{Powell}
+gives $2\le 2g_4(K_m)$, since $|\Delta_m(-1)|=4m^2-1$ and the
+signature has absolute value two. Equivalently for this application
+it suffices to rule out a slice disk. This argument uses only the
+absolute signature for the genus bound. Reflection preserves the
+two genera, by reflecting any competing surface and reflecting back.
+
+Change every other crossing of the first twist box. Opposite
+successive half-turns cancel in pairs. The resulting numerator
+closure of $[0,-2m]$ is the unknot, since the reduced numerator
+has absolute value one. The crossing changes can be made in
+disjoint balls at distinct times. Each movie has one transverse
+double point, as the two tangents and the relative velocity span
+three-space. Reversing the movie parameter if necessary and capping
+at the unknot end gives the usual immersed disk. This also explains
+why any unknotting sequence gives an upper bound for the total
+clasp number.
+\end{proof}
+
+\pagebreak[2]
+\begin{lemma}\label{lem:min}
+There is a collared disk on the fixed representative of $K_m$
+whose positive count is exactly $c_{4,+}(K_m)$.
+\end{lemma}
+\begin{proof}
+The movie just constructed gives a finite competitor. Choose the
+least realized positive count among proper disks over all
+representatives. Compactness, transversality at the boundary and
+embeddedness on the boundary give an embedded collar disjoint from
+all double points. Straighten it in a smaller collar by writing the
+nearby boundary curves as normal graphs, using radial distance as
+the collar parameter, and cutting the graphs off toward the boundary.
+This preserves embeddedness there and changes neither count.
+Attach the trace of the ambient isotopy to the indicated
+representative in an outer shell after shrinking the disk. Each
+level of the trace is embedded, and different levels have different
+radii. Straight collars make the joins smooth. Both counts are
+unchanged, as claimed.
+\end{proof}
+
+\subsection{The peripheral marking}
+
+Put $\theta=2\pi\omega$ and
+\[
+ \theta_* =\arcsin\frac1{2m},\quad \omega_* =\frac{\theta_*}{2\pi},\quad
+ \theta_h=\frac3{5m},\quad \omega_h=\frac3{10\pi m}.
+\]
+Our chamber is $I_m=(\omega_*,\omega_h]$. Since
+$\arcsin x\le4x/\sqrt{15}$ for $0\le x\le1/4$, we have
+$m\theta_*\le2/\sqrt{15}<11/20<3/5$. In particular this chamber is nonempty.
+The Alexander polynomial and the eigenvalues of the Hermitian Seifert form are
+\begin{align}
+ \Delta_m(t)&=\det(V_m-tV_m^t)=m^2t^2+(1-2m^2)t+m^2,\label{eq:alexander}\\
+ \operatorname{eig}\bigl((1-e^{2i\theta})V_m+(1-e^{-2i\theta})V_m^t\bigr)
+ &=-4m\sin^2\theta\ \pm\ 2\sin\theta.\label{eq:signature}
+\end{align}
+In particular, the signature is $-2$ and the Alexander polynomial is
+nonzero throughout $I_m$.
+
+We record the marking explicitly. With $*$ denoting reversal
+of the letters, retaining exponents, it is
+\begin{equation}\label{eq:group}
+\begin{gathered}
+ \pi_1(S^3\setminus K_m)=\langle a,b\mid aw^m=w^m b\rangle,\quad
+ w=(ab^{-1})^m(a^{-1}b)^m,\\
+ \mu=a,\qquad \lambda=(w^m(w^m)^*)^{-1}.
+\end{gathered}
+\end{equation}
+Here $\mu$ is the positive meridian and $\lambda$ is the parallel
+with zero linking and longitudinal degree one.
+
+For a direct check, label the two pairs of cut generators
+$(A,B)$ and $(C,D)$. Put $U=AB$ and $V=C^{-1}D^{-1}$.
+Writing $\mathcal C_x(y)=xyx^{-1}$, the four relations obtained by
+matching the boundary loops of the boxes are
+\[
+ (A,B,\mathcal C_{U^m}(B^{-1}),\mathcal C_{U^m}(A^{-1}))
+   =(C,\mathcal C_{V^m}(C^{-1}),\mathcal C_{V^m}(D^{-1}),D).
+\]
+Each full turn conjugates by the product of the two oriented
+meridians, and the two returning arcs reverse the meridians.
+Set $a=D^{-1}$ and $b=A$. The first two relations give $C=b$,
+$U=w$ and $B=b^{-1}w$. The last two give $aw^m=w^m b$ and
+its consequence, so these substitutions are reversible.
+A parallel traced through the two boxes reads
+\[
+ U^{-m} W^{-m} A^j,\qquad
+ W=(AD)^m(A^{-1}D^{-1})^m=w^* .
+\]
+The two returning arcs read the inverse powers in that order.
+The local windings in the normal disks add to $j$. The word
+preceding $A^j$ has augmentation zero, so correcting the framing
+removes $A^j$. Conjugating the whole marking by $w^m$ takes $A$
+to $a$ and gives~\eqref{eq:group}. This specifies which eigenvalue
+to take in the formulas of~\cite{Tran,MPV}.
+
+There is a useful check on this normalization. The map from the
+source complement to the reflected complement obtained by the
+ambient isotopy to the diagram and the plane reflection takes
+the meridian to the inverse meridian and preserves the preferred
+longitude with its core orientation. In pulling back the flat
+family one must therefore exchange the two eigenlines to recover
+the prescribed meridional eigenvalue. All subsequent integrals
+use the orientation of the source.
+
+\section{A complete small-holonomy character chamber}\label{sec:character}
+Let $S_0(z)=1$, $S_1(z)=z$, and $S_j(z)=zS_{j-1}(z)-S_{j-2}(z)$.
+Write $X=4\cos^2\theta$ and $y=\tr\rho(ab^{-1})$.
+We use the Riley coordinates of~\cite{Tran}. For the word
+in~\eqref{eq:group} the matrices and the scalar relation are
+\begin{gather}
+ A_R=\begin{pmatrix}M&1\\0&M^{-1}\end{pmatrix},\quad
+ B_R=\begin{pmatrix}M&0\\2-y&M^{-1}\end{pmatrix},\quad M=e^{i\theta},\\
+ S=S_{m-1}(y),\quad
+ \tau=2+(y-2)(y+2-X)S^2,\quad
+ \mu_0=1+(y+2-X)S(S_m(y)-S),\\
+ F(X,y)=S_m(\tau)-\mu_0S_{m-1}(\tau).\label{eq:riley}
+\end{gather}
+The matrix equation in \eqref{eq:group} is equivalent to $F=0$.
+
+\begin{lemma}\label{lem:ratio}
+For $r_j=2\cos(j\pi/m)$,
+\begin{equation}\label{eq:ratio}
+ H_m(z):=\frac{S_m(z)-S_{m-1}(z)}{(z-2)S_{m-1}(z)}
+ =1+\frac{1/m}{z-2}+\sum_{j=1}^{m-1}\frac{(2+r_j)/(2m)}{z-r_j}.
+\end{equation}
+It is strictly decreasing on $(r_1,2)$.
+\end{lemma}
+\begin{proof}
+The zeros of $S_{m-1}$ are the simple $r_j$, by
+$S_{m-1}(2\cos\varphi)=\sin(m\varphi)/\sin\varphi$.
+At $z=2$ the residue is $1/m$.
+At $\varphi_j=j\pi/m$, $S_m(r_j)=(-1)^j$ and
+$S'_{m-1}(r_j)=-m(-1)^j/(2\sin^2\varphi_j)$.
+The residue at $r_j$ is therefore
+$2\sin^2\varphi_j/(m(2-r_j))=(2+r_j)/(2m)$.
+The quotient tends to one at infinity, so these residues prove the identity.
+All residues are positive. Differentiating gives strict negativity.
+\end{proof}
+
+\begin{proposition}\label{prop:chamber}
+For $m\ge2$ and $\theta_*<\theta\le\theta_h$, the knot group has exactly one
+$SU(2)$ conjugacy class of irreducible representations with meridian trace
+$2\cos\theta$. Its mixed trace is the unique solution of
+\begin{equation}\label{eq:diagonal}
+ X=y+2-S_{m-1}(y)^{-2},\qquad r_1<y<2.
+\end{equation}
+The tangent space at this character with meridian trace fixed is zero.
+\end{proposition}
+\begin{proof}
+An $SU(2)$ matrix with trace $2\cos\theta$ can be written
+$\cos\theta+\sin\theta\,q$ with $q$ a unit imaginary quaternion.
+Conjugating the first generator diagonal and then rotating around its axis
+normalizes an irreducible pair uniquely to
+\begin{equation}\label{eq:unitary}
+\begin{gathered}
+ A=\begin{pmatrix}M&0\\0&M^{-1}\end{pmatrix},\quad
+ B=\begin{pmatrix}\cos\theta+iq\sin\theta&r\sin\theta\\
+ -r\sin\theta&\cos\theta-iq\sin\theta\end{pmatrix},\\
+ q=\frac{2y-X}{4-X},\qquad r=\sqrt{1-q^2}>0.
+\end{gathered}
+\end{equation}
+The strict condition $|q|<1$ is precisely $X-2<y<2$.
+Conversely these matrices are unitary with determinant one and have
+mixed trace $y$. Their simultaneous Riley conjugation is given by
+\[
+ P=\begin{pmatrix}2i\sin\theta\,r&r\\0&-i(1+q)\end{pmatrix},
+ \qquad AP=PA_R,\quad BP=PB_R.
+\]
+Its determinant is $2\sin\theta\,r(1+q)>0$.
+Thus every irreducible unitary character satisfies $F(X,y)=0$ in the strict strip.
+
+Let $d=4-X=4\sin^2\theta$. On that entire strip,
+\[
+ 0<2-y<d,\qquad
+ 0<2-\tau=(2-y)(y+2-X)S^2\le\frac{m^2d^2}{4}.
+\]
+Here $|S_{m-1}(y)|\le m$ for $-2\le y\le2$, obtained from its
+trigonometric expression (or a sum of $m$ unit complex numbers).
+Indeed $\sin\theta<1/m$ and $\sin(\pi/(2m))\ge1/m$ give
+$2-y<4/m^2\le 2-r_1$. Hence $S>0$ on the strip, which makes
+$2-\tau$ strictly positive. Its upper bound gives $\tau>r_1$
+as well.
+In particular all denominators below are nonzero. The exact factorization
+\[
+ F=S_{m-1}(\tau)(\tau-2)\bigl(H_m(\tau)-H_m(y)\bigr)
+\]
+and Lemma~\ref{lem:ratio} imply $\tau=y$, hence \eqref{eq:diagonal}.
+Conversely \eqref{eq:diagonal} implies $F=0$.
+
+On $(r_1,2)$, $S_{m-1}>0$ and $S'_{m-1}>0$. All the roots of $S_{m-1}$ are at most
+$r_1$, and its logarithmic derivative is the sum of the positive reciprocals
+$1/(y-r_j)$. Therefore $X(y)=y+2-S^{-2}$ has $X'(y)>0$,
+$X(r_1+)=-\infty$, and $X(2)=4-m^{-2}$.
+For $\theta>\theta_*$ this proves unique existence. The root automatically
+has $y+2-X=S^{-2}>0$, so it is physical.
+
+At a root, differentiating at fixed $X$ gives
+\begin{equation}\label{eq:derivative}
+ F_y=S^3(y-2)^2X'(y)H'_m(y)<0.
+\end{equation}
+For completeness, this calculation controls all fixed-meridian
+cocycles modulo coboundaries. If the meridional restriction of a cocycle
+is a coboundary, subtract it to fix $A$ to first order. The group relation
+makes $B$ conjugate to $A$, also to first order, so its trace is fixed.
+On this fixed-trace sphere the remaining tangent parameters are $q$
+and the off-diagonal phase. The diagonal centralizer of $A$ removes
+the phase uniquely because $r>0$. Then
+$\delta r=-(q/r)\delta q$ and $\delta y=2\sin^2\theta\,\delta q$.
+Thus every quotient tangent is in the one-variable slice above. Cayley--Hamilton gives the full matrix identity
+\[
+ A_R\rho(w)^m-\rho(w)^mB_R
+ =\begin{pmatrix}0&F\\-(2-y)F&0\end{pmatrix}.
+\]
+The local relation ideal on the slice is consequently $(F)$.
+Equation~\eqref{eq:derivative} therefore gives a zero fixed-trace
+tangent space.
+\end{proof}
+
+
+\section{The longitude phase and its estimates}\label{sec:phase}
+Write $y=2\cos\varphi$ and $v_0=m\varphi\in(0,\pi)$.
+Equation~\eqref{eq:diagonal} becomes
+\begin{equation}\label{eq:phase}
+ \sin^2\theta=\sin^2\!\left(\frac{v_0}{2m}\right)
+       +\frac{\sin^2(v_0/m)}{4\sin^2v_0}.
+\end{equation}
+The inverse function in Proposition~\ref{prop:chamber} is smooth away
+from birth and extends continuously to $v_0=0$ at $\theta=\theta_*$.
+The longitude eigenvalue on the $M$-eigenline is
+\begin{equation}\label{eq:longitude}
+ L=-\frac{M^{-1}A_m-MB_m}{MA_m-M^{-1}B_m},\qquad
+ A_m=S_m-S_{m-1},\quad B_m=S_{m-1}-S_{m-2}.
+\end{equation}
+The formula uses the inverse longitude in \eqref{eq:group}.
+Set $D=(A_m-B_m)\cos\theta+i(A_m+B_m)\sin\theta$. Then
+\[
+ L=-\overline D/D,\quad A_m-B_m=(y-2)S<0,\quad A_m+B_m=2\cos v_0.
+\]
+In our chamber $\cos\theta>0$, so $D$ stays in the open left half-plane.
+The continuous argument starting at $\arg D=\pi/2$ stays in
+$(\pi/2,3\pi/2)$. Consequently the birth-normalized argument
+$\beta=\pi-2\arg D$ satisfies
+\begin{equation}\label{eq:beta}
+ \beta(\theta_*)=0,\qquad -2\pi<\beta(\theta)<0.
+\end{equation}
+Define the continuous action function
+\begin{equation}\label{eq:action}
+ e_m(\omega)=-\frac1{\pi^2}\int_{\theta_*}^{2\pi\omega}\beta(\theta)\,d\theta.
+\end{equation}
+
+We shall use both sides of the following estimate.
+
+\begin{lemma}\label{lem:integral}
+On the closed chamber $\theta_*\le t\le\theta_h$ one has
+$-\pi/2\le\beta(t)\le0$. At the rational frequency $\omega=2/(21m)$,
+\begin{equation}\label{eq:integral}
+ 8\,\frac m{87}\omega^2< e_m(\omega)<\frac{\omega}{6}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0<v_0\le1$ we have $v_0/m\le1/2$. Apply
+$\sin x\ge(23/24)x$ at $v_0/m$ and $v_0/(2m)$, and
+$\sin v_0\le v_0$ in the denominator of~\eqref{eq:phase}. This gives
+\[
+ \frac14\Bigl(\frac{23}{24}\Bigr)^2(1+v_0^2)
+       \le m^2\sin^2 t\le\frac9{25}.
+\]
+It follows that $v_0^2<3/5$. Continuity from $v_0=0$ rules out
+a first point with $v_0=1$, so the estimate holds throughout.
+In particular $\cos v_0>7/10$ and
+$\cos(v_0/(2m))\ge31/32$. On this branch the longitude formula gives
+\begin{equation}\label{eq:R}
+ -\beta=2\arctan R,\qquad
+ R=\tan\!\left(\frac{v_0}{2m}\right)\tan v_0\cot t.
+\end{equation}
+Since $\sin t\ge1/(2m)$,
+\[
+ 0\le R\le \frac{v_0^2}{(31/32)(7/10)}<1.
+\]
+This proves the quarter-turn bound, including the birth by
+continuity. Consequently $e_m(\omega)\le\omega-\omega_*<\omega/6$,
+where we used $m\omega_*\ge1/(4\pi)>5/63$.
+
+For the other direction integrate only up to
+$t=2\pi\omega=4\pi/(21m)$. This endpoint lies strictly between
+$11/(20m)$ and $3/(5m)$. For $11/(20m)\le t\le 2\pi\omega$,
+monotonicity of sine and the cubic lower estimate give
+\[
+ m\sin t\ge\frac{11}{20}-\frac{(11/20)^3}{24}
+     =\frac{104269}{192000}>\frac{27}{50}.
+\]
+If $v_0\le1/3$ then $\sin v_0\ge(53/54)v_0$, whence
+\[
+ m^2\sin^2 t\le\frac1{36}+\frac{729}{2809}
+    <\frac{29}{100}<\left(\frac{27}{50}\right)^2.
+\]
+Thus $v_0>1/3$. In~\eqref{eq:R}, use $\tan x\ge x$,
+$m\sin t\le3/5$ and $\cos t\ge1-t^2/2\ge191/200$ to obtain
+\[
+ R\ge\frac{191v_0^2}{240}>\frac{191}{2160}>\frac7{80},
+ \qquad -\beta\ge 2\arctan\frac7{80}\ge\frac{1120}{6449}.
+\]
+The last inequality follows by integrating
+$1/(1+x^2)$ from $0$ to $7/80$ and bounding it below by its
+endpoint value. Discard the nonnegative contribution before the
+chosen interval. Then
+\[
+  m e_m(\omega)\ \ge\
+  \frac{1120}{6449\pi^2}\left(\frac{4\pi}{21}-\frac{11}{20}\right)
+  >\frac{32}{441\cdot87}=m\cdot8\,\frac m{87}\omega^2 .
+\]
+For the strict comparison use $3.1415<\pi$ in the parentheses
+and $\pi<22/7$ in the denominator.
+\end{proof}
+
+\begin{proposition}[The charge gap]\label{prop:charge}
+Fix $\omega=2/(21m)$ and $e=e_m(\omega)$. For $d\in\{4,5\}$
+put $\nu=21md$. Define
+\begin{align}
+ \Lambda(\sigma,z)&=2\pi^2\left(\sigma e+\frac{2z}{\nu}\right),
+    \qquad \sigma,z\in\Z,\quad |\sigma|\le1, \label{eq:lattice}\\
+ V&=16\pi^2\frac m{87}\omega^2,\qquad
+ L=2\pi^2\min\{e,\omega/30\}. \label{eq:budget}
+\end{align}
+Then $V<L$ and $|\Lambda(\sigma,z)|\ge L$ unless
+$(\sigma,z)=(0,0)$.
+\end{proposition}
+\begin{proof}
+We have $8(m/87)\omega^2=(16/1827)\omega<\omega/30$,
+so~\eqref{eq:integral} gives $V<L$. If $z\ne0$ then
+$|2z/\nu|\ge\omega/d\ge\omega/5$. Even after subtraction of $e$
+there remains more than $\omega/30$. If $z=0$ and $\sigma\ne0$,
+the absolute value is $2\pi^2e$.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=10.6cm,y=1cm,>=stealth]
+ \fill[black!9] (0,-.26) rectangle (.26272,.26);
+ \draw[thin,->] (0,0) -- (1.13,0);
+ \draw[very thick] (0,-.23)--(0,.23) (.26272,-.23)--(.26272,.23);
+ \draw[densely dashed] (1,-.41) -- (1,.48);
+ \draw[thick,<-] (.26272,.45)--(.47,.45)
+   node[right,font=\small] {budget};
+ \draw[thick,->] (1,.45)--(1.115,.45) node[midway,above,font=\small] {$z\ne0$};
+ \node[below=5pt] at (0,0) {$0$};
+ \node[below=6pt] at (.26272,0) {$16\omega/1827$};
+ \node[below=9pt] at (1,0) {$\omega/30$};
+\end{tikzpicture}
+\caption{Absolute charges divided by $2\pi^2$. Every translate
+with $z\ne0$ lies to the right of the dashed line. The unshifted
+nonzero charge $e$ also exceeds the shaded budget, by
+Lemma~\ref{lem:integral}.}\label{fig:charge}
+\end{figure}
+
+\section{The relative integral on a flat end}\label{sec:periods}
+A gap in numerical values can be used on the ends only after
+identifying the actual integrals there. We do this in two steps.
+First compute the integral for a pair of marked flat connections.
+Then allow all the gauges which occur in the compactness argument.
+
+\subsection{The pair at birth}
+Work in the complement of $K_m$ with a cone of angle $2\pi/\nu$,
+using the cone volume $d\mu_\nu$. In a uniformizing chart this
+means integration upstairs divided by $\nu$. Use
+$\langle X,Y\rangle=-\tfrac12\operatorname{tr}(XY)$ on
+$\mathfrak{su}(2)$. In a positive orthonormal frame write
+\[
+ a_i=(A-B)_i,\qquad q_i(a)=[a_j,a_k]\quad ((i,j,k)\text{ cyclic}),
+ \qquad
+ U(A,B)=-\frac13\int\sum_i\langle a_i,q_i(a)\rangle\,d\mu_\nu.
+\]
+We require $a,q(a)\in L^2$ when using this expression on a
+noncompact complement. For the normalized flat families below,
+the cubic vanishes throughout a common tube where the coefficients
+are diagonal. At distinct frequencies one integrates the
+compactly supported cubic directly.
+
+Let $R_x$ be the diagonal and $F_x$ the full flat connection at
+frequency $x$, with $F_{\omega_*}=R_{\omega_*}$.
+The upper eigenline of the positive meridian is marked throughout.
+Here are details of the choices. Use the matrices in
+\eqref{eq:unitary}, taking the off-diagonal parameter as a local
+parameter at the birth. The simple zero of $2-y$ as a function
+of $\theta-\theta_*$ follows from $X'(2)>0$ in the proof of
+Proposition~\ref{prop:chamber}. The square-root parameter thus gives
+a smooth one-sided family. The flat bundles can be formed as
+quotients of the universal cover times the parameter interval
+and $\SU(2)$. A trivialization at birth extends by transport in
+the parameter direction and may be fixed at the basepoint.
+On the boundary torus the based holonomies commute. In a common
+small tube the ratios of parallel transports to the diagonal
+models give path-independent gauges. They extend to the outer
+collar by running the parameter back to its birth value with a
+smooth cutoff. This is the based normalization used here
+(cf.~\cite[Proposition~5.1]{BHKK}). Equivalently, pull back
+the marked family along the complement comparison in
+Section~\ref{sec:geometry} and exchange the two eigenlines.
+The actual connection and its periods must be transported together.
+
+Write $\alpha_F,\alpha_R$ for the real longitudinal coefficients
+in this diagonal gauge, with the sign for which the parallel
+transport exponent is minus the integral of the coefficient.
+Let $\mathcal P$ integrate a real form once around the core.
+In the uncorrected tube coordinate each preferred longitude has
+the same integer meridian correction. It cancels in the difference
+\[
+ d(x)=\mathcal P(\alpha_F(x))-\mathcal P(\alpha_R(x)).
+\]
+The eigenvalue of the reference on the preferred loop is one.
+By~\eqref{eq:longitude}, $\exp(-i d(x))=\exp(i\beta(2\pi x))$.
+For this calculation one uses a single conjugating frame for
+the two based loops of each connection. Frames for the two
+connections may differ. The identity on the interior rational
+parameters extends by continuity. The real difference is fixed by
+$d(\omega_*)=0$, giving
+\begin{equation}\label{eq:period}
+ d(x)=-\beta(2\pi x)
+\end{equation}
+on the entire closed interval.
+
+\begin{proposition}\label{prop:cubic}
+With these conventions $U(F_x,R_x)=2\pi^2e_m(x)$.
+\end{proposition}
+\begin{proof}
+For flat $A,B,C$ of frequencies $f,g,h$ and respective
+longitudinal periods $p_A,p_B,p_C$, the triangle identity is
+\begin{equation}\label{eq:triangle}
+\begin{split}
+ U(A,B)-U(A,C)-U(C,B)
+  =-2\pi\bigl((g-f)(p_C-p_B)-(p_A-p_B)(g-h)\bigr).
+\end{split}
+\end{equation}
+Indeed, expand the three cubics with $A-B=(A-C)+(C-B)$.
+Flatness changes the mixed terms to the exterior derivative of
+the paired wedge of differences. Apply Stokes on the exterior
+of a smaller tube. On its boundary the meridian periods of the
+differences are $-2\pi$ times the frequency differences. The
+longitudinal periods are those displayed above. Pairing the two
+diagonal entries with the half-trace convention and taking the
+inner boundary orientation gives~\eqref{eq:triangle}. The same
+identity follows by inserting a smooth radial cutoff inside the
+common normal forms.
+
+In the smooth parameter write the frequency as $x(t)$ and
+$S(t)=U(F_{x(t)},R_{x(t)})$. Abbreviate $F_{x(t)},R_{x(t)}$ by
+$F_t,R_t$ in the following calculation. Apply~\eqref{eq:triangle}
+first through $R_s$, then through $F_s$. The result is
+\begin{align*}
+ S(t)-S(s)={}&U(F_t,F_s)+U(R_s,R_t)\\
+             &+2\pi\bigl(x(t)-x(s)\bigr)
+                      \bigl(d(x(t))+d(x(s))\bigr).
+\end{align*}
+The first two terms have derivative zero at $t=s$. They vanish
+on the common collar, and off that collar the differences of
+coefficients are bounded by $C|t-s|$ on a compact set.
+After division by $2\pi^2$ the derivative is
+$-2\beta(2\pi x(s))x'(s)/\pi$, by~\eqref{eq:period}.
+This is precisely the derivative in~\eqref{eq:action}. Both
+functions are zero at birth and continuous up to both endpoints.
+The calculation needs no derivative of the longitude period at
+birth.
+\end{proof}
+
+\subsection{All finite comparisons}
+Use the unknot as incoming end and $K_m$ as outgoing end.
+Take diagonal references $B_-,B_+$ at the chosen $\omega$,
+with $B_+=R_\omega$. On the incoming end take the ordinary
+meridional diagonal connection with zero real preferred period.
+On the outgoing end the reference has zero preferred period
+after the integral framing correction. In particular its raw
+longitudinal integral need not vanish.
+
+\begin{proposition}\label{prop:flat}
+Suppose the connections $C_\pm$ are flat on the smooth complements
+and that $C_\pm-B_\pm$ and their bracket rows are square integrable.
+For $\nu\omega\in\Z$ one has
+\[
+ U(C_+,B_+)-U(C_-,B_-)=
+  2\pi^2\left(\sigma e+\frac{2z}{\nu}\right)
+ \quad\text{for some }\sigma\in\{0,1\},\quad z\in\Z .
+\]
+Inverting the order of comparison allows $\sigma=-1$ as well.
+\end{proposition}
+\begin{proof}
+First the meridian trace is forced by the $L^2$ condition. Around a
+normal circle of radius $r$ the difference of parallel transports
+is bounded by the integral of the norm of the difference of the
+connections along that circle. Cauchy--Schwarz bounds its square
+by the length times the integral of the squared norm. A uniform
+positive discrepancy of traces would cost a constant times
+$\int_0^\epsilon dr/r$ on a core interval of positive length.
+Flatness makes the meridian trace constant up to conjugation
+on all these circles, proving the assertion.
+
+On the incoming end the meridian generates the group. On the
+outgoing end use Proposition~\ref{prop:chamber} and the unique
+abelian character with the given trace. Conjugacy of based
+holonomies produces a gauge on the entire complement by taking
+the ratio of transports from the basepoint. Thus each $C$ is a
+gauge translate of an anchor $J$, where $J=B_-$ on the incoming
+end and $J=B_+$ or $F_\omega$ on the outgoing end.
+
+We give the period argument for this gauge, since smoothness at
+the removed core is not part of the hypothesis. For the fixed
+end and reference $B$, it gives
+\begin{equation}\label{eq:weakperiod}
+ \nu\{U(C,B)-U(J,B)\}\in4\pi^2\Z .
+\end{equation}
+A bounded change between normal anchors of the same frequency
+preserves both square bounds. In expanding the bracket, the
+mixed term is bounded by a constant times the old difference.
+The change-of-anchor formula for the difference in
+\eqref{eq:weakperiod} follows by inserting a logarithmic radial
+cutoff in the paired wedge computation. Its gradient has $L^2$
+norm tending to zero, and the remaining boundary factor has an
+$L^2$ bound by the bounded change and the original square bounds.
+More explicitly, write $C=gJ$ for the gauge action and insert $gB$
+between $C$ and $B$. The difference $C-gB$ is conjugate to $J-B$,
+hence bounded. The cutoff argument gives
+\[
+ U(C,B)=U(gJ,gB)+U(gB,B)=U(J,B)+U(gB,B).
+\]
+It remains to compute $U(gB,B)$ with the diagonal background.
+
+For clarity, write the gauge as a unit quaternion with complex
+coordinates $a,b$. The diagonal background gives an imaginary
+one-form $r$. Its doubled multiple $2\nu r$ has integral
+exponential periods, so choose $|h|=1$ with $dh=2\nu rh$.
+In an orthonormal frame the gauge equation has the form
+\[
+ da=-isa+w\overline b,\qquad db+2rb=-isb-w\overline a
+\]
+with $s$ real and $w$ complex. Direct expansion gives the
+integrand of the left side of~\eqref{eq:weakperiod} as
+$-2\nu\det(s,\Re w,\Im w)$ with the three forms as rows.
+The two-by-two minors are square integrable by the bracket
+bound, and the determinant is integrable. On choosing two
+unit constants $\xi,\zeta$ consider
+\[
+  \bigl(|a|^2,\arg(\xi a),\arg(\zeta h b^\nu)\bigr)
+     \ \in\ (0,1)\times(-\pi,\pi)^2 .
+\]
+The absolute value of its signed Jacobian is that of the displayed
+determinant with factor $2\nu$. The orientation sign is fixed.
+The constants can be chosen so the cuts miss almost every
+nonzero value in the domain. On either zero level the omitted
+Jacobian vanishes almost everywhere. Over each compact subset
+of the open box the minors of this map are bounded by a constant
+times the original square-integrable minor bound.
+
+Here is why this suffices for an integer period. The signed
+multiplicity in the box is an integrable integer-valued function
+by the change of variables formula, applied on countably many
+injective patches off the critical set. Its distributional
+derivatives vanish. To see this, pull back an interior test
+two-form, insert the same logarithmic cutoff and use Stokes.
+The term involving the cutoff tends to zero by Cauchy--Schwarz
+and the local minor bound. The test has support away from both
+argument cuts and both zero levels. Hence the signed multiplicity
+is constant almost everywhere on the connected box. Its integral
+is an integer times the volume $4\pi^2$, proving~\eqref{eq:weakperiod}.
+
+Finally $U(B,B)=0$ and Proposition~\ref{prop:cubic} gives
+$U(F_\omega,B_+)=2\pi^2e$. Subtract the two integer periods
+to obtain the result.
+\end{proof}
+
+\section{The disk, its reference and the two integrals}\label{sec:disk}
+Suppose now that the estimate fails. Choose $D$ as in
+Lemma~\ref{lem:min}, with $P<m/87$ positive points and $N$
+negative points. In particular the possibility $P=0$ is included.
+Use $\omega=2/(21m)$ and one of the orders $\nu=21md$ in
+Proposition~\ref{prop:charge}. They satisfy
+\begin{equation}\label{eq:compatibility}
+ \ell=\nu\omega=2d,\quad \nu>2,\quad
+ \frac1\nu<\min\{\omega_h-\omega_*,2\omega_*,1-2\omega_h\}.
+\end{equation}
+For the first gap, $m\theta_*\le2/\sqrt{15}$ gives
+$m(\omega_h-\omega_*)\ge(3/5-2/\sqrt{15})/(2\pi)>1/84$.
+The other gaps follow from $m\omega_*\ge1/(4\pi)$ and $m\ge2$.
+The construction can select its order before choosing the metric
+and errors. Both choices have the same quantitative gap.
+
+\subsection{Normal charts}
+Remove a small ball at an embedded interior point of $D$ and
+blow up every double point negatively. Write $W$ for the resulting
+cobordism, completed by product ends, and $\Sigma$ for the strict
+transform. Its compact part is an annulus from the fixed unknot
+to $K_m$. With the preferred end framings,
+\begin{equation}\label{eq:blowup-class}
+\begin{gathered}
+ W_{\rm cpt}\cong ([0,1]\times S^3)\#(P+N)\overline{\mathbb{CP}}^{\,2},\\
+ E_i E_j=-\delta_{ij},\qquad
+ [\Sigma]=-2\sum_{i\ {\rm positive}} E_i,\qquad Q:=\Sigma^2=-4P .
+\end{gathered}
+\end{equation}
+At a positive point the two intersections with the exceptional
+sphere have equal sign. At a negative point they cancel.
+The exceptional pairing in~\eqref{eq:blowup-class} is the pairing
+of the actual blown-up disk. In particular $b_1=b^+=0$ and
+$\chi(W_{\rm cpt})+\sigma(W_{\rm cpt})=\chi(\Sigma_{\rm cpt})=0$.
+
+Take the normal cover
+\begin{equation}\label{eq:native-cover}
+ q_\nu(re^{i\alpha})=re^{i\nu\alpha}.
+\end{equation}
+Use positively oriented normal charts and the quotient metric
+which is smooth in these charts, with prescribed product collars.
+Full equivariant tensors and their jets are defined through the
+axis. All the integrals on the complement use the metric volume,
+with the single quotient factor $1/\nu$ on the cover. The radial
+homeomorphism comparing~\eqref{eq:native-cover} with the
+complex-power branched map will be used only for topological
+identifications. Differentiation is always performed in the
+indicated smooth charts.
+
+\subsection{A common diagonal reference}
+Write $H=\operatorname{diag}(i,-i)$. In the framed trivial bundle
+take the diagonal connection
+\[
+ A_0=H(b-\omega\eta).
+\]
+Here $\eta$ is the angular form near $\Sigma$, cut off on a
+slightly larger tube, and $b$ is a smooth ambient one-form.
+To construct them, use a connection on the oriented normal
+circles extending the two prescribed angular forms. Its
+difference from a local $d\alpha$ is horizontal at the core.
+On each end the diagonal coefficient of $B_\pm$ plus
+$\omega\eta$ extends over the core, as the singular terms
+cancel. Extend these smooth forms over $W$ by collar cutoffs.
+Choose products past time $1$ on both ends. This gives the
+required $b$, retaining both the core line and its orthogonal
+projection. In the adjoint the normal rotation is integral
+upstairs by~\eqref{eq:compatibility}. The lifted connection
+and the full covariant norms are taken in this rotation frame.
+
+\begin{proposition}\label{prop:numbers}
+Let $\Omega_0$ denote the curvature of the induced core line with
+the signed surface orientation. The two physical integrals are
+\begin{align}
+ \kappa_0&=\frac1{8\pi^2}\int_{W\setminus\Sigma}
+                       \tr(F_{A_0}\wedge F_{A_0})=4P\omega^2,
+                                                   \label{eq:kappa}\\
+ J_0&=\frac1\pi\int_\Sigma\Im\Omega_0=-8P\omega .
+                                                   \label{eq:axis}
+\end{align}
+\end{proposition}
+\begin{proof}
+Let $n$ be the integral framing correction on the outgoing
+boundary, so the preferred loop has raw coordinates $(-n,1)$.
+The real outgoing period of the reference along the raw parallel
+is $-2\pi\omega n$, and the incoming preferred period is zero.
+One way to check the real outgoing value is to use the diagonal
+representation on the whole complement. The preferred loop is
+zero in the abelianization and the coefficient is closed.
+The incoming unknot uses its zero framing.
+
+Write $\gamma$ for the curvature of the normal angular connection
+in the convention of $\eta$. The angular variation read on the
+two rims gives
+\[
+ \int_\Sigma\gamma=2\pi(4P-n).
+\]
+Indeed the relative normal Euler number in the preferred framing
+is $Q=-4P$. In an oriented trivialization over the annulus the
+angular coefficient has period difference $-2\pi Q$. Changing
+to the raw outer parallel subtracts $2\pi n$. Equivalently the
+identity follows by applying Stokes to the two local angular
+potentials and adding the winding of the transition on the
+overlap. Thus the intrinsic integral of the line curvature is
+\[
+ \int_\Sigma\Im\Omega_0=-2\pi\omega n-\omega\int_\Sigma\gamma
+                       =-8\pi P\omega .
+\]
+The computation takes place on the surface with its own measure.
+
+For the ambient integral put $\xi=b-\omega\eta$. Since
+$\tr H^2=-2$, the integrand is
+$-d\xi\wedge d\xi/(4\pi^2)$. Excise a smaller normal tube and
+integrate $d(\xi\wedge d\xi)$. On the two far end faces the
+curvature is zero. The inner tube has the negative boundary
+orientation and the angular integral of $\xi$ is $-2\pi\omega$.
+The limiting tangential curvature on it is $\Im\Omega_0$. Thus
+\[
+ \kappa_0=-\frac{\omega}{2\pi}\int_\Sigma\Im\Omega_0
+          =4P\omega^2 .
+\]
+For the limit one can average the excision over a shrinking
+annular shell. Smooth horizontal coefficients differ from their
+core values by $O(r)$, the angular coefficient has the indicated
+fixed integral, and the nonflat part is contained in a compact
+region. This gives the same identity with the metric integral
+on the complement. In particular the two readings use the same
+connection, including the finite end bands.
+\end{proof}
+
+\subsection{The spaces}
+Denote the completed covariant $L^2$ spaces of order $k$ by
+$\mathcal H^k$. They are closures of simultaneous jets of smooth
+equivariant tensors, including the axis, with compact support
+in the longitudinal direction. A positive profile $\psi$
+multiplies the coefficient field and equals a decaying exponential
+of rate $\delta_\pm>0$ on the respective far ends. In the
+unweighted coefficients the gauge-fixed derivative at $A$ is
+\begin{equation}\label{eq:ordinary}
+ D_A u=\psi^{-1}(-d_A^*,d_A^+)(\psi u)
+    \colon\mathcal H^k(\Lambda^1)\longrightarrow
+    \mathcal H^{k-1}(\Lambda^0\oplus\Lambda^+).
+\end{equation}
+Here $d_A^*$ is the ordinary formal adjoint. The weighted
+realization and the adjoint with respect to a weighted pairing
+must be distinguished. All bundles in~\eqref{eq:ordinary} carry
+the same adjoint coefficients. The fourth-order setup uses the
+order-four derivative and the order-three solution topology
+in the closed equation. Regularity will return solutions to
+the higher spaces used for the local charts.
+
+\section{The index at the chosen disk}\label{sec:physical-index}
+We need a statement at the reference and an obstruction to a
+positive pairing on a cut. We state the two parts together to
+specify their common geometric input. This is the specialization
+of the index argument used in the formal proof.
+
+\begin{theorem}\label{thm:physical-index}
+For the disk, positive normal charts and abelian ends in
+Section~\ref{sec:disk} the following assertions hold.
+\begin{enumerate}
+\item A sequence of smooth real two-forms, smooth on the full
+normal charts, supported before height $7/4$ on both ends,
+converging strongly in $L^2$ and with exterior derivatives
+tending to zero in $L^2$, cannot have limiting self-pairing $1$.
+Here self-pairing means $\int_W\Gamma\wedge\Gamma$.
+\item There is an $\epsilon>0$ such that the two rates can be
+chosen independently in $(0,\epsilon)$. For an admissible regular
+profile at these rates the order-four reference operator in
+\eqref{eq:ordinary} is Fredholm of real index one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{The cut.}
+The limit in the first assertion is weakly closed through the
+axis. In full charts this follows directly by testing and passing
+to the limit. Extend the sequence by zero across the two cap
+seams, placed farther out. The closed ambient four-manifold has
+negative definite intersection form on the exceptional classes.
+Its real cohomology is unchanged by passing to invariant forms
+in the normal charts. Locally the radial Poincar\'e homotopy
+commutes with finite averaging, giving the ordinary constant-sheaf
+resolution. On the compact capped space the closed $L^2$ limit
+splits into a harmonic part and an exact part. Stokes, or smooth
+approximation of the primitive, identifies its self-pairing with
+that of its harmonic part. The pairing is therefore nonpositive.
+Strong convergence preserves the pairing, a contradiction.
+
+In the application one has cut forms with a small differential. More precisely, if $Z$ is the uncut two-form, $B$ a
+local primitive on the transition band and $\lambda$ the cutoff,
+the form there is
+\begin{equation}\label{eq:localcut}
+ \Gamma=\lambda(Z-dB)+d(\lambda B),\qquad
+ d\Gamma=\lambda\,dZ+d\lambda\wedge(Z-dB).
+\end{equation}
+A bound tending to zero on the integrals of twice the sum of
+the squared norms of the two terms suffices. The same argument
+uses these local expressions when the forms are given in
+overlapping frames, since the six components represent a single
+two-form. This is the form of the test needed below.
+
+\emph{The reference graph.}
+Work first at order one with target $L^2$. The zero-order
+coefficient and its derivatives in the completed graph are
+determined by weak testing. The graph comparison on the original
+and intrinsic full cores is an isometry in both directions.
+The elliptic estimate in Appendix~\ref{app:analytic-details}
+identifies the kernels and the finite-dimensional annihilators
+at the two orders. Multiplication by the ratio of two profiles
+with the same exact tails gives an isomorphism on the whole
+domain. The low-order index computation therefore determines the
+index in~\eqref{eq:ordinary}.
+
+\emph{Capping and gluing.}
+Use the prescribed incoming disk and the pushed-in genus-one
+surface at the outgoing end. Keep the product data on the common
+collars and cap the adjoint metric Lie bundle. On a full boundary
+cover the flat root connection has trivial monodromy. Identify
+parallel frames with the prescribed deck action. In lower-root
+coordinates the complex structure is $-\operatorname{ad}(H)/2$,
+the coefficient action is $\rho=\exp(4\pi i\omega)$ and the
+parallel holonomy is $\rho^{-1}$. In a local frame the equation
+$e(gy)\rho=G_g e(y)$ gives the clutching map. This constructs the
+rank-three bundle on the closed pair $(X,\widehat\Sigma)$.
+It requires no extension of a boundary gauge across a ball.
+
+On each common product band make the orthogonal change
+$(u,v)\mapsto(fu+gv,-gu+fv)$ with $f^2+g^2=1$. The paired
+weights agree on the active tails, and their ratios and derivatives
+are bounded on every compact transition band. Commutators are
+compact by local Rellich. The two comparison cylinders use the
+opposite weight on the cap side. After conjugation their
+translation-invariant operators have the same nonzero shift at
+both infinities. Choosing the shifts smaller than the nonzero
+spectral gaps makes these cylinders invertible, including the
+constant diagonal mode. Thus
+\begin{equation}\label{eq:neck-index}
+ I_{\rm cl}=I_0+I_{\rm in}+I_{\rm out},
+ \qquad I_0=\ind D_{A_0}.
+\end{equation}
+
+\emph{The end terms.}
+In this convention the incoming and outgoing cap indices are
+$0$ and $-4$, respectively. The diagonal constant is accounted
+for by the choice of weight. For the nontrivial character
+$\exp(4\pi i\omega)$ the meridional complex has no boundary
+cohomology by~\eqref{eq:alexander} and its unknot analogue.
+The incoming middle space is zero. At the outgoing cap the
+character pairing has complex rank two. It is the Seifert
+pairing of~\eqref{eq:signature} with the cap orientation reversed,
+so its positive space has complex dimension two. One may see
+the form by cutting the cyclic cover along the pushed-in
+surface. The two adjacent pushes of a core give the two Seifert
+matrices with coefficients $1-\exp(\pm4\pi i\omega)$.
+Averaging on the cover cancels the degree of transfer.
+The outgoing obstruction is therefore four-dimensional over
+$\R$. The estimates which identify these spaces with the
+weighted kernels and cokernels are recorded in
+Appendix~\ref{app:analytic-details}. The smallness threshold is
+taken first for fixed collars and reference data. Taking the
+minimum of the two end thresholds and the reference Fredholm
+threshold gives the uniform window in the statement.
+
+\emph{The closed calculation.}
+
+The ordinary first-order realization on the adjoint bundle has the true
+minimal and maximal $H^1$ domains and the two $H^2$ normal-square
+domains. Its local natural parametrix has a Gaussian remainder of
+arbitrarily high finite order. Correcting it by the Volterra series
+gives the continuous positive-time heat kernel with strong initial
+identity. Testing on the eigenvectors of these same normal squares
+identifies it with their spectral heat. Finite Gaussian Hilbert--Schmidt
+bounds give summability of both heat traces. Continuity is established
+before taking the diagonal. Parseval on a kernel row gives the
+integrated diagonal trace. The nonzero normal eigenspaces cancel by
+$D/\sqrt\lambda$ and $D^*/\sqrt\lambda$, leaving $I_{\rm cl}$.
+
+For clarity, here is the local fixed-surface calculation that fixes its
+sign. For a nonidentity normal angle $\alpha=2\pi j/\nu$, put
+$q=2\nu\omega$. The virtual coefficient, relative to three trivial
+colour copies with the same geometric action, is
+\begin{equation}\label{eq:heat-root}
+ (1-\cos q\alpha)
+ \bigl(x+y\csc^2(\alpha/2)\bigr)
+ -4\sin(q\alpha)\cot(\alpha/2)\,C_{\rm form}.
+\end{equation}
+Here $x,y$ are the tangent Euler and normal curvature forms, with
+$\int x=\chi(\widehat\Sigma)$ and $\int y=Q/\nu$, and
+$C_{\rm form}$ is half the root curvature form. The negative sine
+comes from parallel transport along $gx\to x$. The oriented normal
+triangle has area $-r^2\sin\alpha$. It must transform together with
+the root character if upper-root coordinates are used.
+
+The three finite sums, for every integer $0<q<\nu$, are
+\begin{align*}
+ \sum_{j=1}^{\nu-1}(1-\cos(2\pi qj/\nu))&=\nu,\\
+ \sum_{j=1}^{\nu-1}\frac{1-\cos(2\pi qj/\nu)}{\sin^2(\pi j/\nu)}
+ &=2q(\nu-q),\\
+ \sum_{j=1}^{\nu-1}\sin(2\pi qj/\nu)\cot(\pi j/\nu)&=\nu-2q.
+\end{align*}
+These follow by summing the finite geometric series and its first
+difference. These identities require no coprimality. Combining them with the single
+quotient factor gives the surface term
+\[
+ \chi(\widehat\Sigma)+4\omega(1-2\omega)Q
+              +4(4\omega-1)C,\qquad C=\int C_{\rm form}.
+\]
+
+The identity-sector term is $8\kappa_0$. The three trivial
+colour copies contribute $-\tfrac32(\chi(X)+\sigma(X))=-3$.
+Here $\chi(\widehat\Sigma)=0$, since the capping surfaces have
+Euler characteristics $1$ and $-1$. The reference comparison
+gives $C=J_0/2$. In particular both curvature readings are for
+the same reference, with no choice of a nonlinear solution.
+Combining the contributions, write
+\begin{equation}\label{eq:closed-index-heat}
+\begin{aligned}
+ I_{\rm cl}&=-3+\mathcal B,\\
+ \mathcal B&=8\kappa_0+4(4\omega-1)C-16\omega(1-2\omega)P .
+\end{aligned}
+\end{equation}
+By Proposition~\ref{prop:numbers}, $\kappa_0=4P\omega^2$ and
+$C=-4P\omega$. The three terms in $\mathcal B$ cancel exactly.
+Consequently~\eqref{eq:neck-index} gives
+\[
+   I_0=(-3)-0-(-4)=1 .
+\]
+This proves both assertions.
+\end{proof}
+
+\begin{remark}
+Only the reference index at zero displacement has been used.
+Compact changes of the linearization on the same completed
+spaces preserve that index. In particular the argument does
+not require a formula for every integer sector of reducible
+connections.
+\end{remark}
+
+\section{Compactness before regularization}\label{sec:compact}
+Let $\mathcal Z$ denote the solutions of the unperturbed
+anti-self-duality equation on the fixed bundle, in the original
+order-four setup. There are two different uses of Sobolev
+spaces here. A configuration is the order-three coefficient of
+a displacement from $A_0$. The closed nonlinear equation uses
+the constant multiplier $1$. The exponential profile in
+\eqref{eq:ordinary} is used for the deformation problem.
+
+The original gauge group is the graph closure of smooth
+equivariant unitary gauges of determinant one, with the
+compact-open topology on the gauge and its inverse and $L^2$
+control of covariant jets of orders one through four. There is
+no global $L^2$ requirement on the value of a gauge. Two
+configurations are equivalent when a member of this group
+intertwines their physical connections in the weak equation.
+
+\begin{theorem}\label{thm:compact}
+Under the assumption $P<m/87$, for every sequence $x_j\in\mathcal Z$
+there are a strictly increasing subsequence $j(k)$, representatives
+$y_k\sim x_{j(k)}$ in $\mathcal Z$ and $y\in\mathcal Z$ with
+$y_k\to y$ in the original configuration space. The quotient
+is compact, Hausdorff and second countable.
+\end{theorem}
+
+We give the estimates and the sequence argument in detail.
+The route through the local estimates and the global gauge
+comparison is given in Appendix~\ref{app:formal}. The
+usual singular instanton background is described in
+\cite{KM93,KM11,Imori}.
+
+\subsection{Energy and concentration}
+A solution in the closed graph has a smooth core approximation
+with simultaneous convergence of the configuration, curvature
+and equation. The curvature is the weak curvature of the same
+physical connection. Transgression for a compactly supported
+variation on the full charts preserves the integral of
+$\tr(F\wedge F)$. The end terms vanish for the core approximation
+and the axis is an interior set in the covering charts.
+Passing to the limit in the quadratic integral is valid by
+$L^2$ convergence. Write $f$ for the full curvature in orthonormal
+rows with the half-trace coefficient norm. The anti-self-dual
+identity gives the bound
+\begin{equation}\label{eq:mass}
+ Y=\frac12\|f\|_2^2\le4\pi^2\kappa_0
+    =16\pi^2P\omega^2<V,\qquad
+ \frac{\nu Y}{4\pi^2}\le4\nu P\omega^2
+       <\frac{16d}{21\cdot87}<\frac{15}{16}.
+\end{equation}
+The last comparison holds on the full normal covers. The
+degree enters once, when passing from quotient volume to
+the volume upstairs.
+
+Here is the local consequence of~\eqref{eq:mass}. In an ordinary
+chart or a full normal chart no weak limit of the curvature
+measures has a concentration atom. If an atom were present,
+select a first radius carrying a fixed small energy on an
+interior subchart and rescale about the selected centre.
+The radius tends to zero. The self-dual error of the smooth
+approximations tends to zero on the rescaled charts, and the
+metric tends to its value at the centre. Smaller balls lie
+in the small-energy range. Local Coulomb gauges, the interior
+estimate for $d^*\oplus d^+$ and absorption of the quadratic
+term give strong first derivatives on smaller balls. An
+exhaustion gives a nonflat finite-energy anti-self-dual limit
+on $\R^4$ with its limiting constant metric. The selection of
+the energy on an interior ball prevents the limit from being
+flat. Near the axis these operations take place upstairs, with
+the entire orbit of a moving centre included in the original
+measure comparison.
+
+For this last limit the energy in the convention of~\eqref{eq:mass}
+is a positive integer multiple of $4\pi^2$. One can read the
+integer by inversion at infinity. Choose successive annuli of
+vanishing tail energy and spheres in them on which the tangential
+error tends to zero. In a small-energy gauge the boundary
+Chern--Simons term on those spheres tends to zero. In the
+original trivialization the transition on the sphere changes
+the term by $4\pi^2$ times its signed degree. Stokes on the
+intervening annuli shows that the convergent sequence of these
+integer multiples has the same limit as the energy. Since the
+limit is nonflat, the strict full-cover bound in~\eqref{eq:mass}
+excludes it. This proves the required absence of concentration.
+
+\subsection{Flat comparison on the two ends}
+For a spatial connection $A$ on a slice write $u(A)$ for its
+curvature in the three cyclic rows. There are constants
+$\epsilon_\pm,D_\pm>0$ with the following property on each
+of the two ends. If a smooth slice has bounded difference
+from $B_\pm$ and $\|u(A)\|_2<\epsilon_\pm$, it admits a flat
+comparison $C$ with
+\begin{equation}\label{eq:slice}
+ \|A-C\|_4\le D_\pm\|u(A)\|_2.
+\end{equation}
+The norm on the left is taken in the actual common frame.
+
+We recall the ingredients of this estimate. A covariantly
+closed $L^2$ one-form at a finite flat limit has trivial
+meridional deformation class. This follows by restricting
+to small normal circles and using the same logarithmic
+integrability test as in Proposition~\ref{prop:flat}, this
+time for the infinitesimal transport. On the unknot the
+meridian generates the group. On the outgoing end the
+irreducible fixed-meridian tangent vanishes by
+Proposition~\ref{prop:chamber}. For the diagonal character,
+the parallel component is detected by the meridian and the
+nontrivial root has no cohomology by~\eqref{eq:alexander}.
+Integrating on paths from a basepoint and subtracting the
+resulting coboundary now gives a global covariant primitive.
+
+For the norm estimate take a finite enlargement of ordinary
+and full axis charts. On the latter a diagonal normal gauge
+removes the integral meridional term on the cover and leaves
+a smooth longitudinal coefficient. The same gauge provides
+the chart for both a connection and its comparison. In
+Coulomb coordinates the estimate for the linearized equation
+on a complement of exact forms is coercive. Otherwise normalized
+differences with vanishing curl and divergence have a
+subsequence converging on the smaller charts to a nonzero
+closed form orthogonal to the exact directions. Compactness
+of $H^1\hookrightarrow L^4$ in dimension three and the
+primitive just constructed rule this out. The comparison
+can be made uniformly for small curvature by passing on the
+finite cover to a flat limit, identifying overlapping frames
+and pulling the comparison back by those same gauges.
+For a small displacement $a$ the remaining bracket has
+$L^2$ norm at most $C\|a\|_4^2$, which can be absorbed into
+the linear bound. The enlarged charts and their common
+integrable bounds allow the comparison to extend over the
+axis. Returning both connections to the same frame gives
+\eqref{eq:slice}.
+
+\subsection{A common cut and the force of the gap}
+For an end with flat anchor $B$ define
+\[
+ \mathcal U(A,B)=
+  \int\left\langle A-B,\,u(A)-\tfrac13 q(A-B)\right\rangle d\mu_\nu ,
+\]
+with the sum over the three cyclic rows understood.
+Thus $\mathcal U(C,B)=U(C,B)$ at a flat $C$. In the situation
+of~\eqref{eq:slice}, finite volume and H\"older give
+\begin{equation}\label{eq:relative}
+ |\mathcal U(A,C)|\le C_\pm\|u(A)\|_2^2,\qquad
+ \mathcal U(A,B)-\mathcal U(A,C)=U(C,B).
+\end{equation}
+Indeed the two terms in the bound are respectively of order
+$\|u(A)\|_2^2$ and $\|u(A)\|_2^3$. For the equality expand the
+difference and use the two flatness equations. The mixed
+derivative integrates to zero by the logarithmic cutoff
+argument. In particular $C-B$ and its bracket rows satisfy
+the two square bounds of Proposition~\ref{prop:flat}.
+
+Let $T_j(r)$ be the half squared $L^2$ curvature norm beyond
+height $r$ on \emph{both} ends of the $j$th solution. We claim
+\begin{equation}\label{eq:tight}
+ \lim_{r\to\infty}\sup_j T_j(r)=0 .
+\end{equation}
+For a smooth approximating connection cut at one common
+height $t$ on the product ends. Write $A_\pm(t)$ for the two
+restrictions. The signed exterior integral of the curvature
+square beyond the cut, in the units of $Y$, is
+\[
+  \mathcal U(A_+(t),B_+)-\mathcal U(A_-(t),B_-).
+\]
+This is the relative transgression formula. It follows by
+integrating the variation along $B+s(A-B)$, $0\le s\le1$,
+and using the opposite boundary orientations. The core
+approximants equal the reference sufficiently far out.
+For the actual anti-self-dual limit the signed integral has
+the energy sign. For the approximants its defect is bounded
+by the squared norm of the self-dual part, which tends to zero.
+Convergence of full curvature in $L^2$ controls the quadratic
+integral uniformly over all the cut regions.
+
+Here are the quantifiers in the cut argument. If~\eqref{eq:tight}
+fails, some $\eta>0$ persists beyond arbitrarily distant heights.
+For any $\zeta>0$ choose a long band and then a member of the
+sequence with tail at least $\eta$ beyond the far edge. By
+monotonicity the entire band has tail at least $\eta$.
+Choose a smooth approximation of that member with integral
+error below $\zeta$. The sum of the two integrated squared
+spatial norms on the band is bounded by the total energy
+times an absolute constant. Taking the band sufficiently
+long supplies a \emph{single} time there with both squared
+spatial norms below $\zeta$. Use~\eqref{eq:slice} at that
+time. By~\eqref{eq:relative} we obtain
+\[
+ \left|T_j(t)-\{U(C_+,B_+)-U(C_-,B_-)\}\right|
+                         \le C_0\zeta ,
+\]
+where $C_0$ is independent of the member and the band.
+For $\zeta$ small enough the flat difference is nonzero
+and has absolute value below $L$, by~\eqref{eq:mass}.
+Propositions~\ref{prop:flat} and~\ref{prop:charge} exclude
+this possibility.
+
+For precision, the same calculation can be made before taking
+the limit. Fix $\Delta=(L-V)/4>0$. Let $T$ denote the full
+energy beyond a common cut of a smooth approximation and $Q_c$
+its signed term. Write $E$ for the self-dual error in these units,
+and $J_\pm=\mathcal U(A_\pm,C_\pm)$. The previous choices give
+\[
+ 0\le T\le V+\Delta,\qquad Q_c\le T\le Q_c+E,\qquad
+ 0\le E\le\Delta,\qquad |J_+|+|J_-|\le\Delta .
+\]
+Now $Q_c-J_++J_-=\Lambda(\sigma,z)$ has absolute value
+at most $V+3\Delta<L$. Both integers vanish. In particular
+$T\le |J_+|+|J_-|+E$. This form of the estimate uses a fixed
+margin while allowing both error bounds to decrease to zero.
+It also works for a single signed cut with
+$|\kappa|\le T+E$ and $|\kappa-\Lambda(\sigma,z)|\le\Delta$.
+
+The same comparison on unit bands now has a stronger consequence.
+On the far tail the comparison charge has to be zero. Averaging
+on $[r,r+1]$ and taking the smooth approximation error to zero
+gives, after enlarging a uniform constant $C_1$,
+\[
+  T_j(r+1)\le C_1\{T_j(r)-T_j(r+1)\}.
+\]
+Hence $T_j(r+1)\le q T_j(r)$ with $q=C_1/(1+C_1)<1$.
+In particular the sums of the band energies with weights
+$(1+k)^3$ are bounded by a fixed multiple of $T_j(r)$,
+since $\sum_{k\ge0}(1+k)^3q^k<\infty$.
+
+\subsection{Representatives and the global limit}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:compact}]
+First exhaust the compact part by ordinary and full normal
+charts. Absence of atoms supplies smaller balls with uniformly
+small curvature on a subsequence. In the Coulomb gauges on
+these balls, the equation for a difference has the fixed
+elliptic first-order part, a product with the two local
+connection forms, and lower-order metric terms. On smaller
+balls the product is bounded by a small multiple of the
+$H^1$ norm of the difference, by $H^1\hookrightarrow L^4$ in
+dimension four. Absorb it and use compactness in $L^2$.
+This gives strong first jets. Interior differentiation of the
+same equation with nested cutoffs then gives strong jets
+through order three. The gauge equation gains one derivative
+on overlaps. Use a countable refinement, retaining the same
+subsequence for the connections, the overlap maps and the
+full normal lifts.
+
+For the passage from local to global there are two additional
+points.
+\begin{enumerate}
+\item On a finite core, transition maps converge on smaller
+overlaps and satisfy the cocycle identities. When comparing
+two sufficiently late systems, take the partition-of-unity
+sum of the changes of frames on the overlaps. The cocycle
+identities give the required transformation rule on the left
+and right. Closeness to a unit quaternion bounds this sum
+away from zero. Normalize to unit length. The resulting
+identifications have convergent jets on smaller charts.
+Average in the equivariant frames before normalizing on an
+axis chart. All comparisons use the same original bundle.
+\item On the ends choose the good times for the two sides
+together. Use enlarged overlapping slabs, retaining only
+their interiors for the estimates. The small-energy estimate
+and the gauge equation control the connection on the smaller
+slab and the positive derivatives of the transition on its
+overlaps. Fix the parallel freedom by matching frames on the
+overlap with the previous slab. The possible cumulative error
+is summable. For example, for successive costs $b_k$ bounded
+in square by a constant times the enlarged band energy,
+\[
+ \sum_{k\ge0} b_k
+ \le\left(\sum_{k\ge0}(1+k)^{-3}\right)^{1/2}
+    \left(\sum_{k\ge0}(1+k)^3 b_k^2\right)^{1/2}.
+\]
+The enlarged bands have bounded multiplicity. The bound
+tends to zero with the starting tail, uniformly in $j$.
+The local estimates are used at moving centres as well as
+on fixed compact sets. A failure of a uniform interior bound
+would give, after translation and passage to a further
+subsequence, a violating centre in a single enlarged slab.
+The local estimate there applies with the very same metric
+and end frames.
+\end{enumerate}
+Thus one can align the two ends with the core and extract a
+single sequence of Cauchy representatives in the order-three
+norm. The gauges here are genuine elements of the original
+group. The frame identities give the weak intertwining
+equation. The one-higher-jet bounds and the summable end
+estimates give approximation in the positive gauge jets,
+with compact-open convergence of the maps and their inverses.
+Truncation in the end charts and equivariant smoothing give
+the smooth gauges required in the graph closure. A
+collection of unrelated local choices would not suffice.
+
+Finally the unperturbed solutions are exactly the zero trace
+of the closed equation. For one inclusion use smooth graph
+approximations and the two end estimates. Conversely, a
+simultaneous approximating sequence with residual tending
+to zero puts the limiting pair in the closed graph.
+Here the boundary and interior perturbation coefficients may
+all be set equal to zero. This trace is closed and saturated
+under the original gauges. Completeness gives a limit in
+that same trace. The gauge equation on compact sets and
+closedness of the weak gauge relation separate distinct
+orbits. Gauge transformations act by homeomorphisms, so the
+quotient map is open. The image of a countable basis is a
+basis, and sequential compactness now gives compactness.
+\end{proof}
+
+\section{The diagonal point}\label{sec:diagonal}
+We need both the existence of a solution on the fixed diagonal
+and the uniqueness of its orbit among solutions with continuous
+stabilizer. The second statement concerns the original gauge
+group. An identification of the two scalar curvatures will be
+one step in its proof.
+
+\subsection{A real closed graph}
+Let $j$ be the unit parallel adjoint direction of $A_0$,
+with its sign fixed by the first column. Write $F_{A_0}=jf$.
+Use the real self-dual test forms with compact longitudinal
+support, smooth in the full charts. Close the map taking a
+test form to the pair consisting of its value and its first
+covariant derivative in $L^2$. Denote the value of a graph
+element $b$ by $Zb$, and the negative contraction of its
+derivative by $\delta b$. Thus $\delta$ reads $d^*$ on
+smooth forms. The relevant estimate is
+\begin{equation}\label{eq:tracebound}
+   \|Zb\|_2+\|\nabla b\|_2\le C\|\delta b\|_2 .
+\end{equation}
+
+Here are the two ingredients of the estimate. A kernel element
+is weakly closed, by self-duality. This statement holds against
+tests across the axis, since the same smooth sequence defines
+both entries of the graph. Elliptic regularity in full charts
+makes the kernel element smooth. If it is nonzero we may
+normalize its squared norm, hence its self-pairing, to one.
+On each end it has a primitive. Indeed the real invariant
+de Rham complex of either filled section has vanishing first
+and second cohomology. A tangential primitive of the closed
+two-form component can be chosen by the inverse on coexact
+one-forms. The remaining closed one-form component has a
+mean-zero scalar primitive. These choices commute with
+translation and finite averaging. Their bounds give control
+of the boundary integral in Stokes' formula on far sections.
+
+On the transition band between heights $1$ and $7/4$ use
+the primitive in~\eqref{eq:localcut}. This replacement
+preserves the self-pairing. To see this, do the two integrations
+up to finite heights and let the two outer heights go to
+infinity along sections on which the boundary terms tend to
+zero. Such sections exist by the $L^2$ bound and
+Cauchy--Schwarz. The difference of the two squared forms on
+a tail is the differential of the change of primitive wedged
+with the sum of the two curvatures. The interior boundary term
+vanishes where the cutoff is still one. Equivalently one can
+perform this construction on graph approximants. On the
+transition band the error in the differential is controlled by
+the two terms displayed in~\eqref{eq:localcut}. The resulting
+cut sequence contradicts Theorem~\ref{thm:physical-index}(i).
+
+For the second ingredient, the local first-order estimate for
+$d^*$ on self-dual forms gives control up to an $L^2$ term on
+a larger compact set. On a product tail write a self-dual form
+as $ds\wedge a+*_3a$ with the corresponding end orientation.
+The two squares in the norm of the differential control the
+divergence of $a$ and $\partial_s a\pm *_3d a$. The mixed
+term integrates to a boundary term for a cutoff field. The
+spectral gap for one-forms on the filled section controls
+$\|a\|_2$ there. This gives the estimate with a single
+compact remainder. If~\eqref{eq:tracebound} failed, Rellich
+compactness on that set and the estimate on differences would
+give a nonzero graph kernel element. This proves the estimate.
+
+\subsection{The selected solution}
+In this same graph take the unique $b$ satisfying
+\[
+   \langle\delta b,\delta c\rangle=\langle f,Zc\rangle
+       \qquad\text{for every graph element }c .
+\]
+Existence follows from~\eqref{eq:tracebound} by the Hilbert
+space representation theorem. Put $\alpha=-\delta b$. Testing
+against smooth self-dual forms gives $d^+\alpha=-f^+$.
+Testing against gradients gives $d^*\alpha=0$, since the
+exterior square on a scalar vanishes. In particular $\alpha$
+is orthogonal to the space of homogeneous corrections in
+$L^2$. This characterizes the minimum-norm choice.
+
+The weak equations give smoothness in the lifted charts.
+For example a general test upstairs can be averaged over the
+normal rotations before it is paired with either invariant
+field. This yields the full local equations and allows the
+interior estimates also at the fixed set. On the product ends
+the right hand side vanishes. Separation into the null mode
+and its orthogonal complement kills the constant mode by
+square integrability and gives exponential decay with all the
+finitely many derivatives needed below. One may first obtain
+an order-five estimate at a positive rate and then lower the
+rate in the order-four realization. Consequently
+\[
+                  A_*=A_0+j\alpha
+\]
+is an actual diagonal anti-self-dual connection in the required
+spaces. All brackets of the correction with itself vanish.
+
+\subsection{The same orbit for every reducible}
+\begin{proposition}\label{prop:unique}
+In the higher regularity model with sufficiently slow positive
+decay, all reducible zeros represent the orbit of $A_*$ in the
+original quotient.
+\end{proposition}
+\begin{proof}
+Use the regular representative of such a zero $A$. A noncentral
+parallel automorphism gives a parallel unit direction $n$.
+Write $F_A=nu$ and $F_{A_*}=jv$ for real anti-self-dual
+two-forms $u,v$. On the axis a parallel direction is fixed by
+the normal action. Its two eigenlines are distinct. Choose
+the sign on the connected surface so that the first line
+agrees with the chosen one. On the ends the limiting parallel
+directions are fixed by the meridians, with that same sign.
+Thus for $c=\langle n,j\rangle$ the set $c\le0$ is contained
+in a compact subset of the complement. In particular the sign
+cannot be chosen independently at the two ends.
+
+Here is the integral comparison which avoids choosing a
+global diagonalizing frame in advance. The reference splitting
+gives $v=d\ell$ on the complement, using the first column.
+Form the one-form
+\[
+ \tau=h(c)\langle n+j,A-A_*\rangle ,
+ \qquad h(t)=\frac1{1+t}\quad (t\ge0),
+\]
+with a smooth bounded extension to the rest of $[-1,1]$.
+On $c>0$ one has $d\tau=u-v$. This is the difference of
+the line connection forms under the unitary identification
+by normalized projection. It also follows by differentiating
+the displayed quotient and using $d_A n=d_{A_*}j=0$.
+Thus $u-v-d\tau$ is closed with compact support in the
+complement. Pair it with $d\ell$ and integrate by parts.
+For the remaining term pair $d\tau$ with $v$ itself.
+One can justify these integrations by using a compact cutoff
+of $\ell$ equal to $\ell$ near the bad set, once in each
+parallel direction, and approximating $\tau$ by compact tests
+in the $j$ direction. At the axis a logarithmic radial cutoff
+has derivative of squared integral $O(1/|\log r|)$ on a fixed
+compact band. On the ends $\tau$ is bounded by a constant
+times the decaying profile. Taking the end and axis limits
+in this order makes both errors vanish. Anti-self-duality
+therefore gives
+\[
+  \int_W\langle u-v,v\rangle=0 .
+\]
+The common charge gives $\|u\|_2=\|v\|_2$. Expanding the
+square proves $u=v$, including the case of zero charge.
+
+The connection on the line of homomorphisms between the two
+first lines is now flat. Its meridional holonomy is trivial,
+since the two signed normal actions agree. Filling the normal
+circles kills the meridians and the ambient blown-up manifold
+is simply connected. Hence a parallel unit homomorphism exists
+globally. The determinant-one completion of this first column
+intertwines the two connections. The matching normal actions
+give the equivariant lift across the axis. Differentiating the
+intertwining equation controls the positive gauge jets by the
+connection displacements. Truncation and smoothing as in
+Theorem~\ref{thm:compact} give membership in the original
+gauge group. This last step identifies the two orbits.
+\end{proof}
+
+\section{A regular quotient with one boundary point}\label{sec:regular}
+We now describe the local deformation which gives the
+contradiction. We include the finite-dimensional steps since
+a count of the formal dimension alone would give no information
+about the number of boundary points.
+
+\subsection{Returning to higher regularity}
+Fix a single positive rate $\delta$ on both ends. Take it below
+the index threshold, the decay rate of the diagonal solution
+and the small-rate thresholds in the end and slice estimates.
+For example the two scalar absorption estimates with constants
+$C,M$ from the unweighted end data require
+$8\delta C<1$ and $2\delta^2M^2\le1$. These constants are
+chosen before the final rate. Fix one corresponding profile
+$\psi$. Use the Hilbert spaces
+\[
+ X=\mathcal H^4(\Lambda^1),\qquad
+ Y=\mathcal H^3(\Lambda^0\oplus\Lambda^+),\qquad
+ V=\mathcal H^3(\Lambda^0)
+\]
+with adjoint coefficients. Let $q:Y\to V$ be projection,
+$\sigma$ the scalar inclusion and $\pi=1-\sigma q$. A point
+$x\in X$ represents $A_*+\psi x$. Its displacement in the
+original configuration space is $j\alpha+\psi x$.
+
+We spell out the compactness needed at this change of topology.
+A sequence of unperturbed higher solutions has a subsequence
+converging in the original quotient by Theorem~\ref{thm:compact}.
+In Coulomb gauges on the core the difference equation and
+the interior estimate bound the next derivative by the
+order-three difference and the difference of the quadratic
+terms. On sufficiently small balls the terms containing the
+highest derivative can be absorbed. On the ends one first
+removes the limiting flat frames. The small-energy estimates
+on successive bands then give decay faster than the chosen
+$\delta$. Summing the squared estimates with weight $\psi^{-2}$
+makes the higher tails uniformly small. Applying the equation
+of the transition maps gives the extra derivative for the maps.
+One obtains local higher representatives at the limit, and
+every identification between nearby higher representatives
+is realized by a higher gauge. This gives a closed embedding
+of the higher zero quotient into the original compact zero
+quotient. The return assertion is also used locally. If
+two points tend to the same base point and arrows identify
+them, the arrows, after passage to a subsequence, approach
+its stabilizer in the slice coordinates. The compact-core
+estimate for the intertwining equation and the two end
+estimates give this assertion including the limiting phases.
+
+\subsection{The two slots of the operator}
+Let $T=D_{A_*}$ and write $B$ for the symmetric bracket term
+in the coefficient equation, normalized by
+\[
+      F_0(x)=Tx+\tfrac12 B(x,x),\qquad qB=0.
+\]
+The unperturbed equation on configurations is $\pi F_0(x)=0$.
+The scalar equation $qTx=0$ will serve as a slice at zero.
+The change from $A_0$ to $A_*$ and each partial map $B(a,\cdot)$
+are compact into $Y$. Approximate their coefficients on a
+compact set, use the compact inclusion with one derivative
+lost there, and use the product estimate on the tails.
+Theorem~\ref{thm:physical-index}(ii) gives $\ind T=1$.
+
+We recall the scalar and fixed-direction calculations used in
+the slice. The range of $qT$ is the kernel of one nonzero
+continuous functional $\Lambda$ on $V$. On smooth data the
+functional pairs the physical scalar with $j$ and integrates.
+For the inclusion, integrate a divergence against the parallel
+direction. For the reverse inclusion use the scalar Green
+operator. With decay at both ends the scalar Laplacian loses
+one constant mode at each end. A cutoff parallel generator
+which changes the relative end phase restores one of these
+directions. Indeed its boundary pairing with the relative
+linear mode is the difference of its limiting constants.
+The common constant remains the stabilizer. The decaying
+solution with both asymptotic constants zero is unique by
+the energy identity. More generally a bounded homogeneous
+solution with the allowed constant limits is parallel, by
+the same identity on longer cylinders. Thus the infinitesimal
+gauge directions consisting of order-five decaying scalars
+and this one phase, denoted by $W$, map isomorphically onto
+$\ker\Lambda$ under the scalar slice derivative. The estimates
+above give the inverse on the completed spaces.
+
+There is no fixed vector in $\ker T$ other than zero.
+In that summand the physical one-form $a$ is coclosed with
+$d^+a=0$. The integral of $da\wedge da$ vanishes by Stokes
+and decay, so $da=0$. The filled ambient first real cohomology
+vanishes. Write $a=dh$ with $h$ tending to constants on the ends
+and use the scalar energy identity again.
+The slice theorem obtained from the Green inverse and the
+implicit function theorem now has the following local meaning.
+All sufficiently close returns to the small slice at zero
+are stabilizer rotations. At any other unperturbed orbit
+Proposition~\ref{prop:unique} leaves only the center, which
+acts trivially. At those orbits one takes an ordinary slice,
+including the last rotation direction among the directions
+to be removed.
+
+\subsection{A plane at the diagonal point}
+Write $R$ for the action of $\exp(i\pi/4)$ on either space and
+put $P_1=(1-R^2)/2$, $J=RP_1$. Then $P_1$ projects onto the
+off-diagonal summand and $J^2=-P_1$. A unit complex number $z$
+acts by
+\begin{equation}\label{eq:circle}
+ (1-P_1)x+\Re(z^2)P_1x+\Im(z^2)Jx .
+\end{equation}
+In particular the effective action on a nonzero vector of a
+single complex line is transitive on its circle.
+
+Choose a fixed scalar column $e=\sigma e_0$ with
+$\Lambda e_0>0$. Temporarily adjoin a real variable and form
+\[
+          D(x,t)=Tx+te .
+\]
+This operator has index two. Its kernel has no fixed part,
+by applying $\Lambda q$ first and then the fixed-direction
+calculation. There is a useful restriction on the correction
+we can make to $D$. It must leave the scalar slot unchanged.
+
+We describe the corresponding cokernel test. Modulo the range
+of $D$ the columns in the self-dual slot obtained from a
+diagonal one-form $a$ and an off-diagonal one-form $z$ occur
+in pairs
+\[
+              -B(a,Jz),\qquad B(a,P_1z).
+\]
+They span the remaining cokernel. In the off-diagonal slot
+this can be seen by testing an annihilator on a regular
+coordinate ball. For a nonzero real covector the map given
+by wedging with it and projecting to self-dual two-forms
+maps its orthogonal complement onto the three-dimensional
+target. Bracketing with the diagonal generator is invertible
+on the root plane. Localized tests therefore kill the root
+component of the annihilator. For the fixed component one uses the real equation on
+compact test data. A smooth compactly supported diagonal
+self-dual source has a coclosed solution by the construction
+of Section~\ref{sec:diagonal}, with the source substituted
+in the same variational identity. It decays at the common
+rate by the end estimates. Dividing by the profile therefore
+realizes the source in coefficient coordinates, with zero
+scalar component. Density eliminates this part of the
+annihilator. The scalar slot is exhausted by $\ker\Lambda$
+and $e_0$ after the self-dual tests. In this argument tests on the
+regular locus detect a weak solution through the axis by
+the full-chart regularity estimates. The matching
+quarter-turns in the two columns give the complex structure
+on the quotient.
+
+Choose a complex basis in this finite-dimensional cokernel,
+lift it by these paired columns and map a complex complement
+of one line in $\ker D$ onto the lifts. Extend by zero on
+an invariant closed complement of the kernel. The resulting
+equivariant finite-rank map $L$ vanishes on fixed vectors,
+satisfies $qL=0$, and makes $D+L$ onto with a real plane
+as kernel. For every vector in this plane the scalar test is
+$t\Lambda e_0=0$. Thus the entire plane has $t=0$.
+In particular
+\[
+   x\longmapsto Tx+L(x,0)
+\]
+maps onto $\ker(\Lambda q)$ and has one complex line as
+kernel. The implicit function theorem applied in that
+hyperplane to the corrected equation with the quadratic
+term gives an equivariant disk of solutions. Its quotient
+by~\eqref{eq:circle} is a half-interval. Its center is
+the only endpoint in this chart.
+
+\subsection{Cutting off the change}
+Choose an invariant smooth cutoff on the small Coulomb slice,
+one on a smaller ball and supported strictly within the
+slice chart. Multiply $L(x,0)$ by this cutoff. Transport the
+product by the gauge action to the saturated neighborhood and
+extend by zero. Equivariance and the return assertion make
+this well-defined. The transported term still has zero scalar
+slot. Denote the resulting equation by $F$ and use its
+projection $\pi F$ when changing representatives. In the
+inner chart a zero of $\pi F$ has a slice representative
+satisfying the full corrected equation because $qTx=0$
+there. Hence it has precisely the half-interval description
+just obtained.
+
+The quotient of projected zeros remains compact. Outside the
+change use the original compact quotient. Inside the chart
+keep the value of the cutoff as an extra parameter in $[0,1]$.
+Split the Fredholm operator into its kernel and an invertible
+part onto its image. In a small closed ball the complement
+equation has a unique solution for fixed kernel coordinate
+and fixed finite-dimensional correction, by the small
+Lipschitz bound for the quadratic term. The kernel coordinates
+and the correction have convergent subsequences. Passing to the
+limit in the cutoff recovers the equation. The chart can be
+chosen with a collar where the correction vanishes. These
+arguments also show that the only nonfree effective orbit in
+the changed region is the center. A nontrivial effective
+rotation fixing a slice point forces $P_1x=0$, where the
+correction vanishes. Proposition~\ref{prop:unique} then applies.
+
+\subsection{Ordinary charts and one common regular parameter}
+Protect a shorter half-interval about the center. Cover the
+remaining compact set by finitely many ordinary slices.
+On each, the projected equation has Fredholm index one.
+Indeed the scalar slice eliminates its image of codimension
+one, leaving one extra dimension in the index. Removing the
+remaining free rotation direction subtracts one. The compact
+partial brackets and the finite-dimensional changes preserve
+this calculation. At a zero, differentiation in a gauge
+direction gives zero for the projected equation, so this
+calculation may be made in any of the returning slices.
+
+At each ordinary point choose finitely many columns spanning
+the cokernel there and extend them with cutoffs in ordinary
+charts. Carry them between charts by the actual smooth return
+maps. They may be kept away from the protected endpoint since
+the inner punctured arc is already regular. After shrinking
+the windows, one finite parameter space works on all the
+retained windows. In a local slice the family has the form
+\[
+         H(v,p)=H(v,0)+\sum_i p_i Q_i(v).
+\]
+The full derivative is onto there at the relevant zeros.
+Reduce to finite dimensions by solving in a complement to
+its kernel. Sard's theorem for the projection of the resulting
+solution charts to parameter space gives a dense set of
+parameters regular in every retained chart. Second countability
+allows a countable collection of reductions, so the exceptional
+sets still have measure zero.
+
+We give the compactness detail for this last selection. Take
+regular parameters tending to zero and adjoin their limit.
+Only this compact parameter set is needed. In a sufficiently
+small closed ordinary window, convergence of the parameter and
+of the bounded finite-dimensional kernel coordinates forces
+convergence of the other coordinates by the implicit equation.
+Choose a second finite cover of the compact zero set with
+closures in the first windows. Zeros in the retained closed
+windows cannot stay outside this smaller open cover along a
+subsequence tending to parameter zero. Otherwise the local
+compactness just proved gives a zero at parameter zero
+outside its cover. The protected chart has the same property
+by its explicit parametrization. For one sufficiently late
+regular parameter the retained zeros thus form a compact
+set in the orbit space, all interior to the union of the
+windows. No artificial face of a window gives a boundary
+point. This argument needs no compactness theorem for all
+perturbations of the equation at infinity.
+
+Ordinary charts of this compact Hausdorff space are open
+intervals and the protected chart is a half-interval.
+Subdivide using finitely many compact subarcs with interiors
+covering the space relative to their charts. Mark the endpoints
+and the exceptional point, and subdivide at all marks in
+each subarc. The complementary open arcs have two incident
+ends, counted with multiplicity. At an ordinary mark there
+are two such ends, and at the protected point there is one.
+The sum of the valences would be odd, whereas every arc
+contributes two. This is the desired contradiction.
+
+\section{The six conclusions}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $m\ge2$. By Lemma~\ref{lem:min} the number
+$c_{4,+}(K_m)$ is a finite integer $P$ attained on our
+representative. If $P<m/87$, use $\omega=2/(21m)$ and the
+normal order of Section~\ref{sec:disk}. Proposition~\ref{prop:numbers}
+gives the reference charge $4P\omega^2$ on that very disk.
+By Proposition~\ref{prop:charge} the energy is strictly below
+the first permitted nonzero absolute charge. Consequently
+Theorem~\ref{thm:compact} applies. The real cut and the index
+of Theorem~\ref{thm:physical-index} apply to the same data.
+Sections~\ref{sec:diagonal} and~\ref{sec:regular} now give
+the impossible odd boundary. No division by $P$ has occurred.
+Thus $P\ge m/87$ and integrality gives
+$\ceil{m/87}\le c_{4,+}(K_m)$.
+
+On every competing disk the positive count is bounded by
+the total count. Minimizing gives $c_{4,+}\le c_4$. The
+crossing-change movie and cap in Proposition~\ref{prop:surface}
+give $c_4\le u$ for the minimum unknotting sequence. That
+proposition also gives $u\le m$ and both genus equalities,
+all for the representative fixed in Figure~\ref{fig:convention}.
+This proves~\eqref{eq:main}.
+\end{proof}
+
+\appendix
+
+\section{Full-axis domains and the closed heat comparison}\label{app:analytic-details}
+We give the analytic details used by
+Theorem~\ref{thm:physical-index}. They also specify which part of the
+comparison is a geometric construction and which part is an operator
+estimate.
+
+\subsection{Core completion and both normal domains}
+Let $\mathcal E_k,\mathcal F_{k-1}$ be the intrinsic native covariant
+spaces and $E_k,F_{k-1}$ the original completions. Equality of the full
+core jet norms gives onto isometries
+$C_E:\mathcal E_k\to E_k$ and $C_F:\mathcal F_{k-1}\to F_{k-1}$.
+Weak full-chart testing makes the zero jet faithful. Closure of the
+core graph gives
+\[
+ D_0C_E=C_FP_A,\qquad
+ P_A=C_F^{-1}D_0C_E.
+\]
+An isometric core injection without
+surjectivity would not identify the operator index.
+
+Here is the local regularity argument. Choose cutoffs $\chi_0,\chi_1$
+with $\chi_1=1$ near $\operatorname{supp}\chi_0$. Freeze the principal
+symbol of the first-order elliptic operator $P$ and let $r(D)$ be its
+high-frequency inverse multiplier. The localized leading operator is
+$M_{\chi_1}r(D)$. The product rule and
+its adjoint give
+\[
+ \|\chi_0u\|_{H^{j+1}}
+ \le C_j\bigl(\|\chi_1Pu\|_{H^j}+
+                     \|\chi_1u\|_{H^j}\bigr).
+\]
+Finite Fourier-kernel estimates and Peetre's inequality prove this at
+every finite positive and negative integer order. Use positive local
+partitions and their reconstruction maps to define the global negative
+norms, and transpose those maps for duals. Iterating the displayed
+gain finitely many times puts a high-order annihilator into intrinsic
+$H^1$. The same proof applies to $P^*$.
+
+The approximation in this argument is full-axis smoothing followed by
+finite deck averaging and an exhaustion. It does not assert that a
+deleted-axis compact core is dense at every high order. Minimal and
+maximal $H^1$ domains agree for both first-order operators. Applying
+the gain once more to $Pu$ or $P^*v$ identifies both genuine $H^2$
+domains of $P^*P$ and $PP^*$. In particular the nonflat coupled squares
+are kept together in the comparison.
+
+\subsection{Estimates for the cap ends}
+The end calculation in~\eqref{eq:neck-index} uses two analytic
+facts about the product cylinders. We describe them here to
+make explicit how the comparison excludes extra classes
+coming from the ends.
+
+Use the product metric, the same pulled-back connection and
+the same orientation throughout a straight end. Translate all
+estimates to a fixed unit slab. In the temporal primitive
+obtained by integrating a closed two-form $v$, the temporal
+component vanishes because the pullback of a two-form to the
+translation line is zero. The four components of the primitive
+$b$ differ from their initial values by integrals of contractions
+of $v$. Cauchy--Schwarz, then integration over the slab and in
+height, give for $T\ge1$
+\[
+ \int_{1\le r\le T}|b|^2
+ \ \le\ C T\int_{r=1}|b|^2+C T^2\int_{r\ge1}|v|^2.
+\]
+Here $r$ denotes height. The estimate is first obtained on finite
+slabs, where differentiation and pullback use smooth forms. The
+product volume permits the indicated change of the order of
+integration. The quadratic bound permits cutoffs of the primitive
+with derivative $O(1/T)$ on $[T,2T]$. Pairing the cutoff error
+with an $L^2$ form on the moving band makes the error tend to
+zero. Thus exact representatives do not add a boundary pairing.
+
+For the second fact let $F(s)$ be the squared norm on the fixed
+slab of the translated solution of the homogeneous product
+equation. The mixed inner product of two translates is unchanged
+if one translate advances and the other retreats by the same
+amount. Indeed, differentiate under the integral and use the
+same symmetric tangential equation on the two factors. Spatial
+integration by parts cancels the two derivatives. The
+identification preserves the orientation, Hodge operation and
+volume on the full charts, so there is no change of sign at
+the axis. Moving both translates to their midpoint and expanding
+a nonnegative square yields
+\[
+ 2abF\bigl((s+t)/2\bigr)\le a^2 F(s)+b^2 F(t),\qquad a,b\ge0.
+\]
+Choosing $a,b$ to be the square roots of the two exponential
+weights proves midpoint convexity after exponential weighting.
+Continuity gives convexity. In particular an integrable
+nonnegative weighted profile cannot increase permanently along
+the tail. The zero profile is included without taking logarithms.
+
+To apply these estimates, split off the parallel diagonal mode.
+On the other modes the tangential operator has a positive gap
+around zero. The separated scalar equation of eigenvalue
+$\lambda$ has homogeneous solution $c\exp(-\lambda r)$.
+For rates smaller than the gap no nonzero eigenvalue changes
+its decay class. The weighted estimate controls their sum,
+and the primitive estimate identifies the associated middle
+pairing with the relative one. In the diagonal channel the chosen
+cap weight admits the constant on the dual or primal side as
+prescribed by the conjugated operator. With the opposite weight
+on the two comparison ends, the full-line scalar inverse is
+integration against a decaying exponential in the direction
+selected by the sign of the shifted eigenvalue. The norm is
+bounded by its inverse distance from zero. This is why the
+gluing cylinders in~\eqref{eq:neck-index} contribute zero.
+
+\subsection{Heat normalization and root coordinates}
+For quotient measure $\mu_Q=\nu^{-1}\pi_*\mu_{\rm up}$ the local
+separated-image kernel is
+\[
+                    \sum_{h\in\Z/\nu}p_t(x,h y)\rho_h,
+\]
+without a further group average. Integrating an equivariant section
+against this kernel gives the ordinary upstairs approximate identity.
+An extra $1/\nu$ would give the wrong initial value.
+
+Take a local parametrix of finite order $M\ge6$. Its residual has
+Schur bound $O(t^M)$ and uniform-kernel bound $O(t^{M-2})$ after
+increasing the construction order if needed. Iterated convolution
+over time simplexes gives factorial denominators, hence a convergent
+Volterra correction. This proves the weak heat equation, continuity
+at positive time, and strong initial identity. Testing on smooth
+normal eigenvectors gives the scalar equations
+$a'_{ij}+\lambda_i a_{ij}=0$, $a_{ij}(0)=\delta_{ij}$.
+Therefore the kernel is the heat of those very normal squares.
+Gaussian Hilbert--Schmidt bounds and finite Bessel sums prove trace
+summability. Establish
+continuous-kernel uniqueness before restricting to the diagonal.
+
+For the identity-sector coefficient, normalize
+$P=(d^*,\sqrt2d^+)$ between its two distinct bundle metrics. The fixed
+target unitary is $(f,F)\mapsto(-f,\sqrt2F)$. The full ordered two-form
+norm has twice the exterior norm. The virtual first heat coefficient
+vanishes. In radial gauge the second contributes half the virtual
+square of the curvature endomorphism. The geometric square and both
+mixed trace words cancel. The adjoint trace factor $4$, the recurrence
+factor $1/2$, and Gaussian factor $(16\pi^2)^{-1}$ give the
+$8\kappa_0$ density. Complexifying the real rank-three fibre
+does not double this trace.
+
+For a nonidentity angle put $s_\alpha=\sin(\alpha/2)$.
+The normal Gaussian moments are $\pi t/s_\alpha^2$ and
+$\pi t^2/s_\alpha^4$. The direct curvature coefficient gives
+\[
+ -\tfrac12(x+y)a_\alpha+i\cot(\alpha/2)b_\alpha,
+\]
+and the transport triangle gives
+$-\tfrac12y\cot^2(\alpha/2)a_\alpha$, where
+$a_\alpha=2(\cos q\alpha-1)$ and
+$b_\alpha=4i\sin(q\alpha)C_{\rm form}$.
+Their sum is~\eqref{eq:heat-root}. Terms of orders $r^3,tr,t^2$
+contribute $O(\sqrt t),O(\sqrt t),O(t)$ after normal integration.
+The constant virtual amplitude has trace zero, so the exponent
+correction multiplies only $O(r^2+t)$ and has vanishing limit too.
+This justifies integrating that coefficient on the axis.
+
+Upper-root and lower-root conventions are related by
+$T(z)=-\overline z$, a real isometry and complex-antilinear map.
+It transports the bracket, metric, real orientation, connection,
+and both tangent slots. Thus the character and the root curvature
+both conjugate. In particular the expression $N(q,C)$ in
+\eqref{eq:heat-root} obeys $N(-q,-C)=N(q,C)$. The physical $\omega$
+is unchanged. A half-root curvature form does not require a global
+half-root line bundle.
+
+\section{Reading the formal proof}\label{app:formal}
+The text above gives a mathematical account of the argument,
+grouping the analytic estimates by their use in the proof. For the full statements with their domains,
+norms, representatives and quantifiers one can follow the
+declarations below in the accompanying Lean sources.
+
+\subsection{Conclusion and inputs}
+Starting at \path{src/KnotClean.lean}, the statement checked
+there is the type of
+\path{ReplayedSectionComplete.all_six} in the namespace
+\path{KnotHolonomy.ProofExecution20261113}. It quantifies
+over natural numbers $m\ge2$ at an arbitrary universe level for the
+genus definitions. The knot throughout is
+\path{OrientedDoubleTwistEmbedding.actualKnot}. The two
+genus equalities and the four inequalities occur in the order
+of~\eqref{eq:main}. The ceiling uses real division before
+rounding, and the clasp numbers minimize over proper disks.
+
+The proof applies \path{ReplayedSectionDisk.all_six_from_original_input}.
+Its input for the index calculation of \S3.6 of the formal
+development is a pair. Its first member is the pair of
+\path{actualGaussFour_goal} and \path{actualSeifertPairing}.
+Its second member is \path{actualOriginalExceptionalPairingOutput}.
+These are supplied in the proof of the final theorem.
+The disk application uses
+\path{ReplayedSectionDiskGate.same_disk_gate_in_the_main_model},
+the specialization of the closed-graph calculation to the
+disk in the main development. This distinction is important
+when checking that the index and the compactness argument
+refer to one reference connection.
+
+\subsection{Routes through the sources}
+These names omit the suffix \texttt{.lean}. Look under
+\path{src/KnotHolonomy/ProofExecution20261113/}. In each case
+one can follow the imports back from the named step.
+\begingroup\raggedright\smallskip
+\par\noindent\textbf{One disk.} Relates the minimum on the prescribed representative to the full conclusion.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}Full\allowbreak{}Conclusion\allowbreak{}Is\allowbreak{}Exactly\allowbreak{}One\allowbreak{}Minimizing\allowbreak{}Source\allowbreak{}Disk\allowbreak{}Bound}
+\par\noindent\textbf{Upper bound.} Bounds the action at the chosen frequency.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}Actual\allowbreak{}Spectral\allowbreak{}Action\allowbreak{}Is\allowbreak{}Below\allowbreak{}One\allowbreak{}Sixth\allowbreak{}Of\allowbreak{}Its\allowbreak{}Frequency}
+\par\noindent\textbf{Both cuts.} Uses the same margin for the two errors.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}One\allowbreak{}Quantitative\allowbreak{}Margin\allowbreak{}Kills\allowbreak{}Both\allowbreak{}Actual\allowbreak{}Cut\allowbreak{}Charges}
+\par\noindent\textbf{Two integrals.} Identifies the surface and ambient readings.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}The\allowbreak{}Same\allowbreak{}Core\allowbreak{}Line\allowbreak{}Computes\allowbreak{}Both\allowbreak{}Physical\allowbreak{}Fluxes}
+\par\noindent\textbf{Physical graph.} Provides the index and the open cut obstruction used at the disk.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Replayed\allowbreak{}Section\allowbreak{}Disk\allowbreak{}Gate}
+\par\noindent\textbf{Concentration.} Excludes a curvature atom in a compact region.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}Completed\allowbreak{}Curvatures\allowbreak{}Exclude\allowbreak{}Concentration\allowbreak{}On\allowbreak{}Every\allowbreak{}Compact\allowbreak{}Body}
+\par\noindent\textbf{Escape.} Extracts the comparisons at a common height.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}Physical\allowbreak{}Escape\allowbreak{}Forces\allowbreak{}Two\allowbreak{}Actual\allowbreak{}Flat\allowbreak{}Comparisons\allowbreak{}Separated\allowbreak{}After\allowbreak{}Subtraction}
+\par\noindent\textbf{Limit.} Returns representatives to the closed solution set.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}Every\allowbreak{}Chosen\allowbreak{}Zero\allowbreak{}Trace\allowbreak{}Sequence\allowbreak{}Has\allowbreak{}ALimit\allowbreak{}In\allowbreak{}The\allowbreak{}Same\allowbreak{}Closed\allowbreak{}Saturated\allowbreak{}Trace}
+\par\noindent\textbf{Real equation.} Connects a kernel element to that obstruction.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}The\allowbreak{}Trace\allowbreak{}Kernel\allowbreak{}Reads\allowbreak{}AUnit\allowbreak{}Open\allowbreak{}End\allowbreak{}Cut}
+\par\noindent\textbf{Reducibles.} Identifies the sign, curvature and actual gauge.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}Every\allowbreak{}Reducible\allowbreak{}High\allowbreak{}Zero\allowbreak{}Returns\allowbreak{}To\allowbreak{}The\allowbreak{}Same\allowbreak{}Actual\allowbreak{}Orbit}
+\par\noindent\textbf{Topology.} Transfers compactness to the chosen higher realization.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}The\allowbreak{}Actual\allowbreak{}Weight\allowbreak{}And\allowbreak{}The\allowbreak{}Same\allowbreak{}High\allowbreak{}Zero\allowbreak{}Set\allowbreak{}Have\allowbreak{}Compact\allowbreak{}Quotient}
+\par\noindent\textbf{Local change.} Eliminates the auxiliary real coordinate.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}The\allowbreak{}Same\allowbreak{}Perturbed\allowbreak{}Plane\allowbreak{}Lies\allowbreak{}In\allowbreak{}The\allowbreak{}Zero\allowbreak{}Time\allowbreak{}Slice}
+\par\noindent\textbf{Regularization.} Gives compactness for the selected parameter sequence.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}The\allowbreak{}Fredholm\allowbreak{}Coordinates\allowbreak{}Compactify\allowbreak{}Only\allowbreak{}The\allowbreak{}Chosen\allowbreak{}Perturbation\allowbreak{}Sequence}
+\par\noindent\textbf{Boundary.} Assembles the ordinary intervals and the protected ray.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}One\allowbreak{}Protected\allowbreak{}Ray\allowbreak{}Contradicts\allowbreak{}The\allowbreak{}Same\allowbreak{}Affine\allowbreak{}Surgery}
+\par\noindent\textbf{Order four.} Combines the estimates at one sufficiently small rate.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}One\allowbreak{}Index\allowbreak{}Threshold\allowbreak{}Rules\allowbreak{}Out\allowbreak{}That\allowbreak{}Order\allowbreak{}Four\allowbreak{}Branch}
+\par\noindent\textbf{Application.} Uses the index calculation on the selected disk.\par\nobreak\noindent
+{\hspace*{1em}\footnotesize\ttfamily Original\allowbreak{}The\allowbreak{}Actual\allowbreak{}Axis\allowbreak{}Gauge\allowbreak{}Completes\allowbreak{}Both\allowbreak{}Ends\allowbreak{}Independent}
+\par\endgroup
+
+\subsection{Scope of the check}
+The build uses Lean \texttt{4.35.0-rc3} and the dependency
+revisions in \path{lake-manifest.json}. Some earlier proofs
+for the index argument are represented as Lean expressions
+for the declarations and their values. The source reconstructs
+those terms for kernel checking. These sections are best read
+through the interfaces just described. The entry file checks
+the full statement, the direct uses of the three inputs and
+the disk step in the proof values, and the recursive axiom set
+of the final theorem. That set consists of \path{propext},
+\path{Classical.choice} and \path{Quot.sound}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BHKK}
+H.~U.~Boden, C.~M.~Herald, P.~A.~Kirk, and E.~P.~Klassen,
+\emph{Gauge theoretic invariants of Dehn surgeries on knots},
+Geom. Topol. \textbf{5} (2001), 143--226.
+\url{https://arxiv.org/abs/math/9908020}.
+
+\bibitem{DS}
+A.~Daemi and C.~Scaduto,
+\emph{Chern--Simons functional, singular instantons, and the
+four-dimensional clasp number},
+J. Eur. Math. Soc. \textbf{26} (2024), 2127--2190.
+\url{https://arxiv.org/abs/2007.13160}.
+
+\bibitem{FP}
+P.~Feller and J.~Park,
+\emph{A note on the four-dimensional clasp number of knots},
+Math. Proc. Cambridge Philos. Soc. \textbf{173} (2022), 213--226.
+\url{https://arxiv.org/abs/2009.01815}.
+
+\bibitem{Imori}
+H.~Imori,
+\emph{Instanton knot invariants with rational holonomy parameters
+and an application for torus knot groups},
+Algebr. Geom. Topol. \textbf{24} (2024), 5045--5122.
+\url{https://arxiv.org/abs/2108.13998}.
+
+\bibitem{Ito}
+T.~Ito, \emph{Genus non-increasing totally positive unknotting number},
+arXiv:2406.14918.
+\url{https://arxiv.org/abs/2406.14918}.
+
+\bibitem{KM93}
+P.~B.~Kronheimer and T.~S.~Mrowka,
+\emph{Gauge theory for embedded surfaces. I},
+Topology \textbf{32} (1993), 773--826.
+\url{https://people.math.harvard.edu/~kronheim/thom1.pdf}.
+
+\bibitem{KM11}
+P.~B.~Kronheimer and T.~S.~Mrowka,
+\emph{Knot homology groups from instantons},
+J. Topol. \textbf{4} (2011), 835--918.
+\url{https://arxiv.org/abs/0806.1053}.
+
+\bibitem{MPV}
+M.~L.~Macasieb, K.~L.~Petersen, and R.~M.~van Luijk,
+\emph{On character varieties of two-bridge knot groups},
+Proc. Lond. Math. Soc. (3) \textbf{103} (2011), 473--507.
+\url{https://arxiv.org/abs/0902.2195}.
+
+\bibitem{Powell}
+M.~Powell, \emph{The four genus of a link, Levine--Tristram signatures
+and satellites}, arXiv:1605.06833v3.
+\url{https://arxiv.org/abs/1605.06833}.
+
+\bibitem{Tran}
+A.~T.~Tran, \emph{Left orderable surgeries of double twist knots},
+J. Math. Soc. Japan \textbf{73} (2021), 753--765.
+\url{https://arxiv.org/abs/1911.03798v6}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1729 @@
+--- original_source/ClassificationOfSurfaces/CanonicalCoordinates.lean
++++ workspace/ClassificationOfSurfaces/CanonicalCoordinates.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.CanonicalPairings
+ import ClassificationOfSurfaces.RepresentativeCarrier
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Carrier coordinates for canonical normal-form words
+--- original_source/ClassificationOfSurfaces/CanonicalGeneratorMaps.lean
++++ workspace/ClassificationOfSurfaces/CanonicalGeneratorMaps.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.CanonicalCoordinates
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Generator maps for the canonical Eval representatives
+--- original_source/ClassificationOfSurfaces/CanonicalPairings.lean
++++ workspace/ClassificationOfSurfaces/CanonicalPairings.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.CanonicalWords
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Pairings in canonical normal-form words
+--- original_source/ClassificationOfSurfaces/CanonicalWords.lean
++++ workspace/ClassificationOfSurfaces/CanonicalWords.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.CellComplexQuotient
+ import ClassificationOfSurfaces.Representatives
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Canonical normal-form boundary words
+--- original_source/ClassificationOfSurfaces/CellComplex.lean
++++ workspace/ClassificationOfSurfaces/CellComplex.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.Triangulation
+ import Mathlib.Data.Fintype.Sigma
+ import Mathlib.Data.List.Rotate
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite surface cell complexes
+--- original_source/ClassificationOfSurfaces/CellComplexQuotient.lean
++++ workspace/ClassificationOfSurfaces/CellComplexQuotient.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.CellComplex
+ import ClassificationOfSurfaces.PolygonalQuotient
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal realization of surface cell-complex data
+--- original_source/ClassificationOfSurfaces/DiskSquare.lean
++++ workspace/ClassificationOfSurfaces/DiskSquare.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.RepresentativeCarrier
+ import ClassificationOfSurfaces.WeightedCircle
+ import Mathlib.Analysis.Convex.GaugeRescale
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # A square model for polygon cells
+--- original_source/ClassificationOfSurfaces/EvalStatement.lean
++++ workspace/ClassificationOfSurfaces/EvalStatement.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.NormalForm
+ import ClassificationOfSurfaces.GeometricTriangulationRealization
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Lean Eval target theorem
+--- original_source/ClassificationOfSurfaces/FiniteCyclicCancellation.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicCancellation.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicDerivedRewrites
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Cancellation chains for finite cyclic presentations
+@@ -651,8 +653,8 @@
+                   (target X W).boundary
+                       (baseFaceEquiv X W k.succ) =
+                     W.get kW := by
+-                simp [target, baseFaceEquiv,
+-                  FiniteCyclicPresentation.boundary, kW]
++                change (X :: W).get kW.succ = W.get kW
++                rfl
+               rw [hsourceBoundary, htargetBoundary]
+               change
+                 (P2.retainWord (P2.retainWord (W.get kW))).IsRotated
+--- original_source/ClassificationOfSurfaces/FiniteCyclicCanonical.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicCanonical.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.CanonicalWords
+ import ClassificationOfSurfaces.FiniteCyclicPresentation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Canonical finite cyclic presentations
+--- original_source/ClassificationOfSurfaces/FiniteCyclicCanonicalRealization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicCanonicalRealization.lean
+@@ -7,6 +7,8 @@
+ import ClassificationOfSurfaces.FiniteCyclicCanonical
+ import ClassificationOfSurfaces.FiniteCyclicSignedRealization
+ import ClassificationOfSurfaces.SphereQuotientHomeomorph
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Realization of canonical finite-cyclic presentations
+--- original_source/ClassificationOfSurfaces/FiniteCyclicCrosscap.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicCrosscap.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicDyck
+ import ClassificationOfSurfaces.FiniteCyclicUnorientedRealization
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The Gallier--Xu cross-cap rewrite
+--- original_source/ClassificationOfSurfaces/FiniteCyclicDerivedRewrites.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicDerivedRewrites.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicNormalization
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Derived Gallier--Xu word rewrites
+--- original_source/ClassificationOfSurfaces/FiniteCyclicDyck.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicDyck.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicMoveRealization
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The Gallier--Xu Dyck rewrite
+--- original_source/ClassificationOfSurfaces/FiniteCyclicFaceMerge.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicFaceMerge.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicCancellation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Exact two-face merging for finite cyclic presentations
+@@ -445,8 +447,7 @@
+     (source U V W).boundary (selectedFace U V W) =
+       P2.retainWord U ++ [.pos (P1.freshEdge n)] := by
+   simp [source, selectedFace, targetCut, P2.selectedBoundary,
+-    P2.selectedOrientedBoundary, P2.freshEdge, target]
+-  rfl
++    P2.selectedOrientedBoundary, P2.freshEdge, target] <;> rfl
+ 
+ @[simp]
+ theorem source_boundary_right {n : ℕ}
+@@ -455,8 +456,7 @@
+     (source U V W).boundary (rightFace U V W) =
+       [.neg (P1.freshEdge n)] ++ P2.retainWord V := by
+   simp [source, rightFace, targetCut, P2.rightBoundary,
+-    P2.rightOrientedBoundary, P2.freshEdge, target]
+-  rfl
++    P2.rightOrientedBoundary, P2.freshEdge, target] <;> rfl
+ 
+ @[simp]
+ theorem target_boundary_untouched {n : ℕ}
+--- original_source/ClassificationOfSurfaces/FiniteCyclicMoveRealization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicMoveRealization.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicP1Realization
+ import ClassificationOfSurfaces.FiniteCyclicP2Realization
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Realization invariance for finite cyclic move closures
+--- original_source/ClassificationOfSurfaces/FiniteCyclicMoves.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicMoves.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.FiniteCyclicP1
+ import ClassificationOfSurfaces.FiniteCyclicP2
+ import ClassificationOfSurfaces.FiniteCyclicSignedRealization
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite cyclic move closures
+--- original_source/ClassificationOfSurfaces/FiniteCyclicNormalization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicNormalization.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicCrosscap
+ import ClassificationOfSurfaces.FiniteCyclicP2DegenerateRealization
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Stable closure for Gallier--Xu normalization chains
+--- original_source/ClassificationOfSurfaces/FiniteCyclicNormalizationResult.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicNormalizationResult.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicCanonical
+ import ClassificationOfSurfaces.FiniteCyclicFaceMerge
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Canonical output of finite-cyclic normalization
+--- original_source/ClassificationOfSurfaces/FiniteCyclicP1.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicP1.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicPresentation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Gallier--Xu P1 edge subdivision
+@@ -400,8 +402,7 @@
+     (f : P.Face) :
+     (expand P a).boundary (faceEquiv P a f) =
+       expandWord a (P.boundary f) := by
+-  simp [boundary, List.get_eq_getElem, expand, faceEquiv]
+-  rfl
++  simp [boundary, List.get_eq_getElem, expand, faceEquiv] <;> rfl
+ 
+ /-- P1 copies every retained edge's facewise multiplicity. -/
+ theorem faceEdgeMultiplicity_expand_castSucc
+--- original_source/ClassificationOfSurfaces/FiniteCyclicP1Realization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicP1Realization.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicMoves
+ import ClassificationOfSurfaces.WeightedCircle
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal realization of Gallier--Xu P1
+--- original_source/ClassificationOfSurfaces/FiniteCyclicP2.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicP2.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicP1
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Gallier--Xu P2 face subdivision
+--- original_source/ClassificationOfSurfaces/FiniteCyclicP2DegenerateRealization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicP2DegenerateRealization.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicP2Realization
+ import ClassificationOfSurfaces.P2DegenerateDisk
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal realization of one-sided-degenerate Gallier--Xu P2
+--- original_source/ClassificationOfSurfaces/FiniteCyclicP2Realization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicP2Realization.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.DiskSquare
+ import ClassificationOfSurfaces.FiniteCyclicMoves
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal realization of Gallier--Xu P2
+--- original_source/ClassificationOfSurfaces/FiniteCyclicPresentation.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicPresentation.lean
+@@ -7,6 +7,8 @@
+ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+ import Mathlib.Data.Bool.Basic
+ import Mathlib.Data.List.Count
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite cyclic surface presentations
+--- original_source/ClassificationOfSurfaces/FiniteCyclicRealization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicRealization.lean
+@@ -7,6 +7,8 @@
+ import ClassificationOfSurfaces.PolygonalQuotient
+ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+ import Mathlib.Data.Fintype.Fin
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal realization of finite cyclic presentations
+--- original_source/ClassificationOfSurfaces/FiniteCyclicReduction.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicReduction.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicNormalizationResult
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Combinatorial selections for finite-cyclic reduction
+@@ -766,8 +768,7 @@
+   rw [show
+     (mergeFaceEquiv left right hfg g).val =
+       (lastFace P f).val by
+-    simp [mergeFaceEquiv]
+-    rfl]
++    simp [mergeFaceEquiv] <;> rfl]
+   change P.faces.length - 1 =
+     (mergeMiddleWords P e f g hfg).length + 1
+   rw [mergeMiddleWords_length]
+--- original_source/ClassificationOfSurfaces/FiniteCyclicSignedRealization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicSignedRealization.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicRealization
+ import Mathlib.Topology.Homeomorph.Lemmas
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal realization under signed presentation isomorphism
+--- original_source/ClassificationOfSurfaces/FiniteCyclicSphereRealization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicSphereRealization.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.FiniteCyclicCanonical
+ import ClassificationOfSurfaces.FiniteCyclicRealization
+ import ClassificationOfSurfaces.SphereQuotientHomeomorph
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The canonical finite-cyclic sphere realization
+--- original_source/ClassificationOfSurfaces/FiniteCyclicTerminalNormalization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicTerminalNormalization.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicWordReduction
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Terminal finite-cyclic word normalization
+--- original_source/ClassificationOfSurfaces/FiniteCyclicTriangulation.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicTriangulation.lean
+@@ -7,6 +7,8 @@
+ import ClassificationOfSurfaces.Triangulation
+ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+ import Mathlib.Data.Fintype.Fin
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite cyclic presentations of triangulations
+--- original_source/ClassificationOfSurfaces/FiniteCyclicUnorientedRealization.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicUnorientedRealization.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicSignedRealization
+ import Mathlib.Data.Fin.Rev
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal realization under independently reoriented faces
+--- original_source/ClassificationOfSurfaces/FiniteCyclicWordReduction.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicWordReduction.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicWordReductionCore
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Marked finite cyclic word reduction
+--- original_source/ClassificationOfSurfaces/FiniteCyclicWordReductionCore.lean
++++ workspace/ClassificationOfSurfaces/FiniteCyclicWordReductionCore.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.FiniteCyclicCancellation
+ import ClassificationOfSurfaces.FiniteCyclicReduction
+ import ClassificationOfSurfaces.FiniteCyclicNormalizationResult
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Recursive reduction of finite cyclic one-face words
+@@ -4363,9 +4365,9 @@
+           P1.freshEdge n := by
+       simp [Cancellation.moveToLast,
+         P1.freshEdge]
+-    rw [Dyck.oneFace_boundary,
++    erw [Dyck.oneFace_boundary,
+       P1.expand_boundary, Dyck.oneFace_boundary]
+-    rw [EdgeRelabeling.map_mapDart_ofEquiv]
++    erw [EdgeRelabeling.map_mapDart_ofEquiv]
+     simp only [sourceWord, targetWord,
+       List.map_append, List.map_cons,
+       List.map_nil, P1.expandWord_cons,
+--- original_source/ClassificationOfSurfaces/GeometricTriangulationRealization.lean
++++ workspace/ClassificationOfSurfaces/GeometricTriangulationRealization.lean
+@@ -7,6 +7,8 @@
+ import ClassificationOfSurfaces.FiniteCyclicTriangulation
+ import ClassificationOfSurfaces.StrongVertexStar
+ import ClassificationOfSurfaces.TriangleCell
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Faithful polygonal realization of a geometric triangulation
+--- original_source/ClassificationOfSurfaces/Moise/AdaptiveControlledApproximation.lean
++++ workspace/ClassificationOfSurfaces/Moise/AdaptiveControlledApproximation.lean
+@@ -7,6 +7,8 @@
+ import ClassificationOfSurfaces.Moise.HalfPlanePolygon
+ import ClassificationOfSurfaces.Moise.LocallyFiniteControlledApproximation
+ import ClassificationOfSurfaces.Moise.FacewiseComparison
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Adaptive meshes for strongly-positive metric controls
+--- original_source/ClassificationOfSurfaces/Moise/AdaptiveFanAffine.lean
++++ workspace/ClassificationOfSurfaces/Moise/AdaptiveFanAffine.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.Moise.AdaptiveTriangulation
+ import ClassificationOfSurfaces.Moise.IntrinsicFaceModel
+ import ClassificationOfSurfaces.Moise.LocallyFiniteFaceModel
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Affine standard-coordinate formulas for adaptive fan faces
+--- original_source/ClassificationOfSurfaces/Moise/AdaptiveFanComplex.lean
++++ workspace/ClassificationOfSurfaces/Moise/AdaptiveFanComplex.lean
+@@ -4,6 +4,9 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.AdaptiveTileComplex
++
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 0
+ 
+ /-!
+ # Conforming fan maps on adaptive midpoint tiles
+--- original_source/ClassificationOfSurfaces/Moise/AdaptiveOpenComplex.lean
++++ workspace/ClassificationOfSurfaces/Moise/AdaptiveOpenComplex.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.OpenMidpointComplex
+ import ClassificationOfSurfaces.Moise.LocallyFiniteTriangulation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Adaptive midpoint tiles in an open polyhedron
+--- original_source/ClassificationOfSurfaces/Moise/AdaptiveOpenCover.lean
++++ workspace/ClassificationOfSurfaces/Moise/AdaptiveOpenCover.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.AdaptiveTriangulation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Adaptive triangulations subordinate to an open cover
+--- original_source/ClassificationOfSurfaces/Moise/AdaptiveTileComplex.lean
++++ workspace/ClassificationOfSurfaces/Moise/AdaptiveTileComplex.lean
+@@ -7,6 +7,8 @@
+ import ClassificationOfSurfaces.Moise.IntrinsicFaceModel
+ import ClassificationOfSurfaces.Moise.GraphRefinement
+ import ClassificationOfSurfaces.Moise.ConeExtension
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite conforming meshes on adaptive open-complex tiles
+--- original_source/ClassificationOfSurfaces/Moise/AdaptiveTriangulation.lean
++++ workspace/ClassificationOfSurfaces/Moise/AdaptiveTriangulation.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.AdaptiveFanComplex
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The locally finite adaptive fan triangulation
+--- original_source/ClassificationOfSurfaces/Moise/AmbientHomeomorph.lean
++++ workspace/ClassificationOfSurfaces/Moise/AmbientHomeomorph.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.PlaneComplex
+ import Mathlib.Topology.Piecewise
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Extending a homeomorphism of a closed planar patch
+--- original_source/ClassificationOfSurfaces/Moise/Anchors.lean
++++ workspace/ClassificationOfSurfaces/Moise/Anchors.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.Moise.PolygonalJordan
+ import Mathlib.Analysis.Convex.Combination
+ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Positive anchors for the Moise plane structures
+@@ -284,19 +286,19 @@
+       change x ∈ segment ℝ (standardTriangleVertex 0)
+         (standardTriangleVertex ((0 : ZMod 3) + (1 : ZMod 3))) at hi
+       rw [show (0 : ZMod 3) + (1 : ZMod 3) = 1 by decide] at hi
+-      convert hi using 1; rfl
++      convert hi using 1 <;> rfl
+     · refine ⟨0, ?_⟩
+       rw [hface0]
+       change x ∈ segment ℝ (standardTriangleVertex 1)
+         (standardTriangleVertex ((1 : ZMod 3) + (1 : ZMod 3))) at hi
+       rw [show (1 : ZMod 3) + (1 : ZMod 3) = 2 by decide] at hi
+-      convert hi using 1; rfl
++      convert hi using 1 <;> rfl
+     · refine ⟨1, ?_⟩
+       rw [hface1, segment_symm]
+       change x ∈ segment ℝ (standardTriangleVertex 2)
+         (standardTriangleVertex ((2 : ZMod 3) + (1 : ZMod 3))) at hi
+       rw [show (2 : ZMod 3) + (1 : ZMod 3) = 0 by decide] at hi
+-      convert hi using 1; rfl
++      convert hi using 1 <;> rfl
+   · rintro ⟨i, hi⟩
+     have hcases : ∀ j : Fin 3, j = 0 ∨ j = 1 ∨ j = 2 := by decide
+     rcases hcases i with rfl | rfl | rfl
+@@ -305,7 +307,7 @@
+       change x ∈ segment ℝ (standardTriangleVertex 1)
+         (standardTriangleVertex ((1 : ZMod 3) + (1 : ZMod 3)))
+       rw [show (1 : ZMod 3) + (1 : ZMod 3) = 2 by decide]
+-      convert hi using 1; rfl
++      convert hi using 1 <;> rfl
+     · rw [hface1] at hi
+       refine ⟨2, ?_⟩
+       change x ∈ segment ℝ (standardTriangleVertex 2)
+@@ -317,7 +319,7 @@
+       change x ∈ segment ℝ (standardTriangleVertex 0)
+         (standardTriangleVertex ((0 : ZMod 3) + (1 : ZMod 3)))
+       rw [show (0 : ZMod 3) + (1 : ZMod 3) = 1 by decide]
+-      convert hi using 1; rfl
++      convert hi using 1 <;> rfl
+ 
+ /-- **Positive anchor** for `PlaneComplex`: the closed standard triangle as a simplicial
+ complex, with the seven nonempty subsets of its three vertices as faces. -/
+--- original_source/ClassificationOfSurfaces/Moise/BoundaryInvariant.lean
++++ workspace/ClassificationOfSurfaces/Moise/BoundaryInvariant.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.Brouwer
+ import ClassificationOfSurfaces.Surface
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Boundary invariance for C0 surface charts
+--- original_source/ClassificationOfSurfaces/Moise/BrokenLine.lean
++++ workspace/ClassificationOfSurfaces/Moise/BrokenLine.lean
+@@ -7,6 +7,8 @@
+ import Mathlib.Topology.Connected.Clopen
+ import Mathlib.Topology.MetricSpace.Thickening
+ import ClassificationOfSurfaces.Moise.PlaneComplex
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Broken-line connectivity of open connected sets in the plane
+--- original_source/ClassificationOfSurfaces/Moise/Brouwer.lean
++++ workspace/ClassificationOfSurfaces/Moise/Brouwer.lean
+@@ -14,6 +14,8 @@
+ import Mathlib.Tactic.NormNum
+ import Mathlib.Tactic.Positivity
+ import Mathlib.Tactic.Ring
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Brouwer's fixed-point theorem for the plane disk
+--- original_source/ClassificationOfSurfaces/Moise/ChartExtraction.lean
++++ workspace/ClassificationOfSurfaces/Moise/ChartExtraction.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.PlaneComplex
+ import ClassificationOfSurfaces.Moise.BoundaryInvariant
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Extraction of Moise charts from the mathlib atlas
+--- original_source/ClassificationOfSurfaces/Moise/ChartInduction.lean
++++ workspace/ClassificationOfSurfaces/Moise/ChartInduction.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.ChartInductionCore
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The Radó crossing weld and chart induction
+@@ -1567,8 +1569,7 @@
+         M.mixedFaceUsedEmbedding f ⟨v.1, hvf⟩ ∈ M.mixedUsedFaceVertices f :=
+       mem_map_univ (M.mixedFaceUsedEmbedding f) ⟨v.1, hvf⟩
+     refine ⟨f, ?_⟩
+-    convert hvMem using 1
+-    exact Subtype.ext rfl
++    convert hvMem using 1 <;> exact Subtype.ext rfl
+   faceMap := M.mixedUsedFaceMap
+   faceMap_continuous := C.continuous_mixedUsedFaceMap
+   faceMap_eq_iff := C.mixedUsedFaceMap_eq_iff
+@@ -3109,7 +3110,7 @@
+                   ChartKind.halfDisk.modelRegion) : Plane) =
+                 (c.chart ⟨z, hz⟩ : Plane) := by
+             exact congrArg Subtype.val
+-              (Equiv.setCongr_apply hmodel (c.chart ⟨z, hz⟩))
++              (Set.equivOfEq_apply hmodel (c.chart ⟨z, hz⟩))
+           change
+             z ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
+               (((Homeomorph.setCongr hmodel)
+--- original_source/ClassificationOfSurfaces/Moise/ChartInductionCore.lean
++++ workspace/ClassificationOfSurfaces/Moise/ChartInductionCore.lean
+@@ -19,6 +19,8 @@
+ import ClassificationOfSurfaces.Moise.FrontierGlue
+ import ClassificationOfSurfaces.Moise.PolygonalFamilyPolyhedron
+ import ClassificationOfSurfaces.Moise.RelativeSynchronizedArrangement
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The Radó chart induction
+--- original_source/ClassificationOfSurfaces/Moise/ChartPatch.lean
++++ workspace/ClassificationOfSurfaces/Moise/ChartPatch.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.ChartExtraction
+ import ClassificationOfSurfaces.Moise.ElementaryMove
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # A fixed polygonal patch inside the Rado chart models
+--- original_source/ClassificationOfSurfaces/Moise/CommonSubdivision.lean
++++ workspace/ClassificationOfSurfaces/Moise/CommonSubdivision.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.FreeTriangle
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Common subdivisions of finite plane triangle meshes
+--- original_source/ClassificationOfSurfaces/Moise/ConeExtension.lean
++++ workspace/ClassificationOfSurfaces/Moise/ConeExtension.lean
+@@ -11,6 +11,8 @@
+ import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+ import Mathlib.LinearAlgebra.Basis.Basic
+ import Mathlib.Topology.Separation.Connected
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Coning a subdivided triangle boundary
+@@ -993,7 +995,8 @@
+     simp only [PlaneComplex.baryEval, PlaneComplex.reposition, w, ite_smul,
+       one_smul, zero_smul]
+     exact @Fintype.sum_ite_eq' K.Vertex Plane _
+-      (K.reposition position' hinj haff hface).vertexFintype (Classical.decEq K.Vertex)
++      (K.reposition position' hinj haff hface).vertexFintype
++      (K.reposition position' hinj haff hface).vertexDecidableEq
+       v position'
+   rw [← hsource, K.repositionMap_apply_realization position' hinj haff hface x,
+     htarget]
+--- original_source/ClassificationOfSurfaces/Moise/DualConnectivity.lean
++++ workspace/ClassificationOfSurfaces/Moise/DualConnectivity.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.ChartInduction
+ import ClassificationOfSurfaces.Moise.PuncturedSurface
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Dual connectivity of completed surface triangulations
+--- original_source/ClassificationOfSurfaces/Moise/ElementaryMove.lean
++++ workspace/ClassificationOfSurfaces/Moise/ElementaryMove.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.AmbientHomeomorph
+ import ClassificationOfSurfaces.Moise.LineSubdivision
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The elementary supported move in polygonal Schoenflies
+--- original_source/ClassificationOfSurfaces/Moise/EmbeddedComplexValence.lean
++++ workspace/ClassificationOfSurfaces/Moise/EmbeddedComplexValence.lean
+@@ -7,6 +7,8 @@
+ import ClassificationOfSurfaces.Moise.LocallyFiniteTriangulation
+ import ClassificationOfSurfaces.Surface
+ import ClassificationOfSurfaces.Topology.InvarianceOfDomain
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Edge valence of a triangle complex embedded in a surface
+--- original_source/ClassificationOfSurfaces/Moise/FacewiseComparison.lean
++++ workspace/ClassificationOfSurfaces/Moise/FacewiseComparison.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.LocallyFiniteControlledApproximation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The per-face comparison map for locally finite side preservation
+--- original_source/ClassificationOfSurfaces/Moise/FineSubdivision.lean
++++ workspace/ClassificationOfSurfaces/Moise/FineSubdivision.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.ConeExtension
+ import ClassificationOfSurfaces.Moise.CommonSubdivision
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Fine subdivisions of finite plane complexes
+--- original_source/ClassificationOfSurfaces/Moise/FinitePLHomeomorph.lean
++++ workspace/ClassificationOfSurfaces/Moise/FinitePLHomeomorph.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.CommonSubdivision
+ import ClassificationOfSurfaces.Moise.ConeExtension
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite PL homeomorphisms on compact plane polyhedra
+--- original_source/ClassificationOfSurfaces/Moise/FreeTriangle.lean
++++ workspace/ClassificationOfSurfaces/Moise/FreeTriangle.lean
+@@ -8,6 +8,8 @@
+ import Mathlib.Analysis.Normed.Module.Connected
+ import Mathlib.LinearAlgebra.Dimension.Finrank
+ import Mathlib.Order.Interval.Set.Infinite
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Free triangles in finite planar meshes
+--- original_source/ClassificationOfSurfaces/Moise/FreeTriangleMove.lean
++++ workspace/ClassificationOfSurfaces/Moise/FreeTriangleMove.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.FreeTriangle
+ import ClassificationOfSurfaces.Moise.ThinKiteMove
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The supported move at a free triangle
+--- original_source/ClassificationOfSurfaces/Moise/FrontierGlue.lean
++++ workspace/ClassificationOfSurfaces/Moise/FrontierGlue.lean
+@@ -5,6 +5,8 @@
+ -/
+ import Mathlib.Topology.MetricSpace.HausdorffDistance
+ import Mathlib.Topology.Order.Compact
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Gluing a vanishing approximation across an open frontier
+--- original_source/ClassificationOfSurfaces/Moise/GraphPolygonalization.lean
++++ workspace/ClassificationOfSurfaces/Moise/GraphPolygonalization.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.GraphRefinement
+ import ClassificationOfSurfaces.Moise.PolygonalArcModel
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Simultaneous polygonalization of finite embedded plane graphs
+--- original_source/ClassificationOfSurfaces/Moise/GraphRefinement.lean
++++ workspace/ClassificationOfSurfaces/Moise/GraphRefinement.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.GraphSubdivision
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite marked refinements of plane graphs
+--- original_source/ClassificationOfSurfaces/Moise/GraphSubdivision.lean
++++ workspace/ClassificationOfSurfaces/Moise/GraphSubdivision.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.PolygonalArc
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite line-arrangement subdivisions of plane graphs
+--- original_source/ClassificationOfSurfaces/Moise/HalfPlanePolygon.lean
++++ workspace/ClassificationOfSurfaces/Moise/HalfPlanePolygon.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.ChartExtraction
+ import ClassificationOfSurfaces.Moise.PLApproximation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal disks in a half-plane
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicCellwiseExtension.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicCellwiseExtension.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.Moise.IntrinsicFaceFilling
+ import ClassificationOfSurfaces.Moise.IntrinsicMidpointSubdivision
+ import ClassificationOfSurfaces.Moise.PolygonalFamilyPolyhedron
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Cellwise assembly of intrinsic PL face fillings
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicComplex.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicComplex.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.PlaneComplex
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Intrinsic finite PL complexes
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicFaceBoundary.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicFaceBoundary.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.IntrinsicGraphPL
+ import ClassificationOfSurfaces.Moise.PlaneCycle
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal boundaries of intrinsic two-simplexes
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicFaceExtension.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicFaceExtension.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.IntrinsicFaceBoundary
+ import ClassificationOfSurfaces.Moise.IntrinsicFaceModel
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Relative polygonal boundary maps for intrinsic faces
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicFaceFilling.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicFaceFilling.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.IntrinsicFaceExtension
+ import ClassificationOfSurfaces.Moise.PLApproximation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # PL fillings of intrinsic polygonal face boundaries
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicFaceModel.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicFaceModel.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.IntrinsicSubdivision
+ import ClassificationOfSurfaces.Moise.Anchors
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Standard plane models for intrinsic faces
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicFineSubdivision.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicFineSubdivision.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.IntrinsicMidpointSubdivision
+ import ClassificationOfSurfaces.Moise.FrontierGlue
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Fine subdivisions of intrinsic two-complexes
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicGraphApproximation.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicGraphApproximation.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.IntrinsicComplex
+ import ClassificationOfSurfaces.Moise.GraphPolygonalization
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal approximation of intrinsic finite graphs
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicGraphPL.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicGraphPL.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.IntrinsicGraphApproximation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite PL models for intrinsic graph replacements
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicMarkedFan.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicMarkedFan.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.Moise.AdaptiveOpenComplex
+ import ClassificationOfSurfaces.Moise.IntrinsicFaceModel
+ import ClassificationOfSurfaces.Moise.IntrinsicGraphApproximation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite marked-edge fans on intrinsic two-complexes
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicMidpointSubdivision.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicMidpointSubdivision.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.IntrinsicComplex
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Midpoint subdivision of an intrinsic two-complex
+--- original_source/ClassificationOfSurfaces/Moise/IntrinsicSubdivision.lean
++++ workspace/ClassificationOfSurfaces/Moise/IntrinsicSubdivision.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.CommonSubdivision
+ import ClassificationOfSurfaces.Moise.IntrinsicComplex
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Plane subdivisions as intrinsic subdivisions
+--- original_source/ClassificationOfSurfaces/Moise/LineSubdivision.lean
++++ workspace/ClassificationOfSurfaces/Moise/LineSubdivision.lean
+@@ -8,6 +8,8 @@
+ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+ import Mathlib.LinearAlgebra.AffineSpace.Combination
+ import Mathlib.Order.Fin.Finset
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Subdividing finite plane complexes by affine lines
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFiniteCellwiseExtension.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFiniteCellwiseExtension.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.LocallyFiniteFaceFilling
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Cellwise assembly for locally finite PL face fillings
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFiniteControlledApproximation.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFiniteControlledApproximation.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.HalfPlanePolygon
+ import ClassificationOfSurfaces.Moise.LocallyFiniteSidePreservation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Controlled locally finite PL replacement
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFiniteFaceBoundary.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFiniteFaceBoundary.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.LocallyFiniteGraphPL
+ import ClassificationOfSurfaces.Moise.PlaneCycle
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal boundaries of locally finite two-simplexes
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFiniteFaceExtension.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFiniteFaceExtension.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.Moise.LocallyFiniteFaceModel
+ import ClassificationOfSurfaces.Moise.IntrinsicFaceExtension
+ import ClassificationOfSurfaces.Moise.PLApproximation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Coherent polygonal boundary maps for locally finite faces
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFiniteFaceFilling.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFiniteFaceFilling.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.LocallyFiniteFaceExtension
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # PL fillings of locally finite polygonal face boundaries
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFiniteFaceModel.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFiniteFaceModel.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.LocallyFiniteFaceBoundary
+ import ClassificationOfSurfaces.Moise.IntrinsicFaceModel
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Standard plane models for locally finite faces
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFiniteGraphApproximation.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFiniteGraphApproximation.lean
+@@ -8,6 +8,8 @@
+ import ClassificationOfSurfaces.Moise.FrontierGlue
+ import ClassificationOfSurfaces.Moise.PolygonalArc
+ import ClassificationOfSurfaces.Moise.GraphPolygonalization
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Locally finite graph approximation controls
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFiniteGraphPL.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFiniteGraphPL.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.LocallyFiniteGraphApproximation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite PL models for locally finite graph replacements
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFinitePLApproximation.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFinitePLApproximation.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.LocallyFiniteCellwiseExtension
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Quantitative locally finite PL approximation
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFiniteSidePreservation.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFiniteSidePreservation.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.LocallyFinitePLApproximation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Side preservation for locally finite face fillings
+--- original_source/ClassificationOfSurfaces/Moise/LocallyFiniteTriangulation.lean
++++ workspace/ClassificationOfSurfaces/Moise/LocallyFiniteTriangulation.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.IntrinsicComplex
+ import Mathlib.Topology.Compactness.LocallyFinite
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Locally finite triangle complexes
+--- original_source/ClassificationOfSurfaces/Moise/NoRetraction.lean
++++ workspace/ClassificationOfSurfaces/Moise/NoRetraction.lean
+@@ -10,6 +10,8 @@
+ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+ import Mathlib.Topology.Algebra.Module.LocallyConvex
+ import Mathlib.Topology.Homotopy.Lifting
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The disk has no retraction onto its boundary
+--- original_source/ClassificationOfSurfaces/Moise/OpenMidpointComplex.lean
++++ workspace/ClassificationOfSurfaces/Moise/OpenMidpointComplex.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.IntrinsicFineSubdivision
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Nested safe midpoint stages of an open polyhedron
+--- original_source/ClassificationOfSurfaces/Moise/PLApproximation.lean
++++ workspace/ClassificationOfSurfaces/Moise/PLApproximation.lean
+@@ -11,6 +11,8 @@
+ import ClassificationOfSurfaces.Moise.PolygonalArc
+ import ClassificationOfSurfaces.Moise.PolygonalSchoenflies
+ import Mathlib.Analysis.Complex.Tietze
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # PL approximation of homeomorphisms
+--- original_source/ClassificationOfSurfaces/Moise/PLMoves.lean
++++ workspace/ClassificationOfSurfaces/Moise/PLMoves.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.Moise.FinitePLHomeomorph
+ import ClassificationOfSurfaces.Moise.ConeExtension
+ import ClassificationOfSurfaces.Moise.FreeTriangleMove
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # PL certificates for the elementary Schoenflies moves
+--- original_source/ClassificationOfSurfaces/Moise/PlaneComplex.lean
++++ workspace/ClassificationOfSurfaces/Moise/PlaneComplex.lean
+@@ -10,6 +10,8 @@
+ import Mathlib.LinearAlgebra.AffineSpace.Independent
+ import Mathlib.Topology.LocallyFinite
+ import ClassificationOfSurfaces.Moise.GeometricTriangulation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite simplicial complexes in the plane
+--- original_source/ClassificationOfSurfaces/Moise/PlaneCycle.lean
++++ workspace/ClassificationOfSurfaces/Moise/PlaneCycle.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.PolygonalArc
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal circles from cycles in finite plane complexes
+--- original_source/ClassificationOfSurfaces/Moise/PolygonalArc.lean
++++ workspace/ClassificationOfSurfaces/Moise/PolygonalArc.lean
+@@ -8,6 +8,8 @@
+ import Mathlib.Algebra.Order.Floor.Semiring
+ import Mathlib.Combinatorics.SimpleGraph.Paths
+ import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal arcs from broken lines
+@@ -1672,8 +1674,8 @@
+     ext x
+     simp []
+   rw [himage, convexHull_singleton]
+-  change {B.arrangementMesh.toPlaneComplex.position
+-      (B.resolvedWalk.getVert (i.val + 1))} = {B.resolvedVertex i.succ}
++  change Set.singleton (B.arrangementMesh.toPlaneComplex.position
++      (B.resolvedWalk.getVert (i.val + 1))) = Set.singleton (B.resolvedVertex i.succ)
+   rfl
+ 
+ /-- The shifted affine edge parameters agree wherever two selected path edges meet. -/
+--- original_source/ClassificationOfSurfaces/Moise/PolygonalArcModel.lean
++++ workspace/ClassificationOfSurfaces/Moise/PolygonalArcModel.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.ConeExtension
+ import ClassificationOfSurfaces.Moise.PolygonalArc
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-! # PL segment models for polygonal arcs -/
+ 
+--- original_source/ClassificationOfSurfaces/Moise/PolygonalCrosscut.lean
++++ workspace/ClassificationOfSurfaces/Moise/PolygonalCrosscut.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.PolygonalPolyhedron
+ import ClassificationOfSurfaces.Moise.FreeTriangle
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal crosscuts
+--- original_source/ClassificationOfSurfaces/Moise/PolygonalFamilyPolyhedron.lean
++++ workspace/ClassificationOfSurfaces/Moise/PolygonalFamilyPolyhedron.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.PolygonalPolyhedron
+ import ClassificationOfSurfaces.Moise.CommonSubdivision
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite unions of polygonal disks
+--- original_source/ClassificationOfSurfaces/Moise/PolygonalJordan.lean
++++ workspace/ClassificationOfSurfaces/Moise/PolygonalJordan.lean
+@@ -10,6 +10,8 @@
+ import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+ import Mathlib.Topology.MetricSpace.Thickening
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The Jordan curve theorem for polygons
+--- original_source/ClassificationOfSurfaces/Moise/PolygonalPolyhedron.lean
++++ workspace/ClassificationOfSurfaces/Moise/PolygonalPolyhedron.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.Moise.LineSubdivision
+ import ClassificationOfSurfaces.Moise.PolygonalJordan
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal Jordan regions as finite plane complexes
+--- original_source/ClassificationOfSurfaces/Moise/PolygonalSchoenflies.lean
++++ workspace/ClassificationOfSurfaces/Moise/PolygonalSchoenflies.lean
+@@ -7,6 +7,8 @@
+ import ClassificationOfSurfaces.Moise.PolygonalPolyhedron
+ import ClassificationOfSurfaces.Moise.PolygonalCrosscut
+ import Mathlib.Analysis.LocallyConvex.Separation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The Schoenflies theorem for polygons
+--- original_source/ClassificationOfSurfaces/Moise/PuncturedSurface.lean
++++ workspace/ClassificationOfSurfaces/Moise/PuncturedSurface.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.Moise.ChartExtraction
+ import Mathlib.Analysis.Normed.Module.Connected
+ import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Punctured surface charts
+--- original_source/ClassificationOfSurfaces/Moise/RelativeSynchronizedArrangement.lean
++++ workspace/ClassificationOfSurfaces/Moise/RelativeSynchronizedArrangement.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.PolygonalFamilyPolyhedron
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Synchronized polygonal arrangements with additional finite cuts
+--- original_source/ClassificationOfSurfaces/Moise/ThinKiteMove.lean
++++ workspace/ClassificationOfSurfaces/Moise/ThinKiteMove.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Moise.ElementaryMove
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Transporting the elementary move to a thin kite
+--- original_source/ClassificationOfSurfaces/NormalForm.lean
++++ workspace/ClassificationOfSurfaces/NormalForm.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.FiniteCyclicCanonicalRealization
+ import ClassificationOfSurfaces.FiniteCyclicSphereRealization
+ import ClassificationOfSurfaces.FiniteCyclicTerminalNormalization
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Faithful normal-form classification
+--- original_source/ClassificationOfSurfaces/P2DegenerateDisk.lean
++++ workspace/ClassificationOfSurfaces/P2DegenerateDisk.lean
+@@ -6,6 +6,8 @@
+ import ClassificationOfSurfaces.DiskSquare
+ import ClassificationOfSurfaces.SphereCarrierGeometry
+ import ClassificationOfSurfaces.WeightedCircle
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The one-sided-degenerate P2 disk model
+--- original_source/ClassificationOfSurfaces/PolygonCellRadial.lean
++++ workspace/ClassificationOfSurfaces/PolygonCellRadial.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.PolygonalQuotient
+ import Mathlib.Topology.Homeomorph.Lemmas
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Radial extension of circle homeomorphisms
+--- original_source/ClassificationOfSurfaces/PolygonalQuotient.lean
++++ workspace/ClassificationOfSurfaces/PolygonalQuotient.lean
+@@ -8,6 +8,8 @@
+ import Mathlib.Data.Setoid.Basic
+ import Mathlib.Topology.Homeomorph.Quotient
+ import Mathlib.Topology.UnitInterval
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Polygonal quotient spaces
+--- original_source/ClassificationOfSurfaces/RepresentativeCarrier.lean
++++ workspace/ClassificationOfSurfaces/RepresentativeCarrier.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.CellComplexQuotient
+ import ClassificationOfSurfaces.LeanEval.ChallengeDeps
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Carrier bridge to the Eval quotient representatives
+--- original_source/ClassificationOfSurfaces/SignedPresentation.lean
++++ workspace/ClassificationOfSurfaces/SignedPresentation.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.CellComplex
+ import Mathlib.Data.Fintype.EquivFin
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite signed-dart presentations
+--- original_source/ClassificationOfSurfaces/SphereCarrierGeometry.lean
++++ workspace/ClassificationOfSurfaces/SphereCarrierGeometry.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.RepresentativeCarrier
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Disk geometry for the sphere carrier
+--- original_source/ClassificationOfSurfaces/SphereHemisphere.lean
++++ workspace/ClassificationOfSurfaces/SphereHemisphere.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.SphereCarrierGeometry
+ import ClassificationOfSurfaces.Representatives
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Hemisphere maps for the two-monogon sphere
+--- original_source/ClassificationOfSurfaces/SphereQuotientHomeomorph.lean
++++ workspace/ClassificationOfSurfaces/SphereQuotientHomeomorph.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.SphereHemisphere
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # The two-monogon quotient is the standard sphere
+--- original_source/ClassificationOfSurfaces/StrongVertexStar.lean
++++ workspace/ClassificationOfSurfaces/StrongVertexStar.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.Triangulation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Fixed-vertex stars in a surface triangulation
+--- original_source/ClassificationOfSurfaces/Surface.lean
++++ workspace/ClassificationOfSurfaces/Surface.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import Mathlib.Geometry.Manifold.Instances.Real
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Surface hypotheses and boundary interface
+--- original_source/ClassificationOfSurfaces/Topology/InvarianceOfDomain.lean
++++ workspace/ClassificationOfSurfaces/Topology/InvarianceOfDomain.lean
+@@ -9,6 +9,8 @@
+ import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+ import Mathlib.MeasureTheory.Function.Jacobian
+ import Mathlib.Topology.ContinuousMap.StoneWeierstrass
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Invariance of domain
+--- original_source/ClassificationOfSurfaces/TriangleCell.lean
++++ workspace/ClassificationOfSurfaces/TriangleCell.lean
+@@ -8,6 +8,8 @@
+ import ClassificationOfSurfaces.PolygonCellRadial
+ import Mathlib.Analysis.Convex.GaugeRescale
+ import Mathlib.Topology.Instances.AddCircle.Real
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # A side-parameter-compatible polygon cell model for a triangle
+--- original_source/ClassificationOfSurfaces/Triangulation.lean
++++ workspace/ClassificationOfSurfaces/Triangulation.lean
+@@ -8,6 +8,8 @@
+ import ClassificationOfSurfaces.Moise.GeometricTriangulation
+ import Mathlib.Data.List.OfFn
+ import Mathlib.Data.List.Rotate
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Finite surface triangulations
+--- original_source/ClassificationOfSurfaces/WeightedCircle.lean
++++ workspace/ClassificationOfSurfaces/WeightedCircle.lean
+@@ -5,6 +5,8 @@
+ -/
+ import ClassificationOfSurfaces.PolygonCellRadial
+ import Mathlib.Topology.Instances.AddCircle.Real
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Weighted subdivisions of the circle
+--- original_source/lean-toolchain
++++ workspace/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.32.0+leanprover/lean4:v4.35.0-rc3
+--- original_source/lakefile.toml
++++ workspace/lakefile.toml
+@@ -19,7 +19,7 @@
+ [[require]]
+ name = "mathlib"
+ git = "https://github.com/leanprover-community/mathlib4.git"
+-rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
++rev = "c55e6e786f49471c72fbddbec5415808896aec1e"
+ 
+ [[lean_lib]]
+ name = "ClassificationOfSurfaces"
+--- original_source/lake-manifest.json
++++ workspace/lake-manifest.json
+@@ -1,106 +1,129 @@
+-{"version": "1.2.0",
+- "packagesDir": ".lake/packages",
+- "packages":
+- [{"url": "https://github.com/leanprover-community/mathlib4.git",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "",
+-   "rev": "81a5d257c8e410db227a6665ed08f64fea08e997",
+-   "name": "mathlib",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "81a5d257c8e410db227a6665ed08f64fea08e997",
+-   "inherited": false,
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/PatrickMassot/checkdecls.git",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "",
+-   "rev": "3d425859e73fcfbef85b9638c2a91708ef4a22d4",
+-   "name": "checkdecls",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "3d425859e73fcfbef85b9638c2a91708ef4a22d4",
+-   "inherited": false,
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover-community/plausible",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "leanprover-community",
+-   "rev": "e12c1910fe855cbfc38803cd4e55543906d5fa62",
+-   "name": "plausible",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "main",
+-   "inherited": true,
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "leanprover-community",
+-   "rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+-   "name": "LeanSearchClient",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "main",
+-   "inherited": true,
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/import-graph",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "leanprover-community",
+-   "rev": "7e9612bf0b9ee66db3cb5b9988a35afc706f5a12",
+-   "name": "importGraph",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "main",
+-   "inherited": true,
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "leanprover-community",
+-   "rev": "6e311e2a844da9b2cc3971187df2fe0066947b93",
+-   "name": "proofwidgets",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "main",
+-   "inherited": true,
+-   "configFile": "lakefile.lean"},
+-  {"url": "https://github.com/leanprover-community/aesop",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "leanprover-community",
+-   "rev": "a7dbf0c63b694e47f425f3dcddbc0e178bb432d3",
+-   "name": "aesop",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "master",
+-   "inherited": true,
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/quote4",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "leanprover-community",
+-   "rev": "38d591e778f100aec9762bb582f9c7f55f50e9dc",
+-   "name": "Qq",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "master",
+-   "inherited": true,
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover-community/batteries",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "leanprover-community",
+-   "rev": "023ce7d62a0531e22a5331e20b587817a80d49ff",
+-   "name": "batteries",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "main",
+-   "inherited": true,
+-   "configFile": "lakefile.toml"},
+-  {"url": "https://github.com/leanprover/lean4-cli",
+-   "type": "git",
+-   "subDir": null,
+-   "scope": "leanprover",
+-   "rev": "88679d088c9720c27ebdf2ba4dafe17341747f94",
+-   "name": "Cli",
+-   "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.32.0",
+-   "inherited": true,
+-   "configFile": "lakefile.toml"}],
+- "name": "ClassificationOfSurfaces",
+- "lakeDir": ".lake",
+- "fixedToolchain": false}
++{
++  "version": "1.2.0",
++  "packagesDir": ".lake/packages",
++  "packages": [
++    {
++      "url": "https://github.com/leanprover-community/mathlib4.git",
++      "type": "git",
++      "subDir": null,
++      "scope": "",
++      "rev": "c55e6e786f49471c72fbddbec5415808896aec1e",
++      "name": "mathlib",
++      "manifestFile": "lake-manifest.json",
++      "inputRev": "c55e6e786f49471c72fbddbec5415808896aec1e",
++      "inherited": false,
++      "configFile": "lakefile.lean"
++    },
++    {
++      "url": "https://github.com/PatrickMassot/checkdecls.git",
++      "type": "git",
++      "subDir": null,
++      "scope": "",
++      "rev": "3d425859e73fcfbef85b9638c2a91708ef4a22d4",
++      "name": "checkdecls",
++      "manifestFile": "lake-manifest.json",
++      "inputRev": "3d425859e73fcfbef85b9638c2a91708ef4a22d4",
++      "inherited": false,
++      "configFile": "lakefile.lean"
++    },
++    {
++      "url": "https://github.com/leanprover-community/plausible",
++      "type": "git",
++      "subDir": null,
++      "scope": "leanprover-community",
++      "rev": "e12c1910fe855cbfc38803cd4e55543906d5fa62",
++      "name": "plausible",
++      "manifestFile": "lake-manifest.json",
++      "inputRev": "main",
++      "inherited": true,
++      "configFile": "lakefile.toml"
++    },
++    {
++      "url": "https://github.com/leanprover-community/LeanSearchClient",
++      "type": "git",
++      "subDir": null,
++      "scope": "leanprover-community",
++      "rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
++      "name": "LeanSearchClient",
++      "manifestFile": "lake-manifest.json",
++      "inputRev": "main",
++      "inherited": true,
++      "configFile": "lakefile.toml"
++    },
++    {
++      "url": "https://github.com/leanprover-community/import-graph",
++      "type": "git",
++      "subDir": null,
++      "scope": "leanprover-community",
++      "rev": "7e9612bf0b9ee66db3cb5b9988a35afc706f5a12",
++      "name": "importGraph",
++      "manifestFile": "lake-manifest.json",
++      "inputRev": "main",
++      "inherited": true,
++      "configFile": "lakefile.toml"
++    },
++    {
++      "url": "https://github.com/leanprover-community/ProofWidgets4",
++      "type": "git",
++      "subDir": null,
++      "scope": "leanprover-community",
++      "rev": "6e311e2a844da9b2cc3971187df2fe0066947b93",
++      "name": "proofwidgets",
++      "manifestFile": "lake-manifest.json",
++      "inputRev": "main",
++      "inherited": true,
++      "configFile": "lakefile.lean"
++    },
++    {
++      "url": "https://github.com/leanprover-community/aesop",
++      "type": "git",
++      "subDir": null,
++      "scope": "leanprover-community",
++      "rev": "a7dbf0c63b694e47f425f3dcddbc0e178bb432d3",
++      "name": "aesop",
++      "manifestFile": "lake-manifest.json",
++      "inputRev": "master",
++      "inherited": true,
++      "configFile": "lakefile.toml"
++    },
++    {
++      "url": "https://github.com/leanprover-community/quote4",
++      "type": "git",
++      "subDir": null,
++      "scope": "leanprover-community",
++      "rev": "38d591e778f100aec9762bb582f9c7f55f50e9dc",
++      "name": "Qq",
++      "manifestFile": "lake-manifest.json",
++      "inputRev": "master",
++      "inherited": true,
++      "configFile": "lakefile.toml"
++    },
++    {
++      "url": "https://github.com/leanprover-community/batteries",
++      "type": "git",
++      "subDir": null,
++      "scope": "leanprover-community",
++      "rev": "023ce7d62a0531e22a5331e20b587817a80d49ff",
++      "name": "batteries",
++      "manifestFile": "lake-manifest.json",
++      "inputRev": "main",
++      "inherited": true,
++      "configFile": "lakefile.toml"
++    },
++    {
++      "url": "https://github.com/leanprover/lean4-cli",
++      "type": "git",
++      "subDir": null,
++      "scope": "leanprover",
++      "rev": "88679d088c9720c27ebdf2ba4dafe17341747f94",
++      "name": "Cli",
++      "manifestFile": "lake-manifest.json",
++      "inputRev": "v4.32.0",
++      "inherited": true,
++      "configFile": "lakefile.toml"
++    }
++  ],
++  "name": "ClassificationOfSurfaces",
++  "lakeDir": ".lake",
++  "fixedToolchain": false
++}

@@ -1,0 +1,446 @@
+name = "mathematical_problems"
+version = "0.1.0"
+moreLeanArgs = ["-t0", "-s131072", "-Ddebug.skipKernelTC=false"]
+defaultTargets = ["KnotClean"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "c55e6e786f49471c72fbddbec5415808896aec1e"
+
+[[lean_lib]]
+name = "KnotHolonomy"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "src"
+globs = ["TauCeti.*"]
+
+[[lean_lib]]
+name = "Lean4"
+srcDir = "src"
+globs = ["Lean4.*"]
+
+[[lean_lib]]
+name = "ClassicalSVK"
+srcDir = "src"
+globs = ["ClassicalSVK.*"]
+
+# Classification source selection: current pin; no package-wide option changes.
+[[lean_lib]]
+name = "ClassificationOfSurfaces"
+srcDir = "src"
+roots = ["ClassificationOfSurfaces"]
+globs = ["ClassificationOfSurfaces.+"]
+leanOptions = { relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+# Exact receiver root overrides the earlier broad KnotHolonomy root only here.
+[[lean_lib]]
+name = "SurfaceTopologicalClassification"
+srcDir = "src"
+roots = ["KnotHolonomy.Geometry.SurfaceTopologicalClassification"]
+globs = ["KnotHolonomy.Geometry.SurfaceTopologicalClassification"]
+leanOptions = { relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+# Minimum pinned qinz788 source closure: exact private foreign CLI flags.
+[[lean_lib]]
+name = "DifferentialGeometry"
+srcDir = "src"
+roots = ["DifferentialGeometry"]
+globs = ["DifferentialGeometry.+"]
+moreLeanArgs = ["-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-Dlinter.style.header=false", "-Dlinter.style.longLine=false"]
+
+# Exact assembled orientation module: scoped successful OA05 CLI flags.
+[[lean_lib]]
+name = "SurfaceTopologicalOrientation"
+srcDir = "src"
+roots = ["KnotHolonomy.Geometry.SurfaceTopologicalOrientation"]
+globs = ["KnotHolonomy.Geometry.SurfaceTopologicalOrientation"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, maxHeartbeats = 2000000 }
+
+# Original CORE import closure restored with the completed 03.02 sources.
+[[lean_lib]]
+name = "ActualTranEqualBoxAmbient12"
+srcDir = "src"
+roots = ["ActualTranEqualBoxAmbient12.Core"]
+globs = ["ActualTranEqualBoxAmbient12.Core"]
+
+[[lean_lib]]
+name = "ActualMirrorSignedDisk12"
+srcDir = "src"
+roots = ["ActualMirrorSignedDisk12.Reflection"]
+globs = ["ActualMirrorSignedDisk12.Reflection"]
+
+[[lean_lib]]
+name = "Pro002Resume"
+srcDir = "src"
+globs = ["Pro002Resume.*"]
+
+[[lean_lib]]
+name = "Pro002V004"
+srcDir = "src"
+globs = ["Pro002V004.*"]
+
+[[lean_lib]]
+name = "Independent0702"
+srcDir = "src"
+globs = ["Independent0702.*"]
+
+[[lean_lib]]
+name = "ProofSource"
+precompileModules = true
+srcDir = "src"
+
+[[lean_lib]]
+name = "KnotClean"
+srcDir = "src"
+
+# Restore the original success options for exactly these module names.
+[[lean_lib]]
+name = "OriginalLeanOptions02Group0"
+srcDir = "src"
+roots = []
+globs = [
+  "ActualMirrorSignedDisk12.Intrinsic",
+  "ActualMirrorSignedDisk12.NeatCosts",
+  "ActualMirrorSignedDisk12.Neighborhood",
+  "ActualMirrorSignedDisk12.SignedImages",
+]
+moreLeanArgs = []
+
+# Restore the original success options for exactly these module names.
+[[lean_lib]]
+name = "OriginalLeanOptions02Group1"
+srcDir = "src"
+roots = []
+globs = [
+  "KnotHolonomy.ProofExecution20261021.SourceRegularCallerContracts",
+]
+moreLeanArgs = ["-DElab.async=false", "-DmaxHeartbeats=2000000"]
+
+# Restore the original success options for exactly these module names.
+[[lean_lib]]
+name = "OriginalLeanOptions02Group2"
+srcDir = "src"
+roots = []
+globs = [
+  "ActualMirrorSignedDisk12.ClaspCosts",
+  "ActualMirrorSignedDisk12.Receivers",
+  "KnotHolonomy.FullContracts20261013.IndexContracts",
+  "KnotHolonomy.ProofContracts20261013.FloerReceivers",
+  "KnotHolonomy.ProofContracts20261013.GeometryUpper",
+]
+moreLeanArgs = ["-DautoImplicit=false", "-DmaxHeartbeats=2000000"]
+
+# Restore the original success options for exactly these module names.
+[[lean_lib]]
+name = "OriginalLeanOptions02Group3"
+srcDir = "src"
+roots = []
+globs = [
+  "KnotHolonomy.ProofExecution20261018.Task0302ActualTenSourceCalibration",
+  "KnotHolonomy.ProofExecution20261018.Task0302PolygonBoundary",
+  "KnotHolonomy.ProofExecution20261018.Task0302SquarePair",
+  "KnotHolonomy.ProofExecution20261018.Task0302SquarePositiveLocal",
+  "KnotHolonomy.ProofExecution20261018.Task0302TorusLocalChart",
+  "KnotHolonomy.ProofExecution20261018.Task0302TorusRelativeTriangle",
+  "KnotHolonomy.ProofExecution20261018.Task0302TorusTranslation",
+  "KnotHolonomy.ProofExecution20261020.Task0304ActualOrdinarySignature",
+  "KnotHolonomy.ProofExecution20261020.Task0305AlexanderModelIdentification",
+  "KnotHolonomy.ProofExecution20261020.Task0305AlexanderNonvanishing",
+  "KnotHolonomy.ProofExecution20261021.Source0702NormalizationProbe",
+  "KnotHolonomy.ProofExecution20261021.SourceActualGeometryBindings",
+  "KnotHolonomy.ProofExecution20261021.SourceAdjointH1Transport",
+  "KnotHolonomy.ProofExecution20261021.SourceCanonicalHolonomyReadback",
+  "KnotHolonomy.ProofExecution20261021.SourceOriginalRepresentationComparison",
+  "KnotHolonomy.ProofExecution20261021.SourcePhysicalDifferentialTransport",
+  "KnotHolonomy.ProofExecution20261021.SourcePrivateGenericAPI",
+  "KnotHolonomy.ProofExecution20261021.SourceSmoothCoreTransport",
+  "KnotHolonomy.ProofExecution20261021.Task0304ActualGlobalMeridianMonodromy",
+  "KnotHolonomy.ProofExecution20261021.Task0304ActualPacketSigmaConnected",
+  "KnotHolonomy.ProofExecution20261021.Task0304FullOriginalContract",
+  "KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceActualOriginalFH1Connector",
+  "KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceActualSigmaCapRightHomotopies",
+  "KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceActualSigmaH1CapSurjection",
+  "KnotHolonomy.ProofExecution20261113.AdjointGeometryConstruction",
+  "KnotHolonomy.ProofExecution20261113.B2811NativeScaledStereographicSlabGeometry",
+  "KnotHolonomy.ProofExecution20261113.B2888NativeSameProtectedBallClassicalASD",
+  "KnotHolonomy.ProofExecution20261113.B2890NativeAtomBufferedCofinalLower",
+  "KnotHolonomy.ProofExecution20261113.B2890NativePaddedCutoffRead",
+  "KnotHolonomy.ProofExecution20261113.EndGeometryConstruction",
+  "KnotHolonomy.ProofExecution20261113.EndHigherCovariantJets",
+  "KnotHolonomy.ProofExecution20261113.EndHigherJetReadout",
+  "KnotHolonomy.ProofExecution20261113.EndTensorBorelReadout",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombIntoWeakSobolevGraph",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateFlatCutoffStrongDerivativeLimit",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateFlatNonlinearCutoffSecondWeakDerivatives",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateFlatWeakCoulombGradientL6",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateFlatWeakEquationSecondL6Derivative",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateOriginalWeakCoulombGradientImprovement",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateOriginalWeakCoulombLpImprovement",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateSameFlatCutoffClassicalOnPlateau",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateSameFlatNonlinearContinuousGradient",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateSamePhysicalLimitClassicalFlatASD",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateSamePhysicalLimitStrongCurvature",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateSamePhysicalStrongCutoffLimit",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateWeakCoulombQuantitativeP3",
+  "KnotHolonomy.ProofExecution20261113.FourCoordinateWeakCoulombQuantitativeP6",
+  "KnotHolonomy.ProofExecution20261113.HermitianFrameTransition",
+  "KnotHolonomy.ProofExecution20261113.HermitianLocalUnitaryFrame",
+  "KnotHolonomy.ProofExecution20261113.LocalCartanCurvatureHasItsActualClosedScalarTrace",
+  "KnotHolonomy.ProofExecution20261113.NativeAdjointConnectionConstruction",
+  "KnotHolonomy.ProofExecution20261113.NativeBoundaryNormalFormDescentAndHessian",
+  "KnotHolonomy.ProofExecution20261113.NativeDiagonalEndHessianGapAndWeight",
+  "KnotHolonomy.ProofExecution20261113.NativeEndConnectionConstruction",
+  "KnotHolonomy.ProofExecution20261113.NativeTensorComponents",
+  "KnotHolonomy.ProofExecution20261113.NativeTensorGreen",
+  "KnotHolonomy.ProofExecution20261113.NativeWeakGreen",
+  "KnotHolonomy.ProofExecution20261113.Original0306Assumption",
+  "KnotHolonomy.ProofExecution20261113.Original0306SuppliesTheActualSourceDiskTopology",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyDerivativeHasItsExactNonlocalCutoff",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyFiniteShiftsGiveCommonRegularParameters",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyFiniteShiftsGiveItsPhysicalZeroChart",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyHasItsAllOrderPhysicalSeries",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDActualRegularEndWeightExists",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDAlignedExtractionWindowsUseTheirActualProductJets",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCoverHasItsActualLocalInverse",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryScalarL2HasActualInfiniteOrthonormalFamily",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDBoundedSelfDualProjectionOnItsNativeEquationSpace",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDCommonSmoothEndTensorHasItsSameNativeJets",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDCompletionHasItsActualBorelTangentFrames",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDCompletionMapsStaySmoothOnTheSameAtlas",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDCountablePreferredManifoldChartsKeepTheSameAtlas",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDEndSelectionPreservesItsEndpointValues",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDGeometricGaugeHasItsActualWeakWitnessAndInverse",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDLongNeckGivesItsActualCollar",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDLongNeckHasItsActualNonlinearRecovery",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDLongNeckHasItsActualTwoCapAugmentedInverse",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredAffineCoreGraphUsesItsPublishedProjection",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredCompletionKeepsItsActualPhysicalMetricData",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredRawGeometryKeepsItsActualReferenceData",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDNativeArclengthCoverPullsBackTheSameBoundaryMetric",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDNativeBoundaryHasItsActualSquaredGraphResolvent",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDOpenEndMetricHasItsActualProductGerm",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDOrientationSignGivesItsNativeSelfDualProjection",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDOrientationSignGivesItsOriginalWeakAgreement",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBoundaryModelsSupplyTheirActualSelfAdjointHessians",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRankedCompactificationHasItsExactBoundary",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRankedPhysicalProfilesSupplyTheirActualCollar",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeAbsolutePerturbationsHaveUniformTails",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeAbsoluteSummationPreservesItsAllowedSpace",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeCountableHolonomyKeepsPhysicalDetection",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeCountablePerturbationsHaveTheirTameWeights",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeCutsPreserveTheirActualChargeBudget",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeFiniteHolonomyDetectorSelection",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeFiniteHolonomyPerturbationsSpanTheDifferential",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeHolonomyDirectionsSupplyThePhysicalCokernel",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativePhysicalHilbertFrequencyContinuation",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativePhysicalPairingAndSliceIndependence",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeWeightedCoordinatesSurjectOntoTheActualCokernel",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeWeightedDifferentialHasItsActualKernelCoordinates",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRelativeWeightedPerturbationHasItsPhysicalC2Series",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDRoundBubblesBoundTheirActualProtectedExtraction",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDSameAtlasHasItsLiteralIdentityDiffeomorphism",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDSameCriticalStageHasItsCancelledReferenceTail",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDSameEndConnectionPreservesItsSmoothJets",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDScalarBoundarySquaresHaveTheirActualCompactResolvents",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDSourceIndexConsumesItsBorelEndSelection",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDStrictWindowsGiveItsActualExtractionBasis",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDTheSameAtlasHasBorelFramesOnEveryOpenSubtype",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDTheSameManifoldAtlasHasBorelTangentFrameReads",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDTheSameOpenComplementHasItsLiteralIdentityDiffeomorphism",
+  "KnotHolonomy.ProofExecution20261113.OriginalAdjointCorrectionKeepsItsActualFlatTailCurvature",
+  "KnotHolonomy.ProofExecution20261113.OriginalApproximateHolonomyReturnsItsSameWeakCoulombJets",
+  "KnotHolonomy.ProofExecution20261113.OriginalAxisRescaleCarriesItsActualMeasuredDeckRows",
+  "KnotHolonomy.ProofExecution20261113.OriginalBoundaryDiskTransportHasItsActualBanachSmoothness",
+  "KnotHolonomy.ProofExecution20261113.OriginalBoundaryInteriorTraceExactGeometricSupportB2885",
+  "KnotHolonomy.ProofExecution20261113.OriginalBoundarySobolevHasItsActualBanachModel",
+  "KnotHolonomy.ProofExecution20261113.OriginalBubbleExteriorSuppliesItsActualInfinityAnnuli",
+  "KnotHolonomy.ProofExecution20261113.OriginalBufferedWeakFirstOrderLiftsItsActualOrderedJets",
+  "KnotHolonomy.ProofExecution20261113.OriginalCapturedNativeAtomicOrbitHasItsActualSectorBudget.AtomSupport",
+  "KnotHolonomy.ProofExecution20261113.OriginalCompactifiedOrbitsHaveTheirActualBoundaryParity",
+  "KnotHolonomy.ProofExecution20261113.OriginalCompactifiedOrbitsHaveTheirActualFiniteArcSubdivision",
+  "KnotHolonomy.ProofExecution20261113.OriginalCompactifiedReducerFindsItsActualBrokenTail",
+  "KnotHolonomy.ProofExecution20261113.OriginalCorrectedReferenceCurvatureHasItsActualScalarForm",
+  "KnotHolonomy.ProofExecution20261113.OriginalCorrectedReferenceHasItsActualCurvatureAndScalarForm",
+  "KnotHolonomy.ProofExecution20261113.OriginalCorrectedReferenceHasItsSameClosedScalarAndFlatEnds",
+  "KnotHolonomy.ProofExecution20261113.OriginalCorrectedReferenceScalarIsClosedOnItsActualRegularAndNormalCharts",
+  "KnotHolonomy.ProofExecution20261113.OriginalCoulombColorRowsHaveTheirActualLocalCoefficients",
+  "KnotHolonomy.ProofExecution20261113.OriginalCoulombForcingAtomsCarryTheirActualL2Jets",
+  "KnotHolonomy.ProofExecution20261113.OriginalCoulombForcingHasItsActualTwoWeakDerivatives",
+  "KnotHolonomy.ProofExecution20261113.OriginalCoulombGraphKeepsItsActualPhysicalColorJets",
+  "KnotHolonomy.ProofExecution20261113.OriginalCountableAffineCoulombAtlasBuildsItsActualNativeConnection",
+  "KnotHolonomy.ProofExecution20261113.OriginalCountableBubbleWindowsKeepTheirActualEnergyBudget",
+  "KnotHolonomy.ProofExecution20261113.OriginalCountableCoulombAtlasHasItsActualGlobalCocycle",
+  "KnotHolonomy.ProofExecution20261113.OriginalCountableCoulombOverlapsHaveTheirActualGlobalLimits",
+  "KnotHolonomy.ProofExecution20261113.OriginalDelayedCoulombAtlasKeepsItsActualSmoothRows",
+  "KnotHolonomy.ProofExecution20261113.OriginalDelayedCoulombOverlapKeepsItsActualWeakJet",
+  "KnotHolonomy.ProofExecution20261113.OriginalDelayedCoulombOverlapsKeepTheirActualAffineCocycle",
+  "KnotHolonomy.ProofExecution20261113.OriginalDelayedOverlapLimitsKeepTheirActualShiftedRepresentatives",
+  "KnotHolonomy.ProofExecution20261113.OriginalEndAxisPrimitiveHasItsActualOffAxisChartReading",
+  "KnotHolonomy.ProofExecution20261113.OriginalExhaustedSeparatorCurvatureGivesItsSamePhysicalChernDensity",
+  "KnotHolonomy.ProofExecution20261113.OriginalFilledBallEnergyExtendsAcrossItsActualCenter",
+  "KnotHolonomy.ProofExecution20261113.OriginalFilledCoulombRowsShareTheirActualSubsequence",
+  "KnotHolonomy.ProofExecution20261113.OriginalFilledForcingHasItsActualBoundedWeakLimit",
+  "KnotHolonomy.ProofExecution20261113.OriginalHolonomyCoulombFieldsHaveTheirActualStrongThirdJets",
+  "KnotHolonomy.ProofExecution20261113.OriginalHolonomyForcingSeriesHaveTheirActualStrongLimits",
+  "KnotHolonomy.ProofExecution20261113.OriginalInfinityAnnuliHaveTheirActualDyadicCoulombPatches",
+  "KnotHolonomy.ProofExecution20261113.OriginalInfinityExteriorHasItsActualDilatedGaugeRows",
+  "KnotHolonomy.ProofExecution20261113.OriginalInfinityGaugeJetsSupplyTheirActualCompactSubsequence",
+  "KnotHolonomy.ProofExecution20261113.OriginalInfinityPullbackKeepsItsActualClassicalCurvature",
+  "KnotHolonomy.ProofExecution20261113.OriginalLocalOrderedWeakRowsHaveTheirActualSupportedSmoothCore",
+  "KnotHolonomy.ProofExecution20261113.OriginalLocalOrderedWeakRowsMultiplyByTheirActualCompactCutoff",
+  "KnotHolonomy.ProofExecution20261113.OriginalMaximalNativeCyclicAtlasHasItsActualFullLiftEnergy.TransportSupport",
+  "KnotHolonomy.ProofExecution20261113.OriginalMixedWeakJetsHaveTheirActualOneSmoothApproximation",
+  "KnotHolonomy.ProofExecution20261113.OriginalMovedRescalingHasItsActualPhysicalStageMargins",
+  "KnotHolonomy.ProofExecution20261113.OriginalNativeAngularCurvatureSquareHasItsActualNormalFiberChernCoefficient",
+  "KnotHolonomy.ProofExecution20261113.OriginalNativeAngularReferenceHasItsActualRelativeCurvatureCorrection",
+  "KnotHolonomy.ProofExecution20261113.OriginalNativeCoulombLimitHasItsSameClassicalASD",
+  "KnotHolonomy.ProofExecution20261113.OriginalPhysicalCoulombHasItsSameLocalW16",
+  "KnotHolonomy.ProofExecution20261113.OriginalPhysicalStageJetsKeepTheirActualOperatorNorm",
+  "KnotHolonomy.ProofExecution20261113.OriginalPositiveAnnuliAreActuallySimplyConnected",
+  "KnotHolonomy.ProofExecution20261113.OriginalPuncturedASDRescalesItsActualSmallAnnulus",
+  "KnotHolonomy.ProofExecution20261113.OriginalPuncturedMaximalDeckAtlasEventuallyCapturesItsActualCandidates.CaptureSupport",
+  "KnotHolonomy.ProofExecution20261113.OriginalRawPuncturedWindowsSupplyTheirActualProtectedExtraction",
+  "KnotHolonomy.ProofExecution20261113.OriginalRoundEnergyReadsItsActualGlobalFlatDensity",
+  "KnotHolonomy.ProofExecution20261113.OriginalSU2WeakGaugeRowsHaveTheirActualMatrixAlgebra",
+  "KnotHolonomy.ProofExecution20261113.OriginalSelectedSphereHasItsActualDeterminantNormalizedCharts",
+  "KnotHolonomy.ProofExecution20261113.OriginalSelectedSphereKeepsItsActualThreeGeneratorWitnesses",
+  "KnotHolonomy.ProofExecution20261113.OriginalSeparatedRawWindowsUseTheirActualCommonSubsequence",
+  "KnotHolonomy.ProofExecution20261113.OriginalSeparatedRoundBubblesSupplyTheirActualCommonSubsequenceExtraction",
+  "KnotHolonomy.ProofExecution20261113.OriginalSmallCurvatureOnTheFixedNativeRoundSphereHasItsTwoLocalGauges",
+  "KnotHolonomy.ProofExecution20261113.OriginalSmoothAdjointCorrectionHasItsActualNativeCurvature",
+  "KnotHolonomy.ProofExecution20261113.OriginalSmoothAtlasRowsReadTheirActualNativeCurvature",
+  "KnotHolonomy.ProofExecution20261113.OriginalSmoothDilationGaugesHaveTheirActualCompactLimits",
+  "KnotHolonomy.ProofExecution20261113.OriginalSmoothNativeASDWindowHasItsActualClassicalCurvature",
+  "KnotHolonomy.ProofExecution20261113.OriginalStoredCoulombLimitSatisfiesItsActualFlatWeakEquation",
+  "KnotHolonomy.ProofExecution20261113.OriginalStoredFlatCoulombHasItsActualCompactWeakEquation",
+  "KnotHolonomy.ProofExecution20261113.OriginalUnitBallCapReturnsItsActualCovariantSlots",
+  "KnotHolonomy.ProofExecution20261113.OriginalUnitBallHasItsActualSmallCapPartition",
+  "KnotHolonomy.ProofExecution20261113.OriginalUnitBallSecondWeakJetsHaveTheirActualSmoothCriticalCore",
+  "KnotHolonomy.ProofExecution20261113.OriginalUnitBallSmoothFieldsHaveTheirActualMorreyControl",
+  "KnotHolonomy.ProofExecution20261113.OriginalWeakGaugeRowsHaveTheirActualConjugateCurvature",
+  "KnotHolonomy.ProofExecution20261113.S4ActualCenteredChartRoundVolumeTransport",
+  "KnotHolonomy.ProofExecution20261113.S4ActualCenteredNativeCoreToTorusReadout",
+  "KnotHolonomy.ProofExecution20261113.S4ActualChosenCenteredNativeReadoutAELinear",
+  "KnotHolonomy.ProofExecution20261113.S4ActualLeadingTwistedHeatTraceVanishesInItsFrame",
+  "KnotHolonomy.ProofExecution20261113.S4ActualNativeCenteredScalarCutoffReadoutEnergy",
+  "KnotHolonomy.ProofExecution20261113.S4ActualProjectedColumnSpectralDuhamel",
+  "KnotHolonomy.ProofExecution20261113.S4ActualTorusScalarNativeChartTransfer",
+  "KnotHolonomy.ProofExecution20261113.S4ActualTwistedSpinGaugeActionReadInItsHeatFrame",
+  "KnotHolonomy.ProofExecution20261113.S4AmbientClifford",
+  "KnotHolonomy.ProofExecution20261113.S4CommonSpinorSquaredPartition",
+  "KnotHolonomy.ProofExecution20261113.S4CyclicSpectralDiagonalHasItsActualIdentityAndDeckBranches",
+  "KnotHolonomy.ProofExecution20261113.S4FixedSurfaceNormalHeatLocalization",
+  "KnotHolonomy.ProofExecution20261113.S4FixedSurfaceSpinHeatCoefficients",
+  "KnotHolonomy.ProofExecution20261113.S4FundamentalConnectionCoordinates",
+  "KnotHolonomy.ProofExecution20261113.S4IdentityFilteredHeatCoefficient",
+  "KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts",
+  "KnotHolonomy.ProofExecution20261113.S4OriginalAngularCutoffInNativeNormalChart",
+  "KnotHolonomy.ProofExecution20261113.S4SameActualRoundVolterraOperatorActions",
+  "KnotHolonomy.ProofExecution20261113.S4SameCutDiagonalHeatInItsPhysicalFrame",
+  "KnotHolonomy.ProofExecution20261113.S4SameCutHeatCoefficientsInTheActualTwoPointFrames",
+  "KnotHolonomy.ProofExecution20261113.S4SameCyclicHeatTraceInActualPowerFrames",
+  "KnotHolonomy.ProofExecution20261113.S4SameNormalHeatJetHasItsActualCentreCurvature",
+  "KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatKernelReadout",
+  "KnotHolonomy.ProofExecution20261113.S4SameProjectedDiracOnPhysicalChartGerms",
+  "KnotHolonomy.ProofExecution20261113.S4SameProjectedVolterraResolvent",
+  "KnotHolonomy.ProofExecution20261113.S4SameRadialLeadingCoefficientInItsTwistedTrace",
+  "KnotHolonomy.ProofExecution20261113.S4SameSpectralDuhamelAndKernelUniqueness",
+  "KnotHolonomy.ProofExecution20261113.S4SameStereographicColumnsExtendAndCommute",
+  "KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle",
+  "KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory",
+  "KnotHolonomy.ProofExecution20261113.S4TwistedTransitionSmoothness",
+  "KnotHolonomy.ProofExecution20261113.SmoothSU2ReferenceConstruction",
+  "KnotHolonomy.ProofExecution20261113.SourceConnectionFaithfulness",
+  "KnotHolonomy.ProofExecution20261113.SourceNativeFaithfulness",
+  "KnotHolonomy.ProofExecution20261113.SourceNativeGraph",
+  "KnotHolonomy.ProofExecution20261113.SourceNativeJetReadout",
+]
+moreLeanArgs = ["-DmaxHeartbeats=2000000"]
+
+# Restore compiler settings from successful per-module runs. Exact module names only.
+[[lean_lib]]
+name = "OriginalLeanOptions03Group0"
+srcDir = "src"
+roots = []
+globs = [
+  "KnotHolonomy.ProofExecution20261113.OriginalASDTheOpenIdentityPreservesActualBracketsAndPositiveFrames",
+  "KnotHolonomy.ProofExecution20261113.OriginalASDTheOpenIdentityTransportsTheActualSmoothVectorFields",
+  "KnotHolonomy.ProofExecution20261113.OriginalActualOpenEndsShareOneProductField",
+  "KnotHolonomy.ProofExecution20261113.OriginalAdaptedChartsRestrictToPrescribedBaseWindows",
+  "KnotHolonomy.ProofExecution20261113.OriginalAdaptedTubeTransitionsUseTheActualFrameChange",
+  "KnotHolonomy.ProofExecution20261113.OriginalBoundaryCompactAtomsHaveTheirNativeSobolevCoefficientTrace",
+  "KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyCatalogueHasItsActualBanachSmoothness",
+  "KnotHolonomy.ProofExecution20261113.OriginalBoundarySignedAtomsAndFinitePerturbationsAreBanachSmooth",
+  "KnotHolonomy.ProofExecution20261113.OriginalClosedSubtubesCarryAllPrescribedAdaptedCharts",
+  "KnotHolonomy.ProofExecution20261113.OriginalClosedSubtubesPreserveVerticalNormalizationAndPositiveFrames",
+  "KnotHolonomy.ProofExecution20261113.OriginalClosedTubeAndProductTailsShareOneSmoothMetric",
+  "KnotHolonomy.ProofExecution20261113.OriginalCompactRawEnergyBoundsItsActualSeparatedWindows",
+  "KnotHolonomy.ProofExecution20261113.OriginalCompatibleTubeDataRealizeMetricAndAngularForm",
+  "KnotHolonomy.ProofExecution20261113.OriginalConeTransitionsAndPositiveSubtubesRetainTheConnection",
+  "KnotHolonomy.ProofExecution20261113.OriginalCountableThresholdChildHasItsActualPositiveNativeChart",
+  "KnotHolonomy.ProofExecution20261113.OriginalEveryPhysicalCenterHasTheSignedEquationOnItsOwnActualWeakJet",
+  "KnotHolonomy.ProofExecution20261113.OriginalEveryPhysicalCenterOverTheOpenRegionRetainsItsWholeChartAndAllLifts",
+  "KnotHolonomy.ProofExecution20261113.OriginalEverySmallCutoffRealizesTheMetricTubeAndBothEnds",
+  "KnotHolonomy.ProofExecution20261113.OriginalFixedPhysicalGaugesGiveAllStrongOrdersOnEveryLaterCountableSubcover",
+  "KnotHolonomy.ProofExecution20261113.OriginalHighTubePointsReadTheirNativeEndCoordinates",
+  "KnotHolonomy.ProofExecution20261113.OriginalLocalConeMetricsAgreeAcrossEveryFrameAndBothEnds",
+  "KnotHolonomy.ProofExecution20261113.OriginalMaximalNativeCyclicAtlasHasItsActualFullLiftEnergy",
+  "KnotHolonomy.ProofExecution20261113.OriginalMetricHalfTubePreservesTheChartConnectionOnItsBase",
+  "KnotHolonomy.ProofExecution20261113.OriginalMetricHalfTubeRetainsTheSameNormalInverse",
+  "KnotHolonomy.ProofExecution20261113.OriginalNativeEndInverseSuppliesSmoothTubeGerms",
+  "KnotHolonomy.ProofExecution20261113.OriginalNativeFiniteBoundaryCatalogueHasItsActualGaugeCovariantGradient",
+  "KnotHolonomy.ProofExecution20261113.OriginalNormalChartReadsTheNativeAngularFormAboveHalf",
+  "KnotHolonomy.ProofExecution20261113.OriginalOneClosedSubtubeFitsBothActualEndMetrics",
+  "KnotHolonomy.ProofExecution20261113.OriginalOneMetricTubeCarriesBothAngularEndLaws",
+  "KnotHolonomy.ProofExecution20261113.OriginalOnePhysicalSignAndTheSameActualWeakJetsSurviveRestrictionToTheCenteredBall",
+  "KnotHolonomy.ProofExecution20261113.OriginalOnePhysicalSubsequenceHasAllSignedStrongOrdersOnOneQuarterBall",
+  "KnotHolonomy.ProofExecution20261113.OriginalOnePositiveSubtubeFitsBothMetricsAndAngularForms",
+  "KnotHolonomy.ProofExecution20261113.OriginalOnePositiveSubtubeFitsTheConnectionAndBothEnds",
+  "KnotHolonomy.ProofExecution20261113.OriginalOneSelectedCoulombSubsequenceGainsEveryStrongOrderWithZeroProjection",
+  "KnotHolonomy.ProofExecution20261113.OriginalOneSignedRadiusServesEveryUniformLimitOfTheChosenPhysicalGauge",
+  "KnotHolonomy.ProofExecution20261113.OriginalOneTubeHasExactConeAndAngularTransitionLaws",
+  "KnotHolonomy.ProofExecution20261113.OriginalOrderedFourCoordinatesCoverTheRelativeNormalDiskBundle",
+  "KnotHolonomy.ProofExecution20261113.OriginalOrientedNormalFramesTrivializeTheRelativeMetric",
+  "KnotHolonomy.ProofExecution20261113.OriginalOrientedSurfaceChartsParametrizeEveryRelativeNormalDisk",
+  "KnotHolonomy.ProofExecution20261113.OriginalPhysicalGaugesOverTheOpenRegionRealizeAllOrdersOnEverySubsequentCountableFamily",
+  "KnotHolonomy.ProofExecution20261113.OriginalPhysicalLogNeckHasItsActualGoodSpherePeriodsAndCaps",
+  "KnotHolonomy.ProofExecution20261113.OriginalPositiveMetricAndAngularFormOnOneTube",
+  "KnotHolonomy.ProofExecution20261113.OriginalPositiveSubtubeRetainsItsNormalInverseAndBothEndLaws",
+  "KnotHolonomy.ProofExecution20261113.OriginalPositiveSubtubeRetainsTheScalarConnectionAndBothEndLaws",
+  "KnotHolonomy.ProofExecution20261113.OriginalPositiveTubeChartsCarryTheConeAndConnectionLaws",
+  "KnotHolonomy.ProofExecution20261113.OriginalPositiveTubeChartsRetainTheirScalarConnectionOnEveryWindow",
+  "KnotHolonomy.ProofExecution20261113.OriginalPuncturedMaximalDeckAtlasEventuallyCapturesItsActualCandidates",
+  "KnotHolonomy.ProofExecution20261113.OriginalPuncturedNativeAtlasesAttainTheirActualSharpMaximum",
+  "KnotHolonomy.ProofExecution20261113.OriginalPuncturedNativeAtlasesAttainTheirActualSharpMaximum.PunctureSupport",
+  "KnotHolonomy.ProofExecution20261113.OriginalRelativeClosedNormalDisksOverCompactBasesAreCompact",
+  "KnotHolonomy.ProofExecution20261113.OriginalRelativeTubeCarriesAdaptedNormalChartsOfOneRadius",
+  "KnotHolonomy.ProofExecution20261113.OriginalRetainedPhysicalChildHasItsActualProtectedClassicalASD",
+  "KnotHolonomy.ProofExecution20261113.OriginalRetainedPhysicalThresholdAtomHasItsActualShrinkingGoodChildPlateau",
+  "KnotHolonomy.ProofExecution20261113.OriginalRetainedThresholdChildSuppliesItsActualCompactCoulombAtlas",
+  "KnotHolonomy.ProofExecution20261113.OriginalSeamProductFormsGiveTheSurfaceMetric",
+  "KnotHolonomy.ProofExecution20261113.OriginalSelectedWeakLogCellHasItsActualFullPhysicalAnnulus",
+  "KnotHolonomy.ProofExecution20261113.OriginalSeparatedWindowsBoundTheirActualPeriodicAnnulusEnergy",
+  "KnotHolonomy.ProofExecution20261113.OriginalSeparatedWindowsClassifyTheirActualTotalOneStableChain",
+  "KnotHolonomy.ProofExecution20261113.OriginalSeparatedWindowsHaveTheirActualFullEnergyBudget",
+  "KnotHolonomy.ProofExecution20261113.OriginalSeparatedWindowsLeaveTheirActualPhysicalEnergyRemainder",
+  "KnotHolonomy.ProofExecution20261113.OriginalSeparatedWindowsSupplyTheirActualCutChargeIndexBudget",
+  "KnotHolonomy.ProofExecution20261113.OriginalSignedTemporalCurlRowsShareThePhysicalGreenPairing",
+  "KnotHolonomy.ProofExecution20261113.OriginalSignedTemporalRowsInheritThePhysicalScalarGapAndJetBound",
+  "KnotHolonomy.ProofExecution20261113.OriginalTargetChernSimonsHasItsActualBanachCubic",
+  "KnotHolonomy.ProofExecution20261113.OriginalTargetChernSimonsHasItsActualBanachQuadratic",
+  "KnotHolonomy.ProofExecution20261113.OriginalTargetHasItsUnconditionalNativeChernSimons",
+  "KnotHolonomy.ProofExecution20261113.OriginalTargetPerturbedFunctionalHasItsActualBanachSmoothness",
+  "KnotHolonomy.ProofExecution20261113.OriginalThresholdChildHasItsActualNativeOverlap",
+  "KnotHolonomy.ProofExecution20261113.OriginalThresholdChildReadsItsSameNormalizedSignedChernMeasure",
+  "KnotHolonomy.ProofExecution20261113.OriginalTubeAndEndBilinearFormsAgreeAboveHalf",
+  "KnotHolonomy.ProofExecution20261113.OriginalUniformRelativeTubeHasClosedSmallerImages",
+  "KnotHolonomy.ProofExecution20261113.OriginalVanishingPhysicalSelfDualReadsSupplyZeroSignedForcingJets",
+  "KnotHolonomy.ProofExecution20261113.OriginalVanishingProjectedPairsGiveAllStrongOrdersOnTheActualCore",
+  "KnotHolonomy.ProofExecution20261113.OriginalWeakPhysicalLogRingHasItsActualSmallCellNoNeckEnergy",
+  "KnotHolonomy.ProofExecution20261113.OriginalWeightedBoundaryGradientConvergesInItsActualNativeL2",
+  "KnotHolonomy.ProofExecution20261113.OriginalWeightedSurfaceMetricAgreesWithBothEnds",
+]
+moreLeanArgs = ["-DmaxHeartbeats=2000000"]

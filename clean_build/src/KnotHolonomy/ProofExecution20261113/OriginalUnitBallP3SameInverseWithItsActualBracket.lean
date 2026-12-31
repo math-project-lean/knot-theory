@@ -1,0 +1,504 @@
+import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3SameNeumannInverseHasBothActualSides
+import KnotHolonomy.ProofExecution20261113.OriginalCompactCoulombNeumannInverseWithItsActualSmallBracket
+
+noncomputable section
+open Filter Set MeasureTheory Function
+open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix Classical
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option debug.skipKernelTC false
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 12000000
+set_option synthInstance.maxHeartbeats 200000
+set_option maxSynthPendingDepth 4
+
+namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3SameInverseWithItsActualBracket
+
+open private small_bracket_perturbation from KnotHolonomy.ProofExecution20261113.OriginalCompactCoulombNeumannInverseWithItsActualSmallBracket
+open private originalModelCommutatorBilinear_props from KnotHolonomy.ProofExecution20261113.OriginalCompactCoulombNeumannInverseWithItsActualSmallBracket
+
+private abbrev E4 := S4StereographicMetric.E4
+private abbrev B := Metric.ball (0 : E4) 1
+private abbrev S := ↥(Metric.sphere (0 : E4) 1)
+private abbrev μ : Measure E4 := (volume : Measure E4).restrict B
+private abbrev σ : Measure S := (volume : Measure E4).toSphere
+private abbrev b := S4StereographicMetric.basis
+private abbrev Adj := KnotHolonomy.FullContracts20261013.ASDAdjoint.AdjointModel
+private abbrev F := Lp ℝ 2 μ
+private abbrev M := Lp ℝ 2 σ
+private abbrev Idx := Fin (Module.finrank ℝ Adj)
+private abbrev basisAdj := stdOrthonormalBasis ℝ Adj
+private abbrev sumCoord (v : Idx → ℝ) : Adj := ∑ i : Idx, v i • basisAdj i
+private abbrev bracket :=
+  KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient.originalModelCommutatorBilinear
+private abbrev U (ep : ℝ≥0∞) := Lp Adj ep μ
+private abbrev Jets (ep : ℝ≥0∞) := U ep × ((Fin 4 → U ep) × (Fin 4 → Fin 4 → U ep))
+
+private abbrev weakSlot {ep : ℝ≥0∞} (f g : U ep) (i : Fin 4) : Prop :=
+  ∀ (ψ : E4 → ℝ), ContDiff ℝ ∞ ψ → HasCompactSupport ψ → tsupport ψ ⊆ B →
+    (∫ x : E4, ψ x • g x ∂μ) = -(∫ x : E4, fderiv ℝ ψ x (b i) • f x ∂μ)
+
+private abbrev WeakRows {ep : ℝ≥0∞} (a : Jets ep) : Prop :=
+  (∀ i : Fin 4, weakSlot a.1 (a.2.1 i) i) ∧
+  (∀ i j : Fin 4, weakSlot (a.2.1 i) (a.2.2 i j) j)
+
+private abbrev bracketRow {ep : ℝ≥0∞} (a : Jets ep)
+    (c : Fin 4 → Lp Adj 4 μ) (x : E4) : Adj :=
+  ∑ i : Fin 4, bracket (c i x) (a.2.1 i x)
+
+private def HolderAt (ep : ℝ≥0∞) : Prop :=
+  ∀ hp : 1 ≤ ep,
+    letI : Fact (1 ≤ ep) := ⟨hp⟩
+    ∃ Cbr > (0 : ℝ), ∀ (a : Jets ep), WeakRows a → ∀ c : Fin 4 → Lp Adj 4 μ,
+      MemLp (bracketRow a c) ep μ ∧
+      (eLpNorm (bracketRow a c) ep μ).toReal ≤ Cbr * (∑ i : Fin 4, ‖c i‖) * ‖a‖
+
+private theorem the_actual_bracket_estimate_at_three : HolderAt 3 := by
+  have h : HolderAt (ENNReal.ofReal 3) := by
+    intro hp
+    let : Fact (1 ≤ ENNReal.ofReal 3) := ⟨hp⟩
+    have hDomain :=
+      OriginalCompactAdjointSobolevCoulombProduct.same_original_adjoint_W2p_domain_supplies_actual_Coulomb_bracket_estimate
+        (3 : ℝ) (by norm_num)
+    obtain ⟨_, W, hW, _, _, _, _, _, avg, lap, _, _, _, _, _, hBracket⟩ := hDomain
+    obtain ⟨Cbr, hCbr, hEstimate⟩ := hBracket (by norm_num)
+    refine ⟨Cbr, hCbr, ?_⟩
+    intro a ha c
+    have hMem : a ∈ W := by
+      change a ∈ (W : Set (Jets (ENNReal.ofReal 3)))
+      rw [hW]
+      exact ⟨fun i ψ hψ => ha.1 i ψ hψ.1 hψ.2.1 hψ.2.2,
+        fun i j ψ hψ => ha.2 i j ψ hψ.1 hψ.2.1 hψ.2.2⟩
+    exact (hEstimate ⟨a, hMem⟩).2.2.2 c
+  have he : ENNReal.ofReal (3 : ℝ) = 3 := by norm_num
+  rwa [he] at h
+
+private def FirstApproxAt (ep : ℝ≥0∞) : Prop :=
+  ∀ (v : U ep) (g : Fin 4 → U ep),
+    (∀ (ψ : E4 → ℝ), ContDiff ℝ ∞ ψ → HasCompactSupport ψ → tsupport ψ ⊆ B →
+      ∀ i : Fin 4, (∫ x : E4, ψ x • g i x ∂μ) = -(∫ x : E4, fderiv ℝ ψ x (b i) • v x ∂μ)) →
+    ∃ f : ℕ → E4 → Adj,
+      (∀ n, ContDiff ℝ ∞ (f n) ∧ HasCompactSupport (f n)) ∧
+      ∀ i : Fin 4, Tendsto (fun n => eLpNorm
+        (fun x : E4 => fderiv ℝ (f n) x (b i) - g i x) ep μ) atTop (𝓝 0)
+
+private theorem the_actual_first_approximation_at_three : FirstApproxAt 3 := by
+  have h : FirstApproxAt (ENNReal.ofReal 3) := by
+    refine Exists.elim
+      (OriginalCompactAdjointSobolevCoulombProduct.original_unit_ball_weak_adjoint_first_jets_have_smooth_density_and_critical_bound
+        (3 : ℝ) (by norm_num) (by norm_num)) ?_
+    intro C hC v g hv
+    obtain ⟨f, hf, _, hgrad⟩ := (hC.2 v g hv).2.2
+    exact ⟨f, hf, hgrad⟩
+  have he : ENNReal.ofReal (3 : ℝ) = 3 := by norm_num
+  rwa [he] at h
+
+private theorem perturbation_preserves_both_sides
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (L Pa : X →L[ℝ] Y) (J Ja : Y →L[ℝ] X) (N : X →L[ℝ] X)
+    (hLJ : L.comp J = ContinuousLinearMap.id ℝ Y)
+    (hJL : J.comp L = ContinuousLinearMap.id ℝ X)
+    (hN : ∀ x : X, N (x + J (Pa x)) = x ∧ N x + J (Pa (N x)) = x)
+    (hJa : Ja = N.comp J) :
+    (L + Pa).comp Ja = ContinuousLinearMap.id ℝ Y ∧
+      Ja.comp (L + Pa) = ContinuousLinearMap.id ℝ X := by
+  have hLeft (y : Y) : L (J y) = y :=
+    congrArg (fun T : Y →L[ℝ] Y => T y) hLJ
+  have hRight (x : X) : J (L x) = x :=
+    congrArg (fun T : X →L[ℝ] X => T x) hJL
+  constructor
+  · apply ContinuousLinearMap.ext
+    intro y
+    rw [hJa]
+    change L (N (J y)) + Pa (N (J y)) = y
+    simpa only [map_add, hLeft] using congrArg L (hN (J y)).2
+  · apply ContinuousLinearMap.ext
+    intro x
+    rw [hJa]
+    change N (J (L x + Pa x)) = x
+    rw [map_add, hRight]
+    exact (hN x).1
+
+theorem the_same_unit_ball_p3_inverse_with_its_actual_bracket_has_both_sides :
+  let E4 := S4StereographicMetric.E4;
+  let B := Metric.ball (0 : E4) 1;
+  let S := ↥(Metric.sphere (0 : E4) 1);
+  let μ := (volume : Measure E4).restrict B;
+  let σ : Measure S := (volume : Measure E4).toSphere;
+  let F := Lp ℝ 2 μ;
+  let M := Lp ℝ 2 σ;
+  let A := PiLp 2 (fun _ : Fin 5 => F);
+  let G := WithLp 2 (F × M);
+  let V := (μ Set.univ).toReal;
+  let b := S4StereographicMetric.basis;
+  let d := fun (f : E4 → ℝ) (i : Fin 4) (x : E4) => fderiv ℝ f x (b i);
+  let Smooth : Set A := {a | ∃ f : E4 → ℝ, ContDiff ℝ ∞ f ∧
+    ((a 0 : F) : E4 → ℝ) =ᵐ[μ] f ∧
+    ∀ i : Fin 4, ((a i.succ : F) : E4 → ℝ) =ᵐ[μ] d f i};
+  let Weak : Set A := {a | ∀ φ : E4 → ℝ,
+    ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ B →
+    ∀ i : Fin 4, (∫ x : E4, (a i.succ : F) x * φ x ∂μ) =
+      -(∫ x : E4, (a 0 : F) x * d φ i x ∂μ)};
+  let C := Metric.closedBall (0 : E4) 1;
+  let dc := fun (u : E4 → ℝ) (i : Fin 4) (x : E4) => fderivWithin ℝ u C x (b i);
+  let lapC := fun (u : E4 → ℝ) (x : E4) =>
+    ∑ i : Fin 4, fderivWithin ℝ (dc u i) C x (b i);
+  let normalC := fun (u : E4 → ℝ) (θ : S) =>
+    fderivWithin ℝ u C (θ : E4) (θ : E4);
+  let normal := fun (u : E4 → ℝ) (θ : S) => fderiv ℝ u (θ : E4) (θ : E4);
+  let lap := fun (u : E4 → ℝ) (x : E4) => ∑ i : Fin 4, fderiv ℝ (d u i) x (b i);
+  0 < V ∧
+  ∃ (H : Submodule ℝ A) (avg : H →L[ℝ] ℝ) (constant : ℝ →L[ℝ] H) (trace : H →L[ℝ] M),
+    (H : Set A) = Weak ∧ (H : Set A) = closure Smooth ∧ IsClosed (H : Set A) ∧
+    (∀ u v : H, (u.val 0 : F) = v.val 0 → u = v) ∧
+    (∀ u : H, avg u = (∫ x : E4, (u.val 0 : F) x ∂μ) / V) ∧
+    (∀ (t : ℝ), avg (constant t) = t ∧
+      (((constant t).val 0 : F) : E4 → ℝ) =ᵐ[μ] (fun _ => t) ∧
+      ((trace (constant t) : M) : S → ℝ) =ᵐ[σ] (fun _ => t) ∧
+      (∀ i : Fin 4, (constant t).val i.succ = 0)) ∧
+    (∀ u : H, ‖trace u‖ ^ 2 ≤ 32 * ‖u‖ ^ 2) ∧
+    (∀ u : H, avg u = 0 → ‖u‖ ^ 2 ≤ 65 * ∑ i : Fin 4, ‖u.val i.succ‖ ^ 2) ∧
+    (∀ (v : H) (f : E4 → ℝ), ContDiff ℝ ∞ f →
+      ((v.val 0 : F) : E4 → ℝ) =ᵐ[μ] f →
+      (∀ i : Fin 4, ((v.val i.succ : F) : E4 → ℝ) =ᵐ[μ] d f i) →
+      ((trace v : M) : S → ℝ) =ᵐ[σ] (fun θ : S => f (θ : E4))) ∧
+    let test := fun (d : G) (u v : H) =>
+      (∑ i : Fin 4, ∫ x : E4, (u.val i.succ : F) x * (v.val i.succ : F) x ∂μ) =
+        (∫ θ : S, ((WithLp.ofLp d).2 : M) θ * (trace v : M) θ ∂σ) -
+          (∫ x : E4, ((WithLp.ofLp d).1 : F) x * (v.val 0 : F) x ∂μ);
+    ∃ P : Submodule ℝ G,
+      (P : Set G) = {d | (∫ x : E4, ((WithLp.ofLp d).1 : F) x ∂μ) =
+                        (∫ θ : S, ((WithLp.ofLp d).2 : M) θ ∂σ)} ∧
+      IsClosed (P : Set G) ∧
+      ∃ inverse : P →L[ℝ] LinearMap.ker avg.toLinearMap,
+        (∀ d : P,
+          let u : H := (inverse d).val;
+          avg u = 0 ∧
+          ‖u‖ ≤ (65 * (1 + Real.sqrt 32)) * ‖d‖ ∧
+          (∀ v : H, test d.val u v) ∧
+          (∀ u' : H, avg u' = 0 → (∀ v : H, test d.val u' v) → u' = u)) ∧
+        (∀ (u : E4 → ℝ) (a : H), ContDiff ℝ ∞ u → avg a = 0 →
+          ((a.val 0 : F) : E4 → ℝ) =ᵐ[μ] u →
+          (∀ i : Fin 4, ((a.val i.succ : F) : E4 → ℝ) =ᵐ[μ] d u i) →
+          ∃ d₀ : P,
+            (((WithLp.ofLp d₀.val).1 : F) : E4 → ℝ) =ᵐ[μ] lap u ∧
+            (((WithLp.ofLp d₀.val).2 : M) : S → ℝ) =ᵐ[σ] normal u ∧
+            (inverse d₀).val = a) ∧
+        let p : ℝ := 3;
+          let ep : ℝ≥0∞ := 3;
+          letI : Fact (1 ≤ ep) := ⟨by norm_num [ep]⟩;
+          let dS := fun (x y : S) => Real.arccos (inner ℝ (x : E4) (y : E4));
+          let surf := fun h : E4 → ℝ =>
+            (∫⁻ x : S, ENNReal.ofReal (|h (x : E4)| ^ p) ∂σ) +
+            ∫⁻ q : S × S, ENNReal.ofReal (|h (q.2 : E4) - h (q.1 : E4)| ^ p /
+              (dS q.1 q.2) ^ (p + 2)) ∂(σ.prod σ);
+          let N := fun f : E4 → ℝ => (eLpNorm f ep μ).toReal;
+          let W₂ := fun f : E4 → ℝ => N f + (∑ i : Fin 4, N (dc f i)) +
+            ∑ i : Fin 4, ∑ j : Fin 4, N (dc (dc f i) j);
+          ∃ Aₚ > (0 : ℝ),
+            (∀ (d₀ : P) (fSmooth hSmooth : E4 → ℝ),
+              ContDiff ℝ ∞ fSmooth → ContDiff ℝ ∞ hSmooth →
+              surf hSmooth < ⊤ →
+              (((WithLp.ofLp d₀.val).1 : F) : E4 → ℝ) =ᵐ[μ] fSmooth →
+              (((WithLp.ofLp d₀.val).2 : M) : S → ℝ) =ᵐ[σ]
+                (fun θ : S => hSmooth (θ : E4)) →
+              let u : H := (inverse d₀).val;
+              ∃ (uSmooth : E4 → ℝ) (approximants : ℕ → E4 → ℝ),
+                ContDiffOn ℝ ∞ uSmooth C ∧
+                ((u.val 0 : F) : E4 → ℝ) =ᵐ[μ] uSmooth ∧
+                (∀ i : Fin 4, ((u.val i.succ : F) : E4 → ℝ) =ᵐ[μ] dc uSmooth i) ∧
+                EqOn (lapC uSmooth) fSmooth C ∧
+                (∀ θ : S, normalC uSmooth θ = hSmooth (θ : E4)) ∧
+                ((trace u : M) : S → ℝ) =ᵐ[σ] (fun θ : S => uSmooth (θ : E4)) ∧
+                (∫ x : E4, uSmooth x ∂μ) = 0 ∧
+                (∀ n, ContDiff ℝ ∞ (approximants n) ∧ HasCompactSupport (approximants n)) ∧
+                TendstoUniformlyOn approximants uSmooth atTop C ∧
+                (∀ i : Fin 4, TendstoUniformlyOn (fun n => d (approximants n) i) (dc uSmooth i) atTop C) ∧
+                TendstoUniformlyOn (fun n => lap (approximants n)) (lapC uSmooth) atTop C ∧
+                MemLp uSmooth ep μ ∧ (∀ i : Fin 4, MemLp (dc uSmooth i) ep μ) ∧
+                (∀ i j : Fin 4, MemLp (dc (dc uSmooth i) j) ep μ) ∧
+                W₂ uSmooth ≤ Aₚ * (N fSmooth + (surf hSmooth).toReal ^ (1 / p))) ∧
+            let BN := fun h : S → ℝ =>
+              (∫⁻ x : S, ENNReal.ofReal (|h x| ^ p) ∂σ) +
+              ∫⁻ q : S × S, ENNReal.ofReal (|h q.2 - h q.1| ^ p /
+                (dS q.1 q.2) ^ (p + 2)) ∂(σ.prod σ);
+            let Jp := Lp ℝ ep μ;
+            (∀ (data : P) (h : S → ℝ),
+              let f : E4 → ℝ := (WithLp.ofLp data.val).1;
+              MemLp f ep μ → Measurable h → BN h < ⊤ →
+              (((WithLp.ofLp data.val).2 : M) : S → ℝ) =ᵐ[σ] h →
+              let u : H := (inverse data).val;
+              ∃ (U₀ : Jp) (U₁ : Fin 4 → Jp) (U₂ : Fin 4 → Fin 4 → Jp),
+                (fun x : E4 => U₀ x) =ᵐ[μ] ((u.val 0 : F) : E4 → ℝ) ∧
+                (∀ i : Fin 4, (fun x : E4 => U₁ i x) =ᵐ[μ] ((u.val i.succ : F) : E4 → ℝ)) ∧
+                (∀ i j : Fin 4, ∀ ψ : E4 → ℝ,
+                  ContDiff ℝ ∞ ψ → HasCompactSupport ψ → tsupport ψ ⊆ B →
+                  (∫ x : E4, U₂ i j x * ψ x ∂μ) = -(∫ x : E4, U₁ i x * d ψ j x ∂μ)) ∧
+                (∀ᵐ x : E4 ∂μ, (∑ i : Fin 4, U₂ i i x) = f x) ∧
+                N (fun x : E4 => U₀ x) + (∑ i : Fin 4, N (fun x : E4 => U₁ i x)) +
+                  (∑ i : Fin 4, ∑ j : Fin 4, N (fun x : E4 => U₂ i j x)) ≤
+                    Aₚ * (N f + (BN h).toReal ^ (1 / p))) ∧
+            let C₀ := KnotHolonomy.FullContracts20261013.ASDAdjoint.AdjointModel;
+            letI : MeasurableSpace C₀ := borel C₀;
+            letI : BorelSpace C₀ := ⟨rfl⟩;
+            let I := Fin (Module.finrank ℝ C₀);
+            let basis := stdOrthonormalBasis ℝ C₀;
+            let coord := fun (a : I) (z : C₀) => (basis.repr z) a;
+            let sumCoord := fun (v : I → ℝ) => ∑ a : I, v a • basis a;
+            let VNorm := fun (f : E4 → C₀) => (eLpNorm f ep μ).toReal;
+            let VB := fun h : S → C₀ =>
+              (∫⁻ x : S, ENNReal.ofReal (‖h x‖ ^ p) ∂σ) +
+              ∫⁻ q : S × S, ENNReal.ofReal (‖h q.2 - h q.1‖ ^ p /
+                (dS q.1 q.2) ^ (p + 2)) ∂(σ.prod σ);
+            ∃ lift : (I → P) →L[ℝ] (I → LinearMap.ker avg.toLinearMap),
+              (∀ (datum : I → P) (a : I), lift datum a = inverse (datum a)) ∧
+              (∀ (f : E4 → C₀) (h : S → C₀),
+                MemLp f 2 μ → MemLp f ep μ → Measurable h → MemLp h 2 σ → VB h < ⊤ →
+                (∫ x : E4, f x ∂μ) + (∫ θ : S, h θ ∂σ) = 0 →
+                ∃ datum : I → P,
+                  (∀ a : I, (((WithLp.ofLp (datum a).val).1 : F) : E4 → ℝ) =ᵐ[μ]
+                    (fun x => coord a (f x))) ∧
+                  (∀ a : I, (((WithLp.ofLp (datum a).val).2 : M) : S → ℝ) =ᵐ[σ]
+                    (fun θ => -(coord a (h θ)))) ∧
+                  let u := fun a : I => (lift datum a).val;
+                  let J := fun (v : I → H) (k : Fin 5) (x : E4) =>
+                    sumCoord (fun a => ((v a).val k : F) x);
+                  let T := fun (v : I → H) (θ : S) => sumCoord (fun a => (trace (v a) : M) θ);
+                  let testV := fun (w v : I → H) =>
+                    (∑ i : Fin 4, ∫ x : E4, inner ℝ (J w i.succ x) (J v i.succ x) ∂μ) =
+                      -(∫ θ : S, inner ℝ (h θ) (T v θ) ∂σ) -
+                      (∫ x : E4, inner ℝ (f x) (J v 0 x) ∂μ);
+                  (∀ a, avg (u a) = 0) ∧ (∫ x : E4, J u 0 x ∂μ) = 0 ∧
+                  (∀ v : I → H, testV u v) ∧
+                  (∀ w : I → H, (∀ a, avg (w a) = 0) → (∀ v : I → H, testV w v) → w = u) ∧
+                  ∃ (U₀ : E4 → C₀) (U₁ : Fin 4 → E4 → C₀) (U₂ : Fin 4 → Fin 4 → E4 → C₀),
+                    U₀ =ᵐ[μ] J u 0 ∧
+                    (∀ i : Fin 4, U₁ i =ᵐ[μ] J u i.succ) ∧
+                    MemLp U₀ ep μ ∧ (∀ i, MemLp (U₁ i) ep μ) ∧
+                    (∀ i j, MemLp (U₂ i j) ep μ) ∧
+                    (∀ i j, ∀ ψ : E4 → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+                      tsupport ψ ⊆ B →
+                      (∫ x : E4, ψ x • U₂ i j x ∂μ) = -(∫ x : E4, d ψ j x • U₁ i x ∂μ)) ∧
+                    (∀ᵐ x : E4 ∂μ, (∑ i : Fin 4, U₂ i i x) = f x) ∧
+                    VNorm U₀ + (∑ i : Fin 4, VNorm (U₁ i)) +
+                      (∑ i : Fin 4, ∑ j : Fin 4, VNorm (U₂ i j)) ≤
+                        (Module.finrank ℝ C₀ : ℝ) * Aₚ *
+                          (VNorm f + (VB h).toReal ^ (1 / p))) ∧
+              let B₀ := Lp C₀ ep σ;
+              let B₁ := Lp C₀ ep (σ.prod σ);
+              let gap := fun (h : S → C₀) (q : S × S) =>
+                ((dS q.1 q.2) ^ ((p + 2) / p))⁻¹ • (h q.2 - h q.1);
+              let U := Lp C₀ ep μ;
+              let Jets := U × ((Fin 4 → U) × (Fin 4 → Fin 4 → U));
+              let Weak := fun (f g : U) (i : Fin 4) =>
+                ∀ ψ : E4 → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ → tsupport ψ ⊆ B →
+                  (∫ x : E4, ψ x • g x ∂μ) = -(∫ x : E4, d ψ i x • f x ∂μ);
+              ∃ (Trace : Submodule ℝ (B₀ × B₁)) (W : Submodule ℝ Jets),
+                (Trace : Set (B₀ × B₁)) =
+                  {a | (fun q : S × S => a.2 q) =ᵐ[σ.prod σ] gap (fun θ : S => a.1 θ)} ∧
+                (W : Set Jets) = {a | (∀ i : Fin 4, Weak a.1 (a.2.1 i) i) ∧
+                  (∀ i j : Fin 4, Weak (a.2.1 i) (a.2.2 i j) j)} ∧
+                IsClosed (Trace : Set (B₀ × B₁)) ∧ IsClosed (W : Set Jets) ∧
+                CompleteSpace Trace ∧ CompleteSpace W ∧ Function.Injective (fun a : W => a.val.1) ∧
+                let Data := U × Trace;
+                ∃ (defect : Data →L[ℝ] C₀) (avgV : W →L[ℝ] C₀) (lapV : W →L[ℝ] U),
+                  (∀ y : Data, defect y =
+                    (∫ x : E4, y.1 x ∂μ) + (∫ θ : S, y.2.val.1 θ ∂σ)) ∧
+                  (∀ a : W, avgV a = V⁻¹ • (∫ x : E4, a.val.1 x ∂μ)) ∧
+                  (∀ a : W, lapV a = ∑ i : Fin 4, a.val.2.2 i i) ∧
+                  let Ya := LinearMap.ker defect.toLinearMap;
+                  let Wa := LinearMap.ker avgV.toLinearMap;
+                  IsClosed (Ya : Set Data) ∧ IsClosed (Wa : Set W) ∧
+                  CompleteSpace Ya ∧ CompleteSpace Wa ∧
+                  ∃ J : Ya →L[ℝ] Wa,
+                    (∀ y : Ya, ‖(J y).val.val‖ ≤ 3 * (Module.finrank ℝ C₀ : ℝ) * Aₚ * ‖y.val‖) ∧
+                    (∀ y : Ya,
+                      let f : E4 → C₀ := y.val.1;
+                      let h : S → C₀ := y.val.2.val.1;
+                      let a : W := (J y).val;
+                      lapV a = y.val.1 ∧
+                      ∃ datum : I → P,
+                        (∀ j : I, (((WithLp.ofLp (datum j).val).1 : F) : E4 → ℝ) =ᵐ[μ]
+                          (fun x => coord j (f x))) ∧
+                        (∀ j : I, (((WithLp.ofLp (datum j).val).2 : M) : S → ℝ) =ᵐ[σ]
+                          (fun θ => -(coord j (h θ)))) ∧
+                        let u := fun j : I => (lift datum j).val;
+                        let JH := fun (v : I → H) (k : Fin 5) (x : E4) =>
+                          sumCoord (fun j => ((v j).val k : F) x);
+                        let TH := fun (v : I → H) (θ : S) => sumCoord (fun j => (trace (v j) : M) θ);
+                        ((fun x : E4 => a.val.1 x) =ᵐ[μ] JH u 0) ∧
+                        (∀ i : Fin 4, (fun x : E4 => a.val.2.1 i x) =ᵐ[μ] JH u i.succ) ∧
+                        (∀ v : I → H,
+                          (∑ i : Fin 4, ∫ x : E4, inner ℝ (a.val.2.1 i x) (JH v i.succ x) ∂μ) =
+                            -(∫ θ : S, inner ℝ (h θ) (TH v θ) ∂σ) -
+                            (∫ x : E4, inner ℝ (f x) (JH v 0 x) ∂μ))) ∧
+                    (∀ (R : E4 ≃ₗᵢ[ℝ] E4) (Q : C₀ ≃ₗᵢ[ℝ] C₀),
+                      let rS := fun θ : S => (⟨R (θ : E4), by
+                        change dist (R (θ : E4)) 0 = 1
+                        calc
+                          dist (R (θ : E4)) 0 = ‖R (θ : E4)‖ := dist_zero_right _
+                          _ = ‖(θ : E4)‖ := R.norm_map _
+                          _ = dist (θ : E4) 0 := (dist_zero_right _).symm
+                          _ = 1 := θ.property
+                      ⟩ : S)
+                      let r := fun k i : Fin 4 => inner ℝ (b k) (R (b i));
+                      ∃ (pullBulk : U ≃ₗᵢ[ℝ] U) (pullTrace : Trace ≃ₗᵢ[ℝ] Trace)
+                        (pullY : Ya ≃ₗᵢ[ℝ] Ya) (pullW : W ≃L[ℝ] W)
+                        (pullZeroMean : Wa ≃L[ℝ] Wa),
+                        (∀ f : U, (fun x : E4 => pullBulk f x) =ᵐ[μ] fun x => Q (f (R x))) ∧
+                        (∀ h : Trace, (fun θ : S => (pullTrace h).val.1 θ) =ᵐ[σ]
+                          fun θ => Q (h.val.1 (rS θ))) ∧
+                        (∀ h : Trace, (fun q : S × S => (pullTrace h).val.2 q) =ᵐ[σ.prod σ]
+                          fun q => Q (h.val.2 (rS q.1, rS q.2))) ∧
+                        (∀ y : Ya, (pullY y).val = (pullBulk y.val.1, pullTrace y.val.2)) ∧
+                        (∀ a : W,
+                          (pullW a).val.1 = pullBulk a.val.1 ∧
+                          (∀ i : Fin 4, (pullW a).val.2.1 i =
+                            ∑ k : Fin 4, r k i • pullBulk (a.val.2.1 k)) ∧
+                          (∀ i j : Fin 4, (pullW a).val.2.2 i j =
+                            ∑ k : Fin 4, ∑ l : Fin 4, (r k i * r l j) • pullBulk (a.val.2.2 k l))) ∧
+                        (∀ a : Wa, (pullZeroMean a).val = pullW a.val) ∧
+                        ∀ y : Ya, pullZeroMean (J y) = J (pullY y)) ∧
+                    ∃ L : Wa →L[ℝ] Ya,
+                      (∀ a : Wa, (L a).val.1 = lapV a.val) ∧
+                      (∀ a : Wa, ∀ ψ : E4 → ℝ, ContDiff ℝ ∞ ψ →
+                        (∑ i : Fin 4, ∫ x : E4, d ψ i x • a.val.val.2.1 i x ∂μ) =
+                          -(∫ x : E4, ψ x • (L a).val.1 x ∂μ) -
+                            (∫ θ : S, ψ (θ : E4) • (L a).val.2.val.1 θ ∂σ)) ∧
+                      L.comp J = ContinuousLinearMap.id ℝ Ya ∧
+                      J.comp L = ContinuousLinearMap.id ℝ Wa ∧
+                      let bracket := KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient.originalModelCommutatorBilinear;
+                      let R := fun (c : Fin 4 → Lp C₀ 4 μ) (a : Wa) (x : E4) =>
+                        ∑ i : Fin 4, bracket (c i x) (a.val.val.2.1 i x);
+                      let NoFlux := fun (c : Fin 4 → Lp C₀ 4 μ) =>
+                        ∀ u : E4 → C₀, ContDiff ℝ ∞ u → HasCompactSupport u →
+                          (∫ x : E4, (∑ i : Fin 4, bracket (c i x)
+                            (fderiv ℝ u x (b i))) ∂μ) = 0;
+                      ∃ Cbr > (0 : ℝ), ∃ ε > (0 : ℝ),
+                        ∀ c : Fin 4 → Lp C₀ 4 μ, NoFlux c →
+                          ∃ Pa : Wa →L[ℝ] Ya,
+                            (∀ a : Wa, MemLp (R c a) ep μ ∧ Integrable (R c a) μ ∧
+                              (∫ x : E4, R c a x ∂μ) = 0 ∧
+                              (fun x : E4 => (Pa a).val.1 x) =ᵐ[μ] R c a ∧
+                              (Pa a).val.2 = 0) ∧
+                            (∀ x : Wa, ‖(Pa x).val‖ ≤ Cbr * (∑ i : Fin 4, ‖c i‖) * ‖x.val.val‖) ∧
+                            ((∑ i : Fin 4, ‖c i‖) < ε →
+                              ∃ (N : Wa →L[ℝ] Wa) (Ja : Ya →L[ℝ] Wa),
+                                (∀ x : Wa, N (x + J (Pa x)) = x ∧ N x + J (Pa (N x)) = x) ∧
+                                (∀ x : Wa, ‖(N x).val.val‖ ≤ 2 * ‖x.val.val‖) ∧
+                                Ja = N.comp J ∧
+                                (∀ y : Ya, ‖(Ja y).val.val‖ ≤
+                                  (2 * (3 * (Module.finrank ℝ C₀ : ℝ) * Aₚ)) * ‖y.val‖) ∧
+                                (∀ y : Ya,
+                                  let a := Ja y;
+                                  a = J (y - Pa a) ∧
+                                  lapV a.val + (Pa a).val.1 = y.val.1 ∧
+                                  (∀ a' : Wa, a' = J (y - Pa a') → a' = a) ∧
+                                  let JH := fun (v : I → H) (k : Fin 5) (x : E4) =>
+                                    sumCoord (fun j => ((v j).val k : F) x);
+                                  let TH := fun (v : I → H) (θ : S) =>
+                                    sumCoord (fun j => (trace (v j) : M) θ);
+                                  ∀ v : I → H,
+                                    (∑ i : Fin 4, ∫ x : E4,
+                                      inner ℝ (a.val.val.2.1 i x) (JH v i.succ x) ∂μ) =
+                                      -(∫ θ : S, inner ℝ (y.val.2.val.1 θ) (TH v θ) ∂σ) -
+                                      (∫ x : E4, inner ℝ (y.val.1 x - R c a x) (JH v 0 x) ∂μ)
+                                ) ∧
+                                (L + Pa).comp Ja = ContinuousLinearMap.id ℝ Ya ∧
+                                Ja.comp (L + Pa) = ContinuousLinearMap.id ℝ Wa) := by
+  have hOriginal := KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3SameNeumannInverseHasBothActualSides.the_same_unit_ball_p3_neumann_inverse_has_both_actual_sides
+  dsimp only at hOriginal ⊢
+  obtain ⟨hV, H, avg, constant, trace, hWeak, hClosure, hClosed, hFaith, hAvg, hConst,
+    hTraceBound, hPoincare, hTrace, hTail⟩ := hOriginal
+  refine ⟨hV, H, avg, constant, trace, hWeak, hClosure, hClosed, hFaith, hAvg, hConst,
+    hTraceBound, hPoincare, hTrace, ?_⟩
+  obtain ⟨P, hCompatible, hPClosed, inverse, hWeakSolve, hSmoothSolve, hEstimate⟩ := hTail
+  refine ⟨P, hCompatible, hPClosed, inverse, hWeakSolve, hSmoothSolve, ?_⟩
+  obtain ⟨Aₚ, hAP, hSmoothP, hRoughP, hLiftPackage⟩ := hEstimate
+  refine ⟨Aₚ, hAP, hSmoothP, hRoughP, ?_⟩
+  obtain ⟨lift, hLift, hLiftSolve, hWeakPackage⟩ := hLiftPackage
+  refine ⟨lift, hLift, hLiftSolve, ?_⟩
+  obtain ⟨Trace, W, hTraceClass, hWeakClass, hClosedTrace, hClosedW, hCompleteTrace,
+    hCompleteW, hInjective, hMapPackage⟩ := hWeakPackage
+  refine ⟨Trace, W, hTraceClass, hWeakClass, hClosedTrace, hClosedW, hCompleteTrace,
+    hCompleteW, hInjective, ?_⟩
+  obtain ⟨defect, avgV, lapV, hDefect, hAvgV, hLapV, hYClosed, hWClosed, hYComplete,
+    hWComplete, hInversePackage⟩ := hMapPackage
+  refine ⟨defect, avgV, lapV, hDefect, hAvgV, hLapV, hYClosed, hWClosed, hYComplete,
+    hWComplete, ?_⟩
+  obtain ⟨J, hJNorm, hJSolve, hEquiv, hForwardPackage⟩ := hInversePackage
+  refine ⟨J, hJNorm, hJSolve, hEquiv, ?_⟩
+  obtain ⟨L, hLBulk, hLGreen, hLJ, hJL⟩ := hForwardPackage
+  refine ⟨L, hLBulk, hLGreen, hLJ, hJL, ?_⟩
+  let : Fact (1 ≤ (3 : ℝ≥0∞)) := ⟨by norm_num⟩
+  let Ya := LinearMap.ker defect.toLinearMap
+  let Wa := LinearMap.ker avgV.toLinearMap
+  let : CompleteSpace Wa := hWComplete
+  have hWRows (a : W) : WeakRows a.val := by
+    have ha : a.val ∈ (W : Set (Jets 3)) := a.property
+    rw [hWeakClass] at ha
+    exact ha
+  have hWFirst (a : W) (i : Fin 4) : weakSlot a.val.1 (a.val.2.1 i) i :=
+    (hWRows a).1 i
+  let pair : Adj → Adj → ℝ := inner ℝ
+  let testVal (v : Idx → H) (x : E4) : Adj :=
+    sumCoord (fun j => ((v j).val 0 : F) x)
+  let testGrad (v : Idx → H) (i : Fin 4) (x : E4) : Adj :=
+    sumCoord (fun j => ((v j).val i.succ : F) x)
+  let testTrace (v : Idx → H) (θ : S) : Adj :=
+    sumCoord (fun j => (trace (v j) : M) θ)
+  have hJLap (y : Ya) : lapV (J y).val = y.val.1 := (hJSolve y).1
+  have hJWeak := fun (y : Ya) (v : Idx → H) =>
+    (hJSolve y).2.choose_spec.2.2.2.2 v
+  let KJ := 3 * (Module.finrank ℝ Adj : ℝ) * Aₚ
+  have hKJ : 0 ≤ KJ :=
+    mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg _)) hAP.le
+  have hB := originalModelCommutatorBilinear_props
+  have hBC := hB.1
+  have hBS := hB.2.1
+  have hBA := hB.2.2.1
+  have hBM := hB.2.2.2.1
+  have hBnorm := hB.2.2.2.2
+  let Mbr := hBnorm.choose
+  have hMB := hBnorm.choose_spec.1
+  have hBB := hBnorm.choose_spec.2
+  have hHolder := the_actual_bracket_estimate_at_three (by norm_num)
+  let Cbr := hHolder.choose
+  have hCbr := hHolder.choose_spec.1
+  have hEstimate := hHolder.choose_spec.2
+  have hBracket (a : W) (c : Fin 4 → Lp Adj 4 μ) :
+      MemLp (bracketRow a.val c) 3 μ ∧
+      (eLpNorm (bracketRow a.val c) 3 μ).toReal ≤ Cbr * (∑ i : Fin 4, ‖c i‖) * ‖a.val‖ :=
+    hEstimate a.val (hWRows a) c
+  let br (x y : Adj) : Adj := bracket x y
+  have hPert := small_bracket_perturbation (D := Adj) (VTest := Idx → H)
+    pair testVal testGrad testTrace (p := 3) (by norm_num) 3 (by norm_num)
+    Trace W hWFirst defect avgV lapV hDefect J (KJ := KJ) hKJ hJNorm hJLap hJWeak
+    br hBC hBS hBA hBM (Mbr := Mbr) hMB hBB (Cbr := Cbr) hCbr hBracket
+    the_actual_first_approximation_at_three
+  let C₁ := hPert.choose
+  have hC₁ := hPert.choose_spec.1
+  let ε := hPert.choose_spec.2.choose
+  have hε := hPert.choose_spec.2.choose_spec.1
+  refine ⟨C₁, hC₁, ε, hε, ?_⟩
+  intro c hc
+  have hForward := hPert.choose_spec.2.choose_spec.2 c hc
+  let Pa := hForward.choose
+  have hPa := hForward.choose_spec
+  refine ⟨Pa, hPa.1, hPa.2.1, ?_⟩
+  intro hSmallC
+  have hSmall := hPa.2.2 hSmallC
+  let N := hSmall.choose
+  let Ja := hSmall.choose_spec.choose
+  have hFields := hSmall.choose_spec.choose_spec
+  refine ⟨N, Ja, hFields.1, hFields.2.1, hFields.2.2.1, hFields.2.2.2.1, ?_, ?_⟩
+  · exact hFields.2.2.2.2
+  · exact perturbation_preserves_both_sides (X := Wa) (Y := Ya) L Pa J Ja N hLJ hJL
+      hFields.1 hFields.2.2.1
+
+#print axioms the_same_unit_ball_p3_inverse_with_its_actual_bracket_has_both_sides
+
+end KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3SameInverseWithItsActualBracket
