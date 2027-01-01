@@ -12,12 +12,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalTransportMakesTheActualDeckMatrixConstant
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B866:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B855_B859"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev K := Matrix (Fin 2) (Fin 2) ℂ
@@ -184,7 +178,6 @@ private theorem delta_product_derivative {d U : ℝ → K} {C CR : K} {t : ℝ}
     abel
   exact he ▸ product_derivative hd hU
 
-run_cmd recordBoundary "ACTUAL_NORMAL_ROTATION_AND_DECK_PRODUCT_DERIVATIVE"
 
 private theorem differentiate_transport
     {O : Set E4} (hO : IsOpen O) (θ : ℝ) (hRot : MapsTo (rotate θ) O O)
@@ -235,7 +228,6 @@ private theorem gauge_transport_algebra (H Hr Δ τ B Br D Dr dΔ : K)
       rw [hAdj]
       simp only [mul_assoc, mul_add]
 
-run_cmd recordBoundary "EXACT_OPEN_DOMAIN_DERIVATIVE_AND_CONNECTION_ALGEBRA"
 
 theorem the_original_normal_transport_makes_the_actual_deck_matrix_constant :
 let E4 := S4StereographicMetric.E4;
@@ -342,7 +334,6 @@ let mid := Set.Ioo (0 : ℝ) 1;
     (fderiv ℝ h (rotate θ x) (rotate θ v)) (fderiv ℝ δ x v)
     (right_unitary (hu x hx 1 ht1)) (right_unitary hτ) hC (he x hx) hDiff (hLaw x hx v)
 
-run_cmd recordBoundary "SAME_TRANSPORT_ACTUAL_DECK_AXIS_VALUE_AND_ROTATION"
 end KnotHolonomy.ProofExecution20261113.OriginalNormalTransportMakesTheActualDeckMatrixConstant
 
 run_cmd do

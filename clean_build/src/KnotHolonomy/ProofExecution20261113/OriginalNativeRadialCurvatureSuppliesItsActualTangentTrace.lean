@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalNativeCurvatureObservationsFeedTheirActualInnerPlateau
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallDilationPreservesItsActualFormFiberNorms
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeMeasure
 
 noncomputable section
 

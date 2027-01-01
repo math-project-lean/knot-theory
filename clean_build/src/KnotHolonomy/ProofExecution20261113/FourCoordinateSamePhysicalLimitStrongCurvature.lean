@@ -18,23 +18,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric KnotHolonomy.Full
 open MeasureTheory Set Filter
 open scoped _root_.Topology ContDiff ENNReal BigOperators Matrix Matrix.Norms.Elementwise BoundedContinuousFunction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B481:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7760aed05909_B481_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B481" then
-    IO.FS.withFile "B481_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev volume4 : Measure E4 := volume
 
@@ -72,7 +55,6 @@ private theorem bounded_raw_component {K : Set E4}
   filter_upwards [hMem, hRep] with x hx hMatch
   exact hMatch hx ▸ hBound ⟨x, hx⟩
 
-run_cmd recordBoundary "SAME_ORIGINAL_COMPACT_RAW_FIELD_REPRESENTATIVES_READY"
 
 theorem original_same_rescaled_physical_limit_has_strong_actual_curvature :
   let μ : Measure E4 := volume;
@@ -207,8 +189,6 @@ theorem original_same_rescaled_physical_limit_has_strong_actual_curvature :
     hCurvatureWeak, hASD, hDivergence, hFlat, hStrongU, hStrongJ,
     (fun n c k => hOrderedMem (some n) c k), (fun c k => hOrderedMem none c k), hOrderedStrong⟩
 
-run_cmd recordBoundary "ONE_ACTUAL_B466_WITNESS_AND_STRONG_ORDERED_CURVATURE_ON_SAME_PLATEAU_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSamePhysicalLimitStrongCurvature

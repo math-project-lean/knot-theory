@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftPreservesEveryCompletedNativeScalarJetNorm
 import KnotHolonomy.ProofExecution20261113.OriginalASDAffineChartTransportsAllItsActualOrderedWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSmoothCompactFunctionHasItsAllOrderNativeCore
-import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension
 import KnotHolonomy.ProofExecution20261113.OriginalASDTransportedEndReferenceWeakPairHasItsActualOrdinaryHighChart
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftReadsHigherForcingAndConnectionOnItsAxisCover
 
@@ -28,14 +27,6 @@ universe u
 
 open scoped InnerProductSpace
 set_option linter.style.haveILetI false
-private def recordBoundary (label : String) : IO Unit := do
-  let path ← IO.Process.getCurrentDir
-  let dest := if path.fileName == some "s" then ".lake/build/log_76ed836e20e9_AGY71_BOUNDARIES.log" else "AGY71_BOUNDARIES.log"
-  IO.FS.withFile dest .append fun out => do
-    out.putStrLn label
-    out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev E4 := Model 4
@@ -443,7 +434,6 @@ private theorem affine_word {F H : Type*} [NormedAddCommGroup F] [NormedSpace �
     change fderiv ℝ (fun y => A (g (a + L y))) x (direction i) = _
     exact congrArg (fun D : E4 →L[ℝ] H => D (direction i)) hComp.fderiv
 
-run_cmd recordBoundary "HELPERS_READY"
 
 private theorem measurable_chart_piecewise
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -650,7 +640,6 @@ theorem the_actual_transported_native_forcing_has_the_same_high_weak_jets_in_the
     Z H I TensorP nativeCoeff e a₀ Uend _hUend _ha₀ hEndSub
     V W0 c U read0 d vol F lith _δ _W L R Uhat O coord qMap jac ρ Ω ΩO flat phys
     hUhat hO hCompact hClosure hCoordU _hΩ hΩEnd hρ hρpos hMap k Core Jet Native _iter
-  run_tac liftM (recordBoundary "CONTRACT_INTRODUCED")
   have hOU : O ⊆ Uhat := subset_closure.trans hClosure
   have hU : IsOpen U := AdjointTensorLocalOperator.chartDomain_isOpen E J a₀
   have hCoord : ContDiff ℝ ∞ coord := contDiff_const.add L.contDiff
@@ -764,7 +753,6 @@ theorem the_actual_transported_native_forcing_has_the_same_high_weak_jets_in_the
   let Cbound := 1 + (B₀ ^ 2 * (Fintype.card (Fin (k+1)) : ℝ) * mRat.toReal)
   have hCbound : 0 < Cbound := by dsimp only [Cbound]; positivity
   refine ⟨Cbound,hCbound,?_⟩
-  run_tac liftM (recordBoundary "UNIFORM_CHART_BOUND")
   intro a ha f Read Dread tail hSource hTarget hf hfi hMetric hForward _hReadIso hReadVal
     _hDreadIso _hDreadMeas hDreadVal push target hPush
   have hFReg : MapsTo f (region e) (region e) :=
@@ -796,7 +784,6 @@ theorem the_actual_transported_native_forcing_has_the_same_high_weak_jets_in_the
       lith (Dread x (Read (f (qMap x)) (nativeCoeff T (f (qMap x)))))
     rw [← hDreadVal x (hOU hx) (shifted T), hReadVal (qMap x) hq (shifted T),
       hReadVal (f (qMap x)) (hFReg hq) T, hCoeff]
-  run_tac liftM (recordBoundary "ZERO_CORE_VALUE")
   have hLocalize (T : TensorP) (hT : CovariantSobolev.SmoothTensor ad T)
       (x : V) (hx : x ∈ O) :
       ∃ (T₀ : TensorP) (hT₀ : CovariantSobolev.SmoothTensor ad T₀),
@@ -864,7 +851,6 @@ theorem the_actual_transported_native_forcing_has_the_same_high_weak_jets_in_the
     rw [(jet_germ w hg).eq_of_nhds] at h
     rw [hr x hx]
     exact h.trans_eq (congrArg (B₀ * ·) (Finset.sum_congr rfl fun j _ => he j.val))
-  run_tac liftM (recordBoundary "ACTUAL_SHIFTED_CORE_POINTWISE_BOUND")
   intro X hX
   let embed : Core → Jet := ASDDomains.jetMap E J S.atlas g μ S.reference.val.val Dref 0 k
   let T (a : Core) : TensorP := a.val.val
@@ -887,7 +873,6 @@ theorem the_actual_transported_native_forcing_has_the_same_high_weak_jets_in_the
   have hEnergyNonneg (x : Jet) : 0 ≤ energy x := by
     rw [hEnergy]
     exact Finset.sum_nonneg fun j _ => sq_nonneg _
-  run_tac liftM (recordBoundary "hEnergyGlobal")
   have hEnergyGlobal (x : Jet) :
       energy x ≤ (Fintype.card (Fin (k+1)) : ℝ) * ‖x‖ ^ 2 := by
     calc
@@ -916,7 +901,6 @@ theorem the_actual_transported_native_forcing_has_the_same_high_weak_jets_in_the
       ae_restrict_of_ae (s := target) (hCoreSlot c j)
     exact integral_congr_ae (hSlot.symm.mono fun q hq =>
       congrArg (fun y : Zslot j => ‖y‖ ^ 2) hq)
-  run_tac liftM (recordBoundary "hCoreMemEnergy")
 
   have hCoreMemEnergy (w : List Dir) (hw : w.length ≤ k) (c : Core) :
       ∃ hm : MemLp (jet w (θ (T c))) 2 flat,
@@ -973,7 +957,6 @@ theorem the_actual_transported_native_forcing_has_the_same_high_weak_jets_in_the
     exact (CFCMetricReadout.originalTensorReadout (V := ASDAdjoint.Fiber E) (p := 0)
       ad g (f (qMap x)) ASDDomains.coefficientBasis).map_smul b _
   have aeO {v w : V → F} (h : EqOn v w O) : v =ᵐ[flat] w := hAEFlat.mono h
-  run_tac liftM (recordBoundary "hReadExist")
   have hReadExist (w : List Dir) (hw : w.length ≤ k) :
       ∃ read : X →L[ℝ] Lp F 2 flat,
         ∀ (a : Core) (x : X), x.val = embed a →
@@ -1060,7 +1043,6 @@ theorem the_actual_transported_native_forcing_has_the_same_high_weak_jets_in_the
     change ‖read word (xs n)‖ ^ 2 ≤ Cbound * energy (xs n).val
     rw [he n]
     exact hCoreBound word hw (a n) (read word (xs n)) (hCoreRead (a n) (xs n) (he n) word hw)
-  run_tac liftM (recordBoundary "hAway")
   have hAway (x : X) (word : List Dir) (i : Dir) (hw : word.length < k)
       (v : V → F) (hv : ContDiff ℝ ∞ v) (hc : HasCompactSupport v) (hs : tsupport v ⊆ O) :
       (∫ y : V, inner ℝ (read (i::word) x y) (v y) ∂flat) =
@@ -1106,7 +1088,6 @@ theorem the_actual_transported_native_forcing_has_the_same_high_weak_jets_in_the
   have hNativeContinuous : Continuous nativeZero :=
     (PiLp.continuous_apply 2 (fun j : Fin (k+1) => Lp (Zslot j) 2 μ) 0).comp continuous_subtype_val
 
-  run_tac liftM (recordBoundary "ZERO_LIMIT")
   have hZero (x : X) : (fun z : V => read [] x z) =ᵐ[phys]
       fun z => Change z (nativeZero x (f (qMap z))) := by
     obtain ⟨a,xs,he,hxs⟩ := hDense x
@@ -1124,6 +1105,5 @@ theorem the_actual_transported_native_forcing_has_the_same_high_weak_jets_in_the
   intro a x hx
   exact ⟨hθSmooth (T a) a.val.property.1,hCoreRead a x hx⟩
 
-run_cmd recordBoundary "THEOREM_COMPLETE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTransportedNativeForcingHasItsSameOrdinaryAnchorWeakJets

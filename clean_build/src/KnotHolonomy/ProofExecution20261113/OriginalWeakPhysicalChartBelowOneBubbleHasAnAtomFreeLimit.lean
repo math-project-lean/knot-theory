@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalMaximalPhysicalClockHasItsFiniteSeparatorTree
-import KnotHolonomy.ProofExecution20261113.OriginalRetainedPhysicalChildHasItsActualProtectedClassicalASD
 
 noncomputable section
 set_option autoImplicit false

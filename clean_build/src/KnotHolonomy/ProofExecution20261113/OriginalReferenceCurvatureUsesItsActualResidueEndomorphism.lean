@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalReferenceCurvatureReadsTheNormalCurvatureOnTheUnitCutoffRegion
-import KnotHolonomy.ProofExecution20261113.OriginalNativeAngularCurvatureSquareHasItsActualNormalFiberChernCoefficient
 
 noncomputable section
 open Set Filter Bundle Manifold

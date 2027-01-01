@@ -16,19 +16,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4SameRadialOperatorInItsActualCenterBasis
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B730:{stage}:NOT_PASS {stamp}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b7e17ca51c33_B730_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Input := EuclideanSpace ℂ (Fin 8)
 private abbrev TensorIndex := (Fin 2 ⊕ Fin 2) × Fin 2
@@ -115,7 +102,6 @@ private theorem read_direction {O : Set E4} (hO : IsOpen O)
   rw [hDerivative]
   exact Φ.apply_symm_apply (fderiv ℝ g x v)
 
-run_cmd recordBoundary "CONSTANT_CENTER_READ_AND_DERIVATIVES"
 
 theorem the_same_local_radial_jet_uses_its_actual_fixed_center_matrix_basis :
 let E4 := S4StereographicMetric.E4;
@@ -275,6 +261,5 @@ let Ln := fun (x : E4) => ∑ i : Fin 4, ∑ j : Fin 4, gInv i j x •
     change Φ ((2 : ℝ) • dM i (A j) x) = (2 : ℝ) • dW i (An j) x
     rw [map_smul, hReadDerivative x hx i j]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameRadialOperatorInItsActualCenterBasis

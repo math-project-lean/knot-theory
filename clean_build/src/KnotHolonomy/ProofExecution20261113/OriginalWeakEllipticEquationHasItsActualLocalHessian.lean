@@ -15,18 +15,6 @@ set_option maxHeartbeats 10000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalWeakEllipticEquationHasItsActualLocalHessian
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B968:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8c5037563a63_B968_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -97,7 +85,6 @@ private theorem commute_weak_test {a : A} (ha : weak a) (k j : Fin 4)
       (ha (d φ k) (hD k) (hK k) ((hS k).trans small_ball_subset) j).symm
     _ = _ := (pairing_on_smaller_ball (G a j) (hS k)).symm
 
-run_cmd recordBoundary "ACTUAL_MIXED_WEAK_TESTS"
 
 theorem the_same_original_weak_solution_has_its_unique_symmetric_local_Hessian :
 let E4 := S4StereographicMetric.E4;
@@ -168,7 +155,5 @@ let E4 := S4StereographicMetric.E4;
     funext k j
     exact hUnique k j (H' k j) (hH' k j)
 
-run_cmd recordBoundary "ACTUAL_HESSIAN_EXISTS_SYMMETRIC_AND_UNIQUE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalWeakEllipticEquationHasItsActualLocalHessian

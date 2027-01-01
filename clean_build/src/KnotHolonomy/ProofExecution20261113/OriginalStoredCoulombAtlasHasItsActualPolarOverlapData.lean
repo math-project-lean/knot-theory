@@ -180,7 +180,7 @@ open OriginalAffineCoulombChartsHaveTheirCommonPullbackOverlap
 open OriginalOrbitCocycleBuildsItsActualSmoothPolarCover
   (the_actual_orbit_cocycle_and_compact_window_give_their_same_smooth_polar_realization)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 

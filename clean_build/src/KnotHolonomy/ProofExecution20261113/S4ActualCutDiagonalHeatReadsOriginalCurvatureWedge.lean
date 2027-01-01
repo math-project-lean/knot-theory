@@ -26,20 +26,7 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualCutDiagonalHeatReadsOrigin
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B771:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0e9f5feb506b_B771_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
 
-run_cmd recordBoundary "BEGIN"
-
-run_cmd recordBoundary "EXACT_ORIGINAL_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -242,7 +229,6 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
               curv (bphys 0) (bphys 2) * curv (bphys 1) (bphys 3) +
               curv (bphys 0) (bphys 3) * curv (bphys 1) (bphys 2))) / (8 * (Real.pi : ℂ)^2)
 := by
-  run_tac do liftM (recordBoundary "ORIGINAL_PROOF_ENTER")
   intro E
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -262,7 +248,6 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
     n Ca Fa IP IM JP JM XiA Ga hGa Gp Hp hGp hHp hLeft Uloc L hUloc hp tr Kp curv
   have hz : ((0 : E4), y) ∈ Ω := ⟨Metric.mem_ball_self hr, hy⟩
   have hΩ : IsOpen Ω := Metric.isOpen_ball.prod hY
-  run_tac do liftM (recordBoundary "EXACT_NORMAL_HEAT_ARGUMENTS_READY")
   have hDensity :=
     S4ActualNormalJetGivesTheIdentityHeatDensity.the_actual_normal_radial_jet_has_its_identity_heat_density.{u}
       E a b c N hN A r Y hr hrHalf hY hNSmooth hBase hγ hΛ haN haNNe hGi hLc
@@ -271,7 +256,6 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
       (by
         run_tac do
           Lean.Elab.Tactic.closeMainGoalUsing `useActualOriginalPotential fun expected _ => do
-            liftM (recordBoundary "ACTUAL_B766_POTENTIAL_COMPARE_BEGIN")
             let proof := Lean.mkFVar (← Lean.Meta.getLocalDeclFromUserName `hPotValue).fvarId
             let actual ← Lean.Meta.inferType proof
             let start ← liftM IO.getNumHeartbeats
@@ -280,10 +264,8 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
               (Lean.Meta.withReducible (Lean.Meta.isDefEq actual expected))
             unless compatible do
               throwError "B766 requires the identical original potential readout"
-            liftM (recordBoundary "ACTUAL_B766_POTENTIAL_COMPARE_CHECKED")
             pure proof)
       hLrad U y hy Jy hJyValue hU₀ hU₁ hU₂
-  run_tac do liftM (recordBoundary "ACTUAL_B766_OUTWARD_BASIS_AND_LOCAL_TRACES")
   obtain ⟨⟨bphys, hb, horient, horth⟩, hZero, hFirst, hSecond⟩ := hDensity
 
   have hJyColumns (v w : C) :
@@ -300,7 +282,6 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
     Matrix.trace (Matrix.kronecker (S4AmbientClifford.G (p : E5)) (1 : K) * Q)
   have hTrace (j : ℕ) : tr (Uloc j) = str (readMat (U j (0,y))) := by
     simpa only [Complex.ofReal_one, one_mul] using hAmbient j
-  run_tac do liftM (recordBoundary "ACTUAL_B767_SAME_AMBIENT_CUT_TRACES")
 
   have hFundamental (z : Z) (hz' : z ∈ Ω) :
       N z ∈ (S4LocalTwistedCharts.fundamentalChart E b).baseSet :=
@@ -311,12 +292,9 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
   have hEntry (i j : Fin 4) : curv (bphys i) (bphys j) = FG i j (0,y) := by
     rw [hb i, hb j]
     exact hOriginal.2 (0,y) hz hp i j
-  run_tac do liftM (recordBoundary "ACTUAL_B765_ORIGINAL_B210_CURVATURE_ENTRIES")
   refine ⟨bphys, hb, horient, horth, (hTrace 0).trans hZero, (hTrace 1).trans hFirst, ?_⟩
   rw [hTrace 2, hEntry 0 1, hEntry 2 3, hEntry 0 2, hEntry 1 3, hEntry 0 3, hEntry 1 2]
   exact hSecond
 
-run_cmd recordBoundary "ORIGINAL_CUT_DIAGONAL_CURVATURE_WEDGE_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualCutDiagonalHeatReadsOriginalCurvatureWedge

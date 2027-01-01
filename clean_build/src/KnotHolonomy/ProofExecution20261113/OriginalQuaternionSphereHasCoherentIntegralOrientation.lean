@@ -21,19 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereHasCoheren
 open Filter
 open scoped _root_.Topology BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B819:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0b497d4f73fe_B819_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin (3 + 1))
@@ -168,7 +155,6 @@ private theorem constant_in_one_chart
     exact e.right_inv hz
   exact (hv p hp).symm.trans ((hV.apply_eq_of_preconnectedSpace (e.symm p) (e.symm q)).trans (hv q hq))
 
-run_cmd recordBoundary "ABSOLUTE_CLASS_LOCALLY_CONSTANT_IN_ACTUAL_CHART"
 
 private abbrev chartBasis := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
 
@@ -216,7 +202,6 @@ private theorem frameMatrix_comp_det (p : E4) (D : E3 →L[ℝ] E4) (T : E3 →L
       simpa [Matrix.mul_apply, Fin.sum_univ_succ, K, frameMatrix, mul_comm] using hv.symm
   rw [hMatrix, Matrix.det_mul, hKdet]
 
-run_cmd recordBoundary "ORIGINAL_OUTWARD_FRAME_DETERMINANT_MULTIPLICATION"
 
 
 private theorem inChart_eq_on (g h : OpenPartialHomeomorph S3 E3) (p : S3)
@@ -344,7 +329,6 @@ private theorem positive_transition_agrees
   have hMaps := hTrans.symm.trans (inChart_eq_on g f.symm p U hU hpU hg hfU hgf)
   exact congrArg (fun F => F.comp (integralAbsoluteToRelative 3 ({p}ᶜ : Set S3))) hMaps
 
-run_cmd recordBoundary "POSITIVE_TRANSITION_SAME_NORMALIZED_LOCAL_HOMOLOGY"
 
 private def normalized_chart_equiv (e : OpenPartialHomeomorph E3 S3) (p : S3)
     (hp : p ∈ e.target) : integralSingularHomology 3 S3 ≃ₗ[ℤ] integralLocalHomology 3 (0 : E3) := by
@@ -360,7 +344,6 @@ private def normalized_chart_equiv (e : OpenPartialHomeomorph E3 S3) (p : S3)
 private theorem normalized_chart_equiv_map (e : OpenPartialHomeomorph E3 S3) (p : S3)
     (hp : p ∈ e.target) : (normalized_chart_equiv e p hp).toLinearMap = absoluteInChart e.symm p hp := rfl
 
-run_cmd recordBoundary "ACTUAL_ABSOLUTE_TO_FIXED_ORIGIN_RELATIVE_EQUIV"
 
 theorem the_original_quaternion_sphere_has_coherent_integral_orientation :
 let E3 := EuclideanSpace ℝ (Fin 3);
@@ -448,6 +431,5 @@ let d := fun (c : Bool) (x : E3) (i : Fin 3) => fderiv ℝ (A c) x (b i);
   · exact hbase
   · exact hCommon.symm.trans hbase
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereHasCoherentIntegralOrientation

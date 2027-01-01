@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalActualCompactNativeChartJetsHaveTheirContinuousValue
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherFixedReadWeakJets
 
 noncomputable section
 open Set Filter Function MeasureTheory

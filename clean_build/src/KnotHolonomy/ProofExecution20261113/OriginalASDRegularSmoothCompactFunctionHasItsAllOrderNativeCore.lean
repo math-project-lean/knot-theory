@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRestoresItsActualCompactCores
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularCovariantJetsAreTheActualFiniteCoordinateOperators
-import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -20,18 +18,6 @@ universe u
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113 Module
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1468:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_68db9aeb8bb9_B1468_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 section Locality
 
@@ -176,7 +162,6 @@ private theorem norm_le_of_ae_slot_sum {A F : Type*} [NormedAddCommGroup F]
     ENNReal.toReal_ofReal (Finset.sum_nonneg fun _ _ => norm_nonneg _)] at hReal
   exact hReal
 
-run_cmd recordBoundary "QUANTITATIVE_JET_NORM_AND_OPEN_ZERO_GERM"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -396,7 +381,6 @@ theorem the_same_regular_smooth_compact_scalar_function_returns_every_original_n
       (fun _ => 1) T n q (Tj n q)
       (AdjointHigherCovariantJets.smoothJetTensor_full_value E J g Aref Dref T hSmooth n q).symm
     simpa only [one_smul] using h
-  run_tac liftM (recordBoundary "ACTUAL_COMPACT_SCALAR_AND_ALL_ORIGINAL_NATIVE_SLOTS")
 
   let ind := Σ r : Fin (k+1), Fin r.val → Fin 4
   let input (i : ind) := jets (List.ofFn i.2)
@@ -463,7 +447,6 @@ theorem the_same_regular_smooth_compact_scalar_function_returns_every_original_n
       rw [c.left_inv hq'.1,← hJetValue] at hn
       exact hn.symm
     · rw [hNativeZero j.val q hq,hE,Set.indicator_of_notMem hq]
-  run_tac liftM (recordBoundary "EXACT_PHYSICAL_L2_SLOTS_HAVE_THE_SAME_QUANTITATIVE_NORM")
 
   have hMeas :=
     OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel.the_same_smooth_native_tensor_has_borel_original_weighted_CFC_jets
@@ -506,7 +489,6 @@ theorem the_same_regular_smooth_compact_scalar_function_returns_every_original_n
     rw [AdjointHigherCovariantJets.smoothJetTensor_zero]
     rfl
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_regular_smooth_compact_scalar_function_returns_every_original_native_core_with_a_bound
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularSmoothCompactFunctionHasItsAllOrderNativeCore

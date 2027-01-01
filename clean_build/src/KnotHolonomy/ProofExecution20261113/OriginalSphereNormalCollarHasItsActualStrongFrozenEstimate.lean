@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalSphereNormalCollarHasItsAc
 
 open scoped BigOperators InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1031:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B954_B956"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev Iso := X ≃ₗᵢ[ℝ] X
@@ -291,7 +285,6 @@ private theorem physical_lap {O : Iso} (hU : IsOpen U) (hV : IsOpen (V O))
   simp_rw [hAlpha] at hComp
   exact hComp
 
-run_cmd recordBoundary "SAME_PHYSICAL_CHAIN_AND_INVERSE_GRAM"
 
 private abbrev μ : Measure X := (volume : Measure X).restrict {z | 0 ≤ t z}
 private abbrev ep (p : ℝ) := ENNReal.ofReal p
@@ -628,6 +621,5 @@ let E4 := S4StereographicMetric.E4;
     exact ⟨2 * kappa p * (1 + L), by positivity,
       perturbed_bound hp hU hrQ hε heq hA hAB hβ hL hLBound⟩
 
-run_cmd recordBoundary "SAME_HALF_SPACE_NORM_AND_FROZEN_ABSORPTION"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereNormalCollarHasItsActualStrongFrozenEstimate

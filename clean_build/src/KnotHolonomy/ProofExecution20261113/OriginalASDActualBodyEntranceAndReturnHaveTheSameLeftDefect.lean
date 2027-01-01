@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyEntranceAndReturnGiveTheSameNativeSquare
 import KnotHolonomy.ProofExecution20261113.OriginalASDLeftPhysicalScalarGraphHasTheSameCompactPeriodicComparison
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeBodyDefectsUseTheActualScalarTargetReadAndReturn
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2EntersTheSameAffinePeriodicJetGraph
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyEntranceAndRe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1216:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2c42be33a6ce_B1216_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem compact_left_defect
     {X Y H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -57,7 +44,6 @@ private theorem compact_left_defect
     have hCorrection : IsCompactOperator (Inv.comp W) := hW.clm_comp Inv
     exact (hLead.add hCorrection).clm_comp R
 
-run_cmd recordBoundary "LEFT_DEFECT_ALGEBRA_AND_COMPACTNESS_CHECKED"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -334,7 +320,6 @@ theorem the_same_original_body_inverse_uses_the_actual_ingress_and_left_compact_
   intro E J g Aref Dref b ad μ hGeom Adj Tan AdjMap TanMap hAdj hTan s C U dir Core
     basePoint Q hQ hQU V Ctor Tor muT H HC F coeff q period lattice physRead box
     Jnative Xnative Cf muQ LQ Z X hX
-  run_tac liftM (recordBoundary "ORIGINAL_NATIVE_SOURCE_TELESCOPE_OPENED")
   have hBodyGeometry :=
     @OriginalASDActualBodyEntranceAndReturnGiveTheSameNativeSquare.same_original_body_sources_enter_and_return_with_the_exact_physical_square.{u}
       K disk ν omega S hGeom hAdj hTan s basePoint Q hQ hQU
@@ -351,7 +336,6 @@ theorem the_same_original_body_inverse_uses_the_actual_ingress_and_left_compact_
   refine ⟨In, hIn, ?_⟩
   intro sq crop
   refine ⟨CutSquare, hSquare, hSquareCore, ?_⟩
-  run_tac liftM (recordBoundary "PUBLISHED_READ_RETURN_ENTRANCE_AND_SQUARE_ATTACHED")
   intro YJet Ynative Mat mi eval0 Y hY readY N0 Eval hInter gram lower zero hPos hEval
     η hη hηQ hNear hCJ hCD d dd u0η u1η u2η Reads
   have hEntranceGeometry :=
@@ -361,7 +345,6 @@ theorem the_same_original_body_inverse_uses_the_actual_ingress_and_left_compact_
   have hEntranceAffine := hEntranceRead ads x0 L hjac hvol hBox
   obtain ⟨Bigger, hBigger⟩ := hEntranceAffine η hη hηQ J0 D T hJ hD hT
   refine ⟨Bigger, hBigger, ?_⟩
-  run_tac liftM (recordBoundary "PUBLISHED_LARGER_CUTOFF_USES_SAME_READ_AND_GRAPH")
   intro ghat bhat aCoef bCoef cCoef hCoef Au Bu Cu M hAu hBu hCu hM Pper
   have hComparisonGeometry :=
     @OriginalASDLeftPhysicalScalarGraphHasTheSameCompactPeriodicComparison.same_physical_native_operator_and_periodic_graph_have_the_literal_compact_left_comparison.{u}
@@ -375,11 +358,8 @@ theorem the_same_original_body_inverse_uses_the_actual_ingress_and_left_compact_
   obtain ⟨IY, W, hIY, hGraph, hW⟩ :=
     hComparisonEntrances aCoef bCoef cCoef hCoef Au Bu Cu M hAu hBu hCu hM
   refine ⟨IY, W, hIY, hGraph, hW, ?_⟩
-  run_tac liftM (recordBoundary "PUBLISHED_HAAR_PULL_AND_COMPACT_COMPARISON_ATTACHED")
   intro Inv
   exact compact_left_defect R In CutSquare N0 IY M Pper W Inv hSquare hGraph hW
 
-run_cmd recordBoundary "ORIGINAL_NATIVE_LEFT_DEFECT_AND_ITS_COMPACTNESS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyEntranceAndReturnHaveTheSameLeftDefect

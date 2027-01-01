@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.ClassicalGenusComparison
-import KnotHolonomy.Geometry.SurfaceBoundaryDefiningFunction
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.InnerProductSpace.Calculus

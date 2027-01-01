@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.SignedCoordinateReflection
-import KnotHolonomy.Dots.Development.ImmersedCobordism.DoublePointSiteCounts
 
 /-! # Positive ambient charts with unchanged actual double-point signs
 

@@ -12,12 +12,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalRadialOverlapAcrossPhysicalChartsHasItsAxisPhase
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B870:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B865_B863_PARENTS"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev K := Matrix (Fin 2) (Fin 2) ℂ
@@ -77,7 +71,6 @@ private theorem smooth_pullback {O₀ O₁ : Set E4} (hOpen : IsOpen O₀)
     (EuclideanSpace.proj (𝕜 := ℝ) j).contDiff.comp_contDiffOn hu
   exact hj.smul ((hA j).comp hSmooth hMap)
 
-run_cmd recordBoundary "ACTUAL_COORDINATE_PULLBACK_AND_SMOOTHNESS"
 
 theorem the_original_radial_overlap_across_physical_charts_has_its_axis_phase :
 let E4 := S4StereographicMetric.E4;
@@ -147,6 +140,5 @@ let time := Set.Icc (0 : ℝ) 1;
   exact OriginalRadialGaugeTransitionPullsBackItsAxisPhase.the_original_radial_gauge_transition_pulls_back_its_axis_phase
     ν ell hPos hLt O₀ hO₀ hScale A₀ P gauge hGaugeSmooth hGaugeValue hRadial hChangeBasis hEquiv
 
-run_cmd recordBoundary "SAME_ACTUAL_GAUGE_AXIS_PHASE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRadialOverlapAcrossPhysicalChartsHasItsAxisPhase

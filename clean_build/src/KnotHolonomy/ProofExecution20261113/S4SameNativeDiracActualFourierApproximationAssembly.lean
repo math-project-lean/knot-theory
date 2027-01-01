@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
 import KnotHolonomy.ProofExecution20261113.S4TwistedDirac
@@ -62,20 +61,6 @@ open scoped Bundle
 open scoped KnotHolonomy.ProofExecution20261113.S4RoundVolume
 open scoped _root_.Topology
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B522:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6f9fe747d654_B522_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B522" then
-    IO.FS.withFile "B522_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem tsupport_square_subset (ψ : S4 → ℝ) :
     tsupport (fun p => ψ p ^ 2) ⊆ tsupport ψ := by
@@ -209,8 +194,6 @@ theorem original_same_native_dirac_has_actual_finite_atlas_fourier_approximation
       EnergyM (t z) ≤ M * ‖z‖ ^ 2 :=
     ⟨(congrArg Prod.snd (hst z).1).symm, (hst z).2.2.1,
       (le_add_of_nonneg_left (hEnergyNonnegativeP z)).trans (hst z).2.2.2⟩
-  run_tac do
-    liftM (recordBoundary "SAME_ORIGINAL_GRAPH_AND_SMOOTH_REPRESENTATIVES")
   obtain ⟨n, a, side, x₀, r, ψ, hLocal, _, hSquares, _, hBox, _, χ, hMask, _⟩ :=
     S4ActualCenteredPartitionReconstructionMasks.original_native_centered_partition_actual_reconstruction_masks E
   let K (i : Fin n) : Set E4 := Metric.closedBall 0 (r i)
@@ -246,8 +229,6 @@ theorem original_same_native_dirac_has_actual_finite_atlas_fourier_approximation
       tsupport (η i) ⊆ sphereMap (side i) '' Metric.closedBall (x₀ i) (r i) :=
     (tsupport_square_subset (ψ i)).trans
       ((hLocal i).2.2.2.2.1.trans (Set.image_mono Metric.ball_subset_closedBall))
-  run_tac do
-    liftM (recordBoundary "SAME_ACTUAL_CENTERED_PARTITION_AND_MASKS")
   let columnP (i : Fin n) (k : B) (p : S4) : VP p :=
     ((S4LocalTwistedCharts.plusChart (a i)).symmL ℂ p
       (EuclideanSpace.basisFun (Fin 2) ℂ k.1)) ⊗ₜ[ℂ]
@@ -264,8 +245,6 @@ theorem original_same_native_dirac_has_actual_finite_atlas_fourier_approximation
       (η i) (hEtaSmooth i) (hEtaSupport i) S LP s M hM hChosenP
   choose MP flatP RP hMP hFlatSmoothP hFlatCompactP hFlatPlateauP _hReadBoundP hFieldsP
     using hReadP
-  run_tac do
-    liftM (recordBoundary "PLUS_READOUT_AND_ACTUAL_WEAK_DERIVATIVES")
   have hExtensionP (i : Fin n) :=
     S4ActualTorusToNativeChiralFrameReconstruction.plus_actual_torus_native_masked_frame_bounded_extension
       E (a i) (a i) gP hAddP hSmulP hNormP (χ i) (hMask i).1
@@ -279,8 +258,6 @@ theorem original_same_native_dirac_has_actual_finite_atlas_fourier_approximation
     have h := S4ActualCenteredFramePartitionQuotientReconstruction.plus_actual_native_centered_chart_frame_reconstruction_identity
       E hZeroP hAddP n a side x₀ K ψ χ hBaseP hOutside hPlateau hSquares (s z) recP hRecAEP
     simpa only [hRecP] using h
-  run_tac do
-    liftM (recordBoundary "PLUS_QUOTIENT_RECONSTRUCTED")
   let columnM (i : Fin n) (k : B) (p : S4) : VM p :=
     ((S4LocalTwistedCharts.minusChart (a i)).symmL ℂ p
       (EuclideanSpace.basisFun (Fin 2) ℂ k.1)) ⊗ₜ[ℂ]
@@ -297,8 +274,6 @@ theorem original_same_native_dirac_has_actual_finite_atlas_fourier_approximation
       (η i) (hEtaSmooth i) (hEtaSupport i) S LM t M hM hChosenM
   choose MM flatM RM hMM hFlatSmoothM hFlatCompactM hFlatPlateauM _hReadBoundM hFieldsM
     using hReadM
-  run_tac do
-    liftM (recordBoundary "MINUS_READOUT_AND_ACTUAL_WEAK_DERIVATIVES")
   have hExtensionM (i : Fin n) :=
     S4ActualTorusToNativeChiralFrameReconstruction.minus_actual_torus_native_masked_frame_bounded_extension
       E (a i) (a i) gM hAddM hSmulM hNormM (χ i) (hMask i).1
@@ -312,8 +287,6 @@ theorem original_same_native_dirac_has_actual_finite_atlas_fourier_approximation
     have h := S4ActualCenteredFramePartitionQuotientReconstruction.minus_actual_native_centered_chart_frame_reconstruction_identity
       E hZeroM hAddM n a side x₀ K ψ χ hBaseM hOutside hPlateau hSquares (t z) recM hRecAEM
     simpa only [hRecM] using h
-  run_tac do
-    liftM (recordBoundary "MINUS_QUOTIENT_RECONSTRUCTED")
   let cv := WithLp.prodContinuousLinearEquiv 2 ℂ SP SM
   let inclP : SP →L[ℂ] H := cv.symm.toContinuousLinearMap.comp (ContinuousLinearMap.inl ℂ SP SM)
   let inclM : SM →L[ℂ] H := cv.symm.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℂ SP SM)
@@ -372,8 +345,6 @@ theorem original_same_native_dirac_has_actual_finite_atlas_fourier_approximation
     | inr k =>
       obtain ⟨hAE, hMem, hSupport, hG, hWeak, hGrad⟩ := hFieldsM k.1 k.2 z
       exact ⟨hMem, hSupport, hG, hWeak, hAE, hGrad⟩
-  run_tac do
-    liftM (recordBoundary "EXACT_EIGHT_N_GRAPH_COORDINATES")
   let C₀ : ℝ := ∑ k : Fin (8 * n), ‖extend (index.symm k)‖ * Real.sqrt (c * bound (index.symm k))
   obtain ⟨hC₀, family, hFinite, hRank, hErr⟩ :=
     ActualFourierChartsDenseGraphApproximationFamily.original_same_physical_chart_readout_family_gives_quartic_rank_approximations
@@ -383,6 +354,5 @@ theorem original_same_native_dirac_has_actual_finite_atlas_fourier_approximation
       (fun k => bound (index.symm k)) (fun k => hBound (index.symm k)) (fun k z => hFields (index.symm k) z)
   exact ⟨n, C₀, family, hC₀, hFinite, hRank, hErr⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeDiracActualFourierApproximationAssembly

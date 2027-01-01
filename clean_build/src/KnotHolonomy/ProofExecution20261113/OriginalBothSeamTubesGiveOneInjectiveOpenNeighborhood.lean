@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEachSeamParametrizesItsEntireNormalBundle
-import KnotHolonomy.ProofExecution20261113.OriginalSameBaselinePullsBackOnItsActualSeamTubes
 
 noncomputable section
 set_option autoImplicit false

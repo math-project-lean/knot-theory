@@ -29,23 +29,6 @@ attribute [local instance]
 namespace KnotHolonomy.ProofExecution20261113.S4NativePairedWeightedSpectralCoordinateNorm
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B595:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2de8438d5f02_B595_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B595" then
-    IO.FS.withFile "B595_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -107,7 +90,6 @@ private theorem integral_lp_norm_sq (m : Measure E4) (f : MeasureTheory.Lp Coord
       rw [← MeasureTheory.L2.inner_def]
       exact (InnerProductSpace.norm_sq_eq_re_inner (𝕜 := ℂ) f).symm
 
-run_cmd recordBoundary "BOCHNER_NORM_SQUARE_READY"
 
 private theorem weighted_chart_readout_norm (U : Set S4) (L : (p : S4) → V p →ₗ[ℝ] Coordinates)
     (hU : IsOpen U)
@@ -179,7 +161,6 @@ private theorem weighted_chart_readout_norm (U : Set S4) (L : (p : S4) → V p �
 
 end RawCoordinates
 
-run_cmd recordBoundary "ORIGINAL_WEIGHTED_CHART_RAW_NORM_READY"
 
 set_option synthInstance.maxHeartbeats 60000 in
 theorem native_plus_weighted_chart_coordinate_norm_le_original_round_norm :
@@ -251,7 +232,6 @@ theorem native_plus_weighted_chart_coordinate_norm_le_original_round_norm :
   let readoutProof := vectorBundleProof common L hCommon hCont hIso
   exact readoutProof s chart
 
-run_cmd recordBoundary "ORIGINAL_PLUS_PARSEVAL_AND_WEIGHTED_NORM_READY"
 
 set_option synthInstance.maxHeartbeats 60000 in
 theorem native_minus_weighted_chart_coordinate_norm_le_original_round_norm :
@@ -323,8 +303,6 @@ theorem native_minus_weighted_chart_coordinate_norm_le_original_round_norm :
   let readoutProof := vectorBundleProof common L hCommon hCont hIso
   exact readoutProof s chart
 
-run_cmd recordBoundary "ORIGINAL_MINUS_PARSEVAL_AND_WEIGHTED_NORM_READY"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativePairedWeightedSpectralCoordinateNorm

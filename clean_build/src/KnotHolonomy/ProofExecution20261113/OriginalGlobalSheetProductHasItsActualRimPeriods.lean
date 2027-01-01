@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalFiniteProductsHaveAdditiveAngularPeriods
 import KnotHolonomy.ProofExecution20261113.OriginalSourceSheetCoordinatesHaveTheirActualRimPeriods
 import KnotHolonomy.ProofExecution20261113.OriginalGlobalSheetProductHasItsExactSimpleZeros
-import KnotHolonomy.Dots.Development.ImmersedCobordism.SignedCounts
 
 noncomputable section
 open MeasureTheory

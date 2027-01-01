@@ -12,7 +12,7 @@ open S4StereographicMetric
 open scoped ContDiff Topology MeasureTheory ENNReal Pointwise Convolution
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
@@ -20,23 +20,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.S4FourCoordinateMollifierWeakDerivative
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B267:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7a430b995c62_B267_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B267" then
-    IO.FS.withFile "B267_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev μ : Measure E4 := volume
@@ -90,7 +73,6 @@ private theorem averaging_eq_convolution (k : E4 → ℝ) {ε : ℝ} (hε : 0 < 
       rw [hIntegrand, smul_smul]
       rfl
 
-run_cmd recordBoundary "EXACT_DILATION_AND_AVERAGING_CONVOLUTION_END"
 
 private theorem integral_inner_right {f : E4 → Coordinates} (hf : Integrable f μ)
     (a : Coordinates) :
@@ -136,7 +118,6 @@ private theorem reflected_kernel_test (K : E4 → ℝ) (hK : ContDiff ℝ ∞ K)
   simp only [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.comp_apply, neg_apply,
     ContinuousLinearMap.id_apply, map_neg]
 
-run_cmd recordBoundary "EXACT_REFLECTED_VECTOR_TEST_AND_HERMITIAN_PAIRING_END"
 
 theorem four_coordinate_mollification_commutes_with_weak_derivative :
     let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -211,8 +192,6 @@ theorem four_coordinate_mollification_commutes_with_weak_derivative :
   rw [← integral_inner_right hIntU a, ← integral_inner_right hIntW a]
   exact hMoved.symm
 
-run_cmd recordBoundary "ACTUAL_WEAK_DERIVATIVE_COMMUTES_WITH_AVERAGING_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4FourCoordinateMollifierWeakDerivative
 

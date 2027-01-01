@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002JetMeasurabilityAndDensity
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmNativeDescent
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverGeometry
 
 noncomputable section
 

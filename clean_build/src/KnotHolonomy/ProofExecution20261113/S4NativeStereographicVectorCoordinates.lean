@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4OutwardNativeOrientation
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
@@ -16,27 +14,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B213:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b5a055e7a49f_B213_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B213" then
-    IO.FS.withFile "B213_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4NativeStereographicVectorCoordinates
 
 open S4StereographicMetric
 
-run_cmd recordBoundary "BEGIN"
 
 def roundChartVector :
 ∀ (c : Bool) (V : (p : S4StereographicMetric.S4) → TangentSpace (𝓡 4) p),
@@ -45,7 +26,6 @@ def roundChartVector :
     ∑ i : Fin 4,
       ⟪ambientDerivative c x (basis i), S4NativeProjectedConnection.ambientField V (sphereMap c x)⟫_ℝ • basis i
 
-run_cmd recordBoundary "LITERAL_DATA_DONE"
 
 -- The original Gram matrix determines the coefficients for every tangent value.
 private theorem chart_repr_coefficient (c : Bool) (x : E4)
@@ -90,7 +70,6 @@ private theorem chart_repr_coefficient (c : Bool) (x : E4)
   exact inv_mul_cancel_left₀
     (pow_ne_zero 2 (ne_of_gt (conformalFactor_positive x))) _
 
-run_cmd recordBoundary "CHART_REPR_DONE"
 
 private theorem reconstruct_chart_vector (c : Bool) (V : (p : S4) → TangentSpace (𝓡 4) p)
     (x : E4) :
@@ -115,7 +94,6 @@ private theorem reconstruct_chart_vector (c : Bool) (V : (p : S4) → TangentSpa
       rw [chart_repr_coefficient c x z i, hT]
     _ = z := b.sum_repr z
 
-run_cmd recordBoundary "NATIVE_RECONSTRUCTION_DONE"
 
 private theorem ambient_field_smooth (V : (p : S4) → TangentSpace (𝓡 4) p)
     (hV : ContMDiff (𝓡 4) (𝓡 4).tangent ∞
@@ -130,7 +108,6 @@ private theorem ambient_field_smooth (V : (p : S4) → TangentSpace (𝓡 4) p)
     contMDiff_snd_tangentBundle_modelSpace E5 𝓘(ℝ, E5)
   exact hs.comp (ht.comp hV)
 
-run_cmd recordBoundary "AMBIENT_FIELD_SMOOTH_DONE"
 
 private theorem ambient_derivative_column_smooth (c : Bool) (v : E4) :
     ContDiff ℝ ∞ (fun x : E4 => ambientDerivative c x v) := by
@@ -145,7 +122,6 @@ private theorem inverse_conformal_square_smooth :
     contDiff_const.div hd (fun x => ne_of_gt (denominator_positive x))
   exact (hFactor.pow 2).inv (fun x => pow_ne_zero 2 (ne_of_gt (conformalFactor_positive x)))
 
-run_cmd recordBoundary "AMBIENT_COLUMNS_AND_SCALE_SMOOTH_DONE"
 
 private theorem chart_vector_smooth (c : Bool) (V : (p : S4) → TangentSpace (𝓡 4) p)
     (hV : ContMDiff (𝓡 4) (𝓡 4).tangent ∞
@@ -160,7 +136,6 @@ private theorem chart_vector_smooth (c : Bool) (V : (p : S4) → TangentSpace (�
     exact ((ambient_derivative_column_smooth c (basis i)).inner ℝ hField).smul_const (basis i)
   exact inverse_conformal_square_smooth.smul hSum
 
-run_cmd recordBoundary "COORDINATE_SMOOTHNESS_DONE"
 
 theorem roundChartVector_exact :
 ∀ (c : Bool) (V : (p : S4StereographicMetric.S4) → TangentSpace (𝓡 4) p),
@@ -179,8 +154,6 @@ theorem roundChartVector_exact :
   intro c V
   exact ⟨fun _ => rfl, reconstruct_chart_vector c V, chart_vector_smooth c V⟩
 
-run_cmd recordBoundary "WHOLE_EXACT_DONE"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeStereographicVectorCoordinates
 
-run_cmd recordBoundary "SOURCE_EOF"

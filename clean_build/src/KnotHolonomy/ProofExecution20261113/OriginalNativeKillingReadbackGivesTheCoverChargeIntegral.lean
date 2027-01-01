@@ -18,24 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNativeKillingReadbackGives
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B911:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a8a7a0c8a3b8_B911_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B911" then
-    IO.FS.withFile "B911_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev E4 := S4StereographicMetric.E4
@@ -298,7 +280,6 @@ private theorem killing_chart_deriv {q : ContinuousMap S S} (G : CoverGeometry q
       congrArg (fun L : X →L[ℝ] Mat => L (b i)) he.fderiv_eq
     _ = _ := matrix_derivative_read hN hK hSmooth (b i)
 
-run_cmd recordBoundary "ORIGINAL_DEGREE_MAP_KILLING_PHASE_AND_PHYSICAL_DERIVATIVE"
 
 
 
@@ -394,7 +375,6 @@ private theorem down_measurable {down : S → ℂ} (hOpen : IsOpen regularS)
   rw [he]
   exact measurable_const
 
-run_cmd recordBoundary "ORIGINAL_NATIVE_COVARIANT_CHAIN_AND_LOWER_MEASURABILITY"
 
 
 theorem the_original_native_Killing_readback_gives_the_cover_charge_integral :
@@ -562,7 +542,5 @@ let read := fun (C : (p : S4) → V p →L[ℝ] Mat) (c : Bool)
   exact (hOut.1 p hp).trans (congrArg (fun y : S => (ν : ℂ) * down y) (hSame p hp))
 
 
-run_cmd recordBoundary "EXACT_NATIVE_KILLING_COVER_INTEGRAL"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeKillingReadbackGivesTheCoverChargeIntegral

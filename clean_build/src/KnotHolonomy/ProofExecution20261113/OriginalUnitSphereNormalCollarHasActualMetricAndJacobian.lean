@@ -18,12 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalUnitSphereNormalCollarHasA
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B954:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B215_AND_PINNED_HAAR_METRIC"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -227,7 +221,6 @@ private theorem J_data (O : OMap) {x : X} (hx : x ∈ V O) :
   rw [F, θ, hJt, hGraph, show 1 - (1 - ‖x‖) = ‖x‖ by ring,
     show O y = ‖x‖⁻¹ • x from O.apply_symm_apply _, smul_smul, mul_inv_cancel₀ hr.ne', one_smul]
 
-run_cmd recordBoundary "SAME_SMOOTH_MAPS_AND_LITERAL_INVERSE"
 
 private def heightL (z : X) : X →L[ℝ] ℝ :=
   (1 / (2 * height z)) • (0 - 2 • (innerSL ℝ (tang z)).comp tangL)
@@ -498,6 +491,5 @@ let E4 := S4StereographicMetric.E4;
   exact ⟨theta_norm O hz, F_norm O hz, F_ball O hz, F_sphere O hz, D_normal O hz,
     G_normal O hz, G_mixed O hz, (G_det O hz).1, (G_det O hz).2⟩
 
-run_cmd recordBoundary "SAME_ORTHOGONAL_METRIC_AND_HAAR_CHANGE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitSphereNormalCollarHasActualMetricAndJacobian

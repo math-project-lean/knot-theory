@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261018.Task0302StandardPhaseCarrierPieces
-import KnotHolonomy.ProofExecution20261018.Task0302PhaseComparisonData
 
 /-!
 # Actual standard-phase pieces while the whole Bowl is flattened

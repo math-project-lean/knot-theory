@@ -1,8 +1,5 @@
 import KnotHolonomy.FullContracts20261013.BoundaryModelRetained
-import KnotHolonomy.Dots.Development.FlatCorrespondence.AbelianNormalizedRealization
 import KnotHolonomy.FullContracts20261013.FloerConstruction
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementMeridianConvention
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PeripheralTorusLoops
 
 noncomputable section
 set_option autoImplicit false

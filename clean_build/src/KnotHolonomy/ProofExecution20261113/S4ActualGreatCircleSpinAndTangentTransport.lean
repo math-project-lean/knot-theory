@@ -15,10 +15,6 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace KnotHolonomy.ProofExecution20261113.S4ActualGreatCircleSpinAndTangentTransport
 
-private def recordBoundary (stage : String) : IO Unit := do
-  IO.eprintln s!"B718:{stage}:NOT_PASS {← IO.monoMsNow}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Mat := Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ
 
@@ -117,7 +113,6 @@ private theorem rotation_unique (K : Mat) (hK : K * K = -1) (θ : ℝ)
     W t = rotation K θ t * F t := by rw [show F t = R t * W t from rfl, ← mul_assoc, hInv, one_mul]
     _ = rotation K θ t := by rw [hConst, hF0, mul_one]
 
-run_cmd recordBoundary "MATRIX_ODE_UNITARITY_AND_UNIQUENESS"
 
 private theorem gamma_frame_algebra (P V : Mat)
     (hP : P * P = 1) (hV : V * V = 1) (hPV : P * V = -(V * P)) :
@@ -196,7 +191,6 @@ private theorem rotation_commutes_orthogonal (P V Q : Mat)
   simp only [rotation, step, add_mul, mul_add, smul_mul_assoc, mul_smul_comm,
     one_mul, mul_one, hKQ]
 
-run_cmd recordBoundary "CLIFFORD_TWO_PLANE_MATRIX_ALGEBRA"
 
 private theorem angle_derivs (θ t : ℝ) :
     HasDerivAt (fun s : ℝ => Real.cos (s * θ)) (-Real.sin (t * θ) * θ) t ∧
@@ -263,7 +257,6 @@ private theorem orthogonal_track_piece (p v w : E5)
     inner ℝ p q = 0 ∧ inner ℝ v q = 0 := by
   simp only [inner_sub_right, real_inner_smul_right, hpw, hpv, hvv, mul_zero, mul_one, sub_self, and_self]
 
-run_cmd recordBoundary "NATIVE_SPHERE_POSITION_DERIVATIVES"
 
 private def plusP (G : E5 →ₗ[ℝ] Mat) (p : S4) : Mat :=
   (1 / 2 : ℂ) • (1 + G (p : E5))
@@ -457,7 +450,6 @@ private theorem great_circle_core
     · intro hm t
       simp [tran, m, hm]
 
-run_cmd recordBoundary "SAME_FULL_GREAT_CIRCLE_SPIN_AND_TANGENT_TRANSPORT"
 
 private def gammaLinear : E5 →ₗ[ℝ] Mat where
   toFun := S4AmbientClifford.G
@@ -535,6 +527,5 @@ theorem the_original_spin_and_levi_civita_transport_follow_the_same_great_circle
     S4OutwardNativeOrientation.ambientColumn S4NativeProjectedConnection.projection_values.1
     S4NativeProjectedConnection.projection_values.2
 
-run_cmd recordBoundary "EXACT_ORIGINAL_CLIFFORD_GRASSMANN_AND_PROJECTED_CONNECTION"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualGreatCircleSpinAndTangentTransport

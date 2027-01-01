@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.TubeArclengthSourceChart
-import KnotHolonomy.Dots.Development.SphereIntegration.RadialFubini
 
 /-! Literal Euclidean three-space coordinates for arclength times the genuine normal plane. -/
 noncomputable section

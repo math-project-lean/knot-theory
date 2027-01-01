@@ -7,7 +7,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 260000
@@ -26,18 +26,6 @@ open scoped InnerProductSpace
 
 universe v w
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1105:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_063a3b865290_B1105_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem joint_time_derivative_smooth
     {B C : Type} [TopologicalSpace B] [ChartedSpace (Model 3) B] [IsManifold (𝓡 3) ∞ B]
@@ -168,7 +156,6 @@ private theorem lp_bound_via_restricted_map
     _ = eLpNorm J 2 (ν.restrict s) := eLpNorm_comp_measurePreserving hR.aestronglyMeasurable hMap
     _ ≤ eLpNorm J 2 ν := eLpNorm_mono_measure J Measure.restrict_le_self
 
-run_cmd recordBoundary "UNIT_PHYSICAL_TRACE_AND_RESTRICTED_L2_CONTROL"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -284,7 +271,6 @@ theorem same_original_cfc_jets_control_the_literal_end_time_derivatives_in_L2 :
     OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct.same_physical_end_measure_is_the_actual_boundary_cone_times_Lebesgue
       S hGeom region readTime hOpen hRegion hTime
   refine ⟨cyl,hChart,hReadTime,hMap,?_⟩
-  run_tac liftM (recordBoundary "ACTUAL_ORIGINAL_CYLINDER_AND_PRODUCT_MEASURE")
   intro e T hT J hJ fallback coeff profile
 
   let Kb := ASDGeometry.endKnot (K := K) e
@@ -333,7 +319,6 @@ theorem same_original_cfc_jets_control_the_literal_end_time_derivatives_in_L2 :
         hRestrict (fun z => deriv (coeff z.1) z.2) h1.continuousOn
     · simpa only [profile, ite_eq_right hzero, ite_eq_right hone] using
         hRestrict (fun z => deriv (deriv (coeff z.1)) z.2) h2.continuousOn
-  run_tac liftM (recordBoundary "ALL_THREE_ACTUAL_COLOR_PROFILES_JOINTLY_CONTINUOUS")
 
   have hLocal (z : Cyl e) :
       ContDiffAt ℝ ∞ (coeff z.1) z.2.val ∧
@@ -428,7 +413,6 @@ theorem same_original_cfc_jets_control_the_literal_end_time_derivatives_in_L2 :
         fin_cases i <;> rfl
       rw [hv]
       exact hJet 2
-  run_tac liftM (recordBoundary "ORIGINAL_UNIT_TIME_TENSOR_NORM_BOUNDS")
   refine ⟨fun z => (hLocal z).1, fun j z => (hLocal z).2 j, ?_⟩
   intro j
   have hPres : MeasurePreserving (fun z : Cyl e => (cyl e z).val)
@@ -437,7 +421,5 @@ theorem same_original_cfc_jets_control_the_literal_end_time_derivatives_in_L2 :
   exact lp_bound_via_restricted_map hPres (hJ j)
     (hContinuous j).aestronglyMeasurable (fun z => (hLocal z).2 j)
 
-run_cmd recordBoundary "ACTUAL_CYLINDER_TIME_JETS_AND_L2_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeJetsHaveActualProductL2Bounds

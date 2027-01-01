@@ -1,30 +1,16 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFixedBodyCellSuppliesTheSamePeriodicCoefficientsAndCutoff
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyPeriodicInversePreservesActualRealCoefficientJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDPeriodicBodyHasItsExactTwoSquareCutoffDefects
 import KnotHolonomy.ProofExecution20261113.OriginalASDSelectedRegularCellHasTheSamePeriodicInverseAndCutoff
 
 noncomputable section
 open Set Filter MeasureTheory Function
 open scoped ContDiff BigOperators ENNReal InnerProductSpace _root_.Topology Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDSingularBodyCellHasItsTwoActualCutsAndPeriodicDefects
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1270:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_db028df97ae2_B1270_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V4 := EuclideanSpace ℝ (Fin 4)
 
@@ -165,7 +151,6 @@ private theorem same_inverse_right_defect {H : Type} [NormedAddCommGroup H] [Nor
   rw [hEq]
   exact ((hKR.comp_clm M).clm_comp M).sub (hW.comp_clm (Inv.comp M))
 
-run_cmd recordBoundary "ACTUAL_CLOSED_FACE_GERMS_AND_SHARED_RIGHT_DEFECT_ALGEBRA"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -297,7 +282,6 @@ theorem the_same_normalized_body_cell_has_one_inverse_and_two_exact_periodic_cut
     hCu, hCs⟩ := hCell
   obtain ⟨J0, D, T, hJNorm, hDNorm, hTNorm, hJ, hD, hT, _, hId, hJCompact, hDCompact⟩ :=
     OriginalASDScalarBodyPeriodicInversePreservesActualRealCoefficientJets.periodic_scalar_H2_inverse_and_jets_act_on_the_same_real_coefficient_L2 r
-  run_tac liftM (recordBoundary "SAME_B1215_CELL_VALUES_AND_ONE_ACTUAL_B1146_FOURIER_GRAPH")
   let cutSlot (slot : Bool) : E → ℝ := if slot then η else χ
   have hCutSmooth (slot : Bool) : ContDiff ℝ ∞ (cutSlot slot) := by
     cases slot
@@ -313,7 +297,6 @@ theorem the_same_normalized_body_cell_has_one_inverse_and_two_exact_periodic_cut
     periodic_closed_cell_germ hK (hKU.trans hUBox) (hCutSupport slot) (hPerPeriodic slot)
       (hPerBox slot) (hPerOpen slot)
   have hBoxRead (z : Tor) : physRead z ∈ closedBox := physical_read_in_cell z
-  run_tac liftM (recordBoundary "SAME_TWO_CUTOFFS_HAVE_ACTUAL_CLOSED_FACE_GERMS")
   choose M M1 M2 hM hM1 hM2 hJcut hDcut hTcut hComm using
     (fun slot : Bool =>
       OriginalASDPeriodicBodyHasItsExactTwoSquareCutoffDefects.same_periodic_body_has_two_compact_defects_against_its_actual_square_cutoff
@@ -321,7 +304,6 @@ theorem the_same_normalized_body_cell_has_one_inverse_and_two_exact_periodic_cut
   have hSmall : 16 * ε < 1 := by linarith
   have joined (slot : Bool) := hComm slot a b c Au Bu Cu hAu hBu hCu ε hε.le hSmall hAuBound
   obtain ⟨_, _, Inv, hInv, hKL, hKR, _⟩ := joined false
-  run_tac liftM (recordBoundary "ACTUAL_B1177_PRIMARY_INVERSE_AND_BOTH_BASE_DEFECTS")
   refine ⟨periodize, θ, hθ, hθC, hθU, hθRange, hθOne, a, b, c, ha, hb, hc, hCoeffsPeriod,
     hPrincipalBound, hLowerBound, hCoeffs, hDiff, Au, Bu, Bs, Cu, Cs, hAuBound, hAu, hBu, hBs, hCu, hCs,
     J0, D, T, hJNorm, hDNorm, hTNorm, hJ, hD, hT, hId, hJCompact, hDCompact, ?_⟩
@@ -360,9 +342,6 @@ theorem the_same_normalized_body_cell_has_one_inverse_and_two_exact_periodic_cut
     hPerSmooth slot, hPerPeriodic slot, hPerBox slot, hPerClosed slot,
     hRead0, hRead1, hRead2, hJcut slot, hDcut slot, hTcut slot,
     hProduct, hWcut, hRight, hRightCompact⟩
-  run_tac liftM (recordBoundary "SAME_INV_ON_BOTH_EXACT_PERIODIC_CUTOFF_DEFECTS")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSingularBodyCellHasItsTwoActualCutsAndPeriodicDefects

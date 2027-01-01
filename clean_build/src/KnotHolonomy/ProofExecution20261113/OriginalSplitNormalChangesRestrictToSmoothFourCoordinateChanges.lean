@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSeamParametersCarryTheirOrderedNormalDisk
-import KnotHolonomy.FullContracts20261013.ASDAdjoint
-import KnotHolonomy.Dots.Development.SingularAnalysis.CompatibleCoverRotations
 
 noncomputable section
 set_option autoImplicit false

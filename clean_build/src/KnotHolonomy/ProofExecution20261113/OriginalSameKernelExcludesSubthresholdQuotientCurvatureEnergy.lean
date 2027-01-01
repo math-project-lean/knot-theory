@@ -15,19 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalSameKernelExcludesSubthres
 
 universe u v
 
-private def recordBoundary (label : String) : IO Unit := do
-  let now ← IO.monoMsNow
-  let line := "B929:" ++ label ++ ":NOT_PASS " ++ toString now
-  let stderr ← IO.getStderr
-  stderr.putStrLn line
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_69e53b57a967_B929_TIMED_BOUNDARIES.log" .append fun out => do
-      out.putStrLn line
-      out.flush
-
-run_cmd recordBoundary "BEGIN_EXACT_CONTRACT"
 
 theorem the_same_kernel_excludes_subthreshold_physical_quotient_energy :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -735,9 +722,7 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
   obtain ⟨hRegularZero, hDimensionZero⟩ := hGapTotal hSubthreshold
   exact ⟨hRegularZero, hDimensionZero, hZero.mp hRegularZero⟩
 
-run_cmd recordBoundary "PUBLIC_DECLARATION_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSameKernelExcludesSubthresholdQuotientCurvatureEnergy
 

@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarActualPeriodicAdjointTestsIdentifyItsMaximalH2Graph
-import KnotHolonomy.ProofExecution20261113.OriginalASDSamePhysicalTorusJetsAbsorbTheActualPositiveShift
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPeriodicFormalAdjointHasItsActualPrincipalPart
-import KnotHolonomy.ProofExecution20261113.OriginalASDSamePeriodicRealScalarJetsHaveSmoothPhysicalFourierCores
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -13,18 +10,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDPeriodicReciprocalWeakEquationSuppliesItsFirstMeasuredJets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1364:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_52d224042e66_B1364_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 
@@ -140,7 +125,6 @@ private theorem modal_jet_pairings {r : ℕ}
     rw [hT,hNeg,hD,map_neg,map_mul,hFreq]
     ring
 
-run_cmd recordBoundary "SAME_FOURIER_MATRIX_INJECTIVE_DENSE_AND_SKEW"
 
 private abbrev partialJet {r : ℕ} (i : Fin 4) (f : Phys → Color r) (x : Phys) : Color r :=
   fderiv ℝ f x (dir i)
@@ -283,7 +267,6 @@ private theorem energy_lower
   change (1/4 : ℝ) * (u^2+Q) ≤ Q + (∑ i, ∑ j, a i j) + (∑ i,e i) + c + Lam*u^2
   nlinarith only [hAsum,hEsum,hClo,hCross,hPrincipal,hLow,hQSmall,sq_nonneg u]
 
-run_cmd recordBoundary "ACTUAL_PERIODIC_ONCE_IBP_AND_FOUR_DIRECTION_ENERGY"
 
 private theorem expanded_real_energy {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (x c : H) (t b : Fin 4 → H) (a : Fin 4 → Fin 4 → H) (d : Fin 4 → ℝ) (lambda : ℝ)
@@ -425,7 +408,6 @@ private theorem dual_source_first_jet {H : Type*} [NormedAddCommGroup H]
   funext f
   exact (hdu' i f).trans (hRead i f).symm
 
-run_cmd recordBoundary "EXACT_DUAL_SOURCE_BOUND_AND_DENSE_RIESZ"
 
 set_option linter.style.haveILetI false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -617,7 +599,6 @@ theorem the_same_shifted_periodic_graph_gives_ordinary_first_jets_from_the_dual_
       Pshift U L Vp hUL (by rw [hShiftOp]; exact hVpL) (by rw [hShiftOp]; exact hVpR)
   refine ⟨lambda,1/4,Rp,hLam,by norm_num,?_⟩
   intro Pshift'
-  run_tac liftM (recordBoundary "SAME_POSITIVE_SHIFT_AND_BOTH_ACTUAL_INVERSES")
   have hPrincipal (f : H) (i j : Fin 4) :
       |inner ℝ (J f) (Au i j (T i j f))| ≤
         ε * ‖D i f‖ * ‖D j f‖ + M * ‖J f‖ * ‖D j f‖ := by
@@ -671,6 +652,5 @@ theorem the_same_shifted_periodic_graph_gives_ordinary_first_jets_from_the_dual_
   refine ⟨hInvL,hInvR,hEnergy,?_⟩
   exact dual_source_first_jet J P Rp D lambda (1/4) (by norm_num) hInjective hDense hSkew hInvR hEnergy
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPeriodicReciprocalWeakEquationSuppliesItsFirstMeasuredJets

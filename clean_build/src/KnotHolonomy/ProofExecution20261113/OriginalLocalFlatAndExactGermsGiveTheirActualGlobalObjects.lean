@@ -1,10 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.TheOriginalConeL2ReadingHasTheExactNativeMeridionalConstraint
 import KnotHolonomy.ProofExecution20261113.OriginalFullPerturbedBodyHasItsActualEnergyControl
-import KnotHolonomy.Handoff20261011.BirthOriginalCompactPhysicalCore
-import KnotHolonomy.FullContracts20261013.FloerConstruction
 import Mathlib.Analysis.Quaternion
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementPartition
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeHilbertConnection
 
 noncomputable section
 open Set Function MeasureTheory Manifold Bundle FiberBundle Filter NormedSpace

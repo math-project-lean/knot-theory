@@ -16,20 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameFundamentalForwardSignedGene
 
 universe u
 
-private def recordBoundary (stage : String) : Lean.Elab.Command.CommandElabM Unit := do
-  let message := s!"B592:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_be717a7deed8_B592_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B592" then
-    IO.FS.withFile "B592_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  Lean.logInfo m!"{message}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev F := ASDSectors.SU2Model
 
@@ -58,7 +44,6 @@ private theorem total_iterate_eq_pow {G : Type} [Monoid G] {X : Type u}
   | zero => simpa only [pow_zero, Function.iterate_zero] using hOne.symm
   | succ n ih => rw [Function.iterate_succ, ih, pow_succ, hMul]
 
-run_cmd recordBoundary "GROUP_AND_ITERATES"
 
 private theorem total_cast_mk {B : Type} {V : B → Type u}
     {p q : B} (h : p = q) (x : V p) :
@@ -79,7 +64,6 @@ private theorem fiberCast_value {B : Type} (V : B → Type u)
   cases h
   rfl
 
-run_cmd recordBoundary "DEPENDENT_FIBER_CAST"
 
 private theorem actual_fiber_isometry {B : Type} (V : B → Type u)
     [∀ p, NormedAddCommGroup (V p)] [∀ p, NormedSpace ℂ (V p)]
@@ -119,7 +103,6 @@ private theorem actual_fiber_isometry {B : Type} (V : B → Type u)
   simp only [hd]
   exact hVal z
 
-run_cmd recordBoundary "FIBER_ISOMETRY_AND_FORWARD"
 
 private theorem actual_zmod_total_laws {X : Type u} (n : ℕ)
     (T : Multiplicative (ZMod n) → X → X) (hOne : T 1 = id)
@@ -134,9 +117,7 @@ private theorem actual_zmod_total_laws {X : Type u} (n : ℕ)
     (total_iterate_eq_pow T hOne hMul γ n).trans ((congrArg T hγ).trans hOne)
   exact ⟨hInv.1, hInv.2, hPower⟩
 
-run_cmd recordBoundary "ACTUAL_ZMOD_LAWS"
 
-run_cmd recordBoundary "EXACT_FORWARD_AND_SIGNED_BEGIN"
 
 set_option maxHeartbeats 210000 in
 theorem same_original_fundamental_generator_gives_forward_and_signed_tensors :
@@ -201,7 +182,5 @@ theorem same_original_fundamental_generator_gives_forward_and_signed_tensors :
   exact S4OriginalSpinTwistedDeckPowers.original_spin_twisted_total_deck_has_signed_cyclic_powers
     E ν hν d hPeriod
 
-run_cmd recordBoundary "EXACT_FORWARD_AND_SIGNED_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameFundamentalForwardSignedGenerator

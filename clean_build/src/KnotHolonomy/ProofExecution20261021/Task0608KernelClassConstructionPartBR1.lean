@@ -2,7 +2,7 @@ import KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionPartAR
 
 noncomputable section
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 2000000
@@ -42,10 +42,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_BEFORE_14_actual_local_rigidity\n"
-
 #n6cc_no_info in
 theorem actual_local_rigidity :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -69,9 +65,6 @@ letI := @coreFiber_continuousSMul
     (∫ x, inner ℝ (f x) v * (fderiv ℝ φ x (e i)) ∂μr) = 0) →
   ∃ w : _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.NativeHSU2, f =ᵐ[μr] (fun _ => w)
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_local_rigidity
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_AFTER_14_actual_local_rigidity\n"
-
 end PQ_Contract_8
 
 section PQ_Contract_9
@@ -103,9 +96,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_BEFORE_15_actual_weakFamily_total\n"
-
 #n6cc_no_info in
 theorem actual_weakFamily_total :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -130,9 +120,6 @@ letI := @coreFiber_continuousSMul
  _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.nativeWitness K nu z0 A hA hreg hflat b Rgeom S Nq hNq (toH K nu z0 Nq hNq) →
  Nonempty (_root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.WeakFamily K nu z0 A hA hreg hflat b Rgeom S D Bframe Nq)
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_weakFamily_total
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_AFTER_15_actual_weakFamily_total\n"
-
 end PQ_Contract_9
 
 section PQ_Contract_10
@@ -164,9 +151,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_BEFORE_16_actual_weakFamily_class_unique\n"
-
 #n6cc_no_info in
 theorem actual_weakFamily_class_unique :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -193,9 +177,6 @@ letI := @coreFiber_continuousSMul
  toH K nu z0 N1 hN1 = toH K nu z0 N2 hN2 →
  _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.familyClass K nu z0 A hA hreg hflat b Rgeom S D Bframe N1 F1 = _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.familyClass K nu z0 A hA hreg hflat b Rgeom S D Bframe N2 F2
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_weakFamily_class_unique
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_AFTER_16_actual_weakFamily_class_unique\n"
-
 end PQ_Contract_10
 
 section PQ_Contract_11
@@ -227,9 +208,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_BEFORE_17_actual_weakFamily_class_linear\n"
-
 #n6cc_no_info in
 theorem actual_weakFamily_class_linear :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -256,9 +234,6 @@ letI := @coreFiber_continuousSMul
  toH K nu z0 N3 hN3 = a0 • toH K nu z0 N1 hN1 + b0 • toH K nu z0 N2 hN2 →
  _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.familyClass K nu z0 A hA hreg hflat b Rgeom S D Bframe N3 F3 = a0 • _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.familyClass K nu z0 A hA hreg hflat b Rgeom S D Bframe N1 F1 + b0 • _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.familyClass K nu z0 A hA hreg hflat b Rgeom S D Bframe N2 F2
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_weakFamily_class_linear
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_AFTER_17_actual_weakFamily_class_linear\n"
-
 end PQ_Contract_11
 
 section PQ_Contract_12
@@ -290,9 +265,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_BEFORE_18_actual_weakFamily_realizes\n"
-
 #n6cc_no_info in
 theorem actual_weakFamily_realizes :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -319,9 +291,6 @@ letI := @coreFiber_continuousSMul
  _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.realizes false K nu z0 A hA hreg hflat b Rgeom S D Bframe u
   (_root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.familyClass K nu z0 A hA hreg hflat b Rgeom S D Bframe Nq F)
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_weakFamily_realizes
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_AFTER_18_actual_weakFamily_realizes\n"
-
 end PQ_Contract_12
 
 section PQ_Contract_13
@@ -353,9 +322,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_BEFORE_19_actual_normalized_weakFamily_total\n"
-
 #n6cc_no_info in
 theorem actual_normalized_weakFamily_total :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -385,9 +351,6 @@ letI := @coreFiber_continuousSMul
   _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.realizes true K nu z0 A hA hreg hflat b Rgeom S D Bframe u
    (_root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.familyClass K nu z0 A hA hreg hflat b Rgeom S D Bframe Nq F)
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_normalized_weakFamily_total
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_AFTER_19_actual_normalized_weakFamily_total\n"
-
 end PQ_Contract_13
 
 section PQ_Contract_15
@@ -419,9 +382,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_BEFORE_21_actual_graph_weak_correction_preserves_original_class\n"
-
 #n6cc_no_info in
 theorem actual_graph_weak_correction_preserves_original_class :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -490,37 +450,8 @@ letI := @coreFiber_continuousSMul
               _root_.KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone.toH K nu z0 NB hNB) ∈ T.graph →
           L u = (_root_.KnotHolonomy.Dots.Development.FlatCorrespondence.complementOriginalExactOneForms K A hA hAr).mkQ B
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_graph_weak_correction_preserves_original_class
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_AFTER_21_actual_graph_weak_correction_preserves_original_class\n"
-
 end PQ_Contract_15
 
 
-meta section
-private def n6ccQ6BPostSourceCommandObserver (ownerName : Lean.Name) :
-    Lean.Elab.Command.Linter where
-  name := `n6ccQ6BPostSourceCommandObserver
-  run := fun stx => do
-    let currentOwner := (← Lean.getEnv).header.mainModule
-    if currentOwner != ownerName then
-      return
-    let phase ← liftM <| IO.FS.readFile "temp/Task0608CCQ6B_COMMAND_LAST.txt"
-    if phase != "N6CCQ6B_SOURCE_EOF_BEFORE_EXPECTED\n" then
-      return
-    let preview := String.ofList ((stx.reprint.getD "").toList.take 120)
-    liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_POST_SOURCE_LAST.txt"
-      (toString stx.getKind ++ "\n" ++ reprStr (stx.getPos?) ++ "\n" ++ preview ++ "\n")
-run_cmd do
-  let ownerName := (← Lean.getEnv).header.mainModule
-  let phase ← liftM <| IO.FS.readFile "temp/Task0608CCQ6B_COMMAND_LAST.txt"
-  let phaseByteCount : Nat := phase.toUTF8.size
-  liftM <| Lean.Elab.Command.addLinter (n6ccQ6BPostSourceCommandObserver ownerName)
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_POST_SOURCE_REGISTRATION.txt"
-    ("ownerName=" ++ toString ownerName ++ "\nphase_utf8_bytes=" ++
-      toString phaseByteCount ++ "\nphase_begin\n" ++ phase ++ "phase_end\n")
-end
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6B_COMMAND_LAST.txt" "N6CCQ6B_SOURCE_EOF_BEFORE_EXPECTED\n"
 
 end KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstruction

@@ -14,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4OriginalIdentityHeatIntegralGive
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B772:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a08db105e158_B772_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B772" then
-    IO.FS.withFile "B772_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Ambient (d : ℕ) := EuclideanSpace ℂ (Fin d)
 private abbrev AmbientMap (d : ℕ) := Ambient d →L[ℂ] Ambient d
@@ -55,7 +37,6 @@ private theorem continuousTraceFromImages {X : Type*} [TopologicalSpace X]
   intro i _
   exact continuous_const.inner (G.continuous.comp (hL (basis i)))
 
-run_cmd recordBoundary "ACTUAL_AMBIENT_TRACE_FROM_FINITE_VECTOR_IMAGES"
 
 
 
@@ -145,7 +126,6 @@ let μ := S4RoundVolume.roundVolume;
     have hNormalize : -wedge a p ha frame / (8 * (Real.pi : ℂ)^2) = g p :=
       congrArg (fun w : ℂ => -w / (8 * (Real.pi : ℂ)^2)) hDensity.symm
     exact ⟨hZero, hOne, hTwo.trans hNormalize⟩
-  run_tac do liftM (recordBoundary "SAME_ACTUAL_CURVATURE_ON_EACH_ACTIVE_PATCH")
   have hWeighted (p : S4) :
       (∑ i : Fin k, (ρ i p : ℂ) * tr (Uloc i 2 (p,p))) / ((4 * (Real.pi : ℂ))^2) = g p := by
     rw [Finset.sum_div]
@@ -189,7 +169,6 @@ let μ := S4RoundVolume.roundVolume;
       continuousTraceFromImages Ga (fun p => Heat t (p,p))
         (fun v => (ContinuousLinearMap.apply ℂ Famb v).continuous.comp hDiagHeat)
     exact hTraceHeat.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  run_tac do liftM (recordBoundary "ACTUAL_DENSITY_AND_POSITIVE_HEAT_ARE_INTEGRABLE")
   have hIdentity :=
     S4SameAmbientHeatTraceExpansionAndRemainder.same_ambient_identity_trace_has_its_integrated_curvature_limit
       n k Ga Heat ρ Uloc hPartition B hB hRemainder g hLocal hGInt hHeatInt
@@ -221,6 +200,5 @@ let μ := S4RoundVolume.roundVolume;
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalIdentityHeatIntegralGivesItsCurvatureAndKernelDimension

@@ -19,23 +19,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric KnotHolonomy.Full
 open MeasureTheory Set Filter
 open scoped _root_.Topology ContDiff ENNReal BigOperators Matrix Matrix.Norms.Elementwise BoundedContinuousFunction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B503:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_25f7f2558e95_B503_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B503" then
-    IO.FS.withFile "B503_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def compactExtension (K : Set E4) (f : K →ᵇ ℝ) (x : E4) : ℝ :=
   @dite ℝ (x ∈ K) (Classical.propDecidable (x ∈ K)) (fun hx => f ⟨x, hx⟩) (fun _ => 0)
@@ -58,7 +41,6 @@ private theorem compactExtension_measurable {K : Set E4} (hK : MeasurableSet K) 
       simp only [compactExtension, dite_eq_right hx]
   exact hEq ▸ hMeas
 
-run_cmd recordBoundary "SAME_COMPACT_LIMIT_MEASURABLE_EXTENSION_READY"
 
 theorem original_same_rescaled_physical_limit_has_classical_flat_asd_curvature :
   let μ : Measure E4 := volume;
@@ -269,7 +251,5 @@ theorem original_same_rescaled_physical_limit_has_classical_flat_asd_curvature :
   exact ⟨fun x hx c => hDivClass c hx, fun x hx c k => hASDClass c k hx,
     hFSame, hFMem, hFStrong⟩
 
-run_cmd recordBoundary "ORIGINAL_SINGLE_SUBSEQUENCE_CLASSICAL_ASD_AND_STRONG_CURVATURE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSamePhysicalLimitClassicalFlatASD

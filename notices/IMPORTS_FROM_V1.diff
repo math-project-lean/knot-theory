@@ -1,0 +1,265 @@
+--- a/ClassificationOfSurfaces/FiniteCyclicTriangulation.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicTriangulation.lean
+@@ -3,10 +3,9 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import ClassificationOfSurfaces.FiniteCyclicPresentation
+-import ClassificationOfSurfaces.Triangulation
+-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+-import Mathlib.Data.Fintype.Fin
++import ClassificationOfSurfaces.FiniteCyclicPresentation
++import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
++import Mathlib.Data.Fintype.Fin
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+--- a/ClassificationOfSurfaces/FiniteCyclicWordReductionCore.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicWordReductionCore.lean
+@@ -3,9 +3,8 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import ClassificationOfSurfaces.FiniteCyclicCancellation
+-import ClassificationOfSurfaces.FiniteCyclicReduction
+-import ClassificationOfSurfaces.FiniteCyclicNormalizationResult
++import ClassificationOfSurfaces.FiniteCyclicCancellation
++import ClassificationOfSurfaces.FiniteCyclicReduction
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+--- a/ClassificationOfSurfaces/Moise/AdaptiveFanAffine.lean
++++ b/ClassificationOfSurfaces/Moise/AdaptiveFanAffine.lean
+@@ -3,9 +3,8 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import ClassificationOfSurfaces.Moise.AdaptiveTriangulation
+-import ClassificationOfSurfaces.Moise.IntrinsicFaceModel
+-import ClassificationOfSurfaces.Moise.LocallyFiniteFaceModel
++import ClassificationOfSurfaces.Moise.AdaptiveTriangulation
++import ClassificationOfSurfaces.Moise.LocallyFiniteFaceModel
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+--- a/ClassificationOfSurfaces/Moise/ChartInductionCore.lean
++++ b/ClassificationOfSurfaces/Moise/ChartInductionCore.lean
+@@ -3,22 +3,17 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import Mathlib.Topology.Metrizable.Urysohn
+-import ClassificationOfSurfaces.Moise.ChartPatch
+-import ClassificationOfSurfaces.Moise.IntrinsicComplex
+-import ClassificationOfSurfaces.Moise.IntrinsicFineSubdivision
+-import ClassificationOfSurfaces.Moise.IntrinsicCellwiseExtension
+-import ClassificationOfSurfaces.Moise.FineSubdivision
+-import ClassificationOfSurfaces.Moise.PLApproximation
+-import ClassificationOfSurfaces.Moise.AdaptiveTriangulation
+-import ClassificationOfSurfaces.Moise.AdaptiveFanAffine
+-import ClassificationOfSurfaces.Moise.EmbeddedComplexValence
+-import ClassificationOfSurfaces.Moise.IntrinsicMarkedFan
+-import ClassificationOfSurfaces.Moise.AdaptiveControlledApproximation
+-import ClassificationOfSurfaces.Moise.LocallyFiniteControlledApproximation
+-import ClassificationOfSurfaces.Moise.FrontierGlue
+-import ClassificationOfSurfaces.Moise.PolygonalFamilyPolyhedron
+-import ClassificationOfSurfaces.Moise.RelativeSynchronizedArrangement
++import Mathlib.Topology.Metrizable.Urysohn
++import ClassificationOfSurfaces.Moise.ChartPatch
++import ClassificationOfSurfaces.Moise.IntrinsicComplex
++import ClassificationOfSurfaces.Moise.IntrinsicFineSubdivision
++import ClassificationOfSurfaces.Moise.IntrinsicCellwiseExtension
++import ClassificationOfSurfaces.Moise.AdaptiveTriangulation
++import ClassificationOfSurfaces.Moise.AdaptiveFanAffine
++import ClassificationOfSurfaces.Moise.EmbeddedComplexValence
++import ClassificationOfSurfaces.Moise.IntrinsicMarkedFan
++import ClassificationOfSurfaces.Moise.AdaptiveControlledApproximation
++import ClassificationOfSurfaces.Moise.RelativeSynchronizedArrangement
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+--- a/ClassificationOfSurfaces/Moise/ChartPatch.lean
++++ b/ClassificationOfSurfaces/Moise/ChartPatch.lean
+@@ -3,8 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import ClassificationOfSurfaces.Moise.ChartExtraction
+-import ClassificationOfSurfaces.Moise.ElementaryMove
++import ClassificationOfSurfaces.Moise.ChartExtraction
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+--- a/ClassificationOfSurfaces/Moise/EmbeddedComplexValence.lean
++++ b/ClassificationOfSurfaces/Moise/EmbeddedComplexValence.lean
+@@ -3,10 +3,9 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import ClassificationOfSurfaces.Moise.Brouwer
+-import ClassificationOfSurfaces.Moise.LocallyFiniteTriangulation
+-import ClassificationOfSurfaces.Surface
+-import ClassificationOfSurfaces.Topology.InvarianceOfDomain
++import ClassificationOfSurfaces.Moise.Brouwer
++import ClassificationOfSurfaces.Moise.LocallyFiniteTriangulation
++import ClassificationOfSurfaces.Surface
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+--- a/ClassificationOfSurfaces/Moise/PLApproximation.lean
++++ b/ClassificationOfSurfaces/Moise/PLApproximation.lean
+@@ -3,14 +3,13 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import ClassificationOfSurfaces.Moise.ConeExtension
+-import ClassificationOfSurfaces.Moise.FineSubdivision
+-import ClassificationOfSurfaces.Moise.GraphPolygonalization
+-import ClassificationOfSurfaces.Moise.NoRetraction
+-import ClassificationOfSurfaces.Moise.Anchors
+-import ClassificationOfSurfaces.Moise.PolygonalArc
+-import ClassificationOfSurfaces.Moise.PolygonalSchoenflies
+-import Mathlib.Analysis.Complex.Tietze
++import ClassificationOfSurfaces.Moise.ConeExtension
++import ClassificationOfSurfaces.Moise.FineSubdivision
++import ClassificationOfSurfaces.Moise.GraphPolygonalization
++import ClassificationOfSurfaces.Moise.NoRetraction
++import ClassificationOfSurfaces.Moise.Anchors
++import ClassificationOfSurfaces.Moise.PolygonalSchoenflies
++import Mathlib.Analysis.Complex.Tietze
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+--- a/ClassificationOfSurfaces/Moise/PLMoves.lean
++++ b/ClassificationOfSurfaces/Moise/PLMoves.lean
+@@ -3,9 +3,7 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import ClassificationOfSurfaces.Moise.FinitePLHomeomorph
+-import ClassificationOfSurfaces.Moise.ConeExtension
+-import ClassificationOfSurfaces.Moise.FreeTriangleMove
++import ClassificationOfSurfaces.Moise.FinitePLHomeomorph
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+--- a/ClassificationOfSurfaces/P2DegenerateDisk.lean
++++ b/ClassificationOfSurfaces/P2DegenerateDisk.lean
+@@ -3,9 +3,8 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import ClassificationOfSurfaces.DiskSquare
+-import ClassificationOfSurfaces.SphereCarrierGeometry
+-import ClassificationOfSurfaces.WeightedCircle
++import ClassificationOfSurfaces.DiskSquare
++import ClassificationOfSurfaces.SphereCarrierGeometry
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+--- a/ClassificationOfSurfaces/Triangulation.lean
++++ b/ClassificationOfSurfaces/Triangulation.lean
+@@ -3,11 +3,10 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import ClassificationOfSurfaces.Moise.ChartInduction
+-import ClassificationOfSurfaces.Moise.DualConnectivity
+-import ClassificationOfSurfaces.Moise.GeometricTriangulation
+-import Mathlib.Data.List.OfFn
+-import Mathlib.Data.List.Rotate
++import ClassificationOfSurfaces.Moise.ChartInduction
++import ClassificationOfSurfaces.Moise.DualConnectivity
++import Mathlib.Data.List.OfFn
++import Mathlib.Data.List.Rotate
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+--- a/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/EuclideanLocalTop.lean
++++ b/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/EuclideanLocalTop.lean
+@@ -1,6 +1,5 @@
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
+ import Mathlib.Analysis.Normed.Module.FiniteDimension
+ 
+--- a/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalCompactHomology.lean
++++ b/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalCompactHomology.lean
+@@ -1,6 +1,5 @@
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+ import Mathlib.Topology.MetricSpace.ProperSpace
+-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalBallHomology
+ 
+ noncomputable section
+--- a/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalLinearMaps.lean
++++ b/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalLinearMaps.lean
+@@ -16,17 +16,14 @@
+ import Mathlib.Analysis.InnerProductSpace.PiL2
+ import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+ import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
+-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyShift
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyOne
+ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
+ import Mathlib.LinearAlgebra.Span.Basic
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalSphere
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointReducedZero
+--- a/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ReducedZero.lean
++++ b/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ReducedZero.lean
+@@ -1,5 +1,4 @@
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroAugmentation
+-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+ import Mathlib.Algebra.Module.Submodule.Equiv
+ 
+ /-! # Reduced H0 as the kernel of the actual normalized augmentation -/
+--- a/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeEmpty.lean
++++ b/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeEmpty.lean
+@@ -1,6 +1,4 @@
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
+-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
+-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+ 
+ noncomputable section
+ 
+--- a/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubspaceCarriers.lean
++++ b/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubspaceCarriers.lean
+@@ -1,5 +1,4 @@
+ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierMaps
+-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
+ 
+ /-! # Exact carriers of chains in an original subspace -/
+ 
+--- a/Lean4/SplitPath/split_path.lean
++++ b/Lean4/SplitPath/split_path.lean
+@@ -1,5 +1,4 @@
+ import Lean4.interpolate
+-import Lean4.unit_interval_aux
+ 
+ /- This file contains definitions for splitting a path `γ : Path x y` at some point `T : I`
+   yielding two different paths:
+--- a/Lean4/SplitPath/split_properties.lean
++++ b/Lean4/SplitPath/split_properties.lean
+@@ -1,5 +1,4 @@
+ import Lean4.SplitPath.split_dipath
+-import Lean4.fraction
+ import Lean4.fraction_equalities
+ 
+ /-
+--- a/Lean4/stretch_path.lean
++++ b/Lean4/stretch_path.lean
+@@ -1,6 +1,5 @@
+ import Lean4.dipath
+ import Lean4.dTop
+-import Lean4.unit_interval_aux
+ 
+ /-
+   This file contains definitions about stretching a (directed) path in `I` in two ways:

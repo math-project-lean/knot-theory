@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002OrdinaryTargetAssembly
-import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002CompactSmoothNativeReturn
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

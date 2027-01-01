@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalRelativeThreeFormIsNaturalForActualChartChanges
-import KnotHolonomy.ProofExecution20261113.OriginalCurvatureSquarePullsBackByItsActualOrientedDeterminant
 import Mathlib.MeasureTheory.Function.Jacobian
 
 noncomputable section

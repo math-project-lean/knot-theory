@@ -22,17 +22,6 @@ private abbrev GaugeMat := Matrix (Fin 2) (Fin 2) ℂ
 
 local instance gaugeChartedSpace : ChartedSpace GaugeMat GaugeMat := chartedSpaceSelf _
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B765:{label}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bb8df9f82180_B765_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem original_ambient_pullback (c : Bool) {Ω : Set NormalPair} (hΩ : IsOpen Ω)
     (F : NormalPair → E4) (N : NormalPair → Sphere4)
@@ -143,7 +132,6 @@ private theorem bivector_tangent_transport
   rw [hu, hv, ← huCol, ← hvCol]
   simp only [S4NativeProjectedConnection.projection_values.2]
 
-run_cmd recordBoundary "ORIGINAL_TANGENT_AND_CONNECTION_LINEARITY"
 
 private def slicedDirection (P : E4 → E4) (i : Fin 4) (x : E4) : E4 :=
   fderiv ℝ P x (S4StereographicMetric.basis i)
@@ -263,7 +251,6 @@ private theorem pullback_curvature
   rw [hCancel, ← weighted_sub, ← weighted_add, ← weighted_sub]
   rfl
 
-run_cmd recordBoundary "MIXED_HESSIAN_CANCELS_IN_ORIGINAL_PULLBACK"
 
 private theorem exterior_pair_expansion {V : Type*} [AddCommGroup V] [Module ℝ V]
     (K : (⋀[ℝ]^2 V) →ₗ[ℝ] GaugeMat) (L : E4 →ₗ[ℝ] V) (u v : E4) :
@@ -289,7 +276,6 @@ private theorem exterior_pair_expansion {V : Type*} [AddCommGroup V] [Module ℝ
   rw [h₀, ← h₁ _ v, basis_apply (L₁ _) v, Finset.smul_sum]
   simp only [h₁, smul_smul]
 
-run_cmd recordBoundary "TWO_ORIGINAL_EXTERIOR_SLOTS_EXPANDED"
 
 set_option linter.unusedTactic false in
 theorem the_original_bivector_curvature_is_the_same_normal_heat_curvature :
@@ -371,7 +357,6 @@ theorem the_original_bivector_curvature_is_the_same_normal_heat_curvature :
       _ = (gammaLinear E A a (sphereMap c (F z))).comp (tangentRead c (F z)) (dF i z) :=
         congrArg gaugeOnTangent (hT i z hz)
       _ = _ := basis_apply ((gammaLinear E A a _).comp (tangentRead c (F z))) (dF i z)
-  run_tac do liftM (recordBoundary "ACTUAL_STEREOGRAPHIC_AND_NORMAL_GAMMA")
   refine ⟨hGammaNormal, ?_⟩
   intro z hz hp i j
   let P (x : E4) : E4 := F (x,z.2)
@@ -425,7 +410,5 @@ theorem the_original_bivector_curvature_is_the_same_normal_heat_curvature :
         (congrArg (weighted (dF i z) (dF j z)) (funext fun k => funext fun l => hStereo k l))
     _ = _ := hCalc.symm
 
-run_cmd recordBoundary "SAME_B210_CURVATURE_IN_THE_FIXED_SLICE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalBivectorCurvatureInTheSameNormalHeatPatch

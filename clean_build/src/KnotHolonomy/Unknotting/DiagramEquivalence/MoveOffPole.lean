@@ -1,6 +1,5 @@
 import KnotHolonomy.Unknotting.DiagramEquivalence.SphereAvoidance
 import KnotHolonomy.Unknotting.DiagramEquivalence.SphereMotions
-import KnotHolonomy.Unknotting.KnotType
 
 /-!
 # Move an omitted sphere point to the fixed chart pole

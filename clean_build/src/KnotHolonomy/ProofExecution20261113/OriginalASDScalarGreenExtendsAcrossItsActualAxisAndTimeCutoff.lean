@@ -6,7 +6,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenExtendsAcros
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1050:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dbff547c29c3_B1050_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem integrable_and_integral_of_zero_outside
     {P : Type*} [MeasurableSpace P] (μ : Measure P) (s : Set P) (hs : MeasurableSet s)
@@ -108,7 +96,6 @@ private theorem duplicate_unique_slot_inner (r : ℕ) (v w : EuclideanSpace ℝ 
   let : Unique (Fin 0 → Fin 4) := ⟨⟨0⟩,fun _ => Subsingleton.elim _ _⟩
   simp only [PiLp.inner_apply,Fintype.sum_prod_type,Fintype.sum_unique]
 
-run_cmd recordBoundary "RESTRICTED_ACTUAL_L2_LIMIT_AND_PAIRING_DECL_DONE"
 
 set_option linter.style.haveILetI false in
 private theorem actual_scalar_zero_and_first_jet_coordinates
@@ -212,7 +199,6 @@ private theorem same_smooth_scalar_square_differential
   simp only [add_apply,smul_apply,smul_eq_mul]
   ring
 
-run_cmd recordBoundary "ACTUAL_ZERO_AND_FIRST_CFC_GERM_AND_SCALAR_SQUARE_DECL_DONE"
 
 set_option linter.style.haveILetI false in
 theorem the_same_original_compact_orbifold_test_has_green_pairing_and_the_exact_cutoff_flux :
@@ -403,7 +389,6 @@ theorem the_same_original_compact_orbifold_test_has_green_pairing_and_the_exact_
   have hGradRead : invGrad ∘ grad T = first T :=
     funext fun p => iso.symm_apply_apply (first T p)
   have hFirstK : MemLp (first T) 2 μK := hGradRead ▸ invGrad.comp_memLp' hGradK
-  run_tac liftM (recordBoundary "SAME_B1043_NATIVE_ZERO_AND_GRADIENT_L2_APPROXIMANTS")
   obtain ⟨hpI,hpLim⟩ := extend_continuous_real_pairings μ s hs (zero (Δ T)) hΔK
     (fun n => zero (Vt n)) (zero U) hVZ hWZ hZlim (fun n => hZSupport _ (hV0 n)) (hZSupport _ hU0)
   obtain ⟨heI,heLim⟩ := extend_continuous_real_pairings μ s hs (first T) hFirstK
@@ -421,7 +406,6 @@ theorem the_same_original_compact_orbifold_test_has_green_pairing_and_the_exact_
     have heLim' := heLim.congr' (Eventually.of_forall fun n => (hGreenN n).symm)
     simpa only [hZeroInner,hFirstInner] using tendsto_nhds_unique hpLim heLim'
   refine ⟨hpI',heI',hGreen,?_⟩
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_GREEN_EXTENDED_OVER_ACTUAL_AXIS")
   intro χ hχ hχBound hUeq
   let cut := fun p : P => iso (WithLp.toLp 2
     (fun i : CovariantSobolev.JetIndex (n := 4) (r := r) 0 1 =>
@@ -523,7 +507,5 @@ theorem the_same_original_compact_orbifold_test_has_green_pairing_and_the_exact_
     exact (integral_congr_ae hp0).trans (integral_zero P ℝ)
   linarith [hSplit,hPair0]
 
-run_cmd recordBoundary "ORIGINAL_EXACT_AXIS_GREEN_AND_SIGNED_CUTOFF_FLUX_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenExtendsAcrossItsActualAxisAndTimeCutoff

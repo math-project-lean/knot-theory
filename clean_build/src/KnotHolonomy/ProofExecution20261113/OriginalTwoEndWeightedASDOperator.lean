@@ -15,17 +15,6 @@ set_option maxHeartbeats 2000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalTwoEndWeightedASDOperator
 universe u v w z
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"AGY11:{stage}:NOT_PASS {stamp}"
-  IO.FS.withFile "AGY11_BOUNDARIES.log" .append fun out => do
-    out.putStrLn message
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem compact_transport {E : Type*} {F : Type*}
     [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedSpace ℝ E] [NormedSpace ℝ F]
@@ -48,7 +37,6 @@ private theorem compact_transport {E : Type*} {F : Type*}
     exact (hc.comp_clm S.toContinuousLinearMap).clm_comp S.symm.toContinuousLinearMap
 
 
-run_cmd recordBoundary "AGY11_DECL_0_BEGIN"
 
  theorem literal_rescaled_asd_local_operator_has_original_reducible_and_central_end_shifts :
 ∀ n m : ℕ,
@@ -126,7 +114,6 @@ run_cmd recordBoundary "AGY11_DECL_0_BEGIN"
     simp only [hd, zero_apply, zero_smul, Finset.sum_const_zero, add_zero]
 
 
-run_cmd recordBoundary "AGY11_DECL_1_BEGIN"
 
  theorem original_weak_coulomb_graph_accepts_the_same_local_weight_and_inverse :
 let μ : Measure E4 := volume;
@@ -192,7 +179,6 @@ let μ : Measure E4 := volume;
     simpa only [hdχ] using hrow a
 
 
-run_cmd recordBoundary "AGY11_DECL_2_BEGIN"
 
  theorem same_two_sided_asd_parametrix_and_fredholm_index_transport_under_weight :
 ∀ (X : Type u) (Xw : Type v) (Y : Type w) (Yw : Type z),
@@ -252,6 +238,5 @@ run_cmd recordBoundary "AGY11_DECL_2_BEGIN"
 
 
 
-run_cmd recordBoundary "AGY11_SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalTwoEndWeightedASDOperator

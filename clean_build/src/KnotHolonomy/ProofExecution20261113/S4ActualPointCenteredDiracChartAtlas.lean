@@ -26,18 +26,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualPointCenteredDiracChartAtl
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B686:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_60a6acfc12d8_B686_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B686" then
-    IO.FS.withFile "B686_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem actualZeroChart (x : E4) :
     sphereMap false x = RoundS4CyclicGeometry.chartZero x := by
@@ -81,7 +69,6 @@ private theorem sphereMap_covers_actual_branches (q : S4StereographicMetric.S4) 
   · refine ⟨false, RoundS4CyclicGeometry.chartZeroOPH q, ?_⟩
     exact (actualZeroChart _).trans (RoundS4CyclicGeometry.chartZero_leftInverse q h)
 
-run_cmd recordBoundary "BOTH_ACTUAL_STEREOGRAPHIC_BRANCHES_COVER_THE_SPHERE"
 
 private def exactNativePointCenteredChartAtlas : Prop :=
     let S4 := S4StereographicMetric.S4
@@ -258,22 +245,18 @@ theorem original_dirac_has_the_same_physical_coefficients_and_frames_at_every_ce
         Bc false x v = (∑ i : Fin 4, Ac false i x (∑ j : B, v j • γP i j x)) ∧
         Bc true x v = (∑ i : Fin 4, Ac true i x (∑ j : B, v j • γM i j x)) :=
       ⟨hBPlus x v, hBMinus x v⟩
-    run_tac do liftM (recordBoundary "B590_SAME_ACTUAL_CHIRAL_COEFFICIENTS_AND_SIGNS")
     obtain ⟨_, G, H, hGSmooth, hHSmooth, hGValues, hHValues, hHG, hGH, _⟩ :=
       S4NativeProjectedKernelChartFrames.same_native_projection_has_smooth_two_way_physical_chart_coordinates
         E n IP IM JP JM XiAmb P hJP hJM hProjection hIP hIM hJPSmooth hJMSmooth a b c
     have hGHMap (x : E4) (hx : x ∈ O) : (G x).comp (H x) = P (p x) :=
       ContinuousLinearMap.ext (hGH x hx)
-    run_tac do liftM (recordBoundary "B628_SAME_FORWARD_AND_BACKWARD_AMBIENT_FRAMES")
     have hNative :=
       S4ProjectedNativeDiracChartCompatibility.same_native_projected_dirac_has_exact_two_chart_applications_for_all_smooth_columns
         E A hA hLeibniz hMetric n IP IM JP JM XiAmb P hJP hJM hProjection
         hIP hIM hJPSmooth hJMSmooth a b c Ac Bc hAcSmooth hBcSmooth hPrincipal hLower
         G H hGSmooth hHSmooth hHG hGHMap hGValues hHValues
-    run_tac do liftM (recordBoundary "B661_SAME_LITERAL_NATIVE_DIRAC_AND_ITS_ORDERED_SQUARE")
     exact ⟨hOpen, Ac, Bc, hAcSmooth, hBcSmooth, hPrincipal, hLower,
       G, H, hGSmooth, hHSmooth, hHG, hGHMap, hGValues, hHValues, hNative⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualPointCenteredDiracChartAtlas

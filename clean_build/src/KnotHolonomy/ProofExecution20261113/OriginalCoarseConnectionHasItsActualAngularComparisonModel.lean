@@ -15,24 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalCoarseConnectionHasItsActu
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B902:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5702ae276f2d_B902_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B902" then
-    IO.FS.withFile "B902_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev Ambient := S4StereographicMetric.E5
@@ -93,7 +75,6 @@ private theorem actual_tube_radius {p : Sphere} (y : ↥Axis) {ε : ℝ}
   rw [Complex.ofReal_zero,zero_mul,add_zero,Complex.norm_real,Real.norm_eq_abs,
     abs_of_pos (Real.sin_pos_of_pos_of_lt_pi hε (by linarith [Real.pi_pos]))]
 
-run_cmd recordBoundary "ORIGINAL_TUBE_HAS_ITS_ACTUAL_SINE_RADIUS"
 
 private theorem model_lie (X Y : Mat) (w : ℝ)
     (hX : X.conjTranspose = -X ∧ Matrix.trace X = 0)
@@ -128,7 +109,6 @@ private theorem smooth_scalar_smul {W : Set TS} {f : TS → ℂ} (w : ℝ)
   let L : ℂ →L[ℝ] ℂ := w • ContinuousLinearMap.id ℝ ℂ
   exact L.contDiff.contMDiff.comp_contMDiffOn h
 
-run_cmd recordBoundary "EXACT_MODEL_LIE_LAW_AND_RELATIVE_OVERLAP_ALGEBRA"
 
 
 set_option linter.unusedTactic false in
@@ -398,7 +378,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     hBetaSmooth,hBetaLie,hBetaOverlap,hBetaAxis,hLocalAxis⟩ :=
     OriginalCoarseBundleHasItsActualSmoothAxisReference.the_original_coarse_bundle_has_its_actual_smooth_axis_reference
       E A hA hC hHerm hDet ν ell hPos hLt lift hLiftDet hTransport hSpec L hLDet hLSmooth hLOne hLStep
-  run_tac liftM (recordBoundary "EXACT_SAME_B899_BUNDLE_AND_BOTH_CONNECTIONS")
   let V : Sphere → Set Sphere := fun i => q '' U i
   let Wsmall : Set Sphere := W ∩ {p | rad p < Real.sin ε}
   have hWsmall : IsOpen Wsmall := hWOpen.inter (isOpen_lt rad_continuous continuous_const)
@@ -416,7 +395,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
   obtain ⟨I,ε₀,χ,η,hI,hε₀,hε₀₁,hSmall,_hRadAxis,hχ,hχBound,hχOne,hχSupport,hη,hηZero,hηSmooth⟩ :=
     OriginalFixedAxisHasTheControlledAngularReferenceCutoff.the_original_fixed_axis_has_the_controlled_angular_reference_cutoff
       Sphere Axis V Wsmall hWsmall hAxisSmall (fun i _ => hVOpen i) hVCover
-  run_tac liftM (recordBoundary "ACTUAL_B900_CUTOFF_ON_THE_FIXED_SINE_TUBE")
   have hRadε : ∃ p : Sphere, rad p = Real.sin ε := by
     let y := axisChart false 0
     exact ⟨tube (y,(ε,0)),actual_tube_radius y hε hεHalf (hTubeVals y (ε,0))⟩
@@ -449,7 +427,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     OriginalAngularResidueGluesInTheSameCoarseAtlas.the_original_angular_residue_glues_in_the_same_coarse_atlas
       Sphere V g0 hVOpen hVAll hG0Smooth hG0SU hG0Id hG0Mul Axis regular η
       regular_open hSupp hDiag hηSmooth
-  run_tac liftM (recordBoundary "SAME_B899_ATLAS_B900_CUTOFF_AND_B901_ANGULAR_RESIDUE")
   let angleWeight : ℝ := (ell : ℝ) / (ν : ℝ)
   let H : Mat := Matrix.diagonal ![Complex.I,-Complex.I]
   let β : Sphere → (p : Sphere) → Vec p → Mat :=
@@ -504,7 +481,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
       exact (hBetaOverlap i j p hp.1 v).trans
         (model_derivative _ _ _ _ _ _ angleWeight hji (hDOverlap i j p hp.1 v))
     exact ⟨hM,relative_transition _ _ _ _ _ _ hij ((hBOverlap i j p hp v).symm.trans hM)⟩
-  run_tac liftM (recordBoundary "ACTUAL_MODEL_CLM_LIE_DERIVATIVE_AND_SIGNED_RELATIVE_CHANGES")
   exact ⟨q,hT,retract,tube,axisChart,P,ε,U,s,hε,hεHalf,hD,hOpenQ,hSurj,hQVals,hQFix,hFiber,
     hProjSmooth,hProjVals,hProjQ,hTubeVals,hAxisChartVals,hCoordinates,hU,hAxisU,hOffAxis,
     hGSmooth,hGSU,hGId,hGMul,hGDeck,hPhase,hAxisUp,
@@ -515,8 +491,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     I,ε₀,χ,η,D₀,hI,hε₀,hε₀₁,hεLe,hCoverSmall,hχ,hχBound,hχOne,hχSupport,hη,hηZero,
     hPreferred,hFar,hEvalSmooth,hMAlgebra,hOverlap⟩
 
-run_cmd recordBoundary "EXACT_ORIGINAL_ANGULAR_COMPARISON_CONTRACT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalCoarseConnectionHasItsActualAngularComparisonModel

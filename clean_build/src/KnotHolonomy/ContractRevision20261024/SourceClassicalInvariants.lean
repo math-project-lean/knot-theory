@@ -18,11 +18,6 @@ open SourcePairingTranspose
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceClassicalInvariants.LAST.txt" "SourceClassicalInvariants_START_NOT_PASS")
-  Lean.logInfo "SourceClassicalInvariants_START_NOT_PASS"
-
 def actualSourceAlexanderValue (m : ℕ) (hm : 0 < m) (z : ℂ) : ℂ :=
   Matrix.det (fun i j : Fin 2 => (actualSourceGaussMatrixZ m hm i j : ℂ) -
     z * (actualSourceGaussMatrixZ m hm j i : ℂ))
@@ -38,11 +33,6 @@ theorem actualSourceAlexanderValue_eq_raw (hraw : ActualPairingRealizationGoal)
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceClassicalInvariants.LAST.txt" "SourceClassicalInvariants_WRITTEN_POLYNOMIAL_RECEIVER_BEGIN_NOT_PASS")
-  Lean.logInfo "SourceClassicalInvariants_WRITTEN_POLYNOMIAL_RECEIVER_BEGIN_NOT_PASS"
-
 theorem actualSourceAlexanderValue_eq_written
     (hPairing : ActualPairingRealizationGoal) (hGauss : ActualGaussFourGoal)
     (m : ℕ) (hm : 0 < m) (hm2 : 2 ≤ m) (z : ℂ) :
@@ -82,17 +72,5 @@ private theorem data_actualSourceAlexanderValue_value :
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceClassicalInvariants.LAST.txt" "SourceClassicalInvariants_DATA_READBACKS_DONE_NOT_PASS")
-  Lean.logInfo "SourceClassicalInvariants_DATA_READBACKS_DONE_NOT_PASS"
-
-
-
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceClassicalInvariants.LAST.txt" "SourceClassicalInvariants_SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "SourceClassicalInvariants_SOURCE_EOF_NOT_PASS"
-
 end KnotHolonomy.ContractRevision20261024.SourceClassicalInvariants

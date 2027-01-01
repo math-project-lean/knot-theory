@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4TwistedStereographicCovariantDerivatives
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
@@ -61,7 +60,6 @@ private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
 private abbrev CoefficientMap := Coordinates →L[ℂ] Coordinates
 
-#eval IO.eprintln "NOT_PASS B395 BEGIN"
 
 private theorem sphereMap_injective (c : Bool) :
     Function.Injective (sphereMap c) := by
@@ -137,7 +135,6 @@ private theorem derivative_zero_off_compact {f : E4 → Coordinates} {K : Set E4
     exact hout y hy
   rw [hgerm.fderiv_eq, fderiv_const_apply]
 
-#eval IO.eprintln "NOT_PASS B395 COMPACT_SUPPORT"
 
 private def coordinateProjection (j : Column) : Coordinates →L[ℂ] ℂ :=
   PiLp.proj 2 (fun _ : Column => ℂ) j
@@ -222,7 +219,6 @@ private theorem supported_chart_coordinate_jet (O K : Set E4)
       exact (hD.clm_apply contDiff_const).add (smooth_evaluation (hConn i) hz)
     exact ⟨hws, support_of_zero_outside (hw0 i), memLp_of_supported hws.continuous K hK (hw0 i)⟩
 
-#eval IO.eprintln "NOT_PASS B395 COMMON_COORDINATE_JET_END"
 
 set_option linter.style.haveILetI false in
 theorem plus_supported_smooth_chart_jet :
@@ -331,7 +327,6 @@ theorem plus_supported_smooth_chart_jet :
   have hLocal := hLaws.2.2 σ hσ
   exact hJet z w hLocal.1 hz0 hw0 hLocal.2
 
-#eval IO.eprintln "NOT_PASS B395 ACTUAL_PLUS_END"
 
 set_option linter.style.haveILetI false in
 theorem minus_supported_smooth_chart_jet :
@@ -440,6 +435,5 @@ theorem minus_supported_smooth_chart_jet :
   have hLocal := hLaws.2.2 σ hσ
   exact hJet z w hLocal.1 hz0 hw0 hLocal.2
 
-#eval IO.eprintln "NOT_PASS B395 SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SupportedSmoothChartJet

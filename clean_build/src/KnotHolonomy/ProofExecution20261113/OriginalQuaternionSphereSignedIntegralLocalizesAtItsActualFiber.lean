@@ -15,24 +15,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereSignedIntegralLocalizesAtItsActualFiber
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B821:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7cf76dbe5287_B821_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B821" then
-    IO.FS.withFile "B821_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev Z := EuclideanSpace ℝ (Fin 3)
@@ -212,7 +194,6 @@ private theorem signed_zero_mass {O : Set X} {F : X → X} {f : S → S}
   change (∫ u : S, ((D F u : ℂ) * (a (f u) : ℂ)).re ∂σ) = (0 : ℂ).re at hr
   simpa only [Complex.zero_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero] using hr
 
-run_cmd recordBoundary "POSITIVE_CHART_MEASURE_AND_SAME_ZERO_MASS_PULLBACK"
 
 private theorem sum_basis₄ (v : X) : (∑ i : Fin 4, v i • b i) = v := by
   simpa only [EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply, S4StereographicMetric.basis] using
@@ -414,7 +395,6 @@ private theorem continuous_D {O : Set X} (hO : IsOpen O) {F : X → X}
   exact (ci.continuous.comp_continuousOn h.continuousOn).add
     ((ci.continuous.comp_continuousOn hF.continuousOn).mul cj.continuous.continuousOn)
 
-run_cmd recordBoundary "SAME_POSITIVE_CHART_JACOBIAN_AND_NO_RADIAL_ASSUMPTION"
 
 private theorem continuous_surface_D {O : Set X} {F : X → X} (hO : IsOpen O)
     (hEq : sphere ⊆ O) (hF : ContDiffOn ℝ ∞ F O) : Continuous (fun u : S => D F u) :=
@@ -568,7 +548,6 @@ private theorem one_sheet_signed_integral {O : Set X} {F : X → X} {f : S → S
       (fderiv ℝ G z).det * (hscale (G z) ^ 3 * β (T.e (G z)))
     rw [hv, ← mul_assoc, ← mul_assoc, mul_comm (hscale z ^ 3), hGeo z hz]
 
-run_cmd recordBoundary "ACTUAL_CONNECTED_SHEET_SIGN_AND_HAAR_SUBSTITUTION"
 
 
 theorem the_original_quaternion_sphere_signed_integral_localizes_at_its_actual_fiber :
@@ -755,6 +734,5 @@ let b := S4StereographicMetric.basis;
     · exact (sub_eq_zero.mp hZero).trans (mul_comm _ _)
     · exact (integrable_continuous (hDC.mul (hβ.continuous.comp hf.continuous))).const_mul _
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereSignedIntegralLocalizesAtItsActualFiber

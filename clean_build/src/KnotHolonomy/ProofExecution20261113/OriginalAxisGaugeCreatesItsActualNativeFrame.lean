@@ -20,17 +20,6 @@ private abbrev Sphere := S4StereographicMetric.S4
 private abbrev FiberModel := ASDSectors.SU2Model
 private abbrev Mat := Matrix (Fin 2) (Fin 2) ℂ
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B884:{label}:NOT_PASS {← IO.monoMsNow}"
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d14ffac24f1f_B884_BOUNDARIES.log" .append fun log => do
-      log.putStrLn message
-      log.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem complex_smul_section_at (E : ASDSectors.NativeSU2Bundle.{u} Sphere)
     (f : Sphere → ℂ) (s : (q : Sphere) → E.Fiber q) (p : Sphere)
@@ -65,7 +54,6 @@ private theorem smooth_frame_combination (E : ASDSectors.NativeSU2Bundle.{u} Sph
       ((hEntry i j p hp).contMDiffAt (hW.mem_nhds hp))
       ((hSmooth i p hp).contMDiffAt (hW.mem_nhds hp)))
 
-run_cmd recordBoundary "ACTUAL_COMPLEX_FRAME_COMBINATION_SMOOTHNESS"
 
 private abbrev changeColumns {V : Type u} [AddCommMonoid V] [Module ℂ V]
     (s : Fin 2 → V) (M : Mat) (j : Fin 2) : V :=
@@ -132,9 +120,7 @@ private theorem changed_columns_unitary {V : Type u} [NormedAddCommGroup V]
         simp only [mul_comm]
       _ = v := by rw [hr]; exact hspan v
 
-run_cmd recordBoundary "EXACT_UNITARY_CHANGE_OF_COLUMNS_AND_NATIVE_DETERMINANT"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_original_axis_gauge_creates_its_actual_native_frame :
@@ -215,7 +201,6 @@ let F := ASDSectors.SU2Model;
     change inner ℂ (s i (N x)) (changeColumns (fun k => s k (N x)) (T (R (N x))) j) = T x i j
     rw [hRN x hx]
     exact read_changed_columns _ _ (hUs (N x) (hNO hx)).1 i j
-  run_tac liftM (recordBoundary "SAME_NATIVE_FRAME_SMOOTH_UNITARY_AND_LITERAL_GAUGE_READ")
   let DT : S → K := fun p => Matrix.of (fun i j : Fin 2 => inner ℂ (sT i (rot p)) (lift p (sT j p)))
   have hB878 :=
     OriginalPhysicalFrameTransitionIntertwinesTheSameDeckLift.the_original_physical_frame_transition_intertwines_the_same_deck_lift
@@ -235,7 +220,6 @@ let F := ASDSectors.SU2Model;
         rw [← mul_assoc, hLeft, one_mul]
       _ = (T (rotate x)).conjTranspose * D (N x) * T x := by rw [← hMul, ← mul_assoc]
       _ = τ := hDeck x hx
-  run_tac liftM (recordBoundary "B878_EXACT_PHYSICAL_DECK_WITH_SAME_ROTATION_AND_LIFT")
   refine ⟨hsT, hUsT, hRotW, fun x hx => hRead hx, hDT, ?_⟩
   have hB871 :=
     OriginalNativeConnectionPullsBackToItsPhysicalTubeFrames.the_original_native_connection_pulls_back_to_its_physical_tube_frames
@@ -258,7 +242,5 @@ let F := ASDSectors.SU2Model;
   rwa [hS, hST] at hLaw
 
 
-run_cmd recordBoundary "ACTUAL_NATIVE_CONNECTION_TRANSITION_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAxisGaugeCreatesItsActualNativeFrame

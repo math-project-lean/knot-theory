@@ -22,20 +22,6 @@ set_option Elab.async false
 set_option debug.skipKernelTC false
 set_option linter.unusedTactic false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B501:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_fd243de53463_B501_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B501" then
-    IO.FS.withFile "B501_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem original_finite_fourier_readouts_and_error_extend_from_same_dense_graph :
   ∀ (G : Type u) (H : Type v) (W : Type w)
@@ -63,8 +49,6 @@ theorem original_finite_fourier_readouts_and_error_extend_from_same_dense_graph 
     (isometry_subtype_coe : Isometry (Subtype.val : S → G)).isUniformInducing
   have hOn (i : Fin m) (z : S) : R i (z : G) = R₀ i z :=
     (R₀ i).extend_eq hd hu z
-  run_tac do
-    liftM (recordBoundary "EXACT_DENSE_EXTENSION")
   have hContinuous : Continuous (fun z : G => ∑ i : Fin m, E i (R i z)) :=
     continuous_finsetSum _ (fun i _ => (E i).continuous.comp (R i).continuous)
   have hReconstruction (z : G) : j z = ∑ i : Fin m, E i (R i z) := by
@@ -84,11 +68,8 @@ theorem original_finite_fourier_readouts_and_error_extend_from_same_dense_graph 
     change ‖R i (x : G) - P (R i (x : G))‖ ≤ ε i * ‖(x : G)‖
     rw [hOn i x]
     exact hCoreError i x
-  run_tac do
-    liftM (recordBoundary "EXACT_CLOSED_RECONSTRUCTION_AND_ERROR")
   exact FiniteReadoutReconstructionGraphRankApproximation.original_finite_chart_actual_reconstruction_rank_and_error
       G H W m j R E P ε hε hReconstruction hError
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.DenseActualGraphFourierReadoutExtension

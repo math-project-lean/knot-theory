@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalPoleGaussIntegralReadsPeripheralClass
-import KnotHolonomy.Family.DoubleTwistCanonicalPeripheral
 
 noncomputable section
 open Set Function Topology Manifold

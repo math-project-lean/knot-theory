@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.CompletionAmbientSmoothAtlas
 import KnotHolonomy.ProofExecution20261113.CompletionSourceSmoothAtlas
 import KnotHolonomy.ProofExecution20261113.CompletionSurfaceTopology
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalProperSmoothEmbedding
 import Mathlib.Geometry.Manifold.Immersion
 
 /-! Unregistered draft: no elaboration or kernel verification. -/

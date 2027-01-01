@@ -2,7 +2,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalPuncturedSphereAndItsPhysical
 import KnotHolonomy.ProofExecution20261113.OriginalIntegralMonodromyIsOneOnEachPhysicalFillingCircle
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarAdditivePeriod
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarMeridianIdentification
-import KnotHolonomy.Topology.CircleFundamentalGroup
 
 noncomputable section
 set_option autoImplicit false

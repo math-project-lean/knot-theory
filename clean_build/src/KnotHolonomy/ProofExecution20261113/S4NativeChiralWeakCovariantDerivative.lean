@@ -6,9 +6,6 @@ import KnotHolonomy.ProofExecution20261113.S4TwistedProjectedCovariantIntegratio
 import KnotHolonomy.ProofExecution20261113.S4NativeSmoothMeasuredCovariantJet
 import KnotHolonomy.ProofExecution20261113.S4NativeChiralSectionJetHilbert
 import KnotHolonomy.ProofExecution20261113.S4NativeWeakCovariantGraph
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 
 noncomputable section
 
@@ -41,23 +38,6 @@ universe u
 
 private abbrev μ := S4RoundVolume.roundVolume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B249:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_49051929a92b_B249_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B249" then
-    IO.FS.withFile "B249_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev T (p : S4) := TangentSpace (𝓡 4) p
 private abbrev X (p : S4) (i : Fin 5) : T p :=
@@ -187,7 +167,6 @@ private theorem physical_weak_graph
 
 end Graph
 
-run_cmd recordBoundary "ACTUAL_WEAK_GRAPH_AND_DENSE_DOMAIN_END"
 
 private abbrev Coordinates (n : ℕ) := EuclideanSpace ℂ (Fin n)
 private abbrev CoordinateBlocks (n : ℕ) := PiLp 2 (fun _ : Fin 5 => Coordinates n)
@@ -410,7 +389,6 @@ private theorem extend_chiral_witness
   exact physical_weak_graph es ej Dorig hRaw hIBP hSec hJet.1 ev
     hPair hDense hSectionEval.2.1 hSectionEval.2.2.2.2
 
-run_cmd recordBoundary "SAME_CHIRAL_WITNESSES_EXTENDED_END"
 
 set_option linter.style.haveILetI false in
 theorem exists_closed_original_chiral_weak_covariant_graphs :
@@ -810,8 +788,6 @@ theorem exists_closed_original_chiral_weak_covariant_graphs :
       n Iminus Jminus Pminus cMinus bMinus eminus hHilbertMinus.1
       hHilbertMinus.2.2.2.2.1 hHilbertMinus.2.2.2.2.2.2 hJetMinus
 
-run_cmd recordBoundary "BOTH_ACTUAL_CHIRAL_GRAPHS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeChiralWeakCovariantDerivative
 

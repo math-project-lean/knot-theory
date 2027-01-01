@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.SmoothFirstCovariantTensor
-import KnotHolonomy.ProofExecution20261113.LeviCivitaSmooth
 
 noncomputable section
 open Set Function Filter Bundle Manifold

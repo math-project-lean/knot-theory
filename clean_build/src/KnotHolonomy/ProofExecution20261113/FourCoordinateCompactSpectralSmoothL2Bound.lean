@@ -16,20 +16,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCompactSpectralSmoothL2Bound
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B588:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dd43afdaef72_B588_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B588" then
-    IO.FS.withFile "B588_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Fiber := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev μ₀ : Measure E4 := volume
@@ -61,7 +47,6 @@ private theorem compact_l1_le_l2 {K : Set E4} (hK : IsCompact K) {u : E4 → Fib
   rw [hMass, mul_comm]
   exact hReal
 
-run_cmd recordBoundary "SAME_COMPACT_HAAR_L1_L2_BOUND"
 
 set_option linter.unusedTactic false in
 theorem same_compact_inverse_fourier_representative_is_bounded_by_actual_l2_words :
@@ -112,8 +97,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
     obtain ⟨hwMem, hwK, _⟩ := hBound w hw
     exact ⟨hwMem, hwK⟩
   obtain ⟨hSmooth, hAE, hSupport, hPoint⟩ := hB582.2.2 K v hK hvK hv hAll
-  run_tac do
-    liftM (recordBoundary "ACTUAL_B582_SAME_SMOOTH_INVERSE")
   refine ⟨hSmooth, hAE, hSupport, ?_⟩
   let mass : Field → ℝ := fun u => ∫ x : E4, ‖u x‖ ∂μ
   have hMassV : mass v ≤ S * L :=
@@ -133,7 +116,5 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
       mul_le_mul_of_nonneg_left (add_le_add hMassV (mul_le_mul_of_nonneg_left hSum ha)) hA
     _ = C₀ * L := by dsimp only [C₀]; ring
 
-run_cmd recordBoundary "ACTUAL_SIX_WORD_POINTWISE_BOUND"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactSpectralSmoothL2Bound

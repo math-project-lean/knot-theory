@@ -17,7 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalSphereSmoothNeumannDataHas
 
 open scoped InnerProductSpace
 
-#eval IO.eprintln "B960:START:NOT_PASS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev B : Set X := Metric.ball 0 1
@@ -128,7 +127,6 @@ private theorem lift_boundary {h : X → ℝ} (hSmooth : ContDiff ℝ ∞ (lift 
     simpa only [one_mul] using (hasDerivAt_id' (0 : ℝ)).mul_const (h (θ : X))
   exact hDer.deriv.symm.trans (hLine.congr_of_eventuallyEq hEq).deriv
 
-#eval IO.eprintln "B960:EXACT_RADIAL_LIFT_AND_NORMAL:NOT_PASS"
 
 private abbrev grad (f : X → ℝ) (x : X) : X :=
   ∑ i : Fin 4, d f i x • b i
@@ -181,7 +179,6 @@ private theorem volume_flux {h : X → ℝ} (hs : ContDiff ℝ ∞ (lift h))
     _ = _ := integral_congr_ae (Eventually.of_forall fun θ =>
       (normal_from_grad (lift h) θ).trans (hn θ))
 
-#eval IO.eprintln "B960:SAME_VOLUME_AND_SPHERE_FLUX:NOT_PASS"
 
 private def SmoothCore : Set A := {a | ∃ f : X → ℝ, ContDiff ℝ ∞ f ∧
   ((a 0 : F) : X → ℝ) =ᵐ[μ] f ∧
@@ -236,7 +233,6 @@ private theorem actual_load {h : X → ℝ} (hs : ContDiff ℝ ∞ (lift h))
   rw [← hSame] at hExact
   simpa only [hn] using hExact
 
-#eval IO.eprintln "B960:DENSE_SAME_TRACE_AND_LOAD:NOT_PASS"
 
 set_option linter.unusedVariables false in
 theorem the_original_sphere_data_have_their_smooth_normal_lift_and_weak_load :
@@ -282,7 +278,6 @@ let E4 := S4StereographicMetric.E4;
   have hn (θ : S) := (hB θ).2
   exact ⟨hs, lift_compact h, hB, volume_flux hs hn, actual_load hs hn⟩
 
-#eval IO.eprintln "B960:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereSmoothNeumannDataHasItsActualNormalLift
 

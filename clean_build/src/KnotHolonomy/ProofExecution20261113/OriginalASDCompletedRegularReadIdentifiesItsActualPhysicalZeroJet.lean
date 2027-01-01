@@ -19,21 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompletedRegularReadIde
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1328:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1328_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_1d84f3c31098_B1328_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev ZeroIndex := TensorHSReadout.Index 4 ASDDomains.coefficientDimension 0
 
@@ -254,7 +239,6 @@ theorem the_same_regular_h2_read_identifies_the_exact_completed_physical_zero_je
       else LinearIsometryEquiv.refl ℝ W0) (show J0 from Z0 T (c.symm z)) = read0 T z
     rw [dite_eq_left hz]
     exact Classical.choose_spec (changeExists z hz) T
-  run_tac liftM (recordBoundary "ACTUAL_NORM_PRESERVING_ZERO_READOUT")
   have hQt : Q ⊆ c.target := hQU.trans inter_subset_left
   obtain ⟨hPhys,hMap,lo,hi,hlo,_,_,hLo,hHi,_⟩ :=
     OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension.the_actual_regular_chart_has_its_bounded_read_and_supported_zero_extension
@@ -316,7 +300,6 @@ theorem the_same_regular_h2_read_identifies_the_exact_completed_physical_zero_je
     change (Read x).1 z = Change z (zero x.val (c.symm z))
     rw [hx,hJetz,hReadz]
     exact (hChange z s.val.val (hQU hz)).symm
-  run_tac liftM (recordBoundary "SAME_CORE_DENSITY_AND_TWO_MEASURE_DIRECTIONS")
   have hCompleted (x : X) :
       (fun z : V => (Read x).1 z) =ᵐ[mQ] fun z => Change z (x.val.ofLp 0 (c.symm z)) := by
     have hx : x.val ∈ Xnative := hX ▸ (show x.val ∈ (X : Set Jnative) from x.property)
@@ -349,6 +332,5 @@ theorem the_same_regular_h2_read_identifies_the_exact_completed_physical_zero_je
   · intro h
     exact (hCompleted x).trans ((hPullBack h).mono fun z hz => congrArg (Change z) hz)
 
-run_cmd recordBoundary "EXACT_ORDINARY_COMPLETED_ZERO_JET_AND_AE_IFF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedRegularReadIdentifiesItsActualPhysicalZeroJet

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCauchyThirdJetsHaveOneUniformlyCauchyPhysicalReading
-import KnotHolonomy.ProofExecution20261113.OriginalFiniteDimensionalGaugeReadingsKeepEveryStrongLocalWordUnderTheActualSmoothProducts
 
 noncomputable section
 open Set Filter Function MeasureTheory

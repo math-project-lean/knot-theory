@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalAffineWeakConnectionEntersItsActualCoulombGraph
-import KnotHolonomy.ProofExecution20261113.OriginalFiniteDeckKeepsItsActualSpatialAndAdjointActions
 
 noncomputable section
 open Set MeasureTheory Matrix KnotHolonomy.FullContracts20261013
@@ -50,7 +49,7 @@ def ExpectedActualNativeZeroSlotDeckEquivarianceDeterminesItsActualCurvature : P
       ∑ p : Fin 4, ∑ q : Fin 4,
         (Oij p i * Oij q j) • actualAd (integerLift ν ell h)⁻¹ (F (D x) p q))
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 open Filter

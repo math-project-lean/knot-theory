@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyFiniteGradientHasItsActualCompactSupport
-import KnotHolonomy.FullContracts20261013.CobordismPerturbationData
 
 /-! Pointwise smooth covariance for the same original holonomy gradient and end slice. -/
 

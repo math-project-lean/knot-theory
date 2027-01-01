@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularCompactOrdinaryJetsReturnToTheActualH2Completion
-import KnotHolonomy.ProofExecution20261113.OriginalASDSamePeriodicRealScalarJetsHaveSmoothPhysicalFourierCores
 import KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise InnerProductSpace
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicH2Return
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1245:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9cf7a5b10010_B1245_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -180,7 +167,6 @@ private theorem multiplyOn_read {F : Type*} [NormedAddCommGroup F] [NormedSpace 
     (fun x => multiplyOn hQ a ha f x) =ᵐ[(volume : Measure V).restrict Q] fun x => a x • g x := by
   exact (scalarMultiplier_read a _ _ _ f).trans (hg.mono fun x hx => congrArg (a x • ·) hx)
 
-run_cmd recordBoundary "MEASURED_FINITE_SLOT_OPERATIONS_CHECKED"
 
 
 
@@ -373,7 +359,6 @@ private theorem support_cutoff {F : Type*} [NormedAddCommGroup F] [NormedSpace �
   intro he
   exact hx (show chi x • f x = 0 by change chi x = 0 at he; rw [he, zero_smul])
 
-run_cmd recordBoundary "AFFINE_AND_CUTOFF_JET_FORMULAS_CHECKED"
 
 private def mapMeasured {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] {H : Type*}
@@ -412,7 +397,6 @@ private theorem measureSlotTendsto {H : Type*} [NormedAddCommGroup H]
   h0.prodMk_nhds ((tendsto_pi_nhds.mpr h1).prodMk_nhds
     (tendsto_pi_nhds.mpr (fun i => tendsto_pi_nhds.mpr (h2 i))))
 
-run_cmd recordBoundary "SAME_HAAR_READ_AND_JOINT_SLOT_CONVERGENCE_CHECKED"
 
 private theorem composeSlots_formula {H F G : Type*}
     [NormedAddCommGroup H] [NormedSpace ℝ H]
@@ -481,7 +465,6 @@ private theorem cutoffSlots_formula {F : Type*} [NormedAddCommGroup F] [NormedSp
   exact ae_lp_add (ae_lp_add (m0 (h2 i j)) (m1 i (h1 j)))
     (ae_lp_add (m1 j (h1 i)) (m2 i j h0))
 
-run_cmd recordBoundary "LITERAL_MEASURED_AFFINE_AND_CUTOFF_FORMULAS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -665,7 +648,6 @@ theorem the_same_regular_periodic_H2_solution_returns_through_its_actual_compact
   obtain ⟨_, _, _, restore, hImage, hSupport, hCore⟩ :=
     OriginalASDRegularCompactOrdinaryJetsReturnToTheActualH2Completion.the_same_regular_compact_ordinary_jets_have_a_bounded_native_H2_return
       S hGeom hAdj hTan a Q hQ hQU
-  run_tac liftM (recordBoundary "EXACT_B1238_CORE_AND_ALL_NATIVE_SUPPORT_LAWS")
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
   dsimp only
   intro r ads x0 Laff hjac hvol hBox chi hChi hChiQ J0 D T hJ hD hT
@@ -697,7 +679,6 @@ theorem the_same_regular_periodic_H2_solution_returns_through_its_actual_compact
     have he : x0 + Laff (xPhys (chartInv x)) = x := hRight' x hx
     have hEq := congrArg (fun y : V => Laff.symm (y - x0)) he
     simpa only [add_sub_cancel_left, Laff.symm_apply_apply, affineBack] using hEq
-  run_tac liftM (recordBoundary "EXACT_B1174_MEASURED_HAAR_AND_BOTH_AFFINE_INVERSES")
   let out : Color r →L[ℝ] W0 := ads.toLinearIsometry.toContinuousLinearMap
   let readColor : H →L[ℝ] Lp (Color r) 2 μQ := read
   let readW0 : H →L[ℝ] Lp W0 2 μQ := mapMeasured μQ out readColor
@@ -729,7 +710,6 @@ theorem the_same_regular_periodic_H2_solution_returns_through_its_actual_compact
       (fun i => hW0 _ _ (h1 i)) (fun i j => hW0 _ _ (h2 i j))
     exact ⟨⟨hChi.smul hSmooth, support_cutoff hQ hChiQ (out ∘ v ∘ affineBack Laff x0)⟩,
       cutoffSlots_read hQ hChi hSmooth ha⟩
-  run_tac liftM (recordBoundary "SAME_SMOOTH_FOURIER_CORES_WITH_ACTUAL_REGULAR_CUTOFF_JETS")
   let Rep : Set Local := {y | ∃ f, Good f ∧ JetRel f y}
   have belongs {y : Local} (hy : y ∈ Rep) : y ∈ Z :=
     Submodule.le_topologicalClosure _ (Submodule.subset_span hy)
@@ -747,7 +727,6 @@ theorem the_same_regular_periodic_H2_solution_returns_through_its_actual_compact
       ((transform.continuous.tendsto (⟨J0 f, fun i => D i f, fun i j => T i j f⟩ : JSlots H)).comp ht)
       (Filter.Eventually.of_forall hs)
   let jetRead : H →L[ℝ] Z := target.codRestrict Z hTarget
-  run_tac liftM (recordBoundary "ACTUAL_B1149_SIMULTANEOUS_21_LIMITS_IN_THE_B1238_CLOSED_GRAPH")
   have hLiteral (f : H) : (fun x => readW0 f x) =ᵐ[μQ] out ∘ (fun x => f (chartInv x)) :=
     mapMeasured_ae μQ out readColor f (hReadColor f)
   let rows (f : H) : JSlots H := ⟨J0 f, fun i => D i f, fun i j => T i j f⟩
@@ -765,9 +744,6 @@ theorem the_same_regular_periodic_H2_solution_returns_through_its_actual_compact
     exact (formula f).2.2 i j
   · exact ⟨restore.comp jetRead, rfl, fun f => (hImage (jetRead f)).1,
       fun f k => hSupport (jetRead f) k⟩
-  run_tac liftM (recordBoundary "LITERAL_RETURN_AND_THREE_NATIVE_OUTSIDE_ZERO_SLOTS")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicH2ReturnsByItsSamePhysicalCutoff

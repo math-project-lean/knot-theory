@@ -54,7 +54,7 @@ def ExpectedActualSuccessiveWeakGaugesKeepTheirComposition : Prop :=
           ((fun x : E4 => (mul w v).val.1 x) =ᵐ[μ] fun x => ((H x * U x : SU2) : Matrix2)) ∧
           ∀ a, act (act a v) w = act a (mul w v)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 4096
 

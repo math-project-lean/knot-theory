@@ -1,8 +1,6 @@
 import KnotHolonomy.FullContracts20261013.AnalyticDomains
 import KnotHolonomy.ProofContracts20261013.AnalyticTaskContracts
 import KnotHolonomy.FullContracts20261013.HonestLift
-import KnotHolonomy.ProofContracts20261013.AnalyticReference
-import KnotHolonomy.ProofContracts20261013.AnalyticHodge
 import KnotHolonomy.ContractIntegration20261013.IndexCoefficient
 
 /-! Same-cone spatial and index contracts. The final common-cone existential

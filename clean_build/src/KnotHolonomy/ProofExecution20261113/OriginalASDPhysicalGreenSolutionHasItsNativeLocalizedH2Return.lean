@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSamePhysicalGreenAndFirstJetsNormalizeToThePeriodicCell
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedPhysicalWeakBodyHasItsActualLocalizedPeriodicH2Solution
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeReadAndHaarRestoreAgreeInAllTwentyOneSlots
-import KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
 import KnotHolonomy.ProofExecution20261113.OriginalASDAffineH2InputUsesTheSameBoundedSixSlotTransfer
 
 noncomputable section
@@ -21,18 +20,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1310:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_72683ae10d49_B1310_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -153,7 +140,6 @@ private def literalOriginalJudgment : Prop :=
             (fun z : V => (read (Rloc (u,y,du))).1 z) =ᵐ[mQ]
               fun z => ContinuousMultilinearMap.uncurry0 ℝ V (χ z • u z)
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev V4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -219,7 +205,6 @@ private theorem average_exact_rank_zero (Γ : Subgroup DeckType) [Fintype Γ]
   simp only [Finset.sum_const,Finset.card_univ]
   rw [← Nat.cast_smul_eq_nsmul ℝ,smul_smul,inv_mul_cancel₀ hc,one_smul]
 
-run_cmd recordBoundary "ACTUAL_INVERSE_MEASURE_READ_AND_RANK_ZERO_AVERAGE"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -300,17 +285,14 @@ theorem the_same_weak_solution_returns_with_original_native_second_order_jets : 
   let cellRegion := Uhat ∩ openCell
   have hRegion : IsOpen cellRegion := hUhat.inter openCell_open
   have hCenter : (0 : V) ∈ cellRegion := ⟨h0,openCell_zero⟩
-  run_tac liftM (recordBoundary "ONE_B1309_NORMALIZATION_AND_EXACT_FIBER_ISOMETRY")
   obtain ⟨Vnear,hVnear,hNear0,_,_,_,hSolveK⟩ :=
     OriginalASDNormalizedPhysicalWeakBodyHasItsActualLocalizedPeriodicH2Solution.same_actual_normalized_physical_weak_input_has_periodic_H2_value_and_forcing
       ASDDomains.coefficientDimension cellRegion 0 hRegion hCenter inter_subset_right ghat bhat chat
       (hGhat.mono inter_subset_left) (fun x hx => hGPos x hx.1) hNorm
       (fun i => (hBhat i).mono inter_subset_left) (hChat.mono inter_subset_left) eps heps hEpsSmall
-  run_tac liftM (recordBoundary "ORIGINAL_B1179_V_NEIGHBORHOOD")
   obtain ⟨Vsmall,r,R,χ,η,_,_,_,hSmallSub,_,hr,hrR,hQcompact,hQW,hQboxOpen,hKsmall,_,
     hχ,hη,hχOne,hNested,hχQ,hηQ,hInv,hχNorm,hχK,hχO,hQcont,hGreen,hWeakNorm⟩ :=
     hSmall Vnear hVnear hNear0
-  run_tac liftM (recordBoundary "B1309_RETURNS_IN_THE_EXACT_B1179_V")
   let Q := Metric.closedBall x₀ R
   let Kcell := back '' Q
   let O := interior Kcell
@@ -326,14 +308,11 @@ theorem the_same_weak_solution_returns_with_original_native_second_order_jets : 
   obtain ⟨_,_,_,_,_,_,aPer,bPer,cPer,_,_,_,_,_,_,_,hPphys,
     _Au,_Bu,_Bs,_Cu,_Cs,_hAu,_hAuRead,_hBuRead,_hBsRead,_hCuRead,_hCsRead,
     J0,D0,T0,hJ0,hD0,hT0,hSolveO⟩ := hSolveK Kcell hKcompact hKnear
-  run_tac liftM (recordBoundary "SAME_PERIODIC_COEFFICIENTS_AND_FOURIER_MAPS")
   obtain ⟨ret,Mχ,_,_,Solve,hRet,hMχ,_,_,_,_,hSolve⟩ :=
     hSolveO O (χ ∘ coord) hOopen hOsub hχNorm hχK hχO
-  run_tac liftM (recordBoundary "SAME_B1179_NEIGHBORHOOD_CUTOFFS_AND_PERIODIC_SOLVER")
   obtain ⟨_,_,hBackPres,_,_,Transfer,_,_,_,_,_,_,hInput⟩ :=
     OriginalASDAffineH2InputUsesTheSameBoundedSixSlotTransfer.the_literal_affine_restriction_is_linear_on_the_same_six_actual_L2_inputs
       ad Color iso x₀ L hJac hVol W Q hW.measurableSet hQcompact.isClosed.measurableSet hQW
-  run_tac liftM (recordBoundary "ACTUAL_B1313_LINEAR_SIX_SLOT_TRANSFER")
   let boxHalf : Set V := {x : V | ∀ i : Fin 4, x.ofLp i ∈ Ioc (-Real.pi) Real.pi}
   have hQbox : Q ⊆ coord '' boxHalf := hQboxOpen.trans (image_mono fun x hx i => ⟨(hx i).1,(hx i).2.le⟩)
   have hQU : Q ⊆ U := hQW.trans hWU
@@ -354,7 +333,6 @@ theorem the_same_weak_solution_returns_with_original_native_second_order_jets : 
     read,Rloc,hRead,?_,?_⟩
   · intro u y du
     exact (hReturned (Solve (Transfer (u,y,du)))).2.2.2
-  run_tac liftM (recordBoundary "ACTUAL_B1181_NATIVE_READ_AND_SUPPORTED_CORE_RETURN")
   intro u y du hEquiv hWeak hJet
   let tile := Transfer (u,y,du)
   let f := Solve tile
@@ -402,10 +380,8 @@ theorem the_same_weak_solution_returns_with_original_native_second_order_jets : 
     (pairing_congr_left mO (hReadD i) v).trans
       ((hURaw.2.2.2.2 i v hv).trans (congrArg Neg.neg
         (pairing_congr_left mO hReadU (fun x => fderiv ℝ v x (dir i))).symm))
-  run_tac liftM (recordBoundary "ORIGINAL_NORMALIZED_WEAK_TEST_PREMISES")
   have hSolved := hSolve (fun _ => (1 : ℝ)) contDiffOn_const (fun _ _ => zero_lt_one) Qhat
     hQcont hPrimalGreen tile.1 tile.2.1 tile.2.2 hUP hGP hWeakP hWeakD
-  run_tac liftM (recordBoundary "ACTUAL_PERIODIC_J_VALUE_FOR_THE_SAME_INPUT")
   let Tor := UnitAddTorus (Fin 4)
   let muT := (volume : Measure Tor)
   let physRead (z : Tor) : V := WithLp.toLp 2
@@ -429,7 +405,6 @@ theorem the_same_weak_solution_returns_with_original_native_second_order_jets : 
       (muT.restrict ((coord ∘ physRead) ⁻¹' Q)) (ENNReal.ofReal mass • mQ) := hChartMap
   have hJT := inverse_read_ae (g := tau) hChart hHaarMeasure
     (ENNReal.ofReal_pos.mpr hMass).ne' hInverse hJvalue
-  run_tac liftM (recordBoundary "EXACT_HAAR_INVERSE_CARRIES_THE_SAME_SOLVED_VALUE")
   have hUT := hBackPres.quasiMeasurePreserving.ae ((hInput u y du).1)
   rw [Measure.ae_ennreal_smul_measure_eq (ENNReal.ofReal_pos.mpr (inv_pos.mpr hJac)).ne'] at hUT
   have hCoordInj : Injective coord := fun a b hab => L.injective (add_left_cancel hab)
@@ -481,7 +456,6 @@ theorem the_same_weak_solution_returns_with_original_native_second_order_jets : 
     rw [tensor0_deck_value,map_smul,← huE,← hχE]
   exact (hReturned f).1.trans (average_exact_rank_zero Γ mQ val target hFixed)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_weak_solution_returns_with_original_native_second_order_jets
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalGreenSolutionHasItsNativeLocalizedH2Return

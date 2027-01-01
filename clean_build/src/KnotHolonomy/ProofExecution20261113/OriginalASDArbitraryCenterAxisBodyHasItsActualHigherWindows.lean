@@ -10,8 +10,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDExistingFullAxisPairHasIts
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualFullAxisInverseHasItsUniformHigherForcingStep
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualFullAxisScalarInverseBootstrapsTheSameSolution
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightConjugatedConnectionDifferenceHasItsSameHigherClosedAction
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedInverseSuppliesItsFullAxisReferencePair
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEquationReturnsTheSameOrderedJetsOnShrunkenPhysicalBalls
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocalizedEquivariantHighSolutionReturnsItsActualNativePatch
 import KnotHolonomy.ProofExecution20261113.OriginalASDArbitraryCenterAxisBodyPhysicalCoefficients
 
@@ -41,12 +39,6 @@ set_option linter.style.haveILetI false
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDArbitraryCenterAxisBodyHasItsActualHigherWindows
 universe u
 
-private def recordWindowBoundary (stage : String) : IO Unit := do
-  let stderr ← IO.getStderr
-  stderr.putStrLn ("B1530:" ++ stage ++ ":NOT_PASS")
-  stderr.flush
-
-run_cmd recordWindowBoundary "BEGIN"
 private abbrev Coord := EuclideanSpace ℝ (Fin 4)
 private abbrev Box : Set Coord := {x | ∀ i : Fin 4, x.ofLp i ∈ Set.Ioo (-Real.pi) Real.pi}
 
@@ -55,18 +47,6 @@ namespace PhysicalReferenceForcing
 
 open _root_.Topology
 open scoped InnerProductSpace
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1530_PhysicalReferenceForcing:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8b15707e3050_B1455_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := Model 4
 
@@ -174,7 +154,6 @@ private theorem lp_eq_of_ae_inclusion {I F : Type*} [MeasurableSpace I] [NormedA
   apply (congrArg (fun m : Measure E4 => (fun x => f x) =ᵐ[m] (fun x => g x)) hMap.map_eq).mp
   exact hI.ae_map_iff.mpr hEq
 
-run_cmd recordBoundary "MEASURE_PRESERVING_CONULL_INCLUSION_AND_ACTUAL_PHYSICAL_PUSH"
 
 section Pairing
 
@@ -260,7 +239,6 @@ private theorem same_weak_right_hand_side {B : Set E4} {m : ℕ} (c : ℝ)
 
 end Pairing
 
-run_cmd recordBoundary "EXACT_L2_PAIRINGS_KEEP_THE_FOUR_ORIGINAL_WEAK_RIGHT_HAND_SIDE_TERMS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -478,14 +456,12 @@ private theorem the_same_reference_right_hand_side_uses_the_original_cartan_and_
   have hSmallU : Metric.closedBall x₀ r₂ ⊆ U :=
     (Metric.closedBall_subset_closedBall (hr₂₁.le.trans hr₁R.le)).trans hClosedU
   obtain ⟨hInc,hMap,hPQ⟩ := same_chart_off_axis_measure S hν hGeom s q₀ x₀ r₂ hSmallU
-  run_tac liftM (recordBoundary "SAME_OFF_AXIS_FLAT_AND_PHYSICAL_MEASURES_ON_THE_INNER_BALL")
   obtain ⟨RX,RY,hRXWeak,hRXCore,hRY,hPerturb⟩ :=
     KnotHolonomy.ProofExecution20261113.OriginalASDArbitraryCenterAxisBodyPhysicalCoefficients.ClosedPhysicalDifference.the_actual_closed_weighted_connection_difference_has_the_same_local_higher_jets
       S hν hGeom hOrder hWeight hWeightPos s w hw hwPos hwRead
       q₀ x₀ R r₁ r₂ hr₂ hr₂₁ hr₁R hClosed hBox hChart A1 hA1 aH aRef hPhysA Aactual hAactual DA model
       X Y hX hY encX encY L₀ Nref readY hEncX hEncY hPhysY hLCore hNCore
   refine ⟨RX,RY,hRXWeak,hRXCore,hRY,?_⟩
-  run_tac liftM (recordBoundary "SAME_RX_RY_AND_CLOSED_CONNECTION_PERTURBATION")
   obtain ⟨_,_,_,hReference⟩ :=
     OriginalASDReferenceCartanShellHasItsActualSmoothWeightedCoverJets.the_same_reference_cartan_column_has_its_literal_shell_and_all_local_weak_jets
       S hGeom hEndWeight hFrames region readTime hOpen hDisj hRegion hTime ζ hζ hζPar
@@ -525,7 +501,6 @@ private theorem the_same_reference_right_hand_side_uses_the_original_cartan_and_
     rfl
   refine ⟨Dcart,Dpert,cartRef,cartDiff,hDcart,hDpert,hRefWeak,hCartWeak,
     hRefZero,hDiffZero,hCartBound,?_⟩
-  run_tac liftM (recordBoundary "SAME_CARTAN_REFERENCE_AND_DIFFERENCE_ZERO_SLOTS")
   intro y target hTargetWeak hTargetZero dsol x c u hUWeak hU0
   obtain ⟨pert,hPertWeak,hPertZero,hPertBound⟩ := hPert x u hUWeak hU0
   let out : List (Fin 4) → Lp F 2 innerFlat :=
@@ -555,9 +530,7 @@ private theorem the_same_reference_right_hand_side_uses_the_original_cartan_and_
   exact ⟨pert,out,hPertWeak,hPertZero,hPertBound,hOutWeak,fun _ => rfl,hOut,
     hOut.trans (congrArg RY hCollapse)⟩
 
-run_cmd recordBoundary "SAME_INVERSE_RIGHT_HAND_SIDE_AND_EVERY_ORDERED_WEAK_SLOT"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end PhysicalReferenceForcing
 
@@ -567,18 +540,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1530_PhysicalForcingStep:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8b15707e3050_B1465_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev E4 := Model 4
 
@@ -633,7 +594,6 @@ private theorem ae_of_conull_inclusion {A F : Type*} [MeasurableSpace A] {η : M
   apply (congrArg (fun m : Measure E4 => f =ᵐ[m] g) hMP.map_eq).mp
   exact hI.ae_map_iff.mpr hEq
 
-run_cmd recordBoundary "ACTUAL_CONULL_OFF_AXIS_MEASURE_AND_COMMON_CONE_DENSITY"
 
 private theorem finite_word_norm_bound {A : Type*} [SeminormedAddCommGroup A]
     (k : ℕ) (v : List (Fin 4) → A) :
@@ -666,7 +626,6 @@ private theorem norm_of_same_rhs {A : Type*} [NormedAddCommGroup A] [NormedSpace
     exact add_le_add (add_le_add (le_refl ‖target‖)
       (mul_le_mul_of_nonneg_left (norm_add_le cartRef cartDiff) (abs_nonneg c))) (le_refl ‖pert‖)
 
-run_cmd recordBoundary "FINITE_ORDERED_WORDS_AND_UNIFORM_RHS_NORM"
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
 set_option backward.isDefEq.respectTransparency false in
@@ -909,7 +868,6 @@ private theorem the_same_original_full_axis_inverse_has_the_actual_base_and_one_
       (hConull outer hOuterOpen.measurableSet hOuterU) hOuterW ρ hRho.continuous hPos).2
   obtain ⟨hMPInner,hACInner⟩ := off_axis_read_measure hOff.measurableSet hInnerOpen.measurableSet
     (hConull inner hInnerOpen.measurableSet hInnerU) hInnerW ρ hRho.continuous hPos
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_OFF_AXIS_DENSITY_ON_BOTH_NESTED_BALLS")
 
   obtain ⟨RX,RY,hRXWeak,hRXCore,hRY,hFamily⟩ :=
     PhysicalReferenceForcing.the_same_reference_right_hand_side_uses_the_original_cartan_and_closed_perturbation_jets
@@ -925,7 +883,6 @@ private theorem the_same_original_full_axis_inverse_has_the_actual_base_and_one_
       S hν hGeom hWeightPos s w hw hwPos hwRead q₀ x₀ r₂ hr₂ hSmallU
       (fun z hz => hChart z (hSmall hz)) h Y Yh hY hYh toLow hTrunc encY readY hEncY hPhysY RY hRY
   obtain ⟨Kbase,hKbase,hBaseBound⟩ := finite_word_norm_bound 2 RX
-  run_tac liftM (recordBoundary "SAME_RX_RY_HIGH_TARGET_AND_ACTUAL_LOW_SOLUTION_ZERO")
 
   intro m hm
   have hmHigh : m ≤ h := by
@@ -975,7 +932,6 @@ private theorem the_same_original_full_axis_inverse_has_the_actual_base_and_one_
       (w z.val)⁻¹ • C.fiberIsometry z (readY (Nref x) (pc z) 0) =
         (S.weight (pc z))⁻¹ • C.fiberIsometry z (readY (Nref x) (pc z) 0) := by rw [hwRead z]
       _ = _ := ((C.fiberIsometry z).map_smul _ _).symm.trans hF.symm
-  run_tac liftM (recordBoundary "SAME_AGY57_PHYSICAL_SOLUTION_AND_CORRECTED_FORCING_ZERO_SLOTS")
   refine ⟨src,hSrcWeak,hSrcRead,?_⟩
   intro word hw
   let budget : ℝ := ∑ j : Fin (m+2), ∑ a : Fin j.val → Fin 4, ‖current (List.ofFn a)‖
@@ -1002,9 +958,7 @@ private theorem the_same_original_full_axis_inverse_has_the_actual_base_and_one_
         (mul_le_mul_of_nonneg_right hPertD hBudget)
     _ = D * (‖y‖ + |c| + budget) := by simp only [mul_add]
 
-run_cmd recordBoundary "SAME_FULL_AXIS_INVERSE_HAS_ITS_ORDER_TWO_BASE_AND_UNIFORM_FORCING_STEP"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end PhysicalForcingStep
 
@@ -1014,18 +968,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1530_PhysicalBootstrap:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8b15707e3050_B1466_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem finite_level_bounds (P : ℕ → ℝ → Prop) (h : ℕ)
     (base : ∃ D > (0 : ℝ), P 0 D)
@@ -1057,7 +999,6 @@ private theorem ordered_sum_bound {A : Type*} [Norm A]
         h (List.ofFn b) (by simpa only [List.length_ofFn] using Nat.le_of_lt_succ j.isLt)
     _ = orderedCount k * M := by simp only [orderedCount, Finset.sum_mul, one_mul]
 
-run_cmd recordBoundary "FINITE_LEVEL_AND_ORDERED_WORD_ESTIMATES_READY"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -1314,7 +1255,6 @@ private theorem the_same_original_weighted_inverse_gains_every_required_order_on
   have hB (n : ℕ) : B n ⊆ W := (Metric.ball_subset_closedBall.trans (hClosedR n)).trans hBallW
   have hHalfW (n : ℕ) : Metric.ball x₀ (r n / 2) ⊆ W :=
     (Metric.ball_subset_ball (half_le_self (hrPos n).le)).trans (hB n)
-  run_tac liftM (recordBoundary "SAME_SHIFTED_MEASURE_AND_ACTUAL_AGY60_RADII")
 
   let forcing := fun (n m : ℕ) (hm : m+1 ≤ S.order) =>
     PhysicalForcingStep.the_same_original_full_axis_inverse_has_the_actual_base_and_one_higher_forcing_order
@@ -1362,7 +1302,6 @@ private theorem the_same_original_weighted_inverse_gains_every_required_order_on
         Weak (B n) (n+2) jets ∧
         (fun z : V => jets [] z) =ᵐ[vol.restrict (B n)] (e ∘ (fun z => u z)) ∧
         ∀ word, word.length ≤ n+2 → ‖jets word‖ ≤ D * mass y u f
-  run_tac liftM (recordBoundary "EXACT_ACTUAL_FORCING_SUPPLIER_AND_LEVEL_PROPOSITION")
 
   have base : ∃ D > (0 : ℝ), Level 0 D := by
     obtain ⟨D,hD,solve⟩ := forcing 0 0 (by omega)
@@ -1381,7 +1320,6 @@ private theorem the_same_original_weighted_inverse_gains_every_required_order_on
         exact (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (norm_nonneg y)).trans
           (mul_le_mul_of_nonneg_left (hYMass y u f) (add_nonneg (norm_nonneg State) zero_le_one))
       _ = D₀ * mass y u f := by simp only [D₀, mul_assoc]
-  run_tac liftM (recordBoundary "ACTUAL_ORDER_TWO_BASE_HAS_THE_SAME_PHYSICAL_U")
 
   have step : ∀ n < h, ∀ D > (0 : ℝ), Level n D → ∃ D' > (0 : ℝ), Level (n+1) D' := by
     intro n hnh D hD prev
@@ -1442,7 +1380,6 @@ private theorem the_same_original_weighted_inverse_gains_every_required_order_on
         mul_le_mul_of_nonneg_left (add_le_add hShiftBound
           (ordered_sum_bound src (n+1) (Msrc * mass y u f) hEachSrc)) hDgain.le
       _ = D' * mass y u f := by dsimp only [D']; ring
-  run_tac liftM (recordBoundary "EACH_ACTUAL_AGY60_RETURN_PRESERVES_U_AND_HAS_A_UNIFORM_NORM")
 
   obtain ⟨D,hD,final⟩ := finite_level_bounds Level h base step
   refine ⟨R₀,η,hR₀,hR₀Max,hη,hηlt,?_⟩
@@ -1457,9 +1394,7 @@ private theorem the_same_original_weighted_inverse_gains_every_required_order_on
     ⟨huFlat,hfFlat,huBound,hfBound,fun v hv => (hPrimal v hv).2.2⟩
   simpa only [hFinalOrder] using final y u f ⟨hu,hf⟩ uShift fShift hShift
 
-run_cmd recordBoundary "SAME_PHYSICAL_SOLUTION_HAS_ALL_REQUIRED_ORDERS_ON_THE_LITERAL_FINAL_BALL"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end PhysicalBootstrap
 
@@ -1929,7 +1864,6 @@ theorem the_original_low_inverse_has_its_same_higher_native_windows_at_every_phy
       (WithLp.ofLp (Rax.symm y)).1.down = (WithLp.ofLp (Rlow.symm y)).1 := by
     have h := congrArg (fun R : D ≃L[ℝ] Y => (WithLp.ofLp (R.symm y)).1) hSameAx
     exact h
-  run_tac liftM (recordWindowBoundary "EXACT_ORIGINAL_LOW_INVERSE_AND_REFERENCE_PAIR")
   let state : Yhigh →L[ℝ] D := Rlow.symm.toContinuousLinearMap.comp loY
   let input (y : Yhigh) := (WithLp.ofLp (state y)).1
   let T (y : Yhigh) : Tensor 0 := fun q => (S.weight q)⁻¹ • readX (input y) q
@@ -2013,7 +1947,6 @@ theorem the_original_low_inverse_has_its_same_higher_native_windows_at_every_phy
       gR gRef Rlow hGR hGRef hRlow Yhigh hYhigh loY hLoY Wc hWc hCompactWc hWcU hRmaxWc
       gram lower zero (hGram.mono hWcSub) (fun z hz => hGramPos z (hWcSub hz))
       (fun i => (hLower i).mono hWcSub) (hZero.mono hWcSub)
-  run_tac liftM (recordWindowBoundary "ACTUAL_CENTERED_RADIUS_AND_REFERENCE_FORCE_BOOTSTRAP")
   let R := R₀ * (η / 2)^h
   have hR : 0 < R := hFinal
   have hRRmax : R ≤ Rmax := hFinal₀.trans hR₀Max
@@ -2159,5 +2092,4 @@ theorem the_original_low_inverse_has_its_same_higher_native_windows_at_every_phy
       exact (hJetNorm word hw).trans (by
         simpa only [A, mul_assoc] using mul_le_mul_of_nonneg_left hMass hCjets.le)
 
-run_cmd recordWindowBoundary "SOURCE_EOF"
 end KnotHolonomy.ProofExecution20261113.OriginalASDArbitraryCenterAxisBodyHasItsActualHigherWindows

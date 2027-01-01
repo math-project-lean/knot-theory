@@ -63,7 +63,7 @@ def ExpectedActualStrongCurvatureColorsRetainTheSameNativeASDLimit : Prop :=
       nativePairRead (L x) p + nativePairRead (L x) (ASDGeometry.complementaryPair p) = 0)
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 open OriginalCoulombGraphKeepsItsActualPhysicalColorJets

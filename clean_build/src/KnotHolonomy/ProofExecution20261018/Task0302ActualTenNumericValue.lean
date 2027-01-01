@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261018.Task0302ActualTenSourceCalibration
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalLinearMaps
-import KnotHolonomy.Handoff20261011.IntegralHurewiczSphereLocalOrientation
-import KnotHolonomy.ProofContracts20261013.ClassicalGauss
 
 /-!
 UNCOMPILED future numeric10 compound candidate for the same original 03.02.

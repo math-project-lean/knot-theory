@@ -14,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNativeUnitaryFrameNormaliz
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B801:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8bb2f5933e74_B801_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B801" then
-    IO.FS.withFile "B801_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open Filter ASDSectors
 open scoped _root_.Topology
@@ -86,7 +68,6 @@ private theorem smooth_cutoff_section (E : NativeSU2Bundle.{u} S4)
     filter_upwards [hz] with x hx
     simp [hx, Bundle.zeroSection]
 
-run_cmd recordBoundary "NATIVE_SECTION_CUTOFF"
 
 private theorem smooth_inner_at (E : NativeSU2Bundle.{u} S4)
     (s t : (p : S4) → E.Fiber p) (q : S4)
@@ -157,7 +138,6 @@ private theorem native_orthonormal_reconstruction (E : NativeSU2Bundle.{u} S4)
     (hv.linearIndependent.span_eq_top_of_card_eq_finrank hdim).ge
   simpa only [OrthonormalBasis.coe_mk] using (OrthonormalBasis.mk hv hvSpan).sum_repr' w
 
-run_cmd recordBoundary "ORIGINAL_PAIRING_AND_FIBRE_ALGEBRA"
 
 theorem the_same_native_hermitian_pair_and_determinant_are_smooth_on_open :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4),
@@ -193,7 +173,6 @@ theorem the_same_native_hermitian_pair_and_determinant_are_smooth_on_open :
   exact ⟨fun q hq => (hAt q hq).1.contMDiffWithinAt,
     fun q hq => (hAt q hq).2.contMDiffWithinAt⟩
 
-run_cmd recordBoundary "OPEN_NATIVE_HERMITIAN_AND_DETERMINANT"
 
 theorem the_same_native_unitary_frame_normalizes_its_own_determinant :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4),
@@ -260,6 +239,5 @@ theorem the_same_native_unitary_frame_normalizes_its_own_determinant :
       _ = 1 := inv_mul_cancel₀ (hne q hq)
   exact ⟨he, hdet, native_orthonormal_reconstruction E q e he⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeUnitaryFrameNormalizesItsOwnDeterminant

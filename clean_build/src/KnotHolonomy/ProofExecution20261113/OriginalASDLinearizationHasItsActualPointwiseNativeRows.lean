@@ -19,12 +19,6 @@ universe u
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stderr ← IO.getStderr
-  stderr.putStrLn s!"B1058:{stage}:NOT_PASS"
-  stderr.flush
-
-run_cmd recordBoundary "ACTUAL_FROZEN_PREDECESSORS"
 
 private def transportBilinear {A V : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -105,7 +99,6 @@ private theorem alternatingPart_value {X A : Type*} [TopologicalSpace X] [AddCom
   funext i
   fin_cases i <;> simp
 
-run_cmd recordBoundary "MODEL_TRANSPORT_AND_NATIVE_TOPOLOGICAL_ALTERNATION"
 
 theorem the_original_weighted_variation_has_actual_trace_and_exterior_rows_on_its_core :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -264,6 +257,5 @@ theorem the_original_weighted_variation_has_actual_trace_and_exterior_rows_on_it
     exact congrArg (((CovariantSobolev.metricGram g q)⁻¹ i j) • ·)
       (hB q (CovariantSobolev.tangentFrame q i) (CovariantSobolev.tangentFrame q j) s)
 
-run_cmd recordBoundary "SAME_PHYSICAL_VARIATION_AND_EXACT_NATIVE_TRACE_EXTERIOR"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationHasItsActualPointwiseNativeRows

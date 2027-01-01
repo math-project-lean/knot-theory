@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -22,18 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSelectedRegularPatchHas
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1261:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_01714541c268_B1261_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V4 := Model 4
 private abbrev axis (i : Fin 4) : V4 := EuclideanSpace.single i (1 : ℝ)
@@ -132,7 +120,6 @@ private theorem physical_read_in_cell (z : UnitAddTorus (Fin 4)) :
   · nlinarith [mul_le_mul_of_nonneg_left hi.1.le hπ]
   · nlinarith [mul_le_mul_of_nonneg_left hi.2 hπ]
 
-run_cmd recordBoundary "AFFINE_TARGET_DERIVATIVES_AND_CLOSED_CELL_JETS"
 
 set_option linter.tacticAnalysis.introMerge false in
 set_option linter.style.haveILetI false in
@@ -362,7 +349,6 @@ theorem the_same_selected_regular_patch_has_its_actual_native_two_sided_parametr
     exact (hVInside hy).1
   have hQBox : Q ⊆ coord '' openBox :=
     hQImage.trans (Set.image_mono fun x hx => (hVInside hx).2)
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_CELL_AND_NATIVE_GRAPH")
   have cell :=
     OriginalASDSelectedRegularCellHasTheSamePeriodicInverseAndCutoff.the_same_actual_regular_cell_has_the_periodic_operator_and_both_defects
       S hGeom hw hwPos a hGram lower zero hPhys Laff Vsmall hVsmall hVInside hGcov hGPos hBhat hChat
@@ -372,7 +358,6 @@ theorem the_same_selected_regular_patch_has_its_actual_native_two_sided_parametr
     hOperators
   obtain ⟨χper, M, Scut, Inv, M1, M2, hχper, _, hχclosed, hχgerm, hM, hM1, hM2,
     hJcut, hDcut, hTcut, hInv, hKL, hER⟩ := hCutOps
-  run_tac liftM (recordBoundary "ACTUAL_B1258_SAME_INVERSE_AND_BOTH_PERIODIC_DEFECTS")
   have ingress :=
     OriginalASDRegularPeriodicEntranceAndReturnGiveItsActualPhysicalCutoffSquare.the_same_regular_periodic_entrance_and_return_compose_to_the_literal_cutoff_square
       S hGeom hw hwPos hAdj hTan a Q hQ hQU X hX
@@ -382,7 +367,6 @@ theorem the_same_selected_regular_patch_has_its_actual_native_two_sided_parametr
     Rnative, hNativeR, _, hSupportR, In, hIn, CutX, hCutValue, hCutCore⟩ := smallCut
   have largeCut := hEntrance r ads (c a) Laff hJac hVol hQBox η hη hηQ J0 D T hJ hD hT
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, Bigger, hBigger, _⟩ := largeCut
-  run_tac liftM (recordBoundary "ACTUAL_B1249_ONE_ORDINARY_READ_TWO_CUTOFF_ENTRANCES")
   have lifts :=
     OriginalASDRegularCompactJetReturnPreservesItsExactReadAndOperatorSupport.the_same_regular_compact_jet_return_is_read_exactly_and_preserves_target_support
       S hGeom a Q hQ hQU X hX OrdRead hOrd R hCoreR
@@ -401,7 +385,6 @@ theorem the_same_selected_regular_patch_has_its_actual_native_two_sided_parametr
     hLiftSupport Y hY N0 hNative (jetRead f)
   have hCutComp : Ret.comp In = CutX :=
     ContinuousLinearMap.ext fun x => Subtype.ext ((hRetValue (In x)).trans (hCutValue x).symm)
-  run_tac liftM (recordBoundary "ACTUAL_B1252_SAME_RETURN_READ_AND_OPERATOR_SUPPORT")
   have target :=
     OriginalASDRegularNativeZeroTargetReadsAndReturnsItsActualCutoff.the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
       S hGeom hAdj hTan a Q hQ hQU Y hY
@@ -440,7 +423,6 @@ theorem the_same_selected_regular_patch_has_its_actual_native_two_sided_parametr
           (chart z) (Laff (d i)) • f z := by
     filter_upwards [hM2 f i j] with z hz
     exact hz.trans (congrArg (fun t : ℝ => t • f z) (ddcomp (c a) Laff hχ (physRead z) (d i) (d j)))
-  run_tac liftM (recordBoundary "EXACT_B1250_AND_B1258_AFFINE_CUTOFF_JETS")
   have returnedOp :=
     OriginalASDRegularPeriodicCutoffOperatorEqualsItsExactPhysicalJetEvaluation.the_same_regular_periodic_operator_of_the_cutoff_is_the_literal_physical_jet_evaluation
       r ads (c a) Laff hJac hVol Q hQ hQBox χ hχ hχQ J0 D T hJ hD hT
@@ -454,7 +436,6 @@ theorem the_same_selected_regular_patch_has_its_actual_native_two_sided_parametr
       congrArg (fun T : X →L[ℝ] L => T (Ret f)) hReadOperator
     rw [hAt, hRetRead f]
     exact returnedOp.2 f
-  run_tac liftM (recordBoundary "ACTUAL_B1253_NATIVE_RETURNED_OPERATOR_READ")
   have left :=
     OriginalASDRegularActualPeriodicEntranceHasItsLeftCompactDefect.the_same_regular_physical_ingress_gives_the_exact_left_compact_defect
       S hGeom hw hwPos a Q hQ hQU X hX Y hY OrdRead readY N0 Eval hReadOperator lower zero hEval
@@ -463,7 +444,6 @@ theorem the_same_selected_regular_patch_has_its_actual_native_two_sided_parametr
       hAu hBu hCu hM hM1Phys hM2Phys
   obtain ⟨IY, hIY, _, _, hLeft⟩ := left
   obtain ⟨hLeftEq, hLeftCompact⟩ := hLeft Ret CutX hCutComp Inv hKL
-  run_tac liftM (recordBoundary "ACTUAL_B1254_LEFT_DEFECT_USES_SAME_NATIVE_INVERSE")
   have right :=
     OriginalASDRegularActualPeriodicReturnHasItsRightCompactDefect.the_same_regular_physical_return_gives_the_exact_right_compact_defect
       S hGeom hAdj hTan a Q hQ hQU Y hY readY hYRead X hX N0
@@ -471,7 +451,6 @@ theorem the_same_selected_regular_patch_has_its_actual_native_two_sided_parametr
       J0 D T ap bp cp Au Bu Cu hAu hBu hCu M Scut Inv M1 M2 hM hM1 hM2
       hJcut hDcut hTcut hActualRead hER
   obtain ⟨Back, Retη, CutY, _, _, hRightEq, hRightCompact, _, hCutYCore⟩ := right
-  run_tac liftM (recordBoundary "ACTUAL_B1256_RIGHT_DEFECT_USES_SAME_NATIVE_INVERSE")
   have hCoreY :=
     (OriginalASDRegularRankZeroReturnIsTheSamePhysicalSquareOnItsCore.the_regular_target_return_is_the_same_original_physical_square_on_the_native_core
       S hGeom hAdj hTan a Q hQ hQU χ hχ hχQ).2 Y hY readY CutY hYRead hCutYCore
@@ -496,9 +475,6 @@ theorem the_same_selected_regular_patch_has_its_actual_native_two_sided_parametr
     funext p
     apply ContinuousMultilinearMap.ext
     exact hv p
-  run_tac liftM (recordBoundary "ONE_B_AND_BOTH_ORIGINAL_PHYSICAL_CORE_SQUARES")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSelectedRegularPatchHasBothNativeDefectsWithTheSameInverse

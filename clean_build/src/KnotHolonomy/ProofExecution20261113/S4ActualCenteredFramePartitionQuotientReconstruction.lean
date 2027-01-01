@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryColumns
 import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
@@ -53,20 +52,6 @@ open scoped InnerProductSpace
 open scoped ENNReal
 open scoped MeasureTheory
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B512:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a227dac6b5c9_B512_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B512" then
-    IO.FS.withFile "B512_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ := S4RoundVolume.roundVolume
 
@@ -103,7 +88,6 @@ private theorem raw_finset_sum {ι : Type}
       · filter_upwards [hz, ht] with p hzp htp
         rw [hzp, htp, Finset.sum_insert hk]
 
-run_cmd recordBoundary "RAW_FINITE_SUM_REPRESENTATIVES"
 
 private theorem reconstruct_from_actual_columns
     [∀ p, InnerProductSpace ℂ (V p)] [∀ p, Module ℝ (V p)]
@@ -155,8 +139,6 @@ private theorem reconstruct_from_actual_columns
             exact hK (hEqual ▸ hy')
           have hψ := hSupport i (chart i y) hOutside
           simp [Set.indicator_of_notMem hK, hψ]
-  run_tac do
-    liftM (recordBoundary "CENTERED_UNITARY_CHART_AE")
   have hRow (i : Fin n) : ∃ t : RoundL2Raw V,
       qS t = (∑ j : Fin 2 × Fin 2, qS (r i j)) ∧
       ∀ᵐ p ∂μ, t.1 p = ∑ j : Fin 2 × Fin 2, (r i j).1 p :=
@@ -181,7 +163,6 @@ private theorem reconstruct_from_actual_columns
 
 end SectionAlgebra
 
-run_cmd recordBoundary "ACTUAL_RAW_AE_QUOTIENT_RECONSTRUCTION"
 
 theorem plus_actual_native_centered_chart_frame_reconstruction_identity :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -245,7 +226,6 @@ theorem plus_actual_native_centered_chart_frame_reconstruction_identity :
   exact reconstruct_from_actual_columns (V := TwistedPlus E) hZero hAdd side x₀ K ψ χ
     column hSupport hPlateau hUnity hExpand s r hRaw
 
-run_cmd recordBoundary "PLUS_COLUMNS_RECONSTRUCTED"
 
 theorem minus_actual_native_centered_chart_frame_reconstruction_identity :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -309,8 +289,6 @@ theorem minus_actual_native_centered_chart_frame_reconstruction_identity :
   exact reconstruct_from_actual_columns (V := TwistedMinus E) hZero hAdd side x₀ K ψ χ
     column hSupport hPlateau hUnity hExpand s r hRaw
 
-run_cmd recordBoundary "MINUS_COLUMNS_RECONSTRUCTED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualCenteredFramePartitionQuotientReconstruction

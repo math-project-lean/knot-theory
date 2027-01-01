@@ -1,13 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedEndCutoffHasItsCovariantTimeCommutator
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndSquareCutoffsHaveTheirSameFullAxisFirstAndSecondJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -17,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightedEndUsesI
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1228:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem transition_derivative_support (f : ℝ → ℝ) (a b : ℝ)
     (hLow : ∀ x ≤ 2, f x = a) (hHigh : ∀ x, 3 ≤ x → f x = b) :
@@ -289,7 +281,6 @@ theorem the_same_actual_end_and_body_cutoffs_have_the_original_regular_drift_com
   refine ⟨hχ,hζ,hχRange,hζRange,hLow,hHigh,hχSupp,hχDSupp,hχDCompact,
     hζTransition.1,hχTransition.2,hζTransition.2,endWeight,bodyWeight,hEndSmooth,hBodySmooth,
     hBodyCompact,hEndRange,hBodyRange,hAtEnd,hOutside,hSquares,hBodySupp,hEndSupp,?_⟩
-  run_tac liftM (recordBoundary "SAME_AMBIENT_CUTOFF_PROFILES")
   have hRegular :=
     OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift.the_original_regular_weight_has_the_same_positive_full_axis_lift_and_signed_end_jets
       S hS reducible hReg
@@ -304,7 +295,6 @@ theorem the_same_actual_end_and_body_cutoffs_have_the_original_regular_drift_com
     OriginalASDActualWeightedEndCutoffHasItsCovariantTimeCommutator.actual_weight_normalized_end_operator_has_its_literal_time_cutoff_commutator
       S hS hRegular.2.1 s endSide w hw hPos hRead
   obtain ⟨hGram,hGramPos,hLower,hZero,hFull⟩ := hCoeff
-  run_tac liftM (recordBoundary "SAME_WEIGHT_AND_PARENT_COEFFICIENTS")
   let Ω := ASDAdjoint.OffAxisSource (G := G) ν C.chart
   let x₀ : V := C.chart.chart.symm (Completion.surfaceMap disk s)
   have hx₀ : x₀ ∈ U :=
@@ -323,7 +313,6 @@ theorem the_same_actual_end_and_body_cutoffs_have_the_original_regular_drift_com
     simp only [θ0,a0,Pi.zero_apply,zero_apply,map_zero]
   have hSample := hFull a0 θ0 hA0 hθ0 hRead0 zOff
   obtain ⟨hOpen,hTime,hHess,T,hT,hDual,hUnit,hParallel,hPhysical,hFormula⟩ := hSample.2
-  run_tac liftM (recordBoundary "ACTUAL_OFF_AXIS_TEST_EXPOSES_SAME_OPERATOR")
   have hDriftT (x : V) (hx : x ∈ O) :
       (w x)⁻¹ * fderiv ℝ w x (T x) = κ ∧
         fderiv ℝ (fun y => (w y)⁻¹) x (T x) = (-κ) * (w x)⁻¹ := by
@@ -370,6 +359,5 @@ theorem the_same_actual_end_and_body_cutoffs_have_the_original_regular_drift_com
   · rw [hζCut,hζ1,hζ2]
     simp only [zero_smul,neg_zero,mul_zero,sub_zero]
 
-run_cmd recordBoundary "SAME_ORIGINAL_REGULAR_COMMUTATORS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightedEndUsesItsActualTimeCutoffAndDrift

@@ -1,0 +1,9 @@
+import R814C0BothAxisWindowsV3
+import Registered985BothPositive
+noncomputable section
+set_option autoImplicit false
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306.Geometry.GG02.Reentry990
+example : GG02.original891SourceFrame = Reentry983.original891SourceFrame := rfl
+#check Original814.actual814_both_from_C0
+#check Reentry985.registered985_both_positive_partial
+end KnotHolonomy.ContractRevision20261117.SourceForward0306.Geometry.GG02.Reentry990

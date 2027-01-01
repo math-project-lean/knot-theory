@@ -61,7 +61,7 @@ def ExpectedActualSecondWeakContinuousReadMap : Prop :=
         ‖T a x - T a y‖ ≤ C * ‖a‖ * ‖(x : E4) - (y : E4)‖ ^ (2 / 3 : ℝ)) ∧
       Function.Injective T
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 4096
 

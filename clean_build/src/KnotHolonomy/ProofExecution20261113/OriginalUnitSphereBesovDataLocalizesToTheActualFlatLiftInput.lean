@@ -5,31 +5,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitSphereBesovDataLocalizesToTheActualFlatLiftInput
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1051:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_86987372adf2_B1051_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1051" then
-    IO.FS.withFile "B1051_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric Function
@@ -186,7 +168,6 @@ private theorem tail_finite (a p : ℝ) (ha : 0 < a) (hp : 2 < p) :
   rw [← ofReal_integral_eq_lintegral_ofReal hi hnonneg]
   exact ENNReal.mul_lt_top (measure_lt_top _ _) ENNReal.ofReal_lt_top
 
-run_cmd recordBoundary "EXACT_TRANSLATED_PAIR_AND_FINITE_EUCLIDEAN_RADIAL_MOMENTS"
 
 
 private def extendChart (s : ↥Disk → Sphere4) : Y → Sphere4 :=
@@ -336,7 +317,6 @@ private theorem cutoff_smooth {χ v : Y → ℝ} {r : ℝ} (hr : r < 1)
       rw [cutoff_zero hχS hy,zero_mul]
     exact contDiffAt_const.congr_of_eventuallyEq hE
 
-run_cmd recordBoundary "LITERAL_ZERO_EXTENSION_AND_WEIGHTED_CHART_SINGLE_AND_PAIR_TRANSPORT"
 
 
 private theorem two_point_product {f K : Y → ℝ≥0∞} (hf : Measurable f) (hK : Measurable K) :
@@ -544,7 +524,6 @@ private theorem interaction_bound {p r₀ r₁ C : ℝ} (hp : 2 < p) (hr : r₀ 
       change ENNReal.ofReal (|h y-h x|^p/‖y-x‖^(p+2)) ≤ _
       simp [h0x,h0y,Real.zero_rpow hp0.ne']
 
-run_cmd recordBoundary "EXACT_INNER_ANGULAR_CUTOFF_ERROR_AND_SEPARATED_TAILS"
 
 
 private theorem localizes {s : ↥Disk → Sphere4} {ρ : ↥Disk → ℝ} {H : Set Sphere4}
@@ -672,7 +651,6 @@ private theorem localizes {s : ↥Disk → Sphere4} {ρ : ↥Disk → ℝ} {H : 
         ring
       exact (le_add_of_nonneg_right zero_le).trans_eq hh
 
-run_cmd recordBoundary "SAME_CUTOFF_PRODUCT_HAS_UNIFORM_LITERAL_FLAT_BESOV_BOUND"
 
 
 set_option linter.unusedTactic false in
@@ -738,6 +716,5 @@ let E4 := S4StereographicMetric.E4;
   exact localizes hEmb hρ hMap hp hr hr' hC (fun y hy => (hBounds y hy).1) hDist k
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitSphereBesovDataLocalizesToTheActualFlatLiftInput

@@ -21,23 +21,6 @@ open Set
 open scoped ContDiff
 open scoped MeasureTheory
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B312:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_963f15e3f571_B312_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B312" then
-    IO.FS.withFile "B312_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev outside (R : ℝ) : Set E4 := (Metric.closedBall (0 : E4) R)ᶜ
 
@@ -76,7 +59,6 @@ private theorem inverse_sixth_integrable_outside (R : ℝ) (hR : 0 < R) :
   rw [hCutoff] at hFull
   exact (integrable_indicator_iff Metric.isClosed_closedBall.measurableSet.compl).1 hFull
 
-run_cmd recordBoundary "TRUE_FOUR_DIMENSIONAL_INVERSE_SIXTH_TAIL_END"
 
 private theorem memLp_two_of_inverse_cube_bound (g : E4 → ℝ) (hg : Continuous g)
     (R C : ℝ) (hR : 0 < R) (hBound : ∀ x : E4, R < ‖x‖ → |g x| ≤ C / ‖x‖ ^ 3) :
@@ -109,7 +91,6 @@ private theorem coordinateDerivative_smooth {u : E4 → ℝ} (hu : ContDiff ℝ 
   have hDerivative : ContDiff ℝ ∞ (fderiv ℝ u) := hu.fderiv_right (by simp)
   exact hDerivative.clm_apply contDiff_const
 
-run_cmd recordBoundary "ACTUAL_COMPACT_AND_TAIL_MEMLP_BRIDGE_END"
 
 theorem original_newton_gradient_and_hessian_memLp_two :
     ∀ f : E4 → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →
@@ -157,7 +138,5 @@ theorem original_newton_gradient_and_hessian_memLp_two :
       div_le_div_of_nonneg_left hC₂ (pow_pos (lt_of_lt_of_le zero_lt_one hx1) 3) hP
     exact (hSecond x hx.le i j).trans hConvert
 
-run_cmd recordBoundary "ACTUAL_ALL_ORIGINAL_NEWTON_DERIVATIVES_L2_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonDerivativeL2

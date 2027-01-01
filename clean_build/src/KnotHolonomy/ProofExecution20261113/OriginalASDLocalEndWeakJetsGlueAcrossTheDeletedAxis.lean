@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLocalEndWeakJetsGlueAcr
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1297:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_207232094536_B1297_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V4 := Model 4
 
@@ -62,7 +50,6 @@ private theorem pairing_sum {F : Type u}
     change inner ℝ (q y) (v y) = ∑ j, inner ℝ (q y) (p j y)
     rw [← inner_sum, hSum])
 
-run_cmd recordBoundary "SUPPORTED_INNER_PAIRINGS_AND_FINITE_SUM"
 
 private theorem patch_test_identity {F : Type u}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
@@ -135,7 +122,6 @@ private theorem patch_test_identity {F : Type u}
     _ = _ := by
       rw [Finset.sum_neg_distrib, pairing_sum μ q pD (fun y => fderiv ℝ v y d) hID hpDSum]
 
-run_cmd recordBoundary "ACTUAL_FINITE_SMOOTH_PARTITION_OFF_AXIS"
 
 theorem the_same_locally_read_end_weak_jets_glue_to_all_full_axis_tests :
 let V := Model 4;
@@ -169,7 +155,5 @@ let d := fun i : Fin 4 => EuclideanSpace.single i (1 : ℝ);
   obtain ⟨W, hW, hxW, hWsub, hWeak⟩ := hLocal x hx
   exact ⟨W,hW,hxW,hWsub,hWeak i⟩
 
-run_cmd recordBoundary "SAME_FOUR_FULL_AXIS_WEAK_JETS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLocalEndWeakJetsGlueAcrossTheDeletedAxis

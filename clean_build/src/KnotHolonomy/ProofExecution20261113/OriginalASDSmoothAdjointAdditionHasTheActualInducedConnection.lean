@@ -19,18 +19,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1504:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9a6166a5b6cf_B1504_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 open Module KnotHolonomy.Dots.Development.GaugeGeometry
 open scoped InnerProductSpace
@@ -124,7 +112,6 @@ private theorem determinant_trace_action (B : V [⋀^Fin 2]→L[ℂ] ℂ) (e : B
 
 end AlternatingPair
 
-run_cmd recordBoundary "ACTUAL_RANK_TWO_DETERMINANT_HAS_ZERO_TRACE_DRIFT"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedVariables false in
@@ -267,7 +254,6 @@ theorem the_actual_smooth_adjoint_one_form_gives_the_original_su2_and_native_adj
     have hRef := S.reference.val.property.contMDiff.contMDiff hσ
     have hOther := hPert σ (by simpa using hσ)
     exact hRef.add_section hOther
-  run_tac liftM (recordBoundary "SAME_ADDED_ONE_FORM_IS_SMOOTH_IN_THE_ACTUAL_HOM_BUNDLE")
   let ASmooth : E.SmoothConnection := ⟨A,hSmooth⟩
   have hComplex : ASDConfiguration.ComplexLeibniz E ASmooth := by
     intro f σ hf hσ q v
@@ -315,12 +301,9 @@ theorem the_actual_smooth_adjoint_one_form_gives_the_original_su2_and_native_adj
     rw [add_add_add_comm,hCancel,add_zero]
   let Aactual : ASDConfiguration.SmoothSU2Connection E :=
     ⟨ASmooth,hComplex,hHermitian,hDet⟩
-  run_tac liftM (recordBoundary "EXACT_COMPLEX_HERMITIAN_AND_DETERMINANT_IDENTITIES")
   refine ⟨Aactual,rfl,?_⟩
   exact NativeAdjointConnectionConstruction.inducedConnectionGoal E J Aactual
 
-run_cmd recordBoundary "SAME_AFFINE_SU2_CONNECTION_AND_ITS_ACTUAL_INDUCED_ADJOINT"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSmoothAdjointAdditionHasTheActualInducedConnection

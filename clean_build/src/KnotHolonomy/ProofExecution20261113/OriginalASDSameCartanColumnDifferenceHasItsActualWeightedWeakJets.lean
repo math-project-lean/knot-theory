@@ -4,7 +4,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedHessianDifferenceC
 import KnotHolonomy.ProofExecution20261113.OriginalASDLiteralCutoffCartanHasTheSameSmoothFullCoverRead
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedCartanCorrectionHasAllItsSameWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDSmoothFullCoverFieldsSupplyTheirSameMeasuredOrderedJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeCutoffsHaveTheirActualPhysicalDerivatives
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -21,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanColumnDiffere
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1453:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_20a813c8d635_B1453_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem massEstimate {m t K D : ℝ} (hm : 0 ≤ m) (ht : 0 ≤ t)
     (hK : 0 ≤ K) (hD : 0 ≤ D) (hle : m ≤ K * t) :
@@ -68,7 +55,6 @@ private def conjugateOperators {A F : Type} [NormedAddCommGroup A] [NormedSpace 
     ContinuousLinearMap.compL ℝ F A F forward
   exact post.comp pre
 
-run_cmd recordBoundary "BASIC_ESTIMATES_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -409,7 +395,5 @@ theorem the_actual_cartan_column_difference_has_its_exact_normalized_high_weak_j
     exact (hOutBound k i hk).trans
       (massEstimate hmass (norm_nonneg _) hK.le hDweak.le hUpper)
 
-run_cmd recordBoundary "EXACT_HIGH_JET_ASSEMBLED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanColumnDifferenceHasItsActualWeightedWeakJets

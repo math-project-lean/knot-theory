@@ -1,9 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceReciprocalHarmonicFieldsEnterTheActualEndWeakModes
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore
 import KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalEndModesReconstructTheirPhysicalDecayingTail
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarComplexificationHasTheActualFourierInput
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarEndL2HasItsLiteralBoundaryColors
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -21,21 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameReferenceCokernelHa
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1377:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1377_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_8cd4e94db529_B1377_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem smoothTensor_scale
     {P : Type*} [TopologicalSpace P] [ChartedSpace (Model 4) P] [IsManifold (𝓡 4) ∞ P]
@@ -366,7 +348,6 @@ theorem the_same_original_reference_field_supplies_its_actual_two_reciprocal_fou
         _ = _ := by rw [hFactor,one_smul]
     · change (a • ss.2) x = 0
       rw [show (a • ss.2) x = a • ss.2 x from h₂,hx.2,smul_zero]
-  run_tac liftM (recordBoundary "LITERAL_WEIGHTED_AND_UNWEIGHTED_COLORS")
   let Core := ASDDomains.OrbifoldCore E J S.atlas g μ Aref Dref 0 2
   have hCompactCore :=
     OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore.the_same_full_axis_ambient_compact_scalar_is_an_actual_core_value
@@ -398,7 +379,6 @@ theorem the_same_original_reference_field_supplies_its_actual_two_reciprocal_fou
       S hGeom hReg e (region e) (hOpen e) (hRegion e) hν (z₀ e) (ι e) (hι e) hFlat
       b (freq e) (readScalar e) (hRot e) (TB e) (hPhysical e) (hDiag e) v hv hHarm
       (cylRead e) (hCyl e) (hMap e) (hLocalCore e) (u e) (hWeighted e) j ψ hψ
-  run_tac liftM (recordBoundary "SAME_FIELD_WEAK_MODES")
   refine ⟨cylRead,hCyl,hReadTime,hMap,u,hWeighted,hUnweighted,hMode,?_⟩
   intro e
   have hNonneg : 0 ≤ Opp e := by cases e <;> simp [Opp,κ,hδ.le]
@@ -410,6 +390,5 @@ theorem the_same_original_reference_field_supplies_its_actual_two_reciprocal_fou
   exact OriginalASDReciprocalEndModesReconstructTheirPhysicalDecayingTail.the_same_reciprocal_end_modes_have_the_actual_affine_cartan_part_and_strong_decaying_tail
     V b (freq e) e (Opp e) γ hNonneg hγ hLt hOut hIn (hGap e) (u e) (hMode e)
 
-run_cmd recordBoundary "ACTUAL_BOTH_PHYSICAL_FOURIER_TAILS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameReferenceCokernelHasBothActualPhysicalFourierTails

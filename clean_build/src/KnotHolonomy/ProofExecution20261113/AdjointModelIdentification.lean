@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.ASDAdjoint
-import KnotHolonomy.Dots.Development.SingularAnalysis.SU2HilbertTrace
 
 noncomputable section
 set_option autoImplicit false

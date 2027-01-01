@@ -18,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCartanCutoffAndReferenc
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1498:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c7de03ae7114_B1498_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 section Locality
 
@@ -92,7 +80,6 @@ private theorem scalar_first_field_value
 
 end Locality
 
-run_cmd recordBoundary "NATIVE_ORDER_SUCCESSOR_ZERO_ON_OPEN_SET"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -271,7 +258,6 @@ theorem the_same_incoming_cartan_and_normalized_reference_shell_are_orbifold_smo
       change e.symm (u (ASDAdjoint.deckCoordinates ν k x)) = C.isotropy k (e.symm (u x))
       have hxD : u (ASDAdjoint.deckCoordinates ν k x) = e (C.isotropy k (e.symm (u x))) := hDeck k x hx
       rw [hxD,e.symm_apply_apply]
-  run_tac liftM (recordBoundary "ORIGINAL_CARTAN_CUTOFF_HAS_NATIVE_AND_FULL_AXIS_SMOOTHNESS")
   let O : Set P := {q | outside q}
   have hO : IsOpen O := by
     change IsOpen (((Subtype.val : P → Completion.Ambient disk) ⁻¹'
@@ -340,7 +326,6 @@ theorem the_same_incoming_cartan_and_normalized_reference_shell_are_orbifold_smo
       (v : Fin (CovariantSobolev.tensorRank 0 (j+1)) → TangentSpace (𝓡 4) q) :
       CovariantSobolev.jetAt ad g Dref.val cR (j+1) q v = 0 :=
     hcAll j _ q hq
-  run_tac liftM (recordBoundary "ALL_POSITIVE_CARTAN_JETS_ZERO_OUTSIDE_THE_TRUE_BODY")
   obtain ⟨hDs,hDOrb,_⟩ :=
     OriginalASDNativeReferenceLaplacianCommutesWithItsHigherTrace.the_actual_unweighted_reference_laplacian_has_the_covariant_negative_trace_at_every_order
       S hGeom cR hcSmooth
@@ -406,7 +391,5 @@ theorem the_same_incoming_cartan_and_normalized_reference_shell_are_orbifold_smo
     | succ j ih => exact zero_iterated_step g Dref.val fR hO j ih
   exact ⟨hcSmooth,hcOrb,hfSmooth,hfOrb,hcBound,hcGerm,hcJets,fun q hq j _ => hfAll j _ q hq⟩
 
-run_cmd recordBoundary "TRUE_WEIGHTED_REFERENCE_SHELL_HAS_ALL_NATIVE_JETS_ON_THE_SAME_BODY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCartanCutoffAndReferenceShellHaveTheirActualAllOrderSupport

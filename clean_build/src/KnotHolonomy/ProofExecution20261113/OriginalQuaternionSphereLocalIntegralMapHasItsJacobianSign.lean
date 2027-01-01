@@ -13,24 +13,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereLocalIntegralMapHasItsJacobianSign
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B826:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dcea5536aadc_B826_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B826" then
-    IO.FS.withFile "B826_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open Filter
 open scoped BigOperators _root_.Topology
@@ -235,7 +217,6 @@ private theorem chart_jacobian {O : Set X} {F : X → X} {f : S → S}
     _ = _ := by rw [← frame_product y R Q, Matrix.det_mul, det_firstBlock, T.determinant (G x), mul_comm]
 
 
-run_cmd recordBoundary "ACTUAL_AMBIENT_JACOBIAN_AND_EXACT_POSITIVE_SCALE"
 
 private def translateZero (x : Z) : C(Z, Z) := ⟨fun y => y - x, continuous_id.sub continuous_const⟩
 private theorem translateZero_mapsTo (x : Z) :
@@ -372,7 +353,6 @@ private theorem actual_normalized_sheet
     rfl
   exact hTarget.symm.trans (hSame.symm.trans hg)
 
-run_cmd recordBoundary "ACTUAL_LOCAL_HOMOLOGY_TRANS_AND_DERIVATIVE_SIGN"
 
 
 theorem the_original_quaternion_sphere_local_integral_map_has_its_jacobian_sign :
@@ -491,6 +471,5 @@ let d := fun (c : Bool) (x : E3) (i : Fin 3) => fderiv ℝ (A c) x (b i);
   rw [← hSign]
   exact hMap
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereLocalIntegralMapHasItsJacobianSign

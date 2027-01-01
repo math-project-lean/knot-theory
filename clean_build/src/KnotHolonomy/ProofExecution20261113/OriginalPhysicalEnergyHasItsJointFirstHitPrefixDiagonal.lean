@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCountableFirstHitsRecoverTheSameGaugeEnergy
-import KnotHolonomy.ProofExecution20261113.OriginalBufferedSeparatorRealizesItsSameResidualMeasure
 
 noncomputable section
 open Set Filter MeasureTheory Matrix KnotHolonomy.FullContracts20261013

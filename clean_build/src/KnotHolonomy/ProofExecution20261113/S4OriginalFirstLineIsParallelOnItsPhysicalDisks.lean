@@ -20,17 +20,6 @@ private abbrev Disk := EuclideanSpace ℝ (Fin 2)
 private abbrev KMat := Matrix (Fin 2) (Fin 2) ℂ
 private abbrev C2 := ASDSectors.SU2Model
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B778:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_73965ee48b5a_B778_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def diskEmbedding : Disk →L[ℝ] E4 :=
   (show Disk →ₗ[ℝ] E4 from
@@ -59,7 +48,6 @@ private theorem disk_is_on_axis (c : Bool) (z : Disk) :
       2 * reflection (diskEmbedding z) (3 : Fin 4) / denominator (diskEmbedding z) = 0
     simp [reflection, diskEmbedding]
 
-run_cmd recordBoundary "EXACT_TWO_PHYSICAL_DISKS_AND_FIXED_AXIS"
 
 private theorem matrixDerivative {D : Disk → KMat} {z w : Disk}
     (hD : DifferentiableAt ℝ D z) (u : C2) :
@@ -180,7 +168,6 @@ private theorem matrix_product_derivative {P S : Disk → KMat} {z : Disk} (v : 
   have h := ((B.hasFDerivAt.comp z hP.hasFDerivAt).clm_apply hS.hasFDerivAt).fderiv
   exact congrArg (fun L : Disk →L[ℝ] KMat => L v) h
 
-run_cmd recordBoundary "FIXED_FIBRE_CAST_AND_MATRIX_PRODUCT_DIFFERENTIAL"
 
 set_option linter.unusedTactic false in
 theorem the_original_first_line_is_parallel_on_its_physical_disks :
@@ -264,7 +251,6 @@ let emb := fun z : E2 => (!₂[z 0,z 1,0,0] : E4);
     have h := tangentMap_comp_at (⟨z,v⟩ : TangentBundle 𝓘(ℝ, E2) E2) hRd (hqAt z)
     rw [hRq] at h
     exact h.symm
-  run_tac do liftM (recordBoundary "ORIGINAL_TANGENT_MAP_FIXED_ON_ENTIRE_DISK")
   have hConn : ∀ z ∈ O, ∀ w : E2, der D z w = D z * Γ z w - Γ z w * D z := by
     intro z hz w
     let p := q z
@@ -330,7 +316,6 @@ let emb := fun z : E2 => (!₂[z 0,z 1,0,0] : E4);
     change A τ pR vR = lift p (A σ p v) at hA
     rw [← hAτ, hA]
     exact (hLift z hz (A σ p v)).symm.trans (congrArg (Matrix.toEuclideanLin (D z)) hAσ)
-  run_tac do liftM (recordBoundary "ORIGINAL_B744_COVARIANCE_YIELDS_DISK_MATRIX_LAW")
   refine ⟨hq,hFix,hPair,?_,?_⟩
   · intro z hz w d proj
     have hRead : Matrix.toEuclideanLin (D z) (chart.continuousLinearMapAt ℂ (q z) w) =
@@ -341,7 +326,7 @@ let emb := fun z : E2 => (!₂[z 0,z 1,0,0] : E4);
       chart.continuousLinearMapAt ℂ (q z)
         ((eigFirst - μ)⁻¹ • (d w - μ • w))
     simp only [map_smul, map_sub, LinearMap.smul_apply, LinearMap.sub_apply, toEuclideanLin_one, hRead]
-  · run_tac do liftM (recordBoundary "B774_PROJECTOR_READS_SAME_TRANSPORTED_FIBRE")
+  ·
     intro z hz v
     let α := (eigFirst - μ)⁻¹
     let G := Γ z v
@@ -371,7 +356,5 @@ let emb := fun z : E2 => (!₂[z 0,z 1,0,0] : E4);
     simp only [mul_assoc]
     abel
 
-run_cmd recordBoundary "PHYSICAL_DISK_CONNECTION_PRESERVES_FIRST_LINE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalFirstLineIsParallelOnItsPhysicalDisks

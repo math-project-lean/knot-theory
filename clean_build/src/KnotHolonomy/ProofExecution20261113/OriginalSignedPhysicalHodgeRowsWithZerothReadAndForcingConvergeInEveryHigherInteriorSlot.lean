@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSignedRowConvergenceGainsAllItsActualInteriorOrdersFromTheZerothRead
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherFullAxisSignedCoefficientExtension
 
 noncomputable section
 set_option autoImplicit false

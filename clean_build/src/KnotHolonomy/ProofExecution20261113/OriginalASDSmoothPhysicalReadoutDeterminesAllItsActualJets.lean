@@ -1,13 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientNativeScalarSecondJet
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientScalarFirstOrder
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -19,12 +17,6 @@ universe u
 
 open scoped InnerProductSpace Classical
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let io ← IO.getStderr
-  io.putStrLn ("B1002:" ++ stage ++ ":NOT_PASS")
-  io.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem same_limit_distance {X Z V W : Type*} [MeasurableSpace X] [MeasurableSpace Z]
     [NormedAddCommGroup V] [NormedAddCommGroup W] {μ η : Measure X} {ξ : Measure Z}
@@ -123,7 +115,6 @@ private theorem local_pairing_uniqueness {V : Type} [NormedAddCommGroup V]
   filter_upwards [hZero, hAE] with z hz hzO
   exact sub_eq_zero.mp (hz hzO)
 
-run_cmd recordBoundary "COMMON_SUBSEQUENCE_AND_LOCAL_TEST_UNIQUENESS"
 
 private theorem chart_comparison
     {K : Representative} {disk : ImmersedDisk K} {G : Completion.Geometry disk}
@@ -249,7 +240,6 @@ private theorem chart_comparison
     filter_upwards [hDistance, hPull] with q hd hq
     exact dist_eq_zero.mp (hd.trans (dist_eq_zero.mpr hq))
 
-run_cmd recordBoundary "CHART_AND_NATIVE_JET_LIMITS"
 
 private theorem smooth_jet_equality
     {K : Representative} {disk : ImmersedDisk K} {G : Completion.Geometry disk}
@@ -361,7 +351,6 @@ private theorem smooth_jet_equality
   change ∀ᵐ q ∂μ, x.val j q = coeff q
   simpa only [hCover, Measure.restrict_univ] using hAll
 
-run_cmd recordBoundary "ALL_SAME_SMOOTH_CHART_JETS_AND_COUNTABLE_RETURN"
 
 private theorem canonical_zero_readout
     {K : Representative} {disk : ImmersedDisk K} {G : Completion.Geometry disk}
@@ -487,7 +476,5 @@ theorem same_smooth_normalized_physical_value_has_all_its_actual_closure_jets :
   have h := smooth_jet_equality E J S.atlas g μ A D p k hS.volume x U hU hOld j
   exact ⟨h, MemLp.ae_eq h (Lp.memLp (x.val j))⟩
 
-run_cmd recordBoundary "ORIGINAL_PHYSICAL_NORMALIZATION_AND_ALL_MEMLP"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSmoothPhysicalReadoutDeterminesAllItsActualJets

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4ActualChiralGaugeCliffordPotentialInUnitaryColumns
-import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryColumns
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
@@ -25,24 +24,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameUnitaryHeatColumnsInAmbientT
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B719:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_17da356c7f83_B719_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B719" then
-    IO.FS.withFile "B719_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem columns_span
     {ι V : Type*} [Fintype ι] [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -175,7 +156,6 @@ private theorem matrix_in_transported_euclidean_basis
   rw [h, j.apply_symm_apply]
   exact matrix_entry_in_euclidean_basis M i k
 
-run_cmd recordBoundary "TENSOR_SPLITTING_AND_STANDARD_KRONECKER_LEMMAS"
 
 set_option linter.style.haveILetI false in
 theorem the_same_chiral_heat_columns_use_the_original_ambient_tensor_matrix :
@@ -266,7 +246,6 @@ let unM := fun z : C => ∑ j : B, z j • cm j;
   let um : C ≃ₗ[ℂ] TwistedMinus E p := columnEquiv cm hOrthoM hRecM
   have hup (z : C) : up z = unP z := columnEquiv_value cp hOrthoP hRecP z
   have hum (z : C) : um z = unM z := columnEquiv_value cm hOrthoM hRecM z
-  run_tac do liftM (recordBoundary "ACTUAL_B227_CHIRAL_UNITARY_RECONSTRUCTION")
 
   let P₀ := S4NativeSpinBundles.projectorFiber (S4AmbientClifford.Pplus p)
   let M₀ := S4NativeSpinBundles.projectorFiber (S4AmbientClifford.Pminus p)
@@ -339,7 +318,6 @@ let unM := fun z : C => ∑ j : B, z j • cm j;
       from Xi.symm_apply_apply _]
     change rT (eP (up z) + eM (um w)) = _
     rw [hup, hum]
-  run_tac do liftM (recordBoundary "SAME_XI_PROJECTIONS_AND_FUNDAMENTAL_TENSOR_COORDINATES")
 
   have hKronecker (S : Matrix Spin Spin ℂ) (M : Matrix (Fin 2) (Fin 2) ℂ) (z : V) :
       rT (TensorProduct.map (Matrix.toEuclideanLin S) (Matrix.toEuclideanLin M) z) =
@@ -417,9 +395,7 @@ let unM := fun z : C => ∑ j : B, z j • cm j;
   have hInter (x : F₈) : J (L x) = Matrix.toEuclideanLin (Matrix.kronecker S F) (J x) := by
     obtain ⟨t, rfl⟩ := Xi.surjective x
     exact hInterPair (WithLp.ofLp t).1 (WithLp.ofLp t).2
-  run_tac do liftM (recordBoundary "ACTUAL_B710_DOUBLE_CLIFFORD_GAUGE_INTERTWINING")
   exact matrix_in_transported_euclidean_basis J L.toLinearMap (Matrix.kronecker S F) hInter
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameUnitaryHeatColumnsInAmbientTensorBasis

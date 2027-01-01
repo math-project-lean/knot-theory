@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSameTwoEndBoundaryRetainsItsExactRealOutputRotationPeriod
 import KnotHolonomy.ProofExecution20261113.OriginalPoleGaussIntegralReadsActualPhase
-import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarAdditivePeriod
-import KnotHolonomy.Family.DoubleTwistCanonicalPeripheral
 
 noncomputable section
 set_option autoImplicit false

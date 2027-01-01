@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalFixedAxisHasItsEquivariantNativeTubeCharts
-import KnotHolonomy.ProofExecution20261113.OriginalRadiusPreservingKillingGaugeDescendsItsActualClutch
 
 noncomputable section
 open Set Filter Function
@@ -12,12 +11,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalRadialGaugeTransitionPullsBackItsAxisPhase
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B863:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B855_B836_PARENTS"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
@@ -133,7 +126,6 @@ private theorem gauge_scale_const (U : Set E4) (hU : IsOpen U) (g : E4 → K)
     _ = g (scale 1 x) := (hClosed (right_mem_Icc.mpr zero_le_one)).symm
     _ = g x := congrArg g (scale_one x)
 
-run_cmd recordBoundary "SAME_GAUGE_CONSTANT_ON_CLOSED_RADIAL_INTERVAL"
 
 private def phaseEntries (ell : ℕ) (a : ℂ) : Fin 2 → ℂ :=
   ![a ^ (-(ell : ℤ)), a ^ ell]
@@ -165,7 +157,6 @@ private theorem diagonal_of_commutes (M : K) (s : Fin 2 → ℂ) (hDistinct : s 
   ext i j
   fin_cases i <;> fin_cases j <;> simp [h01,h10]
 
-run_cmd recordBoundary "SAME_AXIS_ROTATION_AND_DISTINCT_PHASES"
 
 theorem the_original_radial_gauge_transition_pulls_back_its_axis_phase :
 let E4 := S4StereographicMetric.E4;
@@ -232,6 +223,5 @@ let time := Set.Icc (0 : ℝ) 1;
     exact h.symm
   exact ⟨hBase,hConst x hx,hEq,hEq.trans (hAxisDiagonal (axisBase x) hBase)⟩
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_AXIS_PHASE_PULLBACK"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRadialGaugeTransitionPullsBackItsAxisPhase

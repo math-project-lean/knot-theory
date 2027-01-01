@@ -28,11 +28,6 @@ open KnotHolonomy.FullContracts20261013.EndpointIndexContracts
 namespace KnotHolonomy.ProofExecution20261021.SourceRegularCallerContracts
 universe u
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceRegularCallerContracts.LAST.txt" "SOURCE_REGULAR_CALLER_START_NOT_A_PASS")
-  Lean.logInfo "SOURCE_REGULAR_CALLER_START_NOT_A_PASS"
-
 /-- The original actual SOURCE point; no mirror point coercion. -/
 abbrev SourcePoint :=
   KnotHolonomy.ProofExecution20261021.SourceAlignedFloerReceivers.SourceSpectralPoint
@@ -242,7 +237,4 @@ theorem source_defect_relation_exact :
   intro x d nu S T a r
   rfl
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceRegularCallerContracts.LAST.txt" "SOURCE_REGULAR_CALLER_EOF_NOT_A_PASS")
-  Lean.logInfo "SOURCE_REGULAR_CALLER_EOF_NOT_A_PASS"
 end KnotHolonomy.ProofExecution20261021.SourceRegularCallerContracts

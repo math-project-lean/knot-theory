@@ -15,18 +15,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalAngularCutoffHasItsExactCurvatureIntegral
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B833:{stage}:NOT_PASS {stamp}"
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_27225e096e9b_B833_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Plane := ℝ × ℝ
 
@@ -143,7 +131,6 @@ private theorem eta_values_and_curl (χ : ℝ → ℝ) (hχ : ContDiff ℝ ∞ �
         field_simp [ht]
         ring
 
-run_cmd recordBoundary "ACTUAL_POSITIVE_NORMAL_ANGULAR_VALUES_AND_CURL"
 
 private theorem derivative_zero_below (χ : ℝ → ℝ) (a : ℝ)
     (h : ∀ t : ℝ, t ≤ a → χ t = 1) {t : ℝ} (ht : t < a) : deriv χ t = 0 := by
@@ -198,7 +185,6 @@ private theorem curvature_compact (χ : ℝ → ℝ) (b : ℝ)
   have h₂ : |x.2| ≤ radius x := Real.abs_le_sqrt (le_add_of_nonneg_left (sq_nonneg x.1))
   exact ⟨abs_le.mp (h₁.trans hr), abs_le.mp (h₂.trans hr)⟩
 
-run_cmd recordBoundary "ACTUAL_CONTINUOUS_CURVATURE_AND_COMPACT_CUTOFF_SUPPORT"
 
 private theorem radius_polar_inverse (p : Plane) (hp : p ∈ polarCoord.target) :
     radius (polarCoord.symm p) = p.1 := by
@@ -245,7 +231,6 @@ private theorem integral_curve (χ : ℝ → ℝ) (a b : ℝ) (ha : 0 < a) (hab 
           (deriv χ) (fun _ : ℝ => (1 : ℝ)) (Ioi 0) (Ioo (-Real.pi) Real.pi))
     _ = _ := by rw [hRad, hArg, neg_one_mul]
 
-run_cmd recordBoundary "ACTUAL_POLAR_JACOBIAN_PRODUCT_FTC_AND_SIGN"
 
 theorem the_original_normal_angular_cutoff_has_its_exact_curvature_integral :
 let N := ℝ × ℝ;
@@ -274,6 +259,5 @@ let P := ({(0 : N)} : Set N)ᶜ;
     curvature_zero χ a b hOne hZero, hc.integrable_of_hasCompactSupport hCompact,
     integral_curve χ a b ha hab hχ hOne hZero⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNormalAngularCutoffHasItsExactCurvatureIntegral

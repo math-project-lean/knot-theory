@@ -8,7 +8,7 @@ open Set Filter MeasureTheory Matrix
 open scoped _root_.Topology ContDiff ENNReal BigOperators InnerProductSpace
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalStoredFlatCoulombForcingHasItsActualFirstWeakJet
 

@@ -14,23 +14,6 @@ open scoped Topology
 
 universe u v w
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B537:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ead8cc126a69_B537_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B537" then
-    IO.FS.withFile "B537_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem isClosed_rankTwo_specialUnitary :
     IsClosed (Matrix.specialUnitaryGroup (Fin 2) ℂ : Set (Matrix (Fin 2) (Fin 2) ℂ)) := by
@@ -106,7 +89,5 @@ theorem same_fundamental_matrix_limit_preserves_cocycle_and_deck_laws :
       ((hLimit (g • i) (g • j) (g • x) hgi hgj).mul (kLimit g j x hj))
       (fun n => (hStage n).2.2.2.2.2.2 g i j x hi hj)
 
-run_cmd recordBoundary "SAME_SU2_AND_DECK_LAWS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameFundamentalCyclicCocycleLimit

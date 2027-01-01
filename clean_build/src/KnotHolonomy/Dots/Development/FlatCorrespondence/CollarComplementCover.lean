@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarRadialReparam
 import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeSource
-import KnotHolonomy.Dots.Development.ReferenceConnection.Cutoff
 
 /-! A genuine globally smooth map from unrestricted cover coordinates into
 the actual inner collar of the complement. All tube-range inputs are proved. -/

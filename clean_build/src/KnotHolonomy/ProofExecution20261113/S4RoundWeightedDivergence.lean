@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeStereographicVectorCoordinates
 import KnotHolonomy.ProofExecution20261113.S4ProjectedCoordinateCovariantDerivative
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4OutwardNativeOrientation
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
@@ -23,23 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4RoundWeightedDivergence
 
 open S4StereographicMetric
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B214:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c9e47565d996_B214_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B214" then
-    IO.FS.withFile "B214_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Tangent (p : S4) := TangentSpace (𝓡 4) p
 private abbrev Field := (p : S4) → Tangent p
@@ -142,7 +122,6 @@ private theorem divergence_chart_trace (V : Field) (c : Bool) (x : E4) :
       simpa only [map_sum, map_smul, smul_eq_mul, roundRow_apply] using
         congrArg (fun v => roundRow p (T (b i)) v) (hResolve i)
 
-run_cmd recordBoundary "PROJECTED_AND_CHART_TRACE_END"
 
 private theorem ambient_field_smooth (V : Field)
     (hV : ContMDiff (𝓡 4) (𝓡 4).tangent ∞
@@ -218,7 +197,6 @@ private theorem round_connection_diagonal (V : Field)
   rw [show S4OutwardNativeOrientation.ambientColumn p Y = ambientDerivative c x v from chart_ambientColumn c x v]
   simp only [inner_sub_left, real_inner_smul_left, hNormal, mul_zero, sub_zero]
 
-run_cmd recordBoundary "AMBIENT_CHAIN_AND_GAUSS_END"
 
 private theorem sigma_smooth (c : Bool) : ContDiff ℝ ∞ (sigma c) := by
   have hi : ContMDiff (𝓡 4) 𝓘(ℝ, E5) ∞ ((↑) : S4 → E5) := contMDiff_coe_sphere
@@ -283,7 +261,6 @@ private theorem chart_field_derivative_diagonal (c : Bool) (w : E4 → E4) (x : 
   rw [ambient_derivative_product c w x (basis i) hw, inner_add_left, chart_ambient_metric,
     hSwap, ambient_hessian_diagonal]
 
-run_cmd recordBoundary "ACTUAL_HESSIAN_END"
 
 private theorem density_derivative_diagonal (w : E4 → E4) (x : E4)
     (hw : DifferentiableAt ℝ w x) (i : Fin 4) :
@@ -371,7 +348,5 @@ theorem roundDivergence_exact :
   rw [hTrace, hDensity]
   field_simp [ne_of_gt (conformalFactor_positive x)]
 
-run_cmd recordBoundary "WEIGHTED_DIVERGENCE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4RoundWeightedDivergence

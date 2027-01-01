@@ -14,24 +14,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalSphereBesovDataHasActualSmoothDenseApproximants
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1074:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bc1306017ed4_B1074_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1074" then
-    IO.FS.withFile "B1074_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric Function
@@ -156,7 +138,6 @@ private theorem surfNorm_sum_zero_limit {p : ℝ} (hp : 0 < p) (g : I → ℕ �
   exact squeeze_zero (finite_mul_zero_limit hSum ENNReal.ofReal_ne_top)
     (fun n => surfNorm_sum hp _ (fun j => hg j n))
 
-run_cmd recordBoundary "FINITE_SUMS_OF_THE_TWO_EXACT_ANGULAR_MOMENTS"
 
 
 private abbrev Inc := Y →ₗᵢ[ℝ] X
@@ -308,7 +289,6 @@ private theorem exact_piece {p : ℝ} (hp : 2 < p)
     (minus_support (hw n).2.1 hLargeSupp)
   exact hErr
 
-run_cmd recordBoundary "ACTUAL_LOCALIZED_SMOOTH_SEQUENCES_RETURN_TO_THE_SAME_ORIGINAL_PARTITION_VALUES"
 
 
 set_option linter.unusedTactic false in
@@ -355,6 +335,5 @@ let E4 := S4StereographicMetric.E4;
     exact congrArg (surfNorm p) (hEq n).symm
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereBesovDataHasActualSmoothDenseApproximants

@@ -1,6 +1,4 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
 
 noncomputable section
 

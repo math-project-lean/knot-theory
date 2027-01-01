@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Const
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
@@ -25,23 +25,6 @@ local instance coefficientActionOpNorm : Norm (Coefficient →L[ℂ] (L2 →L[�
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateFriedrichsRemainderBound
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B317:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_26767b01f747_B317_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B317" then
-    IO.FS.withFile "B317_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private theorem coefficient_memLp (a : Coefficient) : MemLp a ∞ (volume : Measure E4) :=
@@ -108,7 +91,6 @@ private def matrixMultiplier : Coefficient →L[ℂ] (L2 →L[ℂ] L2) :=
 private theorem matrixMultiplier_norm_le_one : ‖matrixMultiplier‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one linearMultiplier_bound
 
-run_cmd recordBoundary "ACTUAL_COMPLEX_MATRIX_MULTIPLIER_END"
 
 private def difference (a : Coefficient) (w : E4) : Coefficient :=
   a - a.compContinuous ⟨fun x : E4 => x - w, continuous_id.sub continuous_const⟩
@@ -150,7 +132,6 @@ private theorem compact_support_integrable {V : Type} [NormedAddCommGroup V]
       rw [lintegral_indicator_const (isClosed_tsupport f).measurableSet]
       exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hc.measure_lt_top
 
-run_cmd recordBoundary "COEFFICIENT_DIFFERENCE_AND_COMPACT_INTEGRABILITY_END"
 
 theorem original_friedrichs_principal_remainder_l2_bound :
     let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -239,7 +220,5 @@ theorem original_friedrichs_principal_remainder_l2_bound :
       rw [integral_add (hd.const_mul _) (hg.const_mul _), integral_const_mul, integral_const_mul]
       ring
 
-run_cmd recordBoundary "EXACT_UNSCALED_FRIEDRICHS_REMAINDER_L2_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateFriedrichsRemainderBound

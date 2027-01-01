@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDAllOrderCompactCoverApp
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1437:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_41570aee0cd1_B1437_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open OriginalASDCompletedNativeTensorsHaveTheirActualFiniteFullCoverWeakCoordinateJets
 open OriginalASDFullCoverCovariantJetsAreTheirSameFiniteCoordinateOperators
@@ -175,7 +163,6 @@ private theorem decodeLp_read {X F G : Type*} [MeasurableSpace X]
     (decodeLp μ C u : X → F) =ᵐ[μ] fun q => C.symm (u q) :=
   ContinuousLinearMap.coeFn_compLpL C.symm.toContinuousLinearMap u
 
-run_cmd recordBoundary "GENERIC_LP_DECODER_CHECKED"
 
 private abbrev ScalarCoordinate := EuclideanSpace ℝ (TensorHSReadout.Index 4 (Module.finrank ℝ Ad) 0)
 
@@ -184,7 +171,6 @@ private def scalarDecode (μ : Measure V4) (C : Cf0 ≃L[ℝ] ScalarCoordinate) 
     Lp ScalarCoordinate 2 μ →L[ℝ] Lp Cf0 2 μ :=
   @decodeLp V4 Cf0 ScalarCoordinate inferInstance inferInstance inferInstance inferInstance inferInstance μ C
 
-run_cmd recordBoundary "FIXED_SCALAR_LP_DECODER_CHECKED"
 
 private theorem lp_inverse_coordinate_repr {X F G : Type*} [MeasurableSpace X]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -210,7 +196,6 @@ private theorem scalarDecode_repr (μ : Measure V4) (C : Cf0 ≃L[ℝ] ScalarCoo
   @lp_inverse_coordinate_repr V4 Cf0 ScalarCoordinate inferInstance inferInstance inferInstance
     inferInstance inferInstance μ C u f h
 
-run_cmd recordBoundary "FIXED_SCALAR_LP_INVERSE_REPRESENTATIVES_CHECKED"
 
 private theorem eLpNorm_eq_of_lp_read {X F : Type*} [MeasurableSpace X]
     [NormedAddCommGroup F] {μ : Measure X} {f : X → F} {x : Lp F 2 μ}
@@ -294,7 +279,6 @@ private theorem same_cauchy_limit_from_ordered_reads {H F : Type*}
   exact le_of_tendsto_of_tendsto' hz.norm (tendsto_const_nhds.mul (tendsto_ordered_norm_sum hy)) hB
 
 
-run_cmd recordBoundary "ORDERED_SMOOTH_GERMS_AND_BOUNDED_MEASURE_RESTRICTION"
 
 private def nativeCoreLinearName (leaf : String) : Lean.Name :=
   (Lean.Name.mkNum `_private.KnotHolonomy.ProofExecution20261113.AdjointCoreSubspace 0).append
@@ -491,7 +475,6 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
   let D : ℝ := ((k+1 : ℕ) : ℝ) * (mass.toReal * A)
   have hD : 0 < D := mul_pos (by positivity)
     (mul_pos (ENNReal.toReal_pos hm.ne' hmTop) hA)
-  run_tac liftM (recordBoundary "EXACT_COORDINATES_AND_ONE_FINITE_COEFFICIENT_BOUND")
   have hDesc (θ : V → Cf) (hs : ContDiff ℝ ∞ θ) (hS : tsupport θ ⊆ Q) (hd : Deck θ) :
       ∃ a : Core, a.val.val = Desc θ ∧ NativeRead θ ∧
         (∀ j : Fin (k+1), ∀ q : P, q ∉ Phys → Jt (Desc θ) j.val q = 0) ∧
@@ -533,7 +516,6 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
     obtain ⟨a, ha, _, hExterior, hUpper⟩ :=
       hMake k coord.toContinuousLinearMap θ hs hS hd hOff A hA.le hInside
     exact ⟨a, ha, hRead, hExterior, hUpper⟩
-  run_tac liftM (recordBoundary "SAME_DESCENTS_AND_EACH_SLOT_EXACTLY_ZERO_OFF_THE_COMPACT_IMAGE")
   refine ⟨D, hD, ?_⟩
   intro X hX
   obtain ⟨dW, hdW, readW, _, hReadW, _, _, _⟩ :=
@@ -560,9 +542,7 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
     rw [hCoordAs θ] at he
     exact (lpDominated_read hRW (readW word x)).trans he
   let invLp := scalarDecode mQ coord
-  run_tac liftM (recordBoundary "ACTUAL_LITERAL_LP_INVERSE_COORDINATE_MAP")
   let R0 : X →L[ℝ] Lp Cf0 2 mQ := invLp.comp (read [])
-  run_tac liftM (recordBoundary "ACTUAL_ZERO_SLOT_OPERATOR_IN_INVERSE_COORDINATES")
   have hR0 (a' : Core) (x' : X) (hx' : x'.val = coreJet a') (θ' : V → Cf)
       (hs : ContDiffOn ℝ ∞ θ' U)
       (hAt : ∀ (z : Off) (v : Fin 0 → V), θ' z.val v = C.fiberIsometry z
@@ -571,17 +551,12 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
     let y : Lp ScalarCoordinate 2 mQ := read [] x'
     have hAt0 : (y : V4 → ScalarCoordinate) =ᵐ[mQ] coord ∘ θ' :=
       hRead a' x' hx' θ' hs hAt [] (Nat.zero_le k)
-    run_tac liftM (recordBoundary "LITERAL_FORWARD_ZERO_COORDINATE_REPRESENTATIVE")
     have hInverse := scalarDecode_repr mQ coord y θ' hAt0
-    run_tac liftM (recordBoundary "LITERAL_INVERSE_ZERO_COORDINATE_REPRESENTATIVE")
     exact hInverse
-  run_tac liftM (recordBoundary "EXACT_INVERSE_COORDINATES_ON_ZERO_SLOT")
   obtain ⟨Change, hChange, hPhysical⟩ :=
     the_actual_all_order_completed_cover_read_identifies_the_same_physical_zero_jet
       S hGeom hν s k q₀ Q hQ hQU hPhysEc hPhysOff
-  run_tac liftM (recordBoundary "ACTUAL_B1434_REGISTERED_PHYSICAL_ZERO_APPLIED")
   obtain ⟨_, hPhysicalIff⟩ := hPhysical X hX R0 hR0
-  run_tac liftM (recordBoundary "ACTUAL_TWO_WAY_PHYSICAL_ZERO_IDENTIFICATION")
   refine ⟨read, hRead, ?_⟩
   intro θ jets approx hθ hApprox
   have hCS (n : ℕ) := hDesc (θ n) (hθ n).1 (hθ n).2.1 (hθ n).2.2
@@ -655,25 +630,21 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
       _ = Jt tn j.val q + Jt ((-1:ℝ) • tm) j.val q := congrFun hAdd' q
       _ = Jt tn j.val q - Jt tm j.val q := by rw [congrFun hNeg' q, Pi.smul_apply, neg_one_smul, sub_eq_add_neg]
       _ = _ := (congrArg₂ (· - ·) hn.symm hm'.symm).trans hsub.symm
-  run_tac liftM (recordBoundary "SAME_CORE_JET_DIFFERENCES_LINEAR_IN_THE_ORIGINAL_TENSOR")
   have hOrdDiff (n m : ℕ) (word : List (Fin 4)) :
       iter word (coord ∘ (θ n - θ m)) =
         iter word (coord ∘ θ n) - iter word (coord ∘ θ m) := by
     have hd : coord ∘ (θ n - θ m) = coord ∘ θ n - coord ∘ θ m := by
       funext z
       exact coord.map_sub (θ n z) (θ m z)
-    run_tac liftM (recordBoundary "ACTUAL_SCALAR_COORDINATES_SUBTRACT")
     have hn : ContDiff ℝ ∞ (coord ∘ θ n) := coord.toContinuousLinearMap.contDiff.comp (hθ n).1
     have hm' : ContDiff ℝ ∞ (coord ∘ θ m) := coord.toContinuousLinearMap.contDiff.comp (hθ m).1
     change ordered word (coord ∘ (θ n - θ m)) = ordered word (coord ∘ θ n) - ordered word (coord ∘ θ m)
     exact (congrArg (ordered word) hd).trans (ordered_sub hn hm' word)
-  run_tac liftM (recordBoundary "LITERAL_ORDERED_FINITE_DERIVATIVES_ARE_LINEAR")
   have hAeDiff (word : List (Fin 4)) (hw : word.length ≤ k) (n m : ℕ) :
       ((approx word n - approx word m : Lp F 2 mQ) : V → F) =ᵐ[mQ]
         iter word (coord ∘ (θ n - θ m)) := by
     rw [hOrdDiff n m word]
     exact (Lp.coeFn_sub _ _).trans (((hApprox word hw).1 n).sub ((hApprox word hw).1 m))
-  run_tac liftM (recordBoundary "ORDERED_DERIVATIVE_DIFFERENCES_HAVE_EXACT_LP_VALUES")
   have hEstimate (v : Core) (f : V → Cf) (hv : v.val.val = Desc f)
       (y : List (Fin 4) → Lp F 2 mQ)
       (hy : ∀ word, word.length ≤ k → (y word : V → F) =ᵐ[mQ] iter word (coord ∘ f))
@@ -691,7 +662,6 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
       intro i _
       exact eLpNorm_eq_of_lp_read (hy (List.ofFn i) (by
         rw [List.length_ofFn]; exact Nat.le_of_lt_succ l.isLt))
-    run_tac liftM (recordBoundary "FINITE_ORDERED_SUM_EQUALS_REAL_LP_NORM_SUM")
     have hReal (j : Fin (k+1)) : ‖orig j v‖ ≤ mass.toReal * A * SlotMass y := by
       have hnonneg : 0 ≤ SlotMass y :=
         Finset.sum_nonneg fun l _ => Finset.sum_nonneg fun i _ => norm_nonneg (y (List.ofFn i))
@@ -701,22 +671,17 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
       change ‖(v.val.property.2 j).toLp (Jt v.val.val j.val)‖ ≤ _
       rw [Lp.norm_toLp, hv]
       exact hBoundReal
-    run_tac liftM (recordBoundary "EACH_NATIVE_JET_SLOT_BOUNDED_IN_REAL_NORM")
     let B := mass.toReal * A
     have hTotal : ‖coreJet v‖ ≤ (Fintype.card (Fin (k+1)) : ℝ) * (B * SlotMass y) :=
       product_norm_le_card_mul (coreJet v) (B * SlotMass y) hReal
-    run_tac liftM (recordBoundary "FINITE_NATIVE_PILP_NORM_BOUND")
     rw [Fintype.card_fin, ← mul_assoc] at hTotal
     exact hTotal
-  run_tac liftM (recordBoundary "SAME_FINITE_NATIVE_PILP_NORM_BOUND")
   have hSeq (n : ℕ) : ‖coreJet (a n)‖ ≤ D * SlotMass (fun word => approx word n) := by
     let yn : List (Fin 4) → Lp F 2 mQ := fun word => approx word n
     have hReadN (word : List (Fin 4)) (hw : word.length ≤ k) :
         (yn word : V → F) =ᵐ[mQ] iter word (coord ∘ θ n) := (hApprox word hw).1 n
     have h := hEstimate (a n) (θ n) (ha n) yn
-    run_tac liftM (recordBoundary "EXACT_NATIVE_NORM_BOUND_FIXED_READ_TELESCOPE")
     exact h hReadN (hAnBound n)
-  run_tac liftM (recordBoundary "ROUTINE_SINGLE_EXACT_CORE_BOUND")
   have hDS (n m : ℕ) :
       ‖coreJet (a n) - coreJet (a m)‖ ≤ D * SlotMass (fun word => approx word n - approx word m) := by
     let yd : List (Fin 4) → Lp F 2 mQ := fun word => approx word n - approx word m
@@ -725,13 +690,11 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
     have h := hEstimate (aDiff n m) (θ n - θ m) (haDiff n m) yd
     have hB := h hReadD (hDiffBound n m)
     exact (congrArg norm (hJetSub n m)).symm.le.trans hB
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_NORM_AND_DIFFERENCE_BOUNDED")
   letI : CompleteSpace Jet := inferInstanceAs
     (CompleteSpace (CovariantSobolev.JetL2 (n := 4) (r := ASDDomains.coefficientDimension) μ 0 k))
   obtain ⟨xx, hLim, hxBound⟩ :=
     same_cauchy_limit_from_ordered_reads k D (fun n => coreJet (a n)) approx jets
       (fun word hw => (hApprox word hw).2) hSeq hDS
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_COMPLETE_LIMIT_IN_FINITE_REPRESENTATION")
   have hNative (n : ℕ) : coreJet (a n) ∈ Native := subset_closure ⟨a n, rfl⟩
   have hNativeClosed : IsClosed Native := isClosed_closure (s := Set.range coreJet)
   have hx : xx ∈ X := by
@@ -752,14 +715,12 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
         ((hApprox word hw).1 n).symm
     have hRes := ((read word).continuous.tendsto x).comp hlX
     exact tendsto_nhds_unique (by simpa only [Function.comp_def, hr] using hRes) (hApprox word hw).2
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_COMPLETE_LIMIT_AND_ITS_EXACT_ORDERED_CHART_READS")
   have hPhi : ContinuousOn phi U :=
     C.chart.chart.continuousOn.comp (ASDGeometry.normalUniformizingCoordinates_continuous ν).continuousOn
       (fun _ hx' => hx')
   have hPhysClosed : IsClosed Phys :=
     (hQ.image_of_continuousOn (hPhi.mono hQU)).isClosed.preimage continuous_subtype_val
   have hPhysMeas : MeasurableSet Phys := hPhysClosed.measurableSet
-  run_tac liftM (recordBoundary "ACTUAL_PHYSICAL_IMAGE_MEASURABLE")
   have hxSupport (j : Fin (k+1)) : ∀ᵐ q ∂μ, q ∉ Phys → x.val.ofLp j q = 0 := by
     let L := Lp (CovariantSobolev.JetValue (n := 4) (r := ASDDomains.coefficientDimension) 0 j.val) 2 μ
     let proj : Jet →L[ℝ] L := PiLp.proj (𝕜 := ℝ) 2
@@ -773,7 +734,6 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
       exact hq.trans ((congrFun (congrArg (fun T : Tensor => Jt T j.val) (ha n)) q).trans
         (hAnSupport n j q hOut))
     exact supported_lp_of_norm_limit hPhysMeas.compl ss (proj xx) hl hs
-  run_tac liftM (recordBoundary "EVERY_LIMITED_NATIVE_SLOT_HAS_THE_SAME_SUPPORT")
   refine ⟨x, a, ha, hLim, hxBound, hxRead, hxSupport, ?_⟩
   intro T hT hPull
   apply (hPhysicalIff x (nativeCoeff T) hT).1
@@ -796,7 +756,5 @@ theorem the_same_compact_equivariant_all_order_approximations_return_the_actual_
   change R0 x z.val 0 = Change z (nativeCoeff T (pc z))
   rw [hR, hz, hChange z T]
 
-run_cmd recordBoundary "ALL_ORIGINAL_NATIVE_SUPPORT_AND_SAME_PHYSICAL_ZERO_SLOT"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAllOrderCompactCoverApproximationsReturnTheSameClosedScalarJet

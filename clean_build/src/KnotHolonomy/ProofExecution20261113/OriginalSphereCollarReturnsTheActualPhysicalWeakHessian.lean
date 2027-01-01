@@ -10,31 +10,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalSphereCollarReturnsTheActualPhysicalWeakHessian
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B972:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cfba2fa9c6d5_B972_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B972" then
-    IO.FS.withFile "B972_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -116,7 +98,6 @@ private theorem plateau {A O : Set X} (hA : IsCompact A) (hO : IsOpen O) (hAO : 
   rw [hNear.fderiv_eq, fderiv_const]
   rfl
 
-run_cmd recordBoundary "ORIGINAL_BASIS_AND_COMPACT_TEST_PLATEAU"
 private theorem integrable_of_restrict_of_zero {G : Type} [NormedAddCommGroup G]
     {f : X → G} {s : Set X} (hs : MeasurableSet s)
     (hi : Integrable f ((volume : Measure X).restrict s))
@@ -283,7 +264,6 @@ private theorem local_real_approx {O : Set X} (hO : IsOpen O) {f : X → ℝ} {g
     simpa only [Function.comp_apply, map_add, map_smul,
       read_embed, smul_eq_mul] using hBase
 
-run_cmd recordBoundary "ACTUAL_B269_LOCALIZED_REAL_SMOOTH_APPROXIMATION"
 private theorem squeeze_zero {f g : ℕ → ℝ≥0∞} (hg : Tendsto g atTop (𝓝 0)) (h : ∀ n, f n ≤ g n) :
     Tendsto f atTop (𝓝 0) :=
   tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hg (fun _ => zero_le) h
@@ -518,7 +498,6 @@ private theorem L2Approx.congr {μ : Measure X} {a a' : ℕ → X → ℝ} {f : 
       eLpNorm (fun x => a' n x - f x) 2 μ := eLpNorm_congr_ae ((he n).sub EventuallyEq.rfl)
   simpa only [hw] using h.2.2
 
-run_cmd recordBoundary "ACTUAL_REVERSE_JACOBIAN_AND_WEIGHTED_L2_APPROXIMATION"
 private abbrev invCoeff (J : X → X) (j i : Fin 4) (x : X) :=
   inner ℝ (fderiv ℝ J x (b i)) (b j)
 
@@ -640,7 +619,6 @@ private theorem weak_fin_sum {O : Set X} {f : Fin 4 → X → ℝ} {g : Fin 4 �
     show Integrable (fun x => f j x * d φ k x) (res O) from (hf j).integrable_mul (hTest.2 k))]
   simp only [fun j => hw j φ hφ hK hφO k, Finset.sum_neg_distrib]
 
-run_cmd recordBoundary "SAME_PHYSICAL_WEIGHTED_WEAK_PRODUCT_RULE"
 
 set_option linter.unusedTactic false in
 theorem the_same_actual_inverse_collar_returns_the_original_physical_second_derivatives :
@@ -776,7 +754,6 @@ let E4 := S4StereographicMetric.E4;
       _ = ∑ j : Fin 4, C O j i x * functional (D O (J O x) (b j)) := by
         exact (basis_eval (functional.comp (D O (J O x))) (fderiv ℝ (J O) x (b i))).symm
       _ = _ := by simp only [hValG]
-  run_tac liftM (recordBoundary "SAME_B954_B963_INVERSE_DERIVATIVE_AND_PHYSICAL_FIRST_COMPONENT")
   have hc (j i : Fin 4) : ContDiffOn ℝ ∞ (C O j i) V :=
     ((hJ.fderiv_of_isOpen hV (by simp)).clm_apply contDiffOn_const).inner ℝ contDiffOn_const
   let Hraw (j l : Fin 4) (z : E4) := (H l j : LpP) z
@@ -812,6 +789,5 @@ let E4 := S4StereographicMetric.E4;
   exact (integral_congr_ae ((hRep k i).mul EventuallyEq.rfl)).trans
     (hjetInt.symm.trans (hWeak.trans (congrArg Neg.neg hValInt)))
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereCollarReturnsTheActualPhysicalWeakHessian

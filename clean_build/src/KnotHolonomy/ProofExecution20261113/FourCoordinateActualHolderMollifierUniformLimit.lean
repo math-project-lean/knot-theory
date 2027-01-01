@@ -21,20 +21,6 @@ open MeasureTheory Set Filter
 open scoped MeasureTheory _root_.Topology ContDiff ENNReal NNReal Pointwise BigOperators
 open scoped BoundedContinuousFunction InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B494:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7f8c728964d9_B494_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B494" then
-    IO.FS.withFile "B494_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem weighted_integrable (μ : Measure E4) [IsFiniteMeasureOnCompacts μ]
     (k v : E4 → ℝ) (hk : Continuous k) (hv : Continuous v)
@@ -58,7 +44,6 @@ private theorem bound_tendsto_zero (A : ℝ) :
   have hpow := habs.rpow_const_nhds_zero (by norm_num : 0 < (1 / 3 : ℝ))
   simpa only [mul_zero] using hpow.const_mul A
 
-run_cmd recordBoundary "ACTUAL_INTEGRABILITY_AND_SCALAR_LIMIT"
 
 theorem original_same_holder_field_mollifier_uniform_limit :
   let μ : Measure E4 := volume;
@@ -112,8 +97,6 @@ theorem original_same_holder_field_mollifier_uniform_limit :
       _ ≤ ∫ z : E4, B * k z ∂μ :=
         norm_integral_le_of_norm_le hMajor (Filter.Eventually.of_forall hPoint)
       _ = B := by rw [integral_const_mul, hMass, mul_one]
-  run_tac do
-    liftM (recordBoundary "SAME_FIELD_POINTWISE_ESTIMATE")
   refine ⟨hEstimate, ?_⟩
   change TendstoUniformly m u (𝓝[>] (0 : ℝ))
   apply Metric.tendstoUniformly_iff.mpr
@@ -125,6 +108,5 @@ theorem original_same_holder_field_mollifier_uniform_limit :
   rw [dist_comm, dist_eq_norm]
   exact (hEstimate ε x).trans_lt hε
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateActualHolderMollifierUniformLimit

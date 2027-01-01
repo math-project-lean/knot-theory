@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4NativeSmoothMeasuredCovariantJet
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
@@ -41,20 +40,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open MeasureTheory
 open scoped BigOperators _root_.Topology Manifold ContDiff TensorProduct InnerProductSpace Matrix Matrix.Norms.Elementwise ComplexConjugate
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B398:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d7f1fb5dc868_B398_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B398" then
-    IO.FS.withFile "B398_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev RoundMeasure := S4RoundVolume.roundVolume
@@ -111,7 +96,6 @@ private theorem cutoff_derivative_zero {χ : S4 → ℝ} {p : S4} (hp : p ∉ ts
   refine ⟨hv, ?_⟩
   simp only [mvfderiv, hm, mfderiv_const, ContinuousLinearMap.comp_zero]
 
-run_cmd recordBoundary "ACTUAL_PROJECTED_CUTOFF_BOUNDS_AND_SUPPORT_READY"
 
 private theorem norm_smul_sq_le {W : Type u} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {a M : ℝ} (ha : ‖a‖ ≤ M) (x : W) : ‖a • x‖ ^ 2 ≤ M ^ 2 * ‖x‖ ^ 2 := by
@@ -171,7 +155,6 @@ private theorem integral_energy_bound (N : ℝ) (s j s' j' : S4 → ℝ)
   rw [← integral_add' hs' hj', ← integral_add' hs hj, ← integral_const_mul]
   exact integral_mono (hs'.add hj') ((hs.add hj).const_mul N) h
 
-run_cmd recordBoundary "POINTWISE_AND_ROUND_INTEGRAL_ENERGY_READY"
 
 section Cutoff
 variable {V : S4 → Type u}
@@ -236,7 +219,6 @@ private theorem smooth_cutoff_energy (D : CovariantDerivative (𝓡 4) TensorMod
 
 end Cutoff
 
-run_cmd recordBoundary "GENERIC_EXACT_CUTOFF_LEIBNIZ_RAW_AND_ENERGY_READY"
 
 theorem plus_smooth_cutoff_round_energy :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -296,7 +278,6 @@ theorem plus_smooth_cutoff_round_energy :
     E A hA hC
   exact smooth_cutoff_energy (V := TwistedPlus E)
     (S4TwistedCovariantDerivative.tensorConnectionPlus E A) hRaw.1
-run_cmd recordBoundary "PLUS_EXACT_WHOLE_READY"
 
 theorem minus_smooth_cutoff_round_energy :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -356,8 +337,6 @@ theorem minus_smooth_cutoff_round_energy :
     E A hA hC
   exact smooth_cutoff_energy (V := TwistedMinus E)
     (S4TwistedCovariantDerivative.tensorConnectionMinus E A) hRaw.2
-run_cmd recordBoundary "MINUS_EXACT_WHOLE_READY"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SmoothCutoffRoundEnergy

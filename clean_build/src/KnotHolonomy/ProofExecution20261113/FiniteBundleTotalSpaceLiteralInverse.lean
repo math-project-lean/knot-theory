@@ -12,20 +12,6 @@ set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 
 
-private def b617Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B617:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_91ce43a4df2d_B617_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B617" then
-    IO.FS.withFile "B617_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b617Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.FiniteBundleTotalSpaceLiteralInverse
 
@@ -39,7 +25,6 @@ private theorem literal_inverse_value.{u, v, w}
   subst p
   exact congrArg (Bundle.TotalSpace.mk' F (R r)) ((D r).apply_symm_apply z)
 
-run_cmd b617Boundary "LITERAL_TRANSPORT"
 
 theorem finite_total_bundle_lift_has_its_literal_right_inverse_and_continuity.{u, v, w} :
 ∀ (X : Type u) (F : Type v) (V : X → Type w)
@@ -75,6 +60,5 @@ theorem finite_total_bundle_lift_has_its_literal_right_inverse_and_continuity.{u
   rw [hExact]
   exact hContinuous.iterate (k - 1)
 
-run_cmd b617Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FiniteBundleTotalSpaceLiteralInverse

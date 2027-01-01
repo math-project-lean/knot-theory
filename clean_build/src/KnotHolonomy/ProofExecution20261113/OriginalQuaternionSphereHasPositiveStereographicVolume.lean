@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereHasPositiv
 
 open scoped BigOperators ENNReal _root_.Topology Pointwise Interval
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B806:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_70c71fc7a854_B806_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin (3 + 1))
@@ -259,7 +247,6 @@ private theorem chart_smooth (c : Bool) : ContMDiff 𝓘(ℝ, E3) (𝓡 3) ∞ (
 
 private theorem chart_continuous (c : Bool) : Continuous (chart c) := (chart_smooth c).continuous
 
-run_cmd recordBoundary "ACTUAL_BOTH_STEREOGRAPHIC_CHARTS_AND_SMOOTH_INVERSES"
 
 private abbrev b₃ (i : Fin 3) : E3 := EuclideanSpace.single i (1 : ℝ)
 
@@ -442,7 +429,6 @@ private theorem oriented_det (c : Bool) (x : E3) :
   · rw [oriented_true, Matrix.det_mul, Matrix.det_diagonal, oriented_det_false]
     norm_num [Fin.prod_univ_four, flipSign]
 
-run_cmd recordBoundary "EXACT_POSITIVE_ORDERED_DETERMINANT"
 
 private theorem tail_join (r : ℝ) (x : E3) : tail (join r x) = x := by
   apply WithLp.ofLp_injective 2
@@ -547,7 +533,6 @@ private theorem radial_det (c : Bool) (y : E4) :
   simp
   ring
 
-run_cmd recordBoundary "ACTUAL_RADIAL_HAAR_JACOBIAN_R_CUBED"
 
 private abbrev radius : Set ℝ := Ioo 0 1
 
@@ -621,7 +606,6 @@ private theorem target_null_compl (c : Bool) : σ (target c)ᶜ = 0 := by
     measure_mono_null hSub hPlane
   rw [hNull, mul_zero]
 
-run_cmd recordBoundary "ACTUAL_MEASURABLE_CONE_IMAGE_AND_POLE_NULL"
 
 private def density (x : E3) : ℝ≥0∞ := ENNReal.ofReal (scale x ^ 3)
 
@@ -683,7 +667,6 @@ private theorem radial_image_measure (c : Bool) {s : Set S} (hs : MeasurableSet 
         lintegral_mul_const _ hRadialMeas
       exact hFactor.trans (congrArg (fun q => q * ∫⁻ x in t, density x) radius_mass)
 
-run_cmd recordBoundary "RADIAL_PRODUCT_FUBINI_AND_QUARTER_MASS"
 
 private theorem chart_measure (c : Bool) :
     Measure.map (chart c) ((volume : Measure E3).withDensity density) = σ := by
@@ -703,10 +686,8 @@ private theorem chart_measure (c : Bool) :
   norm_num only [Nat.reduceAdd, Nat.cast_ofNat]
   rw [← mul_assoc, hFour, one_mul]
 
-run_cmd recordBoundary "ACTUAL_TOSPHERE_CHART_MEASURE_EQUALITY"
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -736,7 +717,6 @@ let d := fun (c : Bool) (x : E3) (i : Fin 3) => fderiv ℝ (A c) x (b i);
         Matrix (Fin 4) (Fin 4) ℝ).det = (scale x)^3) ∧
     Measure.map e ((volume : Measure E3).withDensity (fun x => ENNReal.ofReal ((scale x)^3))) = σ
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro E3 E4 S σ scale pole A₀ A b d c
   cases c
   · exact ⟨chart false, rfl, rfl, fun _ => rfl, chart_smooth false, inverse_smooth false,
@@ -744,7 +724,5 @@ let d := fun (c : Bool) (x : E3) (i : Fin 3) => fderiv ℝ (A c) x (b i);
   · exact ⟨chart true, rfl, rfl, fun _ => rfl, chart_smooth true, inverse_smooth true,
       oriented_det true, chart_measure true⟩
 
-run_cmd recordBoundary "ORIGINAL_QUATERNION_STEREOGRAPHIC_VOLUME_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereHasPositiveStereographicVolume

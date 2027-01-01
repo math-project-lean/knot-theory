@@ -1,9 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelHasItsActualFullAxisDistribution
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore
-import KnotHolonomy.ProofExecution20261113.OriginalASDMetricVolumeHasFullSupport
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
-import KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSameNativeVolumeAndAllCompactL2Values
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm MeasureTheory Function KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -21,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameLocalCokernelRepres
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1396:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_852ab60a5984_B1396_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private theorem ae_on_local_open_cover {P I : Type*} [TopologicalSpace P]
@@ -114,7 +98,6 @@ private theorem smooth_lift_of_local_ae_representatives {M A : Type*}
       filter_upwards [ae_restrict_mem (μ := m) (hOpen i).measurableSet,hRead i] with x hx he
       exact (hLiftOn i hx).trans he
 
-run_cmd recordBoundary "COUNTABLE_OPEN_GLUING_AND_CONTINUOUS_FIBER_UNIQUENESS"
 
 set_option linter.style.haveILetI false in
 theorem the_actual_local_smooth_representatives_glue_to_one_native_full_axis_scalar :
@@ -251,7 +234,6 @@ theorem the_actual_local_smooth_representatives_glue_to_one_native_full_axis_sca
     · intro i
       filter_upwards [ae_restrict_mem (μ := μ) (hOpen i).measurableSet,hRead i] with q hq he
       exact (hOverlap q i q ⟨hAt q,hq⟩).trans he
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_SMOOTH_SCALAR_AND_ORIGINAL_ALMOST_EVERYWHERE_VALUE")
   refine ⟨v,hv,?_,hvAE,?_⟩
   · intro s
     let C := S.atlas.charts s
@@ -339,7 +321,5 @@ theorem the_actual_local_smooth_representatives_glue_to_one_native_full_axis_sca
     rw [show a = 0 from Subsingleton.elim _ _]
     exact hPoint q
 
-run_cmd recordBoundary "ACTUAL_FULL_AXIS_LIFT_AND_DECK_LAW"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameLocalCokernelRepresentativesGlueAcrossTheActualAtlas

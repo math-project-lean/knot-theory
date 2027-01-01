@@ -12,19 +12,6 @@ set_option maxHeartbeats 4500000
 namespace KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereRegularFiberHasCommonInverseSheets
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B802:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_aa4cec4663ec_B802_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 -- The two diagnostic markers deliberately leave the proof state unchanged.
 set_option linter.unusedTactic false in
@@ -69,7 +56,6 @@ let X := EuclideanSpace ℝ (Fin 3);
   have hyBranch (x : F) : y ∈ (branch x).target := by
     have he := (branch x).map_source (hxBranch x)
     rwa [hBranch x (hxBranch x), hFiber x] at he
-  run_tac do liftM (recordBoundary "FINITE_DISJOINT_CHART_SHEETS")
   let C : Set S := (⋃ x : F, (branch x).source)ᶜ
   have hC : IsCompact C := (isOpen_iUnion fun x : F => (branch x).open_source).isClosed_compl.isCompact
   have hAvoid : y ∉ f '' C := by
@@ -83,7 +69,6 @@ let X := EuclideanSpace ℝ (Fin 3);
     (isOpen_iInter_of_finite fun x : F => (branch x).open_target)).inter hClosed.isOpen_compl
   have hWBranch (x : F) : W ⊆ (branch x).target :=
     fun _ hz => mem_iInter.mp hz.1.2 x
-  run_tac do liftM (recordBoundary "COMPACT_COMPLEMENT_AND_COMMON_TARGET")
   let sheet (x : F) : OpenPartialHomeomorph S S := ((branch x).symm.restrOpen W hW).symm
   have hSheetTarget (x : F) : (sheet x).target = W := inter_eq_right.mpr (hWBranch x)
   have hSheetSource (x : F) : (sheet x).source = (branch x).source ∩ f ⁻¹' W := by
@@ -130,6 +115,5 @@ let X := EuclideanSpace ℝ (Fin 3);
       rw [hSheetSource] at hx
       exact hx.2
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereRegularFiberHasCommonInverseSheets

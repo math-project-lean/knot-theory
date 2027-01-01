@@ -3,7 +3,6 @@ import KnotHolonomy.Unknotting.DiagramEquivalence.ActualCuspMove
 import KnotHolonomy.Unknotting.DiagramEquivalence.CriticalEventAngles
 import KnotHolonomy.Unknotting.DiagramEquivalence.ActualTripleMove
 import KnotHolonomy.Unknotting.DiagramEquivalence.ActualTangencyMove
-import KnotHolonomy.Unknotting.DiagramEquivalence.DiagramBridge
 
 /-!
 # Actual Reidemeister completeness

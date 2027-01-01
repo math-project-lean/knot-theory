@@ -3,9 +3,6 @@ import KnotHolonomy.ProofExecution20261113.S4PositiveDiracSquareRoundASD
 import KnotHolonomy.ProofExecution20261113.S4StereographicRoundASD
 import KnotHolonomy.ProofExecution20261113.S4SameReconstructedFundamentalGamma
 import KnotHolonomy.ProofExecution20261113.S4NativeStereographicGaugeCurvature
-import KnotHolonomy.FullContracts20261013.ASDSectors
-import KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
@@ -38,20 +35,6 @@ open scoped Matrix
 open scoped Matrix.Norms.Elementwise
 open scoped Bundle
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B557:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7ff046f0a2d0_B557_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B557" then
-    IO.FS.withFile "B557_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem same_reconstructed_connection_round_asd_of_original_flat_curvature :
     let X := S4StereographicMetric.S4;
@@ -129,8 +112,6 @@ theorem same_reconstructed_connection_round_asd_of_original_flat_curvature :
   have hpCore : p ∈ Z.baseSet i := hBase ▸ hp
   obtain ⟨c, x, hPoint, hFlatHere⟩ := hFlat i p hpCore
   subst p
-  run_tac do
-    liftM (recordBoundary "ACTUAL_NATIVE_CHART_AND_COEFFICIENT")
   let tangent (j : Fin 4) (y : E) : TangentSpace I (S4StereographicMetric.sphereMap c y) :=
     S4StereographicMetric.nativeTangent c y (S4StereographicMetric.basis j)
   let gamma (j : Fin 4) (y : E) : M :=
@@ -173,8 +154,6 @@ theorem same_reconstructed_connection_round_asd_of_original_flat_curvature :
         gamma j x * gamma l x - gamma l x * gamma j x at hCalc
     rw [hDeriv l, hDeriv j, hValue j, hValue l] at hCalc
     exact hCalc
-  run_tac do
-    liftM (recordBoundary "ACTUAL_NATIVE_CARTAN_CURVATURE")
   apply (S4StereographicRoundASD.nativeRoundGaugeSelfDualAt_stereographic_iff
     N A hA hC center c x hp).mpr
   intro k
@@ -182,7 +161,6 @@ theorem same_reconstructed_connection_round_asd_of_original_flat_curvature :
   rw [hCurvature k, hCurvature (ASDGeometry.complementaryPair k)]
   exact hFlatPair k
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameReconstructedRoundASD
 

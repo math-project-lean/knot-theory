@@ -11,17 +11,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4SameJointNormalMetricAndRadialVolumeJet
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B715:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b23d79b22c0c_B715_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1400000
@@ -75,7 +64,6 @@ private theorem inverse_entry_smooth_on (G : E4 × E4 → Matrix (Fin 4) (Fin 4)
   exact (hInv.mul hAdj).congr fun x _ => by
     simp [Matrix.inv_def, Ring.inverse_eq_inv, smul_eq_mul]
 
-run_cmd recordBoundary "JOINT_DERIVATIVE_AND_TRUE_ADJUGATE_INVERSE"
 
 private theorem radial_amplitude_jets_in_first_slot {B Y : Set E4}
     (hB : IsOpen B) (hY : IsOpen Y) (h0 : (0 : E4) ∈ B)
@@ -116,7 +104,6 @@ private theorem radial_amplitude_jets_in_first_slot {B Y : Set E4}
   simp only [hSecond]
   norm_num
 
-run_cmd recordBoundary "EXACT_FIRST_SLOT_RADIAL_AMPLITUDE_TRACE"
 
 theorem the_same_joint_normal_gram_christoffel_and_density_have_the_exact_radial_jets :
   ∀ (c : Bool) (r : ℝ), 0 < r → r < Real.pi / 2 →
@@ -170,7 +157,6 @@ theorem the_same_joint_normal_gram_christoffel_and_density_have_the_exact_radial
     (direction_smooth_on hΩ hNAmbient (bN i, 0)).congr (fun z hz => hD z hz i)
   have hG (i j : Fin 4) : ContDiffOn ℝ ∞ (fun z => metricN z i j) Ω :=
     (hDn i).inner ℝ (hDn j)
-  run_tac do liftM (recordBoundary "SAME_PHYSICAL_AMBIENT_MAP_AND_JOINT_FIRST_COLUMNS")
   let Jslice : E4 → ℝ := fun x => Real.sinc ‖x‖ ^ 3
   let Aslice : E4 → ℝ := fun x => (Real.sqrt (Jslice x))⁻¹
   have hSlices (y : E4) (hy : y ∈ Y) :
@@ -195,7 +181,6 @@ theorem the_same_joint_normal_gram_christoffel_and_density_have_the_exact_radial
         (sphereMap c y) e Nslice hIsometry r hr hrHalf
     exact ⟨fun x hx => ⟨(hDet x hx).1, (hDet x hx).2.1⟩, hDelta, hGrad, hJs, hAs,
       hJs0, hAs0, fun v => (hFirst v).2, fun v w => (hSecond v w).2⟩
-  run_tac do liftM (recordBoundary "ACTUAL_FIXED_CENTRE_B687_ISOMETRY_AND_B691_JETS")
   have hVolume (z : Z) (hz : z ∈ Ω) : Matrix.det (gramN z) = J z ^ 2 ∧ 0 < J z ∧ a z ≠ 0 := by
     obtain ⟨hDet, _⟩ := hSlices z.2 hz.2
     have hAt := hDet z.1 hz.1
@@ -231,8 +216,6 @@ theorem the_same_joint_normal_gram_christoffel_and_density_have_the_exact_radial
     radial_amplitude_jets_in_first_slot hBa hY h0 y hy Aslice haOn hFirst hSecond
   exact ⟨hJ0, ha0, hAFirst, hATrace, hDelta, hlc0⟩
 
-run_cmd recordBoundary "JOINT_METRIC_AND_ACTUAL_RADIAL_JETS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameJointNormalMetricAndRadialVolumeJet

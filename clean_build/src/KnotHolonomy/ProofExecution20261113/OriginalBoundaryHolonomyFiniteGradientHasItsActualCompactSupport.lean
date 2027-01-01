@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyFiniteTruncationHasItsActualCurveSupport
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeMeasureSupport
-import KnotHolonomy.Dots.Development.SingularAnalysis.SU2HilbertTrace
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframe
 import Mathlib.Geometry.Manifold.BumpFunction
 
 /-!

@@ -8,7 +8,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -17,12 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannSolutionHas
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1003:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_FIVE_PUBLISHED_PHYSICAL_JET_PARENTS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -111,7 +105,6 @@ private theorem read_positive {r : ℝ} (R : X → X) (ε : ℝ) (f : X → ℝ)
   filter_upwards [positive_mem r] with x hx
   exact ite_eq_left (le_of_lt hx.2)
 
-run_cmd recordBoundary "SAME_POSITIVE_HALF_RESTRICTED_TABLE"
 
 private theorem restrict_table {r : ℝ} {L : ℕ}
     (u : List Dir → PLp r) (g : List Dir → Fin 4 → PLp r) (H : List Dir → Fin 4 → Fin 4 → PLp r)
@@ -311,6 +304,5 @@ let E4 := S4StereographicMetric.E4;
   · simp_rw [(hBases []).2.2, (hBases []).2.1, fun w => (hBases w).1]
     exact hReadHalf
 
-run_cmd recordBoundary "SAME_PHYSICAL_READ_AND_RECOVERED_MIXED_TOWER"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannSolutionHasItsPhysicalMixedBoundaryJets

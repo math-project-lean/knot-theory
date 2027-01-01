@@ -17,24 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalFreeOrbitFrameHasTheSamePr
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B882:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0b0d1419cf79_B882_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B882" then
-    IO.FS.withFile "B882_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev C2 := ASDSectors.SU2Model
@@ -139,7 +121,6 @@ private theorem weight_step (ν : ℕ) (hν : 1 < ν) {a : ℂ} (ha : a ≠ 0) (
   rw [pow_succ]
   field_simp [ha, pow_ne_zero j.val ha]
 
-run_cmd recordBoundary "EXACT_ORIGINAL_INVERSE_ROTATION_AND_PHASE_RETURN"
 
 
 private theorem smoothAt_of_fibre_germ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -323,7 +304,6 @@ private theorem extendFrame_value (E : ASDSectors.NativeSU2Bundle.{u} S4) (ν : 
   exact cast_lift_section (fun q y => weight (phase i) j.val • L j q y) (s₀ i)
     (inverse_left ν j p) (inverse_right ν j (orbit ν j p))
 
-run_cmd recordBoundary "ACTUAL_SHEET_EXTENSION_VALUES_AND_DETERMINANT_ONE_WEIGHTS"
 
 private theorem extendFrame_smooth (E : ASDSectors.NativeSU2Bundle.{u} S4) (ν : ℕ)
     (phase : Fin 2 → ℂ) (L : DeckLift E ν)
@@ -357,7 +337,6 @@ private theorem extendFrame_smooth (E : ASDSectors.NativeSU2Bundle.{u} S4) (ν :
     rw [hσjEq, hNear, extendFrame_value E ν phase L B s₀ hDisj j p' hp' i]
   exact (smoothAt_of_fibre_germ E hf hAgree).contMDiffWithinAt
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_GERM_TRANSPORT_SMOOTH_ON_EACH_SHEET"
 
 private theorem cast_smul_at (E : ASDSectors.NativeSU2Bundle.{u} S4)
     {p q : S4} (h : p = q) (c : ℂ) (v : E.Fiber p) :
@@ -442,7 +421,6 @@ private theorem free_frame (E : ASDSectors.NativeSU2Bundle.{u} S4) (ν : ℕ) (h
     simp
   · simp [hik]
 
-run_cmd recordBoundary "SAME_ACTUAL_NATIVE_FRAME_DECK_MATRIX_INCLUDING_WRAP"
 
 
 theorem the_original_free_orbit_frame_has_the_same_prescribed_deck_matrix :
@@ -495,8 +473,6 @@ let K := Matrix (Fin 2) (Fin 2) ℂ;
   exact free_frame E ν hν (phases ell ζ) (phase_norm ell hζnorm) (phase_product ell hζne)
     (phase_period ν ell hζ.pow_eq_one) lift hDet hTransport sameBase hCompose B s₀ hB hs₀ hUnit₀ hDisj
 
-run_cmd recordBoundary "EXACT_ORIGINAL_FREE_ORBIT_FRAME_CONTRACT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFreeOrbitFrameHasTheSamePrescribedDeckMatrix

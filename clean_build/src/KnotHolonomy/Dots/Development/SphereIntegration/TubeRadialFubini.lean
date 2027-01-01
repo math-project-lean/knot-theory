@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.TubeSphereRadialIntegral
-import KnotHolonomy.Dots.Development.SphereIntegration.RadialFubini
 
 /-! Exact radius-first Tonelli factorization for the actual tube cone,
 including the complete half-open angular fundamental interval. -/

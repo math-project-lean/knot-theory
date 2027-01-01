@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofContracts20261013.RepresentationShared
-import KnotHolonomy.Handoff20261011.TargetPeripheralTransport
 import KnotHolonomy.Family.DoubleTwistPreferredLongitudeCalibration
-import KnotHolonomy.Family.PresentationAbelianization
 
 /-!
 Actual target preferred-boundary carrier and explicit open task 02.04 Goals.

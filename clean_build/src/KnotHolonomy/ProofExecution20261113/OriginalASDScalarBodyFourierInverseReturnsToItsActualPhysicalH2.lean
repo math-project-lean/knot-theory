@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 520000
@@ -20,18 +20,6 @@ open KnotHolonomy.ProofExecution20261113.OriginalASDSamePeriodicRealScalarJetsHa
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisDeckAveragingPreservesAllThreeMeasuredJets
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisMeasuredJetClosureReturnsToItsActualH2Domain
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarSameAffineHaarChartReadsAndReturnsItsPhysicalL2
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1168:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_87449b8dfa78_B1168_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -144,7 +132,6 @@ private def literalOriginalJudgment : Prop :=
                 Tendsto (fun n => ASDDomains.jetMap E J S.atlas g μ Aref Dref 0 2 (core n))
                   atTop (𝓝 (R f))
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 private abbrev V := Model 4
@@ -294,7 +281,6 @@ private theorem multiplyOn_read {F : Type*} [NormedAddCommGroup F] [NormedSpace 
     (fun x => multiplyOn hQ a ha f x) =ᵐ[(volume : Measure V).restrict Q] fun x => a x • g x := by
   exact (scalarMultiplier_read a _ _ _ f).trans (hg.mono fun x hx => congrArg (a x • ·) hx)
 
-run_cmd recordBoundary "MEASURED_FINITE_SLOT_OPERATIONS_CHECKED"
 
 
 
@@ -487,7 +473,6 @@ private theorem support_cutoff {F : Type*} [NormedAddCommGroup F] [NormedSpace �
   intro he
   exact hx (show chi x • f x = 0 by change chi x = 0 at he; rw [he, zero_smul])
 
-run_cmd recordBoundary "AFFINE_AND_CUTOFF_JET_FORMULAS_CHECKED"
 
 
 
@@ -518,7 +503,6 @@ private def deckRead (μ : Measure V) (g : (DeckGroup W))
   let fiber : Lp (TensorZero W) 2 μ →L[ℝ] Lp (TensorZero W) 2 μ := value.compLpL 2 μ
   exact fiber.comp pullback
 
-run_cmd recordBoundary "DECK_PULLBACK_CLM_TYPED"
 
 set_option maxHeartbeats 1000000 in
 private theorem deckRead_ae (μ : Measure V) (g : (DeckGroup W))
@@ -532,7 +516,6 @@ private theorem deckRead_ae (μ : Measure V) (g : (DeckGroup W))
   exact ((fullCoverTensorDeckValue 0 g).coeFn_compLpL b).trans
     (hb.fun_comp (fullCoverTensorDeckValue 0 g))
 
-run_cmd recordBoundary "DECK_PULLBACK_POINTWISE_AE_TYPED"
 
 private def deckSum {I H F : Type*} [Fintype I]
     [NormedAddCommGroup H] [NormedSpace ℝ H]
@@ -548,7 +531,6 @@ private theorem deckSum_read {I H : Type*} [Fintype I]
   rw [he]
   exact ae_lp_smul _ (ae_lp_sum _ _ hf)
 
-run_cmd recordBoundary "DECK_SUM_REPRESENTATIVE_TYPED"
 
 private def averageSlots (μ : Measure V) (Gamma : Subgroup (DeckGroup W)) [Fintype Gamma]
     (hmp : ∀ g : Gamma, MeasurePreserving (g.val.1.symm : V → V) μ μ) :
@@ -561,7 +543,6 @@ private def averageSlots (μ : Measure V) (Gamma : Subgroup (DeckGroup W)) [Fint
     fun i j => deckSum fun g => (dg g).comp
       (reconstruct (fun k => reconstruct (p.2.2 k) (rotate g j)) (rotate g i))⟩
 
-run_cmd recordBoundary "AVERAGE_IS_A_BOUNDED_MEASURED_SLOT_MAP"
 
 set_option maxHeartbeats 1200000 in
 private theorem along_twice {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -572,7 +553,6 @@ private theorem along_twice {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ 
   exact (congrArg (fun a : V →L[ℝ] F => a w)
     (ev.hasFDerivAt.comp x ((hs.differentiable (by simp) x).hasFDerivAt)).fderiv).symm
 
-run_cmd recordBoundary "FIXED_DIRECTION_HESSIAN_READ_TYPED"
 
 set_option maxHeartbeats 1000000 in
 private theorem from_constant_limit {F : Type*} [NormedAddCommGroup F]
@@ -585,7 +565,6 @@ private theorem from_constant_limit {F : Type*} [NormedAddCommGroup F]
   have h0 : (2 : ℝ≥0∞) ≠ 0 := by norm_num
   have hAE : (fun x => f x - g x) =ᵐ[μ] 0 := (eLpNorm_eq_zero_iff h0).1 hz
   exact hAE.mono fun x hx => sub_eq_zero.mp hx
-run_cmd recordBoundary "CONSTANT_L2_EQUALITY_TYPED"
 
 private theorem measured_mem {μ : Measure V} {f : V → (TensorZero W)} {a : Lp (TensorZero W) 2 μ}
     (h : (fun x => a x) =ᵐ[μ] f) : MemLp f 2 μ :=
@@ -607,7 +586,6 @@ private theorem averageSlots_smooth_read {Q : Set V} (hQ : IsCompact Q)
     let theta := fullCoverTensorDeckAverage 0 Gamma f
     ContDiff ℝ ∞ theta ∧ tsupport theta ⊆ Q ∧
       measuredJets ((volume : Measure V).restrict Q) theta (averageSlots ((volume : Measure V).restrict Q) Gamma hmp y) := by
-  run_tac liftM (recordBoundary "START_ACTUAL_AVERAGE_PROOF")
   let μ := (volume : Measure V).restrict Q
   let A := fderiv ℝ f
   let B := fderiv ℝ (fderiv ℝ f)
@@ -616,7 +594,6 @@ private theorem averageSlots_smooth_read {Q : Set V} (hQ : IsCompact Q)
   have hm1 (i : Fin 4) : MemLp (along f (direction i)) 2 μ := measured_mem (hy.2.1 i)
   have hm2 (i j : Fin 4) : MemLp (along (along f (direction j)) (direction i)) 2 μ :=
     measured_mem (hy.2.2 i j)
-  run_tac liftM (recordBoundary "ACTUAL_INPUT_LP_SLOTS_TYPED")
   have hh : ∀ _ : ℕ, ContDiff ℝ ∞ f ∧ tsupport f ⊆ Q ∧ MemLp f 2 μ ∧
       (∀ i, MemLp (along f (axis i)) 2 μ) ∧
       ∀ i j, MemLp (along (along f (axis j)) (axis i)) 2 μ := by
@@ -631,7 +608,6 @@ private theorem averageSlots_smooth_read {Q : Set V} (hQ : IsCompact Q)
     exact hm1 i
   have hB (i j : Fin 4) : MemLp (fun x => B x (axis i) (axis j)) 2 μ := by
     simpa only [B, along_twice hf, axis_direction] using hm2 i j
-  run_tac liftM (recordBoundary "ACTUAL_AVERAGE_DERIVATIVE_READS_TYPED")
   have hz0 : Tendsto (fun _ : ℕ => eLpNorm (fun x => f x - f x) 2 μ) atTop (𝓝 0) := by simp only [self_difference_norm, tendsto_const_nhds]
   have hz1 (i : Fin 4) : Tendsto (fun _ : ℕ =>
       eLpNorm (fun x => along f (axis i) x - A x (axis i)) 2 μ) atTop (𝓝 0) := by
@@ -640,10 +616,8 @@ private theorem averageSlots_smooth_read {Q : Set V} (hQ : IsCompact Q)
   have hz2 (i j : Fin 4) : Tendsto (fun _ : ℕ =>
       eLpNorm (fun x => along (along f (axis j)) (axis i) x - B x (axis i) (axis j)) 2 μ)
       atTop (𝓝 0) := by simp only [B, along_twice hf, self_difference_norm, tendsto_const_nhds]
-  run_tac liftM (recordBoundary "ACTUAL_AVERAGE_INPUTS_PREPARED")
   have hAvg := the_same_finite_full_axis_average_preserves_value_and_both_derivative_limits
     (F := W) Gamma μ hmp Q hQ hQdeck (fun _ : ℕ => f) f A B hh hm0 hA hB hz0 hz1 hz2
-  run_tac liftM (recordBoundary "ACTUAL_B1157_CONSTANT_SEQUENCE_APPLIED")
   have h0 := (hAvg.1 0).1
   have hSupport := (hAvg.1 0).2.1
   have d1 (i : Fin 4) : along theta (direction i) =ᵐ[μ]
@@ -656,7 +630,6 @@ private theorem averageSlots_smooth_read {Q : Set V} (hQ : IsCompact Q)
         (along (along f (g.val.1.symm (direction j))) (g.val.1.symm (direction i)) (g.val.1.symm x)) := by
     have hd := from_constant_limit (hAvg.2.2.2.2.2.2 i j)
     simpa only [theta, B, along_twice hf, axis_direction] using hd
-  run_tac liftM (recordBoundary "ACTUAL_B1157_MEASURED_AVERAGE_FORMULAS")
   refine ⟨h0, hSupport, ?_, ?_, ?_⟩
   · change (fun x => deckSum (fun g : Gamma =>
       (deckRead μ g.val (hmp g)).comp (projections (Lp (TensorZero W) 2 μ)).1) y x) =ᵐ[μ] theta
@@ -685,7 +658,6 @@ private theorem averageSlots_smooth_read {Q : Set V} (hQ : IsCompact Q)
     exact deckRead_ae μ g.val (hmp g) (h.trans
       (Filter.Eventually.of_forall fun x => second_reconstruct hf _ _ x))
 
-run_cmd recordBoundary "ACTUAL_FINITE_DECK_AVERAGE_AND_MEASURED_SLOTS_CHECKED"
 
 
 end DeckOperators
@@ -727,7 +699,6 @@ private theorem measureSlotTendsto {H : Type*} [NormedAddCommGroup H]
   h0.prodMk_nhds ((tendsto_pi_nhds.mpr h1).prodMk_nhds
     (tendsto_pi_nhds.mpr (fun i => tendsto_pi_nhds.mpr (h2 i))))
 
-run_cmd recordBoundary "SAME_HAAR_READ_AND_JOINT_SLOT_CONVERGENCE_CHECKED"
 
 
 set_option linter.style.haveILetI false in
@@ -767,7 +738,6 @@ theorem the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
   dsimp only
   intro hGeom hAdj hTan s Q hQ hQU ads x0 L hjac hvol hBox Gamma instGamma hDeck hDeckExact chi hChi hChiQ J0 D T hJ hD hT
-  run_tac liftM (recordBoundary "ORIGINAL_CHART_AND_FOURIER_INVERSE_INTRODUCED")
   let C := S.atlas.charts s
   let μQ := (volume : Measure V).restrict Q
   let Tor := UnitAddTorus (Fin 4)
@@ -798,7 +768,6 @@ theorem the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_
     @the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return.{u}
       K disk ν omega S hGeom hAdj hTan s Q hQ hQU
   obtain ⟨restore, hImage, hCore⟩ := hNative
-  run_tac liftM (recordBoundary "ACTUAL_B1164_SAME_NATIVE_H2_RESTORE_TYPED")
   let xPhys (z : Tor) : V := WithLp.toLp 2 ((2 * Real.pi) •
     (UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 4 => -(1/2 : ℝ)) z).val)
   let lattice (k : Fin 4 → ℤ) : V := WithLp.toLp 2 (fun i => (2 * Real.pi) * (k i : ℝ))
@@ -807,11 +776,9 @@ theorem the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_
   let chartInv (x : V) : Tor := fun i => ((affineBack L x0 x).ofLp i / (2 * Real.pi) : ℝ)
   let jac := |LinearMap.det L.toLinearEquiv.toLinearMap|
   let mass := ((2 * Real.pi)^4)⁻¹ * jac⁻¹
-  run_tac liftM (recordBoundary "LITERAL_B1167_AFFINE_COORDINATES_READY")
   obtain ⟨hEmb, hMP, hLeft, hRight, read, _, hRead, _, _, _, _, _⟩ :=
     the_same_affine_physical_Haar_chart_has_its_exact_measured_read_and_return
       Color x0 L hjac hvol Q hQ hBox
-  run_tac liftM (recordBoundary "ACTUAL_B1167_PRODUCER_AND_HAAR_MAP_TYPED")
   have hEmb' : MeasurableEmbedding chart := hEmb
   have hMP' : MeasurePreserving chart (μT.restrict (chart ⁻¹' Q))
       (ENNReal.ofReal mass • μQ) := hMP
@@ -822,11 +789,8 @@ theorem the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_
     have he : x0 + L (xPhys (chartInv x)) = x := hRight x hx
     have hEq := congrArg (fun a : V => L.symm (a - x0)) he
     simpa only [add_sub_cancel_left, L.symm_apply_apply, affineBack] using hEq
-  run_tac liftM (recordBoundary "SAME_BACK_POINTWISE_ON_THE_RESTRICTED_CHART")
   let out : Color →L[ℝ] Tensor := encodeTensor ads
-  run_tac liftM (recordBoundary "SAME_NATIVE_ZERO_TENSOR_ENCODING_TYPED")
   let readColor : H →L[ℝ] Lp Color 2 μQ := read
-  run_tac liftM (recordBoundary "EXACT_COLOR_HAAR_MAP_TYPE_TYPED")
   letI : NormedAddCommGroup Color := inferInstance
   letI : NormedSpace ℝ Color := inferInstance
   letI : NormedAddCommGroup Tensor := inferInstance
@@ -835,7 +799,6 @@ theorem the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_
   letI : NormedSpace ℝ H := inferInstance
   let readTensor : H →L[ℝ] Lp Tensor 2 μQ :=
     mapMeasured (H := H) (F := Color) (G := Tensor) μQ out readColor
-  run_tac liftM (recordBoundary "ACTUAL_TENSOR_LP_READ_TYPED")
   have hTensor (f : H) (w : V → Color)
       (hf : (fun z : Tor => f z) =ᵐ[μT] fun z => w (xPhys z)) :
       (fun x => readTensor f x) =ᵐ[μQ] out ∘ w ∘ affineBack L x0 := by
@@ -846,7 +809,6 @@ theorem the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_
       filter_upwards [ae_restrict_mem (μ := (volume : Measure V)) hQ.isClosed.measurableSet] with x hx
       exact congrArg w (hBack x hx)
     exact mapMeasured_ae (H := H) (F := Color) (G := Tensor) μQ out readColor f hz
-  run_tac liftM (recordBoundary "ACTUAL_B1167_HAAR_READ_ACTS_ON_SAME_FIELDS")
   let hMPdeck (g : Gamma) := (hDeck g).2
   let transform : JSlots H →L[ℝ] Local :=
     (averageSlots μQ Gamma hMPdeck).comp ((cutoffSlots hQ chi hChi).comp (composeSlots readTensor L))
@@ -879,7 +841,6 @@ theorem the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_
     rw [hbase z, hfiber] at he
     refine Eq.trans (congrArg (fun w => theta v (ASDAdjoint.deckCoordinates ν j z) w) ?_) he
     exact Subsingleton.elim _ _
-  run_tac liftM (recordBoundary "PRECISE_NATIVE_DECK_EQUIVARIANCE_AND_SAME_THETA")
   let Values := fun (v : ℕ → V → Color) (V0 : ℕ → H) =>
     ∀ n, (fun z : Tor => V0 n z) =ᵐ[μT] fun z => v n (xPhys z)
   let Firsts := fun (v : ℕ → V → Color) (V1 : Fin 4 → ℕ → H) =>
@@ -907,7 +868,6 @@ theorem the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_
       exact precise (v n) (hv n).1 ⟨V0 n,fun i => V1 i n,fun i j => V2 i j n⟩
         (h0 n) (fun i => h1 i n) (fun i j => h2 i j n)
     · exact (transform.continuous.tendsto (⟨J0 f,fun i => D i f,fun i j => T i j f⟩ : JSlots H)).comp tl
-  run_tac liftM (recordBoundary "ACTUAL_B1149_APPROXIMANTS_CONVERGE_IN_ALL_21_SLOTS")
   have belongs {y : Local} (hy : y ∈ Rep) : y ∈ Z :=
     Submodule.le_topologicalClosure _ (Submodule.subset_span hy)
   have hTarget (f : H) : target f ∈ Z := by
@@ -931,10 +891,8 @@ theorem the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_
   · have hz : Tendsto z atTop (𝓝 (bounded f)) := tendsto_subtype_rng.mpr ht
     have hj := (restore.continuous.tendsto (bounded f)).comp hz
     exact hj.congr' (Filter.Eventually.of_forall hc)
-  run_tac liftM (recordBoundary "SAME_ACTUAL_PHYSICAL_H2_VALUE_AND_MEASURED_CORE_LIMIT")
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_H2_return
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyFourierInverseReturnsToItsActualPhysicalH2

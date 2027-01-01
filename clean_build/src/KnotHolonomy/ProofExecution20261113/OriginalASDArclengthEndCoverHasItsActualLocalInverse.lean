@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCutEndProfilesHaveTheirActualFourDimensionalWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisEndHasItsActualSmoothTimeFirstChartTransition
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualAngularGraphHasBoundedArclengthH1TimeProfiles
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -18,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCoverHasIts
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1289:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0a383820706a_B1289_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -50,7 +37,6 @@ private def literalOriginalJudgment : Prop :=
           (∀ v ∈ σ.target, p v ∈ old.source ∧ old (p v) = σ.symm v) ∧
           (∀ x ∈ σ.source, p (σ x) = old.symm x)
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 private abbrev spatialModel := 𝓘(ℝ, Spatial)
@@ -133,7 +119,6 @@ private theorem native_covered_deriv_inj (K : Representative) {n : ℕ} (hn : n 
     simpa only [zero_smul, zero_mul] using patchedConeInner_smul_left K (n : ℝ) 0 (nativeTubeCoveredParam K n x) 0 0
   exact hpos.ne' (he.symm.trans hz)
 
-run_cmd recordBoundary "EXACT_PUNCTURED_REGION_AND_NATIVE_POSITIVE_COVER_DIFFERENTIAL"
 
 
 private theorem arclength_param_derivative (K : Representative) {n : ℕ} (hn : n ≠ 0)
@@ -237,7 +222,6 @@ private theorem charted_arclength_derivative (K : Representative) {n : ℕ} (hn 
   apply hInj
   exact (hVal u).trans ((congrArg dst.symm huv).trans (hVal v).symm)
 
-run_cmd recordBoundary "SAME_ARCLENGTH_PARAMETER_AND_TRUE_ORIGINAL_EXTCHART_DIFFERENTIAL"
 
 
 private theorem literal_smooth_inverse_branch (f : Spatial → Spatial) {U T : Set Spatial}
@@ -286,7 +270,6 @@ private theorem literal_smooth_inverse_branch (f : Spatial → Spatial) {U T : S
   intro v _
   exact (congrFun hT v).symm
 
-run_cmd recordBoundary "SMOOTH_LOCAL_INVERSE_OF_THE_LITERAL_EUCLIDEAN_MAP"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -320,7 +303,6 @@ theorem the_actual_punctured_arclength_cover_has_the_local_inverse_in_each_origi
     have he : old (p (σ x)) = x := (hσ (σ x) hz).trans (σ.left_inv hx)
     exact (old.left_inv hOldmem).symm.trans (congrArg old.symm he)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_punctured_arclength_cover_has_the_local_inverse_in_each_original_chart
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCoverHasItsActualLocalInverse

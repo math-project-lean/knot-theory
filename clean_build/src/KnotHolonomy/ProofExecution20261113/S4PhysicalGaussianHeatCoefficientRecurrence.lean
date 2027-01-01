@@ -15,21 +15,6 @@ open scoped Topology ContDiff InnerProductSpace Interval BigOperators
 
 namespace KnotHolonomy.ProofExecution20261113.S4PhysicalGaussianHeatCoefficientRecurrence
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B651:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if (cwd.parent.bind (fun p => p.fileName)) == some "jobs" then
-    IO.FS.withFile ".lake/build/log_42c50c83e4bd_B651_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B651" then
-    IO.FS.withFile "B651_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Pair := E4 × E4
 private abbrev Operators (n : ℕ) :=
@@ -146,7 +131,6 @@ private theorem smooth_coefficient_recurrence {n : ℕ} {B Y : Set E4}
     rw [scale_euler radial δ z ((j+1 : ℕ) : ℝ) haz hmz (hδ z hz), hm.2.1 z hz]
     simp only [F, aZ, smul_neg, smul_smul, mul_inv_cancel₀ (haPos z.1 hz.1).ne', one_smul]
 
-run_cmd recordBoundary "WEIGHTED_EULER_AND_ALL_ORDERS_CONSTRUCTED"
 
 set_option linter.unusedTactic false in
 theorem actual_volume_normalized_radial_heat_coefficients :
@@ -224,7 +208,6 @@ theorem actual_volume_normalized_radial_heat_coefficients :
     · exact inv_pos.mpr (Real.sqrt_pos.2 hE.1)
     · rw [(hDiv x hx).2]
       exact haEuler
-  run_tac do liftM (recordBoundary "SAME_ACTUAL_NATIVE_MAP_MEASURE_AND_DIVERGENCE")
   refine ⟨N, hN, hN0, hVol, ha, ha0, hEuler, ?_⟩
   intro n hn H L Y hY Ω Γ hΓ hSkew P hP radial δ T
   obtain ⟨pathCoefficient, pathTransport, R, _, _, hR, _, _, _, _, hR0, hRlaw, hMom⟩ :=
@@ -243,13 +226,10 @@ theorem actual_volume_normalized_radial_heat_coefficients :
     · simpa only [Nat.add_sub_cancel] using h.2.2.1
   have hδ (z : Z) (hz : z ∈ Ω) : fderiv ℝ a z.1 z.1 + δ z * a z.1 = 0 :=
     (hEuler z.1 hz.1).2
-  run_tac do liftM (recordBoundary "ACTUAL_B650_ALL_RADIAL_MOMENTS")
   obtain ⟨U, hUSmooth, hU0, hUStep, hUCenter, hT0, hTStep⟩ :=
     smooth_coefficient_recurrence Metric.isOpen_ball hY ha ha0 (fun x hx => (hEuler x hx).1)
       radial δ hδ P hP R hR hR0 (fun z hz => (hRlaw z hz).1) hMom'
   exact ⟨R, U, hR, hR0, hRlaw, hUSmooth, hU0, hUStep, hUCenter, hT0, hTStep⟩
 
-run_cmd recordBoundary "ACTUAL_PUBLIC_HEAT_RECURRENCE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4PhysicalGaussianHeatCoefficientRecurrence

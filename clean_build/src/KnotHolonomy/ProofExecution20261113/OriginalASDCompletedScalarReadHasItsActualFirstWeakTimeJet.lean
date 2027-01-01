@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarTimeJetsAreTheirActualStrongCylinderLimits
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeFubiniBindsTheActualWeakModeGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverGeometry
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -19,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarReadHasI
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1124:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c5c30b1488ae_B1124_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 open private part vectorOfPart part_coordinate part_ofReal_mul read_inner timeMoment timeMoment_integrable
@@ -126,7 +113,6 @@ private theorem fixed_mode_first_ibp_on_tail {Y C V : Type*} [MeasurableSpace Y]
   rw [map_neg,hPart 1 ψ hψ0,hPart 0 (deriv ψ) hψ1,
     (fubini_ibp m ρ.1 hF hLpF hψ).1,(fubini_ibp m ρ.2 hG hLpG hψ).1,neg_add]
 
-run_cmd recordBoundary "ACTUAL_TEST_PAIRING_AND_FIXED_ANGULAR_FUBINI"
 
 set_option linter.unusedTactic false in
 theorem the_same_completed_physical_scalar_read_has_its_actual_first_weak_time_derivative :
@@ -280,7 +266,6 @@ theorem the_same_completed_physical_scalar_read_has_its_actual_first_weak_time_d
     apply Subtype.ext
     apply Subtype.ext
     exact (hc e z).trans (hChart e z).symm
-  run_tac liftM (recordBoundary "EXACT_B1123_BOTH_CORE_LIMITS_AND_SAME_CYLINDER")
 
   have hPush : MeasurePreserving (cyl e) (cylVol e) (physVol e) := by
     refine ⟨(cyl e).continuous.measurable,
@@ -325,7 +310,6 @@ theorem the_same_completed_physical_scalar_read_has_its_actual_first_weak_time_d
   · change ‖transport (y₂ 1)‖ ≤ _
     rw [transport.norm_map]
     exact (hy₂ 1).2
-  run_tac liftM (recordBoundary "PHYSICAL_RANK_ZERO_IDENTIFIED_AND_RANK_ONE_IS_THE_SAME_STRONG_LIMIT")
 
   obtain ⟨_,_,_,_,hProfiles⟩ :=
     OriginalASDEndTimeJetsHaveActualProductL2Bounds.same_original_cfc_jets_control_the_literal_end_time_derivatives_in_L2
@@ -377,7 +361,6 @@ theorem the_same_completed_physical_scalar_read_has_its_actual_first_weak_time_d
       (fun k φ hφ => by
         obtain ⟨w,hw⟩ := modal_test_is_L2_pairing dtTail eb j (hφ.restrict timeSet)
         exact (hw (U e (aSeq k n))).1)
-  run_tac liftM (recordBoundary "ACTUAL_TESTED_FIRST_IBP_FOR_BOTH_SMOOTH_PHYSICAL_COLORS")
   have hUTendsto (k : Fin 3) :
       Tendsto (fun n => U e (aSeq k n)) atTop (𝓝 (U e (aLim k))) :=
     ((U e).continuous.tendsto (aLim k)).comp (hConv k)
@@ -391,6 +374,5 @@ theorem the_same_completed_physical_scalar_read_has_its_actual_first_weak_time_d
   rw [haLim] at hLim
   exact ((hw₁ _).2.trans (hLim.trans (congrArg Neg.neg (hw₀ _).2.symm)))
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarReadHasItsActualFirstWeakTimeJet

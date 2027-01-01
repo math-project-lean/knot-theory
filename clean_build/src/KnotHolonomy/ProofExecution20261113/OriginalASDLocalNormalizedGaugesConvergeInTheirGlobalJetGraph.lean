@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndGaugeHasItsSmoothGlobalNormalization
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualGaugeGroupFromItsPositiveEndJets
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

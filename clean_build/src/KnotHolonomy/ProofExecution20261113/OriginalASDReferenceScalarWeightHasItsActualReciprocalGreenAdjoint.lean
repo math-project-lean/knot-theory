@@ -16,17 +16,6 @@ universe u
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenExtendsAcrossItsActualAxisAndTimeCutoff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1169:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_412b7c92413f_B1169_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 -- Keep the same explicitly inlined manifold and bundle instances as the Green theorem.
 set_option linter.style.haveILetI false in
@@ -185,7 +174,5 @@ theorem the_actual_weighted_reference_operator_and_reciprocal_weight_have_their_
   refine ⟨hIntAB.congr hReadAB,hIntBA.congr hReadBA,?_⟩
   exact (integral_congr_ae hReadAB).symm.trans (hABBA.trans (integral_congr_ae hReadBA))
 
-run_cmd recordBoundary "ACTUAL_RECIPROCAL_WEIGHT_GREEN_IDENTITY_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceScalarWeightHasItsActualReciprocalGreenAdjoint

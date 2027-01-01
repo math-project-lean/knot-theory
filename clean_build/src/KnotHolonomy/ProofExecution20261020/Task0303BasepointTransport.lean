@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261020.Task0303LoopBasepointHomotopy
 import KnotHolonomy.ProofExecution20261020.Task0303TorusFirstConcat
-import KnotHolonomy.Handoff20261011.IntegralSingularLoopClass
 import Mathlib.Topology.Instances.AddCircle.Defs
 
 /-! Basepoint transport for the actual integral loop and ordered torus classes.

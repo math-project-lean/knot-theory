@@ -4,10 +4,6 @@ import KnotHolonomy.ProofExecution20261020.Task0303FinalPairing
 import KnotHolonomy.ProofExecution20261020.Task0305AlexanderNonvanishing
 import KnotHolonomy.ProofExecution20261021.Task0304FullOriginalContract
 import KnotHolonomy.ProofContracts20261013.GeometryUpper
-import KnotHolonomy.ProofContracts20261013.GeometryBase
-import KnotHolonomy.Family.DoubleTwistUpperDisk
-import KnotHolonomy.Family.DoubleTwistSeifertGenusUpper
-import KnotHolonomy.Handoff20261011.TargetUpperGenus
 
 /-!
 기존 완료 결과를 실제 SOURCE에 대입하는 좁은 연결 초안이다.
@@ -34,12 +30,6 @@ open KnotHolonomy.ProofContracts20261013
 open Classical
 open KnotHolonomy.ContractRevision20261024
 open SourcePairingContract SourcePairingTranspose SourceClassicalInvariants
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceExistingClassicalApplications.LAST.txt" "SOURCE_EXISTING_CLASSICAL_APPLICATIONS_START")
-  Lean.logInfo "SOURCE_EXISTING_CLASSICAL_APPLICATIONS_START"
-
 
 /-- 실제 모든 SOURCE representative를 허용하는 기존 upper disk다. -/
 theorem source_upper_disk (m : ℕ) :
@@ -82,11 +72,6 @@ theorem source_matrix_entries (m : ℕ) (hm : 0 < m) (h2 : 2 ≤ m) :
   obtain ⟨h00, h01, h10, h11⟩ :=
     KnotHolonomy.ProofExecution20261018.Task0302.ActualGaussFourValue.actualGaussFour_goal m hm h2
   exact ⟨h00, h10, h01, h11⟩
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceExistingClassicalApplications.LAST.txt" "SOURCE_RAW_TRANSPOSE_AND_ENTRIES_DONE")
-  Lean.logInfo "SOURCE_RAW_TRANSPOSE_AND_ENTRIES_DONE"
 
 /-- 양의 SOURCE Gauss form의 실제 symmetric matrix; 원하는 signature를 정의하지 않는다. -/
 def sourceOrdinaryMatrix (m : ℕ) (hm : 0 < m) : Matrix (Fin 2) (Fin 2) ℝ :=
@@ -152,11 +137,6 @@ theorem sourceOrdinarySignature_neg_two (m : ℕ) (hm : 0 < m) (h2 : 2 ≤ m) :
   rw [sourceOrdinarySignature_eq_raw m hm h2]
   exact KnotHolonomy.ProofExecution20261020.Task0304ActualOrdinarySignature.actualSurfaceOrdinarySignature_goal
     m hm h2
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceExistingClassicalApplications.LAST.txt" "SOURCE_ORDINARY_SIGNATURE_BRANCH_DONE")
-  Lean.logInfo "SOURCE_ORDINARY_SIGNATURE_BRANCH_DONE"
 
 private theorem legacy_input : Task0304.Input.{u} :=
   ⟨KnotHolonomy.ProofExecution20261018.Task0302.ActualGaussFourValue.actualGaussFour_goal,
@@ -241,11 +221,6 @@ theorem source_all_seifert_signature_bound (m : ℕ) (hm : 0 < m) (h2 : 2 ≤ m)
   norm_num
   omega
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceExistingClassicalApplications.LAST.txt" "SOURCE_GENUS_AND_SIGNATURE_BOUNDS_DONE")
-  Lean.logInfo "SOURCE_GENUS_AND_SIGNATURE_BOUNDS_DONE"
-
 /-- 동일 z의 정확한 실제 SOURCE determinant, 임의 normalization unit 없음. -/
 theorem source_alexander_eq_raw (m : ℕ) (hm : 0 < m) (h2 : 2 ≤ m) (z : ℂ) :
     actualSourceAlexanderValue m hm z = actualSurfaceAlexanderValue m hm z :=
@@ -263,10 +238,5 @@ theorem source_alexander_nonzero (m : ℕ) (hm : 0 < m) (h2 : 2 ≤ m)
   actualSourceAlexanderValue_ne_zero_of_raw raw_pairing_realization
     KnotHolonomy.ProofExecution20261020.Task0305AlexanderNonvanishing.actualSurfaceAlexanderNonvanishing_goal
     m hm h2 x hx
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceExistingClassicalApplications.LAST.txt" "SOURCE_EOF")
-  Lean.logInfo "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261021.SourceExistingClassicalApplications

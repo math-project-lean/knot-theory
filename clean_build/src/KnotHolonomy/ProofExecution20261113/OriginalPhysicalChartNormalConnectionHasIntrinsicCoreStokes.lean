@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalScalarNormalCurvatureHasItsProperSourceIntrinsicIntegral
-import KnotHolonomy.ProofExecution20261113.OriginalProperSourceCurrentReferenceStokes
 
 noncomputable section
 set_option autoImplicit false

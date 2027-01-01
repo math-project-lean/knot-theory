@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalAxialProfilesHaveTheirMeasurableJointCellTests
-import KnotHolonomy.FullContracts20261013.ASDGeometry
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.SeparableMeasure

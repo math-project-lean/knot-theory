@@ -50,7 +50,7 @@ def ExpectedActualNormalizedDeckMetricSuppliesItsSmallDilations : Prop :=
 
 open Filter
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 

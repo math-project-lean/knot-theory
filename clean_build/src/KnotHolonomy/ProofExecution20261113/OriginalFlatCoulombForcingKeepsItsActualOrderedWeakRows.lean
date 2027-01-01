@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCoulombColorRowsHaveTheirActualLocalCoefficients
 import KnotHolonomy.ProofExecution20261113.OriginalLocalOrderedWeakRowsHaveTheirActualSupportedSmoothCore
 import KnotHolonomy.ProofExecution20261113.OriginalBilinearOrderedWeakRowsKeepTheirActualSobolevLimit
-import KnotHolonomy.ProofExecution20261113.OriginalCoulombGaugeHasItsActualFourCoordinateRows
 import KnotHolonomy.ProofExecution20261113.OriginalAffineWeakConnectionEntersItsActualCoulombGraph
 
 noncomputable section
@@ -9,7 +8,7 @@ open Set Filter MeasureTheory
 open scoped _root_.Topology ContDiff ENNReal BigOperators InnerProductSpace
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFlatCoulombForcingKeepsItsActualOrderedWeakRows
 

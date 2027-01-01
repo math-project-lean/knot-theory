@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsAgreeWithTheSameSmoothOffAxisDerivatives
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverTensorJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientHigherJetL4Products
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -21,18 +18,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1479:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_35b2f761a26c_B1479_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 
@@ -63,7 +48,6 @@ private theorem indexed_step_reindex
   intro q v
   rfl
 
-run_cmd recordBoundary "PURE_FINITE_TUPLE_REINDEX_FOR_ONE_SUCCESSOR"
 
 set_option linter.unusedTactic false in
 set_option maxHeartbeats 1500000 in
@@ -88,7 +72,6 @@ private theorem firstTensor_reindex
         AdjointFirstCovariantTensor.firstTensor E J g D.val (p := d₁) T₁ h₁ q v =
           AdjointFirstCovariantTensor.firstTensor E J g D.val (p := d₂) T₂ h₂ q
             (fun i => v (Fin.cast (congrArg (fun n : ℕ => n+1) hd).symm i)) := by
-  run_tac liftM (recordBoundary "NATIVE_FIRST_STEP_EXACT_TYPE")
   letI := G.ambientCharts
   letI := G.ambientManifold
   letI := J.fiberBundle
@@ -99,20 +82,16 @@ private theorem firstTensor_reindex
   let C := fun d => {T : CovariantSobolev.Tensor (n := 4) (V := ASDAdjoint.Fiber E) d // CovariantSobolev.SmoothTensor ASDAdjoint.AdjointModel T}
   let read (d : ℕ) (T : C d) (q : P) (v : Fin d → TangentSpace (𝓡 4) (M := ASDGeometry.Complement G) q) :
       ASDAdjoint.Fiber E q := T.val q v
-  run_tac liftM (recordBoundary "NATIVE_FIRST_STEP_TENSOR_CARRIER_AND_VALUE_READ")
   have hRead (d : ℕ) : Function.Injective (read d) := by
     intro X Y he
     have hval (q : P) : X.val q = Y.val q :=
       ContinuousMultilinearMap.ext (fun v => congrFun (congrFun he q) v)
     exact Subtype.ext (funext hval)
-  run_tac liftM (recordBoundary "NATIVE_FIRST_STEP_POINTWISE_READ_INJECTIVE")
   let step (d : ℕ) (T : C d) (q : P) (v : Fin (d+1) → TangentSpace (𝓡 4) (M := ASDGeometry.Complement G) q) :
       ASDAdjoint.Fiber E q := AdjointFirstCovariantTensor.firstTensor E J g D.val (p := d) T.val T.property q v
-  run_tac liftM (recordBoundary "NATIVE_FIRST_STEP_EXACT_DERIVATIVE_MAP")
   exact indexed_step_reindex (P := P) (V := fun q : P => TangentSpace (𝓡 4) (M := ASDGeometry.Complement G) q)
     (A := ASDAdjoint.Fiber E) C read hRead step hd ⟨T₁,h₁⟩ ⟨T₂,h₂⟩ h
 
-run_cmd recordBoundary "ACTUAL_FIRST_NATIVE_TENSOR_STEP_RESPECTS_ONLY_THE_SLOT_CAST"
 
 set_option linter.unusedTactic false in
 set_option maxHeartbeats 1500000 in
@@ -134,7 +113,6 @@ private theorem nestedJetTensor_same
         AdjointHigherCovariantJets.smoothJetTensor E J g A D U hU m q v =
           AdjointHigherCovariantJets.smoothJetTensor E J g A D T hT (j+m) q
             (fun i => v (Fin.cast (rank_add p j m).symm i)) := by
-  run_tac liftM (recordBoundary "NATIVE_NESTED_TENSOR_EXACT_TYPE")
   letI := G.ambientCharts
   letI := G.ambientManifold
   letI := J.fiberBundle
@@ -158,7 +136,6 @@ private theorem nestedJetTensor_same
       AdjointHigherCovariantJets.smoothJetTensor_succ E J g A D T hT (j+m)]
     exact firstTensor_reindex E J g A D _ _ (rank_add p j m) Uₘ Tⱼₘ hUₘ hTⱼₘ ih q v
 
-run_cmd recordBoundary "THE_SAME_J_TH_TENSOR_RETURNS_ALL_NATIVE_ORDERED_NESTED_SLOTS"
 
 set_option linter.unusedTactic false in
 set_option maxHeartbeats 1500000 in
@@ -179,7 +156,6 @@ private theorem nestedJetAt_same
         CovariantSobolev.jetAt ASDAdjoint.AdjointModel g D.val U m q v =
           CovariantSobolev.jetAt ASDAdjoint.AdjointModel g D.val T (j+m) q
             (fun i => v (Fin.cast (rank_add p j m).symm i)) := by
-  run_tac liftM (recordBoundary "NATIVE_NESTED_POINTWISE_EXACT_TYPE")
   letI := G.ambientCharts
   letI := G.ambientManifold
   letI := J.fiberBundle
@@ -192,7 +168,6 @@ private theorem nestedJetAt_same
   have hSecond := congrFun (AdjointHigherCovariantJets.smoothJetTensor_full_value E J g A D T hT (j+m) q) w
   exact hFirst.symm.trans ((nestedJetTensor_same E J g A D p T hT j m q v).trans hSecond)
 
-run_cmd recordBoundary "SAME_ORDERED_NATIVE_TANGENT_VALUES_VIA_FULL_VALUE"
 
 end NativeSlotProofs
 
@@ -291,14 +266,11 @@ theorem the_original_higher_covariant_tensor_is_orbifold_smooth_and_its_nested_j
     let Fj := originalCoverCovariantTensorJetFamily p F B (originalCoverChristoffelLinear gc) j
     exact original_smooth_native_tensor_lift_is_orbifold E (S.atlas.charts s) (R p j)
       U Fj (hJetsSmooth j) (hJetsRead j)
-  run_tac liftM (recordBoundary "ORIGINAL_SMOOTH_COVER_JET_AND_ITS_ACTUAL_FULL_AXIS_DECK_LAW")
   intro m q i
   let v := fun t : Fin (R (R p j) m) => CovariantSobolev.metricFrame g q (i.1 t)
   have hj := nestedJetAt_same E J g Aref Dref p T hT j m q v
   exact congrArg (fun x => (1 : ℝ) * CovariantSobolev.metricFiberCoefficient ad b q x i.2) hj
 
-run_cmd recordBoundary "ORIGINAL_ORBIFOLD_TENSOR_AND_ALL_NESTED_WEIGHTED_JET_SLOTS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeOrbifoldTensorsHaveAllTheirNestedCovariantJets

@@ -50,20 +50,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B431:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3e102605e0b6_B431_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B431" then
-    IO.FS.withFile "B431_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -116,7 +102,6 @@ private theorem sections_equal_of_ae {O : Set S4} (hO : IsOpen O)
     _ = e.symm p (coords t p) := congrArg (e.symm p) hCoordPoint
     _ = t p := e.symm_apply_apply_mk hpW.2 (t p)
 
-run_cmd recordBoundary "ACTUAL_TRIVIALIZATION_OVERLAP_AGREEMENT_READY"
 
 include fiberNonempty in
 private theorem glue_sections (s : (p : S4) → V p)
@@ -169,7 +154,6 @@ private theorem glue_sections (s : (p : S4) → V p)
 
 end Fiberwise
 
-run_cmd recordBoundary "FINITE_COVER_GLOBAL_GLUE_AND_UNIQUENESS_READY"
 
 theorem twistedPlus_original_local_representatives_glue :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -241,6 +225,5 @@ theorem twistedMinus_original_local_representatives_glue :
   intro s hLocal
   exact glue_sections (V := TwistedMinus E) s.1 hLocal
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeTwistedSmoothRepresentativeGluing

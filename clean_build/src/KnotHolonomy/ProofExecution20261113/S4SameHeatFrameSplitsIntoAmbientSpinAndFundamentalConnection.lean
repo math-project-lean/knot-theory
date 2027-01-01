@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedStereographicCovariantDerivatives
 import KnotHolonomy.ProofExecution20261113.S4OriginalSpinRotationCovariant
-import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryColumns
 import KnotHolonomy.ProofExecution20261113.S4FundamentalGaugeCoordinateCurvature
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
@@ -28,10 +27,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameHeatFrameSplitsIntoAmbientSp
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  IO.eprintln s!"B721:{stage}:NOT_PASS {← IO.monoMsNow}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev Spin := EuclideanSpace ℂ (Fin 2 ⊕ Fin 2)
@@ -191,7 +186,6 @@ private theorem tensor_action_eval
   simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
     LinearMap.add_apply, TensorProduct.map_tmul, LinearMap.id_apply, map_add]
 
-run_cmd recordBoundary "SMOOTH_FINITE_FRAME_AND_TRUE_EVALUATED_DERIVATIVE"
 
 private theorem pulled_derivative {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (c : Bool) (f : Sphere → F) (x v : E4)
@@ -367,7 +361,6 @@ let gamma := fun (x u : E4) (z w : C) =>
       (S4NativeSpinBundles.projectorFiber (S4AmbientClifford.Pminus (p x))).subtype
       (phi (p x)) (sM j.1 (p x) ⊗ₜ[ℂ] g j.2 (p x))) = _
     rw [TensorProduct.map_tmul] <;> rfl
-  run_tac do liftM (recordBoundary "SAME_CHIRAL_COLUMNS_AND_NONCONSTANT_GAUGE_READ_SMOOTH")
   have hLambda (x v : E4) (s : Spin) (t : Gauge) :
       lambda x v (rT (s ⊗ₜ[ℂ] t)) =
         rT ((S4GrassmannConnection.act (lambdaS x v) s) ⊗ₜ[ℂ] t) +
@@ -512,6 +505,5 @@ let gamma := fun (x u : E4) (z w : C) =>
       (fun j => rdM (p x) (DM (cm j) (p x) (tV x v)))
       (hRowP x hx v) (hRowM x hx v)
 
-run_cmd recordBoundary "EXACT_ORIGINAL_HEAT_FRAME_AND_AMBIENT_CONNECTION"
 
 end KnotHolonomy.ProofExecution20261113.S4SameHeatFrameSplitsIntoAmbientSpinAndFundamentalConnection

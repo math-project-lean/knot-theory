@@ -2,7 +2,7 @@ import KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplem
 
 noncomputable section
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 2000000
@@ -42,10 +42,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_BEFORE_00_classOfNative\n"
-
 #n6cc_no_info in
 noncomputable def classOfNative :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -70,12 +66,6 @@ letI := @coreFiber_continuousSMul
       boundaryMatrixAddCommGroup, boundaryMatrixModule, boundaryMatrixTopology] using hreg
   ComplementOriginalNativeDeRhamH1 K A hA hAr)
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.classOfNative
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_AFTER_00_classOfNative\n"
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_BEFORE_01_classOfNative_implementation_value_rfl\n"
 
 #n6cc_no_info in
 theorem classOfNative_implementation_value_rfl :
@@ -126,9 +116,6 @@ letI := @coreFiber_continuousSMul
   ComplementOriginalNativeDeRhamH1 K A hA hAr)
 ))
  := rfl
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_AFTER_01_classOfNative_implementation_value_rfl\n"
-
 end PQ_Data_classOfNative
 
 section PQ_Data_actualParallelScalar
@@ -167,9 +154,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_BEFORE_02_actualParallelScalar\n"
-
 #n6cc_no_info in
 noncomputable def actualParallelScalar :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -194,12 +178,6 @@ let hAr : ContMDiff (𝓡 3).tangent 𝓘(ℝ, Matrix2) ∞
 groupCohomology.H0 (adjointRep (complementFlatHolonomy K A hA hAr hflat b)) →
   (Complement K → HilbertSU2)
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actualParallelScalar
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_AFTER_02_actualParallelScalar\n"
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_BEFORE_03_actualParallelScalar_implementation_value_rfl\n"
 
 #n6cc_no_info in
 theorem actualParallelScalar_implementation_value_rfl :
@@ -250,9 +228,6 @@ groupCohomology.H0 (adjointRep (complementFlatHolonomy K A hA hAr hflat b)) →
   (Complement K → HilbertSU2)
 ))
  := rfl
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_AFTER_03_actualParallelScalar_implementation_value_rfl\n"
-
 end PQ_Data_actualParallelScalar
 
 section PQ_Data_actualH0FromSmoothScalar
@@ -291,9 +266,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_BEFORE_04_actualH0FromSmoothScalar\n"
-
 #n6cc_no_info in
 noncomputable def actualH0FromSmoothScalar :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -319,12 +291,6 @@ let hAr : ContMDiff (𝓡 3).tangent 𝓘(ℝ, Matrix2) ∞
 let ρ := complementFlatHolonomy K A hA hAr hflat b
 toActual (σ b) ∈ (adjointRep ρ).ρ.invariants → groupCohomology.H0 (adjointRep ρ)
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actualH0FromSmoothScalar
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_AFTER_04_actualH0FromSmoothScalar\n"
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_BEFORE_05_actualH0FromSmoothScalar_implementation_value_rfl\n"
 
 #n6cc_no_info in
 theorem actualH0FromSmoothScalar_implementation_value_rfl :
@@ -377,9 +343,6 @@ let ρ := complementFlatHolonomy K A hA hAr hflat b
 toActual (σ b) ∈ (adjointRep ρ).ρ.invariants → groupCohomology.H0 (adjointRep ρ)
 ))
  := rfl
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_AFTER_05_actualH0FromSmoothScalar_implementation_value_rfl\n"
-
 end PQ_Data_actualH0FromSmoothScalar
 
 section PQ_Contract_14
@@ -411,9 +374,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_BEFORE_20_classOfNative_value_rfl\n"
-
 #n6cc_no_info in
 theorem classOfNative_value_rfl :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -435,9 +395,6 @@ letI := @coreFiber_continuousSMul
  (hF : Nonempty (_root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.WeakFamily K nu z0 A hA hreg hflat b Rgeom S D Bframe Nq)) =>
   _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.familyClass K nu z0 A hA hreg hflat b Rgeom S D Bframe Nq (Classical.choice hF))
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.classOfNative_value_rfl
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_AFTER_20_classOfNative_value_rfl\n"
-
 end PQ_Contract_14
 
 section PQ_Contract_23
@@ -476,9 +433,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_BEFORE_29_actualParallelScalar_value_rfl\n"
-
 #n6cc_no_info in
 theorem actualParallelScalar_value_rfl :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -521,9 +475,6 @@ fun a p => gaugeIsometry
   (toActual.symm (((groupCohomology.H0Iso (adjointRep ρ)).toLinearEquiv a).val))
 )
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actualParallelScalar_value_rfl
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_AFTER_29_actualParallelScalar_value_rfl\n"
-
 end PQ_Contract_23
 
 section PQ_Contract_24
@@ -562,9 +513,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_BEFORE_30_actualH0FromSmoothScalar_value_rfl\n"
-
 #n6cc_no_info in
 theorem actualH0FromSmoothScalar_value_rfl :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -608,37 +556,8 @@ fun hinv => (groupCohomology.H0Iso (adjointRep ρ)).toLinearEquiv.symm
   ⟨toActual (σ b), hinv⟩
 )
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actualH0FromSmoothScalar_value_rfl
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_AFTER_30_actualH0FromSmoothScalar_value_rfl\n"
-
 end PQ_Contract_24
 
 
-meta section
-private def n6ccQ6DPostSourceCommandObserver (ownerName : Lean.Name) :
-    Lean.Elab.Command.Linter where
-  name := `n6ccQ6DPostSourceCommandObserver
-  run := fun stx => do
-    let currentOwner := (← Lean.getEnv).header.mainModule
-    if currentOwner != ownerName then
-      return
-    let phase ← liftM <| IO.FS.readFile "temp/Task0608CCQ6D_COMMAND_LAST.txt"
-    if phase != "N6CCQ6D_SOURCE_EOF_BEFORE_EXPECTED\n" then
-      return
-    let preview := String.ofList ((stx.reprint.getD "").toList.take 120)
-    liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_POST_SOURCE_LAST.txt"
-      (toString stx.getKind ++ "\n" ++ reprStr (stx.getPos?) ++ "\n" ++ preview ++ "\n")
-run_cmd do
-  let ownerName := (← Lean.getEnv).header.mainModule
-  let phase ← liftM <| IO.FS.readFile "temp/Task0608CCQ6D_COMMAND_LAST.txt"
-  let phaseByteCount : Nat := phase.toUTF8.size
-  liftM <| Lean.Elab.Command.addLinter (n6ccQ6DPostSourceCommandObserver ownerName)
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_POST_SOURCE_REGISTRATION.txt"
-    ("ownerName=" ++ toString ownerName ++ "\nphase_utf8_bytes=" ++
-      toString phaseByteCount ++ "\nphase_begin\n" ++ phase ++ "phase_end\n")
-end
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6D_COMMAND_LAST.txt" "N6CCQ6D_SOURCE_EOF_BEFORE_EXPECTED\n"
 
 end KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstruction

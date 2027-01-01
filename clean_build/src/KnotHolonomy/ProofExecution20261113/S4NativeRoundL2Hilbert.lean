@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeSmoothRoundL2Core
-import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
 import Mathlib.Analysis.Normed.Module.TransferInstance
 import Mathlib.Analysis.InnerProductSpace.Basic
 
@@ -33,23 +32,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Hilbert
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B237:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ee41ca84ff78_B237_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B237" then
-    IO.FS.withFile "B237_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 def quotientInnerProductSpace :
   ∀ {A : Type u} {B : Type v} [NormedAddCommGroup B] [InnerProductSpace ℂ B]
@@ -76,7 +58,6 @@ theorem quotientInnerProductSpace_value :
   intro x y
   rfl
 
-run_cmd recordBoundary "EXACT_HERMITIAN_TRANSPORT_END"
 
 
 private abbrev Coordinates (n : ℕ) := EuclideanSpace ℂ (Fin n)
@@ -205,7 +186,6 @@ private theorem native_quotient_hilbert (n : ℕ)
 
 end ChiralHilbert
 
-run_cmd recordBoundary "COMPLETE_TRANSPORT_AND_NATIVE_REPRESENTATIVES_END"
 
 theorem exists_native_roundL2_hilbert :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -354,6 +334,5 @@ theorem exists_native_roundL2_hilbert :
     hCm, hLm, hVm, hSmIm, hSmJm, hFm, hIm, hInnm, hNm, hDensePlus, hDenseMinus,
     hHilbertPlus, hHilbertMinus⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Hilbert

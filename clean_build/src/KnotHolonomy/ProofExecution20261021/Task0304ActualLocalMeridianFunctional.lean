@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafePositiveNormalCircle
 import KnotHolonomy.Handoff20261011.IntegralHurewiczEquiv
-import KnotHolonomy.Topology.CircleFundamentalGroup
 
 /-!
 Actual LOCAL integral meridian evaluation. The carrier is the actual punctured

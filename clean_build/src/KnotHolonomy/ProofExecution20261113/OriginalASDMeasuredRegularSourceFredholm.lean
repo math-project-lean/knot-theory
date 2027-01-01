@@ -1,37 +1,28 @@
 import Lean
 import Lean.Util.CollectAxioms
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredSourceRegularCaller
-import KnotHolonomy.ProofExecution20261113.OriginalASDSelectedSourceUsesItsActualFrames
-import KnotHolonomy.ContractRevision20261020.PositiveWeights
-import KnotHolonomy.FullContracts20261013.ASDSetup
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedAtlasAndFredholm
-import KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndHessianCylinderParametrix
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeCompactModelDefect
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalAtlasFredholmAssembly
-import KnotHolonomy.ProofExecution20261113.OriginalFullAxisOverlapRellich
-import KnotHolonomy.ProofExecution20261113.OriginalASDCutoffCommutatorRealization
-import KnotHolonomy.ProofExecution20261113.OriginalAxisASDWeakAdjointDomain
-import KnotHolonomy.ProofExecution20261113.OriginalASDParametrixGlobalGluing
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedCarrierEquivalences
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalAdjointAndHigherBodyGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDHigherFredholmPhysicalCokernel
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndHigherGraphAndPhysicalDecay
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Topology.Constructions
-import KnotHolonomy.ProofExecution20261113.AdjointZeroJetFaithfulness
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmNativeJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmNativeCoreTransport
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmNativeSourceH1Read
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmNativeHigherLocalRellich
-import Pro002V004.OriginalEndNativeSourceAndLocalSlot
+import Pro002V004.EndSourceParts.Part01
+import Pro002V004.EndSourceParts.Part02
+import Pro002V004.EndSourceParts.Part03
+import Pro002V004.EndSourceParts.Part04
+import Pro002V004.EndSourceParts.Part05
+import Pro002V004.EndSourceParts.Part06
+import Pro002V004.EndSourceParts.Part07
+import Pro002V004.EndSourceParts.Part08
+import Pro002V004.EndSourceParts.Part09
+import Pro002V004.EndSourceParts.Part10
+import Pro002V004.EndSourceParts.Part11
+import Pro002V004.EndSourceParts.Part12
+import Pro002V004.EndSourceParts.Part13
+import Pro002V004.EndSourceParts.Part14
+import Pro002V004.EndSourceParts.Part15
+import Pro002V004.EndSourceParts.Part16
+import Pro002V004.EndSourceParts.Part17
 import Pro002V004.OriginalEndFrozenReferenceRows
-import Pro002V004.OriginalGivenNativeBodyAndHigherTools
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002ActualCompactLocalCorrectionAssembly
 import Pro002V004.OriginalActualBodyLowAssembly
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmPRO002LocalEnds
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmPRO002ActualMeasures
-import Pro002V004.OriginalGlobalAndEndReferenceFoundation
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002SourceAndHigherDataAtOne
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002GivenFrozenReferenceComparison
 import Pro002V004.OriginalActualBodyHigherAssembly
@@ -1691,7 +1682,7 @@ run_elab do
     ("declarations", Lean.Json.arr rows), ("expected_checks", Lean.Json.arr checks),
     ("new_axiom_declarations", Lean.toJson newAxioms), ("sorry_declarations", Lean.toJson sorries),
     ("bad_axiom_declarations", Lean.toJson badDeps)]
-  liftM <| IO.FS.writeFile ".lake/build/log_f4e22d5c5439_declaration_audit.json" result.compress
+  liftM <| IO.println ("declaration_audit " ++ result.compress)
   if !newAxioms.isEmpty || !sorries.isEmpty || !badDeps.isEmpty then
     throwError "focused declaration audit rejected current-module declarations"
   Lean.logInfo m!"Focused audit: {infos.size} current-module declarations, {checks.size} expected-type applications"

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredScalarEquationGainsTwoOrdersForItsActualSource
-import KnotHolonomy.ProofExecution20261113.OriginalASDLocalReciprocalWeakDerivativesHaveTheirActualCommutatorSource
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeakDensityHasItsUniqueSmoothPhysicalLocalRepresentative
 
 noncomputable section
@@ -12,21 +11,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredOrderedJetsMultiplyByTheActualSmoothScalar
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1407:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1407_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_fafdd6915564_B1407_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 private abbrev X := EuclideanSpace ℝ (Fin 4)
@@ -131,7 +115,6 @@ private theorem each_word_le_word_sum (n : ℕ) (f : Word → ℝ) (hf : ∀ w, 
     (f := fun k : Fin (n+1) => ∑ j : Fin k.val → Fin 4, f (List.ofFn j))
     (fun k _ => Finset.sum_nonneg fun j _ => hf _) (Finset.mem_univ k)
 
-run_cmd recordBoundary "ACTUAL_SCALAR_PLATEAU_PRESERVES_EVERY_WORD_AND_SPLIT_MULTIPLICITY"
 
 section Pairings
 
@@ -252,7 +235,6 @@ private theorem norm_list_bound {ι E : Type} [SeminormedAddCommGroup E]
 
 end Pairings
 
-run_cmd recordBoundary "ACTUAL_L2_SCALAR_PRODUCTS_AND_SIGNED_WEAK_TEST_LEIBNIZ"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -400,8 +382,6 @@ theorem the_actual_local_scalar_multiplier_has_all_ordered_weak_jets_and_a_fixed
       _ ≤ (2 : ℝ)^n * (M*s) := mul_le_mul_of_nonneg_right hLen (mul_nonneg hM.le hs)
       _ = _ := by dsimp [C]; ring
 
-run_cmd recordBoundary "ALL_ACTUAL_ORDERED_SPLITS_THE_WEAK_PRODUCT_LAW_AND_ONE_FIXED_BOUND"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredOrderedJetsMultiplyByTheActualSmoothScalar

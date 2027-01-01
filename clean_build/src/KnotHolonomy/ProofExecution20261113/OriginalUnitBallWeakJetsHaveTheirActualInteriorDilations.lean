@@ -5,7 +5,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallWeakJetsHaveTheirA
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1016:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_ORIGINAL_JET_AND_DENSE_CONTINUOUS_PARENT"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -200,7 +194,6 @@ private theorem return_sub (n k : ℕ) (f g : LpB) :
   rw [h4,h1,h2]
   exact mul_sub _ _ _
 
-run_cmd recordBoundary "SAME_RESTRICTED_HAAR_SCALING_AND_L2"
 
 private theorem weak_large (n k : ℕ) (f : LpB) (g : Fin 4 → LpB)
     (hWeak : Weak B f (fun j x => g j x)) :
@@ -387,6 +380,5 @@ let E4 := S4StereographicMetric.E4;
   simp only [List.length_append, List.length_singleton]
   exact weak_large n w.length (Z w) (fun j => Z (w ++ [j])) (hWeak w hw)
 
-run_cmd recordBoundary "SAME_LARGER_BALL_WEAK_JETS_AND_STRONG_RETURN"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallWeakJetsHaveTheirActualInteriorDilations

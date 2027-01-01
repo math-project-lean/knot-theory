@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOneBadPhysicalCenterAlreadyGivesTheTwoStrongNormalizedRows
-import KnotHolonomy.ProofExecution20261113.OriginalBothMovingRegionsHaveOneAndTheSameScaledQuaternionRead
 
 noncomputable section
 

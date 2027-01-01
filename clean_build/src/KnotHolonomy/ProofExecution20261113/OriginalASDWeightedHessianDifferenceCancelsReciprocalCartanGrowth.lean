@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualHessianDifferenceUsesItsSmoothRealCoordinateCoefficients
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedConnectionDifferenceHasAllItsActualWeakProductJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -15,18 +14,6 @@ set_option maxHeartbeats 20000000
 open KnotHolonomy.ProofExecution20261113
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDWeightedHessianDifferenceCancelsReciprocalCartanGrowth
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1447:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4691c5f150bb_B1447_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem weighted_fderiv_eval
     {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -52,7 +39,6 @@ private theorem reciprocal_fderiv_eval
   field_simp [hnz]
   <;> ring
 
-run_cmd recordBoundary "ACTUAL_PRODUCT_AND_RECIPROCAL_DERIVATIVES"
 
 theorem the_cartan_hessian_difference_uses_the_same_normalized_connection_and_no_inverse_weight :
 ∀ d : ℕ,
@@ -130,7 +116,5 @@ theorem the_cartan_hessian_difference_uses_the_same_normalized_connection_and_no
     abel
   exact ⟨hTerm, by simp only [hTerm]⟩
 
-run_cmd recordBoundary "SAME_ORDERED_HESSIAN_AND_SIGNED_INVERSE_GRAM_CONTRACTION"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightedHessianDifferenceCancelsReciprocalCartanGrowth

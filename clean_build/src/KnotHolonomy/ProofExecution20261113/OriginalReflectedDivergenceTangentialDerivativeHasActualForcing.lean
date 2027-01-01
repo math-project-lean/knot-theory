@@ -12,18 +12,6 @@ set_option maxHeartbeats 10000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalReflectedDivergenceTangentialDerivativeHasActualForcing
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B981:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_56adf2aa427e_B981_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -103,7 +91,6 @@ private theorem integral_double_sum {r : ℝ} (f : Fin 4 → Fin 4 → E → ℝ
   rw [integral_finsetSum Finset.univ (fun i _ => integrable_finsetSum Finset.univ (fun j _ => hf i j))]
   exact Finset.sum_congr rfl fun i _ => integral_finsetSum Finset.univ (fun j _ => hf i j)
 
-run_cmd recordBoundary "ACTUAL_PRODUCT_SUPPLIER_AND_SMOOTH_TESTS"
 
 theorem the_exact_original_reflected_weak_equation_differentiates_tangentially_with_its_actual_forcing :
 let E4 := S4StereographicMetric.E4;
@@ -248,7 +235,5 @@ let E4 := S4StereographicMetric.E4;
   rw [hOriginal,hF]
   ring
 
-run_cmd recordBoundary "ACTUAL_TANGENTIAL_EQUATION_AND_L2_FORCING"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalReflectedDivergenceTangentialDerivativeHasActualForcing

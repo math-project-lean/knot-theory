@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261018.Task0302UniformPhaseBowlAvoidance
-import KnotHolonomy.ProofExecution20261018.Task0302BowlVerticalFlattening
 
 /-!
 # The actual small phase strip also avoids the whole Bowl in xy projection

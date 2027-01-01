@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedInverseSuppliesItsFullAxisReferencePair
 import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisReciprocalEquationUsesItsSamePrimalTestWithTheShiftedDensity
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm MeasureTheory Function KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -19,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDExistingFullAxisPairHas
 universe u
 
 open KnotHolonomy.ProofExecution20261113
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1463:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8379a5e8a93b_B1463_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev X4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -90,7 +77,6 @@ private theorem shifted_measure (U W : Set X4) (hW : IsOpen W)
   exact ⟨hr.contDiffOn.mul hSquare, fun x hx => mul_pos (hrPos x) (pow_pos (hwPos x hx) _),
     hEq,hSP,hPS,hSP.trans hPF,hFP.trans hPS,hqM',M,ENNReal.ofReal_ne_top,hUpper⟩
 
-run_cmd recordBoundary "SAME_SHIFTED_DENSITY_AND_NULL_CLASSES"
 
 private theorem support_weight_subset (a : X4 → ℝ) (f : X4 → Ad) :
     Function.support (fun x => a x • f x) ⊆ Function.support f := by
@@ -151,7 +137,6 @@ private theorem weighted_pairing (μ : Measure X4) (a : X4 → ℝ)
   exact ⟨(integrable_withDensity_iff_integrable_smul₀' hm hfinite).2 (hInt.congr hPair.symm),
     (integral_withDensity_eq_integral_toReal_smul₀ hm hfinite _).trans (integral_congr_ae hPair)⟩
 
-run_cmd recordBoundary "COMPACT_TEST_GERM_AND_EXACT_DENSITY_PAIRING"
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
 theorem the_same_actual_full_axis_pair_changes_to_the_weight_squared_density :
@@ -232,7 +217,6 @@ theorem the_same_actual_full_axis_pair_changes_to_the_weight_squared_density :
     (changeDensity.le_opNorm a).trans
       (mul_le_mul_of_nonneg_right (hOp.trans (le_add_of_nonneg_right zero_le_one)) (norm_nonneg a))
   refine ⟨hSmooth,hPos,hShift,hSP,hPS,hSF,hFS,D,hD,?_⟩
-  run_tac liftM (recordBoundary "EXACT_WEIGHT_SQUARED_DENSITY_AND_ONE_UNIFORM_L2_BOUND")
   intro u f hOld
   let uShift := changeDensity u
   let fShift := changeDensity f
@@ -259,7 +243,6 @@ theorem the_same_actual_full_axis_pair_changes_to_the_weight_squared_density :
       change ((w y)⁻¹)^2 • ((w y)^2 • ξ y) = ξ y
       rw [smul_smul, ← mul_pow, inv_mul_cancel₀ (hwPos y hy).ne', one_pow, one_smul]
     exact congrArg (fun q : ad => (w x)^2 • q) (local_operator_germ gram lower zero hCancel)
-  run_tac liftM (recordBoundary "EXACT_RECIPROCAL_CANCELLATION_OF_THE_SAME_COMPACT_TEST")
   obtain ⟨huInt,huI⟩ := weighted_pairing phys (fun x => (w x)^2) (fun x => sq_nonneg (w x))
     hq (fun x => u x) (P ξ) (Qstar ξw) hMove hIu
   obtain ⟨hfInt,hfI⟩ := weighted_pairing phys (fun x => (w x)^2) (fun x => sq_nonneg (w x))
@@ -275,8 +258,6 @@ theorem the_same_actual_full_axis_pair_changes_to_the_weight_squared_density :
   exact (integral_congr_ae huPair).trans (huI.trans
     (hEq.trans (hfI.symm.trans (integral_congr_ae hfPair.symm))))
 
-run_cmd recordBoundary "THE_SAME_FULL_AXIS_VALUES_SATISFY_THE_SHIFTED_PRIMAL_WEAK_EQUATION"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDExistingFullAxisPairHasItsSameShiftedPrimalEquation

@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.EndHigherCovariantJets
-import KnotHolonomy.ProofExecution20261113.ChartLeviCivita
 import KnotHolonomy.ProofExecution20261113.FiniteIndexMatrixIBP
-import KnotHolonomy.FullContracts20261013.CovariantWeakSobolev
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 
 /-! Working draft: actual full End native-coordinate operator. This file is not

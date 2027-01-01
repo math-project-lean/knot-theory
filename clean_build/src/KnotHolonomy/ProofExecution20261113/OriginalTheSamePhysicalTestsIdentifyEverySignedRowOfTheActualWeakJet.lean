@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheActualRightGaugeFeedsTheSameFourSignedWeakRows
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherFixedReadWeakJets
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 noncomputable section

@@ -79,7 +79,7 @@ def ExpectedActualProtectedSixRowsRetainPositiveMassInTheSameLimit : Prop :=
     (∫ x, coordinateTwoSquare (L x) ∂ν) = α ∧
     ¬ (∀ᵐ x ∂ν, ∀ i j, L x i j = 0)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 open KnotHolonomy.FullContracts20261013.ASDGeometry (pairFirst pairSecond)

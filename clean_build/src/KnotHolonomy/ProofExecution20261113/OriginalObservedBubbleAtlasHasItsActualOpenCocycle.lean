@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalObservedBubbleAtlasHasItsActualOverlapLimit
-import KnotHolonomy.ProofExecution20261113.OriginalCoulombAtlasHasItsActualAffineOverlapJets
 import KnotHolonomy.ProofExecution20261113.OriginalCoulombOverlapExhaustionHasItsActualGlobalLimits
 import KnotHolonomy.ProofExecution20261113.OriginalFiniteCoulombCocycleHasItsAmbientProjection
 
@@ -418,7 +417,7 @@ def ExpectedActualOriginalObservedBubbleAtlasHasItsActualOpenCocycle : Prop :=
           (∀ᶠ n in atTop, (∫ x in Cpt, eStage n x) ≤ (centers.card : ℝ) * α))
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩

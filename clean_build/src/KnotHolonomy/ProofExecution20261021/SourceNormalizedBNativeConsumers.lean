@@ -1,9 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceOriginalCollarGaugeNormalization
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollaredCommonDomain
-import KnotHolonomy.Dots.Development.FixedConeFamilyBridge.NativeSelfAdjoint
-import KnotHolonomy.Dots.Development.FixedConeFamilyBridge.NativeBirthCompactness
-import KnotHolonomy.Handoff20261011.NativeGraphCompactDomainTransfer
-import KnotHolonomy.Handoff20261011.ActualTargetFullDomain
 
 /-!
 Pointwise consequences for the actually constructed normalized SOURCE connections.
@@ -32,11 +27,6 @@ attribute [local instance] KnotHolonomy.Dots.Development.BoundaryTransport.bound
 attribute [local instance] LieRing.ofAssociativeRing
 
 namespace KnotHolonomy.ProofExecution20261021.SourceNormalizedBNativeConsumers
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceNormalizedBNativeConsumers.LAST.txt" "B_NATIVE:01:PREFIX_SYNC_200K_NOT_PASS")
-  Lean.logInfo "B_NATIVE:01:PREFIX_SYNC_200K_NOT_PASS"
 
 theorem family_minimal_domain_eq_reference :
   ∀ (m : ℕ) (hm : 2 ≤ m) {nu : ℝ} (hnu : 0 < nu) (z₀ : Circle)
@@ -106,10 +96,6 @@ theorem family_minimal_isSelfAdjoint_of_integer_threshold :
     (family_longitude_smooth m hm lambda chi tau)
     (r0 m hm) (radius_spec m hm).1 (family_collar m hm lambda chi tau)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNormalizedBNativeConsumers.LAST.txt" "B_NATIVE:02:FAMILY_SAME_RESIDUE_AND_SA_NOT_PASS")
-  Lean.logInfo "B_NATIVE:02:FAMILY_SAME_RESIDUE_AND_SA_NOT_PASS"
-
 private theorem collared_domain_eq_lower (m : ℕ) (hm : 2 ≤ m) {n : ℕ}
     (hnu : 0 < (n : ℝ)) (z₀ : Circle)
     (hlarge : max (1 / (birthTargetUpperResidue m - birthTargetLowerResidue m))
@@ -171,10 +157,6 @@ theorem family_graph_value_isCompact_of_integer_threshold :
   intro m hm n hnu z₀ hlarge lambda chi tau
   exact compact_of_domain_eq_lower m hm hnu z₀ hlarge (familyB m hm lambda chi tau)
     (family_minimal_domain_eq_lower_reference m hm hnu z₀ hlarge lambda chi tau)
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNormalizedBNativeConsumers.LAST.txt" "B_NATIVE:03:FAMILY_FIXED_LOWER_AND_COMPACT_NOT_PASS")
-  Lean.logInfo "B_NATIVE:03:FAMILY_FIXED_LOWER_AND_COMPACT_NOT_PASS"
 
 private theorem endpoint_native (m : ℕ) (hm : 2 ≤ m) {n : ℕ}
     (hnu : 0 < (n : ℝ)) (z₀ : Circle)
@@ -244,10 +226,6 @@ theorem full_native_at_residue_eq :
   unfold fullNativeB residueB
   rw [targetFullResidueParameter_frequency m hm lambda,
     SourceNFScalarReadbackV2.sourceResidueAF_eq_fullNativeAF m hm lambda]
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNormalizedBNativeConsumers.LAST.txt" "B_NATIVE:04:SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "B_NATIVE:04:SOURCE_EOF_NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261021.SourceNormalizedBNativeConsumers
 attribute [local instance] KnotHolonomy.Dots.Development.BoundaryTransport.boundaryMatrixAddCommGroup KnotHolonomy.Dots.Development.BoundaryTransport.boundaryMatrixModule KnotHolonomy.Dots.Development.BoundaryTransport.boundaryMatrixTopology

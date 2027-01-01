@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenPassesBothAc
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1071:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f30fa15a5dfd_B1071_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem actual_L2_pairing_tends_to_limit
     {P F : Type*} [MeasurableSpace P] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -53,7 +41,6 @@ private theorem actual_L2_pairing_tends_to_limit
   exact hLimit.congr' (Eventually.of_forall fun n =>
     ((scalarGreen1050% "l2_inner_integral") μ a (w n) ha (hw n)).2.symm)
 
-run_cmd recordBoundary "SAME_L2_COEFFICIENT_PAIRING_LIMIT"
 
 set_option linter.style.haveILetI false in
 theorem the_same_cutoff_Green_identity_is_the_limit_in_both_original_core_jets :
@@ -200,7 +187,6 @@ theorem the_same_cutoff_Green_identity_is_the_limit_in_both_original_core_jets :
     hGradLim.congr' (Eventually.of_forall fun n => (hTest n).symm)
   have hGreenEq : (∫ p, pairing p ∂μ) = ∫ p, inner ℝ (grad T p) (grad U p) ∂μ :=
     tendsto_nhds_unique hPairLim hPairToGrad
-  run_tac liftM (recordBoundary "ACTUAL_GREEN_LIMIT_IN_BOTH_JETS")
   let χ₂ : P → ℝ := fun p => (χ p)^2
   have hχ₂ : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ χ₂ := hχ.pow 2
   have hSect := original_smooth_scalar_tensor_has_smooth_native_section E J T hT
@@ -270,7 +256,5 @@ theorem the_same_cutoff_Green_identity_is_the_limit_in_both_original_core_jets :
     exact hh.trans (by rw [integral_add hEnergyI (hFluxI.const_mul 2), integral_const_mul])
   exact ⟨hPairInt,hGreenInt,hGreenEq,hFluxI,hEnergyI,hGreenEq.trans hIntSplit⟩
 
-run_cmd recordBoundary "EXACT_ORIGINAL_BOTH_JETS_GREEN_AND_SIGNED_FLUX"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenPassesBothActualJetsToItsCutoff

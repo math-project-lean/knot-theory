@@ -4,7 +4,6 @@ import Pro002V004.EndSourceParts.Part13
 import Pro002V004.EndSourceParts.Part14
 import Pro002V004.EndSourceParts.Part15
 import Pro002V004.EndSourceParts.Part16
-import Pro002V004.OriginalEndAuxiliaryFrameTools
 
 section
 noncomputable section

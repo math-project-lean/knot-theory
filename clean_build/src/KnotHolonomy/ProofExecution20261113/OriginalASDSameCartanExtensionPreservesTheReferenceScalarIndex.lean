@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceParametrixSuppliesTheActualScalarFredholmWithItsCartanColumn
-import KnotHolonomy.ProofExecution20261113.OriginalASDCartanColumnHasItsExactReferenceTraceAndWeightedNorm
-import KnotHolonomy.ProofExecution20261113.OriginalASDSmoothScalarL2BelongsToItsLiteralOrderZeroTarget
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 
 noncomputable section
@@ -15,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanExtensionPres
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1361:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_576759111a7c_B1361_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 
@@ -151,7 +137,6 @@ private theorem compact_path_index {D Y : Type*}
   rw [hF1,hF0] at hIndex
   exact ⟨fun s => hSame s ▸ hFred s,hF0 ▸ hFred 0,hIndex⟩
 
-run_cmd recordBoundary "REFERENCE_COLUMN_SCALING_AND_ACTUAL_COMPACT_PATH"
 
 set_option linter.style.haveILetI false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -383,7 +368,6 @@ theorem the_actual_and_reference_scalar_laplacians_with_the_same_cartan_extensio
   intro cR readD
   obtain ⟨L₀,Lref,Pert,gR,L,hcR,hLap,hDecomp,hReadOp,hL,hgR,hReadD,hDefects⟩ := hFred
   obtain ⟨_,_,_,hRefOutside,hRefTrace,hRefL2⟩ := hCartan ζ hζ hPar hUnit
-  run_tac liftM (recordBoundary "SAME_ACTUAL_CARTAN_CUTOFF_AND_REFERENCE_COLLAR_TRACE")
   refine ⟨L₀,Lref,Pert,gR,L,hcR,hLap,hDecomp,hReadOp,hL,hgR,hReadD,?_⟩
   intro Kpert Qx Qy split PX PC IX IC Qext
   obtain ⟨hPertEq,hPertCmp,hDX,hDY,hDL,hDLY,hCmpX,hCmpY,hFredBase,hFredExt⟩ := hDefects
@@ -464,7 +448,6 @@ theorem the_actual_and_reference_scalar_laplacians_with_the_same_cartan_extensio
     rw [hs,reference_delta_const_smul S.bundle S.adjoint g Aref Dref cR a hcR q]
     change a • readY y₀ q 0 = a • nativeColumn q 0
     rw [hq]
-  run_tac liftM (recordBoundary "SAME_NATIVE_ZERO_JET_REFERENCE_COLUMN")
   let LrefExt : D →L[ℝ] Y := Nref.comp PX + gRef.comp PC
   have hRefExt (x : D) : LrefExt x = Nref (WithLp.ofLp x).1 + gRef (WithLp.ofLp x).2 := rfl
   have hDiff : L - LrefExt = Kpert.comp PX + (gR - gRef).comp PC := by
@@ -485,6 +468,5 @@ theorem the_actual_and_reference_scalar_laplacians_with_the_same_cartan_extensio
   obtain ⟨hPath,hReference,hIndex⟩ := compact_path_index L LrefExt Qext hCmpX hCmpY hCompact
   exact ⟨gRef,LrefExt,hColumn,hRefOutside,hRefTrace,hRefExt,hDiff,hCompact,hPath,hReference,hIndex⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanExtensionPreservesTheReferenceScalarIndex

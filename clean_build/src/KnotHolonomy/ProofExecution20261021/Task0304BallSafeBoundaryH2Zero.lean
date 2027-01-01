@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeCapH2Zero
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeOverlapClockH1
-import KnotHolonomy.ProofExecution20261021.Task0304RationalAbsoluteMVBoundary
-import KnotHolonomy.ProofExecution20261021.Task0304ActualH2BoundaryFilling
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSingularRelativePair
 import Batteries.Tactic.OpenPrivate
 
 /-!

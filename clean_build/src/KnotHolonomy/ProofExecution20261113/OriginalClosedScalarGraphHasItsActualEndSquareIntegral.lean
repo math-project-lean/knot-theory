@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSignedEndFrameMeasuresTheActualSixScalarCoordinates
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeFiniteVolume
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Prod

@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.CompletionNormalMetricSeam
-import KnotHolonomy.Family.KnotNormalOrientation
-import KnotHolonomy.Dots.Development.ImmersedCobordism.RadialChartOrientation
-import KnotHolonomy.Dots.Development.ImmersedCobordism.CollarProductOrientation
 
 noncomputable section
 set_option autoImplicit false

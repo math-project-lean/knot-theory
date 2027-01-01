@@ -5,7 +5,7 @@ open Set Filter MeasureTheory Matrix Bundle Manifold KnotHolonomy.FullContracts2
 open scoped _root_.Topology Manifold ENNReal ContDiff BigOperators InnerProductSpace BoundedContinuousFunction Matrix Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalObservedCountableAtlasBoundsItsSameSmoothAxisGaugeRows
 

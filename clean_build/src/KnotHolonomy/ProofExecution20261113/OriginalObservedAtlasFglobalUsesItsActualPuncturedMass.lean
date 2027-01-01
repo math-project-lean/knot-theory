@@ -1,13 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalObservedAtlasFglobalPuncturedMassWholeType
-import KnotHolonomy.ProofExecution20261113.OriginalRadialAtlasSuppliesItsActualPuncturedMass
-import KnotHolonomy.ProofExecution20261113.OriginalObservedCutoffReadsItsActualPuncturedWindows
 
 noncomputable section
 open Set Filter MeasureTheory Matrix Bundle Manifold KnotHolonomy.FullContracts20261013
 open scoped _root_.Topology Manifold ENNReal ContDiff BigOperators InnerProductSpace BoundedContinuousFunction Matrix Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalObservedAtlasFglobalUsesItsActualPuncturedMass
 
@@ -253,6 +251,55 @@ private def decodeNativeContinuation (nodeData : String) : Except String Expr :=
   | some e => pure e
   | none => throw "missing root of continuation type"
 
+-- Each row lists the original labels in order of first occurrence in one
+-- defining abbreviation. Parallel elaboration can change the numeric labels.
+-- Resolve those references from the imported definition before checking the
+-- continuation type. The proposition and its proof below stay unchanged.
+open Lean in
+private def alignNativeContinuation (ty : Expr) : CoreM Expr := do
+  let parents : Array (Name × Array Nat) := #[
+    (`KnotHolonomy.ProofExecution20261113.OriginalObservedAtlasFglobalPuncturedMassWholeType.fglobalSuffixWithActualPuncturedMass, #[
+      1, 30, 31, 33, 35, 36, 37, 38, 39, 40, 34, 41, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59, 60,
+      61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
+      76, 77, 78, 79, 80, 81, 94, 95, 96, 97, 98, 99, 100, 101, 102,
+      103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117,
+      118, 131, 132, 133, 134]),
+    ((Name.str (Name.str (Name.str (Name.str (Name.num `_private.KnotHolonomy.ProofExecution20261113.OriginalObservedAtlasFglobalSuffixReadsItsActualPhysicalQuotientGap 0) "KnotHolonomy") "ProofExecution20261113") "OriginalObservedAtlasFglobalSuffixReadsItsActualPhysicalQuotientGap") "fglobalSuffixWithActualPhysicalGap"), #[
+      1, 30, 31, 32, 34, 36, 37, 38, 39, 40, 41, 35, 42, 43, 44,
+      45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
+      61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
+      76, 77, 78, 79, 80, 81, 82, 83, 84, 97, 98, 99, 100, 101, 102,
+      103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117,
+      118, 119, 120, 121, 134, 135, 136, 137])
+  ]
+  let env ← getEnv
+  let mut refs : Std.HashMap Name Name := {}
+  for (base, labels) in parents do
+    let some (.defnInfo decl) := env.find? base
+      | throwError "missing native atlas abbreviation {base}"
+    let ordered ← IO.mkRef (#[] : Array Name)
+    let visit := fun (e : Expr) => do
+      e.forEach fun t => do
+        if let .const (.str p s) _ := t then
+          if p == base && s.startsWith "_proof_" then
+            let seen ← ordered.get
+            if !seen.contains (.str p s) then ordered.set (seen.push (.str p s))
+    visit decl.type
+    visit decl.value
+    let actual ← ordered.get
+    unless actual.size == labels.size do
+      throwError "unexpected auxiliary references in {base}"
+    for name in actual, label in labels do
+      let some (.thmInfo _) := env.find? name
+        | throwError "expected a theorem reference in {base}"
+      refs := refs.insert (.str base ("_proof_" ++ toString label)) name
+  let entries := refs
+  return ty.replace fun t =>
+    match t with
+    | .const n us => (entries[n]?).map fun dest => .const dest us
+    | _ => none
+
 open Lean Elab Tactic in
 private def originalNativeAtlasContinuation.{packetLevel} : Prop := by
   run_tac do
@@ -412,6 +459,7 @@ private def originalNativeAtlasContinuation.{packetLevel} : Prop := by
     | .ok ty =>
       if ty.hasFVar || ty.hasMVar || ty.hasSorry then
         throwError "continuation type is not closed"
+      let ty ← alignNativeContinuation ty
       let ty := ty.instantiateLevelParams [`v] [.param `packetLevel]
       closeMainGoal `originalNativeAtlasContinuation ty
 

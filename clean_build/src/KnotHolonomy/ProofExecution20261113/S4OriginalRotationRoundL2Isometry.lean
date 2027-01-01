@@ -19,20 +19,6 @@ universe u
 open Set Filter MeasureTheory Bundle KnotHolonomy.ProofExecution20261113
 open scoped _root_.Topology InnerProductSpace Bundle
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B565:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8baf5aaf31a6_B565_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B565" then
-    IO.FS.withFile "B565_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem totalMkTransport (F : Type) {X : Type} {V : X → Type u}
     {p q : X} (h : p = q) (z : V p) :
@@ -106,7 +92,6 @@ private theorem pullbackRawByIsometry (V : Sphere → Type u)
           congrArg (fun r : ℝ => r ^ 2) ((e p).norm_map (s.1 (φ p))).symm)
   exact ⟨pack, fun _ _ => rfl⟩
 
-run_cmd recordBoundary "GENERIC_MEASURE_PRESERVING_RAW_PACK_END"
 
 private theorem dependentEqualityAt {X : Type} {V : X → Type u}
     (f g : (p : X) → V p) {p q : X} (hpq : p = q)
@@ -124,7 +109,6 @@ private theorem forwardFiberAtRotation {X : Type} (F : Type) {V : X → Type u}
   exact (totalMkTransport F (hR (R p)) (d (L (R p)) (s (L (R p))))).symm.trans
     (congrArg (fun q => Bundle.TotalSpace.mk' F (R q) (d q (s q))) (hL p))
 
-run_cmd recordBoundary "FORWARD_FIBER_VALUE_END"
 
 private theorem backwardTotalAtRotation {X : Type} (F : Type) {V : X → Type u}
     [∀ p, NormedAddCommGroup (V p)] [∀ p, InnerProductSpace ℂ (V p)]
@@ -148,7 +132,6 @@ private theorem backwardTotalAtRotation {X : Type} (F : Type) {V : X → Type u}
   rw [LinearIsometryEquiv.apply_symm_apply, LinearIsometryEquiv.apply_symm_apply]
   exact (totalMkTransport F (hR (R p)).symm z).symm
 
-run_cmd recordBoundary "BACKWARD_FIBER_VALUE_END"
 
 private theorem leftInverseFiber {X : Type} {V : X → Type u} {Q : Type u}
     [∀ p, NormedAddCommGroup (V p)] [∀ p, InnerProductSpace ℂ (V p)]
@@ -179,7 +162,6 @@ private theorem normOfFiberValue {X : Type} {V : X → Type u} {Q : Type u}
   rw [hF]
   exact (d p).norm_map _
 
-run_cmd recordBoundary "OPAQUE_POINTWISE_INVERSE_AND_NORM_END"
 
 set_option linter.unusedTactic false in
 private theorem rawActionsOfInverseBaseMaps :
@@ -229,20 +211,12 @@ private theorem rawActionsOfInverseBaseMaps :
   obtain ⟨backwardRaw, hBackwardRaw⟩ :=
     pullbackRawByIsometry V R hForwardMeasure rot.measurableEmbedding dInvTotal hdInvTotal
       (fun p => (d p).symm) (backwardTotalAtRotation TM R Rinv hR hL d)
-  run_tac do
-    liftM (recordBoundary "SAME_RAW_PULLBACKS_IN_BOTH_DIRECTIONS")
   have hForwardAtR (s : Raw) (p : S4) : (forwardRaw s).1 (R p) = d p (s.1 p) := by
-    run_tac do
-      liftM (recordBoundary "ENTER_LITERAL_RAW_FORWARD_VALUE")
     have hEval : (forwardRaw s).1 (R p) = fwPoint (R p) (s.1 (Rinv (R p))) :=
       hForwardRaw s (R p)
-    run_tac do
-      liftM (recordBoundary "MEASURED_RAW_EVAL_AT_ROTATED_POINT")
     have hFiber : fwPoint (R p) (s.1 (Rinv (R p))) = d p (s.1 p) :=
       @forwardFiberAtRotation S4 TM V f iV R Rinv hR hL d s.1 p
     exact hEval.trans hFiber
-  run_tac do
-    liftM (recordBoundary "LITERAL_RAW_VALUES_READY")
   let read (s : Raw) : (p : S4) → V p := s.1
   have hNorm (s : Raw) (p : S4) : ‖(forwardRaw s).1 p‖ = ‖s.1 (Rinv p)‖ :=
     @normOfFiberValue S4 V Raw f iV Rinv fwPoint read forwardRaw hForwardRaw s p
@@ -250,11 +224,8 @@ private theorem rawActionsOfInverseBaseMaps :
     @leftInverseFiber S4 V Raw f iV R d read forwardRaw backwardRaw hForwardAtR hBackwardRaw s p
   have hRight (s : Raw) (p : S4) : (forwardRaw (backwardRaw s)).1 p = s.1 p :=
     @rightInverseFiber S4 V Raw f iV R Rinv hR d read forwardRaw backwardRaw hForwardAtR hBackwardRaw s p
-  run_tac do
-    liftM (recordBoundary "OPAQUE_INVERSE_AND_NORM_APPLIED")
   exact ⟨forwardRaw, backwardRaw, hForwardAtR, hBackwardRaw, hForwardRaw, hNorm, hLeft, hRight⟩
 
-run_cmd recordBoundary "RAW_ACTIONS_AT_OPAQUE_BASE_MAPS_END"
 
 private theorem quotientIsometryOfRawActions {Raw : Type u} (se : Setoid Raw)
     [NormedAddCommGroup (Quotient se)] [NormedSpace ℂ (Quotient se)]
@@ -306,7 +277,6 @@ private theorem quotientIsometryOfRawActions {Raw : Type u} (se : Setoid Raw)
   let U := bundleIsometry forwardQ backwardQ hLeftQ hRightQ hAddQ hSmulQ hNormQ
   exact ⟨U, fun _ => rfl, fun _ => rfl⟩
 
-run_cmd recordBoundary "QUOTIENT_CONSTRUCTOR_DECLARATION_END"
 
 set_option linter.unusedTactic false in
 private theorem actionOfInverseBaseMaps :
@@ -361,12 +331,8 @@ private theorem actionOfInverseBaseMaps :
   obtain ⟨forwardRaw, backwardRaw, hFwAtR, hBwPoint, hFwPoint, hFwNorm, hBwFw, hFwBw⟩ :=
     @rawActionsOfInverseBaseMaps V f iV topV R Rinv d hR hL
       hForwardMeasure hInverseMeasure hdTotal hdInvTotal
-  run_tac do
-    liftM (recordBoundary "SAME_RAW_ACTION_BEFORE_QUOTIENT")
   have hSetoid (s t : Raw) : se.r s t ↔ ∀ᵐ p ∂μ, s.1 p = t.1 p :=
     S4NativeRoundL2Quotient.roundL2SectionSetoid_value V s t
-  run_tac do
-    liftM (recordBoundary "SAME_ORIGINAL_SETOID_AT_OPAQUE_MAPS")
   have hForwardRespect (s t : Raw) (h : se.r s t) : se.r (forwardRaw s) (forwardRaw t) := by
     apply (hSetoid _ _).2
     filter_upwards [hInverseMeasure.quasiMeasurePreserving.ae ((hSetoid s t).1 h)] with p hp
@@ -379,8 +345,6 @@ private theorem actionOfInverseBaseMaps :
     (hSetoid _ _).2 (Filter.Eventually.of_forall (hBwFw s))
   have hRightRaw (s : Raw) : se.r (forwardRaw (backwardRaw s)) s :=
     (hSetoid _ _).2 (Filter.Eventually.of_forall (hFwBw s))
-  run_tac do
-    liftM (recordBoundary "SAME_POINTWISE_RAW_INVERSES_AT_OPAQUE_MAPS")
   have hRawAdd (s t : Raw) : ∃ r : Raw, mk r = mk s + mk t ∧
       mk (forwardRaw r) = mk (forwardRaw s) + mk (forwardRaw t) := by
     obtain ⟨r, hr, hRaw⟩ := hAdd s t
@@ -419,25 +383,16 @@ private theorem actionOfInverseBaseMaps :
           (fun p : S4 => ‖s.1 p‖ ^ 2)
     exact le_antisymm (le_of_sq_le_sq hSq.le (norm_nonneg _))
       (le_of_sq_le_sq hSq.ge (norm_nonneg _))
-  run_tac do
-    liftM (recordBoundary "SAME_RAW_ARITHMETIC_AND_ROUND_NORM")
   obtain ⟨U, hFwQ, hBwQ⟩ := quotientIsometryOfRawActions se forwardRaw backwardRaw
     hForwardRespect hBackwardRespect hLeftRaw hRightRaw hRawAdd hRawSmul hRawNorm
-  run_tac do
-    liftM (recordBoundary "SAME_ABSTRACT_QUOTIENT_ISOMETRY")
   have hForwardValue : ∀ s : Raw, ∃ t : Raw, U (mk s) = mk t ∧
       ∀ p : S4, t.1 (R p) = d p (s.1 p) :=
     fun s => ⟨forwardRaw s, hFwQ s, hFwAtR s⟩
-  run_tac do
-    liftM (recordBoundary "SAME_LITERAL_QUOTIENT_FORWARD_VALUE")
   have hBackwardValue : ∀ s : Raw, ∃ t : Raw, U.symm (mk s) = mk t ∧
       ∀ p : S4, t.1 p = (d p).symm (s.1 (R p)) :=
     fun s => ⟨backwardRaw s, hBwQ s, hBwPoint s⟩
-  run_tac do
-    liftM (recordBoundary "SAME_LITERAL_QUOTIENT_INVERSE_VALUE")
   exact ⟨U, hForwardValue, hBackwardValue⟩
 
-run_cmd recordBoundary "OPAQUE_BASE_QUOTIENT_ISOMETRY_END"
 
 private def exprHeadDescription (expr : Lean.Expr) : Lean.MetaM String := do
   let expr := expr.consumeMData
@@ -545,8 +500,6 @@ theorem original_native_action_isometric_on_the_same_round_l2_quotient :
     exact hRound
   have hForwardMeasure : MeasurePreserving R μ μ := hMeasure θ
   have hInverseMeasure : MeasurePreserving Rinv μ μ := hMeasure (-θ)
-  run_tac do
-    liftM (recordBoundary "NATIVE_ROTATION_SPECIALIZATION_READY")
   run_tac Lean.Elab.Tactic.withMainContext do
     let goal ← Lean.Elab.Tactic.getMainGoal
     let names := #["V", "f", "iV", "topV", "R", "Rinv", "d", "hR", "hL",
@@ -557,22 +510,17 @@ theorem original_native_action_isometric_on_the_same_round_l2_quotient :
     let application ← `(term| @$generic:ident $args:term*)
     let proof ← Lean.instantiateMVars
       (← Lean.Elab.Tactic.elabTermForApply application (mayPostpone := false))
-    liftM (recordBoundary "NATIVE_OPAQUE_APPLICATION_ELABORATED")
     let expected ← Lean.instantiateMVars (← goal.getType)
     let inferred ← Lean.instantiateMVars (← Lean.Meta.inferType proof)
     let expected ← Lean.Meta.zetaReduce expected
     let inferred ← Lean.Meta.zetaReduce inferred
     if let some difference ← firstShapeDifference expected inferred "root" 72 then
-      liftM (recordBoundary ("CYCLIC_DOMAIN_R1_FIRST_ZETA_DIFFERENCE:" ++ difference))
       throwError ("B565 native opaque application first structural difference: " ++ difference)
-    liftM (recordBoundary "CYCLIC_DOMAIN_R1_TELESCOPES_MATCH_WITHOUT_DELTA")
     if (← goal.isAssigned) || proof.hasMVar then
       throwError "B565 expected a closed application in an unassigned public goal"
     -- The unchanged public theorem and exact application remain kernel-checked.
     goal.assign proof
-    liftM (recordBoundary "CYCLIC_DOMAIN_OPAQUE_TERM_SUBMITTED_TO_KERNEL")
     Lean.Elab.Tactic.replaceMainGoal []
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalRotationRoundL2Isometry

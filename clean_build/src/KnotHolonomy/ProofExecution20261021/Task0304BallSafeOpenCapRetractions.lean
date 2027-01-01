@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafePacketInteriorCover
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafePacketTopology
-import KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceActualSigmaCapRightHomotopies
-import KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceActualSigmaH1CapSurjection
 import Batteries.Tactic.OpenPrivate
 
 /-! Open cap complements and actual cap retractions on ONE supplied packet.

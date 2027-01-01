@@ -13,7 +13,7 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators InnerProductSpace Pointwise
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 1750000

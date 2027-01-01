@@ -18,23 +18,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateHalfOpenCubeGeometry
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B329:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ce964cf8a4dd_B329_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B329" then
-    IO.FS.withFile "B329_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev box (a b : Fin 4 → ℝ) : Set E4 :=
   {x | ∀ i : Fin 4, a i ≤ x i ∧ x i < b i}
@@ -67,7 +50,6 @@ private theorem box_uniform_volume (a b : Fin 4 → ℝ) (d : ℝ) (hd : 0 ≤ d
       simp only [Real.volume_Ico, hSide, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     _ = ENNReal.ofReal (d ^ 4) := (ENNReal.ofReal_pow hd _).symm
 
-run_cmd recordBoundary "ACTUAL_COORDINATE_HAAR_BOX_VOLUME_END"
 
 private theorem cube_in_closedBall (a : Fin 4 → ℝ) (h : ℝ) (hh : 0 < h) :
     closure (box a (fun i => a i + h)) ⊆ Metric.closedBall (center a h) h := by
@@ -102,7 +84,6 @@ private theorem closedBall_in_fivefold (a : Fin 4 → ℝ) (h : ℝ) (hh : 0 < h
   obtain ⟨hLower, hUpper⟩ := abs_le.mp (hCoord.trans hNorm)
   exact ⟨by linarith, by linarith⟩
 
-run_cmd recordBoundary "EXACT_EUCLIDEAN_RADIUS_AND_FIVEFOLD_CONTAINMENT_END"
 
 theorem original_half_open_cube_volume_and_enlargement :
     ∀ (a : Fin 4 → ℝ) (h : ℝ), 0 < h →
@@ -124,6 +105,5 @@ theorem original_half_open_cube_volume_and_enlargement :
   refine ⟨hQ, hQ₅, hVolQ, ?_, cube_in_closedBall a h hh, closedBall_in_fivefold a h hh⟩
   exact hVolQ₅.trans (hNumeral.trans (congrArg (fun v : ENNReal => 625 * v) hVolQ.symm))
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateHalfOpenCubeGeometry

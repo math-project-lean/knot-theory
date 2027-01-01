@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyPeriodicInversePreservesActualRealCoefficientJets
-import KnotHolonomy.ProofExecution20261113.FourTorusExactFourierModeProjection
-import KnotHolonomy.ProofExecution20261113.FourTorusPhysicalChartScalingAndFourier
 
 noncomputable section
 open Filter Set MeasureTheory Function
@@ -28,17 +26,6 @@ private abbrev ScalarLp := Lp ℂ 2 torusVolume
 private abbrev VectorLp (r : ℕ) := Lp (Color r) 2 torusVolume
 private abbrev FB : HilbertBasis Mode ℂ ScalarLp := UnitAddTorus.mFourierBasis
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1149:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_084e644eac07_B1149_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev physicalCoeff {r : ℕ} (i : Fin r) : VectorLp r →L[ℝ] ScalarLp :=
   (Complex.ofRealCLM.comp (EuclideanSpace.proj (𝕜 := ℝ) i)).compLpL 2 torusVolume
@@ -89,7 +76,6 @@ private theorem reconstruct_same_field {r : ℕ} (g : VectorLp r) :
   rw [coordinate_sum]
   simp only [hs,insertFiber_coord,Complex.ofReal_re,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
 
-run_cmd recordBoundary "ACTUAL_COLOR_COORDINATES_AND_RECONSTRUCTION_CHECKED"
 
 private abbrev physicalPeriod : ℝ := 2 * Real.pi
 
@@ -178,7 +164,6 @@ private theorem character_at_physical_read (k : Mode) (z : Torus) :
   have hz : toUnitTorus (physicalRead z) = z := (h.2.2.1 z).2
   rw [← character_on_quotient,hz]
 
-run_cmd recordBoundary "ACTUAL_PHYSICAL_PHASE_AND_DERIVATIVE_CHECKED"
 
 private def modeBox (n : ℕ) : Finset Mode :=
   Fintype.piFinset fun _ : Fin 4 => Finset.Icc (-(n : ℤ)) (n : ℤ)
@@ -255,7 +240,6 @@ private theorem scalarCap_real (n : ℕ) (g : ScalarLp)
   · intro k _
     rfl
 
-run_cmd recordBoundary "ACTUAL_EXHAUSTIVE_FOURIER_BOX_AND_REALITY_CHECKED"
 
 private def physicalSeries (n : ℕ) (a : Mode → ℂ) (x : Phys) : ℂ :=
   ∑ k ∈ modeBox n, a k * physicalCharacter k x
@@ -370,7 +354,6 @@ private theorem vectorCap_tendsto {r : ℕ} (g : VectorLp r) :
   rw [reconstruct_same_field g] at hSum
   exact hSum
 
-run_cmd recordBoundary "ACTUAL_REAL_PHYSICAL_CORE_AND_BOTH_DERIVATIVE_READS_CHECKED"
 
 theorem the_same_real_periodic_H2_resolvent_has_an_actual_smooth_physical_core :
 ∀ r : ℕ,
@@ -447,7 +430,5 @@ theorem the_same_real_periodic_H2_resolvent_has_an_actual_smooth_physical_core :
     · rw [ite_eq_left hk,ite_eq_left ((mem_modeBox n k).1 hk)]
     · rw [ite_eq_right hk,ite_eq_right (mt (mem_modeBox n k).2 hk)]
 
-run_cmd recordBoundary "SAME_PERIODIC_REAL_SMOOTH_CORES_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSamePeriodicRealScalarJetsHaveSmoothPhysicalFourierCores

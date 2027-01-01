@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheSameEndGermAndTheSameAffineGermGiveBothCommutators
-import KnotHolonomy.ProofExecution20261113.OriginalOneConstantReadSuppliesTheActualDifferentiatedQuaternionFrame
 
 noncomputable section
 set_option autoImplicit false

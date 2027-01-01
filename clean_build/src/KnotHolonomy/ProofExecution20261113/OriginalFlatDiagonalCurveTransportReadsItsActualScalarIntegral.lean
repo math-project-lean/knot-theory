@@ -1,7 +1,4 @@
 import KnotHolonomy.FullContracts20261013.FloerConstruction
-import KnotHolonomy.Dots.Development.HolonomyPerturbation.CurveHolonomy
-import KnotHolonomy.Analysis.SU2BoundaryPlane
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementMeridianConvention
 
 noncomputable section
 set_option autoImplicit false

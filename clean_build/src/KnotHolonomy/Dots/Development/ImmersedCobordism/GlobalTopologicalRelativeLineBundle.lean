@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalIntegerSiteIsomorphism
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalCollarEnds
 
 /-! Arbitrary topological relative complex line bundles and genuine candidate bridges.
 All four complete propositions below passed their original type gate before the

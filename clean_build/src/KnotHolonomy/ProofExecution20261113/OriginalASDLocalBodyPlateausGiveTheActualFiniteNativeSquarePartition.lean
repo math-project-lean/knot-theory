@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLocalBodyPlateausGiveTh
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1213:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_db43f109870d_B1213_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem finite_plateau_cover {M I : Type*} [TopologicalSpace M]
     (A : Set M) (hA : IsCompact A) (plate : I → Set M) (hOpen : ∀ i, IsOpen (plate i))
@@ -52,7 +40,6 @@ private theorem square_sum_pos_of_one {n : ℕ} {a : Fin n → ℝ} (i : Fin n) 
     _ ≤ ∑ j : Fin n, (a j) ^ 2 := Finset.single_le_sum
       (f := fun j => (a j) ^ 2) (fun j _ => sq_nonneg (a j)) (Finset.mem_univ i)
 
-run_cmd recordBoundary "ACTUAL_FINITE_SUBCOVER_AND_POSITIVE_SQUARE_TERM"
 
 set_option linter.unusedTactic false in
 theorem the_actual_compact_body_has_a_finite_native_square_partition_from_its_same_open_plateaus :
@@ -113,7 +100,6 @@ theorem the_actual_compact_body_has_a_finite_native_square_partition_from_its_sa
   let _ := G.ambientManifold
   intro C U cover Lift A hA β ends hβSmooth hβNonneg hβZero hEnds hβLift
     I plate φ Bwide hPlate hCover hφ hBwide hLift site Q v hSite
-  run_tac liftM (recordBoundary "EXACT_ORIGINAL_BODY_AND_PLATEAU_INPUTS")
   obtain ⟨n, idx, hCoverFin⟩ :=
     finite_plateau_cover A hA plate (fun i => (hPlate i).1) hCover
   have hOne (x : Completion.Ambient disk) (hx : x ∈ A) :
@@ -127,7 +113,6 @@ theorem the_actual_compact_body_has_a_finite_native_square_partition_from_its_sa
   have hψPos (p : P) (hp : p.val ∈ A) : 0 < ∑ i : Fin n, (ψ i p) ^ 2 := by
     obtain ⟨i, hi⟩ := hOne p.val hp
     exact square_sum_pos_of_one i hi
-  run_tac liftM (recordBoundary "SAME_FINITE_PHYSICAL_PLATEAUS_AND_POSITIVE_SUM")
   have hψLift (s : Completion.Surface disk) :
       ∃ lv : Fin n → V → ℝ, (∀ i, Lift (ψ i) s (lv i)) ∧
         ∀ x ∈ U s, cover s x ∈ A → 0 < ∑ i : Fin n, (lv i x) ^ 2 := by
@@ -150,11 +135,9 @@ theorem the_actual_compact_body_has_a_finite_native_square_partition_from_its_sa
       IsCompact (QFin i) ∧ QFin i ⊆ U s ∧ B i ⊆ cover s '' QFin i ∧
       Lift (ψ i) s (vFin i) ∧ ContDiff ℝ ∞ (vFin i) ∧ tsupport (vFin i) ⊆ QFin i :=
     hSite (idx i) s hi
-  run_tac liftM (recordBoundary "SAME_FULL_AXIS_LIFTS_POSITIVE_INCLUDING_AXIS_AND_SITES")
   refine ⟨n, idx, hCoverFin, ?_⟩
   exact OriginalASDFullAxisBodyBumpsGiveTheSamePhysicalSquares.the_same_full_axis_body_bumps_normalize_to_the_exact_original_square_partition
     S A hA β ends hβSmooth hβNonneg hβZero hEnds hβLift n ψ hψ hψPos hψLift B hB siteFin QFin vFin hSiteFin
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLocalBodyPlateausGiveTheActualFiniteNativeSquarePartition

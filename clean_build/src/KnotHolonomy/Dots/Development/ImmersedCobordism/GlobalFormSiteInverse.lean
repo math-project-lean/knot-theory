@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.BlowupCompactFormClosed
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalPieceDiffeomorphisms
 
 /-! # Actual local inverse used for extending covectors to the old global quotient -/
 noncomputable section

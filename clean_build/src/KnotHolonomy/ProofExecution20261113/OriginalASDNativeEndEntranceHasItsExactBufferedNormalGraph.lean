@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndEntranceHasIts
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1329:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2f5be8b47898_B1329_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev capProfile (t : ℝ) : ℝ :=
   Real.smoothTransition (2 * (t - 5 / 4))
@@ -85,7 +73,6 @@ private theorem far_zero {t : ℝ} (ht : t ≤ 2) :
     Real.sin ((Real.pi / 2) * Real.smoothTransition (t - 2)) = 0 := by
   simp only [Real.smoothTransition.zero_of_nonpos (sub_nonpos.mpr ht), mul_zero, Real.sin_zero]
 
-run_cmd recordBoundary "CAP_SUPPORT_AND_FAR_VALUES"
 
 private theorem bounded_time_multiplier {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -157,7 +144,6 @@ private theorem far_multiplier_eq {V : Type*} [NormedAddCommGroup V] [NormedSpac
   · simp [ha t ht]
   · rw [h t (lt_of_not_ge ht)]
 
-run_cmd recordBoundary "BOUNDED_L2_TIME_MULTIPLIERS_AND_FAR_LOCALITY"
 
 set_option linter.unusedVariables false in
 set_option backward.isDefEq.respectTransparency false in
@@ -284,7 +270,6 @@ theorem the_same_end_input_and_output_enter_one_bounded_normal_graph_before_the_
       exact mul_left_cancel₀ (hSym a) hEq
     rw [hTU]
     exact hU
-  run_tac liftM (recordBoundary "SAME_BOUNDED_GRAPH_EXACT_MODAL_VALUES")
   have hFar (t : ℝ) (ht : t ≤ 2) : far t = 0 := far_zero ht
   refine ⟨G, hTRead, hBRead, ?_, ?_⟩
   · intro x
@@ -303,6 +288,5 @@ theorem the_same_end_input_and_output_enter_one_bounded_normal_graph_before_the_
     change deriv (deriv cap) t = 0 at hdd
     simp only [Set.indicator_of_mem htI, hc, hd, hdd, Complex.ofReal_one, one_smul,
       mul_zero, add_zero, zero_smul, sub_zero]
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndEntranceHasItsExactBufferedNormalGraph

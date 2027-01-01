@@ -1,5 +1,4 @@
 import KnotHolonomy.Family.TwoBoxConnectorJetData
-import KnotHolonomy.Geometry.RegularArcClock
 import KnotHolonomy.Unknotting.DiagramEquivalence.helperArcGluing
 import KnotHolonomy.Unknotting.DiagramEquivalence.TripleSourceArcs
 import KnotHolonomy.Unknotting.DiagramEquivalence.SourceArcDiffeomorphism

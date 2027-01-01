@@ -22,23 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSamePhysicalLimitFla
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric KnotHolonomy.FullContracts20261013 MeasureTheory Set Filter
 open scoped _root_.Topology ContDiff ENNReal BigOperators Matrix Matrix.Norms.Elementwise BoundedContinuousFunction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B454:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c6e017463099_B454_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B454" then
-    IO.FS.withFile "B454_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Gram := Matrix (Fin 4) (Fin 4) ℝ
 
@@ -140,7 +123,6 @@ private theorem normalize_pointwise_flat_system {m : ℕ} (κ : Fin m → Fin m 
   simpa only [hζ₀, hP₁, sub_self, ite_self, hZ₀, zero_mul, Finset.sum_const_zero,
     add_zero, zero_add, zero_sub] using hRow
 
-run_cmd recordBoundary "ORIGINAL_FLAT_HODGE_AND_NEGATIVE_QUADRATIC_NORMALIZATION_READY"
 
 theorem original_rescaled_same_limit_has_flat_coulomb_asd_system :
 let μ : Measure E4 := volume;
@@ -256,6 +238,5 @@ let μ : Measure E4 := volume;
   exact ⟨s, JLim, M_F, hs, hMF, hFieldLimit, hGradient, hCurvatureBound,
     hCurvatureLimitBound, hCurvatureWeak, hASD, hDivergence, hFlat⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSamePhysicalLimitFlatCoulombASD

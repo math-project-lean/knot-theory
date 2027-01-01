@@ -92,7 +92,7 @@ def ExpectedActualUnitBallMatrixMixedLeftAndRightMultiplications : Prop :=
           ((fun x : E4 => (R a b).val.2 i x) =ᵐ[μ]
             fun x => a.val.2 i x * b.val.1 x + a.val.1 x * b.val.2.1 i x)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 4096

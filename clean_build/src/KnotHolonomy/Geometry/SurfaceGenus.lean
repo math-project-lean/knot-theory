@@ -4,7 +4,6 @@ import KnotHolonomy.Dots.SharedGeometry
 import KnotHolonomy.Geometry.StandardDiskHomology
 import KnotHolonomy.Geometry.StandardDiskIntrinsicExtension
 import KnotHolonomy.Geometry.IntrinsicNeatClaspNumber
-import KnotHolonomy.Geometry.CollaredSliceDisk
 import Mathlib.Data.ENat.Lattice
 
 /-!

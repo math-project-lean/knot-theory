@@ -9,7 +9,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 8192
@@ -30,23 +30,6 @@ open scoped BigOperators
 open scoped Topology
 open scoped InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B316:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_81b03f448d47_B316_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B316" then
-    IO.FS.withFile "B316_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev volume4 : Measure E4 := volume
 private abbrev L2Real := Lp ℝ 2 volume4
@@ -126,7 +109,6 @@ private theorem tendsto_toLp_of_sq_error {a : ℕ → E4 → ℝ} {b : E4 → �
   by_contra! h
   exact (not_lt_of_ge (pow_le_pow_left₀ hε.le h 2)) hn
 
-run_cmd recordBoundary "ACTUAL_MIXED_SYMMETRY_AND_L2_REPRESENTATIVE_BRIDGE_END"
 
 private abbrev normEnergy (z : Fin 4 → Fin 4 → L2Real) : ℝ :=
   ∑ i : Fin 4, ∑ j : Fin 4, ‖z i j‖ ^ 2
@@ -187,7 +169,6 @@ private theorem energy_limit (z : ℕ → Fin 4 → Fin 4 → L2Real) (w : Fin 4
     (hTrace.norm.pow 2).add (tendsto_const_nhds.mul hCurl)
   exact tendsto_nhds_unique hNorm (hRight.congr fun n => (hEq n).symm)
 
-run_cmd recordBoundary "TRUE_COMPACT_DIV_CURL_ENERGY_AND_STRONG_LIMIT_END"
 
 private abbrev cutoff : ContDiffBump (0 : E4) := ⟨1, 2, by norm_num, by norm_num⟩
 
@@ -271,7 +252,5 @@ theorem original_newton_hessian_exact_l2_energy :
       (Finset.mem_univ i)
   exact hRow.trans hRows
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_NEWTON_HESSIAN_ENERGY_AND_COMPONENT_BOUNDS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonHessianL2Energy

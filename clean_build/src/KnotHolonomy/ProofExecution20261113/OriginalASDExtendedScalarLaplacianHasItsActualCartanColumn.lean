@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarLaplacian
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1027:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dd5c73053e3a_B1027_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
@@ -135,7 +123,6 @@ private theorem native_delta_add_smul_at
   simp_rw [hJet]
   simp only [Finset.sum_add_distrib, ← Finset.smul_sum, neg_add, smul_neg]
 
-run_cmd recordBoundary "LITERAL_NATIVE_DELTA_LINEARITY_DECL_DONE"
 
 theorem same_original_Cartan_cutoff_extends_the_actual_scalar_laplacian :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -321,12 +308,10 @@ theorem same_original_Cartan_cutoff_extends_the_actual_scalar_laplacian :
   refine ⟨χR,hχ,hSupp,hχBound,hχOff,hχPlateau,hχTime,?_⟩
   intro cR readD
   obtain ⟨hcR,hInf₀,hInf₁,_,_,hRef⟩ := hCartan ζ hζ hPar hUnit
-  run_tac liftM (recordBoundary "SAME_B1017_CARTAN_AND_REFERENCE_COLUMN")
   have hPert :=
     OriginalASDScalarPerturbationActsOnTheCartanColumn.same_original_relative_scalar_laplacian_maps_bounded_reference_jets_into_the_weighted_target
       S hGeom hFlat hW hFrames hLift region hOpen hRegion A aRef aH hAReal hAWeighted
       Aactual hAc DA model cR hcR hInf₀ hInf₁
-  run_tac liftM (recordBoundary "SAME_B1014_PERTURBATION_COLUMN")
   let rank := ASDDomains.coefficientDimension
   let V := CovariantSobolev.JetValue (n := 4) (r := rank) 0 0
   let coef (w : P → ℝ) (T : Tensor 0) : P → V := CovariantWeakSobolev.weightedTensor Adj g b w T
@@ -381,7 +366,6 @@ theorem same_original_Cartan_cutoff_extends_the_actual_scalar_laplacian :
   obtain ⟨u₀,_,_,_,hu₀,_,_,_⟩ :=
     OriginalASDSmoothScalarL2BelongsToItsLiteralOrderZeroTarget.the_same_smooth_scalar_with_L2_coefficients_lies_in_the_actual_zero_jet_closure
       S column hColumn hL₂
-  run_tac liftM (recordBoundary "EXACT_NORMALIZED_COLUMN_IN_SAME_B1001_TARGET")
   let y₀ := encY.symm u₀
   have hY₀ : ∀ᵐ q ∂μ, readY y₀ q 0 = nativeColumn q 0 := by
     have hy := hPhysY y₀
@@ -401,7 +385,6 @@ theorem same_original_Cartan_cutoff_extends_the_actual_scalar_laplacian :
     have h := congrArg (fun v : V => v (0,j)) hyq
     change 1 * R (readY y₀ q 0) j = φ q * ((φ q)⁻¹ * R (nativeColumn q 0) j) at h
     rwa [one_mul, ← mul_assoc,mul_inv_cancel₀ (hNe q),one_mul] at h
-  run_tac liftM (recordBoundary "ACTUAL_PHYSICAL_CARTAN_TARGET_READ")
   have hYZero : readY (0 : Y) = 0 := by
     have h : readY (0 : Y) = readY 0 + readY 0 := by
       simpa only [smul_zero,add_zero,one_smul] using hLinearY (0 : Y) 0 1
@@ -430,7 +413,6 @@ theorem same_original_Cartan_cutoff_extends_the_actual_scalar_laplacian :
     OriginalASDWeightedScalarLaplacianIsItsActualBoundedLowOperator.same_original_DA_is_the_actual_low_weighted_scalar_operator
       S hGeom hFlat hW hFrames hLift region hOpen hRegion A aRef aH hAReal hAWeighted
       Aactual hAc DA model X Y encX encY readX readY hPhysX hPhysY hLinearX hLinearY
-  run_tac liftM (recordBoundary "SAME_B1006_LOW_OPERATOR_AND_CARTAN_COLUMN")
   let L : D →L[ℝ] Y := L₀.comp (WithLp.fstL 2 ℝ X ℝ) + gR.comp (WithLp.sndL 2 ℝ X ℝ)
   have hL (x : D) : L x = L₀ (WithLp.ofLp x).1 + gR (WithLp.ofLp x).2 := rfl
   refine ⟨L₀,Lref,Pert,gR,L,hcR,hNative,hDecomp,hValues,hL,hColValue,?_⟩
@@ -453,7 +435,5 @@ theorem same_original_Cartan_cutoff_extends_the_actual_scalar_laplacian :
   rw [hq.2.2, hqR, hDeltaSmul a q]
   exact (native_delta_add_smul_at E J g Ac DA (readX u) cR a hIn hcR q).symm
 
-run_cmd recordBoundary "ACTUAL_EXTENDED_SCALAR_GRAPH_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarLaplacianHasItsActualCartanColumn

@@ -31,12 +31,6 @@ set_option linter.unusedVariables false
 set_option linter.style.haveILetI false
 set_option linter.unusedTactic false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"AGY51_BOUNDARY {stage}"
-  out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem product_value_from_time_slices {A B : Type*}
     [MeasurableSpace B] [NormedAddCommGroup A] [MeasurableSpace A] [BorelSpace A]
@@ -327,7 +321,6 @@ theorem the_actual_original_regular_and_axis_end_patches_supply_every_native_com
         fun z => FullReg j f (z.1,z.2.val) := hLocalReg j f
     rw [hCylSame, hFullSame j f] at hOnCyl
     exact hOnCyl.trans (hLocal j f).symm
-  run_tac liftM (recordBoundary "SAME_CYLINDER_AND_TWO_FOURIER_COLORS")
   refine
     OriginalASDNativeAxisAndOrdinaryPatchReturnsGlueEveryEndStrip.the_original_axis_patches_and_same_ordinary_returns_supply_the_actual_native_strips
       S hAdj hTan hGeom hReg hFlat region readTime hOpen hRegion hTime cyl hPoint hCylTime hVol
@@ -346,6 +339,5 @@ theorem the_actual_original_regular_and_axis_end_patches_supply_every_native_com
   intro j f
   simpa only [hLocalSame] using hReturn j f
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualRegularAndAxisPatchesGiveTheNativeEndStrips

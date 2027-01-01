@@ -28,18 +28,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeSmoothProjectedColumnGraph
 universe u
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B676:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6ae4b792450d_B676_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B676" then
-    IO.FS.withFile "B676_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem ambient_postcompose
     {U W : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
@@ -90,7 +78,6 @@ private theorem compose_graph_readouts
   have hyz : (y,z) ∈ D.graph := by simpa only [hMid] using hy'z
   exact ⟨x,y,z,ha,hb,hc,hxy,hyz,(hSquare x z).2 ⟨y,hxy,hyz⟩⟩
 
-run_cmd recordBoundary "EXACT_XI_PACKING_AND_SAME_J_GRAPH_COMPOSITION"
 
 
 private def originalColumnSquareClaim : Prop :=
@@ -223,7 +210,6 @@ theorem original_smooth_projected_columns_are_in_the_same_native_dirac_square_wi
   letI : InnerProductSpace ℂ SM := iSM
   intro n C Famb H IP IM JP JM Xi J P hJP hJM hP hIPSm hIMSm hJPSm hJMSm hJ
     TP TM D D₂ hD hD₂ hPlusGraph hMinusGraph readP readM Dnat
-  run_tac do liftM (recordBoundary "ACTUAL_NATIVE_BUNDLE_HILBERT_AND_GRAPH_BINDERS")
   have real_action_continuous (V : Type u) [NormedAddCommGroup V] [NormedSpace ℝ V] :
       ContinuousSMul ℝ V := inferInstance
   letI : ∀ q : S4, ContinuousSMul ℝ (VP q) :=
@@ -263,7 +249,6 @@ theorem original_smooth_projected_columns_are_in_the_same_native_dirac_square_wi
     change P p (Xi (WithLp.toLp 2 (IP p y, IM p z))) =
       Xi (WithLp.toLp 2 (IP p y, IM p z))
     rw [hP p (IP p y) (IM p z), hJP p y, hJM p z]
-  run_tac do liftM (recordBoundary "ACTUAL_TWISTED_DIRAC_SMOOTH_AND_PROJECTED_READS")
   let column (f : S4 → Famb) (hf : ContMDiff (𝓡 4) 𝓘(ℝ, Famb) ∞ f) :
       ContinuousMap S4 Famb := ⟨f,hf.continuous⟩
   let intoL2 : ContinuousMap S4 Famb →L[ℂ] Lp Famb 2 μ := ContinuousMap.toLp 2 μ ℂ
@@ -298,7 +283,6 @@ theorem original_smooth_projected_columns_are_in_the_same_native_dirac_square_wi
     have hy : intoL2 (column (Dnat f) (hNativeSm f hf)) = J y :=
       same_continuous_L2_readout μ (column (Dnat f) (hNativeSm f hf)) (J y) hReadY
     exact ⟨x,y,hxy,hx,hy⟩
-  run_tac do liftM (recordBoundary "SAME_B561_CHIRAL_GRAPHS_WITH_B580_POINTWISE_J")
   intro f hf hfP
   have h₁ := hNativeSm f hf
   have h₂ := hNativeSm (Dnat f) h₁
@@ -310,7 +294,5 @@ theorem original_smooth_projected_columns_are_in_the_same_native_dirac_square_wi
   exact ⟨x,y,z,column f hf,column (Dnat f) h₁,column (Dnat (Dnat f)) h₂,
     (fun _ => ⟨rfl,rfl,rfl⟩),hX,hY,hZ,hXY,hYZ,hXZ⟩
 
-run_cmd recordBoundary "SAME_NATIVE_DIRAC_TWICE_AND_L2_SQUARE_READS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSmoothProjectedColumnGraphSquare

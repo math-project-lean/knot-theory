@@ -7,7 +7,7 @@ open KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Developme
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -19,18 +19,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1248:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d2e23215d14f_B1248_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -112,7 +100,6 @@ private def literalOriginalJudgment : Prop :=
           read (q y) (φ (q y) • Δ (fun p : P => (φ p)⁻¹ • T p) (q y) 0) =
             spatial - temporal + (2 * κ e) • deriv coeff tm.val - (κ e)^2 • sl y
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem exponential_product_second
     {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -155,7 +142,6 @@ private theorem subtract_weighted_time_term {A : Type*} [AddCommGroup A] [Module
   rw [smul_sub, smul_smul, hCancel, one_smul, hD]
   first | module
 
-run_cmd recordBoundary "EXACT_SCALAR_EXPONENTIAL_GERM_SECOND_DERIVATIVE"
 
 
 private theorem smoothTensor_scale
@@ -229,13 +215,11 @@ theorem the_same_original_physical_product_has_the_reciprocal_weighted_scalar_sp
   let T' : ASDAdjoint.CovariantTensor E 0 := fun p => (φ p)⁻¹ • T p
   have hT' : CovariantSobolev.SmoothTensor ad T' :=
     smoothTensor_scale (fun p : P => (φ p)⁻¹) hInvSmooth T hT
-  run_tac liftM (recordBoundary "SAME_ACTUAL_POSITIVE_WEIGHT_AND_RECIPROCAL_TENSOR")
   have hB1041 :=
     OriginalASDEndScalarLaplacianHasItsActualProductSplit.same_original_reference_scalar_laplacian_splits_on_its_literal_product_colors
       S hGeom hOriginalWeight e U hU hRegion hν z₀ tm ht
   obtain ⟨hp,sl,hValue,hSplit⟩ := hB1041 T hT
   obtain ⟨hp',sl',hValue',hSplit'⟩ := hB1041 T' hT'
-  run_tac liftM (recordBoundary "TWO_APPLICATIONS_OF_THE_SAME_NATIVE_PRODUCT_SPLIT")
   refine ⟨hp,sl,?_⟩
   intro read q
   refine ⟨hValue,?_⟩
@@ -265,7 +249,6 @@ theorem the_same_original_physical_product_has_the_reciprocal_weighted_scalar_sp
   have hDiv : div (d sl') = r • div (d sl) := by
     have hD : d sl' = r • d sl := by rw [hSl, map_smul]
     rw [hD, map_smul]
-  run_tac liftM (recordBoundary "SAME_BOUNDARY_COVARIANT_LAPLACIAN_WITH_CONSTANT_TIME_SCALE")
   intro y timeCurve coeff spatial temporal
   obtain ⟨hSmooth,hCenter,hUnweighted,hForward⟩ := hSplit y
   refine ⟨hSmooth,hCenter,hUnweighted,hForward,?_⟩
@@ -306,7 +289,6 @@ theorem the_same_original_physical_product_has_the_reciprocal_weighted_scalar_sp
   have hDD := exponential_product_second (κ e) tm.val coeff coeff' hSmooth hGerm
   have hCenterValue : coeff tm.val = sl y := hCenter
   rw [← hPhi y, hCenterValue] at hDD
-  run_tac liftM (recordBoundary "EXACT_SAME_NATIVE_TIME_GERM_AND_SECOND_DERIVATIVE")
   have hUnweighted' := (hSplit' y).2.2.1
   change read (q y) (Δ T' (q y) 0) = -(div (d sl') y) - deriv (deriv coeff') tm.val at hUnweighted'
   have hScaledSpatial : -(div (d sl') y) = r • spatial := by
@@ -326,7 +308,6 @@ theorem the_same_original_physical_product_has_the_reciprocal_weighted_scalar_sp
       (deriv (deriv coeff') tm.val) (deriv coeff tm.val) (sl y) hCancel hDD
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_physical_product_has_the_reciprocal_weighted_scalar_split
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndLaplacianHasItsActualReciprocalWeightedSplit

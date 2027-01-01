@@ -6,7 +6,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -16,24 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndWeightConjugatesItsN
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1022:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a6ef91b65afb_B1022_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1022" then
-    IO.FS.withFile "B1022_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open OriginalASDEndTimeProfileHasItsExactProductHessian
 
@@ -74,7 +56,6 @@ private theorem physicalMetricFrameExpansion
       rw [map_smul, hBasis, hCoeff]
     _ = t := by rw [B.sum_repr', ht]
 
-run_cmd recordBoundary "EXACT_EXPONENTIAL_SECOND_DERIVATIVE_AND_NATIVE_METRIC_FRAME_EXPANSION"
 
 private abbrev EndCoordinates := Model 3 × ℝ
 
@@ -208,7 +189,6 @@ theorem same_two_ends_have_their_exact_literal_signed_weight_shift :
       exact hTail p hp htp
     have h := original_native_scalar_end_exponential_differential G φ hφ e (-(κ e)) hp z ht hz v
     simpa only [neg_neg] using h
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_END_WEIGHT_PROFILE_NATIVE_DERIVATIVE_AND_NEGATIVE_TRACE")
   obtain ⟨L, hL⟩ := original_actual_endVector_is_continuous_linear_equivalence G e z hz
   have hPair (v : TangentSpace Completion.ambientEndModel z) :
       g.tensor q (ASDGeometry.endVector G e z hz v) t = v.2 :=
@@ -251,7 +231,6 @@ theorem same_two_ends_have_their_exact_literal_signed_weight_shift :
         simp only [map_sum, Finset.smul_sum, map_smul]
       _ = (κ e) • DT t := by rw [physicalMetricFrameExpansion g q t]
       _ = (κ e) • d T := congrArg (fun x : ASDAdjoint.Fiber E q => (κ e) • x) (hJet t).symm
-  run_tac liftM (recordBoundary "ORIGINAL_UNIT_TIME_DUAL_AND_ACTUAL_METRIC_FRAME_MIXED_TRACE")
   refine ⟨?_, ?_⟩
   · have hFirst := actual_scalar_first_jet_weight_leibniz E J g Aref Dref φ hφ T hT q ![t]
     change d (fun p : P => φ p • T p) = φ q • d T + mvfderiv (𝓡 4) φ q t • T q 0 at hFirst
@@ -268,6 +247,5 @@ theorem same_two_ends_have_their_exact_literal_signed_weight_shift :
     rw [hCross, hNormalizedLaplacian] at hDelta
     simpa only [smul_smul, neg_mul, neg_smul, sub_eq_add_neg] using hDelta
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndWeightConjugatesItsNativeScalarLaplacianExactly

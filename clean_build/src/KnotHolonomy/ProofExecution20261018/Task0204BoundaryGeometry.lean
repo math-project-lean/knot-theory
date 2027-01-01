@@ -24,12 +24,6 @@ open KnotHolonomy.Handoff20261011
 open KnotHolonomy.Handoff20261011.TargetActualMeridian
 open KnotHolonomy.Handoff20261011.TargetConvention
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_geometry_tail"
-  IO.FS.writeFile "_tmp_boundary_geometry_tail/stage_00.txt" "ELAB_STAGE_TAIL_00_IMPORTS_AND_OPTIONS\n"
-  IO.println "ELAB_STAGE_TAIL_00_IMPORTS_AND_OPTIONS"
-  (← IO.getStdout).flush
-
 open KnotHolonomy.Handoff20261011.TargetCanonicalMeridian
 open KnotHolonomy.Handoff20261011.TargetCanonicalMeridian.Annular
 open KnotHolonomy.Family.KnotExteriorPeripheralLoops
@@ -109,12 +103,6 @@ private theorem actual_tube_coordinate_mem (m : ℕ) (hm : 2 ≤ m)
       (actualTransverseInterpolation_ne_zero m hm)
       (actualTransverseInterpolation_norm_le m hm) z
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_geometry_tail"
-  IO.FS.writeFile "_tmp_boundary_geometry_tail/stage_03A.txt" "ELAB_STAGE_03A_ACTUAL_TUBE_COORDINATE_RANGE\n"
-  IO.println "ELAB_STAGE_03A_ACTUAL_TUBE_COORDINATE_RANGE"
-  (← IO.getStdout).flush
-
 private theorem actual_native_linear_mem (m : ℕ) (hm : 2 ≤ m)
     (p : unitInterval × Circle) :
     (actualNativeSmallToLinearHomotopy m hm p : KnotType.S3) ∈
@@ -126,12 +114,6 @@ private theorem actual_native_linear_mem (m : ℕ) (hm : 2 ≤ m)
       (actualTubeCoordinateHomotopy m hm) p
   rw [hvalue]
   exact actual_tube_coordinate_mem m hm p
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_geometry_tail"
-  IO.FS.writeFile "_tmp_boundary_geometry_tail/stage_03B.txt" "ELAB_STAGE_03B_ACTUAL_NATIVE_LINEAR_RANGE\n"
-  IO.println "ELAB_STAGE_03B_ACTUAL_NATIVE_LINEAR_RANGE"
-  (← IO.getStdout).flush
 
 /-- The original scaled-linear value formula gives the closed-tube range directly. -/
 private theorem positive_linear_mem
@@ -167,12 +149,6 @@ private theorem actual_positive_linear_mem (m : ℕ) (hm : 2 ≤ m)
     (actualTransverseDerivative_det2_pos m hm) (actualComparisonRadius m hm)
     (actualComparisonRadius_pos m hm) (actualComparisonRadius_le_linear_bound m hm) p
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_geometry_tail"
-  IO.FS.writeFile "_tmp_boundary_geometry_tail/stage_03C.txt" "ELAB_STAGE_03C_ACTUAL_POSITIVE_LINEAR_RANGE\n"
-  IO.println "ELAB_STAGE_03C_ACTUAL_POSITIVE_LINEAR_RANGE"
-  (← IO.getStdout).flush
-
 /-- Every point of the fixed local joining path is in the endpoint's same closed tube. -/
 theorem actual_local_joining_mem (m : ℕ) (hm : 2 ≤ m) (t : unitInterval) :
     (actualLocalCanonicalJoiningPath m hm t : KnotType.S3) ∈
@@ -194,12 +170,6 @@ theorem actual_local_joining_mem (m : ℕ) (hm : 2 ≤ m) (t : unitInterval) :
           (canonicalTubeRadiusPoint (sourceEndpointRepresentative m)) z.1)
         (Circle.path (actualLinearPhase m hm) 1 z.1 * z.2)
 
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_geometry_tail"
-  IO.FS.writeFile "_tmp_boundary_geometry_tail/stage_03.txt" "ELAB_STAGE_03_POLAR_CLOCK_AND_FIXED_LOCAL_RANGE\n"
-  IO.println "ELAB_STAGE_03_POLAR_CLOCK_AND_FIXED_LOCAL_RANGE"
-  (← IO.getStdout).flush
 
 #check actual_radialPath_comp
 #check actual_local_joining_mem

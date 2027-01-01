@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
@@ -24,23 +22,6 @@ open scoped Topology Manifold ContDiff ENNReal MeasureTheory BigOperators
 private abbrev Sphere4 := S4StereographicMetric.S4
 private abbrev Ambient5 := S4StereographicMetric.E5
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B235:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f399c0a9f53b_B235_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B235" then
-    IO.FS.withFile "B235_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def smoothReal : Subalgebra ℝ C(Sphere4, ℝ) where
   carrier := {f | ContMDiff (𝓡 4) 𝓘(ℝ, ℝ) ∞ (f : Sphere4 → ℝ)}
@@ -76,7 +57,6 @@ private theorem smoothReal_dense : Dense (smoothReal : Set C(Sphere4, ℝ)) := b
   exact ContinuousMap.continuousMap_mem_subalgebra_closure_of_separatesPoints
     smoothReal hSeparate f
 
-run_cmd recordBoundary "REAL_STONE_WEIERSTRASS_END"
 
 private def smoothVector (F : Type) [NormedAddCommGroup F] [NormedSpace ℝ F] :
     Submodule ℝ C(Sphere4, F) where
@@ -119,7 +99,6 @@ private theorem smoothVector_dense (F : Type) [NormedAddCommGroup F] [NormedSpac
   rw [← hReconstruct]
   exact (smoothVector F).topologicalClosure.sum_mem (fun i _ => hLift (b i) (g i))
 
-run_cmd recordBoundary "FINITE_COORDINATE_UNIFORM_DENSITY_END"
 
 theorem smooth_coordinate_dense_actual_roundL2 :
     letI : IsFiniteMeasure S4RoundVolume.roundVolume :=
@@ -154,7 +133,5 @@ theorem smooth_coordinate_dense_actual_roundL2 :
   rintro _ ⟨f, hf, rfl⟩
   exact ⟨f, hf, rfl⟩
 
-run_cmd recordBoundary "ACTUAL_ROUND_L2_DENSITY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SmoothCoordinateL2Density

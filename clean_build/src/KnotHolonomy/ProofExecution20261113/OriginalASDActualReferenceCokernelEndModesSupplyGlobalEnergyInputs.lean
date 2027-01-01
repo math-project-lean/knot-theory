@@ -4,7 +4,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceColorAndNativeSpe
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndColorPreservesActualCartanFluxAndSpeed
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCartanPairingControlsItsActualIncomingFlux
 import KnotHolonomy.ProofExecution20261113.OriginalASDIncomingFluxZeroGivesActualCartanCorrectedTemporalDecay
-import KnotHolonomy.ProofExecution20261113.OriginalASDConstantRemovedFourierTailReadsItsPhysicalNativeTemporalL2
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanCorrectedEndTailsGiveGlobalNativeEnergyInputs
 
 noncomputable section
@@ -23,18 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualReferenceCokernel
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1397:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_95a00c654e4e_B1397_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 
@@ -260,7 +247,6 @@ theorem the_same_reference_harmonic_field_and_zero_cartan_pairing_supply_the_act
   obtain ⟨tC,aC,kC,tailC,dTailC,_htC,hSmallC,hZeroC,_hAffineC,hTailC,_hCoeffC,_hdCoeffC,
     hDerivC,_hBoundC,_hDBoundC,hMemTailC,hMemDTailC⟩ := hTails true
   obtain ⟨haC,hkC⟩ := hZeroC rfl
-  run_tac liftM (recordBoundary "SAME_NATIVE_CHARTS_AND_BOTH_PHYSICAL_FOURIER_TAILS")
 
   let pos (t : Time) : Completion.PositiveTime :=
     ⟨t.val, lt_trans (by norm_num : (0 : ℝ) < 1) t.property⟩
@@ -326,7 +312,6 @@ theorem the_same_reference_harmonic_field_and_zero_cartan_pairing_supply_the_act
     ⟨0, (hFlux 0).2.trans hPairZero⟩
   have hSlopeExact (t : ℝ) (_ht : t ∈ I) :
       slope t = ∫ y : B false, inner ℝ (dF false (y,t)) color ∂(μb false) := rfl
-  run_tac liftM (recordBoundary "SAME_ZERO_CARTAN_PAIRING_IS_THE_EXACT_NATIVE_INCOMING_FLUX")
 
   obtain ⟨haIm,hk,hCartan,_hTailReadR,hL2R,hDL2R⟩ :=
     the_same_incoming_zero_flux_kills_the_affine_mode_and_leaves_actual_cartan_corrected_temporal_decay
@@ -338,7 +323,6 @@ theorem the_same_reference_harmonic_field_and_zero_cartan_pairing_supply_the_act
   let c : ℝ := a.re / ‖fR‖
   have hModeConstant : ∀ᵐ t : ℝ ∂mt, b.repr (phys false t) 0 = a := by
     simpa only [hk,zero_mul,add_zero] using hAffineR rfl
-  run_tac liftM (recordBoundary "ACTUAL_INCOMING_MODE_HAS_ITS_EXACT_REAL_CARTAN_COEFFICIENT")
 
   let I₃ := Ioi (3 : ℝ)
   let mt₃ := dt.restrict I₃
@@ -407,7 +391,6 @@ theorem the_same_reference_harmonic_field_and_zero_cartan_pairing_supply_the_act
     · exact ⟨hL2R,hDL2R⟩
     · change MemLp (fun z : B true × ℝ => F true z - (0 : ℝ) • color) 2 (m₃ true) ∧ _
       simpa only [zero_smul,sub_zero] using And.intro hL2CActual hDL2C
-  run_tac liftM (recordBoundary "BOTH_SAME_NATIVE_TAILS_HAVE_CORRECTED_PHYSICAL_TEMPORAL_L2")
 
   obtain ⟨hCorrected,hζBound,hGlobalV,speed,hSpeedPos,hGlobalSpeed,hNativeSpeed,hSpeedOff⟩ :=
     the_actual_two_end_tails_and_compact_middle_supply_the_global_corrected_scalar_and_native_time_speed
@@ -417,6 +400,5 @@ theorem the_same_reference_harmonic_field_and_zero_cartan_pairing_supply_the_act
   exact ⟨c,speed,hCorrected,hζBound,hGlobalV,hSpeedPos,hGlobalSpeed,hNativeSpeed,hSpeedOff,
     cylRead,u false,a,hCyl,hCylTime,hMap,hPhysicalRead false,hModeConstant,haIm,rfl,hCartan⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualReferenceCokernelEndModesSupplyGlobalEnergyInputs

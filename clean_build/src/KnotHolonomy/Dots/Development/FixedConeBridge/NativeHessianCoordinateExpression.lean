@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeHessianFirstOrderExpansion
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeOneFormPairing
 
 /-! Full first-order expression of the original native Hessian in the actual
 physical frame and in the genuine single complement coordinate chart. All

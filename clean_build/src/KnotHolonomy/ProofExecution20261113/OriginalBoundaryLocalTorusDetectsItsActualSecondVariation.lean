@@ -1,8 +1,6 @@
 import KnotHolonomy.FullContracts20261013.FloerPerturbations
 import KnotHolonomy.Dots.Development.FlatCorrespondence.DiagonalExponentialCalculus
-import KnotHolonomy.Family.SU2NormalForm
 import KnotHolonomy.Dots.Development.SphereIntegration.ComplementChart
-import KnotHolonomy.Dots.Development.ReferenceConnection.Pullback
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 

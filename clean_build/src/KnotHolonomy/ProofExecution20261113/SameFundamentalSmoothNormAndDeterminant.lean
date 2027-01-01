@@ -17,23 +17,6 @@ open scoped Topology ContDiff Manifold InnerProductSpace
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B542:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_893385c8654c_B542_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B542" then
-    IO.FS.withFile "B542_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem determinant_polynomial_smooth :
     ContDiff ℝ ∞ (fun p : EuclideanSpace ℂ (Fin 2) × EuclideanSpace ℂ (Fin 2) =>
@@ -43,7 +26,6 @@ private theorem determinant_polynomial_smooth :
   exact (((coord 0).comp contDiff_fst).mul ((coord 1).comp contDiff_snd)).sub
     (((coord 1).comp contDiff_fst).mul ((coord 0).comp contDiff_snd))
 
-run_cmd recordBoundary "MODEL_DETERMINANT_POLYNOMIAL"
 
 
 theorem same_smooth_bundle_norm_square_and_normalized_determinant_are_smooth :
@@ -116,7 +98,5 @@ let F := EuclideanSpace ℂ (Fin 2);
       Δ ![Z.coordChange (Z.indexAt y) i y (σ y), Z.coordChange (Z.indexAt y) i y (τ y)]
     exact (hDetChart i y hy (σ y) (τ y)).symm
 
-run_cmd recordBoundary "SAME_NORM_AND_DETERMINANT_CHART_GERMS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameFundamentalSmoothNormAndDeterminant

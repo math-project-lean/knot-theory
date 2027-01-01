@@ -21,23 +21,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B407:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6b1241427973_B407_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B407" then
-    IO.FS.withFile "B407_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev EVolume : Measure E4 := volume
@@ -94,7 +77,6 @@ private theorem graph_norm_from_perturbation {U V : Type}
       add_le_add_right (mul_le_mul_of_nonneg_right hK (norm_nonneg v)) _
   linarith only [hCut]
 
-run_cmd recordBoundary "ACTUAL_GRAPH_INJECTIVITY_TRANSPORT_AND_HALF_BOUND_END"
 
 set_option linter.unusedVariables false in
 theorem original_weak_coulomb_p3_uniform_graph_bound :
@@ -158,9 +140,6 @@ theorem original_weak_coulomb_p3_uniform_graph_bound :
     exact flat_injective_of_real A 3 p₃' 12 r₁₂' 12 e
       (FourCoordinateWeakSobolevCoulombInjectivity.original_weak_sobolev_coulomb_green_and_injective
         3 p₃' 12 r₁₂' (by norm_num)).2
-  run_tac do
-    let _ ← recordBoundary "ACTUAL_COLOR_RIGHT_INVERSE_AND_INJECTIVITY_READY"
-    pure ()
   let C : ℝ := ‖T₃‖ + 1
   have hC : 0 < C := add_pos_of_nonneg_of_pos (norm_nonneg T₃) zero_lt_one
   have hTC : ‖T₃‖ ≤ C := le_add_of_nonneg_right zero_le_one
@@ -169,9 +148,6 @@ theorem original_weak_coulomb_p3_uniform_graph_bound :
   obtain ⟨P, hPBound, hP⟩ :=
     FourCoordinateWeakCoulombPerturbationNamespaced.original_finite_color_weak_coulomb_perturbation
       3 p₃' 12 r₁₂' m K hK E B M_E M_B hME hMB hNormE hNormB hSuppE hSuppB
-  run_tac do
-    let _ ← recordBoundary "ACTUAL_P3_METRIC_POTENTIAL_PERTURBATION_READY"
-    pure ()
   have hSum (c : Fin m) (a : Fin 4) :
       (fun x : E4 => (f + P v) c a x) =ᵐ[μ] (fun x : E4 => f c a x +
         (∑ d : Fin m, ∑ j : Fin 4, ∑ i : Fin 4,
@@ -185,9 +161,6 @@ theorem original_weak_coulomb_p3_uniform_graph_bound :
     calc
       (f + P v) c a x = f c a x + P v c a x := hAddAt
       _ = _ := by rw [hPAt, add_sub_assoc]
-  run_tac do
-    let _ ← recordBoundary "EXACT_SIGNED_LP_SUM_READOUT_READY"
-    pure ()
   have hv : v = T₃ (f + P v) := by
     funext c
     exact hInject (v c) (T₃ (f + P v) c) fun a =>
@@ -195,9 +168,7 @@ theorem original_weak_coulomb_p3_uniform_graph_bound :
   exact graph_norm_from_perturbation T₃ P C ((m : ℝ) * (16 * M_E + 4 * M_B))
     hTC hC.le hPBound hSmall f v hv
 
-run_cmd recordBoundary "SAME_ORIGINAL_P3_GRAPH_UNIFORM_ESTIMATE_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakCoulombQuantitativeP3
 

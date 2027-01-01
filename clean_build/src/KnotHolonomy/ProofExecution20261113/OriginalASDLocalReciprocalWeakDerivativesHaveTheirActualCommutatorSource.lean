@@ -8,7 +8,7 @@ open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContr
 open scoped ContDiff Manifold _root_.Topology BigOperators Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 480000
@@ -19,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLocalReciprocalWeakDeri
 
 universe v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1379:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_496a03804a74_B1379_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Coord := Model 4
 private abbrev axis (i : Fin 4) : Coord := EuclideanSpace.single i (1 : ℝ)
@@ -420,7 +408,6 @@ private theorem pair_operator {μ : Measure Coord} [IsFiniteMeasureOnCompacts μ
 
 end
 
-run_cmd recordBoundary "ACTUAL_COMPACT_TESTS_AND_LOCAL_HILBERT_PAIRING_RULES"
 
 set_option linter.style.haveILetI false in
 theorem the_same_local_weak_reciprocal_derivatives_have_the_exact_differentiated_coefficient_source :
@@ -492,7 +479,6 @@ theorem the_same_local_weak_reciprocal_derivatives_have_the_exact_differentiated
   have hAD (i : Fin 4) : LocalL2 μ (adjDiff i) := local_add (local_sub (hPS i) (hQS i)) (hz i)
   have hR (i : Fin 4) : LocalL2 μ (rhs i) := local_sub (hdg i) (hAD i)
   refine ⟨fun i K hK _ => hR i K hK,?_⟩
-  run_tac liftM (recordBoundary "EXACT_COMMUTATOR_FIELD_HAS_LOCAL_L2_ALL_SLOTS")
   intro i w hw
   have hw' : Test U w := hw
   let Q := operator (A i) (B i) (D i) w
@@ -526,7 +512,6 @@ theorem the_same_local_weak_reciprocal_derivatives_have_the_exact_differentiated
     rw [pair_operator hu hw' (ha' i) (hb' i) (hc' i),h₁,h₂,h₃,
       pair_add_left (local_sub (hPS i) (hQS i)) (hz i) hw',pair_sub_left (hPS i) (hQS i) hw']
     ring
-  run_tac liftM (recordBoundary "ACTUAL_TWO_PRINCIPAL_IBP_AND_ONE_ADJOINT_IBP")
   have hDiffP : coordinateDeriv i (P w) = fun x => P (coordinateDeriv i w) x + Q x :=
     derivative_of_operator hw'.1 ha hb hc i
   have hWeakP : pair μ (fun x => du i x) (P w) = -pair μ (fun x => u x) (coordinateDeriv i (P w)) :=
@@ -539,7 +524,5 @@ theorem the_same_local_weak_reciprocal_derivatives_have_the_exact_differentiated
   have hG : pair μ (fun x => dg i x) w = -pair μ (fun x => g x) (coordinateDeriv i w) := hDg i w hw
   linarith
 
-run_cmd recordBoundary "DIFFERENTIATED_SAME_WEAK_EQUATION_WITH_ACTUAL_SIGNED_SOURCE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLocalReciprocalWeakDerivativesHaveTheirActualCommutatorSource

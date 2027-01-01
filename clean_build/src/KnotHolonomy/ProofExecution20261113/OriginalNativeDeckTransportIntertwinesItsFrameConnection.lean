@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNativeDeckTransportIntertw
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B873:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B778_B784_B804_PARENTS"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev C2 := ASDSectors.SU2Model
@@ -110,7 +104,6 @@ private theorem transported_frame_values (E : ASDSectors.NativeSU2Bundle.{u} S4)
         simp only [map_sum,map_smul]
       _ = z := by rw [hs.2.2,LinearIsometryEquiv.apply_symm_apply]
 
-run_cmd recordBoundary "ORIGINAL_SMOOTH_SECTION_GERMS_AND_FIBRE_TRANSPORT"
 
 set_option linter.unusedVariables false in
 theorem the_original_native_deck_transport_intertwines_its_frame_connection :
@@ -273,6 +266,5 @@ let deriv := fun (D : S → K) (p : S) (v : Vec p) =>
   change Γ s (R p) w * D p + deriv D p v = D p * Γ s p v
   rw [hD p,hDder,hWeighted,sub_add_cancel,hΓ p hp.1 v]
 
-run_cmd recordBoundary "SAME_ORIGINAL_DECK_CONNECTION_LAW"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeDeckTransportIntertwinesItsFrameConnection

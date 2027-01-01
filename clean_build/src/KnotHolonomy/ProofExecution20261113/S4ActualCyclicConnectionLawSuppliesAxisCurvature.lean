@@ -14,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualCyclicConnectionLawSupplie
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B744:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_65d490c8ed7c_B744_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B744" then
-    IO.FS.withFile "B744_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def reflected (c : Bool) (v : E4) : E4 := if c then reflection v else v
 
@@ -198,7 +180,6 @@ private theorem coordinatesAlongLine {Y : Type*} [NormedAddCommGroup Y] [NormedS
     mvfderiv (𝓡 4) g (q z) (mfderiv 𝓘(ℝ, E4) (𝓡 4) q z w) at he
   rwa [mfderiv_eq_fderiv] at he
 
-run_cmd recordBoundary "TANGENT_GERM_AND_MATRIX_ACTION_CHAIN_RULES"
 
 private theorem chartColumn_smoothAt (E : ASDSectors.NativeSU2Bundle.{u} S4)
     (a p : S4) (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E a).baseSet)
@@ -281,7 +262,6 @@ private theorem rankTwoDetUnit :
       (EuclideanSpace.basisFun (Fin 2) ℂ 0) 1 * (EuclideanSpace.basisFun (Fin 2) ℂ 1) 0 = 1 := by
   simp [EuclideanSpace.basisFun_apply]
 
-run_cmd recordBoundary "ACTUAL_NATIVE_CHART_BUMP_AND_DETERMINANT_COLUMNS"
 
 set_option linter.unusedTactic false in
 theorem the_actual_cyclic_connection_gives_the_axis_curvature_in_the_same_frame :
@@ -384,7 +364,6 @@ let b := S4StereographicMetric.basis;
     simp [hc3, hc4, hd.1, hd.2]
   have hqAt (z : E4) (hz : z ∈ O) : MDifferentiableAt 𝓘(ℝ, E4) (𝓡 4) q z :=
     ((hq z hz).contMDiffAt (ho.mem_nhds hz)).mdifferentiableAt (by simp)
-  run_tac do liftM (recordBoundary "SAME_AXIS_SLICE_AND_NATIVE_MANIFOLD_DERIVATIVE")
   have hConnection : ∀ z ∈ O, z ∈ tangential → ∀ i : Fin 4, i < 2 →
       der i D z = D z * Γ i z - Γ i z * D z := by
     intro z hz ht i hi
@@ -478,7 +457,6 @@ let b := S4StereographicMetric.basis;
     change A τ pR vR = lift p (A σ p v) at hA
     rw [← hAτ, hA]
     exact (hLift z hz (A σ p v)).symm.trans (congrArg (Matrix.toEuclideanLin (D z)) hAσ)
-  run_tac do liftM (recordBoundary "COVARIANCE_GAMMA_FROM_ORIGINAL_A_AND_LIFT")
   have hTrace : ∀ z ∈ O, ∀ i : Fin 4, Matrix.trace (Γ i z) = 0 := by
     intro z hz i
     let p := q z
@@ -514,11 +492,9 @@ let b := S4StereographicMetric.basis;
       simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two]
       rfl
     exact htrace.trans h.symm
-  run_tac do liftM (recordBoundary "DETERMINANT_COMPATIBILITY_GIVES_TRACE_ZERO")
   refine ⟨hConnection, hTrace, ?_⟩
   exact S4ActualAxisGaugeCurvatureCommutesWithItsLift.the_same_axis_cartan_curvature_commutes_with_the_actual_cyclic_lift
     E A a c y N hN hAxis ν ell hell0 hellν lift O D ho hOrigin hChart hD hΓ hLift hConnection hTrace
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualCyclicConnectionLawSuppliesAxisCurvature

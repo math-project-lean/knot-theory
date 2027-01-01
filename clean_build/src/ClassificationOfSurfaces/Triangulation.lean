@@ -5,7 +5,6 @@ Authors: ClassificationOfSurfaces contributors
 -/
 import ClassificationOfSurfaces.Moise.ChartInduction
 import ClassificationOfSurfaces.Moise.DualConnectivity
-import ClassificationOfSurfaces.Moise.GeometricTriangulation
 import Mathlib.Data.List.OfFn
 import Mathlib.Data.List.Rotate
 

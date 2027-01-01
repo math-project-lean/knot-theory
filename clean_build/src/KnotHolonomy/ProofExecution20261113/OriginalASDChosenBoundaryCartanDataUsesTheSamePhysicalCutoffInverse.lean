@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedReferenceEndHasTheSamePhysicalFourierCutoffGraph
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndDataSuppliesTheSameNormalizedCartanSliceInputs
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientFoundation
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone Topology KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDChosenBoundaryCartanDat
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1140:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e47727ba7a25_B1140_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 set_option backward.isDefEq.respectTransparency false
@@ -86,7 +73,6 @@ private theorem same_fourier_normal_inverse
   · intro h
     exact (hWeak e x y).mpr ⟨R e y,h,DFunLike.congr_fun (hInv e).2 y⟩
 
-run_cmd recordBoundary "SAME_FOURIER_FACTORS_AND_OPERATOR_NORM"
 
 
 set_option linter.unusedTactic false in
@@ -370,7 +356,6 @@ theorem the_same_chosen_boundary_and_weight_give_the_literal_physical_cutoff_inv
   intro ν hνN ell hFrequency hν z₀ K Ku C
   obtain ⟨Ain,gamma,hGamma,hAinNormal,hAinFlat,hRaw⟩ := hSupply ν hνN ell hFrequency hν z₀
   refine ⟨Ain,gamma,hGamma,hAinNormal,hAinFlat,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1136_PRE_RAW_CONNECTION_AND_GAP")
   intro disk S hIn hOut hNormal hFlat hGeometry hWeight hδpos hδsmall G P
   let := G.ambientCharts
   let := G.ambientManifold
@@ -414,7 +399,6 @@ theorem the_same_chosen_boundary_and_weight_give_the_literal_physical_cutoff_inv
   obtain ⟨normalRead,B,R,hRead,hB,hInverse,hR,hWeak,Cbound,hCbound,hEnvelope,hRBound⟩ :=
     same_fourier_normal_inverse eb freq δ gamma hδpos hδsmall hWeakerBands
   refine ⟨normalRead,B,R,hRead,hB,hInverse,hR,hWeak,Cbound,hCbound,hEnvelope,hRBound,?_⟩
-  run_tac liftM (recordBoundary "SAME_CARTAN_BASIS_AND_LITERAL_WEIGHT_INVERSE")
   intro timeSet Time E Cyl Color timeVol cylVol dt dtTail hFrame hLift
     physVol Input g μ Tensor Sob Core ofCore Phys normalize delta phiDelta
     X Y xNorm xSpace yNorm yInner yComplete encX encY readX readY hPhysX hPhysY hLinearX hLinearY
@@ -424,7 +408,6 @@ theorem the_same_chosen_boundary_and_weight_give_the_literal_physical_cutoff_inv
       S hGeometry hFlat hWeight hFrame hLift region readTime hOpen hRegion hTime hMeasTime
       X Y encX encY readX readY hPhysX hPhysY hLinearX hLinearY V readScalar hImag eb freq
   refine ⟨N0,hCore,cyl,hCyl,hReadTime,hMeasure,U,zeroExtend,hComplex,hSlice,hZero,pair,hPair,?_⟩
-  run_tac liftM (recordBoundary "SAME_COMPLETED_N0_AND_PHYSICAL_CYLINDER")
   intro e κ Test asC rhs
   obtain ⟨W,hW,hClosed,hComplete,hTests,hLimit,hCutoff⟩ := hEnds e
   refine ⟨W,hW,hClosed,hComplete,hTests,hLimit,?_⟩
@@ -444,7 +427,5 @@ theorem the_same_chosen_boundary_and_weight_give_the_literal_physical_cutoff_inv
     ((R e).le_opNorm Yχ).trans (mul_le_mul_of_nonneg_right (hRBound e) (norm_nonneg _))
   exact ⟨Uχ,Yχ,hUχ,hYχ,hModalχ,hFourierχ,hReconstruct,hRight,hNorm⟩
 
-run_cmd recordBoundary "SAME_CUTOFF_RECONSTRUCTION_AND_BOUND"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDChosenBoundaryCartanDataUsesTheSamePhysicalCutoffInverse

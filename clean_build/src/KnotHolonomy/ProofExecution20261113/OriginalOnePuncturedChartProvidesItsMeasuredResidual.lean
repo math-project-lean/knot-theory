@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalHalfBallMorreyControlsLiftedTransitions
-import KnotHolonomy.Dots.Development.SphereIntegration.ArclengthSpatialCoordinates
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import KnotHolonomy.ProofExecution20261113.OriginalADeckInvariantGaugeDescendsWithTheSameError

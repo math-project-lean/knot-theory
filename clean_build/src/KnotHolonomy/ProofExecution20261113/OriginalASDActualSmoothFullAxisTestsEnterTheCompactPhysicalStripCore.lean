@@ -4,7 +4,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDRegularBodyBumpsHaveTheirA
 import KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeCutoffsHaveTheirActualPhysicalDerivatives
-import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSameParallelPhysicalDifferential
 import KnotHolonomy.ProofExecution20261113.OriginalASDSelectedJetFramesGiveTheActualDenseTargetInclusion
 
 noncomputable section
@@ -21,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTes
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1369:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_64d2385d3d0f_B1369_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem profile_smoothOn_cover {A V : Type*} [TopologicalSpace A]
     [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -171,7 +158,6 @@ private theorem cutoff_mul_is_smooth
   intro z hz
   exact ((trivializationAt ASDAdjoint.AdjointModel (ASDAdjoint.Fiber S.bundle) q).linear ℝ hz.2).2 _ _
 
-run_cmd recordBoundary "ACTUAL_AXIS_PLAQUE_GEOMETRY_AND_SCALAR_SMOOTHNESS_CHECKED"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -438,7 +424,6 @@ theorem the_same_full_axis_ambient_compact_scalar_is_an_actual_core_value :
       exact (memLp_two_iff_integrable_sq_norm hMeas.aestronglyMeasurable).mpr
         ((integrableOn_iff_integrable_of_support_subset hSupported).mp (hFinInt.mono_set hSub))
     exact ⟨⟨⟨T,hSmooth,hArg⟩,hOrb⟩,rfl⟩
-  run_tac liftM (recordBoundary "SAME_GLOBAL_MEMLP_FROM_FINITE_ACTUAL_AMBIENT_COVER")
   exact hCompactCore
 
 set_option linter.unusedVariables false in
@@ -672,7 +657,6 @@ theorem the_same_full_axis_smooth_scalar_has_its_native_h2_tests_on_every_physic
         ((contDiffOn_const (c := (1 : ℝ))).sub (hLift b' hb))
     · intro j x hx
       exact congrArg χA (C.deck_base j x hx)
-  run_tac liftM (recordBoundary "EXACT_TWO_TRANSITIONS_GIVE_CLOSED_PHYSICAL_STRIP_PLATEAU")
   refine ⟨A,B,χA,hA,hAa,hB,hχA,hχComp,hSupport,hOn,hLifts,?_⟩
   obtain ⟨_,hWeight,_,hWeightLift⟩ :=
     OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift.the_original_regular_weight_has_the_same_positive_full_axis_lift_and_signed_end_jets
@@ -736,7 +720,5 @@ theorem the_same_full_axis_smooth_scalar_has_its_native_h2_tests_on_every_physic
     change (χA q.val * S.weight q) • v q = S.weight q • v q
     rw [hq,hOn z hzOn,one_mul]
 
-run_cmd recordBoundary "EXACT_NATIVE_COMPACT_STRIP_CORE_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore

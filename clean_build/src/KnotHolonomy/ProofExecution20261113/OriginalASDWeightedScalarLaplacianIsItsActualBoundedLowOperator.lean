@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientHigherJetL4Products
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientScalarFirstOrder
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientNativeScalarSecondJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarLaplacianPerturbationInActualCFCJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDSmoothScalarL2BelongsToItsLiteralOrderZeroTarget
@@ -10,7 +9,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism
 open scoped _root_.Topology ContDiff Manifold MeasureTheory BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 8500000
 set_option debug.skipKernelTC false
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -18,24 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDWeightedScalarLaplacian
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1006:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7eca5bca5b66_B1006_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1006" then
-    IO.FS.withFile "B1006_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open OriginalASDScalarLaplacianPerturbationInActualCFCJets
 open OriginalASDSmoothScalarL2BelongsToItsLiteralOrderZeroTarget
@@ -118,7 +99,6 @@ private theorem weight_memLp
     rw [norm_smul]
     exact mul_le_mul_of_nonneg_right (hle q) (norm_nonneg _)
 
-run_cmd recordBoundary "ACTUAL_BOUNDED_FIRST_JET_SCALAR_PRODUCT_MAPS"
 
 set_option linter.style.haveILetI false in
 private theorem nativeOneFormJetProduct
@@ -183,7 +163,6 @@ private theorem nativeOneFormJetProduct
   rw [hv V hV,hv T hT,hTail,hXq,hYq] at hprod
   exact hprod
 
-run_cmd recordBoundary "ORIGINAL_NATIVE_ONEFORM_FIRST_JET_PRODUCT"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -348,7 +327,6 @@ theorem same_original_DA_is_the_actual_low_weighted_scalar_operator :
   obtain ⟨B, hB, hdφ, hdlog, hzeroth, hdφBound, hdlogBound, hzerothBound⟩ :=
     same_original_raw_supplies_actual_normalized_weight_coefficients S hS hW
       (fun q => (hFrames q).2.2.2) hLift region hOpen hRegion
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_WEIGHT_AND_BOUNDED_NORMALIZED_COEFFICIENTS")
   have hSmoothA : CovariantSobolev.SmoothTensor Adj aRef :=
     original_actual_adjoint_connection_difference_oneform_is_native_smooth E J model Aref Dref aRef DA
   let aNorm := normalize 1 aRef
@@ -427,7 +405,6 @@ theorem same_original_DA_is_the_actual_low_weighted_scalar_operator :
       weight_memLp φ hφ.continuous.measurable.aestronglyMeasurable hφBound aN1 hA1N
     exact (memLp_congr_ae (Eventually.of_forall hJetProduct)).mpr (hMain.add hMul)
   let a1Lp := hA1Bound.toLp a1
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_AREF_LINFTY_AND_PHYSICAL_FIRST_JET_L4")
   obtain ⟨Kmix, Kdiv, _, _, hPerturbation⟩ :=
     same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_value S
   obtain ⟨F, _, hF, _, _⟩ := original_carrier_full_jet_clm E J S.atlas g μ Aref Dref hS.volume
@@ -471,7 +448,6 @@ theorem same_original_DA_is_the_actual_low_weighted_scalar_operator :
   let pertM := Mix.comp Grad
   let pertQ := Mix.comp (QuadInner.comp Z0)
   let Npert := pertD + (2 : ℝ) • pertM + pertQ
-  run_tac liftM (recordBoundary "ACTUAL_BOUNDED_REFERENCE_AND_THREE_PERTURBATION_COMPONENT_MAPS")
   let qnorm (T : Tensor 0) := Jt 0 0 (normalize 0 T)
   let Difference (T : Tensor 0) : Tensor 0 := ΔA T - Δref T
   have hRefRead (x : X) (T : Tensor 0) (hT : CovariantSobolev.SmoothTensor Adj T)
@@ -565,10 +541,8 @@ theorem same_original_DA_is_the_actual_low_weighted_scalar_operator :
     exact he.symm.trans (congrArg (fun U₀ =>
       CovariantWeakSobolev.weightedTensor Adj g b (fun p => (φ p)⁻¹) (Difference U₀) q)
       (hRecover 0 T))
-  run_tac liftM (recordBoundary "EXACT_NORMALIZED_PHYSICAL_DELTA_VALUES_ON_ALL_SMOOTH_REALIZATIONS")
   let read0 (T : Tensor 0) : P → Jet r 0 0 :=
     CovariantWeakSobolev.weightedTensor Adj g b (fun _ : P => 1) T
-  run_tac liftM (recordBoundary "LITERAL_ORDER_ZERO_COEFFICIENT_READOUT_BOUND")
   have hScalarMult (d : P → ℝ) (T : Tensor 0) (q : P) :
       read0 (fun p => d p • T p) q = d q • read0 T q := by
     change CovariantWeakSobolev.weightedTensor Adj g b (fun _ : P => 1) (fun p => d p • T p) q =
@@ -597,7 +571,6 @@ theorem same_original_DA_is_the_actual_low_weighted_scalar_operator :
     have he := congrArg (fun x : Jet r 0 0 => x (0,j)) h
     change 1 * (R (T q 0)) j = 1 * (R (U q 0)) j at he
     simpa only [one_mul] using he
-  run_tac liftM (recordBoundary "UNSCALED_PHYSICAL_FIBER_READOUT_IDENTIFIES_VALUES")
   let InCore := ASDDomains.OrbifoldCore E J S.atlas g μ Aref Dref 0 2
   let core (c : InCore) := encX.symm (ASDDomains.ofCore E J S.atlas g μ Aref Dref 0 2 c)
   let corePhys (c : InCore) : Tensor 0 := fun q => φ q • c.val.val q
@@ -614,7 +587,6 @@ theorem same_original_DA_is_the_actual_low_weighted_scalar_operator :
       (ASDDomains.ofCore E J S.atlas g μ Aref Dref 0 2 c)) q) = Jt 0 0 c.val.val q at hq
     change read0 (fun p => φ p • c.val.val p) q = _
     rw [hScalarMult, hq, hJetRead0]
-  run_tac liftM (recordBoundary "PHYSICAL_SMOOTH_CORE_HAS_ACTUAL_SOURCE_REALIZATION")
   have hDense : DenseRange core := original_core_dense_in_carrier E J S.atlas g μ Aref Dref 0 2 X encX
   obtain ⟨Z, left, _, _, hZClosed, hZ, hLeft, _, _⟩ :=
     original_zero_order_carrier_has_coefficient_dual E J S.atlas g μ Aref Dref hS.volume
@@ -634,7 +606,6 @@ theorem same_original_DA_is_the_actual_low_weighted_scalar_operator :
     let args := fun j : Fin 0 => chartFrame q z (idx j)
     let Lin := (trivializationAt Adj AdjV q).continuousLinearEquivAt ℝ p hz.2
     exact map_sub Lin (ΔA T p args) (Δref T p args)
-  run_tac liftM (recordBoundary "ACTUAL_DENSE_INPUT_AND_CLOSED_ORDER_ZERO_TARGET")
   have hLiftMap (N : X →L[ℝ] Lp (Jet r 0 0) 2 μ) (D : Tensor 0 → Tensor 0)
       (hSmoothD : ∀ T, CovariantSobolev.SmoothTensor Adj T → CovariantSobolev.SmoothTensor Adj (D T))
       (hN : ∀ (x : X) (T : Tensor 0), CovariantSobolev.SmoothTensor Adj T →
@@ -673,7 +644,6 @@ theorem same_original_DA_is_the_actual_low_weighted_scalar_operator :
     rw [hy, he, hq, hUnscale]
   obtain ⟨Lref, hLref⟩ := hLiftMap Nref Δref hSmoothRef hRefRead
   obtain ⟨Pert, hPert⟩ := hLiftMap Npert Difference hSmoothPert hPertRead
-  run_tac liftM (recordBoundary "BOTH_ACTUAL_AMBIENT_MAPS_LIFTED_TO_THE_SAME_Y")
   refine ⟨Lref + Pert, Lref, Pert, rfl, ?_⟩
   intro x hx
   filter_upwards [hLref x hx, hPert x hx] with q hR hP
@@ -687,6 +657,5 @@ theorem same_original_DA_is_the_actual_low_weighted_scalar_operator :
   rw [hR, hP]
   abel
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightedScalarLaplacianIsItsActualBoundedLowOperator

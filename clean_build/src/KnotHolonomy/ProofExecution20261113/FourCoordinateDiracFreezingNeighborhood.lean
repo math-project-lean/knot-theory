@@ -16,23 +16,6 @@ set_option maxRecDepth 4096
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateDiracFreezingNeighborhood
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B306:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_233f8330b891_B306_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B306" then
-    IO.FS.withFile "B306_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 
@@ -70,7 +53,6 @@ private theorem exists_small_coefficient_ball (U : Set E4) (x₀ : E4)
     have h := hClosed hx
     exact ⟨h.2.1.le, h.2.2.le⟩
 
-run_cmd recordBoundary "ACTUAL_CLOSED_BALL_CONTAINMENT_AND_COEFFICIENT_BOUNDS_END"
 
 theorem exists_actual_small_coefficient_neighborhood_with_energy_estimate :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -99,7 +81,6 @@ theorem exists_actual_small_coefficient_neighborhood_with_energy_estimate :
     (fun x hx => (hLocal x (Metric.ball_subset_closedBall hx)).1)
     (fun x hx => (hLocal x (Metric.ball_subset_closedBall hx)).2)
 
-run_cmd recordBoundary "ACTUAL_B295_NEIGHBORHOOD_ENERGY_END"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateDiracFreezingNeighborhood
 

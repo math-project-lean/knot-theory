@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalReferenceRealPreferredLongitudePeriod
-import KnotHolonomy.ProofExecution20261113.OriginalTwoLongitudePeriodsGiveTheRealPhaseAndTheNativeActionTest
 
 noncomputable section
 set_option autoImplicit false

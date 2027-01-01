@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEndCylinderCoefficientsHaveTheirActualAmbientTimeRows
 import KnotHolonomy.ProofExecution20261113.OriginalEndPositiveTimeProfileHasItsActualCutoffExtension
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframeRegularity
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
 noncomputable section

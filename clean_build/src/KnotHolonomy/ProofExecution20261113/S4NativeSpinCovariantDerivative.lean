@@ -21,7 +21,6 @@ abbrev NativePlus := KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles.Nat
 abbrev NativeMinus := KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles.NativeMinus
 
 
-#eval IO.eprintln "B137_SOURCE_BEGIN"
 
 private def gammaLinearLocal : S4GrassmannConnection.E5 →ₗ[ℝ] S4GrassmannConnection.M where
   toFun := S4AmbientClifford.G
@@ -356,4 +355,3 @@ theorem native_spin_local_complex_constant :
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSpinCovariantDerivative
 
-#eval IO.eprintln "B137_SOURCE_EOF"

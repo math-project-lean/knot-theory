@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeInnerRadialL2
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollarReference
 
 /-! Actual native inner localization at a rational-compatible reference.
 The entire constructed graph output is retained. Subtracting this minimal

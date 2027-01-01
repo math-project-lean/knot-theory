@@ -22,23 +22,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.S4ExtendingCoordinateVectorTests
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B256:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4ff58bfea35a_B256_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B256" then
-    IO.FS.withFile "B256_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def roundChart (c : Bool) : OpenPartialHomeomorph S4 E4 :=
   if c then RoundS4CyclicGeometry.chartInfinityOPH else RoundS4CyclicGeometry.chartZeroOPH
@@ -77,7 +60,6 @@ private theorem smooth_native_frame_column (c : Bool) (i : Fin 4) :
     (contMDiff_tangentBundleModelSpaceHomeomorph_symm (I := 𝓘(ℝ, E4))).comp hPair'
   exact ((sphereMap_smooth c ∞).contMDiff_tangentMap (m := ∞) (by simp)).comp hLift
 
-run_cmd recordBoundary "ACTUAL_CHART_AND_TANGENT_LIFT_END"
 
 private theorem native_tangent_injective (c : Bool) (x : E4) :
     Function.Injective (nativeTangent c x) := by
@@ -121,7 +103,6 @@ private theorem coordinate_trace_of_constant_direction (c : Bool)
   simp only [ContinuousLinearMap.smulRight_apply, real_inner_smul_left, hb, mul_ite,
     mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
 
-run_cmd recordBoundary "WEIGHTED_DIVERGENCE_GERM_END"
 
 theorem exists_global_coordinate_direction_near_compact :
     ∀ (c : Bool) (K O : Set E4),
@@ -219,8 +200,6 @@ theorem exists_global_coordinate_direction_near_compact :
   exact ((S4NativeStereographicVectorCoordinates.roundChartVector_exact c V).2.1 y).trans
     (hFrame y hy)
 
-run_cmd recordBoundary "CUTOFF_GLOBAL_FIELD_AND_EXACT_DIVERGENCE_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ExtendingCoordinateVectorTests

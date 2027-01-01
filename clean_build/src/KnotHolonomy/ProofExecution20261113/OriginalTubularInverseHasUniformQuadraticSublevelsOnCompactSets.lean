@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTubularInverseReadsBothFullOpenEndDisks
-import KnotHolonomy.ProofExecution20261113.OriginalCompletedNormalBundleHasSmoothQuotientCharts
-import KnotHolonomy.ProofExecution20261113.OriginalSeamCutoffLeavesAFiniteNormalChartCover
 
 noncomputable section
 set_option autoImplicit false

@@ -2,7 +2,6 @@ import KnotHolonomy.ProofExecution20261113.S4SameSpectralHeatNormalOperatorLocal
 import KnotHolonomy.ProofExecution20261113.S4OriginalDiracSquareHasItsNormalCovariantTrace
 import KnotHolonomy.ProofExecution20261113.S4OriginalFundamentalCurvatureNormalCliffordContraction
 import KnotHolonomy.ProofExecution20261113.S4ActualNormalCoordinateVectorFields
-import KnotHolonomy.ProofExecution20261113.S4ProjectedNativeDiracChartCompatibility
 import KnotHolonomy.ProofExecution20261113.S4SameUnitaryCovariantDerivativesInNormalCoordinates
 import KnotHolonomy.ProofExecution20261113.S4ActualChiralGaugeCliffordPotentialInUnitaryColumns
 import KnotHolonomy.ProofExecution20261113.S4SamePhysicalNormalCapSliceFields
@@ -35,15 +34,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameSpectralHeatHasItsPhysicalNo
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B712:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f1a4b817b0cd_B712_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
 private def reportFirstB733Difference (fuel : Nat) (path : String) (a e : Lean.Expr) : Lean.MetaM Unit := do
   let a ← Lean.Meta.withReducible (Lean.Meta.whnf a)
   let e ← Lean.Meta.withReducible (Lean.Meta.whnf e)
@@ -67,7 +57,6 @@ private def reportFirstB733Difference (fuel : Nat) (path : String) (a e : Lean.E
     throwError "B733 original-result comparison at {path}\nactual: {left}\nexpected: {right}"
 termination_by structural fuel
 
-run_cmd recordBoundary "BEGIN"
 
 set_option linter.unusedTactic false in
 set_option linter.unreachableTactic false in
@@ -515,7 +504,6 @@ theorem the_same_spectral_heat_has_the_exact_original_normal_dirac_square :
     hGeometry, hAnalytic⟩ := hPhysical
   refine ⟨k, a, ρ, Uloc, R, C₀, C₁, ?_, hSpectral⟩
   refine ⟨ha, haHalf, hC₀, hC₁, hρSmooth, hρBounds, hWeights, hCoefficients, hLeading, ?_, hAnalytic⟩
-  run_tac do liftM (recordBoundary "EXACT_B706_SINGLE_SPECTRAL_AND_RADIAL_WITNESSES")
   intro patch
   obtain ⟨q, c, y₀, r, R₀, hr, hrHalf, hR, hCenter, hy₀, hOopen, hCoord⟩ := hGeometry patch
   refine ⟨q, c, y₀, r, R₀, hr, hrHalf, hR, ?_⟩
@@ -541,33 +529,25 @@ theorem the_same_spectral_heat_has_the_exact_original_normal_dirac_square :
   intro transport
   refine ⟨hTZero, hTRecurrence, ?_⟩
   intro kernel
-  run_tac do liftM (recordBoundary "PERF_ORIGINAL_SQUARE_WITNESS_BEGIN")
   have hSameProjectedSquare :
       ∀ (Q : Z → M8), ContDiffOn ℝ ∞ Q Ω → ∀ w ∈ V, ∀ v : Famb,
         let column := fun x : E4 => kernel Q (x, w.2) v
         Dp (Dp column) w.1 = kernel (Pnorm Q) w v :=
     hSquarePhysical
-  run_tac do liftM (recordBoundary "PERF_ORIGINAL_SQUARE_WITNESS_TYPED_ONCE")
   refine ⟨hKernelSmooth, hKernelDiagonal, hKernelProjection, hSameProjectedSquare, ?_, hCutoff⟩
   obtain ⟨Psharp, hLocal, hAgree, hRadialAgree⟩ := hPsharpData
   refine ⟨Psharp, hLocal, hAgree, hRadialAgree, ?_⟩
-  run_tac do liftM (recordBoundary "BEFORE_ACTUAL_B733_COMPACT_NORMAL_POTENTIAL")
   have bundleLaw :=
     KnotHolonomy.ProofExecution20261113.S4ActualNormalDiracSquareLocalPotential.same_physical_normal_dirac_square_has_its_literal_local_potential.{u}
       E A hA hLeib hHerm n IP IM JP JM XiAmb P hJP hJM hBlock hIPSmooth hIMSmooth hJPSmooth hJMSmooth
-  run_tac do liftM (recordBoundary "ACTUAL_B733_BUNDLE_INPUTS_ACCEPTED")
   have chartLaw := bundleLaw q c Ac Bc hAc hBc hAcValues hBcValues G Hloc hG hH hHG hGH hGValues hHValues
-  run_tac do liftM (recordBoundary "ACTUAL_B733_CHART_INPUTS_ACCEPTED")
   have normalLaw := chartLaw y₀ r R₀ hr hrHalf N hN hVOpen hVSubset hFSmooth hPhysicalChart
-  run_tac do liftM (recordBoundary "ACTUAL_B733_NORMAL_INPUTS_ACCEPTED")
   have nativePotential := normalLaw Linv Γ Pnorm hLinv hLinvForward hLinvBackward hΓ hΓValues hPnorm
     hSameProjectedSquare Psharp hAgree
-  run_tac do liftM (recordBoundary "ACTUAL_B733_EXACT_INPUTS_ACCEPTED")
   run_tac do
     Lean.Elab.Tactic.closeMainGoalUsing `exactPublishedB733 fun expected _ => do
       let proof := Lean.mkFVar (← Lean.Meta.getLocalDeclFromUserName `nativePotential).fvarId
       let actual ← Lean.Meta.inferType proof
-      liftM (recordBoundary "EXACT_B733_RESULT_COMPARE_BEGIN")
       let h ← liftM IO.getNumHeartbeats
       let withinBudget := fun (compare : Lean.MetaM Bool) =>
         withTheReader Lean.Core.Context
@@ -578,7 +558,7 @@ theorem the_same_spectral_heat_has_the_exact_original_normal_dirac_square :
           let e ← Lean.Meta.whnf expected
           if a == e then pure true else Lean.Meta.isDefEq a e)
         catch _ =>
-          liftM (recordBoundary "EXACT_B733_REDUCIBLE_COMPARISON_BUDGET")
+          pure ()
           pure false
       unless linked do
         let diagnosticStart ← liftM IO.getNumHeartbeats
@@ -586,9 +566,7 @@ theorem the_same_spectral_heat_has_the_exact_original_normal_dirac_square :
           (fun ctx => { ctx with initHeartbeats := diagnosticStart, maxHeartbeats := 50000000 })
           (reportFirstB733Difference 80 "result" actual expected)
         throwError "B733 original-result comparison did not establish type equality"
-      liftM (recordBoundary "EXACT_B733_RESULT_CHECKED")
       pure proof
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameSpectralHeatHasItsPhysicalNormalDiracSquare

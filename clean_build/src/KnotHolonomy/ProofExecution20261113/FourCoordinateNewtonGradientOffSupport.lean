@@ -13,7 +13,7 @@ open MeasureTheory Filter Set
 open scoped ContDiff MeasureTheory Topology
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
@@ -21,23 +21,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonGradientOffSupport
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B310:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_62e056feca74_B310_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B310" then
-    IO.FS.withFile "B310_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Φ (x : E4) : ℝ := -(1 / (4 * Real.pi ^ 2)) * (‖x‖ ^ 2)⁻¹
 
@@ -155,7 +138,6 @@ private theorem regularized_transfer (ψ : E4 → ℝ) (hψ : ContDiff ℝ ∞ �
   rw [integral_add hInt1 hInt2] at hZero
   linarith
 
-run_cmd recordBoundary "EXACT_SMOOTH_REGULARIZED_DIRECTIONAL_TRANSFER_END"
 
 private theorem gradient_continuousAt (i : Fin 4) {y : E4} (hy : y ≠ 0) :
     ContinuousAt (G i) y := by
@@ -244,7 +226,6 @@ private theorem gradient_transfer (ψ : E4 → ℝ) (hψ : ContDiff ℝ ∞ ψ)
     hLimitΦ.neg
   exact ⟨hInt, tendsto_nhds_unique hLimitG (hLimitNeg.congr' hMatch)⟩
 
-run_cmd recordBoundary "TRUE_OFF_ORIGIN_GRADIENT_DOMINATED_LIMIT_END"
 
 private theorem gradient_off_support (f : E4 → ℝ) (hf : ContDiff ℝ ∞ f)
     (hC : HasCompactSupport f) (x : E4) (hx : x ∉ tsupport f) (i : Fin 4) :
@@ -287,7 +268,6 @@ private theorem gradient_off_support (f : E4 → ℝ) (hf : ContDiff ℝ ∞ f)
   rw [hComp] at hIntegral
   exact hIntegral
 
-run_cmd recordBoundary "ORIGINAL_NEWTON_REFLECTED_GRADIENT_FORMULA_END"
 
 private theorem gradient_size (i : Fin 4) {z : E4} (hz : z ≠ 0) :
     |G i z| ≤ (1 / (2 * Real.pi ^ 2)) / ‖z‖ ^ 3 := by
@@ -349,7 +329,6 @@ private theorem far_gradient_decay (f : E4 → ℝ) (hf : ContDiff ℝ ∞ f)
       unfold c
       ring
 
-run_cmd recordBoundary "EXACT_INVERSE_CUBE_GRADIENT_TAIL_END"
 
 theorem original_newton_gradient_convolution_off_support :
     ∀ f : E4 → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →
@@ -366,6 +345,5 @@ theorem original_newton_gradient_convolution_off_support :
   intro f hf hCompact Φ D u G
   exact ⟨gradient_off_support f hf hCompact, far_gradient_decay f hf hCompact⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonGradientOffSupport

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSmallPhysicalDeckChartsYieldTheirNativeNonflatLimit
-import KnotHolonomy.ProofExecution20261113.OriginalMovingConcentrationUsesItsActualDeckOrbit
 
 noncomputable section
 open Set Filter MeasureTheory Matrix KnotHolonomy.FullContracts20261013

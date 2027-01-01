@@ -34,19 +34,6 @@ private abbrev S4 := S4StereographicMetric.S4
 private abbrev NormalAt (p : S4) := (ℝ ∙ (p : E5))ᗮ
 private abbrev Pair := E4 × E4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B649:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b61a2debac4c_B649_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B649" then
-    IO.FS.withFile "B649_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem sinc_mul_arg (r : ℝ) : Real.sinc r * r = Real.sin r := by
   by_cases h : r = 0
@@ -180,7 +167,6 @@ private theorem jointNormal_angle (c : Bool) (z : Pair) (hz : ‖z.1‖ < Real.p
   simpa only [jointNormal, LinearIsometry.norm_map] using
     (pointExponential_geometry (sphereMap c z.2)).2.2 _ hv
 
-run_cmd recordBoundary "ACTUAL_B635_NORMALIZED_POINTWISE_VALUE_ANGLE"
 
 private theorem jointValue_smooth (c : Bool) : ContDiff ℝ ∞ (jointValue c) := by
   have hi : ContMDiff (𝓡 4) 𝓘(ℝ, E5) ∞ ((↑) : S4 → E5) := contMDiff_coe_sphere
@@ -212,7 +198,6 @@ private theorem jointNormal_continuous (c : Bool) : Continuous (jointNormal c) :
   rw [hEq]
   exact (jointValue_smooth c).continuous
 
-run_cmd recordBoundary "TRUE_JOINT_NORMAL_AMBIENT_SMOOTHNESS"
 
 private theorem chart_range_eq_source (e : OpenPartialHomeomorph S4 E4)
     (ht : e.target = Set.univ) : Set.range e.symm = e.source := by
@@ -367,7 +352,6 @@ private theorem joint_physical_chart_on_product (c : Bool) (U : Set S4) (hU : Is
         (congrArg (fun q : S4 => (q : E5)) (hBack v hv)).symm
     exact physical_read_germ c ((hFAt z hz).differentiableAt (by simp)) hGerm w
 
-run_cmd recordBoundary "ACTUAL_OPEN_PRODUCT_CHART_AND_CHAIN_RULE"
 
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
@@ -424,7 +408,6 @@ private theorem columnsOperator_skew (cols : Column → Coordinates)
         rw [h k j, neg_add_cancel])
     _ = _ := by rw [hb j]
 
-run_cmd recordBoundary "FINITE_ORIGINAL_COMPLEX_COORDINATE_OPERATOR_AND_ADJOINT"
 
 private abbrev projectedDirection (p : S4) (i : Fin 5) :=
   S4NativeProjectedConnection.tangentProjection p (EuclideanSpace.single i (1 : ℝ))
@@ -454,7 +437,6 @@ private theorem conjoined_projection_readout {V : Type*}
   rw [tangent_from_ambient_columns c y v]
   simp only [map_sum, map_smul, LinearMap.map_smul_of_tower]
 
-run_cmd recordBoundary "NATIVE_TANGENT_PROJECTED_FIVE_COLUMN_EXPANSION"
 
 private def connectionColumns {V : S4 → Type u}
     [∀ p : S4, NormedAddCommGroup (V p)] [∀ p : S4, InnerProductSpace ℂ (V p)]
@@ -519,7 +501,6 @@ private theorem connectionColumns_laws {V : S4 → Type u}
       inner_conj_symm _ _]
     exact hMetric p (hU z hz) v j k
 
-run_cmd recordBoundary "EXACT_B252_PROJECTED_MATRICES_SMOOTH_AND_SKEW"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -643,7 +624,6 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
   let KM (p : S4) (j : B) : TangentSpace (𝓡 4) p →L[ℝ] TwistedMinus E p := Dminus (colM j) p
   let ΓP (i : Fin 4) (z : Z) : L := columnsOperator (connectionColumns c F dF colP KP i z)
   let ΓM (i : Fin 4) (z : Z) : L := columnsOperator (connectionColumns c F dF colM KM i z)
-  run_tac do liftM (recordBoundary "ACTUAL_COMMON_CHART_AND_ORIGINAL_B252_CONNECTION")
   have hAmbient (i : Fin 4) (z : Z) (hz : z ∈ Ω) :
       W i z = ambientDerivative c (F z) (dF z i) := hDer z hz i
   have hP := connectionColumns_laws c F dF W colP KP hF hPointP hW hAmbient hB252.1.1 hB252.1.2.1
@@ -654,7 +634,5 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
   exact ⟨columnsOperator_apply (connectionColumns c F dF colP KP i z) u,
     columnsOperator_apply (connectionColumns c F dF colM KM i z) u⟩
 
-run_cmd recordBoundary "ORIGINAL_JOINT_PROJECTED_TENSOR_CONNECTION_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4JointNormalTwistedConnectionCoefficients

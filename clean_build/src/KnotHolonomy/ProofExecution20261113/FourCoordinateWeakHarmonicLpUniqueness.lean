@@ -22,23 +22,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateWeakHarmonicLpUniqueness
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B374:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6f9297b9ce2a_B374_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B374" then
-    IO.FS.withFile "B374_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev μ : Measure E4 := volume
@@ -132,7 +115,6 @@ private theorem actual_potential_readouts (φ : E4 → ℝ) (hφ : ContDiff ℝ 
   · exact fun x hx => kernel_tail hφ hCompact hr hSupport hx
   · exact hGradient.2 r hr hSupport
 
-run_cmd recordBoundary "ACTUAL_NEWTON_INVERSE_AND_BOTH_FAR_FIELD_BOUNDS_END"
 
 
 private abbrev bump : ContDiffBump (0 : E4) := ⟨1, 2, by norm_num, by norm_num⟩
@@ -255,7 +237,6 @@ private theorem cut_jet_bounds :
       ← inv_pow, pow_two]
     exact mul_le_mul_of_nonneg_left (hSecond i (R⁻¹ • x)) (mul_nonneg hRInv hRInv)
 
-run_cmd recordBoundary "ACTUAL_SCALED_CUTOFF_FIRST_SECOND_JET_END"
 
 
 private theorem D_mul {f g : E4 → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
@@ -354,7 +335,6 @@ private theorem actual_annular_error {u φ : E4 → ℝ} (hu : ContDiff ℝ ∞ 
       norm_num [Finset.sum_const, nsmul_eq_mul, M]
       field_simp [hR.ne']
 
-run_cmd recordBoundary "ORIGINAL_TEST_LAPLACIAN_WITH_COMPACT_R_MINUS_FOUR_ERROR_END"
 
 
 private theorem absolute_le_threshold_and_power (p t a : ℝ) (hp : 1 < p) (ht : 0 < t) :
@@ -426,7 +406,6 @@ private theorem compact_error_integral_bound {h e : E4 → ℝ} {p t M R : ℝ}
       norm_integral_le_of_norm_le (hF.add hP) (Eventually.of_forall hPoint)
     _ = _ := by rw [integral_add hF hP, hFIntegral]; unfold P; rw [integral_const_mul]
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_BALL_GROWTH_AND_INTEGRATED_R_MINUS_FOUR_BOUND_END"
 
 private theorem radius_tendsto_atTop (a : ℝ) (ha : 0 ≤ a) :
     Tendsto (fun n : ℕ => a + (n : ℝ)) atTop atTop := by
@@ -491,7 +470,6 @@ private theorem weak_test_integral_zero {h : E4 → ℝ} {p : ℝ} (hp : 1 < p)
   exact abs_eq_zero.mp ((ge_of_tendsto' hTZero (fun n => hFixedThreshold (t n) (ht n))).antisymm
     (abs_nonneg J))
 
-run_cmd recordBoundary "ACTUAL_TEST_PAIRING_VANISHES_WITHOUT_HARMONIC_REGULARITY_END"
 
 theorem original_four_coordinate_weak_harmonic_lp_vanishes :
     let μ : Measure E4 := volume;
@@ -514,8 +492,6 @@ theorem original_four_coordinate_weak_harmonic_lp_vanishes :
   simpa only [smul_eq_mul, mul_comm (φ _) (h _)] using
     weak_test_integral_zero hp hLocal hPower hWeak φ hφ hφComp
 
-run_cmd recordBoundary "ORIGINAL_WHOLE_WEAK_HARMONIC_LP_UNIQUENESS_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakHarmonicLpUniqueness

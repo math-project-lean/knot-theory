@@ -13,10 +13,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4RadialParallelGaugeCurvatureJet
 
-private def recordBoundary (stage : String) : IO Unit := do
-  IO.eprintln s!"B692:{stage}:NOT_PASS {← IO.monoMsNow}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coord := E4 × E4
 private abbrev Fiber := EuclideanSpace ℂ (Fin 8)
@@ -225,7 +221,6 @@ private theorem gauge_curvature {Ω : Set Coord} (hΩ : IsOpen Ω)
   have h := congrArg (fun v => star (R z) * v) hConj
   simpa only [← mul_assoc, hLeft z hz, one_mul] using h
 
-run_cmd recordBoundary "SAME_REAL_ADJOINT_AND_CURVATURE_CONJUGATION"
 
 private theorem coordinate_reconstruction (x : E4) :
     (∑ i : Fin 4, x i • frameVector i) = (x, 0) := by
@@ -370,7 +365,6 @@ private theorem center_radial_jet {Ω : Set Coord} (hΩ : IsOpen Ω) {A : Fin 4 
   rw [haddl, haddr, haddr, hB, hB, hB, hB, hdiag, hdiag, zero_add, add_zero] at h
   exact h
 
-run_cmd recordBoundary "RADIAL_TRACE_ON_SHORT_RAYS_AND_CENTRAL_FIRST_JET"
 
 set_option linter.unusedTactic false in
 theorem the_actual_parallel_frame_conjugates_the_normal_connection_and_reads_its_curvature_jet :
@@ -477,6 +471,5 @@ theorem the_actual_parallel_frame_conjugates_the_normal_connection_and_reads_its
     rw [hSum, mul_add, op_mul_neg, hCancel]
     simp only [mul_assoc]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4RadialParallelGaugeCurvatureJet

@@ -28,7 +28,6 @@ private theorem normal_weight_nonnegative (r ε : ℝ)
   have hπ : r < Real.pi := hrε.trans (hε.trans (by linarith [Real.pi_pos]))
   exact div_nonneg (Real.sin_pos_of_pos_of_lt_pi hr' hπ).le hr
 
-#eval recordBoundary "ORIGINAL_TUBE_AND_NORMAL_MASS_BEGIN"
 
 theorem the_original_smooth_tube_model_correction_integrates_over_the_actual_axis :
 let E2 := EuclideanSpace ℝ (Fin 2);
@@ -196,9 +195,7 @@ let j := fun z : W => (Real.cos (radius z))^2 * Real.sinc (radius z);
       dsimp only [k, m]
       field_simp [Real.pi_ne_zero]
 
-#eval recordBoundary "ORIGINAL_SIGNED_CORRECTION_END"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSmoothTubeModelCorrectionIntegratesOverTheActualAxis
 
-#eval IO.eprintln "B921:SOURCE_EOF:NOT_PASS"
 

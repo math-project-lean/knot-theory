@@ -19,23 +19,6 @@ open scoped ContDiff
 open scoped MeasureTheory
 open scoped InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B292:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2b54d8149de5_B292_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B292" then
-    IO.FS.withFile "B292_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev coordinateDerivative (u : E4 → ℝ) (i : Fin 4) (x : E4) : ℝ :=
   fderiv ℝ u x (basis i)
@@ -90,7 +73,6 @@ private theorem greenField_compactSupport (g : E4 → ℝ) {φ : E4 → ℝ}
   have hDerivative : fderiv ℝ φ x = 0 := fderiv_of_notMem_tsupport ℝ hout
   simp [greenField, greenCoefficient, coordinateDerivative, hZero, hDerivative]
 
-run_cmd recordBoundary "TRUE_COMPACT_SUPPORT_AND_SMOOTHNESS_END"
 
 private abbrev coordinate (i : Fin 4) : E4 →L[ℝ] ℝ :=
   PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 4 => ℝ) i
@@ -150,7 +132,6 @@ private theorem greenField_divergence {g φ : E4 → ℝ}
       exact congrArg (fun D : E4 →L[ℝ] ℝ => D (basis i)) hProjection.fderiv.symm
     _ = _ := partial_greenCoefficient hg hφ i x
 
-run_cmd recordBoundary "ORIGINAL_FLUX_TRACE_AND_MIXED_CANCELLATION_END"
 
 theorem compact_test_green_identity :
     ∀ (g φ : E4 → ℝ), ContDiff ℝ ∞ g → ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -174,7 +155,5 @@ theorem compact_test_green_identity :
   rw [integral_sub hLeft hRight] at hDiff
   exact ⟨hLeft, hRight, sub_eq_zero.mp hDiff⟩
 
-run_cmd recordBoundary "ACTUAL_EUCLIDEAN_GREEN_IDENTITY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactSupportGreenIdentity

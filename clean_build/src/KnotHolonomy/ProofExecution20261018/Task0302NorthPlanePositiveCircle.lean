@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261018.Task0302PolygonCircle
-import KnotHolonomy.Handoff20261011.IntegralHurewiczSphereLocalOrientation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
 
 /-! The new literal exp((2*pi*t)*I) circle is compared with the original
 positive Circle loop in the exact north-equator plane. Its actual punctured

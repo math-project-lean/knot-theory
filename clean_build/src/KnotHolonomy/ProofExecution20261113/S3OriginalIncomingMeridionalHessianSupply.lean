@@ -22,16 +22,6 @@ attribute [local instance]
 
 namespace KnotHolonomy.ProofExecution20261113.S3OriginalIncomingMeridionalHessianSupply
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B704:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c296b3e16bc7_B704_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_original_round_incoming_connection_supplies_its_actual_end_hessian_and_weight :
@@ -90,24 +80,20 @@ theorem the_original_round_incoming_connection_supplies_its_actual_end_hessian_a
     have hnorm : ‖phase s‖ = 1 := (hUnitPhase s).1
     rw [hz, norm_zero] at hnorm
     norm_num at hnorm
-  run_tac do liftM (recordBoundary "B701_ORIGINAL_COMPLEX_COORDINATE_AND_SAME_TUBE_PHASE")
   obtain ⟨_, A, _, hAValue, hAFlat⟩ :=
     NativeComplexMeridianFlatConnection.the_native_meridian_argument_constructs_the_original_diagonal_flat_connection
       K zeta hRestrictedSmooth hNonzero omega
-  run_tac do liftM (recordBoundary "B702_ONE_ACTUAL_INCOMING_CONNECTION_WITH_LITERAL_VALUE")
   have hBoundary :=
     NativeMeridianArgumentOriginalBoundaryCollar.the_same_meridian_argument_has_the_original_native_and_compatible_boundary_forms
       K sphereZeta phase hRoundSmooth hPhaseSmooth hPhaseNonzero hNonzero
       (fun s v => (hTube s v).1) omega A hAValue
   have hNormal : BoundaryModel.NormalForm K ν ell A :=
     (hBoundary.2.2.2 ν ell hFrequency).2
-  run_tac do liftM (recordBoundary "B703_ORIGINAL_COMPATIBLE_NORMAL_FORM_FOR_SAME_CONNECTION")
   let coefficient (p : Complement K) (v : TangentSpace (𝓡 3) p) : ℝ :=
     -omega * ((zeta p)⁻¹ * mvfderiv (𝓡 3) zeta p v).im
   have hHessian :=
     NativeBoundaryNormalFormDescentAndHessian.the_actual_boundary_normal_form_supplies_the_native_diagonal_hessian_gap
       K hν ell z₀ a b omega ha hab hb hInterval hThreshold hFrequency A hNormal coefficient hAValue
-  run_tac do liftM (recordBoundary "B697_ORIGINAL_HESSIAN_CARTAN_GAP_AND_POSITIVE_WEIGHT")
   refine ⟨A, hNonzero, hAValue, hAFlat, hNormal, ?_, hHessian⟩
   intro Aout
   let B : ASDReference.BoundaryConnections (K := Kout) :=
@@ -116,6 +102,5 @@ theorem the_original_round_incoming_connection_supplies_its_actual_end_hessian_a
         (ASDGeometry.endKnot (K := Kout) t)) A Aout s
   exact ⟨B, rfl, rfl⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S3OriginalIncomingMeridionalHessianSupply

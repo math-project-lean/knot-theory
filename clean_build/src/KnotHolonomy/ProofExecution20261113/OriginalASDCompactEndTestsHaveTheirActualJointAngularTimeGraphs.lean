@@ -18,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndTestsHaveThei
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1255:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_05735d5462b2_B1255_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 private theorem memLp_of_bounded_slab {B C : Type*} [MeasurableSpace B]
@@ -63,7 +51,6 @@ private theorem norm_le_of_native_zero_form_coordinate_bound
   rw [FixedCone.nativeZeroForm_coordinates, FixedCone.zeroFormInclusion_norm] at h
   exact h
 
-run_cmd recordBoundary "FINITE_SLAB_AND_ANGULAR_NORM"
 
 set_option linter.style.haveILetI false in
 theorem the_same_compact_end_core_has_its_joint_angular_and_time_test :
@@ -216,7 +203,6 @@ theorem the_same_compact_end_core_has_its_joint_angular_and_time_test :
   obtain ⟨M, hM, hAngular⟩ :=
     OriginalASDCompactCoreEndSlicesGiveTheActualBoundedAngularGraphs.the_same_compact_physical_end_core_has_bounded_angular_hessian_graphs
       S hGeom hWeight e U hU hRegion hν z₀ ι hι hFlat core a b ha hab
-  run_tac liftM (recordBoundary "SAME_CORE_AND_ANGULAR_SLAB_BOUND")
   have hSlab (tm : Completion.PositiveTime) (ht : tm.val ∈ Set.Icc a b) :
       ∃ sl : ConeSmoothSection Kb C,
         (∀ y : B, sl y = read (point y tm) (T (point y tm) 0)) ∧
@@ -247,7 +233,6 @@ theorem the_same_compact_end_core_has_its_joint_angular_and_time_test :
     exact hB y
   obtain ⟨f, hMeas, hDeriv, hCont2, hBound, hZero, hVal⟩ :=
     hProfiles T hT a b M ha hab hM.le hOff hTimeBound
-  run_tac liftM (recordBoundary "SAME_THREE_TIME_PROFILES_AND_ANGULAR_GRAPH_REPRESENTATIVES")
   let σ : ASDAdjoint.Section E := fun q => Δ T q 0
   have hσ : ASDAdjoint.SmoothSection E J σ :=
     original_smooth_scalar_tensor_section E J (Δ T)
@@ -300,7 +285,6 @@ theorem the_same_compact_end_core_has_its_joint_angular_and_time_test :
     letI : IsFiniteMeasure μb := patchedConeMeasure_isFinite Kb hν
     exact memLp_of_bounded_slab μb hWWMeas (fun p => hWWBound p.1 p.2)
       (fun p hp => hWWOff p.1 p.2 hp)
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_DELTA_COLOR_AND_FINITE_SLAB_L2")
   have hGraph (t : ℝ) : ∃ (s a2 : EndR) (v : EndH),
       ((fun y : B => s y) =ᵐ[μb] fun y => f 0 (y,t)) ∧
       ((fun y : B => a2 y) =ᵐ[μb] fun y => fww (y,t)) ∧
@@ -358,7 +342,5 @@ theorem the_same_compact_end_core_has_its_joint_angular_and_time_test :
   · rw [hWWAngular y, htime2, htime, h0.trans (hSameRead y).symm]
     exact hReciprocal
 
-run_cmd recordBoundary "SAME_ACTUAL_END_GRAPHS_AND_BOTH_SIGNED_READS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndTestsHaveTheirActualJointAngularTimeGraphs

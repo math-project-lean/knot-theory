@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofContracts20261013.AnalyticCylinderDomain
-import KnotHolonomy.Handoff20261011.ActualTargetFullDomain
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 

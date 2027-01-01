@@ -16,17 +16,6 @@ universe u
 
 open Multiplicative
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B832:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a2619c7c786e_B832_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev spectrumSum {n : ℕ} (ζ : ℂ) (s : Finset (ZMod n)) (r : ℕ) : ℂ :=
   ∑ q ∈ s, ζ ^ (r * q.val)
@@ -83,7 +72,6 @@ private theorem trace_on_all_residues (ν : ℕ) [NeZero (2 * ν)]
         rw [spectrum_translate hhalf full hodd, spectrum_translate hhalf band hbOdd]
         ring
 
-run_cmd recordBoundary "ORIGINAL_HALF_TURN_EXTENDS_TRACE_TO_EVERY_RESIDUE"
 
 private abbrev orthogonality (n : ℕ) [NeZero n] (ζ : ℂ) : Prop :=
   ∀ q s : ZMod n, (n : ℂ)⁻¹ * ∑ r : ZMod n,
@@ -123,7 +111,6 @@ private theorem average_of_mixture {n : ℕ} [NeZero n] {ζ : ℂ} (hOrth : orth
       dsimp [test]
       rw [average_of_spectrum hOrth full q, average_of_spectrum hOrth band q]
 
-run_cmd recordBoundary "B829_ORTHOGONALITY_EXTRACTS_EXACT_SPECTRAL_COEFFICIENTS"
 
 private theorem charge_floor (ν ell : ℕ) (hell : 0 < 2 * ell) (hbound : 2 * ell < ν)
     (k m : ℤ) (hk : 0 ≤ k) (hkm : 0 ≤ k + m) (hpos : 0 < k ∨ 0 < k + m) :
@@ -155,9 +142,7 @@ private theorem charge_floor (ν ell : ℕ) (hell : 0 < 2 * ell) (hbound : 2 * e
       (mul_le_mul_of_nonneg_right (min_le_right a b) hkmR)
     _ = _ := by dsimp [a, b]; push_cast; ring
 
-run_cmd recordBoundary "DISCRETE_NONNEGATIVE_CHARGE_FLOOR"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_original_nonidentity_character_forces_both_actual_charge_weights_nonnegative :
@@ -215,7 +200,6 @@ theorem the_original_nonidentity_character_forces_both_actual_charge_weights_non
       exact hTrace r (Nat.pos_of_ne_zero hr0) hr
   have hAll := trace_on_all_residues ν rep hrep ζ hhalf full band k m
     (fun q hq => (hOdd q).mp hq) hSub hLow
-  run_tac do liftM (recordBoundary "ACTUAL_B828_SINE_TRACE_MATCHES_ON_ALL_RESIDUES")
   obtain ⟨hOrth, hAvg⟩ :=
     OriginalCyclicCharacterAverageIsItsActualWeightMultiplicity.the_original_cyclic_character_average_is_its_actual_weight_multiplicity
       n hn ζ hprim
@@ -252,7 +236,6 @@ theorem the_original_nonidentity_character_forces_both_actual_charge_weights_non
         rw [ite_eq_right ho]
         have hc' : (finrank ℂ W : ℂ) = 0 := by simpa [hq, hf] using hc
         exact_mod_cast hc'
-  run_tac do liftM (recordBoundary "ACTUAL_B829_DIMENSIONS_OF_THE_SAME_GENERATOR")
   obtain ⟨qb, hqb⟩ := (show band.Nonempty from hBand)
   obtain ⟨qo, hqo⟩ := (show (full \ band).Nonempty from hOff)
   have hbo : qo ∉ band := (Finset.mem_sdiff.mp hqo).2
@@ -277,7 +260,5 @@ theorem the_original_nonidentity_character_forces_both_actual_charge_weights_non
   exact charge_floor ν ell hell hbound k m hk hkm hpos
 
 
-run_cmd recordBoundary "ORIGINAL_WEIGHT_DIMENSIONS_AND_CHARGE_FLOOR_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNonidentityCharacterForcesBothActualChargeWeightsNonnegative

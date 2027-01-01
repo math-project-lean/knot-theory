@@ -14,7 +14,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallHasAFiniteInteriorAndNormalCollarCover
 
-#eval IO.eprintln "B973:START:NOT_PASS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev N := S4StereographicMetric.basis (3 : Fin 4)
@@ -64,7 +63,6 @@ private theorem boundary_collar (x : X) (hx : x ∈ S) : ∃ O : OMap, F O 0 = x
   have h0 : F O 0 = O N := by simp [F, tang, t]
   exact h0.trans (Submodule.reflection_sub hnx)
 
-#eval IO.eprintln "B973:ACTUAL_COLLAR_AND_SPHERE_COVER:NOT_PASS"
 
 private theorem finite_interior_balls {C : Set X} (hC : IsCompact C) (hCB : C ⊆ B) :
     ∃ δ : ℝ, ∃ centers : Finset X, 0 < δ ∧
@@ -100,7 +98,6 @@ private theorem finite_interior_balls {C : Set X} (hC : IsCompact C) (hCB : C �
     intro x hx
     exact (hNonempty ⟨x, hx⟩).elim
 
-#eval IO.eprintln "B973:COMPACT_RESIDUAL_AND_COMMON_INTERIOR_RADIUS:NOT_PASS"
 
 theorem the_original_ball_is_covered_by_the_actual_quarter_radius_collars_and_interior_balls :
 let E4 := S4StereographicMetric.E4;
@@ -167,6 +164,5 @@ let E4 := S4StereographicMetric.E4;
     · obtain ⟨y, hy, hyx⟩ := mem_iUnion₂.mp hx
       exact hBig y hy ((Metric.ball_subset_ball (by linarith)) hyx)
 
-#eval IO.eprintln "B973:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallHasAFiniteInteriorAndNormalCollarCover

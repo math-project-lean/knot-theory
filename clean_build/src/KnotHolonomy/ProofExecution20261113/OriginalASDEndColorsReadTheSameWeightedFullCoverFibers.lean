@@ -22,18 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndColorsReadTheSameWei
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1278:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a646850c5e05_B1278_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem restricted_weighted_cover {X Y V : Type*}
     [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace V]
@@ -111,7 +99,6 @@ private abbrev packZero (f : Model 4 → ASDAdjoint.AdjointModel) :
     Model 4 → ContinuousMultilinearMap ℝ (fun _ : Fin 0 => Model 4) ASDAdjoint.AdjointModel :=
   (sameFreeFrame% "packZero") f
 
-run_cmd recordBoundary "EXACT_SUBTYPE_COVER_MEASURE_AND_FRAME_CONTINUITY_CRITERION"
 
 private theorem measured_frame_pullback
     {X Y A C : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
@@ -162,7 +149,6 @@ private theorem measured_frame_pullback
       hP.map_eq.symm ▸ hI.aestronglyMeasurable
     exact (integral_map hP.aemeasurable hMeas).symm.trans (by rw [hP.map_eq])
 
-run_cmd recordBoundary "EXACT_WEIGHTED_MEMLP_AE_AND_INNER_INTEGRAL"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -289,7 +275,6 @@ theorem the_same_actual_end_colors_pull_back_with_the_original_cover_density :
   have hPres : MeasurePreserving p μZ (μR.restrict Rchart) :=
     restricted_weighted_cover (fun z : Z => z.val) (MeasurableEmbedding.subtype_coe hOffOpen.measurableSet)
       pc volume S.measure ρ e.target R hR.measurableSet hFull
-  run_tac liftM (recordBoundary "SAME_NATIVE_END_RESTRICTED_WEIGHTED_MEASURE")
   refine ⟨hPres,?_⟩
   intro Gamma _ hMaps Actual hFromDeck hToDeck hFree
   have hFrame (q : P) (hq : q ∈ R) :
@@ -313,7 +298,6 @@ theorem the_same_actual_end_colors_pull_back_with_the_original_cover_density :
       (idColor.symm (idColor (originalActualAdjointEndCoefficient E side (pc z.val) a)))) =
         C.fiberIsometry z.val a
     rw [idColor.symm_apply_apply,hI z a,(I z).symm_apply_apply]
-  run_tac liftM (recordBoundary "SAME_POINTWISE_END_FIBER_ISOMETRY")
   have hInvColumns (v : ad) : Continuous (fun z : ZR => (L z).symm v) := by
     apply continuous_iff_continuousAt.mpr
     intro z
@@ -368,9 +352,7 @@ theorem the_same_actual_end_colors_pull_back_with_the_original_cover_density :
     exact (hColor.trans ((hThetaRead y).trans hy)).symm
   have hCont : Continuous (fun zc : ZR × Color => L zc.1 zc.2) :=
     frame_joint_continuous_of_inverse_basis L (stdOrthonormalBasis ℝ ad) (fun i => hInvColumns _)
-  run_tac liftM (recordBoundary "ACTUAL_DECK_GERMS_AND_JOINT_FRAME_CONTINUITY")
   exact ⟨L,hExact,hCont,measured_frame_pullback p μZ μR Rchart hPres L hCont⟩
 
-run_cmd recordBoundary "ACTUAL_END_COLOR_PULLBACK_READY"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndColorsReadTheSameWeightedFullCoverFibers

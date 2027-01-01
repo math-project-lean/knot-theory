@@ -19,24 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalLiftSuppliesTheWholePhysic
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B889:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a3af47c84137_B889_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B889" then
-    IO.FS.withFile "B889_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev S := S4StereographicMetric.S4
 private abbrev F := ASDSectors.SU2Model
@@ -184,7 +166,6 @@ private theorem basePart_of_three {p q : S}
     simp [basePart, normal, normalRead, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply,
       h₀, h₁, h₂]
   
-run_cmd recordBoundary "ORIGINAL_CHART_MODELS_SAME_SECTOR_WRAP_AND_FIBRE_COMPARISON"
 
 private theorem free_patch (E : ASDSectors.NativeSU2Bundle.{u} S) (A : Connection E)
     (ν ell : ℕ) (hν : 1 < ν) (hPos : 0 < 2 * ell) (hLt : 2 * ell < ν)
@@ -232,7 +213,6 @@ private theorem free_patch (E : ASDSectors.NativeSU2Bundle.{u} S) (A : Connectio
     exact inner_of_heq E (sector_one ν hν p) (s a) (hOne p (s b p))
   exact hMatrix.symm.trans (hDeck p hp).2
 
-run_cmd recordBoundary "ACTUAL_B880_B881_B882_FREE_ORBIT_PATCH_WITH_THE_SAME_LIFT"
 
 private def coarsePhase (q : ContinuousMap S S) (hT : IsOpen tubeSet)
     (retract : (⟨tubeSet,hT⟩ : TopologicalSpace.Opens S) → S)
@@ -286,7 +266,6 @@ private theorem radial_transport_eq_on_overlap (q : ContinuousMap S S) (hT : IsO
     simp only [Matrix.diagonal_apply_eq]
   exact ⟨hTz, hpIn, hDiag.trans hDiagp, h01, h10⟩
 
-run_cmd recordBoundary "SAME_B888_PHASE_YIELDS_AXIS_PULLBACK_AND_DIAGONAL_VALUE"
 
 
 theorem the_original_lift_supplies_the_whole_physical_killing_atlas :
@@ -464,7 +443,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     change (retract ⟨q p,hq⟩ : E5) = ‖basePart (q p)‖⁻¹ • basePart (q p) at hQ
     change (retract ⟨p,hp⟩ : E5) = ‖basePart p‖⁻¹ • basePart p at hP
     rw [hQ,hP,hb]
-  run_tac liftM (recordBoundary "SAME_B887_TUBE_QUOTIENT_COORDINATES_AND_RETRACTION")
   have hPatches (i : S) : Nonempty (Patch E A ν ell lift q N D i) := by
     by_cases hi : i ∈ axis
     · obtain ⟨c,y₀,hy₀,hCenter⟩ := hCenters i hi
@@ -499,7 +477,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
   have hCocycleDeck (i j x : S) (hx : x ∈ U i ∩ U j) :
       g i j (sphere ν x) * phaseMatrix ν ell = phaseMatrix ν ell * g i j x :=
     hChanges.2.2.2.2.1 i j x hx
-  run_tac liftM (recordBoundary "SAME_SATURATED_AXIS_AND_FREE_FRAMES_AND_ACTUAL_B886_COCYCLE")
   have hPair (i j : S) (hi : i ∈ axis) (hj : j ∈ axis) :
       (∀ y ∈ (q '' U i) ∩ (q '' U j),
         ∃ (W Z : Set S) (hW : W ⊆ tubeSet) (φ : Fin 2 → S → ℂ),
@@ -564,7 +541,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
           hStable (fun z hz => hLeft cⱼ z (hDO hz)) (fun z hz => hRetract cⱼ z (hDO hz))
           (hAlong cⱼ) hQFix hCoarse x (hImage.symm ▸ hx)
       exact ⟨hxT,hImage ▸ hy,hg,h01,h10⟩
-  run_tac liftM (recordBoundary "SAME_B887_SMALLER_OVERLAP_AND_B888_ORIENTED_COARSE_PHASE")
   have hChartValues (c : Bool) :
       ContMDiff 𝓘(ℝ,E4) (𝓡 4) ∞ (N c) ∧ IsOpen (N c '' D) ∧
         ContMDiffOn (𝓡 4) 𝓘(ℝ,E4) ∞ (P c) (N c '' D) ∧
@@ -595,8 +571,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     exact ((p j).off_axis hn (hIn j hy.2)) hAxis
   exact (hPair i j hi hj).1 y hy
 
-run_cmd recordBoundary "EXACT_ORIGINAL_PHYSICAL_KILLING_ATLAS_CONTRACT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalLiftSuppliesTheWholePhysicalKillingAtlas

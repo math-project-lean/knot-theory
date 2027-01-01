@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalFullAxisOverlapRellich
-import KnotHolonomy.ProofExecution20261113.OriginalAxisASDWeakAdjointDomain
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
@@ -9,24 +8,13 @@ noncomputable section
 open Set Function MeasureTheory Filter ContinuousLinearMap
 open scoped Topology ContDiff MeasureTheory ENNReal InnerProductSpace BigOperators
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDCutoffCommutatorRealization
 universe u v w z
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"AGY16:{stage}:NOT_PASS {stamp}"
-  IO.FS.withFile "AGY16_BOUNDARIES.log" .append fun out => do
-    out.putStrLn message
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Domain4 := EuclideanSpace ℝ (Fin 4)
 private abbrev Fibre4 := EuclideanSpace ℂ (Fin 2 × Fin 2)
@@ -140,7 +128,6 @@ private theorem integrable_inner_of_memLp {μ : Measure Domain4}
   rw [hx,hy]
 
 
-run_cmd recordBoundary "AGY16_DECL_0_BEGIN"
 
  theorem physical_squared_cutoff_partition_has_exact_values_and_derivative_cancellation :
   let E := EuclideanSpace ℝ (Fin 4);
@@ -207,7 +194,6 @@ run_cmd recordBoundary "AGY16_DECL_0_BEGIN"
     exact ⟨by simp [χ,hrx,hj.ne'],fun k hk => by simp [χ,hothers k hk]⟩
 
 
-run_cmd recordBoundary "AGY16_DECL_1_BEGIN"
 
  theorem actual_first_order_local_cutoff_commutator_is_bounded_and_compact_on_the_overlap :
   let E := EuclideanSpace ℝ (Fin 4);
@@ -271,7 +257,6 @@ run_cmd recordBoundary "AGY16_DECL_1_BEGIN"
   exact ⟨hcomm,hout,M,R,hM,hb,hR,hval,fun X _ _ J hJ => hJ.clm_comp R⟩
 
 
-run_cmd recordBoundary "AGY16_DECL_2_BEGIN"
 
  theorem original_full_axis_weighted_weak_graph_has_exact_smooth_cutoff_jet :
   let E := EuclideanSpace ℝ (Fin 4);
@@ -367,6 +352,5 @@ run_cmd recordBoundary "AGY16_DECL_2_BEGIN"
 
 
 
-run_cmd recordBoundary "AGY16_SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCutoffCommutatorRealization

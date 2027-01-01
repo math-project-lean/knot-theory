@@ -17,23 +17,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B392:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_26d796ffe877_B392_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B392" then
-    IO.FS.withFile "B392_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev EVolume : Measure E4 := volume
 private abbrev ScalarLp (p : ENNReal) := Lp ℝ p EVolume
@@ -121,7 +104,6 @@ private theorem pointwise_polarization {m : ℕ}
   intro j _
   ring
 
-run_cmd recordBoundary "ACTUAL_HOLDER_MULTIPLICATION_AND_FINITE_POLARIZATION_ALGEBRA_END"
 
 theorem original_coulomb_quadratic_cutoff_polarization :
     let μ : Measure E4 := volume;
@@ -188,9 +170,7 @@ theorem original_coulomb_quadratic_cutoff_polarization :
       simp only [hB, hExt, hρx, one_mul]
       exact pointwise_polarization (fun d j e i => q c a d j e i x) (fun d j => u d j x) (χ x)
 
-run_cmd recordBoundary "EXACT_POLARIZED_COEFFICIENTS_BOUND_SUPPORT_AND_CUTOFF_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombQuadraticPolarization
 

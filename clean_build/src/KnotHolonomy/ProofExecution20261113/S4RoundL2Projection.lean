@@ -22,23 +22,6 @@ private abbrev S4 := S4StereographicMetric.S4
 private abbrev Coordinates (n : ℕ) := EuclideanSpace ℂ (Fin n)
 private abbrev RoundL2 (n : ℕ) := Lp (Coordinates n) 2 S4RoundVolume.roundVolume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B228:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4e8c4cf34a75_B228_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B228" then
-    IO.FS.withFile "B228_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem fieldApply_memLp (n : ℕ)
     (P : S4 → Coordinates n →L[ℂ] Coordinates n) (hP : Continuous P)
@@ -65,7 +48,6 @@ private theorem fieldApply_ae (n : ℕ) (P : S4 → Coordinates n →L[ℂ] Coor
       (fun p : S4 => P p (f p)) :=
   (fieldApply_memLp n P hP hn f).coeFn_toLp
 
-run_cmd recordBoundary "POINTWISE_ROUND_L2_VALUE_END"
 
 private theorem fieldApply_norm_le (n : ℕ) (P : S4 → Coordinates n →L[ℂ] Coordinates n)
     (hP : Continuous P) (hn : ∀ (p : S4) (z : Coordinates n), ‖P p z‖ ≤ ‖z‖)
@@ -124,7 +106,6 @@ theorem roundL2FieldOperator_value :
   intro n P hP hn f
   exact fieldApply_ae n P hP hn f
 
-run_cmd recordBoundary "CONTINUOUS_LINEAR_OPERATOR_END"
 
 theorem roundL2FieldOperator_projection :
   ∀ (n : ℕ)
@@ -181,7 +162,5 @@ theorem roundL2FieldOperator_projection :
   · intro hf
     exact ⟨f, Lp.ext ((hValue f).trans hf)⟩
 
-run_cmd recordBoundary "ACTUAL_CLOSED_RANGE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4RoundL2Projection

@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarOperatorIsDeterminedByTheSamePhysicalGreenTests
 import KnotHolonomy.ProofExecution20261113.OriginalASDRestoredNativeEndHasItsExactClosedScalarOutput
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceParametrixSuppliesTheActualScalarFredholmWithItsCartanColumn
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -22,18 +20,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1356:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_17c617e5947f_B1356_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -144,7 +130,6 @@ private def literalOriginalJudgment : Prop :=
           atTop (𝓝 (inner ℝ y (gR 1)))
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 elab "nativeMetricSupport1356% " key:str : term => do
   let root := Lean.Name.num
@@ -291,7 +276,6 @@ theorem the_same_original_scalar_cokernel_is_the_reciprocal_weighted_weak_soluti
       Integrable (pair y (Δ v)) μ ∧
         (∫ p : P, pair y (Δ v) p ∂μ) = inner ℝ y (L0 x) :=
     hPairRead y (L0 x) _ (hCoreRead a x hx)
-  run_tac liftM (recordBoundary "SAME_L2_HILBERT_PAIRING_AND_RECIPROCAL_PHYSICAL_TENSOR")
 
   letI : IsLocallyFiniteMeasure μ :=
     (nativeMetricSupport1356% "actual_metric_volume_locally_finite") g μ hGeom.volume
@@ -413,7 +397,6 @@ theorem the_same_original_scalar_cokernel_is_the_reciprocal_weighted_weak_soluti
     refine ⟨a,x,ha,rfl,?_⟩
     intro y
     simpa only [hRecover] using hCorePair y a x rfl
-  run_tac liftM (recordBoundary "COMPACT_TESTS_USE_THE_SAME_NATIVE_SECOND_ORDER_CORE")
   have hCokernel (y : Y) : y ∈ Lext.rangeᗮ ↔
       y ∈ L0.rangeᗮ ∧ (∫ p : P, pair y (Δ cR) p ∂μ) = 0 := by
     rw [mem_orthogonal_range_iff Lext y,mem_orthogonal_range_iff L0 y,(hCartan y).2]
@@ -462,7 +445,6 @@ theorem the_same_original_scalar_cokernel_is_the_reciprocal_weighted_weak_soluti
   exact hInt
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_scalar_cokernel_is_the_reciprocal_weighted_weak_solution_with_cartan_constraint
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualScalarCokernelHasItsReciprocalWeightAndCartanPairing

@@ -27,20 +27,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
 
 open scoped _root_.Topology
 
-private def b581Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B581:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_17daad851ac9_B581_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B581" then
-    IO.FS.withFile "B581_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b581Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.S4SameChiralDeckCoordinateHeatAction
 
@@ -65,7 +51,6 @@ private theorem continuous_of_basis_readouts
   rw [hSum]
   exact continuous_finsetSum _ fun i _ => (part i).continuous.comp (hA i)
 
-run_cmd b581Boundary "FINITE_BASIS_CLM_CONTINUITY"
 
 theorem original_chiral_deck_action_has_continuous_finite_heat_readout.{u} :
 letI : InnerProductSpace ℂ S4NativeSpinBundles.H4 :=
@@ -196,8 +181,6 @@ let S4 := S4StereographicMetric.S4;
     S4OriginalRotationPreservesRoundMeasure.original_sphere_rotation_preserves_exact_round_volume (-θ)
   have hR : Continuous R := (RoundS4CyclicGeometry.sphereRotate_smooth θ).continuous
   have hRinv : Continuous Rinv := (RoundS4CyclicGeometry.sphereRotate_smooth (-θ)).continuous
-  run_tac do
-    liftM (b581Boundary "ACTUAL_TOTAL_ACTION_AND_MEASURE")
   let AP (r : S4) : C →ₗ[ℂ] C :=
     (IP (R r)).toLinearMap.comp ((P r).toLinearEquiv.toLinearMap.comp (XP r))
   let AM (r : S4) : C →ₗ[ℂ] C :=
@@ -238,8 +221,6 @@ let S4 := S4StereographicMetric.S4;
     continuous_of_basis_readouts (EuclideanSpace.basisFun (Fin (n+n)) ℂ).toBasis S
       (fun i => hEvalCont _)
   have hTCont : Continuous T := hS.comp hRinv
-  run_tac do
-    liftM (b581Boundary "ACTUAL_COORDINATE_FIELD_AND_CONTINUITY")
   refine ⟨T, hR, hRinv, hLeft, hMeasure, hTCont, hT, ?_⟩
   intro x
   obtain ⟨s, hs⟩ := Quotient.exists_rep (WithLp.ofLp x).1
@@ -273,8 +254,6 @@ let S4 := S4StereographicMetric.S4;
   rw [ho, hi, ha]
   exact hAt (Rinv p) p (hRight p)
 
-run_cmd b581Boundary "DECLARATION_1"
 
-run_cmd b581Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameChiralDeckCoordinateHeatAction

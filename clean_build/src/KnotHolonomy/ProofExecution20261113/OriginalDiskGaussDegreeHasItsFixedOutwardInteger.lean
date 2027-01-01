@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalGaussTargetBoundaryUsesItsFixedOutwardCoordinates
-import KnotHolonomy.ProofExecution20261113.OriginalDiskDegreeReadsItsActualTorusBoundary
 
 noncomputable section
 set_option autoImplicit false

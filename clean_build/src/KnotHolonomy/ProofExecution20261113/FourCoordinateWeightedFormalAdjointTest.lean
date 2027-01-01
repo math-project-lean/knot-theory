@@ -13,30 +13,13 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 4096
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateWeightedFormalAdjointTest
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B332:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7bae7c484303_B332_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B332" then
-    IO.FS.withFile "B332_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev Operator := Coordinates →L[ℂ] Coordinates
@@ -122,7 +105,6 @@ private theorem formal_adjoint_zero (A : Fin 4 → E4 → Operator) (B : E4 → 
   simp only [hD, image_eq_zero_of_notMem_tsupport hx,
     map_zero, Finset.sum_const_zero, neg_zero, add_zero]
 
-run_cmd recordBoundary "TRUE_FORMAL_ADJOINT_SMOOTHNESS_AND_SUPPORT_END"
 
 private theorem inner_real_left (r : ℝ) (v u : Coordinates) :
     inner ℂ (r • v) u = r • inner ℂ v u := by
@@ -154,7 +136,6 @@ private theorem continuous_compact_eq_zero_of_inner_integral (d : E4 → Coordin
     exact norm_eq_zero.mp (sq_eq_zero_iff.mp hx)
   exact Measure.eq_of_ae_eq hAe hd continuous_zero
 
-run_cmd recordBoundary "ZERO_SQUARED_NORM_FORCES_POINTWISE_ZERO_END"
 
 theorem original_weighted_dirac_formal_adjoint_pointwise :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -235,8 +216,6 @@ theorem original_weighted_dirac_formal_adjoint_pointwise :
   have hx : Pstar φ x - RW x = 0 := congrFun hVanishing x
   exact sub_eq_zero.mp hx
 
-run_cmd recordBoundary "POINTWISE_WEIGHTED_FORMAL_ADJOINT_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeightedFormalAdjointTest
 

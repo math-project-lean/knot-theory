@@ -1,10 +1,5 @@
 import KnotHolonomy.Family.TwoBoxProjection
 import KnotHolonomy.Family.TwoBoxConnectorSourceCharts
-import KnotHolonomy.Geometry.RegularArcClock
-import KnotHolonomy.Unknotting.DiagramEquivalence.ParametricLocalMotion
-import KnotHolonomy.Unknotting.DiagramEquivalence.TripleNormalForms
-import KnotHolonomy.Unknotting.DiagramEquivalence.TripleSourceArcs
-import TauCeti.Analysis.Calculus.Hadamard
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 

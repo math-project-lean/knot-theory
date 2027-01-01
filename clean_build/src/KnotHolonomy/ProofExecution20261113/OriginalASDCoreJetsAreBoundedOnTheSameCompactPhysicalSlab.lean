@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 340000
@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCoreJetsAreBoundedOnThe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1243:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f57ed6445e07_B1243_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem bound_from_open_neighborhoods
     {M P I : Type*} [TopologicalSpace M] (base : P → M) (F : P → I → ℝ)
@@ -107,7 +95,6 @@ private theorem cover_ordinary_sum_bounded {F : Type*} [NormedAddCommGroup F] [N
   intro z hz
   exact (hB ⟨z,hz,rfl⟩).trans ((le_max_right 0 B).trans (le_add_of_nonneg_left zero_le_one))
 
-run_cmd recordBoundary "OPEN_ACTUAL_AXIS_IMAGES_AND_COMPACT_FINITE_BOUNDS_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -197,7 +184,6 @@ theorem the_same_original_core_jets_are_uniformly_bounded_on_actual_compact_subs
       hGeom.ends, hGeom.atlasReduction, hGeom.coverConnection⟩
   have hUnitSmooth : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ Sunit.weight := contMDiff_const
   have hUnitPos (p : P) : 0 < Sunit.weight p := zero_lt_one
-  run_tac liftM (recordBoundary "ORIGINAL_UNWEIGHTED_CORE_TENSOR_AND_GEOMETRY_OPENED")
   have hAxis (s : Completion.Surface disk) :
       ∃ O : Set M, IsOpen O ∧ Completion.surfaceMap disk s ∈ O ∧
         ∃ C > (0 : ℝ), ∀ p : P, p.val ∈ O → ∀ j : Fin 3, jetNorm p j ≤ C := by
@@ -241,7 +227,6 @@ theorem the_same_original_core_jets_are_uniformly_bounded_on_actual_compact_subs
     have hb' := hb.trans (mul_le_mul_of_nonneg_left (hOrdinary z (hSub hz)) hA.le)
     change jetNorm (ASDAdjoint.coverPoint ν C.chart liftPoint) j ≤ A * B at hb'
     rwa [hpLift] at hb'
-  run_tac liftM (recordBoundary "SAME_AXIS_LIFT_AND_THREE_JETS_BOUNDED_ON_ACTUAL_OPEN_IMAGE")
   have hRegular (p₀ : P) :
       ∃ O : Set M, IsOpen O ∧ p₀.val ∈ O ∧
         ∃ C > (0 : ℝ), ∀ p : P, p.val ∈ O → ∀ j : Fin 3, jetNorm p j ≤ C := by
@@ -295,7 +280,6 @@ theorem the_same_original_core_jets_are_uniformly_bounded_on_actual_compact_subs
     calc
       jetNorm p j = F j z := hNorm.symm
       _ ≤ B := hBound j z hz
-  run_tac liftM (recordBoundary "SAME_REGULAR_FRAME_READS_BOUND_THE_OLD_PHYSICAL_NORM")
   have hLocal (x : M) : ∃ O : Set M, IsOpen O ∧ x ∈ O ∧
       ∃ C > (0 : ℝ), ∀ p : P, p.val ∈ O → ∀ j : Fin 3, jetNorm p j ≤ C := by
     by_cases hx : x ∈ Set.range (Completion.surfaceMap disk)
@@ -304,7 +288,5 @@ theorem the_same_original_core_jets_are_uniformly_bounded_on_actual_compact_subs
     · exact hRegular ⟨x,hx⟩
   exact bound_from_open_neighborhoods (Subtype.val : P → M) jetNorm Q hQ hLocal
 
-run_cmd recordBoundary "SAME_ORIGINAL_THREE_JETS_BOUNDED_ON_COMPACT_AMBIENT_SET"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCoreJetsAreBoundedOnTheSameCompactPhysicalSlab

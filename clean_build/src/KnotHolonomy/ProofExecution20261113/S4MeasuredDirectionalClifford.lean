@@ -1,10 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
 import KnotHolonomy.ProofExecution20261113.S4RoundL2Projection
 import KnotHolonomy.ProofExecution20261113.S4RoundJetCoordinates
-import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordSmooth
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 
 noncomputable section
 
@@ -45,23 +41,6 @@ open Filter
 open KnotHolonomy.ProofExecution20261113.S4RoundL2Projection
 open scoped BigOperators Manifold ContDiff TensorProduct InnerProductSpace MeasureTheory ENNReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B250:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9e6298cb6952_B250_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B250" then
-    IO.FS.withFile "B250_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -97,7 +76,6 @@ private theorem operator_continuous_from_columns (n : ℕ) (P : S4 → Coordinat
   exact hsum
 
 
-run_cmd recordBoundary "FINITE_OPERATOR_COLUMNS_END"
 
 private theorem norm_le_of_scaled_square {a b r : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h : a ^ 2 = r * b ^ 2) (hr : r ≤ 1) : a ≤ b := by
@@ -142,7 +120,6 @@ private theorem restricted_field (n : ℕ) (R : Submodule ℂ (Measured n))
   · intro f
     exact hValue f.1
 
-run_cmd recordBoundary "ROUND_L2_RESTRICTION_END"
 
 theorem round_measured_directional_clifford_fields :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -292,7 +269,5 @@ theorem round_measured_directional_clifford_fields :
   exact ⟨Mplus, Mminus, hMplus, hMminus, bMplus, bMminus, hMplusValue, hMminusValue,
     hFixedPlus, hFixedMinus, Tplus, Tminus, hTplus, hTminus, hBNplus, hBNminus, hAEplus, hAEminus⟩
 
-run_cmd recordBoundary "BOTH_ACTUAL_DIRECTIONAL_CLIFFORD_FIELDS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4MeasuredDirectionalClifford

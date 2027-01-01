@@ -1,9 +1,7 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeLeftReturnIsItsActualPhysicalCutoffSquare
 import KnotHolonomy.ProofExecution20261113.OriginalASDLeftPhysicalScalarGraphHasTheSameCompactPeriodicComparison
 import KnotHolonomy.ProofExecution20261113.OriginalASDRightPhysicalScalarBodyHasItsActualCompactDefect
-import KnotHolonomy.ProofExecution20261113.OriginalASDPeriodicBodyHasItsExactTwoSquareCutoffDefects
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalSquarePartitionAssemblesTheSameNativeParametrix
-import KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeReadAndHaarRestoreAgreeInAllTwentyOneSlots
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -18,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameBodyInverseHasBothN
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1203:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b3eec9f0e0a1_B1203_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem left_cutoff_defect {X Y H : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -57,7 +43,6 @@ private theorem left_cutoff_defect {X Y H : Type*}
     have hCorrection : IsCompactOperator (Inv.comp W) := hW.clm_comp Inv
     exact (hLead.add hCorrection).clm_comp R
 
-run_cmd recordBoundary "ACTUAL_LEFT_DEFECT_PLUS_COMPARISON_AND_COMPACTNESS_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -277,26 +262,19 @@ theorem same_body_return_has_both_literal_compact_defects_on_the_original_native
     J0 D T aCoef bCoef cCoef Au Bu Cu hAu hBu hCu Pper
     M Scut Inv M1 M2 hM hM1 hM2 hCut0 hCut1 hCut2 hNative B ER hER square
     In CutX W hReturn hCutXCore hGraph hW KL hKL KX
-  run_tac liftM (recordBoundary "ORIGINAL_BODY_TELESCOPE_OPENED")
   have hLeft : CutX - B.comp N0 = KX ∧ IsCompactOperator KX :=
     left_cutoff_defect R N0 IY M Inv Pper In W CutX hReturn hGraph hW hKL
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_LEFT_DEFECT_ATTACHED")
   have hRightGeometry :=
     @OriginalASDRightPhysicalScalarBodyHasItsActualCompactDefect.same_native_scalar_right_composition_has_its_actual_physical_square_and_compact_defect.{u}
       K disk ν omega S hGeom hAdj hTan s Q hQ hQU
   have hRightCore := hRightGeometry Y hY read hCoreRead
   have hRightDeck := @hRightCore Gamma instGamma hDeck hMPdeck hDeckExact hDeckBack hInvariant
-  run_tac liftM (recordBoundary "PUBLISHED_RIGHT_NATIVE_CORE_AND_DECK_INPUTS_ATTACHED")
   have hRightReturn := hRightDeck χ η hχ hχQ hχDeck hη hηQ hηOne Ret hRetSupp hRetRead hRetCore hRetInject
   have hRightMaps := hRightReturn X hX ads x0 Laff hjac hvol hBox R N0 IY hIY hN0Supp
-  run_tac liftM (recordBoundary "PUBLISHED_RIGHT_SAME_RETURN_AND_AFFINE_INPUTS_ATTACHED")
   have hRightPeriodic := hRightMaps J0 D T aCoef bCoef cCoef Au Bu Cu hAu hBu hCu
   obtain ⟨CutY,KY,hRight,hKY,hRightRead,hRightCoreValue⟩ :=
     hRightPeriodic M Scut Inv M1 M2 hM hM1 hM2 hCut0 hCut1 hCut2 hNative hER
-  run_tac liftM (recordBoundary "PUBLISHED_RIGHT_SAME_PERIODIC_COEFFICIENTS_AND_VALUES_ATTACHED")
   exact ⟨CutY,KY,hLeft.1,hLeft.2,hRight,hKY,hRightRead,hRightCoreValue⟩
 
-run_cmd recordBoundary "SAME_BODY_MAP_WITH_BOTH_ORIGINAL_NATIVE_COMPACT_DEFECTS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameBodyInverseHasBothNativeCompactDefects

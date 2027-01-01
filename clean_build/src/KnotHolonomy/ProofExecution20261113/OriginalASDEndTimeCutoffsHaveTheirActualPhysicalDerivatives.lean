@@ -8,7 +8,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 240000
@@ -18,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeCutoffsHaveTheir
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1004:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f04cadac0e64_B1004_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 
@@ -143,7 +131,6 @@ private theorem ambient_end_transition_profiles {K : Representative} {disk : Imm
       by_contra hn
       exact (mem_support.mp hx) (hZero x hn)
 
-run_cmd recordBoundary "ACTUAL_AMBIENT_PROFILES_DECL_DONE"
 
 private theorem cylinder_step_derivative (a : ℝ)
     (p : UnitS3 × Completion.PositiveTime) (v : TangentSpace Completion.ambientEndModel p) :
@@ -212,7 +199,6 @@ private theorem scalar_mvfderiv_zero_of_germ {M : Type*} [TopologicalSpace M]
     exact DFunLike.congr_fun he u
   exact hv.trans (mvfderiv_const 0)
 
-run_cmd recordBoundary "ACTUAL_END_DERIVATIVES_DECL_DONE"
 
 private theorem cartan_cutoff_jet {K : Representative} {disk : ImmersedDisk K} {G : Completion.Geometry disk}
     (E : ASDSectors.FramedSU2Bundle.{u} disk G) (J : ASDAdjoint.Geometry E) :
@@ -292,7 +278,6 @@ private theorem cartan_cutoff_jet {K : Representative} {disk : ImmersedDisk K} {
     rw [hDiffer, D.isCovariantDerivativeOnUniv.zero, scalar_mvfderiv_zero_of_germ φ q (hCutGerm q hq)]
     simp
 
-run_cmd recordBoundary "ORIGINAL_CARTAN_JET_DECL_DONE"
 
 theorem both_original_end_time_profiles_supply_the_same_physical_smooth_cutoffs_and_cartan_column :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -584,7 +569,5 @@ theorem both_original_end_time_profiles_supply_the_same_physical_smooth_cutoffs_
     change cut false 2 q • ζ q v = ζ q v
     rw [he, one_smul]
 
-run_cmd recordBoundary "ORIGINAL_TWO_END_CUTOFF_AND_JET_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeCutoffsHaveTheirActualPhysicalDerivatives

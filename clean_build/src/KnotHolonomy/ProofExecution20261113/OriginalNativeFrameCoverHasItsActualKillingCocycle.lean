@@ -15,24 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNativeFrameCoverHasItsActu
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B886:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4f69059f06be_B886_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B886" then
-    IO.FS.withFile "B886_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem frameProduct {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (s t w : Fin 2 → V)
@@ -78,7 +60,6 @@ private theorem liftedFrameIntertwines {V W : Type u}
       intro k _
       rw [inner_smul_right,mul_comm]
 
-run_cmd recordBoundary "ACTUAL_FRAME_PRODUCT_AND_SAME_LIFT_INTERTWINING"
 
 private theorem iterateIntertwining {S : Type} {M : Type} [Monoid M]
     (R : S → S) (W : Set S) (hR : MapsTo R W W) (f : S → M) (τ : M)
@@ -95,7 +76,6 @@ private theorem iterateIntertwining {S : Type} {M : Type} [Monoid M]
       _ = τ * (f ((R^[n]) p) * τ ^ n) := by rw [h _ ih.1,mul_assoc]
       _ = τ ^ (n+1) * f p := by rw [ih.2,pow_succ',mul_assoc]
 
-run_cmd recordBoundary "SAME_ORIGINAL_GENERATOR_ITERATES"
 
 theorem the_original_native_frame_cover_has_its_actual_killing_cocycle :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -191,8 +171,6 @@ let G := Matrix.specialUnitaryGroup (Fin 2) ℂ;
   rw [←RoundS4CyclicGeometry.sphereRotate_iterate θ r p]
   exact hResult
 
-run_cmd recordBoundary "ACTUAL_NATIVE_SMOOTH_COCYCLE_AND_POWER_CONJUGATION"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeFrameCoverHasItsActualKillingCocycle

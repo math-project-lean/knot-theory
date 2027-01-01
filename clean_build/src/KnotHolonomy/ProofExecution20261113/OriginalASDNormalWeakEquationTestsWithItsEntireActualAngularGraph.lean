@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped ContDiff InnerProductSpace BigOperators ENNReal _root_.Topology
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 23000000
@@ -16,17 +16,6 @@ universe u
 open KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseReadsItsActualAngularSquareAndMixedJets
 open scoped ComplexConjugate
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1161:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_02d87253d972_B1161_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev timeVolume := (volume : Measure ℝ)
 private abbrev TimeLp (V : Type*) [NormedAddCommGroup V] := Lp V 2 timeVolume
@@ -105,7 +94,6 @@ private theorem finite_modes_pairing_limit {V : Type*} [NormedAddCommGroup V] [I
     exact integral_finsetSum _ (fun j _ => hInt j)
   simpa only [hRead] using hLim
 
-run_cmd recordBoundary "ACTUAL_FINITE_HILBERT_TESTS_CONVERGE_IN_PAIRING"
 
 private theorem deriv_of_linear_read {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (A : E →L[ℝ] F) {f : ℝ → E}
@@ -208,7 +196,6 @@ private theorem weak_time_against_full_test {V : Type*} [NormedAddCommGroup V]
   rw [hEq] at hLeft
   exact tendsto_nhds_unique hLeft hRight
 
-run_cmd recordBoundary "ACTUAL_TIME_WEAK_IDENTITIES_FOR_FULL_VECTOR_TESTS"
 
 private theorem angular_modes_are_symmetric {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] [CompleteSpace V] (b : HilbertBasis ℕ ℂ V)
@@ -256,7 +243,6 @@ private theorem normal_test_pairing_algebra {E : Type*} [NormedAddCommGroup E]
   simp only [inner_sub_left,inner_smul_left,inner_add_right,inner_sub_right,inner_smul_right,
     hAngular,hFirst,hSecond,Complex.conj_ofReal]
   ring
-run_cmd recordBoundary "SAME_ANGULAR_GRAPH_SYMMETRY_AND_MODE_MAP_INJECTIVITY"
 
 theorem the_same_weighted_normal_source_satisfies_the_full_angular_graph_test_identity :
 ∀ (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V],
@@ -359,7 +345,5 @@ theorem the_same_weighted_normal_source_satisfies_the_full_angular_graph_test_id
   exact normal_test_pairing_algebra (T0 f) (Tt f) (Ttt f) (Tww f) p0 p1 p2 w
     (2 * κ) (κ ^ 2) hPairA hPairT hPairTT
 
-run_cmd recordBoundary "EXACT_WEIGHTED_GRAPH_TEST_IDENTITY_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalWeakEquationTestsWithItsEntireActualAngularGraph

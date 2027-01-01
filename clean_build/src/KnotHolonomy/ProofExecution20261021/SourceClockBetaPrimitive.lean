@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceNativeClockLog
-import KnotHolonomy.Handoff20261011.ActualTargetFullDomain
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
@@ -36,11 +35,6 @@ noncomputable section
 private theorem sourceCircleDimension : Fact (Module.finrank ℝ ℂ = 1 + 1) :=
   Complex.finrank_real_complex_fact
 attribute [local instance] sourceCircleDimension
-
-run_cmd do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/SourceClockBetaPrimitive.LAST.txt" "F1:01:DATA"
-  Lean.logInfo "SOURCE_CLOCK_BETA_PRIMITIVE:F1:01:DATA"
 
 /-- The actual canonical unit of the flat real tangent space. -/
 def realUnit (t : ℝ) : TangentSpace 𝓘(ℝ, ℝ) t :=
@@ -140,10 +134,6 @@ private theorem betaLiftPrimitive_contDiff
   rw [heq]
   exact (ContinuousLinearMap.toSpanSingletonLIE ℝ ℝ).contDiff.comp
     (betaLiftCoefficient_contDiff beta hbeta)
-
-run_cmd do
-  IO.FS.writeFile "temp/SourceClockBetaPrimitive.LAST.txt" "F1:02:LIFT_FTC"
-  Lean.logInfo "SOURCE_CLOCK_BETA_PRIMITIVE:F1:02:LIFT_FTC"
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem affine_mfderiv_realUnit (a v t : ℝ) :
@@ -254,10 +244,6 @@ private theorem primitive_contMDiffAt (m : ℕ) (hm : 2 ≤ m)
   exact Filter.Eventually.of_forall (fun q =>
     (primitive_eq_lift_difference m hm beta hbeta q (localClockAngle m p q)
       (localClockAngle_exp m p q)))
-
-run_cmd do
-  IO.FS.writeFile "temp/SourceClockBetaPrimitive.LAST.txt" "F1:03:LOCAL_CLOCK"
-  Lean.logInfo "SOURCE_CLOCK_BETA_PRIMITIVE:F1:03:LOCAL_CLOCK"
 
 /- Point-equality transport is made explicit before a native beta is evaluated. -/
 private theorem beta_point_cast
@@ -400,11 +386,6 @@ theorem betaClockPrimitive_spatial_spec :
     simpa only [Function.comp_def, nativeTubeSourceDerivativeEquiv_apply] using hchain.trans hvalue
 
 
-run_cmd do
-  IO.FS.writeFile "temp/SourceClockBetaPrimitive.LAST.txt" "F1:04:ALL_NATIVE_TANGENTS"
-  Lean.logInfo "SOURCE_CLOCK_BETA_PRIMITIVE:F1:04:ALL_NATIVE_TANGENTS"
-
-
 theorem reference_actual_primitive_spec :
   ∀ (m : ℕ) (hm : 2 ≤ m) (omega : ℝ),
   (∀ s : Circle, (referencePrimitive m hm omega) (s,0) = 0) ∧
@@ -502,6 +483,3 @@ attribute [local instance] KnotHolonomy.ProofExecution20261021.SourceClockBetaPr
 #check (@KnotHolonomy.ProofExecution20261021.SourceClockBetaPrimitive.fullNativePrimitive : ∀ (m : ℕ) (hm : 2 ≤ m) (t : fullBirthParameterOpen m hm), Source → ℝ)
 #check (@KnotHolonomy.ProofExecution20261021.SourceClockBetaPrimitive.fullResiduePrimitive : ∀ (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResidueInterval m), Source → ℝ)
 
-run_cmd do
-  IO.FS.writeFile "temp/SourceClockBetaPrimitive.LAST.txt" "F1:05:SOURCE_EOF"
-  Lean.logInfo "SOURCE_CLOCK_BETA_PRIMITIVE:F1:05:SOURCE_EOF_NOT_PASS"

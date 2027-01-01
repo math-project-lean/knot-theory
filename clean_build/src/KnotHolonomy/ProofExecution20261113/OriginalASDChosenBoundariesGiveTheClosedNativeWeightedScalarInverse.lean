@@ -1,9 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDClosedScalarDomainsCarryTheSameWeightedFullInverse
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualOpenEndsSupplyTheSameGlobalTimeAndProductCylinder
-import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedIncomingCartanUsesEverySamePhysicalNormalJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDOneNativeReferenceOperatorHasTheActualGlobalParametrix
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeWeightedFullInverseHasTheSameInhomogeneousPhysicalWeakEquation
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone Topology KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -20,21 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDChosenBoundariesGiveThe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1416:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1416_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_a78cbc628590_B1416_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 private theorem singleton_vector_is_constant {A : Type*} (v : A) :
@@ -44,7 +25,6 @@ private theorem singleton_vector_is_constant {A : Type*} (v : A) :
   subst i
   rfl
 
-run_cmd recordBoundary "ACTUAL_FIRST_JET_SINGLETON_EVALUATION_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -387,7 +367,6 @@ theorem the_actual_chosen_boundary_data_give_one_weighted_inverse_with_its_physi
   obtain ⟨Ain,γ,hγ,hIncomingNormal,hIncomingFlat,hActual⟩ :=
     hChoose ν hNν ell hEll hν z₀
   refine ⟨Ain,γ,hγ,hIncomingNormal,hIncomingFlat,?_⟩
-  run_tac liftM (recordBoundary "ORIGINAL_BOUNDARY_AND_COMMON_GAP_CHOSEN_BEFORE_RAW")
   intro disk S hIncoming hOutgoing hNormal hFlat hGeom hReg hδ hδγ G P
   letI := G.ambientT2
   letI := G.ambientSecondCountable
@@ -426,11 +405,9 @@ theorem the_actual_chosen_boundary_data_give_one_weighted_inverse_with_its_physi
     OriginalASDActualOpenEndsSupplyTheSameGlobalTimeAndProductCylinder.the_original_two_open_ends_supply_the_literal_region_time_origins_and_product_measure
       S hGeom
   have hTimeMeas (e : Bool) : Measurable (readTime e) := (hTimeCM e).2
-  run_tac liftM (recordBoundary "ACTUAL_OPEN_END_REGION_TIME_AND_ORIGINAL_WEIGHT")
   obtain ⟨ζ,hZSmooth,hZUnitParallel,hZOutside,hZAction,hSpec⟩ :=
     hActual S hIncoming hOutgoing hNormal hFlat hGeom hWeight hδ hδγ
       region readTime hOpen hRegion hTime hTimeMeas
-  run_tac liftM (recordBoundary "SAME_CARTAN_TENSOR_AND_NORMAL_SPECTRUM")
   obtain ⟨eb,readScalar,freq,ι,TB,hI,hSelf,hClosed,hSym,hIota,hFreq,hFinite,
     hSquareZero,hPhysical,hModal,hBasis,hFreqZero,hFreqGap,hc,hNorm0,hRead0,
     oldEb,oldFreq,perm,phase,hPhase1,hPhaseOther,hEb,hFreqPerm,hWeakPerm,
@@ -449,7 +426,6 @@ theorem the_actual_chosen_boundary_data_give_one_weighted_inverse_with_its_physi
     (hBorel q).2.2.2
   have hGap (e : Bool) (j : ℕ) : γ ≤ freq e j ∨ e = false ∧ freq e j = 0 :=
     (hFreqGap e j).imp id (fun h => ⟨h.1,h.2.2⟩)
-  run_tac liftM (recordBoundary "ORIGINAL_NORMAL_MAPS_AND_ALL_CHOSEN_WITNESSES_RETAINED")
   have hAssembly :=
     OriginalASDOneNativeReferenceOperatorHasTheActualGlobalParametrix.the_original_open_ends_and_closed_native_pair_supply_the_same_reference_parametrix
       S hGeom hReg hFlat ell hEll hNormal (1/32) (by norm_num) (by norm_num)
@@ -458,20 +434,15 @@ theorem the_actual_chosen_boundary_data_give_one_weighted_inverse_with_its_physi
       γ hδ hδγ hGap normalRead Tt Ttt Tww Bn
       (fun e x => ⟨(hSymbols e x).1,(hSymbols e x).2.1,(hSymbols e x).2.2.1,
         (hSymbols e x).2.2.2.2.2,hB e x⟩)
-  run_tac liftM (recordBoundary "B1415_APPLICATION_ON_THE_LITERAL_MODAL_INPUTS")
   obtain ⟨region',readTime',p₀',hRegionValue',hDisjoint',hOpen',hRegion',hHeight',hTimeCM',hTime',hOrigin',hDomains⟩ := hAssembly
-  run_tac liftM (recordBoundary "SAME_B1415_END_REGION_WITNESSES_UNPACKED")
   obtain ⟨X,Y,hX,hY,hClosedX,hClosedY,hReads⟩ := hDomains
-  run_tac liftM (recordBoundary "SAME_B1415_TWO_CLOSED_SUBMODULES_UNPACKED")
   obtain ⟨encX,encY,N0,readX,readY,hEncX,hEncY,hPhysX,hPhysY,
     hReadXlin,hReadYlin,hReadXCore,hReadYCore,hN0Core,hPointwise,hParametrix⟩ := hReads
-  run_tac liftM (recordBoundary "SAME_B1415_PHYSICAL_READ_AND_REFERENCE_OPERATOR_UNPACKED")
   obtain ⟨Qref,hCompX,hCompY,hWeights⟩ := hParametrix
   obtain ⟨endWeight,bodyWeight,hEndValues,hOutside,hPartition⟩ := hWeights
   obtain ⟨n,bodyCut,Bbody,Bend,CutX,EX,CutY,EY,
     EndX,DX,EndY,DY,hSquares,hBodyDef,hEndDef,hCutX,hCutY,hQref,hQx,hQy,hSumCompX,hSumCompY⟩ :=
     hPartition
-  run_tac liftM (recordBoundary "SAME_B1415_CLOSED_DOMAIN_WITNESSES_UNPACKED")
   have hRegionEq : region' = region :=
     funext fun e => (hRegionValue' e).trans (hRegionValue e).symm
   have hTimeEq : readTime' = readTime :=
@@ -483,7 +454,6 @@ theorem the_actual_chosen_boundary_data_give_one_weighted_inverse_with_its_physi
       1 < z.2.val ∧ ASDGeometry.endPoint G e z hz = q := hRegionEq ▸ hRegion'
   have hTimeForInverse : ∀ e z (hz : endMap e z ∉ Set.range (Completion.surfaceMap disk)),
       1 < z.2.val → readTime e (ASDGeometry.endPoint G e z hz) = z.2.val := hTimeEq ▸ hTime'
-  run_tac liftM (recordBoundary "ONE_CLOSED_REFERENCE_OPERATOR_AND_BOTH_ACTUAL_COMPACT_DEFECTS")
   refine ⟨X,Y,hX,hY,hClosedX,hClosedY,encX,encY,N0,readX,readY,hEncX,hEncY,hPhysX,hPhysY,
     hReadXlin,hReadYlin,hReadXCore,hReadYCore,hN0Core,hPointwise,Qref,hCompX,hCompY,
     endWeight,bodyWeight,hEndValues,hOutside,n,bodyCut,Bbody,Bend,CutX,EX,CutY,EY,
@@ -504,13 +474,11 @@ theorem the_actual_chosen_boundary_data_give_one_weighted_inverse_with_its_physi
       CovariantSobolev.jetAt ad g Dref.val ζ 1 q ![CovariantSobolev.tangentFrame q i] = 0 := by
     rw [singleton_vector_is_constant]
     exact (hZUnitParallel q hq).2.2 (CovariantSobolev.tangentFrame q i)
-  run_tac liftM (recordBoundary "SAME_COMPLETE_X_PHYSICAL_CORES_AND_PARALLEL_CARTAN_FOR_FULL_INVERSE")
   have hZNorm (q : P) (hq : q ∈ region false) : ‖ζ q 0‖ = 1 :=
     (hZUnitParallel q hq).1
   have hZTarget (q : P) (hq : q ∈ region false) :
       originalActualAdjointEndCoefficient S.bundle false q (ζ q 0) = target :=
     (hZUnitParallel q hq).2.1
-  run_tac liftM (recordBoundary "B1431_CONSUMES_THE_SAME_ORIGINAL_CLOSED_SCALAR_PAIR")
   exact OriginalASDClosedScalarDomainsCarryTheSameWeightedFullInverse.the_same_closed_native_scalar_pair_has_the_weighted_full_inverse_and_weak_equation.{u}
     S hGeom hFlat hReg hBorel region readTime
     hOpenForInverse hDisjointForInverse hRegionForInverse hTimeForInverse hTimeMeas
@@ -520,7 +488,5 @@ theorem the_actual_chosen_boundary_data_give_one_weighted_inverse_with_its_physi
     hν z₀ eb freq readScalar ι TB hI hIota hPhysical hModal γ hγ hδ hδγ
     hFreqZero hFreqGap hc hNorm0 hRead0
 
-run_cmd recordBoundary "ORIGINAL_CONTRACT_SAME_LOW_INVERSE_CONSUMED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDChosenBoundariesGiveTheClosedNativeWeightedScalarInverse

@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
-import KnotHolonomy.ProofExecution20261113.RoundS4CyclicGeometry
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.WithDensity

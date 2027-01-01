@@ -15,24 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualNormalChartsMatchTheFixedA
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B734:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_555e10fa7ac7_B734_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B734" then
-    IO.FS.withFile "B734_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev W := ℝ × ℝ
 private abbrev n₁ : E5 := EuclideanSpace.single 3 (1 : ℝ)
@@ -149,7 +131,6 @@ private theorem basis_normal_zero (i : Fin 4) (hi : i < 2) :
     basis i 2 = 0 ∧ basis i 3 = 0 := by
   fin_cases i <;> simp [basis] at hi ⊢
 
-run_cmd recordBoundary "LITERAL_TWO_STEREOGRAPHIC_DERIVATIVES_AND_ROTATION_COORDINATES"
 
 theorem the_same_actual_local_normal_chart_matches_the_fixed_axis_tube :
 let Z := E4 × E4;
@@ -211,7 +192,6 @@ let b₀ := S4StereographicMetric.basis;
   have hy3 : sigma c y 3 = 0 := hAxis.1
   have hy4 : sigma c y 4 = 0 := hAxis.2
   obtain ⟨h2, h3⟩ := axisCoordinates c y hy3 hy4
-  run_tac do liftM (recordBoundary "SAME_B732_ORIENTED_TANGENT_BASIS_AT_THE_AXIS_CENTER")
   refine ⟨hp, h2, h3, hpAxis, B, hBasis, hOrientation, hRound, ?_⟩
   intro col
   have hf (i : Fin 4) : col i = (conformalFactor y)⁻¹ • ambientDerivative c y (b₀ i) := by
@@ -253,7 +233,6 @@ let b₀ := S4StereographicMetric.basis;
     change (conformalFactor y)⁻¹ • ambientDerivative c y (basis 3) = n₂
     rw [← arg_basis_three, hNArg]
     simp [normal]
-  run_tac do liftM (recordBoundary "SAME_POSITIVE_ORDERED_NORMAL_COLUMNS_IN_BOTH_CHARTS")
   have hpRotation (θ : ℝ) : RoundS4CyclicGeometry.sphereRotate θ p = p :=
     RoundS4CyclicGeometry.axis_fixed θ p hpAxis
   have hpVector (θ : ℝ) :
@@ -293,6 +272,5 @@ let b₀ := S4StereographicMetric.basis;
   rw [show RoundS4CyclicGeometry.rotationIsometry θ (normal z) = normal (turn θ z)
     from rotation_normal θ z]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualNormalChartsMatchTheFixedAxisTube

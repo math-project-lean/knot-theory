@@ -16,23 +16,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open Set Filter MeasureTheory
 open scoped _root_.Topology MeasureTheory ENNReal ContDiff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B289:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7890919fc9c6_B289_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B289" then
-    IO.FS.withFile "B289_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem dimension_four : Module.finrank ℝ E4 = 4 :=
   finrank_euclideanSpace_fin
@@ -46,7 +29,6 @@ private theorem unit_ball_real_volume :
     simpa [dimension_four, Nat.factorial] using h
   rw [measureReal_def, hVolume, ENNReal.toReal_ofReal (by positivity)]
 
-run_cmd recordBoundary "ACTUAL_E4_BALL_MASS_END"
 
 private def radialDensity (ε r : ℝ) : ℝ :=
   2 * ε ^ 2 / (Real.pi ^ 2 * (r ^ 2 + ε ^ 2) ^ 3)
@@ -114,7 +96,6 @@ private theorem derivative_mass (ε : ℝ) (hε : 0 < ε) :
   refine ⟨integrableOn_Ioi_deriv_of_nonneg' hDeriv hNonnegative hLim, ?_⟩
   rw [integral_Ioi_of_hasDerivAt_of_nonneg' hDeriv hNonnegative hLim, hOrigin, sub_zero]
 
-run_cmd recordBoundary "ACTUAL_POSITIVE_RADIAL_IMPROPER_INTEGRAL_END"
 
 private theorem density_integrable_mass (ε : ℝ) (hε : 0 < ε) :
     Integrable (density ε) volume ∧ (∫ x : E4, density ε x) = 1 := by
@@ -142,7 +123,6 @@ private theorem density_integrable_mass (ε : ℝ) (hε : 0 < ε) :
     simp only [nsmul_eq_mul, smul_eq_mul, Nat.cast_ofNat]
     field_simp [Real.pi_ne_zero] <;> ring
 
-run_cmd recordBoundary "ACTUAL_LEBESGUE_MASS_ONE_END"
 
 private theorem density_scaling (ε : ℝ) (hε : 0 < ε) (x : E4) :
     density ε x = (ε ^ 4)⁻¹ * density 1 (ε⁻¹ • x) := by
@@ -171,8 +151,6 @@ theorem newton_regularization_density_exact_mass_and_scaling :
   · intro x
     simpa only [density, radialDensity, one_pow, mul_one] using density_scaling ε hε x
 
-run_cmd recordBoundary "EXACT_NEWTON_REGULARIZATION_DENSITY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonRegularizationMass
 

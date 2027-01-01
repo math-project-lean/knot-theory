@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalRoundUnknotSplitsItsActualSourcePlane
 import KnotHolonomy.ProofExecution20261113.OriginalImmersedDiskHasItsActualPositiveRadialNormalFrame
-import KnotHolonomy.Dots.Development.ImmersedCobordism.PuncturedBoundaryMaps
 
 noncomputable section
 set_option autoImplicit false

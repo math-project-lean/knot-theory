@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.SourceExistingFamilyTransport
 import KnotHolonomy.Handoff20261011.ActualTargetBirthFullCohomology
-import KnotHolonomy.Handoff20261011.PresentedMeridianFlip
 import KnotHolonomy.ProofExecution20261021.SourceMarkedFamilyAlignment
 import Mathlib.Tactic
 
@@ -29,11 +28,6 @@ namespace KnotHolonomy.ProofExecution20261021.SourceOriginalRepresentationCompar
 attribute [local instance] KnotHolonomy.Dots.Development.BoundaryTransport.boundaryMatrixAddCommGroup
   KnotHolonomy.Dots.Development.BoundaryTransport.boundaryMatrixModule
   KnotHolonomy.Dots.Development.BoundaryTransport.boundaryMatrixTopology
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalRepresentationComparison.LAST.txt" "SOURCE_ORIGINAL_COMPARISON_START")
-  Lean.logInfo "SOURCE_ORIGINAL_COMPARISON_START"
 
 /-- No normalization denominator or conjugacy choice occurs, even at birth. -/
 def birthSwapInverseFrame (m : ℕ) (u : ℝ) : SU2 :=
@@ -133,11 +127,6 @@ theorem presentedMeridianFlip_secondGenerator (m : ℕ) :
   rw [presentedMeridianFlip_apply]
   rfl
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalRepresentationComparison.LAST.txt" "SOURCE_ORIGINAL_COMPARISON_TWO_GENERATORS_DECLARED")
-  Lean.logInfo "SOURCE_ORIGINAL_COMPARISON_TWO_GENERATORS_DECLARED"
-
 /-- Genuine whole-homomorphism comparison, with actual Q=T*R*H*W. -/
 theorem fullBirth_flip_conjugacy (m : ℕ) (hm : 2 ≤ m) (t : fullBirthParameterOpen m hm) :
     (fullBirthRepresentation m hm t).comp (presentedMeridianFlip m).toMonoidHom =
@@ -211,11 +200,6 @@ theorem old_full_model_eq_concrete (m : ℕ) (hm : 2 ≤ m)
     rw [birthPartner_eq_canonical_matrix m u (SU2Characters.sin_pos hzero hhalf).ne' hs0.le hs1.le,
       hphase, hy]
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalRepresentationComparison.LAST.txt" "SOURCE_ORIGINAL_COMPARISON_FULL_AND_OLD_PRESENTED_DECLARED")
-  Lean.logInfo "SOURCE_ORIGINAL_COMPARISON_FULL_AND_OLD_PRESENTED_DECLARED"
-
 /-- Literal equality on the original old SOURCE x,hx domain only. -/
 theorem old_sourceRepresentation_eq_full (m : ℕ) (hm : 2 ≤ m)
     (x : ParameterInterval m) (hx : x ∈ spectralParameters m) :
@@ -271,10 +255,6 @@ theorem pulledRepresentation_old_conjugacy (m : ℕ) (hm : 2 ≤ m)
         (SourceExistingFamilyTransport.sourceRepresentation m hm x hx) := by
   rw [pulledRepresentation_full_conjugacy, old_sourceRepresentation_eq_full]
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalRepresentationComparison.LAST.txt" "SOURCE_EOF")
-  Lean.logInfo "SOURCE_EOF"
 end KnotHolonomy.ProofExecution20261021.SourceOriginalRepresentationComparison
 
 /- Exactly the same module-local instances also govern appended full-type applications. -/

@@ -49,23 +49,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B350:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_31293079224d_B350_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B350" then
-    IO.FS.withFile "B350_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
@@ -133,7 +116,6 @@ private theorem coordinate_operator_zero_off_support
   simp only [fderiv_of_notMem_tsupport ℝ hx, ContinuousLinearMap.zero_apply,
     image_eq_zero_of_notMem_tsupport hx, map_zero, Finset.sum_const_zero, add_zero]
 
-run_cmd recordBoundary "HERMITIAN_AND_BOCHNER_TRANSFER_HELPERS_END"
 
 theorem native_original_weak_dirac_weighted_coordinate_test :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -450,8 +432,6 @@ theorem native_original_weak_dirac_weighted_coordinate_test :
       r rCoord hNative.2.1 hRightZero hRightCoordZero hPairR
     exact ⟨hLeftInt, hRightInt, hLeftValue.trans (hNative.2.2.trans hRightValue.symm)⟩
 
-run_cmd recordBoundary "ACTUAL_BOTH_WEAK_COORDINATE_TESTS_AND_LOCAL_L2_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeWeakDiracWeightedCoordinateTest
 

@@ -27,23 +27,6 @@ private abbrev AmbientTensor := H4 ⊗[ℂ] GaugeModel
 private abbrev PositiveFiber (p : S4) :=
   S4NativeSpinBundles.projectorFiber (S4AmbientClifford.Pplus p)
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B205:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d20c7d21c2d3_B205_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B205" then
-    IO.FS.withFile "B205_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def spinAction : SpinMatrix →ₗ[ℂ] H4 →ₗ[ℂ] H4 :=
   Matrix.toEuclideanLin.toLinearMap
@@ -85,7 +68,6 @@ private theorem positive_spin_pairs (p : S4)
       simpa only [P, spinAction_projected] using
         congrArg (fun a : SpinMatrix => spinAction a (s : H4)) hp.2.2⟩
 
-run_cmd recordBoundary "PROJECTOR_ACTION_END"
 
 private theorem sum_upper_triangle {R : Type*} [AddCommMonoid R] (q : Fin 4 → Fin 4 → R) :
     (∑ i : Fin 4, ∑ j : Fin 4, if i < j then q i j else 0) =
@@ -120,7 +102,6 @@ private theorem pure_positive_sum (p : S4)
   simp only [map_neg, LinearMap.neg_apply, TensorProduct.tmul_neg, TensorProduct.neg_tmul]
   abel
 
-run_cmd recordBoundary "PURE_TENSOR_CANCELLATION_END"
 
 theorem positive_ASD_tensor_contraction_eq_zero :
   ∀ (p : S4StereographicMetric.S4)
@@ -155,6 +136,5 @@ theorem positive_ASD_tensor_contraction_eq_zero :
   | add z w hz hw =>
     rw [map_add, map_add, hz, hw, add_zero]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4GaugeCliffordPositiveASDSelector

@@ -51,7 +51,7 @@ def ExpectedActualSignedResidualCommutesWithItsDeckPullback : Prop :=
             ∑ j : Fin 4, entry O j i • C ((a j).val.1 (O x))) →
           R r b = Q (R r a)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 

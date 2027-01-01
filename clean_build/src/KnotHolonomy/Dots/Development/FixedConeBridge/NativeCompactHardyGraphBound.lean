@@ -3,9 +3,6 @@ import KnotHolonomy.Dots.Development.FixedConeBridge.NativeAngularSquareAlgebra
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeAngularEnergyGreen
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeAngularMultiplierBound
 import KnotHolonomy.Dots.Development.SingularAnalysis.NativeCartesianRowsLinearity
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeNormalCalculus
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeOneFormInner
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeDivergenceCoefficients
 
 /-!
 # Genuine differential and compact energy suppliers for the native Hardy bound

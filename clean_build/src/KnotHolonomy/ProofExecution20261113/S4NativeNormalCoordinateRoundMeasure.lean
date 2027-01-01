@@ -19,20 +19,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4NativeNormalCoordinateRoundMeasure
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B636:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_50c347938767_B636_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B636" then
-    IO.FS.withFile "B636_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem sphere_unit (p : S4) : ‖(p : E5)‖ = 1 := by
   simpa only [Metric.mem_sphere, dist_zero_right] using p.property
@@ -103,7 +89,6 @@ private theorem chosen_stereographic_branch (p : S4) (ρ : ℝ) (hρ : ρ < Real
       rw [← hCharts.2.1]
       exact RoundS4CyclicGeometry.chartInfinity_leftInverse q hne
 
-run_cmd recordBoundary "SAME_STEREOGRAPHIC_CHART_CONTAINS_CAP"
 
 private theorem ambient_metric (c : Bool) (q u v : E4) :
     inner ℝ (ambientDerivative c q u) (ambientDerivative c q v) =
@@ -184,7 +169,6 @@ private theorem conformal_normal_jacobian (p : S4)
     e.norm_map] at hSqrt
   exact hSqrt
 
-run_cmd recordBoundary "CONFORMAL_COORDINATE_GRAM_AND_DETERMINANT"
 
 private theorem change_round_measure (c : Bool) (N : E4 → S4) (F : E4 → E4)
     (J : E4 → ℝ) (B : Set E4) (C : Set S4)
@@ -258,7 +242,6 @@ private theorem change_round_measure (c : Bool) (N : E4 → S4) (F : E4 → E4)
   change (ENNReal.ofReal (J x)).toReal * f (N x) = J x * f (N x)
   rw [ENNReal.toReal_ofReal hJNonneg]
 
-run_cmd recordBoundary "SAME_B212_NATIVE_RESTRICTED_MEASURE_CHANGE"
 
 set_option linter.unusedTactic false in
 theorem original_normal_exponential_transports_literal_round_measure_with_radial_jacobian :
@@ -341,7 +324,6 @@ theorem original_normal_exponential_transports_literal_round_measure_with_radial
         exact hq'
       · change expP (e (e.symm (logP q))) = q
         rw [e.apply_symm_apply, hLogExp]
-  run_tac do liftM (recordBoundary "SAME_B635_EXPONENTIAL_AND_EXACT_BALL_CAP")
   obtain ⟨c, T, hσInj, hT⟩ := chosen_stereographic_branch p ρ hHalf
   let F : E4 → E4 := fun x => T (N x)
   have hCoord (x : E4) (hx : x ∈ B) : sphereMap c (F x) = N x :=
@@ -371,13 +353,10 @@ theorem original_normal_exponential_transports_literal_round_measure_with_radial
       exact (congrArg (fun z : S4 => (z : E5)) (hCoord y hy)).symm
     exact conformal_normal_jacobian p expP e c F x hExpSmooth (hFD x hx) hGerm
       (fun b => (hGram (e x) b (hExpRange x hx)).2.2)
-  run_tac do liftM (recordBoundary "SAME_EXPD_AND_POSITIVE_JACOBIAN")
   have hTransport :=
     change_round_measure c N F J B C hNMeasure hJMeasure hB.measurableSet hOpenCap.measurableSet
       hCoord hFImage hFInj hFD hJac
   exact ⟨N, hExplicit, hNMeasure, hNZero, hOpenCap, hNInj, hNImage, hAngleN, hTransport⟩
 
-run_cmd recordBoundary "SAME_NATIVE_NORMAL_MEASURE_WHOLE_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeNormalCoordinateRoundMeasure

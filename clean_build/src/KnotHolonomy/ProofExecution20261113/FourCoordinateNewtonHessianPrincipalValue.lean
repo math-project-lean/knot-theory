@@ -14,7 +14,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Const
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 1000000
 
@@ -30,23 +30,6 @@ open scoped ContDiff
 open scoped MeasureTheory
 open scoped Topology
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B304:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_92f3f34ee5d1_B304_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B304" then
-    IO.FS.withFile "B304_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev regularized (ε : ℝ) (x : E4) : ℝ :=
   -(1 / (4 * Real.pi ^ 2)) * (‖x‖ ^ 2 + ε ^ 2)⁻¹
@@ -113,7 +96,6 @@ private theorem density_test_scaling (φ : E4 → ℝ) (ε : ℝ) (hε : 0 < ε)
         rw [smul_smul, inv_mul_cancel₀ hε.ne', one_smul]
       simp only [H, hy]
 
-run_cmd recordBoundary "ACTUAL_DENSITY_DILATION_AND_DIMENSION_END"
 
 private theorem density_test_limit {φ : E4 → ℝ}
     (hφ : Continuous φ) (hSupport : HasCompactSupport φ) :
@@ -156,7 +138,6 @@ private theorem density_test_limit {φ : E4 → ℝ}
   filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ)) (s := Ioi (0 : ℝ))] with ε hε
   exact (density_test_scaling φ ε hε).symm
 
-run_cmd recordBoundary "ACTUAL_SCALING_AND_MASS_ONE_LIMIT_END"
 
 private theorem regularized_directional_green {φ : E4 → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hSupport : HasCompactSupport φ) (ε : ℝ) (hε : 0 < ε) (i j : Fin 4) :
@@ -203,7 +184,6 @@ private theorem regularized_directional_green {φ : E4 → ℝ}
         (∫ x : E4, diagonalWeight i j * (φ x * density ε x)) := integral_add hKernel hDeltaDensity
     _ = _ := by rw [integral_const_mul]
 
-run_cmd recordBoundary "ACTUAL_ORDERED_GREEN_AND_MIXED_HESSIAN_END"
 
 private theorem test_integral_eq_renormalized (s : Set E4) (F φ : E4 → ℝ)
     (hF : IntegrableOn F s volume) (hZero : (∫ x : E4 in s, F x) = 0)
@@ -238,7 +218,6 @@ private theorem punctured_test_eq_annulus {R ε : ℝ} {φ : E4 → ℝ}
     exact hx.2 ⟨hx.1, hNorm⟩
   rw [zero_off_ball hSubset x hOut, mul_zero]
 
-run_cmd recordBoundary "TRUE_PUNCTURED_AND_BALL_RENORMALIZATION_END"
 
 theorem original_newton_hessian_distribution_principal_value :
     ∀ (R : ℝ), 0 < R → ∀ φ : E4 → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -309,7 +288,5 @@ theorem original_newton_hessian_distribution_principal_value :
     exact (regularized_directional_green hφ hSupport ε hε i j).symm
   exact ⟨hNewton.1, hCut, tendsto_nhds_unique hNewton.2.2 (hAssembled.congr' hEqual)⟩
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_PRINCIPAL_VALUE_AND_DIAGONAL_MASS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonHessianPrincipalValue

@@ -11,24 +11,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalReflectedSignedNormalFactorsPreserveTangentialWeakJets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B988:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b471b70f941d_B988_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B988" then
-    IO.FS.withFile "B988_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -262,7 +244,6 @@ private theorem coefficient_bounds {r : ℝ} (hr : 0 < r) (signed : Bool) (q : �
     exact (mul_le_mul (factor_bound hx signed q k) hy (abs_nonneg _) (pow_nonneg hP _)).trans hCF
   exact ⟨hMul _ hcBound, fun i => hMul _ (hdBound i)⟩
 
-run_cmd recordBoundary "SAME_SIGNED_AND_UNSIGNED_FACTORS_HAVE_BOUNDED_TANGENTIAL_APPROXIMANTS"
 
 private theorem weighted_test_limit {r : ℝ} {C : ℝ} (hC : 0 ≤ C)
     {f ψ : E → ℝ} (hf : Integrable f (μ r)) (hψ : Continuous ψ)
@@ -389,7 +370,6 @@ private theorem weak_product_limit {r C : ℝ} {i : Fin 4} (hC : 0 ≤ C)
   rw [hL, hR, integral_add hI₁ hI₃]
   linarith
 
-run_cmd recordBoundary "SAME_SCALAR_WEAK_TESTS_PASS_TO_THE_DOMINATED_LIMIT"
 
 set_option linter.unusedTactic false in
 theorem the_original_reflected_signed_normal_factors_preserve_the_same_tangential_weak_jet :
@@ -463,6 +443,5 @@ let E4 := S4StereographicMetric.E4;
       (fun k x hx => (hBounds k x hx).1) (fun k x hx => (hBounds k x hx).2 ℓ)
       hMlim (hAlim ℓ) hMbound (hAbound ℓ) hu hv hW
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalReflectedSignedNormalFactorsPreserveTangentialWeakJets

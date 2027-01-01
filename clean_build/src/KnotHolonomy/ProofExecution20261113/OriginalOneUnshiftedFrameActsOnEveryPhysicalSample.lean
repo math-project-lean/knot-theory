@@ -1,10 +1,9 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOneFixedPhysicalSequenceWorksInAllTheFlatWindowEquations
 import KnotHolonomy.ProofExecution20261113.OriginalEveryShiftedEndColumnHasItsActualRankOneValue
-import KnotHolonomy.ProofExecution20261113.OriginalTheEndReadingIsOntoInTheSameUnitaryFrameAndEveryActualDirection
 
 noncomputable section
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false

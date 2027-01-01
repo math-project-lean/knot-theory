@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.FloerContracts
-import KnotHolonomy.Family.DoubleTwistUpperDisk
 
 /-!
 # 원고 SOURCE에 대한 실제 disk와 조건부 Floer 수신부

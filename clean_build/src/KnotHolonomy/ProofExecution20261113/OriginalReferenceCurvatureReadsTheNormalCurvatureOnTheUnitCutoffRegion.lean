@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalAngularDerivativeReadsTheNormalCurvatureOnTheUnitCutoffRegion
-import KnotHolonomy.ProofExecution20261113.OriginalNativeAngularReferenceHasItsActualRelativeCurvatureCorrection
 
 noncomputable section
 open Set Filter Bundle Manifold

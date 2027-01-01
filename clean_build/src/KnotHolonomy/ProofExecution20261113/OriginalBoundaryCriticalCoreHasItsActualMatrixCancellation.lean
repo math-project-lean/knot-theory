@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.CobordismPerturbations
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeMeasureSupport
 
 noncomputable section
 

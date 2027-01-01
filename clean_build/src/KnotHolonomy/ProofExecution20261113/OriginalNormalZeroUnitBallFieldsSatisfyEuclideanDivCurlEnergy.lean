@@ -14,18 +14,6 @@ set_option maxHeartbeats 10000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalZeroUnitBallFieldsSatisfyEuclideanDivCurlEnergy
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B944:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0c1c1d376a78_B944_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev ball : Set E := Metric.ball 0 1
@@ -358,7 +346,6 @@ private theorem divergence_nonnegative {U : Set E} (hU : IsOpen U) (hKU : closed
       (epsilon_tendsto.mul_const (∫ x, divergence id x ∂μ))
   exact ge_of_tendsto hConv (Eventually.of_forall fun n => hBound (epsilon n) (epsilon_pos n))
 
-run_cmd recordBoundary "ACTUAL_UNIT_BALL_OUTWARD_FLUX_SIGN"
 
 private theorem divergence_zero {U : Set E} (hU : IsOpen U) (hKU : closedBall ⊆ U)
     (W : E → E) (hW : ContDiffOn ℝ 1 W U)
@@ -544,7 +531,6 @@ private theorem fluxField_divergence {U : Set E} (hU : IsOpen U) {v : E → E}
   rw [hExpanded, finite_curl_energy (gradient v x)]
   ring
 
-run_cmd recordBoundary "ACTUAL_TANGENCY_DERIVATIVE_AND_FINITE_DIV_CURL"
 
 set_option linter.unusedTactic false in
 theorem the_same_original_normal_zero_field_controls_its_full_gradient_by_div_curl :
@@ -644,7 +630,5 @@ let E4 := S4StereographicMetric.E4;
   rw [hMean, integral_add hIntV hIntF] at hZero
   exact eq_neg_of_add_eq_zero_left hZero
 
-run_cmd recordBoundary "UNIT_BALL_DIV_CURL_AND_MEAN_EXACT"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNormalZeroUnitBallFieldsSatisfyEuclideanDivCurlEnergy

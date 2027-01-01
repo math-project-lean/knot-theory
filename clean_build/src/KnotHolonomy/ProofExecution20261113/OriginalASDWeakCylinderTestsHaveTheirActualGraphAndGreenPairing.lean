@@ -4,7 +4,7 @@ noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped ContDiff InnerProductSpace BigOperators ENNReal _root_.Topology
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 23000000
@@ -14,18 +14,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseHasItsFullCylinderOppositeDriftGreenFormula
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1224:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5301f41d089f_B1224_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -77,7 +65,6 @@ private def literalOriginalJudgment : Prop :=
             ∫ t : ℝ, inner ℂ (T0 f t) (driftTest t) ∂dt
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev TimeLp (V : Type u) [NormedAddCommGroup V] :=
   Lp (α := ℝ) V 2 (volume : Measure ℝ)
@@ -197,7 +184,6 @@ private theorem weakModeDerivative_complex (b : HilbertBasis ℕ ℂ V) {v w : T
   rw [ehr, ehi]
   ring
 
-run_cmd recordBoundary "ACTUAL_COMPLEX_WEAK_TIME_TESTS"
 
 private theorem modePair_adjoint (b : HilbertBasis ℕ ℂ V) (j : ℕ) (v : TimeLp V)
     (o k : ℝ) {ψ : ℝ → ℂ} (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) :
@@ -284,7 +270,6 @@ private theorem fourier_smul (b : HilbertBasis ℕ ℂ V) (c : ℂ) (v : TimeLp 
   rw [map_smul]
   exact Lp.coeFn_smul _ _
 
-run_cmd recordBoundary "ACTUAL_MODAL_WEAK_EQUATION_AND_SYMBOL"
 
 private theorem angular_mode_cancellation {u utt uww a t : ℂ}
     (ht : utt = -t * u) (ha : uww - utt = (a + t) * u) : uww = a * u := by
@@ -317,7 +302,6 @@ private theorem actual_temporal_and_angular_fourier_modes
     filter_upwards [hTimeZero] with t ht'
     rw [ht']
     simp
-  run_tac liftM (recordBoundary "ZERO_ANGULAR_LP_REPRESENTATIVE")
   have zeroLinear : ((2 * (0 : ℝ) : ℝ) : ℂ) = 0 := by norm_num
   have zeroSquare : (((0 : ℝ) ^ 2 : ℝ) : ℂ) = 0 := by norm_num
   have hWeak0 :
@@ -325,10 +309,8 @@ private theorem actual_temporal_and_angular_fourier_modes
     change modalCompactWeakNormal b (fun _ => 0) 0 u (-utt)
     simpa only [zeroLinear, zeroSquare, zero_sub, zero_smul, sub_zero] using
       (modal_equation_of_actual_jets b (fun _ => 0) 0 u ut utt 0 ht htt hZero)
-  run_tac liftM (recordBoundary "ZERO_ANGULAR_MODAL_EQUATION_TYPED")
   have hFourier0 :=
     modalWeakNormal_implies_jointFourierGraph b 0 (fun _ _ => 0) true u (-utt) hWeak0
-  run_tac liftM (recordBoundary "FOUNDATION_ZERO_ANGULAR_AND_ZERO_DRIFT")
   have hFTtt : ∀ᵐ a ∂ScalarModeMeasure, scalarFourierModes b utt a =
       -((normalTimeFrequency a : ℂ) ^ 2) * scalarFourierModes b u a := by
     filter_upwards [hFourier0, fourier_neg b utt] with a he hneg
@@ -337,16 +319,13 @@ private theorem actual_temporal_and_angular_fourier_modes
       simp [normalShift]
     rw [hneg, hSym] at he
     exact ((neg_eq_iff_eq_neg).1 he).trans (neg_mul _ _).symm
-  run_tac liftM (recordBoundary "ACTUAL_SECOND_TIME_FOURIER_SLOT")
   have hShift : normalShift 0 e = 0 := by
     cases e <;> simp [normalShift]
   have hWeakA : modalCompactWeakNormal b (freq e) (normalShift 0 e) u (uww - utt) := by
     rw [hShift]
     simpa only [zeroLinear, zeroSquare, zero_smul, sub_zero] using
       (modal_equation_of_actual_jets b (freq e) 0 u ut utt uww ht htt hAngular)
-  run_tac liftM (recordBoundary "ACTUAL_ANGULAR_MODAL_EQUATION_TYPED")
   have hFourierA := modalWeakNormal_implies_jointFourierGraph b 0 freq e u (uww - utt) hWeakA
-  run_tac liftM (recordBoundary "FOUNDATION_ACTUAL_ANGULAR_AND_ZERO_DRIFT")
   have hFTww : ∀ᵐ a ∂ScalarModeMeasure, scalarFourierModes b uww a =
       ((freq e a.2 : ℂ) ^ 2) * scalarFourierModes b u a := by
     filter_upwards [hFourierA, fourier_sub b uww utt, hFTtt] with a he hsub hj
@@ -356,7 +335,6 @@ private theorem actual_temporal_and_angular_fourier_modes
       simp [hShift]
     rw [hsub, hSym] at he
     exact angular_mode_cancellation hj he
-  run_tac liftM (recordBoundary "ACTUAL_ANGULAR_FOURIER_SLOT")
   let frequencies : Bool → ℕ → ℝ := fun _ j => freq e j
   let k := normalShift 1 false
   let c₁ : ℂ := ((2 * k : ℝ) : ℂ)
@@ -365,9 +343,7 @@ private theorem actual_temporal_and_angular_fourier_modes
   have hAngularD (j : ℕ) : (fun t : ℝ => b.repr (uww t) j) =ᵐ[(volume : Measure ℝ)]
       fun t => ((frequencies false j : ℂ) ^ 2) * b.repr (u t) j := hAngular j
   have hWeakD := modal_equation_of_actual_jets b (frequencies false) k u ut utt uww ht htt hAngularD
-  run_tac liftM (recordBoundary "DRIFT_MODAL_EQUATION_TYPED_WITH_LITERAL_NORMALSHIFT")
   have hFourierD := modalWeakNormal_implies_jointFourierGraph b 1 frequencies false u y hWeakD
-  run_tac liftM (recordBoundary "FOUNDATION_ACTUAL_ANGULAR_AND_NEGATIVE_UNIT_DRIFT")
   have hc₁ : c₁ = (-2 : ℂ) := by norm_num [c₁, k, normalShift]
   have hc₀ : c₀ = (1 : ℂ) := by norm_num [c₀, k, normalShift]
   refine ⟨hFTtt, hFTww, ?_⟩
@@ -395,7 +371,6 @@ private theorem graph_slot_from_fourier (b : HilbertBasis ℕ ℂ V)
   filter_upwards [hg, hout, hT] with a ha ho ht
   rw [ht, ho, ha, ← mul_assoc, div_mul_cancel₀ _ (hq a)]
 
-run_cmd recordBoundary "SAME_THREE_MODAL_EQUATIONS_AND_FOURIER_JETS"
 end TemporalTests
 
 set_option linter.style.haveILetI false in
@@ -410,7 +385,6 @@ theorem the_same_weak_time_and_angular_test_is_an_actual_whole_cylinder_graph_va
     exact (hTB (u t) (uww t)).mp h j
   obtain ⟨hFTtt, hFTww, hFTt⟩ :=
     actual_temporal_and_angular_fourier_modes b freq e u ut utt uww ht htt hAngular
-  run_tac liftM (recordBoundary "ACTUAL_ANGULAR_GRAPH_AND_WEAK_TIME_JETS_MAPPED")
   have hIn : ∀ᵐ a ∂ScalarModeMeasure, F graphInput a = (q a : ℂ) * F u a := by
     filter_upwards [fourier_add b (u - utt) uww, fourier_sub b u utt, hFTtt, hFTww]
       with a hAdd hSub hSecond hAng
@@ -446,7 +420,6 @@ theorem the_same_weak_time_and_angular_test_is_an_actual_whole_cylinder_graph_va
     simp only [sub_apply, add_apply, smul_apply, e0, et, ett, eww]
   have hNorm : ‖graphInput‖ ≤ ‖u‖ + ‖utt‖ + ‖uww‖ :=
     (norm_add_le (u - utt) uww).trans (add_le_add (norm_sub_le u utt) le_rfl)
-  run_tac liftM (recordBoundary "IDENTICAL_FOUR_ACTUAL_GRAPH_SLOTS_AND_DRIFT_TEST")
   obtain ⟨_M0, _M1, _M2, _h0, _h1, _h2, _hComp, _hBound, _hConv, _hSelf, _hAdj, hGreen⟩ :=
     same_actual_normal_inverse_has_full_cylinder_green_and_opposite_drift_adjoint
       V b freq e TB hTB hFreq hFinite δ T0 Tt Ttt Tww B hT0 hTt hTtt hTww hB
@@ -460,7 +433,6 @@ theorem the_same_weak_time_and_angular_test_is_an_actual_whole_cylinder_graph_va
   rw [e0, eBo] at h
   exact h
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_weak_time_and_angular_test_is_an_actual_whole_cylinder_graph_value
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeakCylinderTestsHaveTheirActualGraphAndGreenPairing

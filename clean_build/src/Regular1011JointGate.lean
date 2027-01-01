@@ -1,0 +1,6 @@
+import Selected822RegularOverlapV2
+import Selected1010JointGate
+open KnotHolonomy.ContractRevision20261117.SourceForward0306
+#check GG07SelectedDirect822.selected_regular_overlap
+#check Geometry.GG02.OriginalFrame809.retained809OrdinaryWeight
+#check Geometry.GG02.OriginalFrame809.retained809_ordinary_weight_data

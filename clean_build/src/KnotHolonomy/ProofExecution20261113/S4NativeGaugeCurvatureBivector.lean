@@ -14,29 +14,12 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B210:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2345a7f5029a_B210_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B210" then
-    IO.FS.withFile "B210_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4NativeGaugeCurvatureBivector
 
 universe u
 
 private abbrev Mat2 := Matrix (Fin 2) (Fin 2) ℂ
 
-run_cmd recordBoundary "BEGIN"
 
 -- Keep both argument slots in the order of the original curvature tensor.
 private def alternatingPair {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
@@ -67,7 +50,6 @@ private def alternatingPair {V : Type*} [AddCommGroup V] [Module ℝ V] [Topolog
     · exact (congrArg (fun z : V => F (m 0) z) heq).trans (hDiagonal (m 0))
     · exact (hne rfl).elim
 
-run_cmd recordBoundary "ALTERNATING_PAIR_DONE"
 
 def fundamentalGaugeCurvatureOnBivectors :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -89,7 +71,6 @@ def fundamentalGaugeCurvatureOnBivectors :
   have hDiagonal := (Classical.choose_spec hTensor).2.1
   exact exteriorPower.alternatingMapLinearEquiv (alternatingPair F hDiagonal)
 
-run_cmd recordBoundary "BIVECTOR_DATA_DONE"
 
 theorem fundamentalGaugeCurvatureOnBivectors_exact :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -155,8 +136,6 @@ let K := fundamentalGaugeCurvatureOnBivectors E A hA hC a p hp;
     rw [hEval (X p) (Y p)]
     exact hF.2.2.2 X Y σ hσ
 
-run_cmd recordBoundary "LITERAL_VALUE_AND_ACTION_DONE"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeGaugeCurvatureBivector
 
-run_cmd recordBoundary "SOURCE_EOF"

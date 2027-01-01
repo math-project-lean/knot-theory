@@ -21,10 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameNativeRadialHeatTransportSpl
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  IO.eprintln s!"B723:{stage}:NOT_PASS {← IO.monoMsNow}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Z := E4 × E4
 private abbrev Time := Icc (0 : ℝ) 1
@@ -311,7 +307,6 @@ private theorem ray_deriv_of_euler {B : Type*} [NormedAddCommGroup B] [NormedSpa
     simpa [smul_smul, inv_mul_cancel₀ ht] using he'
   rwa [he] at h
 
-run_cmd recordBoundary "EXACT_CONTINUOUS_LINEAR_MATRIX_PRODUCTS_AND_RAY_UNIQUENESS"
 
 private theorem smooth_forward_transport (r : ℝ) (hr : 0 < r) (Y : Set E4) (hY : IsOpen Y)
     (C : Fin 4 → Z → End GaugeIndex)
@@ -465,7 +460,6 @@ private theorem smooth_gauge_factors (r : ℝ) (hr : 0 < r) (Y : Set E4) (hY : I
     rw [map_sum]
     simp only [map_smul, CO]
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_FUNDAMENTAL_TRANSPORT_AND_NEGATIVE_ADJOINT_INVERSE"
 
 private def gammaLinear : E5 →ₗ[ℝ] SpinMat where
   toFun := S4AmbientClifford.G
@@ -717,7 +711,6 @@ private theorem spin_values_on_ray (c : Bool) {r : ℝ} {Y : Set E4} (hY : IsOpe
     rw [hNC s hs, hSC s hs]
     exact (add_left_cancel hh').symm
 
-run_cmd recordBoundary "SAME_ORIGINAL_GREAT_CIRCLE_AT_ALL_RADIAL_TIMES"
 
 private abbrev Input := EuclideanSpace ℂ (Fin 8)
 private abbrev Heat := EuclideanSpace ℂ HeatIndex
@@ -792,7 +785,6 @@ private theorem frame_sum (J : Z → Frame) (Γ : Fin 4 → Z → End (Fin 8))
   intro i _
   exact (((J q).restrictScalars ℝ).map_smul (a i) (Γ i q w)).symm
 
-run_cmd recordBoundary "FIXED_FULL_FRAME_IDENTITY_ON_THE_EXACT_NORMAL_VELOCITY"
 
 private theorem chart_transport_identity {r : ℝ} (hr : 0 < r) {Y : Set E4} (hY : IsOpen Y)
     (Γ : Fin 4 → Z → End (Fin 8)) (Γs : Fin 4 → Z → SpinMat) (Γg : Fin 4 → Z → GaugeMat)
@@ -946,7 +938,6 @@ private theorem chart_transport_identity {r : ℝ} (hr : 0 < r) {Y : Set E4} (hY
   exact hw.symm.trans (matEnd_value _ _)
 
 
-run_cmd recordBoundary "SAME_NATIVE_RPAR_VERSUS_TRUE_SPIN_GAUGE_ALONG_THE_RAY"
 
 set_option linter.unusedTactic false in
 theorem the_same_radial_heat_transport_is_the_original_spin_gauge_product :
@@ -1040,6 +1031,5 @@ theorem the_same_radial_heat_transport_is_the_original_spin_gauge_product :
     hUnit hR0 hRD hJd hS hB hBinv hS0 hB0
     (fun z hz => ⟨(hVal z hz).1, (hVal z hz).2.1⟩) hBI hBD hSray
 
-run_cmd recordBoundary "EXACT_ORIGINAL_PRODUCTS_AND_SIMILARITY_INVERSE"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeRadialHeatTransportSplitsIntoActualSpinGauge

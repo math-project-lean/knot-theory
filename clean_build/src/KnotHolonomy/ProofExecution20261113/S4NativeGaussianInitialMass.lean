@@ -14,20 +14,6 @@ set_option Elab.async false
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 2000000
 
-private def b637Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B637:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_79d16dc1b06f_B637_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B637" then
-    IO.FS.withFile "B637_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b637Boundary "BEGIN"
 
 
 
@@ -113,7 +99,6 @@ private theorem radialVolume_le_one {ρ : ℝ} (hρ : ρ < Real.pi) (x : E4) (hx
   unfold radialVolume
   simpa only [one_pow] using pow_le_pow_left₀ (radialSinc_pos hρ x hx).le (Real.sinc_le_one _) 3
 
-run_cmd b637Boundary "ACTUAL_NORMALIZED_FOUR_DIMENSIONAL_GAUSSIAN"
 
 set_option linter.unusedTactic false in
 private theorem initial_mass_of_radial_measure
@@ -187,7 +172,6 @@ private theorem initial_mass_of_radial_measure
     exact Set.indicator_of_mem hx _
   have hG0 : g 0 = F p := by
     simp [g, hB0, g₀, radialVolume, hχ0, hN0]
-  run_tac do liftM (b637Boundary "SAME_RADIAL_AMPLITUDE_INTEGRABLE_AND_CONTINUOUS_AT_CENTER")
   have hKMeas (t : ℝ) : Measurable (K t) := by
     change Measurable (C.indicator (fun q : X =>
       ((4 * Real.pi * t) ^ 2)⁻¹ * Real.exp (-(r q) ^ 2 / (4 * t)) *
@@ -272,7 +256,6 @@ private theorem initial_mass_of_radial_measure
           by_cases hx : x ∈ B
           · simp [g, hx]
           · simp [g, hx]
-  run_tac do liftM (b637Boundary "ORIGINAL_CAP_AND_B636_RESTRICTED_BOCHNER_TRANSFER")
   have hPeak := tendsto_integral_comp_smul_smul_of_integrable
     (μ := (volume : Measure E4)) (φ := gaussianProfile)
     (fun x => by unfold gaussianProfile; positivity) gaussianProfile_mass gaussianProfile_tail hGInt hGCont
@@ -286,7 +269,6 @@ private theorem initial_mass_of_radial_measure
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact congrArg (fun a : ℝ => a • g x) (gaussianScale_value t ht x)
 
-run_cmd b637Boundary "EXACT_GENERIC_RADIAL_TRANSPORT_AND_INITIAL_MASS"
 
 set_option maxHeartbeats 400000 in
 set_option linter.unusedTactic false in
@@ -311,12 +293,10 @@ theorem original_cutoff_gaussian_radial_leading_term_has_initial_identity :
     (∀ t : ℝ, 0 < t → Integrable (fun q => K t q • F q) μ) ∧
     Tendsto (fun t : ℝ => ∫ q, K t q • F q ∂μ) (𝓝[Set.Ioi 0] 0) (𝓝 (F p)) := by
   intro μ d A iA iSpace iComplete p V e ρ hρ hHalf χ hχ hχ0 hχb _hCut F hF hFp hM K
-  run_tac do liftM (b637Boundary "PUBLIC_BINDERS")
   have hπ : ρ < Real.pi := hHalf.trans (by linarith [Real.pi_pos])
   obtain ⟨N, hNValue, _, hN0, _, _, _, hRadius, hMap, _⟩ :=
     S4NativeNormalCoordinateRoundMeasure.original_normal_exponential_transports_literal_round_measure_with_radial_jacobian
       p e ρ hρ hHalf
-  run_tac do liftM (b637Boundary "ACTUAL_B636_MEASURE")
   have hDist : Continuous (d p) := by
     change Continuous (fun q : S4 => InnerProductGeometry.angle (p : E5) (q : E5))
     have hn (q : S4) : ‖(q : E5)‖ = 1 := by
@@ -327,7 +307,6 @@ theorem original_cutoff_gaussian_radial_leading_term_has_initial_identity :
       simp only [InnerProductGeometry.angle, hn, mul_one, div_one]
     rw [hAngle]
     exact Real.continuous_arccos.comp ((innerSL ℝ (p : E5)).continuous.comp continuous_subtype_val)
-  run_tac do liftM (b637Boundary "ORIGINAL_ROUND_ANGLE_CONTINUOUS")
   have he : Continuous (fun x : E4 => ((e x : V) : E5)) :=
     continuous_subtype_val.comp e.continuous
   have hc : Continuous (fun x : E4 => Real.cos ‖x‖ • (p : E5)) :=
@@ -337,12 +316,10 @@ theorem original_cutoff_gaussian_radial_leading_term_has_initial_identity :
   have hNAmb : Continuous (fun x : E4 => (N x : E5)) :=
     (funext hNValue).symm ▸ hc.add hs
   have hN : Continuous N := hNAmb.subtype_mk (fun x => (N x).property)
-  run_tac do liftM (b637Boundary "ACTUAL_B636_B212_ROUND_CHART_AND_B635_EXPONENTIAL")
   dsimp only [K]
   exact @initial_mass_of_radial_measure S4 A _ S4RoundVolume.borelMeasurableSpace
     S4RoundVolume.borelSpace iA iSpace iComplete μ p (d p) hDist ρ hρ hπ χ hχ hχ0 hχb
     F hF hFp hM N hN hN0 hRadius hMap
 
-run_cmd b637Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeGaussianInitialMass

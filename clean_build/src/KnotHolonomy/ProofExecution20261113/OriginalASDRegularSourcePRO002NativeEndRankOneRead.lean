@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeEndFiberRead
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeAdjointEndDerivativeUsesTheSameBoundaryHilbertConnection
 
 noncomputable section
 open KnotHolonomy.FullContracts20261013

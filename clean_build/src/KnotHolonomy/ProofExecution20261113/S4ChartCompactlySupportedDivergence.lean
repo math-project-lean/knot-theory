@@ -21,23 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ChartCompactlySupportedDivergenc
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev Coordinates := Fin 4 → ℝ
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B215:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6be2cdd2d7e2_B215_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B215" then
-    IO.FS.withFile "B215_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def coordinateEquiv : E4 ≃L[ℝ] Coordinates :=
   PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)
@@ -86,7 +69,6 @@ private theorem coordinateDivergence_eq (W : E4 → E4) (hW : ContDiff ℝ 1 W) 
     RCLike.conj_to_real, one_mul]
   rfl
 
-run_cmd recordBoundary "COORDINATE_TRANSFER_END"
 
 private theorem abs_coord_lt_of_mem_ball {x : Coordinates} {R : ℝ}
     (hx : x ∈ Metric.ball (0 : Coordinates) R) (i : Fin 4) : |x i| < R := by
@@ -142,7 +124,6 @@ private theorem coordinate_integral_divergence (F : Coordinates → Coordinates)
   rw [hBox]
   simp only [hTop, hBottom, integral_zero, sub_self, Finset.sum_const_zero]
 
-run_cmd recordBoundary "BOX_BOUNDARY_END"
 
 theorem chart_integral_divergence_eq_zero_of_compactSupport :
   ∀ (W : S4StereographicMetric.E4 → S4StereographicMetric.E4),
@@ -168,6 +149,5 @@ theorem chart_integral_divergence_eq_zero_of_compactSupport :
     _ = 0 := coordinate_integral_divergence F
       (coordinateField_contDiff W hW) (coordinateField_compactSupport W hCompact)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ChartCompactlySupportedDivergence

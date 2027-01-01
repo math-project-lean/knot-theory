@@ -15,12 +15,6 @@ set_option maxHeartbeats 3800000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDSelectedEndGeometryPreservesItsPhysicalNativeConnection
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1532:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private theorem atlas_identity_smooth
@@ -223,7 +217,6 @@ private theorem bundle_atlas_identity
     exact Bundle.TotalSpace.isManifold (IB := I) (n := ∞) F V
   exact atlas_identity_smooth IProd cSrc cDst hs hd (total_atlas_eq src dst hAtlas)
 
-run_cmd recordBoundary "SAME_TOTAL_ATLAS"
 
 
 private theorem same_native_end_on_smooth_domain
@@ -250,7 +243,6 @@ private theorem same_native_end_on_smooth_domain
   rw [← hσq]
   exact (Dsrc.property.2 T σ hs hσ q v).trans (Ddst.property.2 T σ hd hσ q v).symm
 
-run_cmd recordBoundary "SAME_PHYSICAL_NATIVE_DERIVATIVE"
 
 
 -- Record the unitary-frame construction as part of the resident proof trace.
@@ -360,7 +352,6 @@ theorem the_same_original_end_bundle_admits_borel_preferred_coordinates_and_pres
                 (frame a q hq).symm.toContinuousLinearEquiv.toContinuousLinearMap)
           rw [hAtExact a]
           exact H₀.frame_conjugation (choose a) q (anchorMem a q hq) T }
-    run_tac do liftM (recordBoundary "ACTUAL_UNITARY_FRAMES")
     let D : ASDWeightedGauge.NativeEndConnection E H Aref :=
       NativeEndConnectionConstruction.nativeEndConnection E H S.reference
     let R : ASDSetup.Raw.{u} disk ν omega := { S with endGeometry := H, nativeEnd := D }
@@ -411,7 +402,6 @@ theorem the_same_original_end_bundle_admits_borel_preferred_coordinates_and_pres
     · intro a
       exact (hP ⟨a⟩).elim
 
-run_cmd recordBoundary "ACTUAL_RAW_AND_BOTH_PREFERRED_END_READOUTS"
 
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSelectedEndGeometryPreservesItsPhysicalNativeConnection

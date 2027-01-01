@@ -1,13 +1,12 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3SameInverseWithItsActualBracket
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3DilationSuppliesItsActualSmallNeumannDefect
-import KnotHolonomy.ProofExecution20261113.OriginalCompactCoulombNeumannInverseWithItsActualSmallBracket
 
 noncomputable section
 open Filter Set MeasureTheory Function
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix Classical
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192

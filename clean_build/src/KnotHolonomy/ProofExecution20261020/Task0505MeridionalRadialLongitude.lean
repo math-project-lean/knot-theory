@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarMeridianIdentification
-import KnotHolonomy.Family.KnotTubeMap
 import Mathlib.Topology.Homotopy.Path
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 

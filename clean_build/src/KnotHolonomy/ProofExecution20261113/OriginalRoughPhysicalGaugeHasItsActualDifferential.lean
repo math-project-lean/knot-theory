@@ -107,7 +107,7 @@ def ExpectedActualRoughPhysicalGaugeDifferential : Prop :=
                 bracket ((a i).val.1 x) (ξ.val.2.1 k x)
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false
 

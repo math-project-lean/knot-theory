@@ -19,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndSpatialJetHasActualP
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1107:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_719f910221d1_B1107_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open CovariantSobolev PhysicalTangentMetric PhysicalTangentMetric.PhysicalTangent
@@ -101,7 +89,6 @@ private theorem spatial_evaluation_of_joint_color_smooth (K : Representative)
     hilbertNativeAdjointConnection (𝓡 3) A hA (fun q => sl t q) y (W y)
   rw [hilbertNativeAdjointConnection_apply, he, hc, hread y t]
 
-run_cmd recordBoundary "JOINT_ACTUAL_SPATIAL_CONNECTION_EVALUATION"
 
 private theorem boundaryInclusion_invertible (B : Representative)
     (p : KnotHolonomy.Family.KnotComplement.Complement B) :
@@ -280,7 +267,6 @@ theorem same_original_first_cfc_jet_controls_the_actual_angular_gradient_in_L2 :
     rwa [hq (y,t)] at hh
   refine ⟨sl,hSlCyl,?_⟩
   intro middle M
-  run_tac liftM (recordBoundary "SAME_B1005_CYLINDER_AND_B1038_ANGULAR_SLICES")
 
   let σ : ASDAdjoint.Section E4 := fun p => T p 0
   have hσ : ASDAdjoint.SmoothSection E4 S.adjoint σ :=
@@ -333,7 +319,6 @@ theorem same_original_first_cfc_jet_controls_the_actual_angular_gradient_in_L2 :
     · exact (hCovCont 0).neg
     · exact (hCovCont 1).neg
     · exact (hCovCont 2).neg
-  run_tac liftM (recordBoundary "ACTUAL_BOTH_PARAMETER_COLOR_AND_GRADIENT_CONTINUITY")
 
 
   have hNorm (z : Cyl e) : ‖M z‖ ≤ ‖J₁ (cyl e z).val‖ := by
@@ -447,7 +432,6 @@ theorem same_original_first_cfc_jet_controls_the_actual_angular_gradient_in_L2 :
     have hn := (sq_le_sq₀ (norm_nonneg (M (y,t))) (norm_nonneg (J₁ Q))).mp hSq
     change ‖M (y,t)‖ ≤ ‖J₁ (q (y,t))‖ at hn
     rwa [hq (y,t)] at hn
-  run_tac liftM (recordBoundary "ACTUAL_UNIT_TIME_AND_THREE_SPATIAL_ONB_FIRST_JET_BOUND")
 
   let readPoint (z : Cyl e) : P := (cyl e z).val
   have hMeas : Measurable readPoint := (continuous_subtype_val.comp (cyl e).continuous).measurable
@@ -477,7 +461,5 @@ theorem same_original_first_cfc_jet_controls_the_actual_angular_gradient_in_L2 :
   have hct : Continuous (fun y : B => M (y,t)) := hMCont.comp (continuous_id.prodMk continuous_const)
   exact (memLp_two_iff_integrable_sq_norm hct.aestronglyMeasurable).mpr ht
 
-run_cmd recordBoundary "ACTUAL_PRODUCT_L2_AND_AE_NATIVE_ANGULAR_SLICES"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndSpatialJetHasActualProductL2Bounds

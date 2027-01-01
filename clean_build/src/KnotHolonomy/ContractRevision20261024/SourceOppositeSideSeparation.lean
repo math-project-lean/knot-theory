@@ -16,11 +16,6 @@ open KnotHolonomy.Geometry KnotHolonomy.Family
 open DoubleTwistSeifertPositiveBandSurface
 open KnotHolonomy.Handoff20261011.TargetSeifertPairing
 open KnotHolonomy.Handoff20261011.TargetPushOffSeparation
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOppositeSideSeparation.LAST.txt" "SOURCE_OPPOSITE_START_NOT_PASS")
-  Lean.logInfo "SOURCE_OPPOSITE_START_NOT_PASS"
-
 variable (m : ℕ) (hm : 0 < m)
 local instance : ChartedSpace NativeHalfSpace (PositiveCarrier m hm) := positiveChartedSpace m hm
 local instance : IsManifold (𝓡∂ 2) ∞ (PositiveCarrier m hm) := positive_isManifold m hm
@@ -79,10 +74,6 @@ theorem rawNormalOffset_local_signed_readout (p : PositiveCarrier m hm) :
     (((positiveAmbientChart_spec m hm a).2.2 _ (hwindow 0 hzero).1).mp
       (by simpa only [rawNormalOffset_zero] using q.property)).1
   exact ⟨by rw [hfirst0, mul_zero], hmono⟩
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOppositeSideSeparation.LAST.txt" "SOURCE_OPPOSITE_LOCAL_SIGNED_READOUT_NOT_PASS")
-  Lean.logInfo "SOURCE_OPPOSITE_LOCAL_SIGNED_READOUT_NOT_PASS"
 
 /-- The SAME chart readout separates any two nearby fibers on opposite sides. -/
 theorem rawNormalOffset_diagonal_local_opposite (p : PositiveCarrier m hm) :
@@ -148,10 +139,6 @@ theorem rawNormalOffset_offDiagonal_local (p q : PositiveCarrier m hm) (hne : p 
   · apply hd2A
     simpa only [Metric.mem_ball, Real.dist_eq, sub_zero] using lt_of_lt_of_le ht (min_le_right d1 d2)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOppositeSideSeparation.LAST.txt" "SOURCE_OPPOSITE_LOCAL_SEPARATION_NOT_PASS")
-  Lean.logInfo "SOURCE_OPPOSITE_LOCAL_SEPARATION_NOT_PASS"
-
 private theorem finite_positive_common_bound {ι : Type*} (s : Finset ι) (r : ι → ℝ)
     (hr : ∀ i ∈ s, 0 < r i) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ i ∈ s, δ ≤ r i := by
@@ -169,10 +156,6 @@ private theorem finite_positive_common_bound {ι : Type*} (s : Finset ι) (r : �
       rcases Finset.mem_insert.mp hj with hji | hjs
       · subst j; exact min_le_left _ _
       · exact le_trans (min_le_right _ _) (hδs j hjs)
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOppositeSideSeparation.LAST.txt" "SOURCE_OPPOSITE_UNIFORM_START_NOT_PASS")
-  Lean.logInfo "SOURCE_OPPOSITE_UNIFORM_START_NOT_PASS"
 
 /-- Uniform opposite-side separation on the ACTUAL whole compact carrier. -/
 theorem rawNormalOffset_uniform_opposite_separation :
@@ -199,9 +182,5 @@ theorem rawNormalOffset_uniform_opposite_separation :
   obtain ⟨x,hxs,hy⟩ := mem_iUnion₂.mp (hcover (mem_univ (p,q)))
   exact hP x (p,q) hy u v (lt_of_lt_of_le hu (hδr x hxs))
     (lt_of_lt_of_le hv (hδr x hxs)) hu0 hv0 huv
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOppositeSideSeparation.LAST.txt" "SOURCE_OPPOSITE_SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "SOURCE_OPPOSITE_SOURCE_EOF_NOT_PASS"
 
 end KnotHolonomy.ContractRevision20261024.SourceOppositeSideSeparation

@@ -21,23 +21,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateDyadicDifferentiation
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B333:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cc1ed1d6c25c_B333_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B333" then
-    IO.FS.withFile "B333_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ : Measure E4 := volume
 
@@ -77,7 +60,6 @@ private theorem cube_subset_closedBall (n : ℕ) (k : Fin 4 → ℤ) :
   have h := hy i
   exact ⟨h.1, by simpa only [add_mul, one_mul, lowerEndpoint] using h.2⟩
 
-run_cmd recordBoundary "B329_ACTUAL_CUBE_AND_SHRINKING_BALLS_END"
 
 private abbrev unitMass : ℝ := μ.real (Metric.closedBall (0 : E4) 1)
 
@@ -116,7 +98,6 @@ private theorem cube_average_oscillation_le (f : E4 → ℝ) (hf : Integrable f 
       div_le_div_of_nonneg_right hMono (pow_nonneg (length_pos n).le _)
     _ = _ := ball_integral_div_pow (fun y => |f y - f x|) _ _ (length_pos n)
 
-run_cmd recordBoundary "ACTUAL_BALL_VOLUME_AND_NORMALIZED_CUBE_DOMINATION_END"
 
 private theorem dyadic_differentiation (f : E4 → ℝ) (hf : Integrable f μ) :
     ∀ᵐ x ∂μ, ∀ k : ℕ → Fin 4 → ℤ, (∀ n : ℕ, x ∈ dyadicCube n (k n)) →
@@ -141,7 +122,6 @@ private theorem dyadic_differentiation (f : E4 → ℝ) (hf : Integrable f μ) :
   apply div_nonneg _ (pow_nonneg (length_pos n).le _)
   exact integral_nonneg fun y => abs_nonneg (f y - f x)
 
-run_cmd recordBoundary "ACTUAL_AE_ALL_DYADIC_CONTAINING_SEQUENCES_END"
 
 theorem original_dyadic_cube_lebesgue_point :
     let μ : Measure E4 := volume;
@@ -154,6 +134,5 @@ theorem original_dyadic_cube_lebesgue_point :
   intro μ h Q f hf
   exact dyadic_differentiation f hf
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateDyadicDifferentiation

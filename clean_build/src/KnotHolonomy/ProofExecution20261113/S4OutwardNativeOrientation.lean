@@ -19,7 +19,6 @@ abbrev E4 := S4StereographicMetric.E4
 abbrev E5 := S4StereographicMetric.E5
 abbrev S4 := S4StereographicMetric.S4
 
-#eval IO.eprintln "NOT_PASS S4OutwardNativeOrientation BEGIN"
 
 /-- The native sphere-inclusion derivative, converted back to the actual
 ambient Euclidean space. -/

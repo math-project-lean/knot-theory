@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedReferenceCart
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1500:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4f63ef9ca825_B1500_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.PhysicalTangentMetric
 open scoped InnerProductSpace
@@ -233,7 +221,6 @@ theorem the_original_reference_cartan_column_has_the_same_native_high_value_and_
     ⟨zero_lt_one.trans_le (le_max_right _ _),
       memLp_top_of_bound (hMeas cR hcSmooth j) (A j) (ae_of_all _ (hBoundC j)),
       hBoundC j⟩
-  run_tac liftM (recordBoundary "SAME_CARTAN_ALL_ORDER_CFC_LINFTY_AND_EXACT_RANK_ZERO_NORM")
   have hOff (j : ℕ) (q : P) (hq : q ∉ B) : coeff fR j q = 0 :=
     coeffZero fR j q (hfExt q hq j)
   have hMem (j : ℕ) : MemLp (coeff fR j) 2 μ := by
@@ -258,7 +245,6 @@ theorem the_original_reference_cartan_column_has_the_same_native_high_value_and_
   have hHighOne (k : ℕ) : (high k 1).val = jet k (shell k) := (hHigh k 1).trans (one_smul ℝ _)
   have hShell (k : ℕ) : ((jet k (shell k)).ofLp 0 : P → _) =ᵐ[μ] coeff fR 0 :=
     (hMem 0).coeFn_toLp
-  run_tac liftM (recordBoundary "ACTUAL_REFERENCE_SHELL_IN_EVERY_NATIVE_CORE_AND_HIGH_DOMAIN")
   have hw (q : P) : 0 < S.weight q :=
     (OriginalASDCompactBodyWeightHasAllItsNormalizedPhysicalJetBounds.the_actual_positive_weight_and_reciprocal_have_all_normalized_physical_covariant_bounds_on_the_same_compact_body
       S hGeom (fun e => e = false) hRegular).2.1 q
@@ -297,7 +283,5 @@ theorem the_original_reference_cartan_column_has_the_same_native_high_value_and_
   rw [hDown,hHighOne]
   exact Lp.ext ((hShell k).trans hLow.symm)
 
-run_cmd recordBoundary "SAME_LINEAR_REFERENCE_CARTAN_COLUMN_ON_EVERY_ZERO_SLOT_DESCENT"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedReferenceCartanShellEntersEveryActualHighNativeDomain

@@ -13,12 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNeumannSmoothClosedBallLim
 
 open scoped BigOperators InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1023:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B951_AND_SAME_SMOOTH_JET"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev B := Metric.ball (0 : X) 1
@@ -93,7 +87,6 @@ private theorem smoothJet_rep (f : Test) : Rep (smoothJet f) (f : X → ℝ) := 
   · intro i
     exact (ball_memLp (d_cont (testSmooth f) i).continuousOn).coeFn_toLp
 
-run_cmd recordBoundary "SAME_TRACE_DENSITY_AND_L2_LIMITS"
 
 private abbrev dK (f : X → ℝ) (i : Fin 4) (x : X) := fderivWithin ℝ f K x (b i)
 private abbrev normalK (u : X → ℝ) (θ : S) := fderivWithin ℝ u K (θ : X) (θ : X)
@@ -435,6 +428,5 @@ let E4 := S4StereographicMetric.E4;
     rw [hNo, hHo]
   exact flux_vanishes hH hTrace' hf hh hUC hNU hr hZero
 
-run_cmd recordBoundary "SAME_TRACE_AND_POINTWISE_SPHERE_FLUX"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNeumannSmoothClosedBallLimitHasItsLiteralTraceAndFlux

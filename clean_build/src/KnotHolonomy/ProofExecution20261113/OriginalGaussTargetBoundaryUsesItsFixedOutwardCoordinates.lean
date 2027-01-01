@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalDiskDegreeReadsItsActualTorusBoundary
-import KnotHolonomy.Handoff20261011.IntegralHurewiczSphereEquator
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalLinearMaps
 
 noncomputable section
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.B2812NativeWeakCSAnalysis
-import KnotHolonomy.ProofExecution20261113.OriginalSameSmoothNativeSphereCarriesItsActualDegreePeriod
 
 noncomputable section
 open Set Filter Function MeasureTheory Matrix Metric Manifold DifferentialGeometry.Topology

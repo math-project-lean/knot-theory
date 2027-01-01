@@ -1,12 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDProductTimeTestsHaveTheirActualWeakHilbertJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDCommonComplexHilbertModesReadBothRealPhysicalColors
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarComplexificationHasTheActualFourierInput
 
 noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013
 open scoped ContDiff InnerProductSpace ENNReal BigOperators _root_.Topology
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 320000
@@ -15,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalColorPairsGiveT
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1244:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4c57be8f601d_B1244_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -78,7 +64,6 @@ private def literalOriginalJudgment : Prop :=
             ∫ p : B × ℝ, paired (g₀ p) (g₁ p) (f₀ j p) (f₁ j p) ∂(μ.prod dt)
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem norm_sq_angular_integral
     {X A : Type*} [MeasurableSpace X] [NormedAddCommGroup A] [InnerProductSpace ℝ A]
@@ -182,7 +167,6 @@ private theorem angular_slice_hasDerivative
     have hc : Tendsto (fun _ : ℝ => f' y t) (𝓝[≠] t) (𝓝 (f' y t)) := tendsto_const_nhds
     simpa only [sub_self] using (hD y t).tendsto_slope.sub hc
 
-run_cmd recordBoundary "POINTWISE_TANGENT_QUOTIENT_DOMINATION_AND_ANGULAR_L2_JETS"
 
 
 private theorem derivative_zero_off_closed_interval
@@ -382,7 +366,6 @@ private theorem angular_complex_integral
       rw [integral_const_mul, integral_complex_ofReal, integral_complex_ofReal]
     _ = _ := (integral_add hr.ofReal (hi.ofReal.const_mul Complex.I)).symm
 
-run_cmd recordBoundary "ORIGINAL_COMPLEX_ROTATION_SIGN_AND_EXACT_ANGULAR_PAIR"
 
 
 set_option linter.style.haveILetI false in
@@ -402,7 +385,6 @@ theorem the_same_physical_color_pair_time_tests_are_in_the_actual_spectral_Hilbe
     actual_angular_color μ a b C hC f₁ (fun j => (hMeas j).2)
       (fun j y t => (hDeriv j y t).2) (fun y => (hLast y).2)
       (fun j y t => (hBound j y t).2) (fun y t ht => (hZero y t ht).2)
-  run_tac liftM (recordBoundary "BOTH_EXACT_PHYSICAL_REAL_L2_COLOR_CURVES")
   let fromPair : (EndR × EndR) →L[ℝ] V :=
     readScalar.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
       (WithLp.prodContinuousLinearEquiv 2 ℝ EndR EndR).symm.toContinuousLinearMap
@@ -436,7 +418,6 @@ theorem the_same_physical_color_pair_time_tests_are_in_the_actual_spectral_Hilbe
       (isCompact_Icc.of_isClosed_subset (isClosed_tsupport _) (hSupport j))
   let z : Fin 3 → L := fun j => (hUMem j).toLp (u j)
   have hZ (j : Fin 3) : (fun t : ℝ => z j t) =ᵐ[dt] u j := (hUMem j).coeFn_toLp
-  run_tac liftM (recordBoundary "SAME_READSCALAR_WITH_TWO_TIME_JETS_AND_SUPPORT")
   refine ⟨u,z,hActual₀,hActual₁,fun j => ⟨(hCont j).stronglyMeasurable,hUMem j,hZ j,hSupport j⟩,
     hUJet,?_,?_⟩
   · intro eb j k ψ hψ _hψSupp
@@ -462,7 +443,6 @@ theorem the_same_physical_color_pair_time_tests_are_in_the_actual_spectral_Hilbe
       rw [ht, hValue]
     rw [hLeft, hRight]
     exact hEq
-  run_tac liftM (recordBoundary "SAME_SPECTRAL_BASIS_EXACT_MODAL_IBP")
   intro g₀ g₁ v hg₀ hg₁ hv j
   have hInt : Integrable (fun p : B × ℝ => paired (g₀ p) (g₁ p) (f₀ j p) (f₁ j p))
       (μ.prod dt) :=
@@ -480,7 +460,6 @@ theorem the_same_physical_color_pair_time_tests_are_in_the_actual_spectral_Hilbe
   rw [hy₀,hy₁,hf₀,hf₁]
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_physical_color_pair_time_tests_are_in_the_actual_spectral_Hilbert_space
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalColorPairsGiveTimeTestsInTheSameSpectralHilbertSpace

@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarSameAffineHaarCha
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1167:{stage}:NOT_PASS {← IO.monoMsNow}"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 section Transfer
 
@@ -157,7 +151,6 @@ private theorem chart_l2 (μ : Measure A) (ν : Measure B) (p : A → B) (q : B 
 
 end Transfer
 
-run_cmd recordBoundary "EXACT_MEASURED_READ_RETURN_AND_NORMS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -250,10 +243,8 @@ theorem the_same_affine_physical_Haar_chart_has_its_exact_measured_read_and_retu
     refine ⟨hRight x hx, ?_⟩
     change chart (chartInv x) ∈ Q
     rwa [hRight x hx]
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_HAAR_RESTRICTION_AND_INVERSE")
   exact ⟨hChart, hChartMap, hLeft, hRight, chart_l2 (C := C) mu muQ chart chartInv U hU hChart
     hm hChartMap hLeft hRightAE⟩
 
-run_cmd recordBoundary "SAME_AFFINE_HAAR_CHART_READS_AND_RETURNS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarSameAffineHaarChartReadsAndReturnsItsPhysicalL2

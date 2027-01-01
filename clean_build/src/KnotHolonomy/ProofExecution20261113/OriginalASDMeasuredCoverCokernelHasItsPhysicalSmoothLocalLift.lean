@@ -2,7 +2,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalChartNormali
 import KnotHolonomy.ProofExecution20261113.OriginalASDAffineNormalizationTransportsItsActualPhysicalWeakTests
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredReciprocalLocalEquationHasEveryOrderedWeakJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeakDensityHasItsUniqueSmoothPhysicalLocalRepresentative
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelHasItsActualFullAxisDistribution
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm MeasureTheory Function KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -22,21 +21,6 @@ open scoped ENNReal
 open InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1398:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let path ← IO.getEnv "B1398_AUTHOR_BOUNDARIES"
-  let cwd ← IO.Process.getCurrentDir
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_7e57c6792b74_B1398_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev X := EuclideanSpace ℝ (Fin 4)
 private abbrev Matrix4 := Matrix (Fin 4) (Fin 4) ℝ
@@ -219,7 +203,6 @@ let E := Model 4;
         (∫ x, inner ℝ (uG (e x)) (P (f ∘ e.symm) (e x)) ∂physHat) =
           ∫ x, inner ℝ (0 : A) (f x) ∂physHat := hWeakConj f hf
     exact hConjEq.trans (by simp only [inner_zero_left,integral_zero])
-  run_tac liftM (recordBoundary "AFFINE_WEAK_MEASURED_VALUE")
 
   let r := Module.finrank ℝ A
   let C := EuclideanSpace ℝ (Fin r)
@@ -307,7 +290,6 @@ let E := Model 4;
       r I B Metric.isOpen_ball Wc hAll ρhat φhat
       (hρHat.mono hB) (fun x hx => hρPosHat x (hB hx))
       (hφHat.mono hB) (fun x hx => hφpos (e x) (hB hx))
-  run_tac liftM (recordBoundary "SAME_ALL_ORDER_JETS_AND_WEIGHTED_REPRESENTATIVE")
 
   let W := e '' B
   let s := σ ∘ e.symm
@@ -377,6 +359,5 @@ let E := Model 4;
   rintro _ ⟨x,hx,rfl⟩
   simpa only [s,Function.comp_apply,e.symm_apply_apply] using hu hx
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredCoverCokernelHasItsPhysicalSmoothLocalLift

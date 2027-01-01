@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyChoiceSuppliesItsActualSpatialSeries
 import KnotHolonomy.ProofExecution20261113.OriginalBoundaryFiniteGradientLimitsAreTheirActualGradient
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframeRegularity
 
 noncomputable section
 open Set Filter Function Manifold MeasureTheory

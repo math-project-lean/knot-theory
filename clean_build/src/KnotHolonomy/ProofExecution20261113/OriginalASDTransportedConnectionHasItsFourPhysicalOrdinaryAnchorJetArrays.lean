@@ -5,7 +5,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredOrderedJetsMultipl
 import KnotHolonomy.ProofExecution20261113.OriginalASDFixedTensorCoordinateSlicesPreserveTheSameOrderedWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameActualEndTimeShiftRescalesTheNativeConnection
 import KnotHolonomy.ProofExecution20261113.OriginalASDTransportedEndReferenceWeakPairHasItsActualOrdinaryHighChart
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftReadsHigherForcingAndConnectionOnItsAxisCover
 import KnotHolonomy.ProofExecution20261113.OriginalASDTransportedNativeForcingHasItsSameOrdinaryAnchorWeakJets
 
 noncomputable section
@@ -30,14 +29,6 @@ universe u
 
 open scoped InnerProductSpace
 set_option linter.style.haveILetI false
-private def recordBoundary (label : String) : IO Unit := do
-  let path ← IO.Process.getCurrentDir
-  let dest := if path.fileName == some "s" then ".lake/build/log_e44f21f7d209_AGY72_BOUNDARIES.log" else "AGY72_BOUNDARIES.log"
-  IO.FS.withFile dest .append fun out => do
-    out.putStrLn label
-    out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev E4 := Model 4
@@ -445,7 +436,6 @@ private theorem affine_word {F H : Type*} [NormedAddCommGroup F] [NormedSpace �
     change fderiv ℝ (fun y => A (g (a + L y))) x (direction i) = _
     exact congrArg (fun D : E4 →L[ℝ] H => D (direction i)) hComp.fderiv
 
-run_cmd recordBoundary "HELPERS_READY"
 
 private theorem measurable_chart_piecewise
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -818,7 +808,6 @@ private theorem affineChart_direction (g : SmoothMetric (n := 4) M) (a : M)
 
 end Chart
 
-run_cmd recordBoundary "AGY72_HELPERS_READY"
 
 
 private theorem slotSum (r : ℕ) {ι : Type*} (s : Finset ι) (f : ι → SlotCoeff r)
@@ -1035,7 +1024,6 @@ theorem the_same_transported_native_connection_has_its_four_actual_weighted_phys
     e a₀ Uend _hUend _ha₀ hEndSub V c U d vol r Tensor F I Coeff b slot Z val W iter
     L Uhat O coord qMap jac ρ Ω ΩO flat phys
     hUhat hO hCompact hClosure hCoordU _hΩ hΩEnd hρ hρpos hMap hReadTime w k Core Jet Native κ
-  run_tac liftM (recordBoundary "CONTRACT_INTRODUCED")
   have hOU : O ⊆ Uhat := subset_closure.trans hClosure
   have hU : IsOpen U := AdjointTensorLocalOperator.chartDomain_isOpen E J a₀
   have hCoord : ContDiff ℝ ∞ coord := contDiff_const.add L.contDiff
@@ -1232,7 +1220,6 @@ theorem the_same_transported_native_connection_has_its_four_actual_weighted_phys
   let Cbound := 1 + (B₀ ^ 2 * (Fintype.card (Fin (k+1)) : ℝ) * mRat.toReal)
   have hCbound : 0 < Cbound := by dsimp only [Cbound]; positivity
   refine ⟨2 * Cbound, mul_pos (by norm_num) hCbound, ?_⟩
-  run_tac liftM (recordBoundary "UNIFORM_CHART_BOUND")
   intro a ha f tail hSource hTarget hf hfi hMetric hForward push target hPush
     changeWeight pullSlot pullCoeff
   have hwMove :=
@@ -1382,7 +1369,6 @@ theorem the_same_transported_native_connection_has_its_four_actual_weighted_phys
     change pullAt z (inv (f (qMap z)) (nativeRead (f (qMap z)) (T (f (qMap z))))) = _
     rw [he,hpull]
   refine ⟨Change, hChange, ?_⟩
-  run_tac liftM (recordBoundary "CORE_COORDINATE_VALUE")
   have hLocalize (t : Bool) (T : Tensor) (hT : CovariantSobolev.SmoothTensor ad T)
       (x : V) (hx : x ∈ O) :
       ∃ (T₀ : Tensor) (hT₀ : CovariantSobolev.SmoothTensor ad T₀),
@@ -1449,7 +1435,6 @@ theorem the_same_transported_native_connection_has_its_four_actual_weighted_phys
     rw [(jet_germ w hg).eq_of_nhds] at h
     rw [hr x hx]
     exact h.trans_eq (congrArg (B₀ * ·) (Finset.sum_congr rfl fun j _ => he j.val))
-  run_tac liftM (recordBoundary "TRANSPORTED_CORE_ESTIMATE")
   intro X hX
   let embed : Core → Jet := ASDDomains.jetMap E J S.atlas g μ S.reference.val.val Dref 1 k
   let T (a : Core) : Tensor := a.val.val
@@ -1472,7 +1457,6 @@ theorem the_same_transported_native_connection_has_its_four_actual_weighted_phys
   have hEnergyNonneg (x : Jet) : 0 ≤ energy x := by
     rw [hEnergy]
     exact Finset.sum_nonneg fun j _ => sq_nonneg _
-  run_tac liftM (recordBoundary "hEnergyGlobal")
   have hEnergyGlobal (x : Jet) :
       energy x ≤ (Fintype.card (Fin (k+1)) : ℝ) * ‖x‖ ^ 2 := by
     calc
@@ -1501,7 +1485,6 @@ theorem the_same_transported_native_connection_has_its_four_actual_weighted_phys
       ae_restrict_of_ae (s := target) (hCoreSlot c j)
     exact integral_congr_ae (hSlot.symm.mono fun q hq =>
       congrArg (fun y : Zslot j => ‖y‖ ^ 2) hq)
-  run_tac liftM (recordBoundary "hCoreMemEnergy")
 
   have hCoreMemEnergy (t : Bool) (w : List Dir) (hw : w.length ≤ k) (c : Core) :
       ∃ hm : MemLp (jet w (θ t (T c))) 2 flat,
@@ -1569,7 +1552,6 @@ theorem the_same_transported_native_connection_has_its_four_actual_weighted_phys
   obtain ⟨read,hCoreRead,hReadEst,hReadWeak⟩ := hExtend false
   obtain ⟨weighted,hCoreWeighted,hWeightedEst,hWeightedWeak⟩ := hExtend true
   clear hExtend
-  run_tac liftM (recordBoundary "NATIVE_CLOSURE_EXTENDED")
   let nativeZero (x : X) : Lp Z 2 μ := x.val.ofLp 0
   have hCoreZero (a : Core) : (fun q : P => (embed a).ofLp 0 q) =ᵐ[μ] val (T a) := by
     refine (hCoreSlot a 0).trans (Eventually.of_forall fun q => ?_)
@@ -1698,7 +1680,6 @@ theorem the_same_transported_native_connection_has_its_four_actual_weighted_phys
         changeWeight • jet word (take i ∘ θ true (T a)) z :=
       jet_smul hO hS' changeWeight word ho
     rw [hz,hs,← hClm,← hScale,jet_eqOn hO he word ho]
-  run_tac liftM (recordBoundary "PHYSICAL_SLICES")
   refine ⟨read,physical,take,hTake,hReadZero,hEstimate,fun x => ⟨hReadWeak x,fun i => hPhysicalWeak i x⟩,
     hPhysicalZero,?_,?_⟩
   · intro a x hx
@@ -1716,7 +1697,6 @@ theorem the_same_transported_native_connection_has_its_four_actual_weighted_phys
     rw [hz,hrz,← hWShift z (hOU hzo),← map_smul,← map_smul,← hAz,
       hChange z (hOU hzo),hTakePull]
 
-run_cmd recordBoundary "THEOREM_COMPLETE"
 
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTransportedConnectionHasItsFourPhysicalOrdinaryAnchorJetArrays

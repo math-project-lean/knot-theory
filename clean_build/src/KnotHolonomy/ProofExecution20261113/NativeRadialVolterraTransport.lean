@@ -16,20 +16,6 @@ set_option debug.skipKernelTC false
 set_option maxHeartbeats 1000000
 set_option debug.skipKernelTC false
 
-private def b646Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B646:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bbcfcb7b7e65_B646_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B646" then
-    IO.FS.withFile "B646_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b646Boundary "BEGIN"
 
 
 
@@ -111,7 +97,6 @@ private theorem primitive_derivative (f : Path B) (s : ℝ) :
 
 end Primitive
 
-run_cmd b646Boundary "EXACT_BOUNDED_CONTINUOUS_PATH_PRIMITIVE"
 
 private theorem derivative_product {B : Type*} [NormedRing B] [NormedAlgebra ℝ B]
     {f g : ℝ → B} {f' g' : B} {x : ℝ}
@@ -267,7 +252,6 @@ private theorem volterra_shift_unit {B : Type*} [NormedRing B] [NormedAlgebra �
     (A : Path B) : IsUnit (1 + volterra A : Path B →L[ℝ] Path B) :=
   unit_add_of_factorial_bound (volterra A) ‖A‖ (volterra_power_norm A)
 
-run_cmd b646Boundary "ACTUAL_VOLTERRA_FACTORIAL_BOUND_AND_TWO_SIDED_NEUMANN_INVERSE"
 
 section Solution
 
@@ -355,7 +339,6 @@ private theorem solution_smooth {B : Type*} [NormedRing B] [NormedAlgebra ℝ B]
   exact smooth_apply_affineUnitInverse (X := Path B) (R := Path B →L[ℝ] Path B) (Y := Path B)
     (volterra (B := B)) ev (fun A => volterra_shift_unit A)
 
-run_cmd b646Boundary "LITERAL_VOLTERRA_PATH_DERIVATIVE_UNIQUENESS_SMOOTHNESS"
 
 section Skew
 
@@ -392,7 +375,6 @@ private theorem solution_star_mul_self (A : Path B) (hA : ∀ s : Time, star (A 
 
 end Skew
 
-run_cmd b646Boundary "ACTUAL_ADJOINT_PRODUCT_DERIVATIVE_AND_INITIAL_IDENTITY"
 
 section Hilbert
 
@@ -458,6 +440,5 @@ theorem actual_matrix_radial_volterra_transport_exists_is_unique_smooth_and_unit
     have hAdj : (U z s).adjoint * U z s = (1 : B) := hLeft
     exact ⟨hAdj, adjoint_left_to_right (U z s) hAdj⟩
 
-run_cmd b646Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.NativeRadialVolterraTransport

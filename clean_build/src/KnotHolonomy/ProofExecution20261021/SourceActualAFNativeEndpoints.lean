@@ -8,7 +8,7 @@ noncomputable section
 set_option autoImplicit false
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 600000
 
 open Set Function Filter Topology Manifold MeasureTheory Bundle
@@ -31,11 +31,6 @@ attribute [local instance] BoundaryTransport.boundaryMatrixAddCommGroup
 attribute [local instance] LieRing.ofAssociativeRing
 
 namespace KnotHolonomy.ProofExecution20261021.SourceActualAFNativeEndpoints
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceActualAFNativeEndpoints.LAST.txt" "AFN:01:START")
-  Lean.logInfo "AFN:01:START"
 
 private abbrev minOp {K : Representative} {nu : ℝ} (hnu : 0 < nu) (z₀ : Circle)
     (A : SmoothForm K) :=
@@ -164,9 +159,6 @@ private theorem radial_transport {K : Representative} {nu : ℝ} (hnu : 0 < nu) 
     rw [hN] at hb
     exact ⟨hxR, hb⟩
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualAFNativeEndpoints.LAST.txt" "AFN:02:GRAPH_COMPOSITION")
-
 theorem family_at_cutoff_zero (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResidueInterval m)
     (chi : ℝ → ℝ) (tau : ℝ) (h : chi tau = 0) :
     fixedFamily m hm lambda chi tau = sourceResidueAF m hm lambda ∧
@@ -212,9 +204,6 @@ theorem family_at_cutoff_one (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResid
     rw [familyGauge_function, referenceGauge_function, hβ]
   refine ⟨hA, hG, ?_⟩
   rw [← familyGauge_form m hm lambda chi tau, hA, hG, referenceGauge_form]
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualAFNativeEndpoints.LAST.txt" "AFN:03:ACTUAL_ENDPOINT_VALUES")
 
 theorem reference_native_of_integer_threshold (m : ℕ) (hm : 2 ≤ m) {n : ℕ}
     (hnu : 0 < (n : ℝ)) (z₀ : Circle)
@@ -288,9 +277,6 @@ theorem family_native_of_integer_threshold (m : ℕ) (hm : 2 ≤ m) {n : ℕ}
     (familyGauge m hm lambda chi tau) (familyB m hm lambda chi tau) hForm
     (family_minimal_isSelfAdjoint_of_integer_threshold m hm hnu z₀ hlarge lambda chi tau) (family_graph_value_isCompact_of_integer_threshold m hm hnu z₀ hlarge lambda chi tau)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualAFNativeEndpoints.LAST.txt" "AFN:04:THRESHOLD_SA_AND_COMPACT")
-
 theorem reference_radial_graph_comparison (m : ℕ) (hm : 2 ≤ m) {nu : ℝ}
     (hnu : 0 < nu) (z₀ : Circle)
     (lambda : birthTargetResidueInterval m) :
@@ -315,9 +301,6 @@ theorem reference_radial_graph_comparison (m : ℕ) (hm : 2 ≤ m) {nu : ℝ}
     (family_minimal_domain_eq_reference m hm hnu z₀ lambda (fun _ => 1) 0)
     (family_reference_graph_norm_equiv m hm hnu z₀ lambda (fun _ => 1) 0)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualAFNativeEndpoints.LAST.txt" "AFN:04A:REFERENCE_RADIAL")
-
 theorem residue_radial_graph_comparison (m : ℕ) (hm : 2 ≤ m) {nu : ℝ}
     (hnu : 0 < nu) (z₀ : Circle)
     (lambda : birthTargetResidueInterval m) :
@@ -341,9 +324,6 @@ theorem residue_radial_graph_comparison (m : ℕ) (hm : 2 ≤ m) {nu : ℝ}
     (radialOp (sourceRepresentative m) hnu z₀ lambda.val)
     (family_minimal_domain_eq_reference m hm hnu z₀ lambda (fun _ => 0) 0)
     (family_reference_graph_norm_equiv m hm hnu z₀ lambda (fun _ => 0) 0)
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualAFNativeEndpoints.LAST.txt" "AFN:04B:RESIDUE_RADIAL")
 
 theorem full_at_residue_radial_graph_comparison (m : ℕ) (hm : 2 ≤ m) {nu : ℝ}
     (hnu : 0 < nu) (z₀ : Circle)
@@ -370,9 +350,6 @@ theorem full_at_residue_radial_graph_comparison (m : ℕ) (hm : 2 ≤ m) {nu : �
     (family_minimal_domain_eq_reference m hm hnu z₀ lambda (fun _ => 0) 0)
     (family_reference_graph_norm_equiv m hm hnu z₀ lambda (fun _ => 0) 0)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualAFNativeEndpoints.LAST.txt" "AFN:04C:FULL_AT_RESIDUE_RADIAL")
-
 theorem family_radial_graph_comparison (m : ℕ) (hm : 2 ≤ m) {nu : ℝ}
     (hnu : 0 < nu) (z₀ : Circle)
     (lambda : birthTargetResidueInterval m) (chi : ℝ → ℝ) (tau : ℝ) :
@@ -396,11 +373,5 @@ theorem family_radial_graph_comparison (m : ℕ) (hm : 2 ≤ m) {nu : ℝ}
     (family_minimal_domain_eq_reference m hm hnu z₀ lambda chi tau)
     (family_reference_graph_norm_equiv m hm hnu z₀ lambda chi tau)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualAFNativeEndpoints.LAST.txt" "AFN:04D:FAMILY_RADIAL")
-
 end KnotHolonomy.ProofExecution20261021.SourceActualAFNativeEndpoints
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualAFNativeEndpoints.LAST.txt" "AFN:05:SOURCE_EOF_NOT_PASS")
 

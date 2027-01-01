@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheCenteredAdjointHasOneSquareIntegrableColorOnAnInteriorBall
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherFullAxisSignedPrincipal
 
 noncomputable section
 

@@ -47,23 +47,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B305:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bcc88a775881_B305_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B305" then
-    IO.FS.withFile "B305_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
@@ -134,7 +117,6 @@ private theorem read_contraction {G : Type*} [NormedAddCommGroup G] [NormedSpace
   rw [hSum, map_sum]
   simp only [hTerm, map_add, Finset.sum_add_distrib]
 
-run_cmd recordBoundary "EXACT_FINITE_OPERATOR_ASSEMBLY_END"
 
 private abbrev plusColumn (E : ASDSectors.NativeSU2Bundle.{u} S4) (a b : S4)
     (j : Column) (p : S4) : TwistedPlus E p :=
@@ -240,7 +222,6 @@ private theorem native_chart_symbol_values (E : ASDSectors.NativeSU2Bundle.{u} S
         (twistedCliffordMinus E p (dualDirection c i x) (Im.symm v))‖ ^ 2 = _ at h
       simpa only [← hEqQ] using h
 
-run_cmd recordBoundary "ACTUAL_UNITARY_SYMBOL_TRANSPORT_END"
 
 theorem exists_actual_smooth_chiral_stereographic_dirac_operators :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -412,8 +393,6 @@ theorem exists_actual_smooth_chiral_stereographic_dirac_operators :
     exact read_contraction read _ term (fun i => Q i x) (fun i => fderiv ℝ f x (basis i))
       (fun i j => γM i j x) (f x) hSum hTerm
 
-run_cmd recordBoundary "BOTH_ACTUAL_FULL_STEREOGRAPHIC_DIRAC_OPERATORS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedStereographicDiracOperator
 

@@ -13,18 +13,6 @@ set_option maxHeartbeats 4500000
 namespace KnotHolonomy.ProofExecution20261113.S4ActualRadialNormalJetCoefficientAssembly
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B747:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5f356903dbe2_B747_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_AND_EXACT_RADIAL_ASSEMBLY_BEGIN"
 
 set_option linter.unusedVariables false in
 theorem assemble_the_same_actual_radial_normal_coefficients :
@@ -154,8 +142,6 @@ let M₈ := F₈ →L[ℂ] F₈;
     exact ⟨hq, hL, hWone.trans (congrArg ((2 : ℝ) • (1 : M₈) - ·) hVr),
       hWtwo.trans (by rw [hVr])⟩
 
-run_cmd recordBoundary "RADIAL_CONJUGATION_AND_ACTUAL_COEFFICIENTS_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualRadialNormalJetCoefficientAssembly

@@ -22,23 +22,6 @@ open scoped _root_.Topology Manifold ContDiff Matrix.Norms.Operator InnerProduct
 
 universe v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B552:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e26d96ecc966_B552_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B552" then
-    IO.FS.withFile "B552_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev BaseModel := KnotHolonomy.ProofContracts20261013.ModuliFourGeometry.Model 4
 private abbrev FiberModel := KnotHolonomy.FullContracts20261013.ASDSectors.SU2Model
@@ -114,7 +97,6 @@ private theorem transport_connection {X : Type} [TopologicalSpace X]
   subst C
   exact ⟨A, HEq.rfl, hSmooth, hLeibniz⟩
 
-run_cmd recordBoundary "DEPENDENT_CONNECTION_TRANSPORT"
 
 
 theorem same_fundamental_cocycle_builds_native_SU2_connection :
@@ -250,7 +232,5 @@ let M := Matrix (Fin 2) (Fin 2) ℂ;
   intro i σ x hx hσ v
   exact hAZChart i σ x (by rwa [hBaseℝ]) hσ v
 
-run_cmd recordBoundary "SAME_NATIVE_CONNECTION_SMOOTH_COMPLEX_LEIBNIZ"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.NativeSU2ConnectionFromSameFundamentalCocycle

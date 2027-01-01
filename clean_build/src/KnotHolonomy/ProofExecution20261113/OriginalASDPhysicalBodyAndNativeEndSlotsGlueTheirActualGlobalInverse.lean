@@ -1,10 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBodyAndEndSlotsAssembleTheSameNativeParametrix
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndNormalInverseGivesTheTwoActualCompactSlots
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeReadLoadAndTimeJetFeedTheSameEndEntrance
-import KnotHolonomy.ProofExecution20261113.OriginalASDRestoredNativeEndHasItsExactClosedScalarOutput
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetReadsAndExtendsItsActualEndColors
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndSquarePartitionActsOnTheSameNativeSobolevJets
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -25,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBodyAndNativeEn
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1354:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_26a8279aa226_B1354_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem basis_graph_mem {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [CompleteSpace V] (b : HilbertBasis ℕ ℂ V) (d : ℕ → ℂ)
@@ -74,7 +57,6 @@ private theorem equal_end_weights {A B : Type*} (em : Bool → B → A) (profile
       · exact (hf true z).1.trans (hg true z).1.symm
   · exact (hf0 x hx e).trans (hg0 x hx e).symm
 
-run_cmd recordBoundary "MODAL_BASIS_AND_EXACT_PHYSICAL_WEIGHT_IDENTIFICATION"
 
 set_option linter.style.haveILetI false in
 theorem the_actual_native_end_strip_returns_and_same_body_give_both_global_compact_defects :
@@ -324,7 +306,6 @@ theorem the_actual_native_end_strip_returns_and_same_body_give_both_global_compa
   obtain ⟨Bbody,CutX,EX,CutY,EY,hBodyDef,_hCoreX,_hCoreY,hGlobal⟩ := hBodyMaps
   let bodyCut (i : Fin n) (p : P) : ℝ :=
     bodyWeight p.val * bumps i p.val / Real.sqrt (∑ j : Fin n, (bumps j p.val)^2)
-  run_tac liftM (recordBoundary "SAME_FINITE_PHYSICAL_BODY_ATLAS_AND_ITS_COMPACT_SLOTS")
   obtain ⟨_hχSmooth,_hζSmooth,_hχRange,_hζRange,_hAGLow,_hAGHigh,_hχSupp,_hAGDeriv,_hAGComp,
     endAG,_bodyAG,_hAGEndSmooth,_hAGBodySmooth,_hAGBodyComp,_hAGEndBounds,_hAGBodyBounds,
     hAGValues,hAGOutside,_hAGSquares,_hAGBodySupp,_hAGEndSupp,hAction⟩ :=
@@ -380,7 +361,6 @@ theorem the_actual_native_end_strip_returns_and_same_body_give_both_global_compa
         cases e
         · exact fun h => h.elim he ho
         · exact fun h => h.elim ho he
-  run_tac liftM (recordBoundary "ACTUAL_ORDER_ZERO_AND_TWO_SQUARE_MAPS_SHARE_THE_SAME_END_WEIGHTS")
   let PairH (e : Bool) := WithLp 2 (EndH e × EndH e)
   let incl (e : Bool) (v : Modes) : PairH e :=
     WithLp.toLp 2 (ι e (C e v).fst,ι e (C e v).snd)
@@ -398,7 +378,6 @@ theorem the_actual_native_end_strip_returns_and_same_body_give_both_global_compa
     OriginalASDNativeScalarTargetReadsAndExtendsItsActualEndColors.the_same_original_order_zero_target_has_exact_physical_end_color_restriction_and_return
       S hGeom hAdj hTan region hOpen hRegion
   obtain ⟨E0,hE0,_hBoth⟩ := hZeroIso Y hY
-  run_tac liftM (recordBoundary "SAME_NATIVE_CYLINDER_COLOR_FRAME_AND_ORDER_ZERO_ISOMETRY")
   have hOneEnd (e : Bool) : ∃ (Bend : Y →L[ℝ] X) (DX : X →L[ℝ] X) (DY : Y →L[ℝ] Y),
       @Sub.sub (X →L[ℝ] X) ContinuousLinearMap.sub (EndX e) (Bend.comp N0) = DX ∧
       @Sub.sub (Y →L[ℝ] Y) ContinuousLinearMap.sub (EndY e) (N0.comp Bend) = DY ∧
@@ -415,7 +394,6 @@ theorem the_actual_native_end_strip_returns_and_same_body_give_both_global_compa
     obtain ⟨Rloc,hRloc,hRlocSupp⟩ :=
       hStrip cyl hCyl hClock hVol e Full Local hNorm hFull hLocal
         (Frame e) (Extend e) (hFrame e) (hExtend e)
-    run_tac liftM (recordBoundary "ACTUAL_STRIP_RETURNS_ON_THE_SAME_PHYSICAL_COLOR_READS")
     obtain ⟨_Ip,_TimeCut,_D1,_D2,_CutGraph,_Enter,_EntranceGraph,_R,
       _hIpL,_hIpR,_hCut,_hD1,_hD2,_hEnter,_hGraphX,_hGraphY,_hReadR,_hLoadR,
       _hCutT0,_hCutB,_hCT,_hC0,_hC20,Bend,DX,DY,_hBend,_hDX,_hDY,hDX,hDY,hCompX,hCompY⟩ :=
@@ -430,12 +408,9 @@ theorem the_actual_native_end_strip_returns_and_same_body_give_both_global_compa
         Rloc hRloc hRlocSupp
     exact ⟨Bend,DX,DY,hDX,hDY,hCompX,hCompY⟩
   choose Bend DX DY hEnds using hOneEnd
-  run_tac liftM (recordBoundary "BOTH_ACTUAL_END_DEFECTS_ON_THE_SAME_ORIGINAL_NATIVE_OPERATOR")
   refine ⟨endWeight,bodyWeight,hEndValues,hOutside,n,bodyCut,Bbody,Bend,CutX,EX,CutY,EY,
     EndX,DX,EndY,DY,hSquares,hBodyDef,hEnds,hCutX,hCutY,?_⟩
   exact hGlobal Bend EndX DX EndY DY hEnds hCutX hCutY
 
-run_cmd recordBoundary "SAME_PHYSICAL_BODY_AND_BOTH_ENDS_SUPPLY_THE_GLOBAL_COMPACT_DEFECTS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBodyAndNativeEndSlotsGlueTheirActualGlobalInverse

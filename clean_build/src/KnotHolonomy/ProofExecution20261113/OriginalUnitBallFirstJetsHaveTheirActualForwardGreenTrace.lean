@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallMetricCarriesItsActualFirstOrderNormalGraph
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallHasItsActualSmoothRadialGreenFormula
 import Mathlib.MeasureTheory.Function.Holder
 
 noncomputable section
@@ -8,7 +7,7 @@ open Set Filter MeasureTheory Metric
 open scoped _root_.Topology ENNReal ContDiff BigOperators
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 3000000

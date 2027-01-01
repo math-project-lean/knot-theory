@@ -23,18 +23,6 @@ universe u
 
 set_option backward.isDefEq.respectTransparency false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1490:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2190e3249d9d_B1490_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS"
 
 open private OrderedSplit.left OrderedSplit.right from KnotHolonomy.ProofExecution20261113.OriginalASDNativeBracketHasExactAllOrderOrderedLeibniz
 
@@ -204,7 +192,6 @@ theorem the_same_original_real_adjoint_product_has_all_its_ordered_covariant_jet
       _ = RS T hT (j+1) q vec := hs.symm
       _ = realJet T (j+1) q vec := hRSVal T hT (j+1) q vec
       _ = _ := congrArg (realJet T (j+1) q) (pack_cons m j t d v).symm
-  run_tac liftM (recordBoundary "SAME_REAL_TRIVIAL_AND_ADJOINT_FIRST_STEPS")
   let reindex {k m : ℕ} (T : Tensor k) (e : Fin k ≃ Fin m) : Tensor m :=
     fun q => (T q).domDomCongr e
   have hResmooth {k m : ℕ} (T : Tensor k)
@@ -331,7 +318,6 @@ theorem the_same_original_real_adjoint_product_has_all_its_ordered_covariant_jet
         change _ = value (putLeft s) q dd v w + value (putRight s) q dd v w
         simp only [value, hReadL.1, hReadL.2, hReadR.1, hReadR.2, vl, vr]
         rfl
-  run_tac liftM (recordBoundary "ACTUAL_B1487_PRODUCT_AT_EVERY_ORDERED_SPLIT")
   have expansion (j : ℕ) : ∀ (q : P) (d : Fin j → Tan q) (v : Fin p → Tan q) (w : Fin r → Tan q),
       Jet c j q (pack (p+r) j d (Fin.append v w)) =
         ((splits j).map (fun s => term s q (pack (p+r) j d (Fin.append v w)))).sum := by
@@ -401,7 +387,6 @@ theorem the_same_original_real_adjoint_product_has_all_its_ordered_covariant_jet
     (list_get_eval (fun k => realJet a k q) (leftDirections s d) v).symm
     (list_get_eval (fun k => Jet b k q) (rightDirections s d) w).symm)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_real_adjoint_product_has_all_its_ordered_covariant_jets
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRealAndAdjointTensorProductHasExactAllOrderOrderedLeibniz

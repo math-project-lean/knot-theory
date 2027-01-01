@@ -14,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNativeChernNumberIsItsActu
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B834:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_50361c39f8a2_B834_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B834" then
-    IO.FS.withFile "B834_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem normalizedIntegralCast (z : ℂ) (I : ℝ) (m : ℤ)
     (hz : z = (1 / (2 * (Real.pi : ℂ) ^ 2)) * (I : ℂ))
@@ -43,7 +25,6 @@ private theorem normalizedIntegralCast (z : ℂ) (I : ℝ) (m : ℤ)
     mul_ne_zero (by norm_num) (pow_ne_zero _ (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
   rw [one_div, mul_left_comm, inv_mul_cancel₀ hn, mul_one]
 
-run_cmd recordBoundary "ACTUAL_COMPLEX_NORMALIZATION"
 
 
 
@@ -139,7 +120,6 @@ Integrable density μ →
     hMaps, hSmooth, f, hf, hRead, hFluxValue, hJacIntegrable, hMass, hJacInt⟩ :=
     OriginalNativeChernIntegralIsItsQuaternionJacobian.the_original_native_chern_integral_is_its_quaternion_jacobian
       E A hA hC wedgeForm density hWedge hOut hDensity
-  run_tac do liftM (recordBoundary "ACTUAL_B824_SAME_PHYSICAL_FRAMES_AND_MAP")
   let g : E4 → Matrix (Fin 2) (Fin 2) ℂ := fun x => Matrix.of (fun i j =>
     inner ℂ (sOut i (qIn x)) (sIn j (qIn x)))
   let F : E4 → E4 := fun x => !₂[(g x 0 0).re, (g x 0 0).im,
@@ -153,7 +133,6 @@ Integrable density μ →
   obtain ⟨y, _, _, _, _, hV, _, _, _, _, _, hDegree, hDensityFormula⟩ :=
     OriginalQuaternionSphereJacobianGivesItsCanonicalIntegralDegree.the_original_quaternion_sphere_jacobian_gives_its_canonical_integral_degree
       O F f Set.univ hO hSphereSub hMaps hSmooth hf hRead isOpen_univ hTarget
-  run_tac do liftM (recordBoundary "ACTUAL_B830_SIGNED_FIBER_OF_SAME_F_AND_f")
   let V := f ⁻¹' ({y} : Set S)
   let _ : Fintype V := hV.fintype
   let m : ℤ := ∑ x : V, if 0 < D (x : S) then (1 : ℤ) else -1
@@ -176,12 +155,10 @@ Integrable density μ →
     exact h
   have hChern : (1 / (8 * (Real.pi : ℂ)^2)) * (∫ p : S4, density p ∂μ) = (m : ℂ) :=
     normalizedIntegralCast _ _ _ hJacIntCast hIntegral
-  run_tac do liftM (recordBoundary "SAME_MEASURE_MASS_AND_COMPLEX_INTEGER")
   refine ⟨sIn, sOut, hIn, hOut, hg, hh, hUnit, hFlux, hFluxInt, hO, hSphereSub,
     hMaps, hSmooth, f, hf, hRead, hFluxValue, hJacIntegrable, hMass, hJacInt, ?_⟩
   exact ⟨m, ⟨(hDegree m).mpr rfl, hChern⟩, fun n hn => (hDegree n).mp hn.1⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeChernNumberIsItsActualIntegralClutchDegree

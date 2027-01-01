@@ -18,17 +18,6 @@ private abbrev Coord := S4StereographicMetric.E4
 private abbrev Tangent := TangentBundle (𝓡 4) Sphere
 private abbrev VecAt (p : Sphere) := TangentSpace (𝓡 4) p
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B897:{label}:NOT_PASS {← IO.monoMsNow}"
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_678970e5b413_B897_BOUNDARIES.log" .append fun log => do
-      log.putStrLn message
-      log.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev differential (f : Sphere → Sphere) (p : Sphere) : VecAt p →L[ℝ] VecAt (f p) :=
   mfderiv (𝓡 4) (𝓡 4) f p
@@ -70,9 +59,7 @@ private theorem tangent_lift_smooth_at (r : Sphere → Sphere) (t : Tangent)
       (fun z : Tangent => (⟨base z, z.snd⟩ : Tangent)) t := contMDiffAt_id
   exact ContMDiffAt.clm_apply_of_inCoordinates hL hVec hTarget
 
-run_cmd recordBoundary "ACTUAL_INVERSE_DIFFERENTIAL_AND_TANGENT_SMOOTHNESS"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_original_angular_quotient_descends_the_same_invariant_one_form :
@@ -159,7 +146,6 @@ let Smooth := fun (O : Set S) (a : (p : S) → Vec p →L[ℝ] K) =>
       _ = differential ((q : S → S) ∘ R k) p v :=
         (mfderiv_comp_apply p (hQAt (R k p) (hRotateO k hk p hp)) hRotDiff v).symm
       _ = _ := by rw [hqR]
-  run_tac liftM (recordBoundary "B851_INVERSE_TANGENT_AND_ACTUAL_DECK_CHAIN_RULE")
   let C (p : S) (hp : p ∈ O) : Vec (q p) →L[ℝ] K := (a p).comp (j p hp)
   have hRead (p : S) (hp : p ∈ O) (v : Vec p) : C p hp (differential q p v) = a p v := by
     change a p (j p hp (differential q p v)) = a p v
@@ -192,7 +178,6 @@ let Smooth := fun (O : Set S) (a : (p : S) → Vec p →L[ℝ] K) =>
   have hPull (p : S) (hp : p ∈ O) (v : Vec p) : B (q p) (differential q p v) = a p v := by
     rw [hValue p hp]
     exact hRead p hp v
-  run_tac liftM (recordBoundary "SAME_INVARIANT_COVECTOR_THROUGH_EVERY_LIFT")
   have hSmooth : Smooth V B := by
     intro i k t ht
     obtain ⟨p, hp, hpy⟩ := hLift t.proj ht
@@ -237,7 +222,6 @@ let Smooth := fun (O : Set S) (a : (p : S) → Vec p →L[ℝ] K) =>
       (FiberBundle.continuous_proj Coord (TangentSpace (𝓡 4))).continuousAt hNearRead
     filter_upwards [hNearT] with z hz
     exact congrArg (fun m : K => m i k) (hz z.snd)
-  run_tac liftM (recordBoundary "LOCAL_SHEET_READ_AND_SMOOTH_TANGENT_EVALUATION")
   refine ⟨B, hV, hSmooth, hPull, ?_, ?_⟩
   · intro y hy v
     obtain ⟨p, hp, rfl⟩ := hLift y hy
@@ -250,7 +234,5 @@ let Smooth := fun (O : Set S) (a : (p : S) → Vec p →L[ℝ] K) =>
     rw [← hLiftV, hB' p hp, hPull p hp]
 
 
-run_cmd recordBoundary "ACTUAL_DESCENT_EXISTENCE_AND_UNIQUENESS_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAngularQuotientDescendsTheSameInvariantOneForm

@@ -17,32 +17,46 @@
 
 논문만 다시 조판하려면 `paper` 안에서 `pdflatex -no-shell-escape -halt-on-error paper.tex`를 세 번 실행한다. 이 작업은 Lean 빌드와 독립적이다.
 
-## 빌드 방법
+[논문 쪽수와 Lean 파일 대응표](paper/LEAN_GUIDE.md)에서 부호, 지수 계산, 수렴과 마지막 모순에 해당하는 소스를 바로 열 수 있다.
 
-**Release의 이름이 `-source.zip`으로 끝나는 첨부 파일**에는 모든 Lean 파일이 이미 풀려 있다. ZIP의 압축을 해제하고 `clean_build` 디렉터리에서 아래 명령을 실행한다. 기본 빌드 대상은 `KnotClean`이다.
+## 빌드
 
-```bash
-MATHLIB_NO_CACHE_ON_UPDATE=1 LAKE_NO_CACHE=1 lake --no-cache build
-```
-
-**Git으로 복제하거나 GitHub가 자동 생성하는 소스 아카이브를 받은 경우** 19개 대형 텍스트 파일을 먼저 복원한다. 저장소의 최상위에서 다음 명령을 실행한다. [복원 도구](restore.py)는 로컬 gzip 파일만 사용한다. 기존 소스가 다르면 덮어쓰지 않고 중단한다.
+이 판에는 §3.6의 원래 증명을 포함한 Lean 소스가 모두 들어 있다. Git에서 받은 작업 트리와 [배포 ZIP](https://github.com/math-project-lean/knot-theory/releases/tag/v2.0.0) 모두 같은 방법으로 빌드한다. 별도의 파일 복원 단계가 없다.
 
 ```bash
-python3 -I -B restore.py
 cd clean_build
 MATHLIB_NO_CACHE_ON_UPDATE=1 LAKE_NO_CACHE=1 lake --no-cache build
 ```
 
-검증 환경은 Linux x86-64, Lean 4.35.0-rc3, Mathlib `c55e6e786f49471c72fbddbec5415808896aec1e`이다. [Lean 도구 체인](clean_build/lean-toolchain)과 [의존 버전](clean_build/lake-manifest.json)을 유지한다. 첫 빌드에는 Git, 해당 버전의 Lean과 Lake, 의존 패키지를 받기 위한 네트워크가 필요하다. 수천 개의 모듈을 빌드한다. CPU와 메모리가 제한적이면 동시 실행 수를 줄인다. Windows에서는 짧은 상위 경로를 권장한다.
+기본 대상은 [KnotClean](clean_build/src/KnotClean.lean)이다. Lean 4.35.0-rc3와 [고정 의존성](clean_build/lake-manifest.json)을 쓴다. Mathlib 커밋은 `c55e6e786f49471c72fbddbec5415808896aec1e`이다. 처음에는 Lean과 Lake, Git 및 고정 패키지를 받을 수 있는 네트워크가 필요하다. 전체 빌드에는 상당한 메모리와 저장 공간이 필요하다.
 
-## 검증 기록
+입력은 Lean 파일 **22,215개**와 설정 파일 3개다. [입력 해시 목록](SOURCES.sha256)의 SHA-256은 `e8c582d0f0f0ad3541057da0304ac042fb5b5397e2ae22e020a8eba3b8b5a0e5`이다. 빌드와 별도로 아래 명령을 `clean_build`에서 실행하면 Linux에서 입력을 대조할 수 있다.
 
-[클린 빌드 기록](VERIFICATION.json)은 준비 후 기존 프로젝트와 외부 패키지의 모듈 객체가 각각 0개인 디렉터리에서 한 번 실행한 측정값이다. 총 13,720개 모듈을 빌드했고 명령 실행 시간은 **06:05:34.563425466**였다. 운영체제의 자동 갱신으로 중단된 첫 실행은 별도로 보존했다. 같은 입력을 새 디렉터리에서 다시 빌드했으며, 이전 실행의 산출물을 재사용하지 않았다. 위 시간에서 앞선 중단, 준비, 사후 검사 및 소스 다운로드는 제외했다. 다른 환경에서는 소요 시간이 달라질 수 있다.
+```bash
+sha256sum --check --quiet ../SOURCES.sha256
+```
 
-- 전체 타입을 적용하고 원래 증명값에서 실제로 부른 부모를 검사한다. 최종 정리의 재귀 공리는 `propext`, `Classical.choice`, `Quot.sound`다.
-- 빌드는 오류 없이 종료했다. 경고 30,675건 중 20,450건은 `Try this:` 제안이다. 소스는 검증한 버전 그대로 제공한다.
-- 긴 두 모듈을 분할하면서 비공개 이름과 자동 생성된 보조정리의 공유 방식이 달라졌다. 첫 비교에서 발견한 113개 차이를 추적했다. 영향받은 모듈의 선언 874쌍은 이름을 대응시키고 묶인 변수의 이름을 정리한 뒤 타입과 값이 일치했다. 생성 보조정리는 95개에서 117개로 늘었고 양쪽 모두 같은 89종의 타입·증명항으로 분류됐다. 전체 결과는 소스 재빌드와 커널 검사를 거쳤다.
-- §3.6에서 옛 전술 스크립트가 남아 있지 않은 부분은 검증된 타입과 증명항을 Lean 소스에 명시했다. [ProofSource.lean](clean_build/src/ProofSource.lean)의 명령이 각 선언을 커널에 제출한다. 프로젝트의 옛 바이너리나 별도 이식 도구는 필요 없다.
-- 빌드 입력은 프로젝트 Lean 파일 9,247개와 설정 3개다. [SOURCES.sha256](SOURCES.sha256)의 SHA-256은 `94c6b9c0f2ab750487095e71dbc462d4de1e2b0f86268a7af79e32533b9c74ab`이다. 파일 경로는 `clean_build/`를 기준으로 썼다.
-- 최상위에서 `python3 -I -B restore.py --check`를 실행하면 입력을 쓰지 않고 해시를 대조한다. 압축본만 있는 경우에도 압축을 풀어 읽는다. 해시 검사는 Lean 빌드와 별개다.
-- [외부 소스·해시·변경 기록과 라이선스](THIRD_PARTY.md)를 함께 보존한다.
+## §3.6의 증명과 최종 정리
+
+[원래 원판에서의 지수 계산](clean_build/src/KnotHolonomy/ProofExecution20261113/OriginalTheClosedPhysicalGraphCarriesTheSectionIndexIndependent.lean)에서 [주 증명의 원판 조건](clean_build/src/KnotHolonomy/ProofExecution20261113/ReplayedSectionDiskGate.lean)으로 넘어간다. [여섯 결론의 조립](clean_build/src/KnotHolonomy/ProofExecution20261113/ReplayedSectionDisk.lean)과 [최종 정리](clean_build/src/KnotHolonomy/ProofExecution20261113/ReplayedSectionComplete.lean)에서 이 결과와 원래 세 입력의 증명을 직접 사용한다.
+
+[첫 공개판](https://github.com/math-project-lean/knot-theory/releases/tag/v1.0.0)의 최종 정리와 검사 파일을 유지했다. 그 뒤 회수한 원문을 이번 Lean 버전에 맞게 수리하고 불필요한 import와 중복 논증을 줄였다. 기존 `ProofSource`와 저장한 증명항을 읽는 명령은 제거했다. 원래 소스의 일부는 선행 모듈에서 증명한 정리를 활용해 새 정리를 만드는 Lean 메타프로그래밍을 쓴다. 이 선언들도 커널 검사를 거친다.
+
+[최종 정리에서 실제로 참조한 파일](PROOF_FILES.tsv)은 프로젝트 전체의 import 목록과 구별해 읽을 수 있다. `type_or_value`는 최종 선언에서 타입과 증명값을 재귀적으로 따라갔을 때 닿는 파일이다. `structural`은 귀납형·생성자·재귀자 의존성까지 더한 경우, `entry_check`는 검사 진입점이다. 그 밖의 `import` 파일도 표기법이나 전술, 인스턴스, 중간 검사에 필요할 수 있다.
+
+## 검증 결과
+
+수정한 소스로 여섯 결론을 모두 검증했다. **이번 판은 오류를 수정한 뒤 검증을 이어서 완료했다.** 수정된 최종 소스를 빈 디렉터리에서 한 번에 빌드하는 시험은 별도로 수행하지 않았다.
+
+| 실행 | 새로 통과한 모듈 | 재사용한 모듈 | Lake 실행 시간 | 결과 |
+|---|---:|---:|---:|---|
+| 1 | 22,536 | 0 | 03:29:27.734753562 | 제거한 로그 함수의 호출이 남아 중단 |
+| 2 | 3,959 | 22,536 | 02:58:21.086092963 | 부모 정리의 자동 번호가 달라져 중단 |
+| 3 | 374 | 26,495 | 01:04:01.652667992 | 최종 검사 통과 |
+
+세 실행에서 통과한 모듈은 중복 없이 26,869개다. 각 모듈의 소스가 최종 입력과 일치하고 부모가 먼저 통과했는지 확인했다. 위 세 실행의 누적 시간 **07:31:50.473514517**에는 실패한 모듈의 실행 시간도 들어간다. 수정과 환경 준비, 그보다 앞선 메모리 한도 오류, 컴파일 시작 전에 차단한 시도, 후속 독립 검사는 합계에서 제외했다.
+
+- Linux x86-64, 32 vCPU 환경에서 독립 모듈 수에 따라 각 Lean 프로세스의 스레드 수를 조절했다. 614개 파일에서 비동기 처리 옵션을 켰다.
+- 전체 타입, universe 매개변수와 증명값의 직접 호출을 검사했다. 완성한 환경을 신뢰 수준 0으로 다시 열어 최종 선언에서 타입과 증명값을 재귀적으로 추적했다. 이렇게 얻은 선언은 332,136개이고, 귀납형·생성자·재귀자의 구조적 의존성까지 포함하면 332,146개다.
+- 재귀적으로 사용한 공리는 `propext`, `Classical.choice`, `Quot.sound` 세 개다. 최종 실행 로그에는 이전에 기록된 메시지까지 포함해 경고 59,408건, 오류 0건이 있다.
+- [환경·시간·검사 기록](VERIFICATION.json) · [외부 소스와 라이선스](THIRD_PARTY.md)

@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.FloerConstruction
-import KnotHolonomy.Dots.Development.GaugeGeometry.GlobalCurvatureCovariance
 
 noncomputable section
 set_option autoImplicit false

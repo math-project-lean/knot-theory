@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalFixedAxisHasItsEquivariantNativeTubeCharts
-import KnotHolonomy.ProofExecution20261113.OriginalFixedAxisTubeHasItsSmoothRetraction
 
 noncomputable section
 open Set Function KnotHolonomy.ProofExecution20261113 Filter
@@ -12,12 +11,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNativeTubeTransitionsPreserveNormalRays
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B865:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B855_B850_PARENTS"
 
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E4 := S4StereographicMetric.E4
@@ -84,7 +77,6 @@ private theorem quotient_radius (ν : ℕ) (x : E4) :
     radius (read (Q ν x)) = radius (read x) :=
   powerPair_radius ν (read x)
 
-run_cmd recordBoundary "LITERAL_RADIAL_DERIVATIVE_AND_QUOTIENT_RADIUS"
 
 private theorem tube_injective (F : Axis × W → S4)
     (hF : ∀ (y : Axis) (z : W), (F (y,z) : E5) =
@@ -103,7 +95,6 @@ private theorem tube_injective (F : Axis × W → S4)
   have h : e xa = e ya := Subtype.ext ((hRead xa).trans (hh.trans (hRead ya).symm))
   exact congrArg Subtype.val (e.injective h)
 
-run_cmd recordBoundary "SAME_ACTUAL_TUBE_INJECTIVITY"
 
 theorem the_original_native_tube_transitions_preserve_normal_rays :
 let E2 := EuclideanSpace ℝ (Fin 2);
@@ -244,6 +235,5 @@ let radial := fun x : E4 => (!₂[0,0,x 2,x 3] : E4);
     · rintro ⟨y,hy,hEq⟩
       exact ⟨Q ν y,hQat hy,(hComm d y hy).symm.trans (congrArg q hEq)⟩
 
-run_cmd recordBoundary "SAME_NATIVE_OVERLAP_RAYS_TANGENTS_AND_QUOTIENT"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeTubeTransitionsPreserveNormalRays

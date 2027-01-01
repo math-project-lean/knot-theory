@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEndGraphCoreNativeCutoffsHaveCompactSupportAndExactPhysicalJets
-import KnotHolonomy.Dots.Development.SingularAnalysis.NativeCutoffWeightedLimit
 
 noncomputable section
 set_option autoImplicit false

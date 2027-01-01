@@ -6,31 +6,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFlatBesovDataHasActualStrongSmoothApproximation
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1072:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0023bb5f6ee3_B1072_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1072" then
-    IO.FS.withFile "B1072_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric Function
@@ -137,7 +119,6 @@ private theorem jensen_then_tonelli {α β : Type*} [MeasurableSpace α] [Measur
       lintegral_mono (fun x => mu_jensen hp (hF.comp (measurable_const.prodMk measurable_id)))
     _ = _ := (lintegral_prod _ hQ.aemeasurable).symm.trans (lintegral_prod_symm _ hQ.aemeasurable)
 
-run_cmd recordBoundary "EXACT_NORMALIZED_DIFFERENCE_MOMENT_AND_PROBABILITY_JENSEN_TONELLI"
 
 
 private def shift (a : X) : C(X,X) := ⟨fun x => x-a,continuous_id.sub continuous_const⟩
@@ -217,7 +198,6 @@ private theorem moment_diff_tendsto
       exact norm_moment hp0 (Lp.aestronglyMeasurable _)
     _ = _ := lintegral_congr_ae ((hRead a).fun_comp (pw p))
 
-run_cmd recordBoundary "ACTUAL_STRONG_HAAR_TRANSLATIONS_IN_THE_SAME_LP_SPACES"
 
 
 private structure Kernel (η : X → ℝ) : Prop where
@@ -354,7 +334,6 @@ private theorem subtract_average {α : Type*} [MeasurableSpace α] {μ : Measure
   rw [integral_sub hf (integrable_const c)]
   simp only [integral_const,probReal_univ,one_smul]
 
-run_cmd recordBoundary "SAME_B1042_KERNEL_GIVES_SMOOTH_SUPPORTED_CONVOLUTION_AND_POINTWISE_DIFFERENCE"
 
 
 private theorem approximate_by_shifts
@@ -470,7 +449,6 @@ private theorem flat_approximation {p : ℝ} (hp : 2 < p) {η : X → ℝ} (hη 
     exact congrArg (fun f : W → ℝ => moment p v (u n-h) + moment p m f)
       (funext (fun x => (delta_sub p (u n) h x).symm))
 
-run_cmd recordBoundary "SAME_SUPPORTED_SEQUENCE_CONTRACTS_AND_CONVERGES_IN_BOTH_EXACT_MOMENTS"
 
 
 set_option linter.unusedTactic false in
@@ -502,6 +480,5 @@ let E3 := EuclideanSpace ℝ (Fin 3);
   exact flat_approximation hp hη hr hh hSupp hN
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFlatBesovDataHasActualStrongSmoothApproximation

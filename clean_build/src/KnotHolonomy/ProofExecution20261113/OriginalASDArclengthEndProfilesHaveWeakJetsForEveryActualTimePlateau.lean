@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCutEndProfilesHaveTheirActualFourDimensionalWeakJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthGraphReadsTheSameEndCutoffAndItsTimeProduct
-import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthH1TimeProfilesSupplyTheSameFourProductWeakJets
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -16,18 +14,6 @@ open scoped SchwartzMap LineDeriv
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndProfilesHaveWeakJetsForEveryActualTimePlateau
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1303:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_41da5cc34089_B1303_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 -- Reuse the general time product and ambient packing proved in the pinned parents.
 local elab "timePlateau1269% " key:str : term => do
@@ -59,7 +45,6 @@ private theorem same_coordinate_directions
     · simp [hTime]
     · simp [hSpace]
 
-run_cmd recordBoundary "SAME_SELECTED_TIME_FIRST_DIRECTION_MAP"
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 18000000 in
@@ -166,7 +151,6 @@ theorem the_same_end_field_has_its_four_ambient_weak_jets_for_any_bounded_smooth
   obtain ⟨Read,E,hCoord,hPres,hRead,_⟩ := hChart
   refine ⟨Read,E,hCoord,hPres,hRead,?_⟩
   have hDir := same_coordinate_directions E hCoord
-  run_tac liftM (recordBoundary "ORIGINAL_B1271_GRAPH_READ_COORDINATES_AND_BOUND")
   intro u g ut hu hg hut hGraph hWeak θ hθ hBounds ht
   obtain ⟨M,_hM,hBound⟩ := hBounds
   obtain ⟨p,_hp,_hpPair,hpL,hpNorm,hpRead⟩ := hProfile u g hu hg hGraph
@@ -203,7 +187,6 @@ theorem the_same_end_field_has_its_four_ambient_weak_jets_for_any_bounded_smooth
       spatialH1Operator (θ t • Z (p t)) = _
     rw [hValueSmul,hOperatorSmul,hR.1,hR.2,← hRead]
     exact ⟨rfl,rfl⟩
-  run_tac liftM (recordBoundary "SAME_GRAPH_PROFILE_UNDER_EVERY_ADMISSIBLE_TIME_BOUND")
   have hTime (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) :
       (∫ t : ℝ, φ t • ht t ∂dt) =
         -(∫ t : ℝ, deriv φ t • EuclideanDerivatives.value (h t) ∂dt) := by
@@ -220,11 +203,8 @@ theorem the_same_end_field_has_its_four_ambient_weak_jets_for_any_bounded_smooth
       rw [map_smul, he.1]
     rw [hIntegral] at hReadProd
     exact hReadProd
-  run_tac liftM (recordBoundary "ORIGINAL_B1269_PRODUCT_RULE_FOR_THE_GIVEN_TIME_CUT")
   refine ⟨h,hh,hHt,hNorm,hExact,hTime,?_⟩
   exact (ambientPack1271% "profiles_to_original_ambient_jets") E hDir hPres h ht hh hHt hTime
 
-run_cmd recordBoundary "SAME_B1268_MEASURED_FOUR_WEAK_JETS_WITH_ORIGINAL_COORDINATES"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndProfilesHaveWeakJetsForEveryActualTimePlateau

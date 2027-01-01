@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOpenEndMetricHasItsActualProductGerm
 import KnotHolonomy.ProofExecution20261113.OriginalChristoffelRowsKeepTheirActualCoordinateAndProductFormulas
-import KnotHolonomy.FullContracts20261013.BoundaryConeMetric
 
 noncomputable section
 

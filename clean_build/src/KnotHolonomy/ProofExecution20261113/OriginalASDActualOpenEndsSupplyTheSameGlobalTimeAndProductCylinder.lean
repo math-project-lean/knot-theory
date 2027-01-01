@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualOpenEndsSupplyThe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1351:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d9fc3c35b5e0_B1351_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -67,7 +55,6 @@ private theorem off_axis_time_two {K : Representative} {disk : ImmersedDisk K}
     rw [G.outerOpenEnd_surface_preimage]
     exact b.property
 
-run_cmd recordBoundary "ORIGINAL_ATTACHMENT_DISJOINTNESS_AND_OFF_AXIS_END_ORIGINS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -215,13 +202,10 @@ theorem the_original_two_open_ends_supply_the_literal_region_time_origins_and_pr
   have hOrigin (e : Bool) : endMap e (p₀ e) ∉ Set.range (Completion.surfaceMap disk) ∧
       (p₀ e).2.val = 2 :=
     ⟨off_axis_time_two G e (basePoint e), rfl⟩
-  run_tac liftM (recordBoundary "LITERAL_OPEN_END_REGIONS_GLOBAL_HEIGHT_AND_TIME_TWO_POINTS")
   refine ⟨region,readTime,p₀,fun _ => rfl,hDisjoint,hOpen,hRegion,fun _ _ => rfl,
     fun e => ⟨hContinuous e,(hContinuous e).measurable⟩,hTime,hOrigin,?_⟩
   exact OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct.same_physical_end_measure_is_the_actual_boundary_cone_times_Lebesgue
     S hGeom region readTime hOpen hRegion hTime
 
-run_cmd recordBoundary "BOTH_LITERAL_ENDS_WITH_THE_ACTUAL_PRODUCT_MEASURE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualOpenEndsSupplyTheSameGlobalTimeAndProductCylinder

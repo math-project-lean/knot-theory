@@ -5,31 +5,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseHasActualGeneralW2pEstimate
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1084:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_040852108c28_B1084_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1084" then
-    IO.FS.withFile "B1084_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric Function
@@ -274,7 +256,6 @@ private theorem boundary_controls {p : ℝ} (hp : 2 < p) {g : S → ℝ} (hg : M
     exact (pairSize_tendsto hp0 hA₀ hA₁).congr
       (fun n => (real_size_BN hp0 (hN n) (hs₀ n) (hs₁ n)).2.symm)
 
-run_cmd recordBoundary "THE_TWO_EXACT_ANGULAR_CHANNELS_AND_PHYSICAL_LP_NORMS_RETAIN_THEIR_LIMITS"
 
 
 private theorem ball_ae : ∀ᵐ x ∂μ, x ∈ B := ae_restrict_mem isOpen_ball.measurableSet
@@ -358,7 +339,6 @@ private theorem weak_hess_of_contDiffOn {u : X → ℝ} (hu : ContDiffOn ℝ ∞
       hDiff (fun x _ => (hψ.differentiable (by simp) x).hasFDerivAt)
   rw [mul_on_ball_integral hSupp,mul_on_ball_integral hdSupp,hClass,neg_neg]
 
-run_cmd recordBoundary "ACTUAL_CONTINUOUS_REPRESENTATIVES_AND_ORIGINAL_COMPACT_TEST_HESSIAN_IDENTITY"
 
 
 private abbrev Index := Fin 5 ⊕ (Fin 4 × Fin 4)
@@ -451,7 +431,6 @@ private theorem all_jets_converge {p : ℝ} [Fact (1 ≤ ep p)] {s : ℕ → Ind
   choose a ha using hOne
   exact ⟨a,ha⟩
 
-run_cmd recordBoundary "THE_SAME_SMOOTH_INVERSE_DIFFERENCES_CONTROL_ALL_TWENTY_ONE_FOLDED_JETS"
 
 
 private def inL2 {p : ℝ} (hp : 2 < p) (u : Jp p) : F := by
@@ -562,7 +541,6 @@ private theorem pass_to_weak_hessian {p K : ℝ} (hp : 2 < p) [Fact (1 ≤ ep p)
       _ = (∑ i : Fin 4, a₂ (.inr (i,i))) x := hsum.symm
       _ = _ := congrArg (fun c : F => c x) hP
 
-run_cmd recordBoundary "SAME_L2_SOLUTION_AND_SIGNED_POISSON_ARE_THE_LIMITS_OF_THE_ACTUAL_SMOOTH_JETS"
 
 private theorem bound_of_limit {p K : ℝ} [Fact (1 ≤ ep p)]
     {u fN hN : ℕ → X → ℝ} {f : X → ℝ} {h : S → ℝ} {a : Index → Jp p}
@@ -622,7 +600,6 @@ private theorem general_result {p K : ℝ} (hp : 2 < p) {H : Submodule ℝ A} {a
     hJ 0,fun i => hJ i.succ,hW,hP,
     bound_of_limit (fun n => (hv n).mem) (fun n => (hv n).bound) hA hfNorm hgNorm⟩
 
-run_cmd recordBoundary "THE_ORIGINAL_GENERAL_WEAK_SOLUTION_HAS_THE_IDENTICAL_SMOOTH_CONSTANT"
 
 
 set_option linter.unusedTactic false in
@@ -767,6 +744,5 @@ let E4 := S4StereographicMetric.E4;
   exact general_result hp hCompatible hSupply
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseHasActualGeneralW2pEstimate

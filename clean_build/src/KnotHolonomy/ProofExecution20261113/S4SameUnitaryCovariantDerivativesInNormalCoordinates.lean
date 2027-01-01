@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedStereographicCovariantDerivatives
-import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivativeRegularity
 
 noncomputable section
 open Set Function Filter Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.FullContracts20261013.ASDSectors KnotHolonomy.ProofExecution20261113 KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle KnotHolonomy.ProofExecution20261113.S4TwistedClifford KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory
@@ -29,18 +28,6 @@ private abbrev S4 := S4StereographicMetric.S4
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B709:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f50037843043_B709_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem basis_expansion (v : E4) : ∑ k : Fin 4, v k • basis k = v := by
   simpa only [EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply, basis] using
@@ -62,7 +49,6 @@ private theorem native_column_is_derivative (c : Bool) (F : E4 → E4) (x v : E4
   rw [mfderiv_comp x hSphere hFManifold, mfderiv_eq_fderiv]
   rfl
 
-run_cmd recordBoundary "NATIVE_COLUMNS_FROM_MFDERIV_END"
 
 /-- The same coefficient read, regarded as real-linear for the tangent expansion. -/
 private def coordinatesLinear {V : S4 → Type u}
@@ -213,7 +199,6 @@ let coeff := fun (i : Fin 4) (j : B) (x : E4) =>
       (∑ k : Fin 4, h i x k • ∑ l : Column, cov j f x l • coeff k l (F x))
   rw [hEventually.fderiv_eq, hGerm hx]
 
-run_cmd recordBoundary "ACTUAL_PLUS_PULLBACK_END"
 
 
 set_option linter.style.haveILetI false in
@@ -357,9 +342,7 @@ let coeff := fun (i : Fin 4) (j : B) (x : E4) =>
       (∑ k : Fin 4, h i x k • ∑ l : Column, cov j f x l • coeff k l (F x))
   rw [hEventually.fderiv_eq, hGerm hx]
 
-run_cmd recordBoundary "ACTUAL_MINUS_PULLBACK_END"
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameUnitaryCovariantDerivativesInNormalCoordinates

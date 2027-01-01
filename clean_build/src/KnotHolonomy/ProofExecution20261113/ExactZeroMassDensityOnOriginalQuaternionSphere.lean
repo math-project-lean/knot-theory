@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.ExactZeroMassDensityOnOriginalQuat
 
 open scoped _root_.Topology ENNReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B814:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f20a0c61895a_B814_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := S4StereographicMetric.E4
@@ -240,7 +228,6 @@ private theorem chartPiece_sum {a : S → ℝ} (ha : ContMDiff (𝓡 3) 𝓘(ℝ
           (∫ v : S, partWeight true v * a v ∂σ)) * bump u := by ring
     _ = _ := by rw [partWeight_sum, hM, zero_mul, sub_zero, one_mul]
 
-run_cmd recordBoundary "SAME_SPHERE_TWO_ZERO_MASS_DENSITIES"
 
 private def chartDensity {c : Bool} (C : OriginalChart c) (f : S → ℝ) (x : E3) : ℝ :=
   scale x^3 * f (C.e x)
@@ -284,7 +271,6 @@ private theorem chartDensity_compact {c : Bool} (C : OriginalChart c) (f : S →
   have hSource : x ∈ C.e.source := C.source.symm ▸ Set.mem_univ x
   exact ⟨C.e x, subset_tsupport f hfx, C.e.left_inv hSource⟩
 
-run_cmd recordBoundary "ACTUAL_WEIGHTED_CHART_DENSITIES"
 
 private def tail₄ (y : E4) : E3 := WithLp.toLp 2 (fun i : Fin 3 => y i.succ)
 
@@ -455,7 +441,6 @@ private theorem q_derivative_radial {c : Bool} {y : E4} (hy : y ∈ domain c) :
   change fderiv ℝ (q c) y (L 1) = 0 at hw
   rwa [hOne] at hw
 
-run_cmd recordBoundary "ACTUAL_RADIAL_STEREOGRAPHIC_INVERSE_AND_DERIVATIVE"
 
 private def normalized (y : E4) : E4 := ‖y‖⁻¹ • y
 
@@ -599,7 +584,6 @@ private theorem liftedTwo_smooth {c : Bool} (C : OriginalChart c) {K : Set E3} (
     exact (contDiffAt_const.congr_of_eventuallyEq
       (liftedTwo_germ_off C hK hV i j hy hn)).contDiffWithinAt
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_ZERO_EXTENSION_ON_PUNCTURED_SPACE"
 
 private def dir (i : Fin 4) (f : E4 → ℝ) (y : E4) : ℝ := fderiv ℝ f y (b₄ i)
 
@@ -728,12 +712,10 @@ private theorem liftedThree_formula {c : Bool} {V : E3 → E3} (hV : ContDiff �
   simp only [q_hess_symm hy j i, q_hess_symm hy k i, q_hess_symm hy k j, pairValue_formula]
   ring
 
-run_cmd recordBoundary "EXTERIOR_PULLBACK_CANCELLATION_OF_MIXED_HESSIANS"
 
 private def inverseRows (L : E4 →L[ℝ] E3) (u : E4) : Matrix (Fin 4) (Fin 4) ℝ :=
   Matrix.of fun i j => Fin.cases (u j) (fun n : Fin 3 => L (b₄ j) n) i
 
-run_cmd recordBoundary "CHECK_INVERSE_ROW_MINOR"
 set_option maxHeartbeats 280000 in
 private theorem inverse_row_minor (L : E4 →L[ℝ] E3) (u : E4) (i : Fin 4) :
     ((inverseRows L u).submatrix Fin.succ i.succAbove).det =
@@ -745,7 +727,6 @@ private theorem inverse_row_minor (L : E4 →L[ℝ] E3) (u : E4) (i : Fin 4) :
   exact (Matrix.det_transpose M).symm.trans
     (congrArg (fun m : Matrix (Fin 3) (Fin 3) ℝ => m.det) hm)
 
-run_cmd recordBoundary "CHECK_INVERSEROWS_EXPAND"
 set_option maxHeartbeats 280000 in
 private theorem inverseRows_expand (L : E4 →L[ℝ] E3) (u : E4) :
     (inverseRows L u).det =
@@ -792,7 +773,6 @@ private theorem column_read (L : E4 →L[ℝ] E3) (v : E4) (i : Fin 3) :
     _ = D (∑ j : Fin 4, v j • b₄ j) := (map_sum D _ _).symm
     _ = _ := congrArg D (rebuild₄ v)
 
-run_cmd recordBoundary "CHECK_INVERSEROWS_DET_TIMES_SCALE"
 set_option maxHeartbeats 280000 in
 private theorem inverseRows_det_times_scale {c : Bool} (C : OriginalChart c) (x : E3) :
     (inverseRows (fderiv ℝ (q c) (C.e x : E4)) (C.e x : E4)).det * scale x^3 = 1 := by
@@ -859,7 +839,6 @@ private theorem inverseRows_det_times_scale {c : Bool} (C : OriginalChart c) (x 
   rw [hDet, hMd] at hW
   exact hW.symm
 
-run_cmd recordBoundary "ACTUAL_POSITIVE_CHART_DETERMINANT_COFACTOR_FLUX"
 
 private def vectorOf (V : Fin 3 → E3 → ℝ) (x : E3) : E3 :=
   WithLp.toLp 2 (fun j => V j x)
@@ -874,7 +853,6 @@ private theorem vectorOf_derivative {V : Fin 3 → E3 → ℝ} (hV : ∀ i, Cont
     (((vectorOf_smooth hV).differentiable (by simp) x).hasFDerivAt)).fderiv
   exact (congrArg (fun D : E3 →L[ℝ] ℝ => D (b₃ i)) h).symm
 
-run_cmd recordBoundary "CHECK_CHART_HAS_REAL_PRIMITIVE"
 set_option maxHeartbeats 280000 in
 private theorem chart_has_real_primitive {c : Bool} (C : OriginalChart c) (f : S → ℝ)
     (hSmooth : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f) (hSupport : tsupport f ⊆ chartTarget c)
@@ -949,7 +927,6 @@ private theorem chart_has_real_primitive {c : Bool} (C : OriginalChart c) (f : S
       exact hu (hSupport (subset_tsupport f hne))
     simp [realFlux, exterior, hD, hf]
 
-run_cmd recordBoundary "B805_COMPACT_PRIMITIVE_GIVES_ACTUAL_CHART_DENSITY"
 
 private theorem realFlux_add {T U : RealTwo}
     (hT : ∀ i j, ContDiffOn ℝ ∞ (T i j) P) (hU : ∀ i j, ContDiffOn ℝ ∞ (U i j) P) (u : S) :
@@ -984,7 +961,6 @@ private theorem real_primitive (a : S → ℝ) (ha : ContMDiff (𝓡 3) 𝓘(ℝ
 
 private def complexify (T : RealTwo) (i j : Fin 4) (y : E4) : ℂ := (T i j y : ℂ)
 
-run_cmd recordBoundary "CHECK_COMPLEXIFY_DIR"
 set_option maxHeartbeats 280000 in
 private theorem complexify_dir {T : RealTwo}
     (hT : ∀ i j, ContDiffOn ℝ ∞ (T i j) P) (u : S) (i j k : Fin 4) :
@@ -996,7 +972,6 @@ private theorem complexify_dir {T : RealTwo}
     (Complex.ofRealCLM.hasFDerivAt.comp (u : E4) hD.hasFDerivAt).fderiv
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -1018,7 +993,6 @@ let O := {x : E4 | x ≠ 0};
       ((u : E4) 0 : ℂ) * dT 1 2 3 u - ((u : E4) 1 : ℂ) * dT 0 2 3 u +
         ((u : E4) 2 : ℂ) * dT 0 1 3 u - ((u : E4) 3 : ℂ) * dT 0 1 2 u = (a u : ℂ)
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro E4 S σ b O a ha hMass
   obtain ⟨T, hT, hSkew, hFlux⟩ := real_primitive a ha hMass
   refine ⟨complexify T, (fun i j => Complex.ofRealCLM.contDiff.comp_contDiffOn (hT i j)), ?_, ?_⟩
@@ -1036,7 +1010,5 @@ let O := {x : E4 | x ≠ 0};
       congrArg Complex.ofReal (hFlux u)
 
 
-run_cmd recordBoundary "ORIGINAL_AMBIENT_EXACT_DENSITY_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.ExactZeroMassDensityOnOriginalQuaternionSphere

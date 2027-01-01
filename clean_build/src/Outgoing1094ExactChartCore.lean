@@ -1,0 +1,5 @@
+import Original1093SameC0Sign
+open KnotHolonomy.ContractRevision20261109
+#print SourceInteriorEuclideanCharts.euclideanChartedSpace
+#print SourceChartMetricDensity.metricChartTensor
+#print SourceCornerChartMeasure.cornerChartTarget

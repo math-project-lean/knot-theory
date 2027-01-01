@@ -20,17 +20,6 @@ private abbrev KMat := Matrix (Fin 2) (Fin 2) ℂ
 private abbrev SU := Matrix.specialUnitaryGroup (Fin 2) ℂ
 private abbrev OneForm := Fin 4 → X → KMat
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B876:{label}:NOT_PASS {← IO.monoMsNow}"
-  let e ← IO.getStderr
-  e.putStrLn message
-  e.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bdb70ff6df0c_B876_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev baseCoordinates (x : X) : Axis := !₂[x 0,x 1]
 private abbrev axisEmbed (y : Axis) : X := !₂[y 0,y 1,0,0]
@@ -106,9 +95,7 @@ private theorem conjugate_product_deck (S h Srot hrot δ : KMat) :
   rw [Matrix.conjTranspose_mul]
   simp only [mul_assoc]
 
-run_cmd recordBoundary "LITERAL_AXIS_COORDINATES_AND_COMPOSITE_FRAME_CALCULUS"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_original_axis_adapted_radial_frame_has_the_prescribed_deck_matrix :
@@ -207,7 +194,6 @@ let gauge := fun (S : E4 → K) (a : OneForm) (i : Fin 4) (x : E4) =>
   have hReadH (x : X) (hx : x ∈ D) (v : X) :
       read AH x v = (Hup x).conjTranspose * (read a x v * Hup x + fderiv ℝ Hup x v) :=
     (hAdapt.1 x hx v).2.2
-  run_tac do liftM (recordBoundary "B868_ACTUAL_AXIS_FRAME_IN_B869_CONNECTION_LAW")
   obtain ⟨r, hr, hrLt, hWD, _, hScaleW, hRotAll, _, _, U, _, _, _, _, _, hODE, hhS,
     hUSU, _, hRadial, hARS, _⟩ :=
     OriginalLocalAxisConnectionHasSameVolterraRadialGauge.the_original_local_axis_connection_has_same_volterra_radial_gauge
@@ -244,7 +230,6 @@ let gauge := fun (S : E4 → K) (a : OneForm) (i : Fin 4) (x : E4) =>
     rw [← hδZero (emb y₀) hcW]
     exact hδHSU _ (hWD (hScaleW _ hcW 0 ht0))
   have hhSU (x : X) (hx : x ∈ W) : h x ∈ G := hUSU x hx 1 ht1
-  run_tac do liftM (recordBoundary "B867_SAME_VOLTERRA_SOLUTION_ON_THE_ACTUAL_BALL")
   have hTransport :=
     OriginalNormalTransportMakesTheActualDeckMatrixConstant.the_original_normal_transport_makes_the_actual_deck_matrix_constant
       W hWOpen hScaleW θ hRotW AH δH (fun x hx => hAHLie x (hWD hx))
@@ -269,7 +254,6 @@ let gauge := fun (S : E4 → K) (a : OneForm) (i : Fin 4) (x : E4) =>
     rw [hR, hReadH x (hWD hx) v, hTDer]
     exact read_product (Hup x) (h x) (read a x v) (fderiv ℝ Hup x v) (fderiv ℝ h x v)
       (left_unitary (hHPoint x (hWD hx)).1)
-  run_tac do liftM (recordBoundary "B866_SAME_DECK_AND_TWO_B869_READ_LAWS_COMPOSE")
   refine ⟨r, H, U, hr, hrLt, hWO, hScaleW, hRotW, hHU,
     fun x hx => hHPoint x (hWD hx), hAxisValue, ?_, matrix_smooth hHU hhS,
     fun x hx => G.mul_mem (hHPoint x (hWD hx)).1 (hhSU x hx), hARS, ?_, hDeck, hExactRead, ?_⟩
@@ -279,7 +263,5 @@ let gauge := fun (S : E4 → K) (a : OneForm) (i : Fin 4) (x : E4) =>
     exact (radial_read AR x).trans (hRadial x hx).2
   · exact hTransport.2.2 τ hτ hδZero
 
-run_cmd recordBoundary "ACTUAL_ADAPTED_RADIAL_FRAME_DECK_AND_CONNECTION_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAxisAdaptedRadialFrameHasThePrescribedDeckMatrix

@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalScalarSelfDualNativeGraphHasItsActualCodifferential
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalHodgePreservesItsNativeSmoothTwoForms
-import KnotHolonomy.ProofExecution20261113.TrivialTensorChartSmoothness
-import KnotHolonomy.ProofExecution20261113.FirstCovariantTensor
 
 noncomputable section
 open Set Function Filter Manifold Bundle

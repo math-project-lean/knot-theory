@@ -1,8 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBodyAndNativeEndSlotsGlueTheirActualGlobalInverse
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeReadLoadAndTimeJetFeedTheSameEndEntrance
-import KnotHolonomy.ProofExecution20261113.OriginalASDRestoredNativeEndHasItsExactClosedScalarOutput
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetReadsAndExtendsItsActualEndColors
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualRegularAndAxisPatchesGiveTheNativeEndStrips
 
 noncomputable section
@@ -24,21 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBodyAndBothActu
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1346:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1346_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_a86c36cef0b3_B1346_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 private theorem actual_basis_vector_is_in_the_prescribed_square_graph
@@ -59,7 +40,6 @@ private theorem actual_basis_vector_is_in_the_prescribed_square_graph
       exact lp.single_apply_ne 2 j 1 hk
     simp only [hz,mul_zero]
 
-run_cmd recordBoundary "ORIGINAL_BASIS_SQUARE_GRAPH_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -256,7 +236,6 @@ theorem the_same_body_and_actual_normal_end_returns_give_the_global_native_scala
     region readTime hOpen hRegion hTime hTimeMeas p₀ hp₀ hν z₀ H
     b C freq ι TB hI hSelf hClosed hSym hIota hFreq hFinite squared hPhysical hModal
     γ hδ hγ hGap F τ T0 Tt Ttt Tww Bop hSymbols
-  run_tac liftM (recordBoundary "EXACT_ORIGINAL_NATIVE_SPACES_AND_MODAL_INPUTS")
   refine
     OriginalASDPhysicalBodyAndNativeEndSlotsGlueTheirActualGlobalInverse.the_actual_native_end_strip_returns_and_same_body_give_both_global_compact_defects
       S hGeom hReg hFlat ε hε hεSmall W hW hAdj hTan X Y hX hY N0 hN0
@@ -264,7 +243,6 @@ theorem the_same_body_and_actual_normal_end_returns_give_the_global_native_scala
       b C freq ι TB hI hSelf hClosed hSym hIota hFreq hFinite hPhysical hModal
       γ hδ hγ hGap T0 Tt Ttt Tww Bop hSymbols ?_
   intro cyl hCyl hClock hVol e Full Local hNorm hFull hLocal Frame Extend hFrame hExtend
-  run_tac liftM (recordBoundary "B1354_SAME_CYLINDER_FRAME_AND_FUBINI_READS")
   let PairH := WithLp 2 (EndH e × EndH e)
   let includePair (v : Modes) : PairH :=
     WithLp.toLp 2 (ι e (C e v).fst,ι e (C e v).snd)
@@ -281,7 +259,6 @@ theorem the_same_body_and_actual_normal_end_returns_give_the_global_native_scala
   have hTtt (f : L) := (hSymbols e f).2.2.1
   have hTww (f : L) := (hSymbols e f).2.2.2.1
   have hBop (f : L) := (hSymbols e f).2.2.2.2
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_BASIS_STEPS_AND_LITERAL_MODE_MULTIPLIERS")
   obtain ⟨_,Rloc,_,_,hRead,hSupport⟩ :=
     OriginalASDActualRegularAndAxisPatchesGiveTheNativeEndStrips.the_actual_original_regular_and_axis_end_patches_supply_every_native_compact_strip_return
       S hAdj hTan hGeom hReg hFlat region readTime hOpen hRegion hTime
@@ -292,8 +269,6 @@ theorem the_same_body_and_actual_normal_end_returns_give_the_global_native_scala
       (p₀ e) (hp₀ e).1 (hp₀ e).2 X hX
   exact ⟨Rloc,hRead,hSupport⟩
 
-run_cmd recordBoundary "AGY51_ORIGINAL_STRIP_RETURNS_COMPLETE_BOTH_NATIVE_COMPACT_DEFECTS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBodyAndBothActualNormalEndsGiveTheNativeScalarParametrix

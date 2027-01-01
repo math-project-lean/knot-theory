@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeSpinConnection
 import KnotHolonomy.ProofExecution20261113.S4NativeChartCurvature
-import KnotHolonomy.ProofExecution20261113.S4ChiralCurvatureSelector
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Geometry.Manifold.VectorField.LieBracket

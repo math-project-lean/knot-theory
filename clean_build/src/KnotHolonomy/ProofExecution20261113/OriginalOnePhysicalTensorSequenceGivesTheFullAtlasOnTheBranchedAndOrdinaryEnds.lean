@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalActualPhysicalRowsAlreadySupplyAllOrdinaryAndBranchedWindows
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherFullAxisReferenceCoefficient
 
 noncomputable section
 set_option autoImplicit false

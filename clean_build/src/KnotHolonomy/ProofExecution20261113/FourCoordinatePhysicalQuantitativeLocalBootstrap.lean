@@ -32,23 +32,6 @@ open scoped BigOperators
 open scoped Matrix
 open Filter
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B413:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a1aa180f6a17_B413_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B413" then
-    IO.FS.withFile "B413_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem fderiv_zero_on_open_const_one {U : Set E4} (hU : IsOpen U)
     {χ : E4 → ℝ} (hχ : ∀ x ∈ U, χ x = 1) {x : E4} (hx : x ∈ U) :
@@ -105,7 +88,6 @@ private theorem restrict_supported_weak_test {μ : Measure E4} {U O : Set E4}
     rw [hzero, zero_apply, mul_zero]
   exact ⟨hJ.mono_measure hμ, hu.mono_measure hμ, hValue.symm.trans (hWeak.trans (congrArg Neg.neg hJet))⟩
 
-run_cmd recordBoundary "SUPPORTED_TEST_RESTRICTION_END"
 
 private theorem norm_of_local_representative {μ ν : Measure E4} {p : ENNReal}
     (hν : ν ≤ μ) (f : Lp ℝ p μ) {g : E4 → ℝ} (hg : MemLp g p ν)
@@ -355,9 +337,6 @@ theorem original_physical_local_weak_coulomb_uniform_bootstrap :
       _ ≤ ‖v₃ c‖ := WithLp.norm_snd_le _ (v₃ c).1
       _ ≤ ‖v₃‖ := norm_le_pi_norm _ c
       _ ≤ _ := hv₃Norm
-  run_tac do
-    let _ ← recordBoundary "ACTUAL_SAME_P3_GRAPH_NORM_AND_REPRESENTATIVES"
-    pure ()
   have hO₁O := hO₁K.trans hKO
   have hζ₁ (c : Fin m) (a : Fin 4) : MemLp (ζ c a) ⊤ (μ.restrict O₁) :=
     (hζ c a).mono_measure (Measure.restrict_mono_set _ hO₁O)
@@ -422,8 +401,6 @@ theorem original_physical_local_weak_coulomb_uniform_bootstrap :
   choose hu₂ hu₂Norm using hU₂
   exact ⟨hu₁, hJ₁, hu₂, hJ₂, hu₁Norm, hJ₁Norm, hu₂Norm, hJ₂Norm,
     v₃, v₆, hv₃Norm, hv₃Here, hv₃JHere, hv₆Here, hv₆JHere⟩
-run_cmd recordBoundary "ACTUAL_SAME_P6_JET_AND_SECTION_BOUNDS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalQuantitativeLocalBootstrap
 

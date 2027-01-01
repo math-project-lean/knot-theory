@@ -19,18 +19,6 @@ universe u
 
 set_option backward.isDefEq.respectTransparency false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1493:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_91c511daf1a3_B1493_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS"
 
 
 section MeasurableTensorEvaluation
@@ -139,7 +127,6 @@ private theorem measurable_tensor_evaluation {d : ℕ}
 
 end MeasurableTensorEvaluation
 
-run_cmd recordBoundary "MEASURABLE_TENSOR_EVALUATION"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -273,7 +260,6 @@ theorem the_same_all_order_normalized_weight_coefficients_act_boundedly_on_the_a
     minus hMinus C hC.le (fun q => (hBound q).2)
   exact ⟨M₁, M₂, hM₁, hM₂, fun x => ⟨hval₁ x, hval₂ x⟩⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_all_order_normalized_weight_coefficients_act_boundedly_on_the_actual_measured_slots
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedWeightJetCoefficientsHaveActualMeasuredMultipliers

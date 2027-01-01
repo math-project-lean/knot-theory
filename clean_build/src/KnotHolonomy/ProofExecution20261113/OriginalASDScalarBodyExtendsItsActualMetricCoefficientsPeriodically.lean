@@ -13,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyExtendsItsAct
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1143:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c4b2da03f24d_B1143_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 -- These references name the existing constants in the audited AGY17 object.
 elab "agy17Body% " key:str : term => do
@@ -74,7 +62,6 @@ private theorem periodization_properties {F : Type*} [NormedAddCommGroup F] [Nor
   · exact fun _ hx => (agy17Body% "periodize_closedBox") hInside hx
   · exact fun _ hC hB x => (agy17Body% "periodize_norm_le") hInside hC hB x
 
-run_cmd recordBoundary "ACTUAL_AGY17_EXACT_TYPED_PERIODIZATION_AND_GERM"
 
 private theorem cutoff_periodization {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {U : Set E4} (hU : IsOpen U) (hUBox : U ⊆ bodyOpenBox)
@@ -94,7 +81,6 @@ private theorem cutoff_periodization {F : Type*} [NormedAddCommGroup F] [NormedS
     (Function.support_smul_subset_left θ f).trans ((subset_tsupport θ).trans (hθU.trans hUBox))
   exact ⟨hq,hqC,periodization_properties hq hqC hqBox⟩
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 theorem the_actual_scalar_body_coefficients_extend_with_the_same_small_principal_error :
 ∀ (A : Type u) [NormedAddCommGroup A] [NormedSpace ℝ A],
@@ -160,7 +146,6 @@ theorem the_actual_scalar_body_coefficients_extend_with_the_same_small_principal
   refine ⟨V,hV,hxV (mem_singleton x₀),hVCompact,hVU,?_⟩
   change (∀ i j x, x ∈ V → |principalError i j x| ≤ ε) ∧ _
   refine ⟨hVBound,?_⟩
-  run_tac liftM (recordBoundary "SAME_INVERSE_GRAM_AND_ALL_SIXTEEN_SMALL_COEFFICIENTS")
   intro K hK hKV
   obtain ⟨θ,hθ,hθC,hθV,hθrange,hθOne⟩ := same_actual_cutoff hV hK hKV
   refine ⟨θ,hθ,hθC,hθV,hθrange,hθOne,?_⟩
@@ -202,7 +187,6 @@ theorem the_actual_scalar_body_coefficients_extend_with_the_same_small_principal
     (hb i).2.2.2.2.2 C hC (fun p => (hLowerBound i p).trans (hCLower i)) x
   have hBoundZero (x : E) : ‖c x‖ ≤ C :=
     hc.2.2.2.2.2 C hC (fun p => (hZeroBound p).trans hCZero) x
-  run_tac liftM (recordBoundary "SAME_CUTOFF_AND_ALL_PERIODIC_NORM_BOUNDS")
   refine ⟨a,b,c,fun i j => (hp i j).2.2.1,fun i => (hb i).2.2.1,hc.2.2.1,
     ?_,haBound,⟨C,hC,hBoundLower,hBoundZero⟩,?_⟩
   · intro n x
@@ -210,7 +194,5 @@ theorem the_actual_scalar_body_coefficients_extend_with_the_same_small_principal
   · intro x hx
     exact ⟨fun i j => (hp i j).2.2.2.2.1 x hx,fun i => (hb i).2.2.2.2.1 x hx,hc.2.2.2.2.1 x hx⟩
 
-run_cmd recordBoundary "ORIGINAL_SCALAR_BODY_PERIODIC_COEFFICIENTS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyExtendsItsActualMetricCoefficientsPeriodically

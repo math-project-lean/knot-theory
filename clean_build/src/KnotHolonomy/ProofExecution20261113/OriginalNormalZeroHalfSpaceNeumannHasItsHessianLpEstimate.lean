@@ -19,7 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNormalZeroHalfSpaceNeumann
 
 open scoped Convolution Pointwise
 
-#eval IO.eprintln "B956:START:NOT_PASS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev vol : Measure X := volume
@@ -134,7 +133,6 @@ private theorem sign_parity (i : Fin 4) : sign i = 1 ∨ sign i = -1 := by
 private theorem signs_parity (i j : Fin 4) : sign i * sign j = 1 ∨ sign i * sign j = -1 := by
   rcases sign_parity i with hi | hi <;> rcases sign_parity j with hj | hj <;> simp [hi, hj]
 
-#eval IO.eprintln "B956:EXACT_REFLECTED_MOMENT:NOT_PASS"
 
 private def bump (k : ℕ) : ContDiffBump (0 : X) where
   rIn := (1 / ((k : ℝ) + 1)) / 2
@@ -226,7 +224,6 @@ private theorem avg_moment_limit {p : ℝ} (hp : 0 < p) {a : X → ℝ}
       hRad hRatio hInt.locallyIntegrable
     exact hAE.mono fun x hx => hPower.continuousAt.tendsto.comp hx
 
-#eval IO.eprintln "B956:MOMENT_DOMINATED_CONVERGENCE:NOT_PASS"
 
 private theorem derivative_avg (k : ℕ) {a aD : X → ℝ} (ha : Integrable a vol)
     {i : Fin 4} (hw : Weak a aD i) :
@@ -269,7 +266,6 @@ private theorem avg_finite_sum (k : ℕ) (a : Fin 4 → X → ℝ)
         hKC.convolutionExists_right bilinear (ha i).locallyIntegrable (bump k).continuous_normed x
     _ = _ := Finset.sum_congr rfl (fun i _ => (avg_integral k (a i) x).symm)
 
-#eval IO.eprintln "B956:EXACT_MOLLIFIED_WEAK_JETS:NOT_PASS"
 
 private abbrev coefficient (p : ℝ) : ℝ≥0∞ :=
   let A := (36 / (2 * Real.pi ^ 2)) * (32 : ℝ)
@@ -401,7 +397,6 @@ let E4 := S4StereographicMetric.E4;
 := by
   exact half_space_estimate
 
-#eval IO.eprintln "B956:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNormalZeroHalfSpaceNeumannHasItsHessianLpEstimate
 

@@ -19,18 +19,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1499:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_627e2120b1b8_B1499_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 set_option linter.style.haveILetI false in
@@ -109,7 +97,6 @@ private theorem finiteAxisNeighborhood
   apply (hM F hF f hf hSupport).trans_lt
   exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hCover.trans_lt hc.measure_lt_top)
 
-run_cmd recordBoundary "ACTUAL_AXIS_NEIGHBORHOOD_VOLUME_VIA_COMPACT_COVER"
 
 set_option linter.style.haveILetI false in
 private theorem compact_chart_measure_lt_top
@@ -204,7 +191,6 @@ private theorem finiteRegularCompactSet
   exact (measure_mono ht).trans_lt ((measure_biUnion_finset_le t U).trans_lt
     (ENNReal.sum_lt_top.mpr fun q _ => hFin q))
 
-run_cmd recordBoundary "ALL_ACTUAL_COMPACT_REGULAR_SETS_HAVE_FINITE_VOLUME"
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in
@@ -266,8 +252,6 @@ theorem the_actual_original_measure_is_finite_on_each_completed_compact_body :
     rw [hEmpty, measure_empty]
     exact ENNReal.zero_lt_top
 
-run_cmd recordBoundary "LITERAL_COMPACT_BODY_PHYSICAL_MEASURE_FINITE"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedCompactBodyHasFiniteActualPhysicalVolume

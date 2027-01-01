@@ -19,23 +19,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonWeakOneOne
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B340:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4a34821826ed_B340_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B340" then
-    IO.FS.withFile "B340_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ : Measure E4 := volume
 
@@ -131,7 +114,6 @@ private theorem bad_exterior_level_bound (b : L2Real) (U : Set E4) (hU : Measura
       field_simp [ht.ne']
       ring
 
-run_cmd recordBoundary "ACTUAL_L2_AND_EXTERIOR_L1_CHEBYSHEV_MARKOV_BOUNDS_END"
 
 private theorem measure_split (T : L2Real →L[ℝ] L2Real) (f a : L2Real)
     (U : Set E4) (t : ℝ) :
@@ -201,7 +183,6 @@ private theorem assemble_weak_bound (T : L2Real →L[ℝ] L2Real) (hT : ‖T‖ 
       congr 1
       ring
 
-run_cmd recordBoundary "ACTUAL_AE_UNION_AND_689_PLUS_4C_END"
 
 theorem original_newton_hessian_weak_one_one :
     let μ : Measure E4 := volume;
@@ -233,6 +214,5 @@ theorem original_newton_hessian_weak_one_one :
   rw [hCoe] at hBadInt hBad
   exact assemble_weak_bound T hNorm f g hGLp t ht hEnergy hRegion hMass hBadInt hBad
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonWeakOneOne

@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.ASDGeometry
-import KnotHolonomy.Dots.Development.ImmersedCobordism.RealCovectorWedge
 import KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalHodgeCoefficients
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
@@ -13,7 +12,7 @@ open KnotHolonomy.Analysis.SU2AngularConnection
 open scoped Topology Manifold Matrix Matrix.Norms.Elementwise BigOperators InnerProductSpace
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
@@ -21,23 +20,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalCoulombNormalization
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B404:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ac5b98522e6b_B404_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B404" then
-    IO.FS.withFile "B404_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev Gram := Matrix (Fin 4) (Fin 4) ℝ
@@ -169,7 +151,6 @@ private theorem simultaneous_coefficient_bounds {m : ℕ} (κ : Fin m → Fin m 
   refine ⟨δ, 1 + max M 0, hδ, add_nonneg (by norm_num) (le_max_right _ _), fun g hg => hball g ?_⟩
   simpa only [Metric.mem_ball, dist_eq_norm] using hg
 
-run_cmd recordBoundary "IDENTITY_AND_SIMULTANEOUS_COEFFICIENT_BOUNDS_END"
 
 private theorem select_ordered_entry (r s : Fin 4) (t : ℝ) (v : Fin 4 → Fin 4 → ℝ) :
     (∑ j : Fin 4, ∑ i : Fin 4, (if j = r ∧ i = s then t else 0) * v j i) =
@@ -305,7 +286,6 @@ private theorem weighted_hodge_apply (g : Gram) (r : Fin 3) (v : Fin 6 → ℝ) 
         ∑ k : Fin 6, FourCoordinatePhysicalHodgeCoefficients.physicalHodgeCoefficient g (positivePair r) k * v k := by
   simp [hodgeRow, add_mul, Finset.sum_add_distrib, ite_mul]
 
-run_cmd recordBoundary "ORIENTED_PAIR_AND_TRACE_CONTRACTIONS_END"
 
 private theorem principal_normalized {m : ℕ} (κ : Fin m → Fin m → Fin m → ℝ)
     (g : Gram) (Γ : Fin 4 → Fin 4 → Fin 4 → ℝ)
@@ -335,7 +315,6 @@ private theorem principal_normalized {m : ℕ} (κ : Fin m → Fin m → Fin m �
     simp only [rawCurvature, mul_add, Finset.sum_add_distrib] at h
     linarith only [h]
 
-run_cmd recordBoundary "ALL_ORIGINAL_PHYSICAL_ROWS_NORMALIZED_END"
 
 set_option linter.unusedVariables false in
 theorem original_metric_coulomb_principal_and_normalized_weak_rows :
@@ -412,9 +391,7 @@ theorem original_metric_coulomb_principal_and_normalized_weak_rows :
     principal_normalized κ g Γ u J ζ hTrace hPositive c a, contract_metric_error]
   ring
 
-run_cmd recordBoundary "EXACT_PUBLIC_NORMALIZATION_AND_BOUNDS_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalCoulombNormalization
 

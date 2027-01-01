@@ -13,20 +13,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 1450000
 
 
-private def b620Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B620:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b5e3fd70ce48_B620_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B620" then
-    IO.FS.withFile "B620_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b620Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCompactSpectralDerivativeBounds
 
@@ -85,7 +71,6 @@ private theorem classical_weak (i : Fin 4) {u : Field} (hu : ContDiff ℝ ∞ u)
     h₁ h₂ h₃ (fun x _ => hφ.differentiable (by simp) x)
     (fun x _ => hu.differentiable (by simp) x)
 
-run_cmd b620Boundary "CLASSICAL_HERMITIAN_INTEGRATION_BY_PARTS"
 
 private theorem weak_eq_classical (i : Fin 4) {u uWeak vWeak : Field}
     (hu : ContDiff ℝ ∞ u) (hCurrent : u =ᵐ[volume] uWeak)
@@ -127,7 +112,6 @@ private theorem weak_eq_classical (i : Fin 4) {u uWeak vWeak : Field}
   rw [inner_sub_right]
   exact sub_eq_zero.mpr (hPair (A - B))
 
-run_cmd b620Boundary "ORIGINAL_WEAK_AND_CLASSICAL_DERIVATIVES_AGREE"
 
 set_option linter.unusedTactic false in
 theorem same_compact_inverse_fourier_representative_recovers_and_bounds_every_finite_derivative :
@@ -170,7 +154,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
   obtain ⟨hf, hfAE, hfK, _⟩ := hFourier L v hL hAll
     ⟨W, hRoot, fun w hw => hBounds w (hw.trans hSix),
       fun w i hw => hWeak w i (hw.trans_le hSix)⟩
-  run_tac do liftM (b620Boundary "ACTUAL_BASE_INVERSE_FOURIER_REPRESENTATIVE")
   have hSmooth (w : Word) : ContDiff ℝ ∞ (der w) := by
     induction w with
     | nil => exact hf
@@ -197,7 +180,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
         have hShort : w.length < r + 6 := Nat.lt_of_succ_le hw
         obtain ⟨hLp, _, _⟩ := hBounds (i :: w) hw
         exact weak_eq_classical i (hSmooth w) (ih hShort.le) hLp (hWeak w i hShort)
-  run_tac do liftM (b620Boundary "ACTUAL_WEAK_TABLE_RECOVERED")
   refine ⟨hf, hfAE, hfK, hAE, ?_⟩
   intro w hw
   refine ⟨hSmooth w, hSupp w, ?_⟩
@@ -228,6 +210,5 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
   rw [← hSame]
   exact hqBound x
 
-run_cmd b620Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactSpectralDerivativeBounds

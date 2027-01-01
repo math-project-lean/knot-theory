@@ -13,23 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSameFlatCutoffClassi
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter Function
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators Matrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B497:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ca5b5458e4fc_B497_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B497" then
-    IO.FS.withFile "B497_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem original_same_flat_weak_limit_is_classical_on_actual_cutoff_plateau :
   let μ : Measure E4 := volume;
@@ -163,7 +146,5 @@ theorem original_same_flat_weak_limit_is_classical_on_actual_cutoff_plateau :
   intro x hx c a
   simpa only [leftSide, rightSide, hDeriv] using hEquation c a hx
 
-run_cmd recordBoundary "SAME_C1_REPRESENTATIVE_AND_LITERAL_SIGNED_PLATEAU_EQUATION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSameFlatCutoffClassicalOnPlateau

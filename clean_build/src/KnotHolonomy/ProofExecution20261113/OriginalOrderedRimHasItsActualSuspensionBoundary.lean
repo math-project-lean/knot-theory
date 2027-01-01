@@ -1,9 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalGaussSuspensionReadsItsActualOrderedTorus
-import KnotHolonomy.Family.KnotBoundaryTorus
-import KnotHolonomy.Dots.SharedGeometry
-import KnotHolonomy.Handoff20261011.IntegralHurewiczTorusCover
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
 
 noncomputable section
 set_option autoImplicit false

@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4ProjectedCoordinateCovariantDerivative
 import KnotHolonomy.ProofExecution20261113.S4RoundWedgeMetricVolume
 import KnotHolonomy.ProofExecution20261113.S4RoundJetEnergyTrace
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 noncomputable section
@@ -26,23 +24,6 @@ private abbrev S4 := S4StereographicMetric.S4
 private abbrev E5 := S4StereographicMetric.E5
 private abbrev Tangent (p : S4) := TangentSpace (𝓡 4) p
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B238:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9c25796ef099_B238_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B238" then
-    IO.FS.withFile "B238_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev projectedDirection (p : S4) (i : Fin 5) : Tangent p :=
   S4NativeProjectedConnection.tangentProjection p (EuclideanSpace.single i (1 : ℝ))
@@ -87,7 +68,6 @@ private theorem projectedDirection_gram (p : S4) (i j : Fin 5) :
   change _ - radialCoordinate p j * radialCoordinate p i = _
   rw [mul_comm (radialCoordinate p j) (radialCoordinate p i)]
 
-run_cmd recordBoundary "ROUND_GRAM_END"
 
 private def projectedCovector (p : S4) (i : Fin 5) : Tangent p →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
@@ -120,7 +100,6 @@ private theorem jetDecoder_apply (F : Type u) [NormedAddCommGroup F] [NormedSpac
   simp only [sum_apply, ContinuousLinearMap.smulRight_apply,
     projectedCovector_apply]
 
-run_cmd recordBoundary "DECODER_CONSTRUCTION_END"
 
 
 theorem round_projected_jet_coordinates :
@@ -188,8 +167,6 @@ theorem round_projected_jet_coordinates :
   · intro L b hb
     exact S4RoundJetEnergyTrace.round_jet_energy_trace F p L b hb
 
-run_cmd recordBoundary "JET_COORDINATE_GEOMETRY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4RoundJetCoordinates
 

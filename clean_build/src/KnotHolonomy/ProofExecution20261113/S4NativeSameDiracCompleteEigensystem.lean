@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
 import KnotHolonomy.ProofExecution20261113.S4TwistedDirac
@@ -40,20 +39,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeSameDiracCompleteEigensyst
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B473:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a04961cdbb61_B473_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B473" then
-    IO.FS.withFile "B473_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem exists_original_native_same_dirac_with_complete_hilbert_eigensystem :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -330,8 +315,6 @@ let X := fun (p : S4) (i : Fin 5) =>
       (b j, (ev j : ℂ) • b j) ∈ D.graph ∧
       (ev j) ^ 2 = (j.1.1)⁻¹ - 1))
             ) := by
-  run_tac do
-    liftM (recordBoundary "PROOF_ENTERED")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -342,16 +325,10 @@ let X := fun (p : S4) (i : Fin 5) =>
   letI := S4TwistedComplexVectorBundle.plusComplexVectorBundle E
   letI := S4TwistedComplexVectorBundle.minusComplexVectorBundle E
   intro hA hComplex hMetric
-  run_tac do
-    liftM (recordBoundary "ORIGINAL_INPUTS")
   have native :=
     @S4NativeSameDiracCompactResolvents.exists_original_native_same_dirac_graph_with_compact_resolvents.{u}
       E A hA hComplex hMetric
-  run_tac do
-    liftM (recordBoundary "ACTUAL_B455_APPLIED")
   obtain ⟨n, gSP, gSM, gJP, gJM, iSP, iSM, iJP, iJM, cSP, cSM, cJP, cJM, hNative⟩ := native
-  run_tac do
-    liftM (recordBoundary "SAME_NATIVE_HILBERT_WITNESSES")
   intro VP VM SP SM JP JM DP DM μ X
   refine ⟨n, gSP, gSM, gJP, gJM, iSP, iSM, iJP, iJM, ?_⟩
   refine ⟨cSP, cSM, cJP, cJM, ?_⟩
@@ -367,8 +344,6 @@ let X := fun (p : S4) (i : Fin 5) =>
   letI : InnerProductSpace ℂ SM := iSM
   letI : InnerProductSpace ℂ JP := iJP
   letI : InnerProductSpace ℂ JM := iJM
-  run_tac do
-    liftM (recordBoundary "SAME_NATIVE_HILBERT_DICTIONARIES")
   obtain ⟨IP, IM, encP, encM, evP, evM, hMeasurements⟩ := hNative
   refine ⟨IP, IM, encP, encM, evP, evM, ?_⟩
   obtain ⟨hEncP, hInnerP, hNormP, hJetInnerP, hJetNormP, hEvalP, hGClosedP, hHCompleteP, hHNormP,
@@ -379,8 +354,6 @@ let X := fun (p : S4) (i : Fin 5) =>
     hContraction⟩ := hMeasurements
   refine ⟨hEncM, hInnerM, hNormM, hJetInnerM, hJetNormM, hEvalM, hGClosedM, hHCompleteM,
     hHNormM, ?_⟩
-  run_tac do
-    liftM (recordBoundary "SAME_ORIGINAL_SECTION_AND_JET_VALUES")
   obtain ⟨CP, CM, hCPBound, hCP, hCMBound, hCM, hOperators⟩ := hContraction
   refine ⟨CP, CM, hCPBound, hCP, hCMBound, hCM, ?_⟩
   obtain ⟨FP, FM, TP, TM, hOperators⟩ := hOperators
@@ -389,8 +362,6 @@ let X := fun (p : S4) (i : Fin 5) =>
   refine ⟨hFP, hFPBound, hDomP, hDenseP, hGraphP, hSmoothP, ?_⟩
   obtain ⟨hFM, hFMBound, hDomM, hDenseM, hGraphM, hSmoothM, hP, hM, hInclusion⟩ := hOperators
   refine ⟨hFM, hFMBound, hDomM, hDenseM, hGraphM, hSmoothM, hP, hM, ?_⟩
-  run_tac do
-    liftM (recordBoundary "SAME_ORIGINAL_CHIRAL_OPERATORS")
   obtain ⟨iP, iM, hiP, hiM, hInjectiveP, hInjectiveM, hDenseRangeP, hDenseRangeM,
     hProjectionGraphP, hProjectionGraphM, hCompactP, hCompactM, hAdjointFredholm⟩ := hInclusion
   refine ⟨iP, iM, hiP, hiM, hInjectiveP, hInjectiveM, hDenseRangeP, hDenseRangeM,
@@ -399,8 +370,6 @@ let X := fun (p : S4) (i : Fin 5) =>
   refine ⟨completeP, completeM, hAdjP, hAdjM, hFredholm, ?_⟩
   letI : CompleteSpace SP := completeP
   letI : CompleteSpace SM := completeM
-  run_tac do
-    liftM (recordBoundary "SAME_ORIGINAL_FREDHOLM_FIELDS")
   obtain ⟨D, i, AF, hBlockDomain, hBlockGraph, hBlockDense, hBlockClosed, hSelfAdjoint,
     hRemainder⟩ := hBlock
   refine ⟨D, i, AF, hBlockDomain, hBlockGraph, hBlockDense, hBlockClosed, hSelfAdjoint, ?_⟩
@@ -408,16 +377,11 @@ let X := fun (p : S4) (i : Fin 5) =>
   refine ⟨hCore, hSmoothCore, hCrossedValue, hCompact, ?_⟩
   obtain ⟨e, hEquiv, hGraphProjection, hCompactProjection, hShifts⟩ := hGraphAndResolvents
   refine ⟨e, hEquiv, hGraphProjection, hCompactProjection, hShifts, ?_⟩
-  run_tac do
-    liftM (recordBoundary "SAME_ACTUAL_BLOCK_AND_RESOLVENTS")
   let H := WithLp 2 (SP × SM)
   have spectral :=
     @SameDiracResolventsToCompleteHilbertEigensystem.original_same_dirac_imaginary_inverses_give_full_hilbert_eigensystem.{u}
       H _ _ _ D hBlockDense hSelfAdjoint hShifts
-  run_tac do
-    liftM (recordBoundary "ACTUAL_B469_EIGENSYSTEM")
   exact spectral
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSameDiracCompleteEigensystem

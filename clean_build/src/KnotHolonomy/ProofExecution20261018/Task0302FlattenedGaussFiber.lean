@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261018.Task0302VerticalPhaseGauss
-import KnotHolonomy.ProofExecution20261018.Task0302StandardClosedRootPoints
 import KnotHolonomy.ProofExecution20261018.Task0302FlatNorthFiberExclusion
 
 /-!

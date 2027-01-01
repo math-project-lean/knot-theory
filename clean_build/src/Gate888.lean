@@ -1,0 +1,16 @@
+import Incoming880CanonicalWindowV2
+import Incoming878NearbyDistance
+import Incoming878HonestDomain
+import Source887TwoPoint
+import GC887Nonnegative
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology
+open scoped Topology ContDiff Manifold
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306
+open GC03 GC05 GC06 Geometry.GG02
+#check incoming878_same_window_nearby_distances
+#check incoming880_given_same_H
+#check source887_same_O_two_point
+#check gc887_intrinsic_ofReal_injective
+end KnotHolonomy.ContractRevision20261117.SourceForward0306

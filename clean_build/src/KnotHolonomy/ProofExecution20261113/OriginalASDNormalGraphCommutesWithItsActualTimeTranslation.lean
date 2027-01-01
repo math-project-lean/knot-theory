@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeakCylinderTestsHaveTheirActualGraphAndGreenPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseReadsItsActualAngularSquareAndMixedJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedScalarCylinderHasCompactLocalizedFirstTimeJets
 
 noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -16,18 +14,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1325:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e5d6ffe2b4a7_B1325_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -70,7 +56,6 @@ private def literalOriginalJudgment : Prop :=
            eLpNorm (fun t : ℝ => shift a f t) 2 (dt.restrict A) =
              eLpNorm (fun t : ℝ => f t) 2 (dt.restrict ((fun t : ℝ => t + a) '' A))
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 open scoped FourierTransform SchwartzMap
 
@@ -152,7 +137,6 @@ private theorem timeTranslate_restrict_norm (a : ℝ) (A : Set ℝ)
 
 end TimeTranslation
 
-run_cmd recordBoundary "LEBESGUE_PLUS_A_ISOMETRY_INVERSE_GROUP_AND_RESTRICTED_NORM"
 
 private def translationPhase (a t : ℝ) : ℂ :=
   (Real.fourierChar (inner ℝ a t) : ℂ)
@@ -244,7 +228,6 @@ private theorem timeTranslate_fourier {V : Type*}
   rw [hEqual f]
   exact hM (FT f)
 
-run_cmd recordBoundary "SAME_PLANCHEREL_TRANSLATION_POSITIVE_PHASE_ON_ACTUAL_L2"
 
 section JointModes
 
@@ -279,7 +262,6 @@ private theorem commutes_with_timeTranslate (b : HilbertBasis ℕ ℂ V)
 
 end JointModes
 
-run_cmd recordBoundary "ACTUAL_JOINT_MODES_AND_SAME_MULTIPLIER_COMMUTATION"
 
 
 set_option linter.style.haveILetI false in
@@ -304,7 +286,6 @@ theorem the_same_normal_graph_and_all_its_used_jets_commute_with_actual_time_tra
     h0,ht,htt,hww,map_sub,map_add,map_smul]
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_normal_graph_and_all_its_used_jets_commute_with_actual_time_translation
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalGraphCommutesWithItsActualTimeTranslation

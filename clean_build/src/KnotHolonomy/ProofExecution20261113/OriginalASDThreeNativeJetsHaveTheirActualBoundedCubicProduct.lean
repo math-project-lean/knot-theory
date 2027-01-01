@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDFourRemainingNativeDerivativesControlTheSameSlotInLinfty
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientHigherJetL4Products
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -14,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDThreeNativeJetsHaveThei
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1482:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5ac14660b7e1_B1482_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped NNReal
 
@@ -209,7 +196,6 @@ private theorem bounded_measured_trilinear
       simp only [Pi.smul_apply,h₂,f,map_smul,h₄,smul_apply])
   exact ⟨bilinear.mkContinuous₂ (K*M) hMid,hNorm,hRead⟩
 
-run_cmd recordBoundary "ORDERED_HOLDER_PRODUCT_AND_CURRIED_CONTINUOUS_LINEAR_MAP"
 
 set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
@@ -329,7 +315,6 @@ theorem the_actual_two_connection_slots_and_scalar_slot_have_the_same_bounded_cu
   obtain ⟨A,hA,hL⟩ := hFour 1 s XA hXA iA (show jA+1 ≤ s by omega)
   obtain ⟨C,hC,hR⟩ := hFour 1 s XA hXA iB (show jB+1 ≤ s by omega)
   obtain ⟨D,hD,hS⟩ := hFour 0 (s+1) XU hXU iU (show jU+1 ≤ s+1 by omega)
-  run_tac liftM (recordBoundary "ACTUAL_L4_PROJECTIONS_ON_THE_SAME_NATIVE_CARRIERS")
   letI : ENNReal.HolderTriple 4 4 2 := holder_four_four
   have hs : 4 ≤ s := hGeom.order_admissible
   by_cases ha : jA+4 ≤ s
@@ -345,7 +330,5 @@ theorem the_actual_two_connection_slots_and_scalar_slot_have_the_same_bounded_cu
   exact bounded_measured_trilinear μ 4 4 ∞ 2 (proj 1 s XA iA)
     (proj 1 s XA iB) (proj 0 (s+1) XU iU) A C D' hA hC hD' hL hR hS'
 
-run_cmd recordBoundary "EXACT_NATIVE_CUBIC_PRODUCT_AND_ALL_THREE_HOLDER_PLACEMENTS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDThreeNativeJetsHaveTheirActualBoundedCubicProduct

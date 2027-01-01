@@ -11,7 +11,7 @@ open MeasureTheory Set
 open scoped ContDiff MeasureTheory Topology
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
@@ -19,23 +19,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonKernelDifferenceTail
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B321:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_26ac3ec70357_B321_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B321" then
-    IO.FS.withFile "B321_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev kernel (i j : Fin 4) (x : E4) : ℝ :=
   (if i = j then 1 else 0) / (2 * Real.pi ^ 2 * (‖x‖ ^ 2) ^ 2) -
@@ -117,7 +100,6 @@ private theorem kernel_difference_pointwise (i j : Fin 4) (y x : E4)
       norm_num [div_div_eq_mul_div]
       ring
 
-run_cmd recordBoundary "ORIGINAL_HESSIAN_KERNEL_SEGMENT_DIFFERENCE_END"
 
 private theorem inverse_fifth_radial (R : ℝ) (hR : 0 < R) :
     IntegrableOn (fun x : E4 => (‖x‖ ^ 5)⁻¹) (outside R) volume ∧
@@ -178,7 +160,6 @@ private theorem inverse_fifth_radial (R : ℝ) (hR : 0 < R) :
       rw [hRad] at hPolar
       simpa only [nsmul_eq_mul, Nat.cast_ofNat, smul_eq_mul] using hPolar
 
-run_cmd recordBoundary "ACTUAL_FOUR_DIMENSIONAL_HAAR_RADIAL_TAIL_END"
 
 private theorem kernel_measurable (i j : Fin 4) : Measurable (kernel i j) := by
   have hCoord (k : Fin 4) : Measurable (fun x : E4 => x k) :=
@@ -230,7 +211,6 @@ private theorem kernel_difference_integral (i j : Fin 4) (y : E4) :
       field_simp [hPos.ne']
       ring
 
-run_cmd recordBoundary "ACTUAL_UNIFORM_INTEGRATED_KERNEL_DIFFERENCE_END"
 
 theorem original_newton_hessian_kernel_uniform_difference_tail :
     let K := fun (i j : Fin 4) (x : E4) =>
@@ -246,6 +226,5 @@ theorem original_newton_hessian_kernel_uniform_difference_tail :
   intro K A C y i j S
   exact ⟨fun x hx => kernel_difference_pointwise i j y x hx, kernel_difference_integral i j y⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonKernelDifferenceTail

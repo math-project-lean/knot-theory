@@ -7,23 +7,11 @@ open KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Developmen
 open Set Function Filter Topology Manifold MeasureTheory Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence KnotHolonomy.FullContracts20261013
 open scoped Manifold ContDiff InnerProductSpace Matrix Matrix.Norms.Elementwise BigOperators Topology
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDRoundIncomingScalarKernelIsExactlyItsPhysicalCartanLine
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1129:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f6fe8748151f_B1129_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open KnotHolonomy.Dots.Development.FlatCorrespondence
@@ -124,7 +112,6 @@ private theorem physical_scalar_kernel_is_the_reference_span
   exact eq_span_singleton_of_mem_of_finrank_eq_one hDim
     (show cartan ∈ sector from ⟨hCartanKer,hCartanScalar⟩) hNe
 
-run_cmd recordBoundary "SAME_H0_AND_ACTUAL_REFERENCE_STABILIZER_SPAN"
 
 private theorem actual_cartan_scalar_read
     (K : Representative) {nu : ℝ} (hnu : 0 < nu) (z₀ : Circle)
@@ -197,7 +184,6 @@ private theorem actual_cartan_scalar_read
       hSpan.symm ▸ ha
     exact hk.1
 
-run_cmd recordBoundary "SAME_PHYSICAL_CONSTANT_AND_ALL_ZERO_FORM_INCLUSIONS"
 
 
 set_option linter.unusedTactic false in
@@ -253,7 +239,6 @@ theorem the_original_round_incoming_scalar_kernel_is_its_exact_cartan_line :
     S3OriginalIncomingMeridionalHessianSupply.the_original_round_incoming_connection_supplies_its_actual_end_hessian_and_weight
       Kout ν hν ell z₀ a b omega ha hab hb hInterval hThreshold hFrequency
   refine ⟨A,hNonzero,hValue,hFlat,hNormal,hFamily,hSelf,hMax,hCompact,hWeak,hNe,hZero,?_,hGap⟩
-  run_tac liftM (recordBoundary "SAME_B704_INCOMING_CONNECTION_HESSIAN_AND_GAP")
   let complexNormal (p : EuclideanSpace ℝ (Fin 4)) : ℂ := (p 2 : ℂ) + (p 3 : ℂ) * Complex.I
   let sphereZeta (p : S3) : ℂ := complexNormal p.val
   let phase (s : Circle) : ℂ := complexNormal (KnotHolonomy.Family.KnotNormalFrame.unitNormal K s)
@@ -284,10 +269,8 @@ theorem the_original_round_incoming_scalar_kernel_is_its_exact_cartan_line :
   have hInv :=
     (OriginalASDDiagonalBoundaryHasItsActualMeridionalCartanInvariants.the_same_diagonal_boundary_has_actual_meridional_cartan_invariants
       K omega hOmega hUpper A hFlat _ hBoundary.2.1 hDiag r hr hrR hinner s).2.2
-  run_tac liftM (recordBoundary "SAME_POSITIVE_MERIDIAN_AND_CARTAN_INVARIANTS")
   exact actual_cartan_scalar_read K hν z₀ _ hNe
     (physical_scalar_kernel_is_the_reference_span K hν z₀ A hFlat base hInv hNe hZero)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRoundIncomingScalarKernelIsExactlyItsPhysicalCartanLine

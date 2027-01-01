@@ -14,18 +14,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalChernIntegralIsItsOrientedClutchCubic
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B800:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_03e99fb768cb_B800_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev D := Metric.closedBall (0 : E) 1
@@ -194,7 +182,6 @@ private theorem kelvin_derivative_equator (u : S) (i : Fin 4) :
     simp [basis, S4StereographicMetric.basis, EuclideanSpace.inner_single_right]
   simp [hb]
 
-run_cmd recordBoundary "ACTUAL_REFLECTED_KELVIN_CHART_AND_DERIVATIVE_CHECKED"
 
 private def fromCoord {W : Type} [AddCommMonoid W] [Module ℝ W] (A : Fin 4 → W) : E →ₗ[ℝ] W :=
   euclideanBasis.constr ℝ A
@@ -346,14 +333,12 @@ private theorem pull_da {O U : Set E} (A : AForm)
   rw [hMatch, add_sub_add_left_eq_sub, fromCoord2_value]
   simp only [← Finset.sum_sub_distrib, ← smul_sub, da, p]
 
-run_cmd recordBoundary "ACTUAL_ONE_FORM_AND_EXTERIOR_DERIVATIVE_PULLBACK"
 
 private def traceR : K →ₗ[ℝ] ℂ := Matrix.traceLinearMap (Fin 2) ℝ ℂ
 
 private def csEvaluate (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K) (u v w : E) : ℂ :=
   traceR (A u * F v w + A v * F w u + A w * F u v + (2 / 3 : ℂ) • altProduct (A u) (A v) (A w))
 
-run_cmd recordBoundary "CHECK_CS_CYCLE"
 set_option maxHeartbeats 240000 in
 private theorem cs_cycle (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K) (u v w : E) :
     csEvaluate A F u v w = csEvaluate A F v w u := by
@@ -362,7 +347,6 @@ private theorem cs_cycle (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] 
   simp only [smul_add, smul_sub]
   abel
 
-run_cmd recordBoundary "CHECK_CS_ADD_FIRST"
 set_option maxHeartbeats 240000 in
 private theorem cs_add_first (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K) (u u' v w : E) :
     csEvaluate A F (u + u') v w = csEvaluate A F u v w + csEvaluate A F u' v w := by
@@ -372,7 +356,6 @@ private theorem cs_add_first (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[�
   simp only [map_add, LinearMap.add_apply, add_mul, mul_add, smul_add, smul_sub]
   abel
 
-run_cmd recordBoundary "CHECK_CS_SMUL_FIRST"
 set_option maxHeartbeats 240000 in
 private theorem cs_smul_first (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K)
     (r : ℝ) (u v w : E) :
@@ -383,7 +366,6 @@ private theorem cs_smul_first (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[
   simp only [map_smul, LinearMap.smul_apply, smul_mul_assoc, mul_smul_comm, smul_add, smul_sub,
     smul_comm r (2 / 3 : ℂ)]
 
-run_cmd recordBoundary "CHECK_CSLAST"
 set_option maxHeartbeats 240000 in
 private def csLast (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K) (u v : E) : E →ₗ[ℝ] ℂ where
   toFun := csEvaluate A F u v
@@ -394,7 +376,6 @@ private def csLast (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K) (u 
     rw [← cs_cycle A F (r • w) u v, ← cs_cycle A F w u v]
     exact cs_smul_first A F r w u v
 
-run_cmd recordBoundary "CHECK_CSLASTTWO"
 set_option maxHeartbeats 240000 in
 private def csLastTwo (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K) (u : E) :
     E →ₗ[ℝ] E →ₗ[ℝ] ℂ where
@@ -412,7 +393,6 @@ private def csLastTwo (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K) 
     rw [cs_cycle A F u (r • v) w, cs_cycle A F u v w]
     exact cs_smul_first A F r v w u
 
-run_cmd recordBoundary "CHECK_CSMULTILINEAR"
 set_option maxHeartbeats 240000 in
 private def csMultilinear (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K) :
     E →ₗ[ℝ] E →ₗ[ℝ] E →ₗ[ℝ] ℂ where
@@ -433,7 +413,6 @@ private def csMultilinear (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ]
 private theorem csMultilinear_apply (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K) (u v w : E) :
     csMultilinear A F u v w = csEvaluate A F u v w := rfl
 
-run_cmd recordBoundary "CHECK_CS_LINEAR_EXTENSION"
 set_option maxHeartbeats 240000 in
 private theorem cs_linear_extension (A : AForm) (x : E) :
     fromCoord3 (fun i j k => CS A i j k x) =
@@ -448,7 +427,6 @@ private theorem cs_linear_extension (A : AForm) (x : E) :
   simp only [fromCoord3_basis, csMultilinear_apply, csEvaluate, fromCoord_basis, fromCoord2_basis]
   rfl
 
-run_cmd recordBoundary "CHECK_CS_NATURAL"
 set_option maxHeartbeats 240000 in
 private theorem cs_natural {O U : Set E} (A : AForm)
     (hO : IsOpen O) (hU : IsOpen U) (h0 : (0 : E) ∉ O)
@@ -461,7 +439,6 @@ private theorem cs_natural {O U : Set E} (A : AForm)
       (2 / 3 : ℂ) • altProduct (pull A i x) (pull A j x) (pull A k x)) = _
   simp only [pull_value, pull_da A hO hU h0 hMap hA hx]
 
-run_cmd recordBoundary "ACTUAL_CHERN_SIMONS_FORM_NATURALITY_CHECKED"
 
 private def matrixMultiply : K →L[ℝ] K →L[ℝ] K :=
   (LinearMap.mk₂ ℝ (fun A B : K => A * B) add_mul smul_mul_assoc mul_add
@@ -474,7 +451,6 @@ private theorem smooth_matrix_mul {O : Set E} {f g : E → K}
     matrixMultiply.isBoundedBilinearMap
   exact h.contDiff.comp_contDiffOn (hf.prodMk hg)
 
-run_cmd recordBoundary "CHECK_CS_SMOOTHON"
 set_option maxHeartbeats 240000 in
 private theorem cs_smoothOn {O : Set E} (A : AForm) (hO : IsOpen O)
     (hA : ∀ i, ContDiffOn ℝ ∞ (A i) O) (i j k : Fin 4) :
@@ -494,7 +470,6 @@ private theorem cs_smoothOn {O : Set E} (A : AForm) (hO : IsOpen O)
 private theorem da_skew (A : AForm) (i j : Fin 4) (x : E) : da A j i x = -da A i j x := by
   simp only [da, neg_sub]
 
-run_cmd recordBoundary "CHECK_FROMCOORD2_SKEW"
 set_option maxHeartbeats 240000 in
 private theorem fromCoord2_skew {A : Fin 4 → Fin 4 → K}
     (hA : ∀ i j, A j i = -A i j) (u v : E) : fromCoord2 A v u = -fromCoord2 A u v := by
@@ -513,7 +488,6 @@ private theorem altProduct_swap (X Y Z : K) : altProduct Y X Z = -altProduct X Y
   unfold altProduct
   abel
 
-run_cmd recordBoundary "CHECK_CS_EVALUATE_SWAP"
 set_option maxHeartbeats 240000 in
 private theorem cs_evaluate_swap (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →ₗ[ℝ] K)
     (hF : ∀ u v, F v u = -F u v) (u v w : E) :
@@ -526,7 +500,6 @@ private theorem cs_evaluate_swap (A : E →ₗ[ℝ] K) (F : E →ₗ[ℝ] E →�
 
 private abbrev Triple := E →ₗ[ℝ] E →ₗ[ℝ] E →ₗ[ℝ] ℂ
 
-run_cmd recordBoundary "CHECK_RADIAL_EXPANSION"
 set_option maxHeartbeats 240000 in
 private theorem radial_expansion (M : Triple)
     (hCycle : ∀ a b c, M a b c = M b c a) (hSwap : ∀ a b c, M b a c = -M a b c)
@@ -540,7 +513,6 @@ private theorem radial_expansion (M : Triple)
   simp only [map_sub, LinearMap.sub_apply, map_smul, LinearMap.smul_apply, h₁, h₂, h₃,
     smul_zero, sub_zero, smul_sub]
 
-run_cmd recordBoundary "CHECK_RADIAL_FLUX_CANCELS"
 set_option maxHeartbeats 240000 in
 private theorem radial_flux_cancels (M : Triple)
     (hCycle : ∀ a b c, M a b c = M b c a) (hSwap : ∀ a b c, M b a c = -M a b c)
@@ -577,7 +549,6 @@ private theorem reflection_on_basis (i : Fin 4) : R (basis i) = realReflectSign 
 private theorem reflection_sign_cast (i : Fin 4) : (realReflectSign i : ℂ) = reflectSign i := by
   by_cases hi : i = 0 <;> simp [realReflectSign, reflectSign, hi]
 
-run_cmd recordBoundary "CHECK_REFLECTED_FLUX_PULL3"
 set_option maxHeartbeats 240000 in
 private theorem reflected_flux_pull3 (A : AForm) (u : S) :
     flux (pull3 (CS A)) u = flux (reflectPull (CS A)) u := by
@@ -609,7 +580,6 @@ private theorem reflected_flux_pull3 (A : AForm) (u : S) :
   simp only [hKelvin, ← hRef]
   exact radial_flux_cancels M hCycle hSwap (fun i => R (basis i)) (R (u : E)) (u : E)
 
-run_cmd recordBoundary "REFLECTED_BOUNDARY_FLUX_RADIAL_TERMS_CANCEL"
 
 private def gauged (A : AForm) (g h : E → K) (i : Fin 4) (x : E) : K :=
   g x * A i x * h x - dir i g x * h x
@@ -636,7 +606,6 @@ private theorem cs_congr_open {O : Set E} {A B : AForm} (hO : IsOpen O)
   unfold CS altProduct da
   simp only [hEq x hx, hFirst]
 
-run_cmd recordBoundary "CHECK_NORMALIZED_CHERN_INTEGRAL"
 set_option maxHeartbeats 240000 in
 private theorem normalized_chern_integral {Oi Oo O : Set E} (Ai Ao : AForm) (g h : E → K)
     (hOi : IsOpen Oi) (hOo : IsOpen Oo) (hO : IsOpen O)
@@ -708,10 +677,8 @@ private theorem normalized_chern_integral {Oi Oo O : Set E} (Ai Ao : AForm) (g h
   field_simp [hPi]
   ring
 
-run_cmd recordBoundary "ACTUAL_GAUGE_EXACT_TERM_STOKES_AND_CHERN_NORMALIZATION"
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -766,7 +733,6 @@ let dCS := fun (A : AForm) (x : E4) =>
       (∫ x in D, dCS Ao x ∂(volume : Measure E4))) =
     (-1 / (24 * (Real.pi : ℂ)^2)) * (∫ u : S, flux T u ∂σ)
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro E4 D eq S σ R φ K AForm CForm basis d dc p pull pull3 da cubic CS flux dCS
   refine ⟨kelvin_overlap, ?_⟩
   intro Oi Oo O Ai Ao g h hOi hOo hO hDi hDo hEq hSub h0 hMap hSmooth hg hh hInv hGauge θ T
@@ -777,7 +743,5 @@ let dCS := fun (A : AForm) (x : E4) =>
     hg hh hInv hGauge
 
 
-run_cmd recordBoundary "ORIGINAL_NORMALIZED_CHERN_CUBIC_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalChernIntegralIsItsOrientedClutchCubic

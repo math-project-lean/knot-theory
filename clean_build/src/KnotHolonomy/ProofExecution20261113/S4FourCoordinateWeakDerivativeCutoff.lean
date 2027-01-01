@@ -20,23 +20,6 @@ set_option maxRecDepth 4096
 
 namespace KnotHolonomy.ProofExecution20261113.S4FourCoordinateWeakDerivativeCutoff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B268:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1224b057aeb5_B268_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B268" then
-    IO.FS.withFile "B268_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev μ : Measure E4 := volume
@@ -83,7 +66,6 @@ private theorem integrable_pair (f g : E4 → Coordinates)
   filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with x hfx hgx
   exact congrArg₂ (inner ℂ) hfx hgx
 
-run_cmd recordBoundary "ACTUAL_LOCAL_L2_AND_HERMITIAN_INTEGRABILITY_END"
 
 private theorem inner_real_move (r : ℝ) (x y : Coordinates) :
     inner ℂ (r • x) y = inner ℂ x (r • y) := by
@@ -99,7 +81,6 @@ private theorem direction_cutoff (i : Fin 4) (χ : E4 → ℝ) (φ : E4 → Coor
   have h := (hxχ.hasFDerivAt.smul hxφ.hasFDerivAt).fderiv
   exact congrArg (fun L : E4 →L[ℝ] Coordinates => L (basis i)) h
 
-run_cmd recordBoundary "POINTWISE_REAL_CUTOFF_LEIBNIZ_END"
 
 theorem four_coordinate_local_weak_derivative_cutoff :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -194,8 +175,6 @@ theorem four_coordinate_local_weak_derivative_cutoff :
       rw [hTest]
       abel
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_GLOBAL_WEAK_EQ_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4FourCoordinateWeakDerivativeCutoff
 

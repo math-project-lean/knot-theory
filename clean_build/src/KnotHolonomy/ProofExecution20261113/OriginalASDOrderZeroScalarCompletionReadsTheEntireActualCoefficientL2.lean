@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOrderZeroScalarCompleti
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1160:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f4e6af344787_B1160_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -55,7 +43,6 @@ private theorem norm_singleton_product {V : Fin 1 → Type*}
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1
   rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_one]
 
-run_cmd recordBoundary "EXACT_ZERO_COORDINATE_AND_SINGLETON_NORM_CHECKED"
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem smooth_compact_chart_test
@@ -147,7 +134,6 @@ private theorem smooth_compact_chart_test
     change s q = 0
     simp [s, hq]
 
-run_cmd recordBoundary "SMOOTH_COMPACT_TESTS_IN_FIXED_ACTUAL_ADJOINT_CHART_CHECKED"
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem compact_adjoint_test_memLp (O : Set (Model 4)) (ρ : Model 4 → ℝ)
@@ -545,7 +531,5 @@ theorem the_actual_normalized_scalar_zero_jet_is_bijective_on_the_original_measu
   obtain ⟨u, hu⟩ := hSurj f
   exact ⟨u, hu, fun v hv => hInj (hv.trans hu.symm)⟩
 
-run_cmd recordBoundary "ACTUAL_ORDER_ZERO_FULL_RANGE_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOrderZeroScalarCompletionReadsTheEntireActualCoefficientL2

@@ -1,5 +1,4 @@
 import KnotHolonomy.Family.KnotComplement
-import KnotHolonomy.Unknotting.DiagramEquivalence.ManifoldSard
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Tactic.Module

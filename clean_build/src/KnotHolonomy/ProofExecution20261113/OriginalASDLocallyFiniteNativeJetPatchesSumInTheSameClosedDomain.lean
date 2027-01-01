@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarHigherJetRestrictsToTheSameLowerPhysicalDomain
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeCovariantJetSupportIsDeterminedByItsZeroRead
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeReferenceOperatorsHaveTheSamePointwisePhysicalCoreAndClosedDomains
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -17,18 +15,6 @@ universe u
 
 open scoped InnerProductSpace
 
-private def phase (stage : String) : IO Unit := do
-  let msg := s!"B1430:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_51f0511285ab_B1430_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd phase "ACTUAL_IMPORTS_READY"
 
 private theorem active_finite {P : Type*} (patch : ℕ → Set P) (M : ℕ)
     (hOverlap : ∀ q (I : Finset ℕ), (∀ n ∈ I, q ∈ patch n) → I.card ≤ M)
@@ -60,7 +46,6 @@ private theorem finite_square_bound {F : Type*} [NormedAddCommGroup F]
     (Finset.sum_le_sum_of_subset_of_nonneg hJI fun n _ _ => sq_nonneg ‖f n‖)
     (Finset.sum_nonneg fun n _ => sq_nonneg ‖f n‖) (Nat.cast_nonneg _)))
 
-run_cmd phase "FINITE_ACTIVE_SQUARE_BOUND"
 
 section ActualMeasure
 
@@ -127,7 +112,6 @@ private theorem lp_sum_read
 
 end ActualMeasure
 
-run_cmd phase "ACTUAL_L2_FINITE_AND_POINTWISE_COUNTABLE_READ"
 
 private theorem square_bound_hasSum {F : Type*} [NormedAddCommGroup F] [CompleteSpace F]
     (f : ℕ → F) (M : ℕ)
@@ -170,7 +154,6 @@ private theorem square_bound_hasSum {F : Type*} [NormedAddCommGroup F] [Complete
     exact tendsto_const_nhds.mul hs'
   exact le_of_tendsto_of_tendsto' hLeft hRight hBound
 
-run_cmd phase "EXACT_UNCONDITIONAL_SUM_FROM_SQUARE_TAILS"
 
 private theorem sum_in_same_product {P J : Type*} [MeasurableSpace P] [Fintype J]
     {F : J → Type*} [∀ j, NormedAddCommGroup (F j)] [∀ j, InnerProductSpace ℝ (F j)]
@@ -201,7 +184,6 @@ private theorem sum_in_same_product {P J : Type*} [MeasurableSpace P] [Fintype J
   simpa only [heval] using lp_sum_read patch M hOverlap (fun n => eval j (f n)) (eval j v)
     (fun n => by simpa only [heval] using hzero n j) hSumSlot
 
-run_cmd phase "FINITE_NATIVE_PI_L2_AND_EXACT_MEASURE_READ_ALL_SLOTS"
 set_option linter.unusedVariables false in
 set_option linter.unusedTactic false in
 theorem the_actual_bounded_overlap_native_jet_patches_sum_to_the_same_global_completed_tensor :
@@ -267,14 +249,12 @@ theorem the_actual_bounded_overlap_native_jet_patches_sum_to_the_same_global_com
     rw [hX]
     exact isClosed_closure
   let : CompleteSpace X := IsClosed.completeSpace_coe (hs := hClosed)
-  run_tac liftM (phase "SAME_NATIVE_CLOSED_SUBMODULE_COMPLETE")
   let F (j : Fin (k + 1)) := CovariantSobolev.JetValue (n := 4)
     (r := ASDDomains.coefficientDimension) p j.val
   have hSupport (n : ℕ) (j : Fin (k + 1)) : ∀ᵐ q ∂μ,
       q ∉ patch n → (pieces n).val.ofLp j q = 0 := hzero n j
   exact sum_in_same_product (F := F) X patch M hOverlap pieces hSupport hSq
 
-run_cmd phase "SOURCE_EOF"
 #print axioms the_actual_bounded_overlap_native_jet_patches_sum_to_the_same_global_completed_tensor
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLocallyFiniteNativeJetPatchesSumInTheSameClosedDomain

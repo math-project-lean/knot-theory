@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalThresholdChildHasItsActualNativeOverlap
-import KnotHolonomy.ProofExecution20261113.OriginalStageGaugeCarriesItsActualNativeConnectionAndCurvatureLimits
-import KnotHolonomy.ProofExecution20261113.OriginalPhysicalOrbitCurvatureKeepsItsActualStrongTwoRows
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 noncomputable section
@@ -8,7 +6,7 @@ open Set Filter MeasureTheory Matrix
 open scoped _root_.Topology ENNReal ContDiff BigOperators Matrix
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8500000
 

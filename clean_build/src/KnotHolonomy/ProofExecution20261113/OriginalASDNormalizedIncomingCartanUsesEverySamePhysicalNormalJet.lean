@@ -15,21 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedIncomingCarta
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1352:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1352_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_2f4ceaf01762_B1352_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 open scoped FourierTransform
@@ -318,7 +303,6 @@ theorem the_cartan_normalized_original_boundary_modes_supply_their_same_weighted
     fun e => (hGraph e).2, hIota, hNonneg, hFinite, hSquareZero, hPhysical, hDiagonal,
     hBasis, hZeroFreq, hBands, hc, hCartanScalar, hCartanMode, oldEb, oldFreq, perm, phase,
     hPhase, hOnlyZero, hVectors, hReindex, hInvariant, ?_⟩
-  run_tac liftM (recordBoundary "SAME_NORMALIZED_INCOMING_WITNESSES")
   intro L F δ
   obtain ⟨normalRead, B, R, hRead, hB, hInverse, hR, hWeak, Cbound, hCbound,
     hEnvelope, hRBound, _⟩ := hFactors
@@ -328,7 +312,6 @@ theorem the_cartan_normalized_original_boundary_modes_supply_their_same_weighted
     OriginalASDNormalInverseReadsItsActualAngularSquareAndMixedJets.the_same_normal_inverse_source_has_exact_angular_square_and_mixed_time_jets
       V eb freq e (TB e) (hDiagonal e) (hNonneg e) (normalRead e) (hReciprocal e).2
   choose Tt Ttt Tw Ttw Tww hJets using hFive
-  run_tac liftM (recordBoundary "SAME_WEIGHT_AND_TIED_GRAPH_JETS")
   refine ⟨normalRead, B, R, hRead, hB, hInverse, hR, hWeak, Cbound, hCbound, hEnvelope,
     hRBound, Tt, Ttt, Tw, Ttw, Tww, ?_, ?_, ?_, ?_⟩
   · intro e
@@ -345,6 +328,5 @@ theorem the_cartan_normalized_original_boundary_modes_supply_their_same_weighted
     obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, hFormula⟩ := hJets e
     exact hFormula δ (B e) (hB e)
 
-run_cmd recordBoundary "SAME_NORMALIZED_CARTAN_ALL_JETS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedIncomingCartanUsesEverySamePhysicalNormalJet

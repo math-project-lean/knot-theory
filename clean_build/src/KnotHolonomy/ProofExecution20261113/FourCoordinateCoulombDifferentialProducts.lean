@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombDifferentialProducts
@@ -15,23 +15,6 @@ open KnotHolonomy.ProofExecution20261113.FourCoordinateFlatCoulombSymbol
 open MeasureTheory Set
 open scoped MeasureTheory ContDiff BigOperators Matrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B359:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2569e86154df_B359_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B359" then
-    IO.FS.withFile "B359_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -116,7 +99,6 @@ private theorem coefficient_mixed (k l : Fin 4) (h : k ≠ l) :
   · simpa only [Matrix.transpose_add, add_mul, mul_add, hK.1, hL.1] using hNormal.1
   · simpa only [Matrix.transpose_add, add_mul, mul_add, hK.2, hL.2] using hNormal.2
 
-run_cmd recordBoundary "ACTUAL_B284_DIAGONAL_AND_MIXED_SYMBOL_PRODUCTS_END"
 
 private abbrev D (w : E4 → ℝ) (k : Fin 4) (x : E4) : ℝ := fderiv ℝ w x (basis k)
 
@@ -194,7 +176,6 @@ private theorem apply_coefficients_direction (M : Fin 4 → Mat) {w : Field}
   intro j _
   exact direction_const_mul (direction_smooth (hw j) l) _ _ _
 
-run_cmd recordBoundary "ACTUAL_SMOOTHNESS_SUPPORT_AND_DERIVATIVE_EXPANSION_END"
 
 private theorem normal_product (M : Fin 4 → Mat)
     (hDiag : ∀ k : Fin 4, (M k).transpose * M k = 1)
@@ -257,7 +238,6 @@ private theorem normal_product (M : Fin 4 → Mat)
   rw [hExpand]
   linarith only [hDouble]
 
-run_cmd recordBoundary "ACTUAL_SYMMETRIC_HESSIAN_CONTRACTION_END"
 
 
 theorem original_flat_coulomb_differential_normal_products :
@@ -306,7 +286,5 @@ theorem original_flat_coulomb_differential_normal_products :
   · intro hC i
     exact ⟨apply_coefficients_compact _ hC i, apply_coefficients_compact _ hC i⟩
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_COULOMB_RL_AND_LR_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombDifferentialProducts

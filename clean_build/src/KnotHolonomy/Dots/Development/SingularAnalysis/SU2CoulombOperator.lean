@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.SU2CoulombSymbol
-import KnotHolonomy.Dots.Development.SingularAnalysis.FourierCoefficientMap
 
 /-!
 # The actual flat four-dimensional Coulomb/self-dual differential block

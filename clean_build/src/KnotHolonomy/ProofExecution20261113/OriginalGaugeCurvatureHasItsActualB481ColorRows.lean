@@ -84,7 +84,7 @@ def ExpectedActualSameGaugeForcingReadsTheUnmultipliedColorRows : Prop :=
       originalUnmultipliedPositiveColor (g x) (fun d q => f d q x) c p = ζ c p x)
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 open OriginalCoulombGraphKeepsItsActualPhysicalColorJets

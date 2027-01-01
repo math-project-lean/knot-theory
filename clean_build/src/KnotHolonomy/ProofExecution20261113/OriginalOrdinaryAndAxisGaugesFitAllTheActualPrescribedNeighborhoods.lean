@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalNormalizedPhysicalGaugesFitEveryPrescribedOpenNeighborhood
-import KnotHolonomy.ProofExecution20261113.OriginalOrdinaryAndCenteredCoverGaugesReadOneActualPhysicalSequence
 
 noncomputable section
 set_option autoImplicit false

@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRestoresItsActualCompactCores
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarOperatorPreservesTheActualPhysicalSupport
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularCompactJetReturn
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1252:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_aef4b920a2d0_B1252_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem closedSpanSubmodule {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     (s : Set A) :
@@ -126,7 +113,6 @@ private theorem restrictLpL_zero_iff {X F : Type*} [MeasurableSpace X] [NormedAd
     exact Lp.ext ((restrictLpL_read h f).trans (hz.trans (Lp.coeFn_zero F 2 η).symm))
 
 
-run_cmd recordBoundary "CLOSED_SPAN_AND_RESTRICTION"
 
 set_option linter.style.haveILetI false in
 theorem the_same_regular_compact_jet_return_is_read_exactly_and_preserves_target_support :
@@ -347,7 +333,5 @@ theorem the_same_regular_compact_jet_return_is_read_exactly_and_preserves_target
   have hzero : toOutside ((N0 (Ret y)).val 0) = 0 := hK
   exact (restrictLpL_zero_iff Measure.restrict_le_self _).mp hzero
 
-run_cmd recordBoundary "RETURN_READ_AND_OPERATOR_SUPPORT"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularCompactJetReturnPreservesItsExactReadAndOperatorSupport

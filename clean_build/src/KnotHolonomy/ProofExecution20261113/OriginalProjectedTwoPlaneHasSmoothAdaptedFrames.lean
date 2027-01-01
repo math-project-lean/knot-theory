@@ -14,17 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalProjectedTwoPlaneHasSmooth
 private abbrev Base (d : ℕ) := EuclideanSpace ℝ (Fin d)
 private abbrev Fibre (n : ℕ) := EuclideanSpace ℂ (Fin n)
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B799:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d007fc7aeb21_B799_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def HermitianProjectorOn {d n : ℕ} (O : Set (Base d))
     (P : Base d → Fibre n →L[ℂ] Fibre n) : Prop :=
@@ -155,7 +144,6 @@ private theorem rank_line_projection {n : ℕ} {e : Fibre n} (he : ‖e‖ = 1) 
       exact ⟨e, line_projection_on_unit he⟩
   rw [hRange, finrank_span_singleton hne]
 
-run_cmd recordBoundary "HERMITIAN_COMPLEMENT_AND_ACTUAL_RANK_TWO_EXPANSION"
 
 private theorem complete_given_line_section {d n : ℕ} (r R : ℝ) (hr : 0 < r) (hrR : r < R)
     (P L : Base d → Fibre n →L[ℂ] Fibre n)
@@ -218,7 +206,6 @@ private theorem complete_given_line_section {d n : ℕ} (r R : ℝ) (hr : 0 < r)
   exact ⟨hPair,heP,hfP,expand_in_fixed_pair (P x) (hRank x hxO) (hP.2 x hxO).2 heP hfP hPair,
     heFixed,hfL⟩
 
-run_cmd recordBoundary "B793_ON_THE_SAME_COMPLEMENT_PROJECTOR"
 
 theorem same_projected_two_plane_has_its_smooth_frame :
 ∀ (d n : ℕ),
@@ -291,7 +278,6 @@ theorem same_projected_two_plane_has_its_smooth_frame :
   obtain ⟨hPair,heP,hfP,hExpand,_,_⟩ := hFrame x (hUU₂ hx)
   exact ⟨hPair,heP,hfP,hExpand⟩
 
-run_cmd recordBoundary "SAME_GENERAL_RANK_TWO_FRAME_ON_REQUIRED_BALL"
 
 theorem same_projected_two_plane_has_its_smooth_line_adapted_frame :
 ∀ (d n : ℕ),
@@ -326,7 +312,5 @@ theorem same_projected_two_plane_has_its_smooth_line_adapted_frame :
     complete_given_line_section r R hr hrR P L hP hRank hL hNested e heValue
   exact ⟨e,f,he,hf,hFrame⟩
 
-run_cmd recordBoundary "SAME_ADAPTED_FIRST_LINE_AND_COMPLEMENT_FRAME"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalProjectedTwoPlaneHasSmoothAdaptedFrames

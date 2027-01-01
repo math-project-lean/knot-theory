@@ -48,7 +48,7 @@ open OriginalSmoothBallCapSuppliesItsActualPhysicalP3Rows
   (pastedValue pastedJet pastedDiv pastedCurl pastedLower pastedPrincipal pastedJacobian)
 open OriginalSmallBallCapReturnsItsActualFirstCovectorJet (inverseCoefficient)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 200000

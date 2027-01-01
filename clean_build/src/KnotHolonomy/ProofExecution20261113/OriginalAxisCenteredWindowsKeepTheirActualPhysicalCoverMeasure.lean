@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalScalarAxisTestsKeepTheirActualCoverSelfDuality
 import KnotHolonomy.ProofExecution20261113.OriginalFiniteDeckKeepsItsActualSpatialAndAdjointActions
-import KnotHolonomy.FullContracts20261013.ASDClosedGraph
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 noncomputable section

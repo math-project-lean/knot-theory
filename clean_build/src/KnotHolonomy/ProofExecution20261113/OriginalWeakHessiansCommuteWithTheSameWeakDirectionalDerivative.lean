@@ -13,24 +13,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalWeakHessiansCommuteWithTheSameWeakDirectionalDerivative
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B986:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d52495bd92b8_B986_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B986" then
-    IO.FS.withFile "B986_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev E4 := S4StereographicMetric.E4
@@ -64,7 +46,6 @@ private theorem directional_second_symmetric {f : E4 → ℝ} (hf : ContDiff ℝ
   rw [hEval i j, hEval j i]
   exact hSymm.eq (basis j) (basis i)
 
-run_cmd recordBoundary "SUPPORTED_SMOOTH_COORDINATE_TESTS_HAVE_SYMMETRIC_SECOND_DERIVATIVES"
 
 private theorem commute_weak_test {Q : Set E4} {ν : Measure E4}
     {u v g h : E4 → ℝ} {ℓ i : Fin 4}
@@ -89,7 +70,6 @@ private theorem commute_weak_test {Q : Set E4} {ν : Measure E4}
       congrArg Neg.neg (hi (directional φ ℓ) (directional_smooth hφ ℓ)
         (hComp.fderiv_apply ℝ (basis ℓ)) (hTest ℓ)).symm
 
-run_cmd recordBoundary "SAME_WEAK_TEST_COMMUTATION"
 
 set_option linter.unusedTactic false in
 theorem the_same_weak_directional_derivative_commutes_with_first_and_second_weak_jets :
@@ -115,6 +95,5 @@ let E4 := S4StereographicMetric.E4;
   exact ⟨hGradient, fun i j =>
     commute_weak_test (Q := Q) (ν := ν) (hGradient j) (hSecond i j).1 (hSecond i j).2⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalWeakHessiansCommuteWithTheSameWeakDirectionalDerivative

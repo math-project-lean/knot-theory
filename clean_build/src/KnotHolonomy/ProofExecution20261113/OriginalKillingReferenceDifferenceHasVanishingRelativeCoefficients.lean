@@ -19,17 +19,6 @@ private abbrev OneForm := Fin 4 → X → KMat
 private abbrev b (i : Fin 4) : X := EuclideanSpace.single i (1 : ℝ)
 private abbrev coord (i : Fin 4) : X →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 4 => ℝ) i
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B853:{label}:NOT_PASS {← IO.monoMsNow}"
-  let e ← IO.getStderr
-  e.putStrLn message
-  e.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f6fd58b0d21d_B853_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 private theorem smoothAtOn {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {O : Set X} (ho : IsOpen O) {f : X → Y} (hf : ContDiffOn ℝ ∞ f O)
@@ -197,7 +186,6 @@ private theorem angular_basis_sum (hc : AngularCoordinates) (x v : X) :
     rw [div_eq_mul_inv, mul_comm]
   simp_rw [← hL, ← smul_eq_mul, ← LinearMap.map_smul, ← map_sum, basis_expansion]
 
-run_cmd recordBoundary "SAME_RADIUS_AND_CLOSED_ANGULAR_ONE_FORM"
 
 private theorem diagonal_commute (u v : Fin 2 → ℂ) :
     (Matrix.diagonal u) * Matrix.diagonal v = (Matrix.diagonal v) * Matrix.diagonal u := by
@@ -279,7 +267,6 @@ private theorem killed_reference_cancel (hc : AngularCoordinates) (q : X → X) 
   simp only [mul_sub, sub_mul, hA, hD, hB, hLog, neg_mul, neg_smul]
   abel
 
-run_cmd recordBoundary "ACTUAL_KILLING_LOG_CANCELED_BY_THE_SAME_MODEL"
 
 
 private theorem smooth_model {V : Set X} (hc : AngularCoordinates) (hV : V ⊆ regular)
@@ -355,7 +342,6 @@ private theorem curvature_congr_open {U : Set X} (hU : IsOpen U) (A A' : OneForm
     exact congrArg (fun L : X →L[ℝ] KMat => L (b p)) h.fderiv_eq
   simp only [curvature, hd, he x hx]
 
-run_cmd recordBoundary "MODEL_CURVATURE_AND_COVARIANT_DIFFERENCE_ARE_LITERAL"
 
 private def evaluateLinear {Y : Type*} [AddCommMonoid Y] [Module ℝ Y] (a : Fin 4 → Y) : X →ₗ[ℝ] Y :=
   ∑ i : Fin 4, (coord i).toLinearMap.smulRight (a i)
@@ -431,7 +417,6 @@ private theorem curvature_bound_from_pull (D L : X →L[ℝ] X) (hInv : D.comp L
   have hw : W (b i) (b j) = a i j := by dsimp only [W, evaluateBilinear]; rw [eval_basis, eval_basis]
   rwa [hw, show (4 : ℝ) * (4 * c) = 16 * c by ring] at h2
 
-run_cmd recordBoundary "RIGHT_INVERSE_TRANSFERS_ACTUAL_LINEAR_AND_BILINEAR_BOUNDS"
 private theorem matrix_mul_bound (U V : KMat) : ‖U * V‖ ≤ 2 * ‖U‖ * ‖V‖ := by
   apply (Matrix.norm_le_iff (by positivity)).2
   intro i j
@@ -585,7 +570,6 @@ private theorem relative_uniform_bounds (C : ℝ) (hC : 0 ≤ C)
     _ = Tbound * radius x := by dsimp [Tbound]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hp) (norm_nonneg _)
 
-run_cmd recordBoundary "TRACE_TRANSRESSION_SMOOTHNESS_AND_LINEAR_RADIUS_BOUND"
 
 private abbrev flatCurvature (A : OneForm) (i j : Fin 4) (x : X) : KMat :=
   dir i (A j) x - dir j (A i) x + A i x * A j x - A j x * A i x
@@ -601,7 +585,6 @@ private abbrev gaugePull (q : X → X) (A : OneForm) (g h : X → KMat) (i : Fin
 
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 theorem the_original_Killing_reference_difference_has_vanishing_relative_coefficients :
 let E4 := S4StereographicMetric.E4;
@@ -763,7 +746,5 @@ let cyc := fun (a : OneForm) (G : Fin 4 → Fin 4 → E4 → K) (i j k : Fin 4) 
 
 
 
-run_cmd recordBoundary "ORIGINAL_MODEL_CANCELLATION_AND_UNIFORM_RELATIVE_COEFFICIENTS_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalKillingReferenceDifferenceHasVanishingRelativeCoefficients

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheVerySameRatioAlsoCoversTheWholeLowerBody
-import KnotHolonomy.ProofExecution20261113.OriginalEveryEventualPhysicalLiftIsLocalAndSurvivesTheSameSubsequence
 
 noncomputable section
 set_option autoImplicit false

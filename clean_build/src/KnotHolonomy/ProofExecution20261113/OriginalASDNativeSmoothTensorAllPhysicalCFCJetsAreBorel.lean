@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPh
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1152:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_31f059a125c0_B1152_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 /-- Evaluate the same native tensor in the preferred frame, using fixed smooth
@@ -259,7 +247,5 @@ theorem the_same_smooth_native_tensor_has_borel_original_weighted_CFC_jets :
   rw [hValue]
   exact hVector
 
-run_cmd recordBoundary "NATIVE_WEIGHTED_JET_PROVED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel

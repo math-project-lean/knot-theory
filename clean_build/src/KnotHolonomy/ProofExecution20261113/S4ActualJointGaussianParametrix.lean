@@ -29,24 +29,10 @@ attribute [local instance]
 
 set_option debug.skipKernelTC false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B657_R2:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c17f4daaf97f_B657_R2_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B657_R2" then
-    IO.FS.withFile "B657_R2_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4ActualJointGaussianParametrix
 
 universe u
 
-run_cmd recordBoundary "BEGIN"
 
 private theorem finite_telescope {F : Type*} [AddCommGroup F] [Module ℝ F]
     (a b c : ℕ → F) (k : ℕ) {t : ℝ} (ht : t ≠ 0) (h0 : c 0 = 0)
@@ -178,7 +164,6 @@ private theorem radialOperator_linear {Ω : Set Joint4} (hΩ : IsOpen Ω)
   simpa only [radialOperator, L, LinearMap.coe_mk, AddHom.coe_mk, add_assoc] using
     differential_linear_readout hΩ hz (z.1, (0 : E4)) L Q₁ Q₂ hQ₁ hQ₂ s t
 
-run_cmd recordBoundary "FINITE_COEFFICIENT_ALGEBRA_AND_LEFT_SLICE_CALCULUS"
 
 private theorem finite_evaluated_recurrence
     {M V : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M]
@@ -347,7 +332,6 @@ let VM := TwistedMinus E;
   exact (hHeat k columns (fun j hj => (hSmooth j hj).mono hSub)
     (fun j hj _ hx => hProject j hj _ (hSub hx)) t ht center (Metric.mem_ball_self hr₀)).2
 
-run_cmd recordBoundary "B648_OPAQUE_FIXED_CAP_ANALYTIC_ADAPTER"
 
 
 private def parametrixClaim : Prop :=
@@ -614,7 +598,6 @@ private theorem proveExactParametrix : parametrixClaim.{u} := by
     change InnerProductGeometry.angle (p z.2 : E5) (p (F z) : E5) ^ 2 / 4 = ‖z.1‖ ^ 2 / 4
     rw [hForward z hz, hDistanceNormal z hz]
   refine ⟨hV, hF, hVcap, hPhase, (fun y hy => (hDiag y hy).2.1), ?_⟩
-  run_tac do liftM (recordBoundary "SAME_JOINT_CAP_IMAGE_AND_NORMAL_GEOMETRY")
   let kernel (Q : Z → M₈) (w : Z) : Famb →L[ℂ] Famb :=
     (G w.1).comp (XiI.comp ((Q (Linv w)).comp (XiL.comp (H w.2))))
   let Kp (u : E4 → ℝ) (x : E4) (v : Famb) := G x (phaseSymbol Ac u x (H x v))
@@ -658,7 +641,6 @@ private theorem proveExactParametrix : parametrixClaim.{u} := by
         ((j+1 : ℕ) : ℝ) • U (j+1) z = -Pnorm (U j) z at h
     rw [hDivBase z hz] at h
     exact h
-  run_tac do liftM (recordBoundary "SAME_B655_SQUARE_AND_B651_COEFFICIENTS")
   have hCrossCaps (y : E4) (hy : y ∈ Y) :
       let cap := {q : S4 | InnerProductGeometry.angle (p y : E5) (q : E5) < r}
       (∃ e : E4 ≃ₗᵢ[ℝ] (ℝ ∙ (p y : E5))ᗮ,
@@ -670,7 +652,6 @@ private theorem proveExactParametrix : parametrixClaim.{u} := by
       E A hA hC hMetric n a b c Ac Bc hAcValue hBcValue G H
       r hr hrHalf Y hY N hN hV hVcap hCrossCaps hSlice Linv Γ hI hIL hIR hΓRadial
       (fun Q hQ f w hw v => (hSquareCross Q hQ f w hw v).2)
-  run_tac do liftM (recordBoundary "SAME_ACTUAL_B665_CROSS_AND_B655_PROJECTION")
   have hSquare (Q : Z → M₈) (hQ : ContDiffOn ℝ ∞ Q Ω) (w : Z) (hw : w ∈ V) (v : Famb) :
       Dp (Dp (fun x : E4 => kernel Q (x,w.2) v)) w.1 = kernel (Pnorm Q) w v :=
     (hSquareCross Q hQ (fun _ => 0) w hw v).1
@@ -725,7 +706,6 @@ private theorem proveExactParametrix : parametrixClaim.{u} := by
     gaussian_at_same_cap_center E n IP IM JP JM XiAmb P hJP hJM hP hIPSm hIMSm hJPSm hJMSm
       a b c Ac Bc G H hAc hBc hAcValue hG hH hGValue hHValue (p y) ey r hr hrHalf hCapRange
       w.1 ⟨hVfst hw,hxcap⟩ k columns hColumnsSm hColumnsProj t ht
-  run_tac do liftM (recordBoundary "B648_FINITE_COLUMNS_SPECIALIZED")
   have hTimeExact : HasDerivAt (fun s : ℝ => heat s w) dt t := hTime
   refine ⟨hTimeExact, ?_⟩
   let Q : Z → M₈ := fun a => ∑ j ∈ Finset.range (k+1), t ^ j • U j a
@@ -743,7 +723,6 @@ private theorem proveExactParametrix : parametrixClaim.{u} := by
         t⁻¹ • ((2 : ℝ) • Sc w.1 +
           (Kp phase w.1 (Dp Sc w.1) + Dp (fun x => Kp phase x (Sc x)) w.1))) :=
     hResidual
-  run_tac do liftM (recordBoundary "SAME_B648_FINITE_GAUSSIAN_BEFORE_TELESCOPE")
   have hz : Linv w ∈ Ω := (hIR w hw).1
   have hFinite : St + kernel (Pnorm Q) w v + t⁻¹ • kernel (T Q) w v =
       t ^ k • kernel (Pnorm (U k)) w v := by
@@ -752,14 +731,12 @@ private theorem proveExactParametrix : parametrixClaim.{u} := by
       (fun f g hf hg α β => hPlinear f g hf hg α β (Linv w) hz)
       (fun f g hf hg α β => radialOperator_linear hΩ Γ δ f g hf hg α β hz)
       U hUSm (value w) k ht.ne' (hT0 (Linv w) hz) (fun j => hTSucc j (Linv w) hz)
-  run_tac do liftM (recordBoundary "FINITE_RECURRENCE_EVALUATED_BEFORE_KERNEL_ASSEMBLY")
   exact combine_gaussian_residual (fun f => Dp (Dp f) w.1)
     (fun f => (2 : ℝ) • f w.1 +
       (Kp phase w.1 (Dp f w.1) + Dp (fun x => Kp phase x (f x)) w.1))
     hBefore hSc (hSquare Q hQ w hw v) (hCross Q hQ w hw v) hFinite
 
 
-run_cmd recordBoundary "SEALED_ORIGINAL_PARAMETRIX_BODY_KERNEL_COMPLETE"
 
 set_option linter.unusedVariables false in
 theorem actual_round_joint_gaussian_parametrix_has_the_exact_finite_projected_residual :
@@ -952,8 +929,6 @@ theorem actual_round_joint_gaussian_parametrix_has_the_exact_finite_projected_re
               HasDerivAt (fun s : ℝ => heat s w) dt t ∧
               dt + Dp (Dp slice) w.1 = (gauss t w * t ^ k) • kernel (Pnorm (U k)) w v := @proveExactParametrix.{u}
 
-run_cmd recordBoundary "ORIGINAL_LITERAL_PUBLIC_WRAPPER_KERNEL_COMPLETE"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualJointGaussianParametrix

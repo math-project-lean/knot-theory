@@ -14,24 +14,6 @@ set_option maxHeartbeats 6500000
 namespace KnotHolonomy.ProofExecution20261113.OriginalRelativeThreeFormIsNaturalForActualChartChanges
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B904:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4999bcb3d8ea_B904_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B904" then
-    IO.FS.withFile "B904_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped BigOperators
 
@@ -124,7 +106,6 @@ private theorem relative_swap12 (a M : OneForm) (x : X) (i j k : Fin 4) :
   simp only [smul_neg]
   abel
 
-run_cmd recordBoundary "RELATIVE_CYCLIC_COEFFICIENTS_ALTERNATE"
 
 private abbrev Triple := Fin 4 → Fin 4 → Fin 4 → ℂ
 
@@ -218,7 +199,6 @@ private theorem bundle_basis (P : Triple) (h01 : ∀ i j k, P i j k = -P j i k)
         simp only [tripleSum, Finset.smul_sum, smul_smul, mul_assoc]
     _ = _ := by simp only [basis_sum]
 
-run_cmd recordBoundary "CONTINUOUS_ALTERNATING_FORM_AND_ORDERED_BASIS"
 
 private abbrev signedForm (t : ThreeForm) : Fin 4 → ℂ :=
   ![t ![b 1,b 2,b 3],-t ![b 0,b 2,b 3],t ![b 0,b 1,b 3],-t ![b 0,b 1,b 2]]
@@ -289,7 +269,6 @@ private theorem form_local {O : Set X} {A B A' B' : OneForm} (hO : IsOpen O)
   intro v
   simp only [form_value, tripleSum, relative, cyclic, cyclicPoint, hF, hD, hP, hPval]
 
-run_cmd recordBoundary "OWN_FORM_DEPENDS_ONLY_ON_ACTUAL_OPEN_GERM"
 
 private theorem signed_calculus (O : Set X) (A B : OneForm) (hO : IsOpen O)
     (hAB : ∀ i, ContDiffOn ℝ ∞ (A i) O ∧ ContDiffOn ℝ ∞ (B i) O) :
@@ -311,7 +290,6 @@ private theorem signed_calculus (O : Set X) (A B : OneForm) (hO : IsOpen O)
     rw [signed_divergence]
     exact h.2.2.2.1 x hx
 
-run_cmd recordBoundary "SAME_CURVATURE_SQUARE_DIFFERENCE_WITH_ORIGINAL_SIGNS"
 
 private abbrev Columns := Fin 4 → Fin 4 → ℝ
 
@@ -417,7 +395,6 @@ private theorem relative_pull_algebra (L : Columns) (P : Fin 4 → KMat)
   rw [← pullThree_add, ← pullThree_add, ← pullThree_add, trace_pullThree]
   simp only [two_nsmul]
 
-run_cmd recordBoundary "FINITE_TENSOR_CONTRACTIONS_WITH_EXACT_CYCLIC_ORDER"
 
 private abbrev column (q : X → X) (x : X) : Columns := fun i j => (fderiv ℝ q x (b i)) j
 private abbrev pull (q : X → X) (A : OneForm) (i : Fin 4) (x : X) : KMat :=
@@ -487,7 +464,6 @@ private theorem pulled_relative_at {O V : Set X} {q : X → X} {A B : OneForm}
     pullTwo L (fun r s => commForm (difference A B) r s (q x)) from funext (fun r => funext (hSquare r))]
   exact relative_pull_algebra L P _ _ _ i j k
 
-run_cmd recordBoundary "ORIGINAL_CURVATURE_AND_RELATIVE_COEFFICIENT_PULLBACK"
 
 private theorem basis_ext {f g : ThreeForm} (h : ∀ i j k, f ![b i,b j,b k] = g ![b i,b j,b k]) :
     f = g := by
@@ -531,7 +507,6 @@ private theorem natural_form (O V : Set X) (q : X → X) (A B : OneForm) (g h : 
   rw [he]
   rfl
 
-run_cmd recordBoundary "ACTUAL_ARBITRARY_SMOOTH_MAP_AND_SIMULTANEOUS_GAUGE"
 
 theorem the_original_relative_three_form_is_natural_for_actual_chart_changes :
 let E4 := EuclideanSpace ℝ (Fin 4);
@@ -590,7 +565,5 @@ let Signed := fun (Tform : E4 [⋀^Fin 3]→L[ℝ] ℂ) =>
   intro O A B A' B' hO h
   exact form_local hO h
 
-run_cmd recordBoundary "EXACT_PUBLIC_THEOREM_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRelativeThreeFormIsNaturalForActualChartChanges

@@ -31,20 +31,6 @@ attribute [local instance]
 namespace KnotHolonomy.ProofExecution20261113.S4SameNativeSpectralGlobalSmoothRepresentatives
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B599:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_783178931f6d_B599_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B599" then
-    IO.FS.withFile "B599_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def originalChart (c : Bool) :
     OpenPartialHomeomorph S4StereographicMetric.S4 S4StereographicMetric.E4 :=
@@ -107,7 +93,6 @@ private theorem weight_smooth : ContDiff ℝ ∞ weight := by
     contDiff_const.div hDenom (fun x => (denominator_positive x).ne')
   exact hCF.pow 4
 
-run_cmd recordBoundary "ORIGINAL_NATIVE_CHART_GEOMETRY_READY"
 
 set_option linter.unusedTactic false in
 theorem same_native_closed_dirac_eigen_graph_has_global_smooth_representatives_with_polynomial_norm :
@@ -344,8 +329,6 @@ let MaxM : Set (SM × SP) := {x | ∃ (s : RM) (t : RP), x = (qm s,qp t) ∧ Wea
       obtain ⟨x, hx, rfl⟩ := hz
       rw [(hReadM σ hσ hAe x hx).2]
       exact hBoundM x
-  run_tac do
-    liftM (recordBoundary "SAME_PAIR_FIXED_LOCAL_SPECTRAL_COVER_READY")
   choose V C₁ degree hOpen hPoint hC₁ hChart using hAt
   have hCompact : IsCompact (Set.univ : Set S4) := by
     letI : CompactSpace S4 :=
@@ -357,8 +340,6 @@ let MaxM : Set (SM × SP) := {x | ∃ (s : RM) (t : RP), x = (qm s,qp t) ∧ Wea
   let C₀ := ∑ j ∈ cover, C₁ j
   let m := cover.sup degree
   have hC₀ : 0 ≤ C₀ := Finset.sum_nonneg fun j _ => hC₁ j
-  run_tac do
-    liftM (recordBoundary "FINITE_UNIFORM_CHART_SUBCOVER_READY")
   refine ⟨C₀, m, hC₀, ?_⟩
   intro lam s t v hv
   have hLocalP (y : S4) : ∃ (W : Set S4) (τ : (z : S4) → VP z),
@@ -392,7 +373,5 @@ let MaxM : Set (SM × SP) := {x | ∃ (s : RM) (t : RP), x = (qm s,qp t) ∧ Wea
   exact ⟨(hBounds.1 σP hSmoothP hAeP y hyj).trans hPoly,
     (hBounds.2 σM hSmoothM hAeM y hyj).trans hPoly⟩
 
-run_cmd recordBoundary "SAME_GLOBAL_REPRESENTATIVES_AND_NORMS_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeSpectralGlobalSmoothRepresentatives

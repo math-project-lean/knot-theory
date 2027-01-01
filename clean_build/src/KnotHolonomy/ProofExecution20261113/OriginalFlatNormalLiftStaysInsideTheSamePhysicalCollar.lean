@@ -4,31 +4,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFlatNormalLiftStaysInsideTheSamePhysicalCollar
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1054:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a5828b72ce62_B1054_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1054" then
-    IO.FS.withFile "B1054_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric Function
@@ -149,7 +131,6 @@ private theorem time_multiplier_bounds (ψ : ContDiffBump (0 : ℝ)) :
       (mul_le_mul_of_nonneg_left (δ_bound j) (mul_nonneg (abs_nonneg _) (abs_nonneg _))).trans_eq (mul_one _)
     exact h₂.trans (h₁.trans ((h2 x.2).trans hB2'))
 
-run_cmd recordBoundary "EXACT_TIME_PRODUCT_RULE_AND_COMPACT_MULTIPLIER_DERIVATIVE_BOUNDS"
 
 
 
@@ -306,7 +287,6 @@ private theorem multiplier_slab_bound (p : ℝ) (hp : 0 ≤ p) {w : X → ℝ}
         ring
       exact (le_add_of_nonneg_right zero_le).trans_eq h
 
-run_cmd recordBoundary "ALL_ORIGINAL_SLAB_MOMENTS_HAVE_ONE_FINITE_POSITIVE_MULTIPLIER_BOUND"
 
 
 
@@ -378,7 +358,6 @@ private theorem lift_trace_preserved (ψ χ : ContDiffBump (0 : ℝ))
     simp only [timeMul,hψ,one_mul]
   exact ⟨he.self_of_nhds,congrArg (fun L : X →L[ℝ] ℝ => L (0,1)) he.fderiv_eq⟩
 
-run_cmd recordBoundary "SAME_MOLLIFIER_EXACT_SUPPORT_PRODUCT_AND_NORMAL_TRACE"
 
 
 set_option linter.unusedTactic false in
@@ -469,6 +448,5 @@ let E3 := EuclideanSpace ℝ (Fin 3);
         rw [ENNReal.ofReal_mul hC₀.le,ENNReal.ofReal_toReal hC,mul_assoc]
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFlatNormalLiftStaysInsideTheSamePhysicalCollar

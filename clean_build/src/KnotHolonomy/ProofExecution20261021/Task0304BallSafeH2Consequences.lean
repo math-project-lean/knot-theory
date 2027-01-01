@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualH2BoundaryFilling
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeBoundaryHalfBound
-import KnotHolonomy.ProofExecution20261021.Task0304BallSafeIntegralKernel
 import Batteries.Tactic.OpenPrivate
 
 /-! The actual zero H2 map fills each of two independently selected literal

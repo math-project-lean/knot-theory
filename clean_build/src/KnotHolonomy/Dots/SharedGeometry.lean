@@ -1,5 +1,4 @@
 import KnotHolonomy.Family.KnotBoundaryTorus
-import KnotHolonomy.Unknotting.SphereChart
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Set.Card
 

@@ -9,7 +9,7 @@ open scoped Topology NNReal ENNReal ContDiff
 open KnotHolonomy.ProofExecution20261113.OriginalPuncturedNativeAtlasesAttainTheirActualSharpMaximum.PunctureSupport
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000

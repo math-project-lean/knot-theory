@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeH1Dimension
-import KnotHolonomy.Geometry.SurfaceClassificationHomology
 import Batteries.Tactic.OpenPrivate
 
 /-! The literal overlap clock of ONE supplied original packet induces an

@@ -33,11 +33,6 @@ namespace KnotHolonomy.ProofExecution20261021.SourceCanonicalHolonomyReadback
 attribute [local instance] BoundaryTransport.boundaryMatrixAddCommGroup
   BoundaryTransport.boundaryMatrixModule BoundaryTransport.boundaryMatrixTopology
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceCanonicalHolonomyReadback.LAST.txt" "SOURCE_CANONICAL_READBACK_START")
-  Lean.logInfo "SOURCE_CANONICAL_READBACK_START"
-
 abbrev sourceRep : ℕ → Representative := SourceMarkedFamilyAlignment.sourceRepresentative
 abbrev targetRep : ℕ → Representative := TargetConvention.targetRepresentative
 abbrev fixedMap (m : ℕ) (hm : 2 ≤ m) :
@@ -164,10 +159,6 @@ theorem fixedReference_eq_framedPullback (m : ℕ) (hm : 2 ≤ m)
     SourceMarkedFamilyAlignment.fixedReference m hm lambda =
       framedPullback (fixedMap m hm) SourceExistingFamilyTransport.sourceWeyl
         (HonestLift.retainedReference m hm lambda) := rfl
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceCanonicalHolonomyReadback.LAST.txt" "SOURCE_CANONICAL_PATH_AND_ENDPOINT_SUPPLIERS_DECLARED")
-  Lean.logInfo "SOURCE_CANONICAL_PATH_AND_ENDPOINT_SUPPLIERS_DECLARED"
 
 /-- Chronological transport gives h*T(Fgamma)*h^-1, in that exact direction. -/
 theorem nativeTarget_based_transport (m : ℕ) (hm : 2 ≤ m)
@@ -358,12 +349,6 @@ theorem nativeReference_original (m : ℕ) (hm : 2 ≤ m)
       (MulAut.conj (canonicalReadbackFrame m hm (HonestLift.retainedReference m hm lambda)
         (retainedReference_flat m hm lambda))).toMonoidHom.comp (sourceReferenceModel m hm lambda) := by
   rw [reference_canonical_readback, pulledReference_original]
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceCanonicalHolonomyReadback.LAST.txt" "SOURCE_CANONICAL_GENERIC_FULL_REFERENCE_ORIGINAL_DECLARED")
-  Lean.logInfo "SOURCE_CANONICAL_GENERIC_FULL_REFERENCE_ORIGINAL_DECLARED"
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceCanonicalHolonomyReadback.LAST.txt" "SOURCE_EOF")
-  Lean.logInfo "SOURCE_EOF"
 end KnotHolonomy.ProofExecution20261021.SourceCanonicalHolonomyReadback
 
 /- Keep the same actual matrix instances for appended whole-type applications. -/

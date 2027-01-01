@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeProfileHasItsExactProductHessian
-import KnotHolonomy.ProofExecution20261113.LeviCivitaKoszul
 
 noncomputable section
 open Set Function Bundle Manifold Filter

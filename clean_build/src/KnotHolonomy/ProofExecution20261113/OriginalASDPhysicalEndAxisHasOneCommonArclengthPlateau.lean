@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualTimeFirstArclengthTransitionIsALocalMetricIsometry
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeArclengthCoverPullsBackTheSameBoundaryMetric
-import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCoverHasItsActualLocalInverse
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -21,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndAxisHasOneCo
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1306:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5aeae44e3603_B1306_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open _root_.Topology KnotHolonomy.Family.KnotTubularNeighborhood
 open KnotHolonomy.Dots.Development.ReferenceConnection
@@ -44,7 +30,6 @@ private theorem arclength_pair (K : Representative) (c : Circle) (r : ℝ) (z : 
   congrArg (tubeArclengthSourceParam K c)
     (arclengthSpatialCoordinates.symm_apply_apply (r,z))
 
-run_cmd recordBoundary "ACTUAL_ARCLENGTH_PAIR"
 
 private theorem actual_end_open {K : Representative} {disk : ImmersedDisk K}
     (G : Completion.Geometry disk) (side : Bool) :
@@ -66,7 +51,6 @@ private theorem actual_end_surface {K : Representative} {disk : ImmersedDisk K}
       z.1 ∈ range K
     exact Set.ext_iff.mp G.outerOpenEnd_surface_preimage z
 
-run_cmd recordBoundary "ACTUAL_END_EMBEDDING_AND_SURFACE"
 
 private theorem deck_fixes_axis (ν : ℕ) (j : ℤ) (x : Model 4)
     (hx : ASDGeometry.normalProjection x = 0) : ASDAdjoint.deckCoordinates ν j x = x := by
@@ -85,7 +69,6 @@ private theorem deck_fixes_axis (ν : ℕ) (j : ℤ) (x : Model 4)
     simp [ASDGeometry.tangentialProjection, innerSL_apply_apply, EuclideanSpace.inner_single_left,
       EuclideanSpace.basisFun_apply, h2, h3]
 
-run_cmd recordBoundary "ARCLENGTH_PRODUCT_AND_ACTUAL_DECK_GEOMETRY"
 
 set_option backward.isDefEq.respectTransparency false in
 theorem the_original_end_axis_neighborhood_uses_one_genuine_arclength_plateau_on_every_branch :
@@ -243,7 +226,6 @@ theorem the_original_end_axis_neighborhood_uses_one_genuine_arclength_plateau_on
     have hxI : F x ∈ Physical := (hclGood hx).2
     rcases hxI with ⟨⟨q,t⟩,⟨⟨w,⟨y,⟨z,hz,rfl⟩,rfl⟩,rfl⟩,ht⟩,he⟩
     exact ⟨z,hz,t,ht,he.symm⟩
-  run_tac liftM (recordBoundary "ONE_COMPACT_PLATEAU_AND_OPEN_PHYSICAL_END_IMAGE")
   refine ⟨δ,Ksp,χ,hδ,hclCompact,fun _ hx => (hclGood hx).1,hKcomp,hKΩ,
     bump.hasCompactSupport,hbump,hPlateau,?_,?_,?_⟩
   · intro L j hL x hx
@@ -306,9 +288,6 @@ theorem the_original_end_axis_neighborhood_uses_one_genuine_arclength_plateau_on
     refine ⟨y, t, ⟨hy,hKΩ hy,hyN⟩, ⟨ht.1.le,ht.2.le⟩, ?_⟩
     rw [hp]
     exact he
-  run_tac liftM (recordBoundary "EXACT_OFF_AXIS_PREIMAGE_AT_UNCHANGED_LONGITUDE_RADIUS_AND_TIME")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndAxisHasOneCommonArclengthPlateau

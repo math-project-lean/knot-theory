@@ -3,7 +3,6 @@ import KnotHolonomy.ProofExecution20261113.S4SameActualRoundVolterraOperatorActi
 import KnotHolonomy.ProofExecution20261113.S4NativeParametrixStrongZeroAndResidualExtension
 import KnotHolonomy.ProofExecution20261113.S4ActualProjectedColumnSpectralDuhamel
 import KnotHolonomy.ProofExecution20261113.S4StrongActionVolterraCancellation
-import KnotHolonomy.ProofExecution20261113.S4SameSpectralDuhamelAndKernelUniqueness
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
@@ -20,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualPointwiseSpectralVolterraH
 
 universe u v w
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B681:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9985cf4777a8_B681_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B681" then
-    IO.FS.withFile "B681_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev band : Set ℝ := Ioc 0 1
 private abbrev timeMeasure (t : ℝ) : Measure ℝ := volume.restrict (Ioo 0 t)
@@ -97,7 +84,6 @@ private theorem admissible_of_rate (A : Action H) (B : ℝ) (m : ℕ)
 
 end Transport
 
-run_cmd recordBoundary "ORDERED_RESTRICTION_AND_INTERVAL_CONVERSION"
 
 section CommonReadout
 
@@ -207,7 +193,6 @@ private theorem pointwise_of_same_native_readouts
 
 end Readouts
 
-run_cmd recordBoundary "PROJECTED_POINTWISE_KERNEL_UNIQUENESS"
 
 private def exactNativeHeatClaim : Prop :=
     letI : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace;
@@ -475,7 +460,5 @@ theorem the_same_round_correction_is_the_actual_native_heat_and_equals_its_proje
     rw [hPointwise t ht] at hEstimate'
     exact hEstimate'
 
-run_cmd recordBoundary "ACTUAL_NATIVE_HEAT_EQUALS_CORRECTED_POINTWISE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualPointwiseSpectralVolterraHeatIdentification

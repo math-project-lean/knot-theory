@@ -1,8 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredReciprocalLocalEquationHasEveryOrderedWeakJet
-import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredReciprocalLocalEquationHasItsPhysicalInnerH2
-import KnotHolonomy.ProofExecution20261113.OriginalASDLocalReciprocalWeakDerivativesHaveTheirActualCommutatorSource
-import KnotHolonomy.ProofExecution20261113.OriginalASDTwoNestedPeriodicCutoffsRegularizeTheSameReciprocalDistribution
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalCellTestsMatchTheActualPeriodicWeakTests
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -14,21 +10,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredScalarEquationGainsTwoOrdersForItsActualSource
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1406:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1406_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_1c725b9d6bf1_B1406_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 set_option linter.unusedSectionVars false
@@ -128,7 +109,6 @@ private theorem unique_weak_value {S : Set X} (hS : IsOpen S) {f g : X → F}
 
 end WeakLaws
 
-run_cmd recordBoundary "ACTUAL_WEAK_RESTRICTION_AND_COMPACT_TEST_UNIQUENESS"
 
 section SmoothSources
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
@@ -287,7 +267,6 @@ private theorem Source.eval_weak {S K : Set X} (hSK : S ⊆ K) (hK : IsCompact K
 
 end SmoothSources
 
-run_cmd recordBoundary "EXACT_SMOOTH_COEFFICIENT_COMMUTATOR_EXPRESSIONS"
 
 section Commutator
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
@@ -569,7 +548,6 @@ elab "density1406%" : term => do
   let root := Lean.Name.num ((Lean.Name.str Lean.Name.anonymous "_private").append mod) 0
   Lean.Meta.mkConstWithFreshMVarLevels (root.append (mod.str "density_conversion"))
 
-run_cmd recordBoundary "ACTUAL_INHOMOGENEOUS_ORDERED_STAGE_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -787,7 +765,6 @@ private theorem actual_ordered_gain_with_prescribed_source :
     have hq' : q.length ≤ n+1 := by omega
     exact weak_congr (hj q).symm (hj (i :: q)).symm (hJw q i hq') v hv
 
-run_cmd recordBoundary "ACTUAL_SOLUTION_GAINS_TWO_ORDERS_WITH_THE_GIVEN_SOURCE"
 
 section ContinuousRead
 
@@ -923,7 +900,6 @@ private theorem estimate_from_closed_linear_relation
 
 end ClosedLinearRelations
 
-run_cmd recordBoundary "ACTUAL_L2_TEST_PAIRINGS_AND_CLOSED_GRAPH_ESTIMATE"
 
 section QuantitativeRead
 
@@ -1118,7 +1094,6 @@ private theorem bounded_prescribed_jets
 
 end QuantitativeRead
 
-run_cmd recordBoundary "ONE_FIXED_ESTIMATE_ON_THE_ACTUAL_FINITE_WEAK_JET_DOMAIN"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -1248,8 +1223,6 @@ theorem the_same_local_scalar_equation_gains_two_ordered_weak_orders_with_a_boun
     exact hW
   exact ⟨W,hW,hWEquation,J,hJ,hJd,hEstimate u g sourceJets hu' h0 hd J hJ0 hJd⟩
 
-run_cmd recordBoundary "SAME_PHYSICAL_SOLUTION_AND_SOURCE_WITH_THE_FIXED_TWO_ORDER_ESTIMATE"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredScalarEquationGainsTwoOrdersForItsActualSource

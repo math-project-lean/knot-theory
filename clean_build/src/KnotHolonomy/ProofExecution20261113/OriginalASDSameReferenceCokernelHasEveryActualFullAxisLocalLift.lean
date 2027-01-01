@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
-import KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelHasItsActualFullAxisDistribution
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualUniformizingCokernelChartHasItsMeasureAndDeckInputs
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredCoverCokernelHasItsPhysicalSmoothLocalLift
@@ -23,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameReferenceCokernelHa
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1401:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d454d64a5224_B1401_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private theorem inverse_square_scalar_read {A : Type*} [AddCommGroup A] [Module ℝ A]
@@ -188,7 +173,6 @@ theorem the_same_measured_reference_cokernel_supplies_every_original_uniformizin
     OriginalASDActualUniformizingCokernelChartHasItsMeasureAndDeckInputs.the_same_actual_cone_cover_preserves_the_native_measure_and_reciprocal_deck_read
       S hGeom s Gamma hActual hFromDeck a₀
   obtain ⟨hRawDeck,hReadWeight⟩ := hReciprocalRead v₀ u₀ w hReciprocal hwRead hwPos
-  run_tac liftM (recordBoundary "ACTUAL_WEIGHT_DECK_AND_NATIVE_MEASURE")
   obtain ⟨gc,B,_,_,hGram,hGramPos,hLower,hZero,hOperator⟩ :=
     OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients.the_actual_normalized_reference_scalar_laplacian_has_its_same_full_cover_principal_and_lower_fields
       S hGeom hWeightSmooth s w hwDiff hwPos hwRead
@@ -229,7 +213,6 @@ theorem the_same_measured_reference_cokernel_supplies_every_original_uniformizin
   obtain ⟨hρDiff,hρPos,_,_⟩ :=
     OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure.the_same_original_cone_density_controls_full_cover_and_punctured_tests
       ν hν (S.metricData.surfaceMetrics s)
-  run_tac liftM (recordBoundary "LITERAL_GRAM_LOWER_ZERO_AND_FULL_AXIS_DISTRIBUTION")
   refine ⟨hOpenPos,hQuasi,?_,?_⟩
   · intro x hx
     obtain ⟨W,hW,hxW,hCompact,hSub,hWDeck,hImage⟩ := hNeighborhood x hx
@@ -255,7 +238,5 @@ theorem the_same_measured_reference_cokernel_supplies_every_original_uniformizin
     filter_upwards [ae_restrict_mem (μ := vol) C.uniformizing_open.measurableSet] with z hz
     exact hRawDeck k hz
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_LOCAL_LIFTS_AND_ORIGINAL_AE_DECK_VALUES"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameReferenceCokernelHasEveryActualFullAxisLocalLift

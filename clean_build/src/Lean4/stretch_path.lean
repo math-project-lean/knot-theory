@@ -1,6 +1,5 @@
 import Lean4.dipath
 import Lean4.dTop
-import Lean4.unit_interval_aux
 
 /-
   This file contains definitions about stretching a (directed) path in `I` in two ways:

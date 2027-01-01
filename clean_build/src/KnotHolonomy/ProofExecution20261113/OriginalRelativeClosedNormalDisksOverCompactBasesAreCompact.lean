@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOrientedSurfaceChartsParametrizeEveryRelativeNormalDisk
-import KnotHolonomy.ProofExecution20261113.OriginalFullPerturbedBodyHasItsActualEnergyControl
 
 noncomputable section
 set_option autoImplicit false

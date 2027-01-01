@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRestoresItsActualCompactCores
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetRestoresItsActualCompactDeckAveragedValue
-import KnotHolonomy.ProofExecution20261113.OriginalASDOrderZeroScalarCompletionReadsTheEntireActualCoefficientL2
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularNativeZeroTarget
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1239:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_318cc2c1c8b2_B1239_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -63,7 +50,6 @@ private theorem extendWithBound {D Y L : Type*} [AddCommGroup D] [Module ℝ D]
   ⟨read.extendOfNorm put,LinearMap.extendOfNorm_eq hDense ⟨C,hBound⟩,
     LinearMap.norm_extendOfNorm_apply_le hDense C hBound⟩
 
-run_cmd recordBoundary "DENSE_L2_LINEAR_READ_HELPERS_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -220,7 +206,6 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
     have hp' : ∀ᵐ q ∂μ.restrict Pq, p q := ae_mono Measure.restrict_le_self hp
     exact (ae_of_ae_map hbDens (hInvMap.symm ▸ hp')).filter_mono
       (Measure.absolutelyContinuous_of_le_smul hReverse).ae_le
-  run_tac liftM (recordBoundary "SAME_B1230_DENSITY_AND_BIDIRECTIONAL_CHART_AE")
   let A := Lp W0 2 μ
   let β : Fin 1 → Type := fun j => ↥(Lp (CovariantSobolev.JetValue (n := 4)
     (r := ASDDomains.coefficientDimension) 0 j.val) 2 μ)
@@ -260,7 +245,6 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
     change y.val ∈ (Y : Set Jnative)
     rw [hY]
     exact y.property
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_ZERO_COORDINATE_BIJECTIVE")
   let zEquiv : Y ≃ₗ[ℝ] A := LinearEquiv.ofBijective zeroL.toLinearMap ⟨hZeroInj,hZeroSurj⟩
   let b := ASDDomains.coefficientBasis
   let T := ASDAdjoint.CovariantTensor E 0
@@ -286,7 +270,6 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
         (t q (fun j => CovariantSobolev.metricFrame g q (i.1 j))) i.2
     rw [hJet,one_mul]
     rfl
-  run_tac liftM (recordBoundary "LITERAL_RANK_ZERO_JET_EQUALS_CFC_READOUT")
   have hCoreAE (x : Core) : (fun q => p₀ (coreJet x) q) =ᵐ[μ] coeff x.val.val :=
     ((x.val.property.2 (0 : Fin 1)).coeFn_toLp).trans (Filter.EventuallyEq.of_eq (hCoeff x.val.val))
   have hNormAE (t : T) (f : A) (hf : (fun q => f q) =ᵐ[μ] coeff t) :
@@ -294,7 +277,6 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
     filter_upwards [hRawRead f,hBackAE hf,ae_restrict_mem hQ.measurableSet] with z hr hval hz
     rw [hr,hval]
     exact (AdjointTensorChartReadout.localReadout_norm_oldCFC E J g a bF b t z (hQU hz)).symm
-  run_tac liftM (recordBoundary "ACTUAL_CORE_CFC_AND_FIXED_CHART_NORMS_AGREE")
   let D : Submodule ℝ T :=
     { carrier := {t | MemLp (coeff t) 2 μ ∧ MemLp (read0 t) 2 muHaar}
       zero_mem' := by
@@ -321,7 +303,6 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
     apply same_norm_of_ae
     filter_upwards [hReadL t,hNormAE t.val (coeffL t) (hCoeffL t)] with z hRead hNorm
     rw [hRead,hNorm]
-  run_tac liftM (recordBoundary "COEFFICIENT_PAIR_NATIVE_AND_LOCAL_L2_LINEAR")
   let put : D →ₗ[ℝ] Y := zEquiv.symm.toLinearMap.comp coeffL
   have hPut (t : D) : zeroL (put t) = coeffL t := zEquiv.apply_symm_apply _
   have hPutNorm (t : D) : ‖coeffL t‖ = ‖put t‖ := by
@@ -337,7 +318,6 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
         (hCont.continuousOn.mono hQU).aestronglyMeasurable hQ.measurableSet
       exact (Lp.memLp (rawRead (p₀ (coreJet x)))).congr_norm hm
         (hNormAE x.val.val (p₀ (coreJet x)) (hCoreAE x))
-  run_tac liftM (recordBoundary "ORIGINAL_SMOOTH_CORE_HAS_BOTH_MEASURED_VALUES")
   let fromCore (x : Core) : D := ⟨x.val.val,hCoreD x⟩
   have hPutCore (x : Core) : put (fromCore x) = embed x := by
     apply hZeroInj
@@ -347,11 +327,9 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
     refine hDense.mono ?_
     rintro _ ⟨x,rfl⟩
     exact ⟨fromCore x,hPutCore x⟩
-  run_tac liftM (recordBoundary "SAME_ACTUAL_TENSOR_IMAGE_DENSE_IN_NATIVE_TARGET")
   have hBound (t : D) : ‖readL t‖ ≤ Dr * ‖put t‖ := by
     rw [hComparison,← hPutNorm]
     exact hRawRN (coeffL t)
-  run_tac liftM (recordBoundary "DENSE_READ_NORM_BOUND_BEFORE_EXTENSION")
   let dAdd : AddCommGroup (↥D) := inferInstance
   let dMod : Module ℝ (↥D) := inferInstance
   let yNorm : NormedAddCommGroup (↥Y) := inferInstance
@@ -360,11 +338,8 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
   let lSpace : NormedSpace ℝ (↥L) := inferInstance
   let lComplete : CompleteSpace (↥L) := inferInstance
   have hExt := @extendWithBound (↥D) (↥Y) (↥L) dAdd dMod yNorm ySpace lNorm lSpace lComplete
-  run_tac liftM (recordBoundary "EXTENSION_EXPLICIT_INSTANCE_TELESCOPE_TYPED")
   have hExtMaps := hExt readL put
-  run_tac liftM (recordBoundary "EXTENSION_EXACT_DENSE_SOURCE_MAPS_TYPED")
   obtain ⟨R,hExact,hRbound⟩ := hExtMaps hDensePut Dr hBound
-  run_tac liftM (recordBoundary "DENSE_NATIVE_READ_EXTENSION_VALUE_AVAILABLE")
   have hRead (x : Core) (y : Y) (hy : y.val = coreJet x) :
       (fun z => R y z) =ᵐ[muHaar] read0 x.val.val := by
     have hy' : y = embed x := Subtype.ext hy
@@ -377,7 +352,6 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
     intro t
     rw [hExact,hPut]
     exact hComparison t
-  run_tac liftM (recordBoundary "EXACT_CORE_READ_EXTENDED_BOUNDED_TO_ORIGINAL_TARGET")
   have hNormNativeSupported (y : Y) (hy : Outside y) : ‖y‖ ≤ De * ‖R y‖ := by
     have hAgree : rawExtend (rawRead (zeroL y)) = zeroL y := by
       apply Lp.ext
@@ -406,7 +380,6 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
     sub_eq_zero.mp (hZero (y-y')
       (by rw [map_sub,(hOutside y).mpr hy,(hOutside y').mpr hy',sub_zero])
       (by rw [map_sub,hr,sub_self]))
-  run_tac liftM (recordBoundary "SAME_REGULAR_SUPPORT_AND_READ_DISTINGUISH_ORIGINAL_TARGET")
   refine ⟨Dr,hDr,R,hRbound,hRead,hUnique,?_⟩
   intro chi hchi hchiQ
   obtain ⟨cut,hCut⟩ := (zero1187% "actual_cutoff_onLp") (F := W0) Q hQ chi hchi.continuous
@@ -451,7 +424,6 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
       change R (embed x) z = cut f z
       rw [hr,hc,hF,hx]
       exact hReadT (hQU hz)
-  run_tac liftM (recordBoundary "SAME_B1233_COMPACT_SMOOTH_NATIVE_RESTORE_AND_EXACT_CUTOFF_READ")
   let Dcut : Submodule ℝ L := (zero1187% "smoothValues") (F := W0) muHaar
   letI : IsFiniteMeasureOnCompacts muHaar :=
     MeasureTheory.instIsFiniteMeasureOnCompactsRestrict (μ := (volume : Measure V)) (s := Q)
@@ -477,7 +449,5 @@ theorem the_same_regular_native_zero_target_reads_and_returns_the_literal_cutoff
       ((hRetRead f).trans hr.symm)
     exact ⟨x,hfVal,congrArg Subtype.val he⟩
 
-run_cmd recordBoundary "SAME_ACTUAL_NATIVE_TARGET_BOUNDED_RETURN_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularNativeZeroTargetReadsAndReturnsItsActualCutoff

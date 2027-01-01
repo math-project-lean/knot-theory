@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.B2811NativeScaledStereographicSlabGeometry
-import KnotHolonomy.ProofExecution20261113.OriginalSmallEnergyCoulombDilationReturnsItsActualUnitGauge
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
 noncomputable section

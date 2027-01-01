@@ -1,14 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDClosedReferenceHasTheActualAmbientCompactGreenEquation
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedInverseHasTheReferenceWeakEquationWithItsExactConnectionForcing
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceInhomogeneousWeakEquationEntersEveryActualFullAxisCover
-import KnotHolonomy.ProofExecution20261113.OriginalASDSameReferenceCokernelHasEveryActualFullAxisLocalLift
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarHigherJetRestrictsToTheSameLowerPhysicalDomain
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualUniformizingCokernelChartHasItsMeasureAndDeckInputs
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
-import KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -29,13 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedInverseSu
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"AGY57:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem dependent_piLp_selection_norm_le {I J : Type*} [Fintype I] [Fintype J]
     (e : I ↪ J) (F : J → Type*) [∀ j, SeminormedAddCommGroup (F j)]
@@ -179,7 +163,6 @@ private theorem abstract_cover_fields
   ⟨gram, lower, zero, h.1, h.2.1, h.2.2.1, h.2.2.2.1,
     fun T θ hT hθ hR z => (h.2.2.2.2 T θ hT hθ hR z).symm⟩
 
-run_cmd recordBoundary "POLY_HELPERS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -452,7 +435,6 @@ private def literalOriginalJudgment : Prop :=
                             (∫ x : Vc, inner ℝ (vG x) (Qstar ξ x) ∂phys) =
                               ∫ x : Vc, inner ℝ (fG x) (ξ x) ∂phys
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedVariables false in
@@ -695,6 +677,5 @@ theorem the_same_original_inverse_and_its_exact_corrected_forcing_satisfy_the_fu
   exact ⟨hfYEq, vG, fG, hvGRead, hfGRead, hvGFlat, hfGFlat, hEquiv,
     fun ξ h1 h2 h3 => hTests ξ ⟨h1, h2, h3⟩⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedInverseSuppliesItsFullAxisReferencePair

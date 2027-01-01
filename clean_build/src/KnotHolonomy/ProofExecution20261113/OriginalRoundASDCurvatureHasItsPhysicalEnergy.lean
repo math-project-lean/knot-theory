@@ -20,17 +20,6 @@ universe u
 
 private abbrev Matrix2 := Matrix (Fin 2) (Fin 2) ℂ
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B925:{label}:NOT_PASS {← IO.monoMsNow}"
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_43cbab8247b3_B925_BOUNDARIES.log" .append fun log => do
-      log.putStrLn message
-      log.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem pair_swap {V : Type*} [AddCommGroup V] [Module ℝ V]
     (T : (⋀[ℝ]^2 V) →ₗ[ℝ] Matrix2) (v w : V) :
@@ -85,7 +74,6 @@ private theorem signed_wedge_eq_six_squares (C : Fin 6 → Matrix2)
   simp only [h₃,h₄,h₅,neg_neg,mul_neg,neg_mul,Matrix.trace_add,Matrix.trace_sub,Matrix.trace_neg]
   ring
 
-run_cmd recordBoundary "ORIGINAL_ORIENTED_SIX_COMPONENTS_AND_EXTERIOR_ZERO"
 
 private def entriesSq (M : Matrix2) : ℝ := ∑ r : Fin 2, ∑ s : Fin 2, ‖M r s‖ ^ 2
 
@@ -124,9 +112,7 @@ private theorem entriesSq_all_zero {C : Fin 6 → Matrix2}
     (fun i (_ : i ∈ Finset.univ) => sq_nonneg ‖C j r i‖)).mp hR s (Finset.mem_univ _)
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp hS)
 
-run_cmd recordBoundary "PHYSICAL_SKEW_TRACE_EQUALS_THE_SQUARED_MATRIX_ENTRIES"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
@@ -242,7 +228,6 @@ let hermitianSq := fun a : M => (Matrix.trace (a.conjTranspose * a)).re / 2;
       (C 0 * C 3 - C 1 * F a p hp (c 1) (c 3) + C 2 * C 5) at hValue
     rw [h13] at hValue
     exact hValue.trans (signed_wedge_eq_six_squares C h₃ h₄ h₅)
-  run_tac liftM (recordBoundary "B211_ASD_AND_B209_HODGE_GIVE_THE_SAME_COMPLEX_DENSITY_SUM")
   have hEnergyTrace (a p : S4) (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E a).baseSet)
       (c : Basis (Fin 4) ℝ (V p)) (hc : Pos p c) :
       energy p = ∑ j : Fin 6, traceSq (component a p hp c j) := by
@@ -307,7 +292,6 @@ let hermitianSq := fun a : M => (Matrix.trace (a.conjTranspose * a)).re / 2;
     · change density p = ((2 * ((density p).re / 2) : ℝ) : ℂ)
       rw [show (2 * ((density p).re / 2) : ℝ) = (density p).re by ring, hRe]
       exact hReal
-  run_tac liftM (recordBoundary "PHYSICAL_ENERGY_NONNEGATIVE_AND_ZERO_EXACTLY_FOR_THE_ORIGINAL_CURVATURE")
   refine ⟨energy, hEnergyContinuous, hEnergyIntegrable, hPoint, hEnergyTrace, hPhysical, ?_⟩
   intro coverCharge coverEnergy
   have hInt : (∫ p, density p ∂μ) = ((2 * coverEnergy : ℝ) : ℂ) := by
@@ -341,13 +325,10 @@ let hermitianSq := fun a : M => (Matrix.trace (a.conjTranspose * a)).re / 2;
         exact ((hPhysical a p hp c hc hskew).2.2).mpr (hz a p hp hskew)
       change (∫ p, energy p ∂μ) = 0
       simp only [hEvery, integral_zero]
-  run_tac liftM (recordBoundary "B212_FULL_SUPPORT_AND_EXACT_4_PI_SQUARED_NORMALIZATION")
   refine ⟨hNormalized, hFlat, ?_⟩
   intro ν _
   rw [hNormalized, mul_div_assoc]
 
 
-run_cmd recordBoundary "ORIGINAL_ASD_ENERGY_ZERO_AND_COVER_NORMALIZATION_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRoundASDCurvatureHasItsPhysicalEnergy

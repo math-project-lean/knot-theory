@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAdjointGeometryHasActualBo
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B742:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "SAME_BUNDLE_ATLAS_BEGIN"
 
 private theorem atlas_identity_smooth
     {X H M : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -119,7 +113,6 @@ private theorem smooth_sections_of_same_bundle_atlas
     smooth_section_comp_atlas_identity I IProd cSecond cFirst sTotal
       (atlas_identity_smooth IProd cSecond cFirst hSecond hFirst hTotal.symm)⟩
 
-run_cmd recordBoundary "BOTH_SMOOTH_SECTION_IMPLICATIONS"
 
 theorem the_original_adjoint_geometry_has_actual_borel_preferred_frame_readouts :
 ∀ {K : Representative} {disk : ImmersedDisk K}
@@ -217,6 +210,5 @@ theorem the_original_adjoint_geometry_has_actual_borel_preferred_frame_readouts 
     · intro a
       exact (hP ⟨a⟩).elim
 
-run_cmd recordBoundary "ACTUAL_B735_B737_FRAME_AND_BOREL_READBACKS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAdjointGeometryHasActualBorelPreferredFrames

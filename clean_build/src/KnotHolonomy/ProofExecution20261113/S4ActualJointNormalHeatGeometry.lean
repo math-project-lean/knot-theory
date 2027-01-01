@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4JointNormalTwistedConnectionCoefficients
 import KnotHolonomy.ProofExecution20261113.S4JointPhysicalNormalInverse
 import KnotHolonomy.ProofExecution20261113.S4NativeHeatPhaseGradientAndDivergence
-import KnotHolonomy.ProofExecution20261113.S4NativeNormalExponentialAndRadialJacobian
-import KnotHolonomy.ProofExecution20261113.S4NativeStereographicVectorCoordinates
 import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -31,21 +29,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualJointNormalHeatGeometry
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B656:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if (cwd.parent.bind (fun p => p.fileName)) == some "jobs" then
-    IO.FS.withFile ".lake/build/log_76d3017e908b_B656_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B656" then
-    IO.FS.withFile "B656_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev NormalAt (p : S4StereographicMetric.S4) := (ℝ ∙ (p : E5))ᗮ
 private abbrev Joint := E4 × E4
@@ -177,7 +160,6 @@ private theorem actual_caps (c : Bool) (r : ℝ) (hr : 0 < r) (hrHalf : r < Real
   exact ⟨⟨e, normalFrame_value c y hDim⟩, hImageExact, hRange, hPreimage, hFImage, hMeasure,
     fun x hx => (hDiv x hx).2⟩
 
-run_cmd recordBoundary "ACTUAL_CENTER_ISOMETRY_CAPS_MEASURE_AND_SLICE"
 
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
@@ -290,7 +272,6 @@ private theorem radial_readout (Xi : ChiralPair ≃ₗᵢ[ℂ] RankEight) (G : F
   rw [← hT, linear_basis_expansion T x]
   simp only [sum_apply, smul_apply, hG]
 
-run_cmd recordBoundary "RANK_EIGHT_UNITARY_SKEW_AND_EULER"
 
 private def frameRead {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
     (cols : Column → X) : X →ₗ[ℂ] Coordinates :=
@@ -311,7 +292,6 @@ private theorem native_connection_expansion {X : Type*}
     ((frameRead cols).restrictScalars ℝ).comp ((K j).toLinearMap.comp D.toLinearMap)
   exact connection_direction_expansion T u v
 
-run_cmd recordBoundary "ACTUAL_LINEAR_NATIVE_FOUR_DIRECTION_EXPANSION"
 
 set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
@@ -465,10 +445,8 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
   obtain ⟨hOpen, _, Linv, hLinv, hLeft, hRight, hDiag, _, _⟩ :=
     S4JointPhysicalNormalInverse.actual_joint_normal_to_stereographic_map_has_smooth_inverse
       c r hr hrHalf Y hY F hF hValue
-  run_tac do liftM (recordBoundary "SAME_B649_CHART_AND_ACTUAL_B652_INVERSE")
   refine ⟨hF, hOpen, hYO, hChart, fixed_center_derivative F hΩ hF, ?_, ?_⟩
   · exact actual_caps c r hr hrHalf O Y N F hN (fun z hz => ⟨(hChart z hz).1, (hChart z hz).2.1⟩)
-  run_tac do liftM (recordBoundary "SAME_FIXED_CENTER_CAP_VOLUME_AND_DIVERGENCE")
   let Γ (i : Fin 4) (z : Z) : M₈ := rankOp Xi (GP i z) (GM i z)
   have hXSmooth (i : Fin 4) : ContDiffOn ℝ ∞ (Γ i) Ω :=
     rankOp_smooth Xi (hSmooth i).1 (hSmooth i).2
@@ -494,7 +472,6 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
     rw [rankOp_readout]
     change Xi (WithLp.toLp 2 (GP i z v.1, GM i z v.2)) = _
     rw [hp, hm]
-  run_tac do liftM (recordBoundary "EXACT_TWO_NATIVE_CHIRAL_PHYSICAL_COLUMN_READOUTS")
   refine ⟨Linv, Γ, hLinv, hLeft, hRight, (fun y hy => ⟨hN0 y, hDiag y hy⟩),
     hXSmooth, hXSkew, hRead, ?_⟩
   intro z hz u v h
@@ -510,10 +487,8 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
   simpa only [coordinateWeight_apply] using
     radial_readout Xi (fun i => Γ i z) (fderiv ℝ F z) z.1 u p m hDirections
 
-run_cmd recordBoundary "ACTUAL_WHOLE_JOINT_HEAT_GEOMETRY"
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 
 end KnotHolonomy.ProofExecution20261113.S4ActualJointNormalHeatGeometry

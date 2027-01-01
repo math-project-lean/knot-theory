@@ -433,7 +433,7 @@ open private matrixReadLinear from
   KnotHolonomy.ProofExecution20261113.OriginalPhysicalOrbitCurvatureKeepsItsActualStrongTwoRows
 open scoped Matrix.Norms.L2Operator
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 private theorem weak_first_jet_congr_value {W : Set E4} {a b : E4 → Matrix2}

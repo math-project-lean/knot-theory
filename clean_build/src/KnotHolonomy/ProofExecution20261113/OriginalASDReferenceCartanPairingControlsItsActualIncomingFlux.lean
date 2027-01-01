@@ -4,7 +4,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDSameMovingFullAxisCutoffSu
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceExtendedScalarGraphHasItsActualCovariantGradient
 import KnotHolonomy.ProofExecution20261113.OriginalASDBoundedPhysicalCartanColumnHasItsActualAntisymmetricGreenFlux
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -21,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCartanPairingC
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1385:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c6f80c2d7c52_B1385_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open KnotHolonomy.Dots.Development.SphereIntegration
@@ -143,7 +130,6 @@ private theorem scalar_slot_norm {r : ℕ} (v : EuclideanSpace ℝ (Fin r)) :
   rw [EuclideanSpace.norm_eq,EuclideanSpace.norm_eq,Fintype.sum_prod_type]
   simp
 
-run_cmd recordBoundary "ACTUAL_FINITE_STRIP_AND_ORIGINAL_PROFILE_ESTIMATES"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedVariables false in
@@ -387,7 +373,6 @@ theorem the_same_reference_cartan_pairing_equals_every_actual_incoming_cutoff_fl
         rw [hzq,step_second_zero_right hh,neg_zero,zero_smul] at hd
         rw [hd,inner_zero_right,mul_zero]
     · rw [hΔoff q hq,inner_zero_right,mul_zero]
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_PROFILES_AND_ENTIRE_CARTAN_SOURCE_PAIRING")
   let k := ASDDomains.coefficientDimension
   let iso := originalScalarGradientCoefficientIsometry k
   let gradIso (T : Tensor) (q : P) := iso (grad T q)
@@ -534,7 +519,6 @@ theorem the_same_reference_cartan_pairing_equals_every_actual_incoming_cutoff_fl
         filter_upwards [ae_restrict_of_ae (s := s) hHarm] with q hq
         exact (hZeroOfValue (Δ v) q hq).symm
       exact MemLp.ae_eq he MemLp.zero'
-    run_tac liftM (recordBoundary "LATER_COMPACT_CORE_GIVES_V_AND_FIRST_JET_ON_THE_WHOLE_GREEN_SUPPORT")
     letI : IsFiniteMeasure (baseVol false) :=
       patchedConeMeasure_isFinite (ASDGeometry.endKnot (K := K) false) (by exact_mod_cast hGeom.metric.1)
     let F : Cyl false → P := fun z => (cutCyl false z).val
@@ -587,6 +571,5 @@ theorem the_same_reference_cartan_pairing_equals_every_actual_incoming_cutoff_fl
     exact ⟨hPairI,hTime,hIntegral.symm.trans he.symm⟩
   exact ⟨(hEach 0).1,fun n => (hEach n).2⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCartanPairingControlsItsActualIncomingFlux

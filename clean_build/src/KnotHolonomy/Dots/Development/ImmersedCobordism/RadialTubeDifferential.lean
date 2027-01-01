@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.NeatChartBridge
-import KnotHolonomy.Family.KnotTubeMap
 
 /-! # Actual radial thickening of the smooth normal tube, and its invertible differential -/
 noncomputable section

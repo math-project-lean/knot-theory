@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.EuclideanDirac.DistributionProductRule
-import KnotHolonomy.Dots.Development.SingularAnalysis.EuclideanSchwartzCore
 import Mathlib.Topology.Sequences
 
 /-!

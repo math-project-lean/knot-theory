@@ -27,23 +27,6 @@ private abbrev SecPlus := S4NativeGlobalCurvature.SecPlus
 private abbrev SecMinus := S4NativeGlobalCurvature.SecMinus
 private abbrev NativeVectorField := S4NativeGlobalCurvature.NativeVectorField
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B192:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e821aa226f2e_B192_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B192" then
-    IO.FS.withFile "B192_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem plus_covariantAlong_smooth (Y : SmoothField) (s : SecPlus) :
     ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ, H2)) ∞
@@ -55,7 +38,6 @@ private theorem plus_covariantAlong_smooth (Y : SmoothField) (s : SecPlus) :
     (S4NativeSpinCovariantDerivativeSmooth.native_spin_hom_smooth.1 (fun q : S4 => s q) hsOn)
   exact hHom.clm_bundle_apply Y.contMDiff
 
-run_cmd recordBoundary "PLUS_FIRST_SMOOTH_END"
 
 theorem spinConnectionPlusCurvature_finite :
 ∀ (X Y : S4NativeGlobalCurvature.SmoothField)
@@ -106,7 +88,6 @@ let R : S4NativeSpinBundles.NativePlus p :=
       rfl
     _ = _ := (S4NativeGlobalCurvature.native_chiral_curvature.1 X Y s p).2
 
-run_cmd recordBoundary "PLUS_CURVATURE_END"
 
 private theorem minus_covariantAlong_smooth (Y : SmoothField) (s : SecMinus) :
     ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ, H2)) ∞
@@ -118,7 +99,6 @@ private theorem minus_covariantAlong_smooth (Y : SmoothField) (s : SecMinus) :
     (S4NativeSpinCovariantDerivativeSmooth.native_spin_hom_smooth.2 (fun q : S4 => s q) hsOn)
   exact hHom.clm_bundle_apply Y.contMDiff
 
-run_cmd recordBoundary "MINUS_FIRST_SMOOTH_END"
 
 theorem spinConnectionMinusCurvature_finite :
 ∀ (X Y : S4NativeGlobalCurvature.SmoothField)
@@ -169,8 +149,6 @@ let R : S4NativeSpinBundles.NativeMinus p :=
       rfl
     _ = _ := (S4NativeGlobalCurvature.native_chiral_curvature.2 X Y s p).2
 
-run_cmd recordBoundary "MINUS_CURVATURE_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSpinCovariantCurvature

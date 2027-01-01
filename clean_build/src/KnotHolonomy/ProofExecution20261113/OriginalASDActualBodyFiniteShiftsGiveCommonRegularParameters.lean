@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyFiniteShiftsGiveItsPhysicalZeroChart
-import KnotHolonomy.ProofExecution20261113.OriginalASDRelativeSardBaire
-import KnotHolonomy.ProofExecution20261113.OriginalASDRelativeGlobalRegularity
 
 noncomputable section
 open Set Function Filter

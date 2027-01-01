@@ -2,8 +2,6 @@ import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
 import KnotHolonomy.ProofExecution20261113.S4NativeStereographicVectorCoordinates
 import KnotHolonomy.ProofExecution20261113.S4RoundWeightedDivergence
 import KnotHolonomy.ProofExecution20261113.S4ChartCompactlySupportedDivergence
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
@@ -21,22 +19,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B216:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8914bedfc1c0_B216_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B216" then
-    IO.FS.withFile "B216_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4ClosedRoundDivergenceIntegral
 
 open S4StereographicMetric
@@ -49,7 +31,6 @@ private abbrev SmoothField (V : Field) : Prop :=
 private abbrev divRound := S4RoundWeightedDivergence.roundDivergence
 private abbrev roundMeasure := S4RoundVolume.roundVolume
 
-run_cmd recordBoundary "BEGIN"
 
 private def stereoChart : Bool → OpenPartialHomeomorph S4 E4
   | false => RoundS4CyclicGeometry.chartZeroOPH
@@ -89,7 +70,6 @@ private theorem stereo_covers (p : S4) : ∃ c, p ∈ (stereoChart c).source := 
     exact hn (h.2.symm.trans h.1)
   exact h.elim (fun h0 => ⟨false, h0⟩) (fun h1 => ⟨true, h1⟩)
 
-run_cmd recordBoundary "ACTUAL_CHARTS_DONE"
 
 private def roundDensity (x : E4) : ℝ := conformalFactor x ^ 4
 
@@ -157,7 +137,6 @@ private theorem divergence_integrable (V : Field) (hV : SmoothField V) :
   exact (divergence_continuous V hV).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
-run_cmd recordBoundary "DIVERGENCE_REGULARITY_DONE"
 
 -- The chart image of a subordinate support is compact and contains the weighted section's support.
 private theorem localized_weighted_compact (c : Bool) (V : Field) (ψ : S4 → ℝ)
@@ -187,7 +166,6 @@ private theorem localized_weighted_compact (c : Bool) (V : Field) (ψ : S4 → �
   exact hK.of_isClosed_subset (isClosed_tsupport _)
     (closure_minimal hSupport hK.isClosed)
 
-run_cmd recordBoundary "LOCAL_COMPACT_SUPPORT_DONE"
 
 private theorem localized_integral_zero (c : Bool) (V : Field) (ψ : S4 → ℝ)
     (hψ : tsupport ψ ⊆ (stereoChart c).source) (hW : SmoothField (ψ • V)) :
@@ -205,7 +183,6 @@ private theorem localized_integral_zero (c : Bool) (V : Field) (ψ : S4 → ℝ)
         (weightedChart c W) ((weightedChart_smooth c W hW).of_le (by simp))
         (localized_weighted_compact c V ψ hψ)
 
-run_cmd recordBoundary "LOCAL_INTEGRALS_DONE"
 
 private theorem roundInner_add_left (p : S4) (u v w : TangentSpace (𝓡 4) p) :
     roundInner p (u + v) w = roundInner p u w + roundInner p v w := by
@@ -228,7 +205,6 @@ private theorem divergence_add (U V : Field) (hU : SmoothField U) (hV : SmoothFi
   rw [hAdd]
   simp only [add_apply, roundInner_add_left, Finset.sum_add_distrib]
 
-run_cmd recordBoundary "DIVERGENCE_ADDITIVITY_DONE"
 
 theorem round_integral_divergence_eq_zero :
 ∀ (V : (p : S4StereographicMetric.S4) → TangentSpace (𝓡 4) p),
@@ -264,8 +240,6 @@ theorem round_integral_divergence_eq_zero :
   rw [integral_add (divergence_integrable _ (hW true)) (divergence_integrable _ (hW false)),
     hZero true, hZero false, add_zero]
 
-run_cmd recordBoundary "GLOBAL_INTEGRAL_DONE"
 
 end KnotHolonomy.ProofExecution20261113.S4ClosedRoundDivergenceIntegral
 
-run_cmd recordBoundary "SOURCE_EOF"

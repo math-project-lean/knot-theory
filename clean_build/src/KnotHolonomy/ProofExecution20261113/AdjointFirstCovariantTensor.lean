@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.AdjointTensorEvaluation
-import KnotHolonomy.ProofExecution20261113.FirstCovariantTensor
-import KnotHolonomy.ProofExecution20261113.FiniteTensoriality
 
 noncomputable section
 open Set Function Bundle Manifold

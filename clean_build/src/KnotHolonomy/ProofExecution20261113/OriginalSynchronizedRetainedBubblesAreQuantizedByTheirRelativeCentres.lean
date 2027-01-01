@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalJointPhysicalBubbleChargesControlRelativeScales
-import KnotHolonomy.ProofExecution20261113.OriginalRetainedChargeDeterminesItsPhysicalAnnularDefect
 
 noncomputable section
 open Set Filter MeasureTheory Matrix KnotHolonomy.FullContracts20261013

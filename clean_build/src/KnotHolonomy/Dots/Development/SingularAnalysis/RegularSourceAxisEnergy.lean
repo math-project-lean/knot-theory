@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.RegularSourceAxisCutoff
 import KnotHolonomy.Dots.Development.SingularAnalysis.DiagonalPlaneEnergy
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeNormalPlaneIntegral
 
 /-! Exact true-speed normalization and vanishing normal cutoff energy on the
 actual regular source volume, without a cone factor being inserted twice. -/

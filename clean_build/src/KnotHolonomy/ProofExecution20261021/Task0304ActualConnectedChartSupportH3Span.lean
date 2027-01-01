@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualChartCompactPointDetection
-import KnotHolonomy.ProofExecution20261021.Task0304ActualPointSupportNeighborhoodH3
 import Mathlib.Topology.LocallyConstant.Basic
 import Batteries.Tactic.OpenPrivate
 

@@ -19,23 +19,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B378:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4576250138c3_B378_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B378" then
-    IO.FS.withFile "B378_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev EVolume : Measure E4 := volume
 private abbrev ScalarLp (p : ENNReal) := Lp ℝ p EVolume
@@ -92,7 +75,6 @@ private theorem jetReadout_norm (u : X) (j i : Fin 4) : ‖jetReadout X j i u‖
 
 end GraphReadout
 
-run_cmd recordBoundary "ACTUAL_HOLDER_MAPS_AND_ORIGINAL_GRAPH_PROJECTIONS_END"
 
 private theorem sum_norm_le_uniform {ι F : Type} [Fintype ι] [SeminormedAddCommGroup F]
     (f : ι → F) (B : ℝ) (hB : ∀ i, ‖f i‖ ≤ B) :
@@ -219,8 +201,6 @@ theorem original_finite_color_weak_coulomb_perturbation :
     filter_upwards [hAZero, hBZero] with x ha hb
     simp only [f, g, ha, hb, zero_mul, Finset.sum_const_zero, sub_self, Pi.zero_apply]
 
-run_cmd recordBoundary "EXACT_FINITE_COLOR_OPERATOR_NORM_AND_SUPPORTED_AE_READOUT_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakCoulombPerturbationNamespaced
 

@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.AdjointTensorChartGreen
 import KnotHolonomy.ProofExecution20261113.MetricVolumeChartRestriction
 import KnotHolonomy.ProofExecution20261113.AdjointFirstTensorSmooth
-import KnotHolonomy.ProofExecution20261113.AdjointConnectionLocalRegularity
 
 noncomputable section
 set_option autoImplicit false

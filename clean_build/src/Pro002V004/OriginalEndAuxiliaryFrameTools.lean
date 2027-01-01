@@ -5,15 +5,10 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Tactic
-import Pro002Resume.OriginalEndMapDerivative
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeEndMetricFrame
-import KnotHolonomy.ContractRevision20261020.PositiveWeights
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherWeightOperators
-import KnotHolonomy.ProofExecution20261113.OriginalASDLocallyFiniteNativeJetPatchesSumInTheSameClosedDomain
 import Mathlib.Topology.Algebra.InfiniteSum.Module
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndHigherGraphAndPhysicalDecay
 import Pro002V004.OriginalActualCutoffLocalSlot
 
 
@@ -74,7 +69,7 @@ theorem same_finite_isometric_columns_have_their_Borel_inverse
   exact hExpansion q
 
 set_option maxHeartbeats 2000000 in
-set_option diagnostics true in
+set_option diagnostics false in
 /-- Every tensor rank has the literal original CFC frame on the caller's
 same actual end chart, with both Borel directions. The unique literal end
 point identifies the chart chosen by the fixed all-rank reader with the

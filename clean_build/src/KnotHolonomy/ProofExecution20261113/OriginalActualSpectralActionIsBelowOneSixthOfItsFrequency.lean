@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalConcreteDiagonalOnTheBirthIntervalHasQuarterTurnLongitude
 import KnotHolonomy.ProofExecution20261021.SourceAlignedFloerReceivers
-import KnotHolonomy.ActionContinuity
 import Mathlib.Analysis.Real.Pi.Bounds
 
 noncomputable section

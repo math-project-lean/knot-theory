@@ -1,7 +1,5 @@
 import KnotHolonomy.Unknotting.DiagramEquivalence.CuspPhysicalGluing
 import KnotHolonomy.Unknotting.DiagramEquivalence.CuspEndpointLocalization
-import KnotHolonomy.Unknotting.DiagramEquivalence.EmbeddingStability
-import KnotHolonomy.Unknotting.DiagramEquivalence.PlanarLift
 
 /-!
 # Actual global original-to-localized cusp endpoint curves

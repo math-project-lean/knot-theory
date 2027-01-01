@@ -13,12 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.ConstantNativeDeckFramesReadTheAct
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B891:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B874"
 
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E4 := S4StereographicMetric.E4
@@ -79,7 +73,6 @@ private theorem read_su {a : Fin 4 → E4 → K} (x v : E4)
       hA, smul_neg, Finset.sum_neg_distrib]
   · simp only [readForm, Matrix.trace_sum, Matrix.trace_smul, hT, smul_zero, Finset.sum_const_zero]
 
-run_cmd recordBoundary "ACTUAL_AXIS_EMBEDDING_DISTINCT_PHASES_AND_MATRIX_SUM"
 
 theorem constant_native_deck_frames_read_the_actual_axis_connection :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -189,7 +182,6 @@ let read := fun (a : Fin 4 → E4 → K) (x v : E4) => ∑ i : Fin 4, v i • a 
     exact ((ha i).comp axisEmb_smooth.contDiffOn (fun _ hy => hy)).const_smul _
   exact ⟨hOpenAxis, hSmoothAxis, hAxis, fun x hx v => hAxis (base x) hx (base v)⟩
 
-run_cmd recordBoundary "ACTUAL_B874_CONNECTION_AXIS_RESTRICTION_AND_PULLBACK"
 end KnotHolonomy.ProofExecution20261113.ConstantNativeDeckFramesReadTheActualAxisConnection
 
 run_cmd do

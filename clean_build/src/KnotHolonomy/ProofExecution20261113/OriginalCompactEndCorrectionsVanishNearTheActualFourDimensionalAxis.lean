@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCompactEndCoresShareTheirActualSpatialSupport
-import KnotHolonomy.ProofExecution20261113.OriginalScalarMixedEndHasItsActualWeakTimeCells
 
 noncomputable section
 set_option autoImplicit false

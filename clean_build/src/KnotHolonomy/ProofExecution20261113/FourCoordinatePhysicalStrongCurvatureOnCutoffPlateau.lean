@@ -15,23 +15,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric KnotHolonomy.Full
 open MeasureTheory Set Filter
 open scoped _root_.Topology ContDiff ENNReal BigOperators Matrix Matrix.Norms.Elementwise BoundedContinuousFunction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B472:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3e00db2f9fbe_B472_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B472" then
-    IO.FS.withFile "B472_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem restrict_l6_limit {μ : Measure E4} (P : Set E4) (f g : ℕ → E4 → ℝ)
     (hEq : ∀ n, f n =ᵐ[μ.restrict P] g n)
@@ -114,7 +97,6 @@ private theorem tendsto_l6_weighted_product_difference (ν : Measure E4)
   dsimp [f, g]
   ring
 
-run_cmd recordBoundary "EXACT_RESTRICTED_L6_AND_BOUNDED_PRODUCT_ESTIMATES_READY"
 
 theorem original_same_ordered_physical_curvature_strong_l6_on_plateau :
   let μ : Measure E4 := volume;
@@ -204,8 +186,6 @@ theorem original_same_ordered_physical_curvature_strong_l6_on_plateau :
   simp only [F, f, g, q, δ, i, j, Pi.add_apply, Pi.neg_apply, Finset.sum_sub_distrib]
   ring
 
-run_cmd recordBoundary "ORIGINAL_ORDERED_CURVATURE_MEMLP_AND_STRONG_L6_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalStrongCurvatureOnCutoffPlateau

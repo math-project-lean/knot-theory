@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyFiniteGradientHasItsActualCompactSupport
-import KnotHolonomy.FullContracts20261013.CobordismPerturbationData
 
 /-! Compare the original smooth gradient and the original physical-L² gradient on the same core. -/
 

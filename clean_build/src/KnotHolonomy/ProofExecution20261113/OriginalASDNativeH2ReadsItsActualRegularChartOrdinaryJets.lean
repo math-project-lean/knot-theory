@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartRecoversItsActualFirstAndSecondJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension
-import KnotHolonomy.ProofExecution20261113.AdjointLocalCoreCompletion
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2ReadsItsActualR
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1236:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_46a119d80fe2_B1236_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open scoped Matrix InnerProductSpace
@@ -107,7 +94,6 @@ private theorem linearity_on_dense_values {A X Y : Type*}
       (hSmul r)
   exact ⟨⟨{ toFun := f, map_add' := ha, map_smul' := hs }, hf⟩, fun _ => rfl⟩
 
-run_cmd recordBoundary "DENSE_REAL_LINEAR_AND_MEASURE_DOMINATED_L2_MAPS"
 
 private theorem coefficient_multiplier {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup H] [NormedSpace ℝ H]
@@ -190,7 +176,6 @@ private theorem pairLp_read (f : Lp F 2 μ) (g : Lp H 2 μ) :
 
 end PairedLp
 
-run_cmd recordBoundary "BOUNDED_ACTUAL_MULTIPLIERS_AND_PAIRED_REPRESENTATIVES"
 
 section OrdinarySlots
 
@@ -239,7 +224,6 @@ private theorem assemble_ordinary_jets {Q : Set V4} (hQ : IsCompact Q)
 
 end OrdinarySlots
 
-run_cmd recordBoundary "SAME_21_L2_SLOTS_PACKED"
 
 private def nativeCoreName (leaf : String) : Lean.Name :=
   (Lean.Name.mkNum `_private.KnotHolonomy.ProofExecution20261113.AdjointCoreSubspace 0).append
@@ -443,7 +427,6 @@ theorem the_actual_native_H2_completion_has_the_same_bounded_regular_ordinary_je
       _ ≤ (ENNReal.ofReal lo)⁻¹ • muW.restrict Q := smul_le_smul_left _ hLower
       _ ≤ _ := smul_le_smul_left _ Measure.restrict_le_self
   have hAC : muHaar ≪ muW := Measure.absolutelyContinuous_of_le_smul hDom
-  run_tac liftM (recordBoundary "ACTUAL_LOWER_DENSITY_DOMINATES_SAME_RESTRICTED_HAAR")
   let coreIn (v : Core) : X :=
     ⟨coreJet v, by
       change coreJet v ∈ (X : Set Xjet)
@@ -493,7 +476,6 @@ theorem the_actual_native_H2_completion_has_the_same_bounded_regular_ordinary_je
     have h' := congrArg (fun t => AdjointTensorChartReadout.localReadout E J (p := rk j) g a bF t) h
     rw [map_smul] at h'
     exact h'
-  run_tac liftM (recordBoundary "ACTUAL_DENSE_CORE_AND_COVARIANT_READ_LINEAR_LAWS")
   let localRead (j : Fin 3) (x : X) : Lp (Wd (rk j)) 2 muW :=
     AdjointLocalCoreCompletion.sobolevLocalLp E J S.atlas g μ Aref Dref 0 2 hGeom.volume r bF a j
       (toSob x)
@@ -536,13 +518,11 @@ theorem the_actual_native_H2_completion_has_the_same_bounded_regular_ordinary_je
   let R0 : X →L[ℝ] L 0 := Rj 0
   let R1 : X →L[ℝ] L 1 := Rj 1
   let R2 : X →L[ℝ] L 2 := Rj 2
-  run_tac liftM (recordBoundary "SAME_THREE_NATIVE_COMPLETION_READS_ON_HAAR")
   obtain ⟨B, hB, hBQ⟩ := hBounds Q hQ hQU
   obtain ⟨R, hR0, hR1, hR2⟩ :=
     assemble_ordinary_jets hQ D0 H (fun i => (hD i).1.continuousOn.mono hQU)
       (fun i j => (hH i j).continuousOn.mono hQU) B hB.le
       (fun z hz => ⟨fun i => ((hBQ z hz).1 i).1, (hBQ z hz).2⟩) R0 R1 R2
-  run_tac liftM (recordBoundary "SAME_B1232_BOUNDED_OPERATORS_ON_THE_COMPLETED_SLOTS")
   let Mx := max 1 ‖R‖
   have hMx : 0 < Mx := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
   have hEst (x : X) : ‖R x‖ ≤ Mx * ‖x.val‖ :=
@@ -573,9 +553,6 @@ theorem the_actual_native_H2_completion_has_the_same_bounded_regular_ordinary_je
     change (R x).2.2 i j z = fderiv ℝ (fun y => fderiv ℝ f0 y (d j)) z (d i)
     rw [hHz, h0z, h1z, h2z]
     exact (hValues z (hQU hz)).2 i j
-  run_tac liftM (recordBoundary "ALL_21_ORIGINAL_REGULAR_JETS_ON_THE_SAME_DENSE_CORE")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2ReadsItsActualRegularChartOrdinaryJets

@@ -21,24 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameCutDiagonalHeatInItsPhysical
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B767:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1b5e0009398d_B767_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B767" then
-    IO.FS.withFile "B767_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem framesEqualOnPairs
     {C F H : Type*}
@@ -63,7 +45,6 @@ private theorem matrixInMappedBasis
   simp only [LinearMap.toMatrixAlgEquiv_apply, Basis.map_apply]
   rfl
 
-run_cmd recordBoundary "SURJECTIVE_COORDINATES_AND_PULLED_BACK_MATRIX"
 
 
 
@@ -175,14 +156,12 @@ let grade := fun p : S4StereographicMetric.S4 =>
     dsimp only [readMat]
     rw [hFrame]
     exact matrixInMappedBasis hBasis (J p) Q.toLinearMap
-  run_tac do liftM (recordBoundary "SAME_B725_FRAME_AND_PHYSICAL_BASIS")
   have hDiag := (hTrace n IP IM JP JM XiA Ga hGa Gp Gp Hp hGp hGp hHp hLeft).2.2 rfl
   have hUncut (Q : F₈ →L[ℂ] F₈) :
       LinearMap.trace ℂ Fa (Ga.toLinearMap.comp (L Q).toLinearMap) =
         Matrix.trace (grade p * readMat Q) := by
     rw [hReadMat Q]
     exact hDiag Q
-  run_tac do liftM (recordBoundary "SAME_ACTUAL_UNCUT_DIAGONAL_TRACE")
   intro j
   have hScaled :
       Ga.toLinearMap.comp (Uloc j).toLinearMap =
@@ -198,6 +177,5 @@ let grade := fun p : S4StereographicMetric.S4 =>
         RCLike.real_smul_eq_coe_smul (K := ℂ) χ _
   rw [hScaled, map_smul, smul_eq_mul, hUncut]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameCutDiagonalHeatInItsPhysicalFrame

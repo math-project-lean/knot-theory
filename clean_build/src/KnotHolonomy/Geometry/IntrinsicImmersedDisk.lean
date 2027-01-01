@@ -1,5 +1,4 @@
 import KnotHolonomy.Geometry.StandardDiskIntrinsicExtension
-import KnotHolonomy.Geometry.StandardDiskImmersion
 import KnotHolonomy.Geometry.ImmersedDiskFiniteness
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus

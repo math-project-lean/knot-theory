@@ -71,7 +71,7 @@ def ExpectedActualCoulombAtlasHasItsActualAffineOverlapJets : Prop :=
           (overlapRelativeSecondRow (h n i j) (a n i) (aR n i j) (J n i) (JR n i j) l k) 6 ν).toReal ≤ C
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 open KnotHolonomy.Analysis.SU2BoundaryPlane (SU2)

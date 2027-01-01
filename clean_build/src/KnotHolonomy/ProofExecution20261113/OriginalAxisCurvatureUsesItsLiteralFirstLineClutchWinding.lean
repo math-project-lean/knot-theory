@@ -17,17 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAxisCurvatureUsesItsLitera
 
 universe u
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B822:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a3a7f74eecf4_B822_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open ASDSectors
 
@@ -194,7 +183,6 @@ private theorem actual_phase_lift (z : ℝ → ℂ) (hz : Continuous z)
   · intro t
     rfl
 
-run_cmd recordBoundary "ACTUAL_BASED_LOOP_AND_WINDING"
 private theorem first_column_scale (E : NativeSU2Bundle.{u} S4)
     (p : S4) (v w : E.Fiber p) (c : ℂ) :
     E.determinant p ![c • v, w] = c * E.determinant p ![v, w] := by
@@ -259,7 +247,6 @@ private theorem same_projector_frames (E : NativeSU2Bundle.{u} S4) (p : S4)
   fin_cases i <;> fin_cases j <;>
     simp [h0,h1,hv01,hv10,hvUnit,hInv,inner_smul_right]
 
-run_cmd recordBoundary "SAME_FIRST_LINE_AND_LITERAL_DIAGONAL_TRANSITION"
 private def diskBasis (i : Fin 2) : Disk := EuclideanSpace.single i (1 : ℝ)
 
 private def pack : XY →L[ℝ] Disk :=
@@ -398,7 +385,6 @@ private theorem planar_curl_pack (β : Fin 2 → Disk → ℂ) (O : Set Disk)
   rw [e₀,e₁]
   simp [pack]
 
-run_cmd recordBoundary "ACTUAL_PLANAR_COEFFICIENT_AND_CURVE_DERIVATIVE"
 private theorem covariant_boundary_product (E : NativeSU2Bundle.{u} S4)
     (A : CovariantDerivative (𝓡 4) FiberModel E.Fiber)
     (hC : ∀ (f : S4 → ℂ) (s : (p : S4) → E.Fiber p),
@@ -466,7 +452,6 @@ private theorem covariant_boundary_product (E : NativeSU2Bundle.{u} S4)
   change (_ + _) + _ = (_ + _) + _
   abel
 
-run_cmd recordBoundary "ACTUAL_BOUNDARY_PRODUCT_WITH_SAME_CONNECTION"
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -625,7 +610,6 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
   intro ax raw det W₁ s β
   refine ⟨hFrames,?_⟩
   intro x₀ x₁ p z
-  run_tac do liftM (recordBoundary "LITERAL_B813_BOTH_DISK_FRAMES")
   obtain ⟨axInfinity,hInfinity,_,_,_,hReflect,_,_⟩ :=
     S4OriginalFixedAxisAreaInItsTwoOrientedDisks.the_original_fixed_axis_area_is_its_two_oriented_disk_measures
       axChart hChart hMeas
@@ -719,7 +703,6 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
     apply (eq_div_iff hNe).2
     linear_combination hscalar
   refine ⟨fun t => ⟨hEqPoint t,(hFrame t).2.1,(hFrame t).2.2,hLog t⟩,hz,hper,?_⟩
-  run_tac do liftM (recordBoundary "ACTUAL_EQUATOR_TRANSITION_AND_LOG_DERIVATIVE")
   obtain ⟨phase,k,loop,hPhase,hExp,hPeriod,hLoop,hWind⟩ :=
     actual_phase_lift z hz.continuous (fun t => (hFrame t).2.1) hper
   let O : Set XY := pack ⁻¹' U
@@ -784,6 +767,5 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
   rw [hArea.2]
   exact hStokes.2.2.2 k hPeriod
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAxisCurvatureUsesItsLiteralFirstLineClutchWinding

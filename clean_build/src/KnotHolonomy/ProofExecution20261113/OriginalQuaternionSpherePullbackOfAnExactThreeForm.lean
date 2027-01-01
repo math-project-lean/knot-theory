@@ -11,24 +11,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalQuaternionSpherePullbackOfAnExactThreeForm
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B817:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7818580e5f55_B817_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B817" then
-    IO.FS.withFile "B817_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev sphere := Metric.sphere (0 : X) 1
@@ -216,7 +198,6 @@ private theorem exterior_pull {O P : Set X} (hO : IsOpen O) (hP : IsOpen P)
   rw [hcancel, first_triple, middle_triple, last_triple]
   simp only [lin₃, smul_add, smul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
 
-run_cmd recordBoundary "COMPONENTWISE_EXTERIOR_DERIVATIVE_AND_HESSIAN_CANCELLATION"
 
 private theorem exterior_skew {P : Set X} (hP : IsOpen P) (T : TwoForm)
     (hs : ∀ i j, ∀ y ∈ P, T i j y = -T j i y) {y : X} (hy : y ∈ P) :
@@ -419,7 +400,6 @@ private theorem signed_pullback (B : Mat) (x y : Fin 4 → ℝ) (C : Coeff3)
   push_cast
   ring
 
-run_cmd recordBoundary "SIGNED_JACOBIAN_INCLUDING_SINGULAR_MATRICES"
 
 
 theorem the_original_quaternion_sphere_signed_pullback_of_an_exact_three_form :
@@ -491,6 +471,5 @@ let flux := fun (C : CForm) (x : E4) =>
     rw [hh]
     exact hOriginal
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalQuaternionSpherePullbackOfAnExactThreeForm

@@ -12,24 +12,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNeumannPositiveHalfHasSmoothNormalRecoveryCoefficients
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B995:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cc20349f5dc0_B995_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B995" then
-    IO.FS.withFile "B995_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev X := S4StereographicMetric.E4
@@ -99,7 +81,6 @@ private theorem quotient_split (S : Finset (Fin 4)) (f h u a denom : ℝ)
   rw [div_eq_mul_inv, sub_mul, add_mul, hSum]
   ring
 
-run_cmd recordBoundary "ORIGINAL_COORDINATE_BOUNDS_AND_EXACT_FINITE_QUOTIENT_SPLIT"
 
 set_option linter.unusedTactic false in
 theorem the_same_positive_half_normal_hessian_has_smooth_bounded_coefficients :
@@ -206,7 +187,6 @@ let E4 := S4StereographicMetric.E4;
     exact ((ha.mul hD).neg).mul hF
   have hH (i j : Fin 4) : ContDiffOn ℝ ∞ (cH O i j) QR :=
     ((ha.mul (hC i j)).neg).mul hF
-  run_tac liftM (recordBoundary "SAME_POSITIVE_DENOMINATOR_AND_SMOOTH_COEFFICIENTS")
   refine ⟨hNormal, hF, hN, fun i j => ⟨hG i j, hH i j⟩, ?_, ?_⟩
   · intro k
     obtain ⟨MF, hMF⟩ := derivative_bound hrR k hF
@@ -247,6 +227,5 @@ let E4 := S4StereographicMetric.E4;
         (fun _ j => g j x) (fun i j => H i j x))
     exact ⟨hSame, (memLp_congr_ae hSame).mp ((Lp.memLp (H n n)).mono_measure hPm)⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNeumannPositiveHalfHasSmoothNormalRecoveryCoefficients

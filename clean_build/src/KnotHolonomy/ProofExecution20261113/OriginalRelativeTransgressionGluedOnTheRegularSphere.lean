@@ -15,24 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalRelativeTransgressionGlued
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B906:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_79d99f2553b1_B906_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B906" then
-    IO.FS.withFile "B906_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev X := EuclideanSpace ℝ (Fin 4)
 private abbrev KMat := Matrix (Fin 2) (Fin 2) ℂ
@@ -191,7 +173,6 @@ private theorem comparePull (T : RelativeCalculus)
   exact ⟨fun y hy => (hEq i).1 hy |>.trans (gauge_one _ _ _).symm,
     fun y hy => (hEq i).2 hy |>.trans (gauge_one _ _ _).symm⟩
 
-run_cmd recordBoundary "EXACT_RELATIVE_AND_BOTH_CURVATURE_PULLBACKS"
 
 
 
@@ -289,7 +270,6 @@ private theorem actualRead {ι : Type u} (U : ι → Set S) (g : ι → ι → S
   have hh := h.2.2.2.2.2 ι U g A hOpen hSmooth hg hInv hLaw
   exact ⟨hh.1, hh.2.1, hh.2.2⟩
 
-run_cmd recordBoundary "ACTUAL_NATIVE_PHYSICAL_READBACK_AND_WEIGHT"
 
 private abbrev window {ι : Type u} (U : ι → Set S) (c : Bool) (i : ι) :=
   σ c ⁻¹' (U i ∩ regularSphere)
@@ -416,7 +396,6 @@ private theorem actualPhysicalChange (T : RelativeCalculus)
   exact comparePull T hD hV hQMap hq (readOnWindow hU hA hB c i)
     (fun l => ⟨fun y hy => hReadA y hy l, fun y hy => hReadB y hy l⟩) x hx
 
-run_cmd recordBoundary "ACTUAL_OVERLAP_STEREOGRAPHIC_AND_ARBITRARY_PHYSICAL_COMPARISONS"
 
 
 private abbrev normalized (C : OneForm) (x : X) : ℂ := (weight x)⁻¹ • wedgeDensity C x
@@ -448,7 +427,6 @@ private theorem smoothFromFalseChart {ι : Type u} {U : ι → Set S} {C : ι �
   exact (hComp.congr_of_eventuallyEq
     ((he i).eventuallyEq_of_mem (((hU i).inter actualGeometry.sphereOpen).mem_nhds hp'))).contMDiffWithinAt
 
-run_cmd recordBoundary "POSITIVE_ORIGINAL_DENSITY_SMOOTH_IN_FALSE_CHART"
 
 
 theorem the_original_relative_transgression_glues_on_the_regular_sphere :
@@ -688,7 +666,5 @@ let relative := fun (A B : OneForm) (x : E4) (v : Fin 3 → E4) =>
     exact congrArg (Tg c (q x)) (funext fun l => rfl)
 
 
-run_cmd recordBoundary "EXACT_REGULAR_SPHERE_GLUE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRelativeTransgressionGluedOnTheRegularSphere

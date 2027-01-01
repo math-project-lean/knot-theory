@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOneRescaledTransportSolvesTheActualSmoothTemporalEquation
-import KnotHolonomy.Dots.Development.GaugeGeometry.PointwiseCalculus
 import Mathlib.Analysis.Calculus.MeanValue
 
 noncomputable section

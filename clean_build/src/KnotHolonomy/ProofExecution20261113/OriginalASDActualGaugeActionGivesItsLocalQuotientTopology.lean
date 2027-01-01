@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDClosedAdjointJetsHaveTheirActualWeakWitness
-import KnotHolonomy.ProofExecution20261113.AdjointCoreSubspace
-import KnotHolonomy.ProofExecution20261113.AdjointZeroJetFaithfulness
 import Mathlib.Analysis.Normed.Operator.Banach
 
 noncomputable section

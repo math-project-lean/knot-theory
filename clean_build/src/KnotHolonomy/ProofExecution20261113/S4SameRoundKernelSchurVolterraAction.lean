@@ -18,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameRoundKernelSchurVolterraActi
 
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B673:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6a0aeb9eb312_B673_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B673" then
-    IO.FS.withFile "B673_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev band : Set ℝ := Ioc 0 1
 private abbrev timeMeasure (t : ℝ) : Measure ℝ := (volume : Measure ℝ).restrict (Ioo 0 t)
@@ -391,7 +379,6 @@ private theorem kernel_family (P : X → F →L[ℂ] F)
       apply integral_congr_ae
       exact ae_of_all _ (fun y => congrArg (fun D : F →L[ℂ] F => D (f y)) (hProject t ht x y).1)
 
-run_cmd recordBoundary "SHARP_SCHUR_AND_THE_SAME_TWO_PROJECTED_ENDPOINTS"
 
 
 private instance finite_timeMeasure (t : ℝ) : IsFiniteMeasure (timeMeasure t) := by
@@ -517,7 +504,6 @@ private theorem volterra_fubini_point
         (K (t-s) (x,z)).integral_comp_comm
           (kernel_integrable μ (R s) (band_slice hR (time_band_facts ht hs).2) z f)
 
-run_cmd recordBoundary "TIME_SPACE_PRODUCT_INTEGRABILITY_AND_LITERAL_FUBINI"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -629,7 +615,6 @@ private theorem volterra_family
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
     have hRN : 0 ≤ r * (q*N) := mul_nonneg hr0 (mul_nonneg hq0 hN)
     exact (ContinuousMap.norm_le _ hRN).2 (fun x => by rw [hGValue s hs x]; exact hColNorm s hs x)
-  run_tac do liftM (recordBoundary "ACTUAL_CONTINUOUS_TIME_INTEGRAND_FROM_ONLY_ROW_AND_RIGHT_BOUNDS")
   let toL : ContinuousMap X F →L[ℂ] L2 (F := F) μ := ContinuousMap.toLp 2 μ ℂ
   have hRep (s : ℝ) (hs : s ∈ I) : toL (G s) = A (t-s) (B s f) := by
     obtain ⟨gB,hReadB',hB⟩ := hReadB s (time_band_facts ht hs).2 f
@@ -670,7 +655,6 @@ private theorem volterra_family
 
 end General
 
-run_cmd recordBoundary "VOLTERRA_SAME_L2_ACTION_AND_BOCHNER_COMMUTATION"
 
 local instance : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace
 local instance : BorelSpace S4 := S4RoundVolume.borelSpace
@@ -762,7 +746,6 @@ theorem round_space_time_volterra_kernel_composition_is_the_same_l2_action_compo
   exact volterra_family S4RoundVolume.roundVolume K R A B C r q hr hq hK hR
     hReadA hReadB hReadC hRow hRBound hPair t ht f
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameRoundKernelSchurVolterraAction
 

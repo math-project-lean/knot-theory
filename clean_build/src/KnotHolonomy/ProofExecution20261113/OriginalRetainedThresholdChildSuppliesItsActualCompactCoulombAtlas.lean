@@ -1,12 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalRetainedPhysicalChildHasItsActualProtectedClassicalASD
-import KnotHolonomy.ProofExecution20261113.OriginalGoodCoverHasItsCommonPhysicalChartTail
-import KnotHolonomy.ProofExecution20261113.OriginalCountableObservedRescaleHasItsActualDeckSaturatedCoulombStages
 
 noncomputable section
 open Set Filter MeasureTheory Matrix
 open scoped _root_.Topology ENNReal ContDiff BigOperators InnerProductSpace Matrix Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 

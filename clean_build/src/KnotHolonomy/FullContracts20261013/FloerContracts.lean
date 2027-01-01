@@ -1,8 +1,5 @@
 import KnotHolonomy.FullContracts20261013.FloerObjects
 import KnotHolonomy.ProofContracts20261013.FloerReceivers
-import KnotHolonomy.ConditionalCore
-import KnotHolonomy.PhaseModel
-import KnotHolonomy.Dots.ParameterDomain
 import KnotHolonomy.Arithmetic.BirthGradeSelection
 
 /-!

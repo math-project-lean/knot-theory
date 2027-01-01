@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4OutwardNativeOrientation
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
 import KnotHolonomy.ProofExecution20261113.S4ProjectedCoordinateCovariantDerivative
 import KnotHolonomy.ProofExecution20261113.S4RoundWeightedDivergence
@@ -22,23 +21,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.S4RoundDivergenceOfProjectedCoefficients
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B257:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2b10282a8483_B257_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B257" then
-    IO.FS.withFile "B257_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Tangent (p : S4) := TangentSpace (𝓡 4) p
 private abbrev Field := (p : S4) → Tangent p
@@ -110,7 +92,6 @@ private theorem smooth_connection_sum (s : Finset (Fin 5)) (F : Fin 5 → Field)
       ((hF i).mdifferentiableAt (by simp)) (hSmooth.mdifferentiableAt (by simp)),
       ih, Finset.sum_insert hi]
 
-run_cmd recordBoundary "AMBIENT_COEFFICIENTS_AND_CONNECTION_LINEARITY_END"
 
 private theorem differentiated_reconstruction (V : Field)
     (hf : ∀ i : Fin 5, ContMDiff (𝓡 4) 𝓘(ℝ, ℝ) ∞ (coefficient V i))
@@ -149,7 +130,6 @@ private theorem differentiated_reconstruction (V : Field)
       simp only [hEval, Finset.sum_add_distrib, ← Finset.sum_smul, Finset.sum_neg_distrib,
         hRad, neg_zero, zero_smul, add_zero]
 
-run_cmd recordBoundary "NATIVE_RECONSTRUCTION_DIFFERENTIATED"
 
 theorem round_divergence_projected_coefficient_laws :
     ∀ (V : (p : S4) → TangentSpace (𝓡 4) p),
@@ -213,7 +193,5 @@ theorem round_divergence_projected_coefficient_laws :
       simp_rw [mul_assoc (4 : ℝ)]
       rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hRadial p, mul_zero, sub_zero]
 
-run_cmd recordBoundary "EXACT_ROUND_DIVERGENCE_TRACE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4RoundDivergenceOfProjectedCoefficients

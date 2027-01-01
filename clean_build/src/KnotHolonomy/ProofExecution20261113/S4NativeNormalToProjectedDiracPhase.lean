@@ -16,20 +16,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4NativeNormalToProjectedDiracPhase
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B643:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c1a696ed063d_B643_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B643" then
-    IO.FS.withFile "B643_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem ambient_metric (c : Bool) (q u v : E4) :
     inner ℝ (ambientDerivative c q u) (ambientDerivative c q v) =
@@ -160,7 +146,6 @@ private theorem some_physical_chart_covers (p : S4) (ρ : ℝ) (hρ : ρ < Real.
     exact ⟨RoundS4CyclicGeometry.chartInfinityOPH q,
       RoundS4CyclicGeometry.chartInfinity_leftInverse q hne⟩
 
-run_cmd recordBoundary "EVERY_ACTUAL_COVERING_STEREOGRAPHIC_BRANCH"
 
 private theorem coordinate_change_inherits_metric (c : Bool) {N : E4 → S4}
     {F : E4 → E4} {x : E4}
@@ -228,7 +213,6 @@ private theorem nonzero_chart_det (F : E4 → E4) (x : E4) {J : ℝ}
   rw [h, abs_zero, mul_zero] at hJac
   exact hJ.ne' hJac.symm
 
-run_cmd recordBoundary "CONFORMAL_PULLBACK_AND_LITERAL_RADIAL_JACOBIAN"
 
 private theorem smooth_inverse_on_image {B O : Set E4} {F : E4 → E4}
     (hB : IsOpen B) (hSmooth : ContDiffOn ℝ ∞ F B) (hImage : F '' B = O)
@@ -267,7 +251,6 @@ private theorem smooth_inverse_on_image {B O : Set E4} {F : E4 → E4}
     exact (hLD.comp x hFD).fderiv.symm.trans
       ((hLeftNear x hx).fderiv_eq.trans (fderiv_id (𝕜 := ℝ) (x := x)))
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_INVERSE_AND_INVERSE_DERIVATIVE"
 
 private theorem physical_covector_eikonal (φ ψ : E4 → ℝ) (F : E4 → E4)
     (x : E4) (a : ℝ) (hA : a ≠ 0) {g : E4}
@@ -302,7 +285,6 @@ private theorem physical_covector_eikonal (φ ψ : E4 → ℝ) (F : E4 → E4)
     exact hEnergy
   rw [hSum, pow_two, mul_assoc, ← mul_assoc a⁻¹ a, inv_mul_cancel₀ hA, one_mul, hNorm]
 
-run_cmd recordBoundary "EXACT_INVERSE_CONFORMAL_COVECTOR_CONTRACTION"
 
 set_option linter.unusedTactic false in
 theorem actual_round_normal_phase_transfers_to_the_physical_stereographic_symbol :
@@ -404,7 +386,6 @@ theorem actual_round_normal_phase_transfers_to_the_physical_stereographic_symbol
     intro x hx y hy hxy
     apply hNInj hx hy
     exact (hCoord x hx).symm.trans ((congrArg (sphereMap c) hxy).trans (hCoord y hy))
-  run_tac do liftM (recordBoundary "SAME_ACTUAL_NORMAL_MAP_AND_SAME_CAP")
   have hDF (x : E4) (hx : x ∈ B) : HasFDerivAt F (fderiv ℝ F x) x :=
     ((hFAt x hx).differentiableAt (by norm_num)).hasFDerivAt
   have hMetric (x : E4) (hx : x ∈ B) (v w : E4) :
@@ -457,7 +438,5 @@ theorem actual_round_normal_phase_transfers_to_the_physical_stereographic_symbol
     (pow_ne_zero 2 (conformalFactor_positive _).ne') (hDF x hx) hPsiD hGerm (hDet x hx)
     hGrad hEnergy
 
-run_cmd recordBoundary "ORIGINAL_SAME_PHASE_WHOLE_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeNormalToProjectedDiracPhase

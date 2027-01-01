@@ -24,20 +24,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeDeckContinuityWithExplicit
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B664:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f977d0f67445_B664_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B664" then
-    IO.FS.withFile "B664_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def publishedExplicitDeckParent : Lean.Name :=
   ["KnotHolonomy", "ProofExecution20261113", "S4SameNativeChiralFiniteDeckTotalInverse", "native_deck_given_base_right_inverse"].foldl Lean.Name.str (.num `_private.KnotHolonomy.ProofExecution20261113.S4SameNativeChiralFiniteDeckTotalInverse 0)
@@ -51,7 +37,6 @@ local elab "b609ExplicitDeck" : term => do
   unless dependencies.toList.all (fun ax =>
       ax == ``propext || ax == ``Classical.choice || ax == ``Quot.sound) do
     throwError "B664 unexpected axioms in the published B609 explicit inverse theorem"
-  liftM (recordBoundary "PUBLISHED_EXPLICIT_HR_PARENT_RESOLVED")
   pure (Lean.mkConst publishedExplicitDeckParent [.param `u])
 
 private theorem keepContinuityFields {forwardP inverseP rightInverseP forwardM inverseM rightInverseM : Prop}
@@ -106,10 +91,7 @@ theorem finite_native_deck_total_maps_are_continuous_with_the_explicit_base_inve
   unfold explicitDeckContinuityJudgment
   refine fun E θ d P M hd hP hM hR ν hν hPeriodP hPeriodM => ?_
   have continuity := (b609ExplicitDeck) E θ d P M hd hP hM hR ν hν hPeriodP hPeriodM
-  run_tac do liftM (recordBoundary "EXACT_ORIGINAL_PARENT_APPLIED_TO_THE_SAME_HR")
   exact keepContinuityFields continuity
 
-run_cmd recordBoundary "FOUR_ORIGINAL_TOTAL_SPACE_CONTINUITIES"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeDeckContinuityWithExplicitBaseInverse

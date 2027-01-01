@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4ActualJointGaussianParametrix
 import KnotHolonomy.ProofExecution20261113.S4PhysicalGaussianCutoffResidual
-import KnotHolonomy.ProofExecution20261113.NativePhysicalSquareOnJointNormalCoefficients
 import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -26,24 +25,10 @@ attribute [local instance]
 
 set_option debug.skipKernelTC false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B671:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ce8d4dff6952_B671_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B671" then
-    IO.FS.withFile "B671_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4ActualPhysicalGaussianCutoffPatch
 
 universe u
 
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E4Local := EuclideanSpace ℝ (Fin 4)
 private abbrev ZLocal := E4Local × E4Local
@@ -230,7 +215,6 @@ private theorem liftedDirac_slice
 
 end ParametricOperator
 
-run_cmd recordBoundary "COMPLEX_OPERATOR_AND_EXACT_FIRST_VARIABLE_READOUT"
 
 private def kernelGauss (φ : ZLocal → ℝ) (t : ℝ) (w : ZLocal) : ℝ :=
   ((4 * Real.pi * t)^2)⁻¹ * Real.exp (-(φ w) / t)
@@ -418,7 +402,6 @@ private theorem cutoff_heat_bounds {φ χ : ZLocal → ℝ} {U : ℕ → ZLocal 
 
 end PatchCalculus
 
-run_cmd recordBoundary "JOINT_POSITIVE_TIME_SMOOTHNESS_AND_COMPACT_LEADING_BOUND"
 
 section CutoffAssembly
 
@@ -599,7 +582,6 @@ private theorem assemble_cutoff_patch
 
 end CutoffAssembly
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_PATCH_RESIDUAL_ASSEMBLY"
 
 private theorem cutoff_from_original_B660 (n : ℕ) :
     let F := EuclideanSpace ℂ (Fin (n+n))
@@ -643,12 +625,10 @@ private theorem cutoff_from_original_B660 (n : ℕ) :
     χ hχ hSupp hUnit hConst Uc Lc hKS k hHeat Pr Y hKDiag hKProj
   have hU : ∀ j, ContDiffOn ℝ ∞ (Uc j) V := fun j => (hKS j).1
   have hL : ∀ j, ContDiffOn ℝ ∞ (Lc j) V := fun j => (hKS j).2
-  run_tac do liftM (recordBoundary "CUTOFF_BEFORE_ACTUAL_B660")
   have hCut :=
     S4PhysicalGaussianCutoffResidual.actual_projected_gaussian_cutoff_has_exact_residual_and_exponential_annular_error
       n O hO Ac Bc G H hAc hBc hG hH c V K Bnd hV hVO hK hKV hBnd hφ ε hε hεφ
       χ hχ hSupp hUnit hConst Uc Lc hU hL k hHeat
-  run_tac do liftM (recordBoundary "CUTOFF_AFTER_ACTUAL_B660")
   refine assemble_cutoff_patch hV hVO hK hKV hχ hSupp hφ hAc hBc hG hH
     hU hKDiag hKProj ?_ ?_
   · simpa only [φ, cutKernel, cutDerivative, rawKernel, poly, cutoffError, kernelGauss,
@@ -658,7 +638,6 @@ private theorem cutoff_from_original_B660 (n : ℕ) :
   · simpa only [φ, cutoffError, rawKernel, poly, kernelGauss, literalDirac, literalAction,
       literalSymbol, direction, S4StereographicMetric.basis, sum_apply, smul_apply] using hCut.2.2.2
 
-run_cmd recordBoundary "ISOLATED_ACTUAL_B660_CUTOFF_KERNEL_COMPLETE"
 
 private abbrev PatchS4 := S4StereographicMetric.S4
 private abbrev PatchF (n : ℕ) := EuclideanSpace ℂ (Fin (n+n))
@@ -886,12 +865,10 @@ private theorem extend_radial_witness
     (oldRadialWitness n O p normalValue physicalRead aVol δ γP γM Xi G H P y₀ Xiₗ Xiᵢ Dp φ gauss → newRadialWitness n O p normalValue physicalRead aVol δ γP γM Xi Ac G H P y₀ Xiₗ Xiᵢ Dp φ gauss) := by
   intro p φ gauss Xiₗ Xiᵢ Dp hOriginal
   unfold newRadialWitness
-  run_tac do liftM (recordBoundary "WITNESS_BEFORE_OLD_FIELD_PROJECTIONS")
   unfold oldRadialWitness at hOriginal
   obtain ⟨r,R,N,hr,hrπ,hR,hN,hOriginal⟩ := hOriginal
   refine ⟨r,R,N,hr,hrπ,hR,hN,?_⟩
   intro Ba Y Ω F S V
-  run_tac do liftM (recordBoundary "WITNESS_NORMAL_MAP_REPACKED")
   obtain ⟨hV,hFSmooth,hVCaps,hGeom,hDiagNormal,hOriginal⟩ := hOriginal
   refine ⟨hV,hFSmooth,hVCaps,hGeom,hDiagNormal,?_⟩
   obtain ⟨Linv,Γ,Pnorm,Rpar,U,hLinv,hIL,hIR,hΓ,hΓskew,hΓval,hPnorm,hRpar,hRparUnit,
@@ -899,20 +876,15 @@ private theorem extend_radial_witness
   refine ⟨Linv,Γ,Pnorm,Rpar,U,hLinv,hIL,hIR,hΓ,hΓskew,hΓval,hPnorm,hRpar,hRparUnit,
     hRpar0,hU,hU0,hUSucc,?_⟩
   intro T
-  run_tac do liftM (recordBoundary "WITNESS_ALL_RADIAL_COEFFICIENTS_REPACKED")
   obtain ⟨hT0,hTRec,hOriginal⟩ := hOriginal
   refine ⟨hT0,hTRec,?_⟩
   intro kernel
-  run_tac do liftM (recordBoundary "WITNESS_RADIAL_TRANSPORT_READBACK_REPACKED")
   obtain ⟨hKS,hKDiag,hKProj,hSquare,hHeat⟩ := hOriginal
   refine ⟨hKS,hKDiag,hKProj,hSquare,hHeat,?_⟩
-  run_tac do liftM (recordBoundary "SAME_NATIVE_B657_RADIAL_WITNESSES_AND_READBACKS")
-  run_tac do liftM (recordBoundary "WITNESS_BEFORE_CHART_IMAGE")
   have hVO : V ⊆ O ×ˢ O := by
     intro w hw
     obtain ⟨z,hz,rfl⟩ := hw
     exact ⟨(hGeom z hz).1,(hGeom z hz).2.1⟩
-  run_tac do liftM (recordBoundary "WITNESS_BEFORE_PHASE_TRANSFER")
   have hφ : ContDiffOn ℝ ∞ φ V := by
     have hNsq : ContDiff ℝ ∞ (fun z : ZLocal => ‖z.1‖ ^ 2 / (4:ℝ)) :=
       ((contDiff_norm_sq ℝ).comp contDiff_fst).div_const 4
@@ -923,17 +895,14 @@ private theorem extend_radial_witness
     calc
       φ w = φ (S (Linv w)) := (congrArg φ hS').symm
       _ = ‖(Linv w).1‖ ^ 2 / 4 := (hGeom (Linv w) hz).2.2.2
-  run_tac do liftM (recordBoundary "WITNESS_AFTER_PHASE_TRANSFER")
   refine ⟨hO,hVO,hφ,?_⟩
   intro K Bnd hK hKV hBnd ε hε hεφ χ hχ hSupp hUnit hConst M C₀ Ssym k series raw Kχ dotχ error
   let Uc : ℕ → ZLocal → M := fun j => kernel (U j)
   let Lc : ℕ → ZLocal → M := fun j => kernel (Pnorm (U j))
-  run_tac do liftM (recordBoundary "WITNESS_BEFORE_TYPED_CUTOFF_READBACKS")
   have hSmooth : ∀ j, ContDiffOn ℝ ∞ (Uc j) V ∧ ContDiffOn ℝ ∞ (Lc j) V := hKS
   have hDiag : ∀ y ∈ Y, Uc 0 (y,y) = P (p y) := hKDiag
   have hProj : ∀ j (w : ZLocal), w ∈ V → ∀ v : PatchF n,
       P (p w.1) (Uc j w v) = Uc j w v ∧ Uc j w (P (p w.2) v) = Uc j w v := hKProj
-  run_tac do liftM (recordBoundary "WITNESS_BEFORE_CUTOFF_PREMISES")
   have hUncut : ∀ (t : ℝ), 0 < t → ∀ w ∈ V, ∀ v : PatchF n,
       let series := fun (s : ℝ) (w' : ZLocal) => ∑ j ∈ Finset.range (k+1), (s^j) • Uc j w' v
       let dt := (kernelGauss φ t w) • (((-2)/t + φ w/t^2) • series t w +
@@ -943,14 +912,11 @@ private theorem extend_radial_witness
       HasDerivAt (fun s => heat s w) dt t ∧
         dt + literalDirac Ac Bc G H (literalDirac Ac Bc G H slice) w.1 =
           (kernelGauss φ t w * t^k) • Lc k w v := hHeat k
-  run_tac do liftM (recordBoundary "WITNESS_EXACT_UNCUT_PREMISE_TYPED")
   change patchConclusion Ac Bc G H φ χ k Uc Lc (fun y => P (p y)) Y K ε
-  run_tac do liftM (recordBoundary "WITNESS_AFTER_CUTOFF_TARGET")
   exact cutoff_from_original_B660 n O hO Ac Bc G H hAc hBc hG hH c V K Bnd
     hV hVO hK hKV hBnd hφ ε hε hεφ χ hχ hSupp hUnit hConst Uc Lc
     hSmooth k hUncut (fun y => P (p y)) Y hDiag hProj
 
-run_cmd recordBoundary "ISOLATED_EXACT_RADIAL_WITNESS_KERNEL_COMPLETE"
 
 set_option linter.unusedVariables false in
 private def nativeOriginalBoundary : Prop :=
@@ -1204,15 +1170,12 @@ private def nativeExtendedBoundary : Prop :=
       ∀ y₀ ∈ O,
         newRadialWitness n O p normalValue physicalRead aVol δ γP γM Xi Ac G H P y₀ Xiₗ Xiᵢ Dp φ gauss
 
-run_cmd recordBoundary "NATIVE_BEFORE_POLYMORPHIC_B657_TYPE_CHECK"
 
 set_option maxHeartbeats 4200000 in
 private theorem exactOriginalParametrix : nativeOriginalBoundary.{u} :=
   @S4ActualJointGaussianParametrix.actual_round_joint_gaussian_parametrix_has_the_exact_finite_projected_residual.{u}
 
-run_cmd recordBoundary "NATIVE_AFTER_POLYMORPHIC_B657_TYPE_CHECK"
 
-run_cmd recordBoundary "SEPARATELY_CHECKED_NATIVE_B657_PARENT_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -1233,23 +1196,19 @@ private theorem nativeCutoffProof : nativeExtendedBoundary.{u} := by
     cp cm coordP coordM DP DM γP γM invP invM
     Ac Bc hAc hBc hAcValue hBcValue G H hG hH hHG hGH hGValue hHValue
     act Dloc Dp F₈ M₈ idx Xi XiL XiI Z normRead normalValue physicalRead J aVol δ φ gauss y₀ hy₀
-  run_tac do liftM (recordBoundary "NATIVE_BUNDLE_AND_LOCAL_CHART_PREFIX_READY")
   have hO : IsOpen O :=
     ((Bundle.Trivialization.open_baseSet (S4LocalTwistedCharts.plusChart a)).inter
       (Bundle.Trivialization.open_baseSet (S4LocalTwistedCharts.fundamentalChart E b))).inter
         ((Bundle.Trivialization.open_baseSet (S4LocalTwistedCharts.minusChart a)).inter
           (Bundle.Trivialization.open_baseSet (S4LocalTwistedCharts.fundamentalChart E b)))
       |>.preimage (S4StereographicMetric.sphereMap_smooth c ∞).continuous
-  run_tac do liftM (recordBoundary "NATIVE_ACTUAL_CHART_OPEN_READY")
   have hOriginal :=
     exactOriginalParametrix E A hA hC hMetric n IP IM JP JM XiAmb P
       hJP hJM hP hIPSm hIMSm hJPSm hJMSm
       a b c Ac Bc hAc hBc hAcValue hBcValue G H hG hH hHG hGH hGValue hHValue y₀ hy₀
-  run_tac do liftM (recordBoundary "NATIVE_PRETYPED_B657_APPLICATION_READY")
   exact extend_radial_witness n O c normalValue physicalRead aVol δ γP γM Xi Ac Bc G H P y₀
     hO hAc hBc hG hH hOriginal
 
-run_cmd recordBoundary "NATIVE_NORMALIZED_PROOF_KERNEL_COMPLETE"
 
 theorem actual_native_radial_heat_family_produces_the_same_cutoff_patch_and_residual :
     let S4 := S4StereographicMetric.S4
@@ -1485,8 +1444,6 @@ theorem actual_native_radial_heat_family_produces_the_same_cutoff_patch_and_resi
                    ‖Kχ t w v - gauss t w • C₀ 0 w v‖ ≤ C * t * gauss t w * ‖v‖ ∧
                    ‖Rχ t w v‖ ≤ C * (gauss t w * t ^ k + (t ^ 3)⁻¹ * Real.exp (-ε / t)) * ‖v‖ := @nativeCutoffProof.{u}
 
-run_cmd recordBoundary "PUBLIC_LITERAL_WRAPPER_KERNEL_COMPLETE"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualPhysicalGaussianCutoffPatch

@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeAngularHardy
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeHessianRows
-import KnotHolonomy.Dots.Development.SingularAnalysis.SpatialClifford
 
 /-!
 # Actual native polar Clifford rows and the moving-frame rotation

@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSquareProjectedCurvature
 import KnotHolonomy.ProofExecution20261113.S4SameNormalProjectedConnectionTrace
 import KnotHolonomy.ProofExecution20261113.S4ActualCovariantHessianTensor
-import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivativeRegularity
-import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
 
 noncomputable section
 open Set Function Filter Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.FullContracts20261013.ASDSectors KnotHolonomy.ProofExecution20261113 KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle KnotHolonomy.ProofExecution20261113.S4TwistedClifford KnotHolonomy.ProofExecution20261113.S4StereographicMetric
@@ -34,10 +32,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4OriginalDiracSquareHasItsNormalC
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  IO.eprintln s!"B705:{stage}:NOT_PASS {← IO.monoMsNow}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev NativeField := S4NativeProjectedConnection.NativeVectorField
@@ -138,7 +132,6 @@ private theorem normal_hessian
         Finset.sum_congr rfl (fun i _ => (hDiagonal i).symm)
       _ = _ := hGeom.2.2.2.2.2 x hx (Fiber p) T
 
-run_cmd recordBoundary "SAME_NORMAL_COORDINATE_EVALUATION_AND_TRACE"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -228,7 +221,6 @@ let F := fun i j : Fin 5 =>
   exact S4TwistedDiracSquareProjectedCurvature.twistedDiracSquarePlus_projected_gauge_curvature
     E A hA hC σ hσ a p hp
 
-run_cmd recordBoundary "PLUS_ACTUAL_DIRAC_SQUARE_NORMAL_TRACE"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -318,6 +310,5 @@ let F := fun i j : Fin 5 =>
   exact S4TwistedDiracSquareProjectedCurvature.twistedDiracSquareMinus_projected_gauge_curvature
     E A hA hC σ hσ a p hp
 
-run_cmd recordBoundary "MINUS_ACTUAL_DIRAC_SQUARE_NORMAL_TRACE"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalDiracSquareHasItsNormalCovariantTrace

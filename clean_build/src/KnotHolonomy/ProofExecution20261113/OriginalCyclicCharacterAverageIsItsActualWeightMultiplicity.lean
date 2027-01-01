@@ -18,17 +18,6 @@ universe u
 
 open Multiplicative
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B829:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d12aafa91b5a_B829_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem weight_pow_order {n : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ n) (a : ℕ) :
     (ζ ^ a) ^ n = 1 := by
@@ -85,7 +74,6 @@ private theorem weight_character_inv {n : ℕ} [NeZero n] {ζ : ℂ} (hζ : IsPr
     _ = χ g⁻¹ * (χ g * (χ g)⁻¹) := by rw [mul_inv_cancel₀ hnz, mul_one]
     _ = _ := by rw [← mul_assoc, ← map_mul, inv_mul_cancel, map_one, one_mul]
 
-run_cmd recordBoundary "SCALAR_CHARACTER_AND_INVERSE_ON_ORIGINAL_ZMOD"
 
 private theorem residue_geometric_sum {n : ℕ} [NeZero n] (z : ℂ) :
     (∑ r : ZMod n, z ^ r.val) = ∑ k ∈ Finset.range n, z ^ k := by
@@ -133,7 +121,6 @@ private theorem original_weight_orthogonality {n : ℕ} [NeZero n] {ζ : ℂ}
       exact (mul_eq_zero.mp h).resolve_right (sub_ne_zero.mpr hzne)
     rw [residue_geometric_sum, hsum, mul_zero]
 
-run_cmd recordBoundary "FINITE_GEOMETRIC_ORTHOGONALITY_IN_LITERAL_RESIDUES"
 
 section WeightSpace
 
@@ -218,7 +205,6 @@ private def weightEval (rep : Representation ℂ (Multiplicative (ZMod n)) V)
     change (1 : ℂ) • (v : V) = (v : V)
     exact one_smul ℂ _
 
-run_cmd recordBoundary "EVALUATION_IDENTIFIES_ACTUAL_GENERATOR_KERNEL"
 
 private theorem original_weight_trace [FiniteDimensional ℂ V]
     (rep : Representation ℂ (Multiplicative (ZMod n)) V)
@@ -242,10 +228,8 @@ private theorem original_weight_trace [FiniteDimensional ℂ V]
 
 end WeightSpace
 
-run_cmd recordBoundary "FIXED_CHARACTER_THEOREM_FOR_THE_SAME_ACTION"
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 theorem the_original_cyclic_character_average_is_its_actual_weight_multiplicity :
 ∀ (n : ℕ) (hn : 0 < n) (ζ : ℂ), IsPrimitiveRoot ζ n →
@@ -267,7 +251,5 @@ theorem the_original_cyclic_character_average_is_its_actual_weight_multiplicity 
   exact original_weight_trace rep hζ q
 
 
-run_cmd recordBoundary "ORIGINAL_TRACE_DIMENSION_AND_ORTHOGONALITY_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalCyclicCharacterAverageIsItsActualWeightMultiplicity

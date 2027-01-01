@@ -17,20 +17,6 @@ set_option maxHeartbeats 1400000
 
 open scoped _root_.Topology
 
-private def b578Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B578:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_46067f6b8219_B578_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B578" then
-    IO.FS.withFile "B578_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b578Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.S4SameChiralL2SignedActionAndDiracCore
 
@@ -99,8 +85,6 @@ let μ := S4RoundVolume.roundVolume;
         change Bundle.TotalSpace.mk' F (R (R^[n] p)) (d (R^[n] p) (t.1 (R^[n] p))) =
           Bundle.TotalSpace.mk' F (R (R^[n] p)) (w.1 (R (R^[n] p)))
         rw [hVal (R^[n] p)]
-  run_tac do
-    liftM (b578Boundary "ACTUAL_NATIVE_ITERATES")
   have hSign (x : H) : f^[ν] x = -x := by
     refine Quotient.inductionOn x ?_
     intro s
@@ -117,7 +101,6 @@ let μ := S4RoundVolume.roundVolume;
     exact ht.trans (hq.trans hw)
   exact ⟨hIterate, hSign, iterate_twice_of_neg f ν hSign⟩
 
-run_cmd b578Boundary "DECLARATION_1"
 
 theorem same_chiral_unitaries_supply_actual_block_grading_and_core.{u} :
 ∀ (SP SM : Type u)
@@ -174,8 +157,6 @@ theorem same_chiral_unitaries_supply_actual_block_grading_and_core.{u} :
     rfl
   have hOrder := iterate_twice_of_neg f ν hSign
   refine ⟨U, hU, hComm, hSign, hOrder, ?_⟩
-  run_tac do
-    liftM (b578Boundary "ACTUAL_WITHLP_BLOCK_AND_GRADING")
   intro coreP coreM D core hClosure hCoreP hCoreM
   have hCore (x y : H) (h : (x,y) ∈ core) : (U x,U y) ∈ core := by
     change ((WithLp.ofLp x).1, (WithLp.ofLp y).2) ∈ coreP ∧
@@ -217,8 +198,6 @@ theorem same_chiral_unitaries_supply_actual_block_grading_and_core.{u} :
     rw [← Function.iterate_succ_apply, hn, hCycle] at hh
     exact hh
 
-run_cmd b578Boundary "DECLARATION_2"
 
-run_cmd b578Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameChiralL2SignedActionAndDiracCore

@@ -2,8 +2,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndHessianCylinderParametrix
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeCompactModelDefect
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalAtlasFredholmAssembly
-import KnotHolonomy.ProofExecution20261113.OriginalFullAxisOverlapRellich
-import KnotHolonomy.ProofExecution20261113.OriginalASDCutoffCommutatorRealization
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
@@ -11,7 +9,7 @@ import Mathlib.MeasureTheory.Measure.Comap
 
 noncomputable section
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1800000
 set_option debug.skipKernelTC false
 
@@ -389,16 +387,6 @@ end
 open Set Function Filter MeasureTheory ContinuousLinearMap Manifold
 open scoped Topology NNReal ENNReal BigOperators ContDiff Manifold InnerProductSpace
 
-def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  IO.FS.withFile "AGY29_BOUNDARIES.log" .append fun out => do
-    out.putStrLn s!"AGY29:{stage}:NOT_PASS {stamp}"
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn s!"AGY29:{stage}:NOT_PASS {stamp}"
-  out.flush
-
-run_cmd recordBoundary "MEASURE_BEGIN"
 
 theorem original_chart_pullback_volume_and_frames_supply_the_literal_cutoff_read_and_return :
     original_chart_pullback_volume_and_frames_supply_the_literal_cutoff_read_and_returnExpected.{u,v,w,z} := by
@@ -416,20 +404,16 @@ theorem original_chart_pullback_volume_and_frames_supply_the_literal_cutoff_read
   · exact OriginalASDPhysicalAtlasFredholmAssembly.actual_body_or_end_coordinate_cutoffs_are_bounded_and_compose_to_their_square
       M N μ ν F G e he hp χ hχ hbχ hsupp B C b c hb hc hB hC hBC
 
-run_cmd recordBoundary "GRAPH_BEGIN"
 
 theorem original_literal_chart_graph_values_supply_both_compact_commutator_equations :
     original_literal_chart_graph_values_supply_both_compact_commutator_equationsExpected.{u,v,w,z,s} := by
   intro H J Hc Jc _ _ _ _ _ _ _ _ X Xc core corec hd hdc
     read ret rd td rc tc square squarec hr ht hcore hcorec
-  run_tac liftM (recordBoundary "GRAPH_INPUTS")
   obtain ⟨LG,RG,hLG,hRG,hval,hvalc,hcomp⟩ :=
     OriginalASDPhysicalAtlasFredholmAssembly.actual_cutoff_chain_rule_lifts_coordinate_maps_on_closed_weak_graphs
       H J Hc Jc X Xc core corec hd hdc read ret rd td rc tc square squarec hr ht hcore hcorec
-  run_tac liftM (recordBoundary "GRAPH_PARENT")
   refine ⟨LG,RG,hLG,hRG,hval,hvalc,hcomp,?_⟩
   intro Z _ _ Jg Jh Dg Dh hJg hJh hrc htc Q Qc
-  run_tac liftM (recordBoundary "GRAPH_COMPACT")
   refine ⟨?_,?_,hJg.clm_comp Dg,hJh.clm_comp Dh⟩
   · ext u
     have h := congrArg Prod.snd (hLG u)
@@ -442,7 +426,6 @@ theorem original_literal_chart_graph_values_supply_both_compact_commutator_equat
     rw [h, htc]
 
 
-run_cmd recordBoundary "TRANSPORT_BEGIN"
 
 private theorem transport_two_defects
     {X : Type*} {Y : Type*} {Xe : Type*} {Ye : Type*}
@@ -463,11 +446,9 @@ private theorem transport_two_defects
     EYe = ov.toContinuousLinearMap.comp (EY.comp ov.symm.toContinuousLinearMap) ∧
     IsCompactOperator (EXe : Xe → Xe) ∧ IsCompactOperator (EYe : Ye → Ye) := by
   intro Pe Ae Be EX EY EXe EYe
-  run_tac liftM (recordBoundary "TRANSPORT_INPUTS")
   have hxe : EXe = iv.toContinuousLinearMap.comp (EX.comp iv.symm.toContinuousLinearMap) := by
     ext x
     simp [EXe,Ae,Pe,EX]
-  run_tac liftM (recordBoundary "TRANSPORT_LEFT")
   have hye : EYe = ov.toContinuousLinearMap.comp (EY.comp ov.symm.toContinuousLinearMap) := by
     ext y
     simp [EYe,Be,Pe,EY]
@@ -477,7 +458,6 @@ private theorem transport_two_defects
   · rw [hye]
     exact (hY.comp_clm ov.symm.toContinuousLinearMap).clm_comp ov.toContinuousLinearMap
 
-run_cmd recordBoundary "BODY_BEGIN"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1800000 in
@@ -486,20 +466,17 @@ theorem original_native_body_slot_uses_the_actual_riesz_parametrices_in_its_phys
   unfold original_native_body_slot_uses_the_actual_riesz_parametrices_in_its_physical_carriersExpected
   intro E I C M G4 d w box closedBox haarBox Hodge b raw a a0
   intro T ν readBox toT H W1 W2 fc mult jet1 jet2 κ
-  run_tac liftM (recordBoundary "BODY_INPUTS")
   have base := OriginalASDBodyChartParametrix.original_body_chart_real_riesz_parametrices_with_exact_compact_defects
   specialize base κ
   let δ := Classical.choose base
   have hδ : 0 < δ := (Classical.choose_spec base).1
   have hstage := (Classical.choose_spec base).2
-  run_tac liftM (recordBoundary "BODY_PARENT_DELTA")
   refine ⟨δ,hδ,?_⟩
   intro U K g Γ Aref φ hU hK hKU hUbox hg hΓ hAref hφ hdata Aphys cov lower
   obtain ⟨θ,hθ,hθc,hθs,hθ01,hθ1,Aper,Bper,hAper,hBper,hper,hmatch,hsmall,hmeasure,hread,
     S1,S2,hS1,hS2,hmem1,hmem2,J,I21,P,Pstar,hJ,hJval,hI21,hPval,hPsval,hgreen,hcore,
     hest,hmax,hreg,hfin,GS,GT,RL,RR,hGS,hGT,hRL,hRR,hEX,hEY,hKX,hKY⟩ :=
       hstage U K g Γ Aref φ hU hK hKU hUbox hg hΓ hAref hφ hdata
-  run_tac liftM (recordBoundary "BODY_PARENT_WITNESSES")
   refine ⟨θ,hθ,hθc,hθs,hθ01,hθ1,Aper,Bper,hAper,hBper,hper,hmatch,hsmall,hmeasure,hread,
     S1,S2,hS1,hS2,hmem1,hmem2,J,I21,P,Pstar,hJ,hJval,hI21,hPval,hPsval,hgreen,hcore,
     hest,hmax,hreg,hfin,GS,GT,RL,RR,hGS,hGT,hRL,hRR,hEX,hEY,hKX,hKY,?_⟩
@@ -507,7 +484,6 @@ theorem original_native_body_slot_uses_the_actual_riesz_parametrices_in_its_phys
   exact transport_two_defects P RL RR iv ov hKX hKY
 
 
-run_cmd recordBoundary "INVERSE_TRANSPORT_BEGIN"
 private theorem transport_two_sided_inverse
     {X : Type*} {Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -571,7 +547,6 @@ private theorem extend_inverse_bundle
   obtain ⟨X,hX,P,R,hP,hRP,hPR,he,hKX,hKY,_⟩ := h
   exact ⟨X,hX,P,R,hP,hRP,hPR,he,hKX,hKY,transport_two_sided_inverse P R hRP hPR⟩
 
-run_cmd recordBoundary "ENDS_BEGIN"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 200000 in
@@ -579,33 +554,21 @@ theorem original_native_two_end_slots_use_the_actual_shifted_rc_cylinder_inverse
     original_native_two_end_slots_use_the_actual_shifted_rc_cylinder_inversesExpected.{u,v} := by
   intro m hm n hnu hlarge z₀ lambda hlo
   dsimp only
-  run_tac liftM (recordBoundary "ENDS_INPUTS")
   have base := OriginalASDEndHessianCylinderParametrix.original_rc_shifted_cylinder_inverses_supply_both_end_slots
-  run_tac liftM (recordBoundary "ENDS_CONSTANT")
   specialize base m
-  run_tac liftM (recordBoundary "ENDS_ARG_m")
   specialize base hm
-  run_tac liftM (recordBoundary "ENDS_ARG_hm")
   specialize base n
-  run_tac liftM (recordBoundary "ENDS_ARG_n")
   specialize base hnu
-  run_tac liftM (recordBoundary "ENDS_ARG_hnu")
   specialize base hlarge
-  run_tac liftM (recordBoundary "ENDS_ARG_hlarge")
   specialize base z₀
-  run_tac liftM (recordBoundary "ENDS_ARG_z₀")
   specialize base lambda
-  run_tac liftM (recordBoundary "ENDS_ARG_lambda")
   specialize base hlo
-  run_tac liftM (recordBoundary "ENDS_ARG_hlo")
   let eta := Classical.choose base
   have heta : 0 < eta := (Classical.choose_spec base).1
   have hs := (Classical.choose_spec base).2
-  run_tac liftM (recordBoundary "ENDS_CHOOSE_ETA")
   refine ⟨eta,heta,?_⟩
   intro delta hd hsmall sig hsig s
   have hh := hs delta hd hsmall sig hsig s
-  run_tac liftM (recordBoundary "ENDS_SPECIALIZED")
   refine ⟨hh.1,hh.2.1,?_⟩
   exact extend_inverse_bundle hh.2.2
 
@@ -622,7 +585,6 @@ private theorem lp_square_sum {M : Type*} [MeasurableSpace M] (μ : Measure M)
     _ = ∑ i, χ i x ^ 2 • f x := Finset.sum_congr rfl (fun i _ => hall i)
     _ = f x := by rw [← Finset.sum_smul, hχ, one_smul]
 
-run_cmd recordBoundary "GLOBAL_BEGIN"
 
 theorem original_partition_assembling_literal_physical_charts_has_two_compact_defects_and_the_same_weighted_index :
     original_partition_assembling_literal_physical_charts_has_two_compact_defects_and_the_same_weighted_indexExpected.{u,v,w,z,s,t,r} := by
@@ -659,7 +621,6 @@ theorem original_partition_assembling_literal_physical_charts_has_two_compact_de
   exact ⟨hsource_value,htarget_value,assembly⟩
 
 
-run_cmd recordBoundary "PARTITION_BEGIN"
 
 theorem original_full_cover_body_and_two_actual_ends_admit_one_finite_smooth_square_partition :
     original_full_cover_body_and_two_actual_ends_admit_one_finite_smooth_square_partitionExpected.{u,v} := by
@@ -760,5 +721,4 @@ theorem original_full_cover_body_and_two_actual_ends_admit_one_finite_smooth_squ
       rw [hχfar false y (interior_subset hy) i, hχfar false x (interior_subset hx) i]
     · filter_upwards [isOpen_interior.mem_nhds hx] with y hy
       rw [hχfar true y (interior_subset hy) i, hχfar true x (interior_subset hx) i]
-run_cmd recordBoundary "SOURCE_EOF"
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedAtlasAndFredholm

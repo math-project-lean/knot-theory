@@ -9,7 +9,7 @@ open KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Developme
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -19,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndCoreSuppliesA
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1085:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_deb41ca1cfc2_B1085_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem joint_time_derivative_smooth
     {B C : Type} [TopologicalSpace B] [ChartedSpace (Model 3) B] [IsManifold (𝓡 3) ∞ B]
@@ -102,7 +90,6 @@ private theorem deriv_zero_on_the_same_open_tail {C : Type} [NormedAddCommGroup 
     exact hf r hr
   exact hg.deriv_eq.trans (deriv_const _ _)
 
-run_cmd recordBoundary "ACTUAL_JOINT_TIME_DIFFERENTIATION_AND_OFF_AXIS_INPUT"
 
 private theorem native_color_zero_at_end_point
     {K : Representative} {disk : ImmersedDisk K} {G : Completion.Geometry disk}
@@ -192,7 +179,6 @@ private theorem compact_time_slice
     exact hy (hZero y hn)
   · exact (hf.comp_continuous (continuous_id.prodMk continuous_const) (fun _ => ht)).aestronglyMeasurable
 
-run_cmd recordBoundary "ACTUAL_COMPACT_SUPPORT_SLICE_AND_ENVELOPE_HELPERS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -343,16 +329,13 @@ theorem same_actual_compact_end_core_has_a_common_time_jet_envelope :
       joint_time_derivative_smooth h₁
     exact ⟨h₀,h₁,h₂⟩
   refine ⟨hSmooth, ?_⟩
-  run_tac liftM (recordBoundary "SAME_LITERAL_ALL_THREE_TIME_JETS_ARE_JOINTLY_SMOOTH")
   obtain ⟨cyl,hCyl,_,_,_,_⟩ :=
     OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct.same_physical_end_measure_is_the_actual_boundary_cone_times_Lebesgue
       S hGeom region readTime hOpen hRegion hTime
-  run_tac liftM (recordBoundary "ACTUAL_B1005_CYLINDER_DATA_SELECTED")
   obtain ⟨hBase,_⟩ :=
     OriginalASDBothActualEndsHaveInfiniteVolumeTails.each_same_original_physical_end_tail_has_infinite_volume
       S hGeom region readTime hOpen hRegion hTime hTimeM
   letI : IsFiniteMeasure μ := ⟨(hBase e).2⟩
-  run_tac liftM (recordBoundary "ACTUAL_B1073_FINITE_ANGULAR_MASS")
   let Kfield := fun (T : Tensor₀) => closure {q : P | T q 0 ≠ 0}
   let Kphysical := Kfield F ∪ Kfield G₀
   have hFMem : F ∈ Fields := Set.mem_insert F _
@@ -365,7 +348,6 @@ theorem same_actual_compact_end_core_has_a_common_time_jet_envelope :
   have hKRegion : Kphysical ⊆ region e :=
     union_subset (hSupport F hFMem).2 (hSupport G₀ hGMem).2
   obtain ⟨L,hL,hSpatialSupport⟩ := compact_projected_cylinder_support (cyl e) hKComp hKRegion
-  run_tac liftM (recordBoundary "ACTUAL_B1005_HOMEOMORPHISM_AND_COMPACT_SPATIAL_PROJECTION")
   have hZero (T : Tensor₀) (hT : T ∈ Fields) (y : B) (hy : y ∉ L) (t : ℝ) (ht : 1 < t) :
       coeff T y t = 0 := by
     let p : B × Time := (y,⟨t,ht⟩)
@@ -373,7 +355,6 @@ theorem same_actual_compact_end_core_has_a_common_time_jet_envelope :
       by_contra h
       exact hy (hSpatialSupport p (hKfield T hT (subset_closure h)))
     have ht₀ : 0 < t := lt_trans zero_lt_one ht
-    run_tac liftM (recordBoundary "ACTUAL_ORIGINAL_FIELD_ZERO_ON_THE_PROJECTED_COMPLEMENT")
     have hPoint : ASDGeometry.endPoint G e (input (y,t)) (hOff (y,t)) = (cyl e p).val := by
       apply Subtype.ext
       change ASDGeometry.openEndMap (d := disk) e (y.val,selectedEndTime fallback t) =
@@ -384,7 +365,6 @@ theorem same_actual_compact_end_core_has_a_common_time_jet_envelope :
     apply native_color_zero_at_end_point E e (fun q => T q 0) (input (y,t)) (hOff (y,t))
     change T (ASDGeometry.endPoint G e (input (y,t)) (hOff (y,t))) 0 = 0
     exact hPoint.symm ▸ hTzero
-  run_tac liftM (recordBoundary "SAME_COLOR_VANISHES_OUTSIDE_THE_ORIGINAL_SPATIAL_SUPPORT")
   have hAllZero (T : Tensor₀) (hT : T ∈ Fields) (y : B) (hy : y ∉ L) (t : ℝ) (ht : 1 < t) :
       f₀ T t y = 0 ∧ f₁ T t y = 0 ∧ f₂ T t y = 0 := by
     have hd : ∀ r > 1, deriv (coeff T y) r = 0 :=
@@ -392,7 +372,6 @@ theorem same_actual_compact_end_core_has_a_common_time_jet_envelope :
     change coeff T y t = 0 ∧ deriv (coeff T y) t = 0 ∧ deriv (deriv (coeff T y)) t = 0
     exact ⟨hZero T hT y hy t ht, hd t ht, deriv_zero_on_the_same_open_tail
       (f := deriv (coeff T y)) hd t ht⟩
-  run_tac liftM (recordBoundary "EXACT_FIRST_AND_SECOND_ACTUAL_JETS_VANISH_OFF_COMPACT_SET")
   have hSliceData (T : Tensor₀) (hT : T ∈ Fields) (t : ℝ) (ht : 1 < t) :
       tsupport (f₀ T t) ⊆ L ∧ tsupport (f₁ T t) ⊆ L ∧ tsupport (f₂ T t) ⊆ L ∧
       AEStronglyMeasurable (f₀ T t) μ ∧ AEStronglyMeasurable (f₁ T t) μ ∧
@@ -406,7 +385,6 @@ theorem same_actual_compact_end_core_has_a_common_time_jet_envelope :
       (fun y hy => (hAllZero T hT y hy t ht).2.2)
     exact ⟨h0'.1,h1'.1,h2'.1,h0'.2,h1'.2,h2'.2⟩
   refine ⟨L,hL,fun t ht T hT => hSliceData T hT t ht,?_⟩
-  run_tac liftM (recordBoundary "SAME_SUPPORT_UNDER_THE_ACTUAL_CYLINDER_HOMEOMORPHISM")
   intro a b ha _hab
   have hBoxD : L ×ˢ Set.Icc a b ⊆ D := fun _ hz => ha.trans_le hz.2.1
   apply compact_profile_envelope hL a b F G₀
@@ -417,6 +395,5 @@ theorem same_actual_compact_end_core_has_a_common_time_jet_envelope :
   · intro T hT y hy t ht
     exact hAllZero T hT y hy t (ha.trans ht.1)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndCoreSuppliesActualTimeJetEnvelopes

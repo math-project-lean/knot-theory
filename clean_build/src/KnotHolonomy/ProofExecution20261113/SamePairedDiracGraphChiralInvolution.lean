@@ -16,20 +16,6 @@ open LinearMap
 open scoped InnerProductSpace
 open scoped NNReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B532:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_19e64d4b6518_B532_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B532" then
-    IO.FS.withFile "B532_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem original_same_paired_dirac_graph_chirality_and_square_intertwining :
     ∀ (SP : Type u) (SM : Type v)
@@ -77,8 +63,6 @@ theorem original_same_paired_dirac_graph_chirality_and_square_intertwining :
     have h := Γ.inner_map_map x (Γ y)
     rwa [chiralityInvolution y] at h
   refine ⟨Γ, chiralityValue, chiralityInvolution, chiralityInner, ?_⟩
-  run_tac do
-    liftM (recordBoundary "CHIRALITY_ISOMETRY_AND_INVOLUTION")
   intro TP TM D hD
   have anticommute (x y : H) (h : (x,y) ∈ D.graph) : (Γ x,-Γ y) ∈ D.graph := by
     obtain ⟨hPlus, hMinus⟩ := (hD x y).mp h
@@ -95,8 +79,6 @@ theorem original_same_paired_dirac_graph_chirality_and_square_intertwining :
   · intro x y
     exact ⟨anticommute x y, fun h => by
       simpa only [chiralityInvolution, negChiralityInvolution] using anticommute (Γ x) (-Γ y) h⟩
-  run_tac do
-    liftM (recordBoundary "DIRAC_GRAPH_ANTICOMMUTES")
   intro P hP
   have commute (x y : H) (h : (x,y) ∈ P.graph) : (Γ x,Γ y) ∈ P.graph := by
     obtain ⟨z, hxz, hzy⟩ := (hP x y).mp h
@@ -108,6 +90,5 @@ theorem original_same_paired_dirac_graph_chirality_and_square_intertwining :
   exact ⟨commute x y, fun h => by
     simpa only [chiralityInvolution] using commute (Γ x) (Γ y) h⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SamePairedDiracGraphChiralInvolution

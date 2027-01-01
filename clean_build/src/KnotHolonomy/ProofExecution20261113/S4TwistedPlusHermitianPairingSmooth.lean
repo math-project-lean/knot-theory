@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedSmoothTensorFrameGerm
-import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivativeRegularity
 
 noncomputable section
 open Set Function Filter Bundle Manifold Module Topology InnerProductSpace
@@ -12,22 +11,6 @@ set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
-
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B217:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7c505a85264f_B217_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B217" then
-    IO.FS.withFile "B217_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
 
 namespace KnotHolonomy.ProofExecution20261113.S4TwistedPlusHermitianPairingSmooth
 
@@ -47,7 +30,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-run_cmd recordBoundary "BEGIN"
 
 local instance : ContMDiffMul 𝓘(ℝ, ℂ) ∞ ℂ where
   contMDiff_mul := by
@@ -76,7 +58,6 @@ private theorem nativePlus_inner_smooth (s t : (q : S4) → NativePlus q)
   exact hInner.contMDiff.comp ((nativePlus_ambient_smooth s hs).prodMk_space
     (nativePlus_ambient_smooth t ht))
 
-run_cmd recordBoundary "SPIN_INNER_SMOOTH_DONE"
 
 private theorem gauge_mul_I_smooth_at (E : ASDSectors.NativeSU2Bundle.{u} S4)
     (t : (q : S4) → E.Fiber q) (p : S4)
@@ -129,7 +110,6 @@ private theorem gauge_inner_smooth_at (E : ASDSectors.NativeSU2Bundle.{u} S4)
   push_cast at h ⊢
   exact h
 
-run_cmd recordBoundary "GAUGE_INNER_SMOOTH_DONE"
 
 private abbrev FrameIndex := Fin 2 × Fin 2
 
@@ -161,7 +141,6 @@ private theorem conjugate_smooth_at (f : S4 → ℂ) (p : S4)
     ContMDiffAt (𝓡 4) 𝓘(ℝ, ℂ) ∞ (fun q => conj (f q)) p :=
   Complex.conjCLE.contDiff.contMDiff.contMDiffAt.comp p hf
 
-run_cmd recordBoundary "TENSOR_PAIRING_ALGEBRA_DONE"
 
 theorem twistedPlus_inner_smooth :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -214,7 +193,6 @@ ContMDiff (𝓡 4) 𝓘(ℝ, ℂ) ∞ (fun p : S4 => inner ℂ (σ p) (τ p)) :=
   exact tensor_frame_pairing (fun i => s i q) (fun j => t j q)
     (fun ij => f ij q) (fun kl => g kl q)
 
-run_cmd recordBoundary "WHOLE_SMOOTH_DONE"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedPlusHermitianPairingSmooth
 
@@ -226,4 +204,3 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-run_cmd recordBoundary "SOURCE_EOF"

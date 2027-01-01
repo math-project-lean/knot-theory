@@ -12,21 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4StrongActionVolterraCancellation
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B672:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_38ea92063826_B672_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B672" then
-    IO.FS.withFile "B672_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev openTimeMeasure (t : ℝ) : Measure ℝ :=
   (volume : Measure ℝ).restrict (Ioo 0 t)
@@ -116,7 +101,6 @@ private theorem integral_translate_open_interval {H : Type u}
           indicator_of_notMem hv]
     _ = _ := integral_indicator measurableSet_Ioo
 
-run_cmd recordBoundary "STRONG_ACTION_BOUNDS_AND_OPEN_TRANSLATION"
 
 
 theorem strongly_continuous_volterra_actions_associate_on_the_positive_time_triangle :
@@ -222,7 +206,6 @@ theorem strongly_continuous_volterra_actions_associate_on_the_positive_time_tria
   exact (integral_congr_ae hleftAE).symm.trans
     ((integral_integral_swap (f := fun s r => F (s,r)) hF).trans (integral_congr_ae hrightAE))
 
-run_cmd recordBoundary "BOCHNER_TRIANGLE_ASSOCIATION"
 
 
 theorem right_volterra_correction_cancels_the_same_spectral_duhamel_residual :
@@ -285,8 +268,6 @@ theorem right_volterra_correction_cancels_the_same_spectral_duhamel_residual :
     _ = T t x + ((∫ s, TR s ∂μ) + (∫ s, TS s ∂μ) + (∫ s, left s ∂μ)) := by abel
     _ = T t x := by rw [hcancel, add_zero]
 
-run_cmd recordBoundary "RIGHT_VOL_T_S_CANCELLATION"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4StrongActionVolterraCancellation

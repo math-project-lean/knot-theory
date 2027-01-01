@@ -16,20 +16,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinatePairedWeightedSpectralSmoothEstimate
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B597:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ef278b361fdb_B597_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B597" then
-    IO.FS.withFile "B597_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 set_option linter.unusedTactic false in
 theorem original_paired_weighted_spectral_equations_have_quantitative_smooth_chart_representatives :
@@ -78,8 +64,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
   obtain ⟨R, M₀, Cw, A', B', hR, hM₀, hCw, hClosed, hA', hB', hClose, hLower, hConvert⟩ :=
     FourCoordinatePairedWeightedSpectralChart.original_paired_weighted_spectral_tests_give_same_local_unweighted_equations_and_norm
       O c hO hc A B hA hB ell hEll hSymbol w hw hwPos hGreen
-  run_tac do
-    liftM (recordBoundary "ACTUAL_B591_CHART_EXTENSIONS_AND_DENSITY")
   let r : ℝ := R / 2
   have hr : 0 < r := div_pos hR (by norm_num)
   have hrR : r < R := by dsimp only [r]; linarith
@@ -89,8 +73,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
       c R hR A' B' (fun s i => ⟨(hA' s i).1, (hA' s i).2.1⟩)
       (fun s => ⟨(hB' s).1, (hB' s).2.1⟩) (fun s i => A s i c)
       ell M₀ hEll hM₀ hSymbol hClose hLower r hr hrR
-  run_tac do
-    liftM (recordBoundary "ACTUAL_B594_FIXED_HALF_RADIUS_CUTOFF")
   let C₀ : ℝ := Csm * Cw
   have hCw₀ : 0 ≤ Cw := zero_le_one.trans hCw
   refine ⟨r, chi, m, C₀, hr, (Metric.closedBall_subset_ball hrR).trans hBallO,
@@ -107,7 +89,5 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
     ‖v s x‖ ≤ (Csm * (1 + |lam|)^m) * (Cw * L) := hVbound x
     _ = (C₀ * (1 + |lam|)^m) * L := by dsimp only [C₀]; ring
 
-run_cmd recordBoundary "SAME_WEIGHTED_PAIR_FOURIER_REPRESENTATIVES"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePairedWeightedSpectralSmoothEstimate

@@ -19,23 +19,6 @@ open scoped ContDiff
 open scoped BigOperators
 open scoped InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B290:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c35daa3b9953_B290_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B290" then
-    IO.FS.withFile "B290_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev denominator (ε : ℝ) (x : E4) : ℝ := ‖x‖ ^ 2 + ε ^ 2
 
@@ -83,7 +66,6 @@ private theorem regularizedKernel_gradient (ε : ℝ) (hε : 0 < ε) (x : E4) (i
     innerSL_basis, smul_eq_mul, gradientComponent]
   field_simp [hq, Real.pi_ne_zero] <;> ring
 
-run_cmd recordBoundary "REGULARIZED_POTENTIAL_AND_GRADIENT_END"
 
 private theorem coordinate_projection_basis (i j : Fin 4) :
     PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 4 => ℝ) j (basis i) = (if i = j then 1 else 0) := by
@@ -119,7 +101,6 @@ private theorem regularizedKernel_hessian (ε : ℝ) (hε : 0 < ε) (x : E4) (i 
   dsimp only [divisor, a]
   field_simp [hq, Real.pi_ne_zero] <;> ring
 
-run_cmd recordBoundary "REGULARIZED_HESSIAN_END"
 
 theorem newton_regularized_potential_exact_laplacian :
     ∀ ε : ℝ, 0 < ε →
@@ -147,7 +128,5 @@ theorem newton_regularized_potential_exact_laplacian :
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   field_simp [denominator_ne_zero ε hε x, Real.pi_ne_zero] <;> ring
 
-run_cmd recordBoundary "ACTUAL_REGULARIZED_LAPLACIAN_DENSITY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonRegularizationTrace

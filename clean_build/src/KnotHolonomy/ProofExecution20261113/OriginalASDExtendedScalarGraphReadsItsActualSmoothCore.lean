@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarGraphRead
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1077:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bd2f14c8f73c_B1077_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 -- Native additivity at the exact original scalar connection.
 elab "scalarDelta1027AddSmul" : term => do
@@ -227,14 +215,12 @@ theorem the_same_original_extended_graph_reads_every_actual_smooth_scalar_core_r
   refine ⟨χR,hχ,hχSupp,hχBound,hχOff,hχPlateau,hχTime,?_⟩
   intro cR readD
   obtain ⟨_,_,_,gR,_,hcR,hLapInt,_,_,_,hgR,_,hGrad⟩ := hOriginal
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_CARTAN_AND_COVARIANT_GRADIENT")
   obtain ⟨L₀,Lref,Pert,hDecomp,hValues⟩ :=
     OriginalASDLowLaplacianReadsEveryActualSmoothGraphRepresentative.the_same_original_low_operator_reads_the_actual_laplacian_of_every_smooth_physical_representative
       S hGeom hFlat hW hFrames hLift region hOpen hRegion A aRef aH hAReal hAWeighted
       Aactual hAc DA model X Y encX encY readX readY hPhysX hPhysY hLinearX hLinearY
   let L : D →L[ℝ] Y := L₀.comp (WithLp.fstL 2 ℝ X ℝ) + gR.comp (WithLp.sndL 2 ℝ X ℝ)
   have hL (x : D) : L x = L₀ (WithLp.ofLp x).1 + gR (WithLp.ofLp x).2 := rfl
-  run_tac liftM (recordBoundary "SAME_LOW_LAPLACIAN_AND_ORIGINAL_EXTENDED_PROJECTIONS")
   have hSmoothZero : CovariantSobolev.SmoothTensor Adj (0 : Tensor 0) :=
     CovariantSobolev.SmoothTensor_zero Adj 0
   have hDeltaZero (q : P) : ΔA (0 : Tensor 0) q 0 = 0 := by
@@ -286,10 +272,7 @@ theorem the_same_original_extended_graph_reads_every_actual_smooth_scalar_core_r
         readY (Pert x) q 0 = ΔA (readX x) q 0 - Δref (readX x) q 0 ∧
         readY (L₀ x) q 0 = ΔA (readX x) q 0 :=
     hValues x (readX x) (hPhysX x) hx
-  run_tac liftM (recordBoundary "BOTH_EXACT_PHYSICAL_EXTENDED_READBACKS")
   exact ⟨L₀,Lref,Pert,gR,L,hcR,hLapInt,hDecomp,hReadX,hL,hgR,hReadD,hReadAll,hGrad⟩
 
-run_cmd recordBoundary "EXACT_ORIGINAL_EXTENDED_GRAPH_AND_ALL_SMOOTH_CORE_VALUES"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarGraphReadsItsActualSmoothCore

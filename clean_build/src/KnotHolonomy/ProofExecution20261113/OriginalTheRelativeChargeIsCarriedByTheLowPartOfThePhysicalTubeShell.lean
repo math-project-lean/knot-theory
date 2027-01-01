@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalLowPhysicalShellsHaveTheUnweightedRadialCutoffJet
-import KnotHolonomy.ProofExecution20261113.OriginalNativeRelativeCurvatureHasItsGlobalCompactTestStokes
 
 noncomputable section
 set_option autoImplicit false

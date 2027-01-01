@@ -1,6 +1,4 @@
 import KnotHolonomy.Family.DoubleTwistSeifertPositiveBandSurface
-import KnotHolonomy.Geometry.OrientedSphereChart
-import KnotHolonomy.Dots.SharedGeometry
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Calculus.Deriv.Comp

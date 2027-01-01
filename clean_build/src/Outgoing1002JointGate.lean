@@ -1,0 +1,6 @@
+import Selected1001JointGate
+open KnotHolonomy.ContractRevision20261117.SourceForward0306
+#check Geometry.GG02.Outgoing809.actual962Chart
+#check Geometry.GG02.Outgoing809.actual966ChartAt
+#check Geometry.GG02.OriginalWeight809.outgoing809NormalizedChart
+#check Geometry.GG02.originalFullCapProjection_fiber_iff_orbit

@@ -18,24 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAngularModelHasTheActualTu
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B916:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d847428c772b_B916_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B916" then
-    IO.FS.withFile "B916_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev E4 := S4StereographicMetric.E4
@@ -386,7 +368,6 @@ private theorem scale_cancel (n : ℂ) (a b k l w : ℝ) (f g : ℂ) (ha : 0 < a
       simp only [Complex.ofReal_mul]
       ring
 
-run_cmd recordBoundary "TUBE_GERMS_AXIS_TANGENTS_AND_ORIENTED_DENSITY_CANCELLATION"
 
 set_option linter.unusedTactic false in
 theorem the_original_angular_model_has_the_actual_tube_charge_correction :
@@ -751,7 +732,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     Tg,fB,fM,hZeroT,hZeroDensity,hFSmoothB,hFSmoothM,hSignedSmooth,hBound,hTransition,hDivergence,hStereo,hPhysical⟩ :=
     OriginalAngularModelHasItsActualRelativeStokesInputs.the_original_angular_model_has_its_actual_relative_stokes_inputs
       E A hA hC hHerm hDet ν ell hPos hLt lift hLiftDet hTransport hSpec L hLDet hLSmooth hLOne hLStep
-  run_tac liftM (recordBoundary "PRESERVED_SAME_B910_BUNDLE_MODEL_AND_DENSITIES")
   let N : Bool → E4 → Sphere := fun c x => tube (axisChart c (base x), normRead x)
   let D : Set E4 := {x | norm2 (normRead x) < ε}
   let V : Sphere → Set Sphere := fun i => q '' U i
@@ -808,7 +788,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
   have hCutε : cCut < ε := sin_injective_order hε.le hCutHalf (by
     rw [hSinC]
     linarith)
-  run_tac liftM (recordBoundary "SAME_B914_CURVATURE_DENSITY_AND_B903_CUTOFF")
   obtain ⟨_,_,hRegStereo,hReadStereo,_,_⟩ :=
     OriginalNativeConnectionReadbackInActualPhysicalCharts.the_original_native_connection_reads_in_its_actual_physical_charts.{0}
   have hModelFar (p : Sphere) (hp : ε₀/2 < ‖z5 p‖) : fM p = fRef p := by
@@ -877,7 +856,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     change (fderiv ℝ tubeChart x).det * (S4StereographicMetric.conformalFactor (tubeChart x))^4 = _
     rw [mul_comm _ ((S4StereographicMetric.conformalFactor (tubeChart x))^4),hv]
     ring
-  run_tac liftM (recordBoundary "SAME_AXIS_CHART_RANGE_AND_B912_SIGNED_JACOBIAN")
   let axisRead : E2 → Sphere := fun y => axisChart false y
   have hAxisSmooth : ContMDiff 𝓘(ℝ,E2) (𝓡 4) ∞ axisRead := by
     have h := (S4StereographicMetric.sphereMap_smooth false ∞).comp
@@ -973,7 +951,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     exact ⟨hx.2.1,(regular_of_tube (hSmallAmbient x hx.1.1.1) (hNativeNormal false x)).mpr hx.1.2⟩
   have hEyeSmooth (i : Sphere) (j : Fin 2) : ContDiffOn ℝ ∞ (eye i j) (Uaxis i) :=
     Complex.imCLM.contDiff.comp_contDiffOn ((hAxisCoeff i j).comp pairAxis.contDiff.contDiffOn (fun _ hy => hy))
-  run_tac liftM (recordBoundary "ACTUAL_AXIS_CONNECTION_SIGNED_DIAGONAL_AND_NATIVE_TANGENT_READ")
   have hReadRef (i : Sphere) (hi : i ∈ Axis) (j : Fin 4) :
       EqOn (read βlin (N false) i j) (Cref i j) (Local i) := by
     intro x hx
@@ -1059,7 +1036,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     change M i (N false x) (push (N false) x (basis j)) = _
     rw [hm,hr,hEta']
     fin_cases j <;> simp [Cref,Cmod]
-  run_tac liftM (recordBoundary "B835_EXACT_COEFFICIENT_GERMS_ON_ACTUAL_PREFERRED_CHARTS")
   have hPointwise (line : ↥Axis → ℝ) (hLine : ∀ i, i ∈ Axis → ∀ y : E2,
       axisRead y ∈ U i →
       (fderiv ℝ (axisCoeff i 1) y (b₂ 0) - fderiv ℝ (axisCoeff i 0) y (b₂ 1)).im =
@@ -1144,7 +1120,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
       rw [hp] at hFarVal
       rw [hFarVal,hΩ]
       simp
-  run_tac liftM (recordBoundary "NORMALIZED_B835_CORRECTION_IN_THE_ACTUAL_B912_TUBE")
   refine ⟨q,hT,retract,tube,axisChart,P,ε,U,s,hε,hεHalf,hD,hOpenQ,hSurj,hQVals,hQFix,hFiber,
     hProjSmooth,hProjVals,hProjQ,hTubeVals,hAxisChartVals,hCoordinates,hU,hAxisU,hOffAxis,
     hGSmooth,hGSU,hGId,hGMul,hGDeck,hPhase,hAxisUp,
@@ -1172,6 +1147,5 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
       hLineInt hReferenceInt hMMeasurable hOff hPoint
   exact ⟨hPoint,hIntegrated⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAngularModelHasTheActualTubeChargeCorrection

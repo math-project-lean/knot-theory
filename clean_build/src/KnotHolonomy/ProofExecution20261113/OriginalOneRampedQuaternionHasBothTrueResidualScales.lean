@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheVerySameNormalizedGaugeCarriesBothResidualScales
-import KnotHolonomy.ProofExecution20261113.OriginalTheSameMovingGaugeGainsItsFourthStrongReadingFromTheResidual
 
 noncomputable section
 set_option autoImplicit false

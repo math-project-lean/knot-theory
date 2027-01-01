@@ -4,7 +4,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism
 open scoped _root_.Topology ContDiff Manifold MeasureTheory BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 8500000
 set_option debug.skipKernelTC false
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -12,24 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarPerturbationActsO
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1014:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_231e5101a111_B1014_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1014" then
-    IO.FS.withFile "B1014_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open OriginalASDScalarLaplacianPerturbationInActualCFCJets
 open OriginalASDSmoothPhysicalReadoutDeterminesAllItsActualJets
@@ -160,7 +142,6 @@ private theorem nativeOneFormJetProduct
   rw [hv V hV,hv T hT,hTail,hXq,hYq] at hprod
   exact hprod
 
-run_cmd recordBoundary "ORIGINAL_NATIVE_ONEFORM_FIRST_JET_PRODUCT"
 private theorem mixedBilinear_memLp
     {P : Type} [MeasurableSpace P] {μ : Measure P}
     {E F H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -182,7 +163,6 @@ private theorem transferScalarToFirst
     B a (c • f) = B (c • a) f := by
   rw [(B a).map_smul, B.map_smul, ContinuousLinearMap.smul_apply]
 
-run_cmd recordBoundary "MIXED_LINFTY_L2_PRODUCTS_AND_EXACT_BILINEAR_SCALAR_TRANSFER"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -334,7 +314,6 @@ theorem same_original_relative_scalar_laplacian_maps_bounded_reference_jets_into
   obtain ⟨B, _, _, hdlog, _, _, hdlogBound, _⟩ :=
     same_original_raw_supplies_actual_normalized_weight_coefficients S hS hW
       (fun q => (hFrames q).2.2.2) hLift region hOpen hRegion
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_POSITIVE_WEIGHT_AND_BOUNDED_LOG_DERIVATIVE")
   have hSmoothA : CovariantSobolev.SmoothTensor Adj aRef :=
     original_actual_adjoint_connection_difference_oneform_is_native_smooth E J model Aref Dref aRef DA
   let aNorm := normalize 1 aRef
@@ -415,7 +394,6 @@ theorem same_original_relative_scalar_laplacian_maps_bounded_reference_jets_into
         (fun q => (lower.le_opNorm _).trans (mul_le_mul_of_nonneg_left (hdlogBound q) (norm_nonneg _)))
         aN0 hA0N
     exact (memLp_congr_ae (Eventually.of_forall hA1Value)).mpr (hA1N.add hLow)
-  run_tac liftM (recordBoundary "SAME_NORMALIZED_CONNECTION_ZERO_AND_FIRST_JETS_IN_L2")
   obtain ⟨Kmix, Kdiv, _, _, hPerturbation⟩ :=
     same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_value S
   let t0 := Jt 0 0 T
@@ -449,7 +427,6 @@ theorem same_original_relative_scalar_laplacian_maps_bounded_reference_jets_into
       transferScalarToFirst Kmix ((φ q)⁻¹) (a0 q) (t1 q),
       transferScalarToFirst C₁ ((φ q)⁻¹) (a0 q) (t0 q), ← hA0Value q] at h
     exact (congrArg (fun U => weightedOut U q) hTRecover).symm.trans h
-  run_tac liftM (recordBoundary "B1000_LITERAL_THREE_TERMS_WITH_WEIGHT_ON_ACTUAL_A_JETS")
   have hDiv : MemLp (fun q => Kdiv (a1Weighted q) (t0 q)) 2 μ :=
     mixedBilinear_memLp Kdiv.flip t0 a1Weighted hT0 hA1Weighted
   have hMix : MemLp (fun q => Kmix (aN0 q) (t1 q)) 2 μ :=
@@ -461,6 +438,5 @@ theorem same_original_relative_scalar_laplacian_maps_bounded_reference_jets_into
   exact (memLp_congr_ae (Eventually.of_forall hOut)).mpr
     ((hDiv.add (hMix.const_smul (2 : ℝ))).add hQuad)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarPerturbationActsOnTheCartanColumn

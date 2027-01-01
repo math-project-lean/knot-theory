@@ -16,17 +16,6 @@ universe u
 
 universe v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1117:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3385356cd8d0_B1117_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 section GraphCalculus
 
@@ -80,7 +69,6 @@ private theorem full_resolvent_stays_in_scalar_range
   have hxperp : xperp = 0 := norm_eq_zero.mp (sq_eq_zero_iff.mp hxZero)
   exact (sub_eq_zero.mp hxperp).symm
 
-run_cmd recordBoundary "ACTUAL_VARIATIONAL_REMAINDER_FORCES_SCALAR_RANGE"
 
 private theorem scalar_compact_resolvent_on_its_pulled_back_graph
     (H : E →ₗ.[ℝ] E) (ι : L →ₗᵢ[ℝ] E) (ρ : E →L[ℝ] L)
@@ -163,7 +151,6 @@ private theorem scalar_compact_resolvent_on_its_pulled_back_graph
     apply hInj
     rw [← hComm f, ← hComm g, hfg]
 
-run_cmd recordBoundary "ACTUAL_SQUARE_PULLBACK_AND_COMPACT_RESOLVENT"
 
 end GraphCalculus
 
@@ -217,7 +204,5 @@ theorem the_same_original_scalar_boundary_squares_have_compact_positive_resolven
       hNorm hCompact hGraph hBack hSymm hEnergy hInj
   exact ⟨ι,ρ,T,R,hι,hρ,hRet,hAdj,hT,hClosed,hInverse,hRSymm,hPositive,hRNorm,hRCompact,hRInj⟩
 
-run_cmd recordBoundary "ACTUAL_PUBLIC_SCALAR_RESOLVENT_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarBoundarySquaresHaveTheirActualCompactResolvents

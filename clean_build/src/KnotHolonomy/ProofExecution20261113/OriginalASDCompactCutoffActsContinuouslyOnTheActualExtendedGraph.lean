@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactCutoffActsContin
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1081:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a16adc8cee85_B1081_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 -- Exact bounded product on the native first-jet coefficients.
 elab "boundedNativeCoeff1076% " key:str : term => do
@@ -125,7 +113,6 @@ private theorem compact_test_memLp_of_restriction
   · exact Set.indicator_of_mem hp _
   · rw [Set.indicator_of_notMem hp, hOff p hp]
 
-run_cmd recordBoundary "ACTUAL_BOUNDED_LP_ACTION_AND_FINITE_GRADIENT_NORM"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -294,7 +281,6 @@ theorem same_original_compact_cutoff_defines_continuous_zero_and_gradient_test_r
     exact same_finite_gradient_coefficient_bound r (d p) (2*B) (by positivity) (hdB p) f
   obtain ⟨Mg,hMg⟩ := pointwise_bounded_linear_Lp_action μ Ld C hLdBound
     (fun f => hLdMem (fun p => f p) (Lp.memLp f))
-  run_tac liftM (recordBoundary "ACTUAL_MEASURED_SCALAR_AND_DIFFERENTIAL_MULTIPLIERS")
 
   let s : Set P := ambient ⁻¹' tsupport χA
   have hsClosed : IsClosed s :=
@@ -337,7 +323,6 @@ theorem same_original_compact_cutoff_defines_continuous_zero_and_gradient_test_r
   have hZX : Continuous ZX := Wz.continuous.comp (hJetZero.comp (enc.continuous.comp px.continuous))
   have hZXRead (x : D) : (fun p : P => ZX x p) =ᵐ[μ] zero (readX (px x)) :=
     (hWz (jetZero (enc (px x)))).trans (hPhys (px x)).symm
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_ZERO_COORDINATE_AND_COMPACT_CARTAN_VALUES")
   have hZeroLinear (T V : Tensor₀) (a : ℝ) (p : P) :
       zero (T + a • V) p = zero T p + a • zero V p := by
     let R := CFCMetricReadout.originalTensorReadout (V := ASDAdjoint.Fiber E) (p := 0) ad g p β
@@ -393,7 +378,5 @@ theorem same_original_compact_cutoff_defines_continuous_zero_and_gradient_test_r
       θ p • dA x p + Ld p (zero (readX (px x) + pr x • cR) p)
     rw [hZeroLinear,map_add,map_smul]
 
-run_cmd recordBoundary "EXACT_CONTINUOUS_COMPACT_CUTOFF_TEST_READS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactCutoffActsContinuouslyOnTheActualExtendedGraph

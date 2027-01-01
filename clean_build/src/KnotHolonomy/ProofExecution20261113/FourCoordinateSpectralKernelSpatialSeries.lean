@@ -15,19 +15,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSpectralKernelSpatialSeries
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B624:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_09c86831abe8_B624_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B624" then
-    IO.FS.withFile "B624_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev ChartPair := E4 × E4
@@ -153,7 +140,6 @@ private theorem assemble_right {M : Type} [NormedAddCommGroup M] [NormedSpace �
   simp only [direction_inner, inner_zero_right, ite_smul, one_smul, zero_smul,
     Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.sum_const_zero, zero_add]
 
-run_cmd recordBoundary "ORIGINAL_FOUR_PLUS_FOUR_DERIVATIVE_RECONSTRUCTION"
 
 private theorem rankOne_real_bilinear (n : ℕ) :
     IsBoundedBilinearMap ℝ (fun z : Fiber n × Fiber n =>
@@ -198,7 +184,6 @@ private theorem weighted_rank_hasFDerivAt {n : ℕ} (c : ℂ) {f g : E4 → Fibe
   rw [← assemble_reconstruct D] at hD
   simpa only [hL, hR] using hD
 
-run_cmd recordBoundary "REAL_RANK_ONE_DIFFERENTIAL"
 
 private abbrev spectralWeight (e : ℝ) (r : ℕ) (t : ℝ) : ℂ :=
   (((-(e ^ 2)) ^ r * Real.exp (-t * e ^ 2) : ℝ) : ℂ)
@@ -339,7 +324,6 @@ private theorem chart_partial_values {n : ℕ}
       (assemble A B).comp (ContinuousLinearMap.inr ℝ E4 E4) := (hD.comp y hR).fderiv
   exact ⟨by rw [hLD]; exact assemble_left A B i, by rw [hRD]; exact assemble_right A B i⟩
 
-run_cmd recordBoundary "TSUM_FINITE_RECONSTRUCTION_AND_ALL_ORDERS"
 
 set_option linter.unusedTactic false in
 theorem original_gaussian_spectral_kernel_has_the_termwise_ordered_spatial_derivatives :
@@ -413,7 +397,6 @@ theorem original_gaussian_spectral_kernel_has_the_termwise_ordered_spatial_deriv
       exact weighted_rank_bound (ev j) t δ r px py Cx Cy hδt
         (hx a le_rfl j x hxu) (hy b le_rfl j y hyv)
     exact ⟨hTerm, hSum.of_norm_bounded hTerm, tsum_of_norm_bounded hSum.hasSum hTerm⟩
-  run_tac do liftM (recordBoundary "ACTUAL_B483_ALL_SAME_WEIGHTED_WORD_BOUNDS")
   have hDerivative (r : ℕ) (t : ℝ) (ht : 0 < t) (a b : List (Fin 4)) (z : ChartPair)
       (hz : z ∈ U ×ˢ V) :
       HasFDerivAt (fun q : ChartPair => K a b r t q.1 q.2)
@@ -444,7 +427,6 @@ theorem original_gaussian_spectral_kernel_has_the_termwise_ordered_spatial_deriv
           ((word_smooth hV (hey j) b).differentiableOn (by simp) w.2 hw.2) (hV.mem_nhds hw.2)
       exact weighted_rank_hasFDerivAt (spectralWeight (ev j) r t) w hLeft hRight
     exact series_derivative_of_bounds hS hConn hq hA hB hTerm z hz
-  run_tac do liftM (recordBoundary "ACTUAL_SAME_TSUM_DERIVATIVE")
   refine ⟨hBounds, ?_, ?_⟩
   · intro a b r t ht
     exact jointly_smooth_of_shift hS (fun a b (w : ChartPair) => K a b r t w.1 w.2)
@@ -452,7 +434,5 @@ theorem original_gaussian_spectral_kernel_has_the_termwise_ordered_spatial_deriv
   · intro a b r t ht i x y hx hy
     exact chart_partial_values (hDerivative r t ht a b (x, y) ⟨hx, hy⟩) i
 
-run_cmd recordBoundary "ORIGINAL_SPATIAL_WORD_TABLE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSpectralKernelSpatialSeries

@@ -1,11 +1,7 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDHarmonicCartanCorrectedScalarHasZeroEnergy
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenExtendsAcrossItsActualAxisAndTimeCutoff
-import KnotHolonomy.ProofExecution20261113.OriginalASDCartanGreenFluxVanishesAlongTheActualEndCutoffs
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceGreenFluxIsItsPhysicalIncomingCartanTimeAverage
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameMovingFullAxisCutoffSuppliesEveryActualGreenTest
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualCartanColumnHasItsAntisymmetricFullAxisGreenFlux
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -22,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceHarmonicEnergy
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1382:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2bb2ce373506_B1382_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 elab "timeMetric1382%" : term => do
   let root := Lean.Name.num
@@ -117,7 +101,6 @@ private theorem zero_energy_of_cutoff_energy_limit
       _ = 0 := integral_zero P ℝ
   exact ⟨hLp,hI,hAe⟩
 
-run_cmd recordBoundary "ACTUAL_SHELL_AND_NONNEGATIVE_ENERGY_HELPERS_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -323,7 +306,6 @@ theorem the_same_harmonic_reference_scalar_has_zero_native_energy_from_temporal_
     change 1 - Λ false (3+((n+3 : ℕ) : ℝ)) q.val - Λ true (3+((n+3 : ℕ) : ℝ)) q.val = 1
     rw [show Λ false (3+((n+3 : ℕ) : ℝ)) q.val = 0 from h0,
       show Λ true (3+((n+3 : ℕ) : ℝ)) q.val = 0 from h1,sub_zero,sub_zero]
-  run_tac liftM (recordBoundary "N_PLUS_THREE_IS_ONE_ON_EARLIER_ACTUAL_SUPPORT_GERMS")
   let U (j : ℕ) : ASDAdjoint.CovariantTensor E 0 := fun q => χL j q • T q
   have hUSmooth (j : ℕ) : CovariantSobolev.SmoothTensor ad (U j) :=
     (core1382%) S (χL j) T (hLχ j).1 hT
@@ -365,7 +347,6 @@ theorem the_same_harmonic_reference_scalar_has_zero_native_energy_from_temporal_
     rw [← hW]
     exact ⟨W.val.property.2 (0 : Fin 3),
       (W.val.property.2 (1 : Fin 3)).continuousLinearMap_comp iso.toContinuousLinearEquiv.toContinuousLinearMap⟩
-  run_tac liftM (recordBoundary "LATER_FULL_AXIS_CUTOFF_GIVES_SAME_COMPACT_NATIVE_CORES")
   have hNativeGerm (n : ℕ) (p : P) (hp : ambient p ∈ tsupport (χA (n+1))) :
       zero (U (n+3)) p = zero T p ∧ grad (U (n+3)) p = grad T p := by
     have hG : ∀ᶠ q in 𝓝 p, U (n+3) q 0 = T q 0 := by
@@ -379,7 +360,6 @@ theorem the_same_harmonic_reference_scalar_has_zero_native_energy_from_temporal_
     have hD := DA.val.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       ((hSectU p).mdifferentiableAt (by simp)) ((hSect p).mdifferentiableAt (by simp))
       (Filter.univ_mem : (Set.univ : Set P) ∈ 𝓝 p) hG
-    run_tac liftM (recordBoundary "SAME_NATIVE_COVARIANT_DERIVATIVE_ON_THE_COMPACT_PLATEAU")
     have hU := (green1382% "actual_scalar_zero_and_first_jet_coordinates") E J g DA.val (U (n+3)) p
     have hT' := (green1382% "actual_scalar_zero_and_first_jet_coordinates") E J g DA.val T p
     constructor
@@ -397,7 +377,6 @@ theorem the_same_harmonic_reference_scalar_has_zero_native_energy_from_temporal_
         DFunLike.congr_fun hD v
       have hCoord := congrArg (fun x : ASDAdjoint.Fiber E p => F x i.2) hv
       exact (hU.2 i).trans (hCoord.trans (hT'.2 i).symm)
-  run_tac liftM (recordBoundary "RANK_ZERO_AND_FIRST_NATIVE_REFERENCE_JETS_RESPECT_ACTUAL_GERMS")
   let Kχ (n : ℕ) := tsupport (χA (n+1))
   let μχ (n : ℕ) := μ.restrict (ambient ⁻¹' Kχ n)
   have hLocal (n : ℕ) : MemLp (zero T) 2 (μχ n) ∧ MemLp (grad T) 2 (μχ n) := by
@@ -411,7 +390,6 @@ theorem the_same_harmonic_reference_scalar_has_zero_native_energy_from_temporal_
         ((hUCores (n+3)).1.mono_measure Measure.restrict_le_self),
       (memLp_congr_ae (he.mono fun _ h => h.2)).mp
         ((hUCores (n+3)).2.mono_measure Measure.restrict_le_self)⟩
-  run_tac liftM (recordBoundary "LATER_LITERAL_FULL_AXIS_PLATEAU_GIVES_THE_SAME_LOCAL_MEASURED_JETS")
   have hΔ₂ : MemLp (zero (Δ T)) 2 μ := by
     have hAe : zero (Δ T) =ᵐ[μ] (fun _ : P => 0) := by
       filter_upwards [hHarm] with p hp
@@ -458,7 +436,6 @@ theorem the_same_harmonic_reference_scalar_has_zero_native_energy_from_temporal_
       exact hW
     obtain ⟨he,hf,_,hz⟩ := h.2.2.2 (χ n) (hSmooth n) (hRange n) hValue
     exact ⟨hf,he,hz hHarm⟩
-  run_tac liftM (recordBoundary "EACH_FINITE_ORIGINAL_GREEN_ENERGY_EQUALS_NEGATIVE_TWICE_ITS_FLUX")
   have hZeroNorm (Z : ASDAdjoint.CovariantTensor E 0) (p : P) : ‖zero Z p‖ = ‖Z p 0‖ := by
     let R := CFCMetricReadout.originalFiberIsometry (V := ASDAdjoint.Fiber E) ad p β
     have hz := ((green1382% "actual_scalar_zero_and_first_jet_coordinates") E J g DA.val Z p).1
@@ -646,7 +623,6 @@ theorem the_same_harmonic_reference_scalar_has_zero_native_energy_from_temporal_
             (by rw [← hSpeedQ]; exact mul_le_mul_of_nonneg_left (hZeroBound q) (hSpeed₀ q))
     · rw [hFluxOff n p hp,norm_zero]
       exact mul_nonneg hB.le (mul_nonneg (hSpeed₀ _) (add_nonneg (norm_nonneg _) (abs_nonneg _)))
-  run_tac liftM (recordBoundary "BOTH_ACTUAL_CYLINDER_FLUXES_CONTRACT_TO_THE_LITERAL_TIME_SPEED")
   have hSlabMeas (e : Bool) (n : ℕ) : MeasurableSet (slab e n) :=
     (hOpen e).measurableSet.inter ((hTimeMeas e) measurableSet_Icc)
   have hShellEq (n : ℕ) : shell n = slab false n ∪ slab true n := by
@@ -687,13 +663,9 @@ theorem the_same_harmonic_reference_scalar_has_zero_native_energy_from_temporal_
     have h := hFluxLim.const_mul (-2)
     simp only [mul_zero] at h
     exact h.congr (fun n => (hGreen n).2.2.symm)
-  run_tac liftM (recordBoundary "ORIGINAL_PRODUCT_SHELL_FLUXES_TEND_TO_ZERO_FROM_TEMPORAL_SPEED")
   have hFull := zero_energy_of_cutoff_energy_limit μ (grad T) χ hEv
     (fun n => (hGreen n).2.1) hEnergyLim
-  run_tac liftM (recordBoundary "NONNEGATIVE_FATOU_ON_THE_SAME_ENERGY_GIVES_AE_ZERO_NATIVE_JET")
   exact ⟨hGreen,hFluxLim,hFull⟩
 
-run_cmd recordBoundary "ALL_ACTUAL_NATIVE_HARMONIC_ENERGY_DATA_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceHarmonicEnergyVanishesFromActualTemporalDecay

@@ -17,19 +17,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.S4JointPhysicalNormalInverse
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B652:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4b7f96455692_B652_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B652" then
-    IO.FS.withFile "B652_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev NormalAt (p : S4) := (ℝ ∙ (p : E5))ᗮ
 private abbrev Joint := E4 × E4
@@ -86,7 +73,6 @@ private theorem physicalChart_left (c : Bool) : Function.LeftInverse (physicalCh
   · rw [← hCharts.2.1]
     exact RoundS4CyclicGeometry.chartInfinity_inverse
 
-run_cmd recordBoundary "ACTUAL_STEREOGRAPHIC_NORMAL_ISOMETRY_AND_CHART"
 
 private theorem slice_injective_and_derivative (c : Bool) (ρ : ℝ)
     (hρ : 0 < ρ) (hHalf : ρ < Real.pi / 2) (y : E4) (f : E4 → E4)
@@ -153,7 +139,6 @@ private theorem slice_injective_and_derivative (c : Bool) (ρ : ℝ)
     congrArg (fun D : E4 →L[ℝ] E4 => D v) hInv
   exact (hApply a).symm.trans ((congrArg (fderiv ℝ L (g x)) hab).trans (hApply b))
 
-run_cmd recordBoundary "SAME_FIXED_CENTRE_LOG_AND_B643_DERIVATIVE_INVERSE"
 
 private theorem joint_derivative_equiv (F : Joint → E4) (z : Joint)
     (hF : DifferentiableAt ℝ F z)
@@ -185,7 +170,6 @@ private theorem joint_derivative_equiv (F : Joint → E4) (z : Joint)
   let A := (LinearEquiv.ofInjectiveEndo D.toLinearMap hD).toContinuousLinearEquiv
   exact ⟨A, hDF⟩
 
-run_cmd recordBoundary "ACTUAL_INVERTIBLE_TRIANGULAR_PRODUCT_DERIVATIVE"
 
 private theorem smooth_joint_inverse {Ω : Set Joint} {S : Joint → Joint}
     (hΩ : IsOpen Ω) (hSmooth : ContDiffOn ℝ ∞ S Ω) (hInj : InjOn S Ω)
@@ -241,7 +225,6 @@ private theorem smooth_joint_inverse {Ω : Set Joint} {S : Joint → Joint}
         (hRightGerm.fderiv_eq.trans (fderiv_id (𝕜 := ℝ) (x := S z)))
     simpa only [hLeft hz] using hD
 
-run_cmd recordBoundary "OPEN_JOINT_IMAGE_AND_SMOOTH_PATCHED_INVERSE"
 
 private theorem second_parameter_derivative
     (L : Joint → Joint) {O : Set Joint} (hO : IsOpen O) (hL : ContDiffOn ℝ ∞ L O)
@@ -314,7 +297,5 @@ theorem actual_joint_normal_to_stereographic_map_has_smooth_inverse :
   · intro z hz v
     exact second_parameter_derivative L hO hL hSecond (S z) (mem_image_of_mem S hz) v
 
-run_cmd recordBoundary "EXACT_JOINT_INVERSE_AND_PARAMETER_DERIVATIVES_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4JointPhysicalNormalInverse

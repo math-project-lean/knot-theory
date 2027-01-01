@@ -12,24 +12,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFirstLineCurvatureIsTheCurlOfItsDiskConnection
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B779:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dfbbe9c8aecb_B779_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B779" then
-    IO.FS.withFile "B779_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev KMat := Matrix (Fin 2) (Fin 2) ℂ
 
@@ -100,7 +82,6 @@ private theorem smoothDirectional {X : Type*} [NormedAddCommGroup X] [NormedSpac
     (v : X) : ContDiffOn ℝ ∞ (fun y => fderiv ℝ f y v) O :=
   (hf.fderiv_of_isOpen ho (by simp)).clm_apply contDiffOn_const
 
-run_cmd recordBoundary "MATRIX_PRODUCT_HESSIAN_AND_FIRST_PROJECTION"
 
 
 
@@ -194,7 +175,6 @@ let Q : K := Matrix.diagonal ![(1 : ℂ), 0];
       cov i e x = P x * cov i e x := hPCov.symm
       _ = e x * (r x * cov i e x) := by rw [← her x hx, Matrix.mul_assoc]
       _ = β i x • e x := by rw [hScalar, Matrix.mul_smul, hEQ]
-  run_tac do liftM (recordBoundary "ACTUAL_PROJECTED_LINE_COVARIANT_DERIVATIVE")
   have hScalarCov (x : E2) (hx : x ∈ O) (i : Fin 2)
       (f : E2 → ℂ) (hf : DifferentiableAt ℝ f x) :
       cov i (fun y => f y • e y) x = f x • cov i e x + dc i f x • e x := by
@@ -252,7 +232,6 @@ let Q : K := Matrix.diagonal ![(1 : ℂ), 0];
       _ = Matrix.trace ((e x * r x) * Ω x) := by
         rw [← Matrix.mul_assoc (r x), Matrix.trace_mul_comm (r x * Ω x), ← Matrix.mul_assoc (e x)]
       _ = _ := by rw [her x hx]
-  run_tac do liftM (recordBoundary "SAME_CURVATURE_COMMUTATOR_AND_LINE_CURL")
   refine ⟨hβ, fun x hx => ⟨hEigen x hx, hCurl x hx⟩, ?_⟩
   intro z hz hzNonzero eOut x hx i
   have hzDiff := diffAtOn hOpen hz hx
@@ -275,6 +254,5 @@ let Q : K := Matrix.diagonal ![(1 : ℂ), 0];
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFirstLineCurvatureIsTheCurlOfItsDiskConnection

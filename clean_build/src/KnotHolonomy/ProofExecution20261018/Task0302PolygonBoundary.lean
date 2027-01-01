@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261018.Task0302SquarePair
 import KnotHolonomy.ProofExecution20261018.Task0302PolygonCircle
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 
 /-! The actual signed boundary of the original square B simplex, compared

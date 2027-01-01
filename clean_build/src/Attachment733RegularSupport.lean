@@ -1,0 +1,67 @@
+import ExactR013Attachment733FullSupport
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 2048
+set_option maxRecDepth 4096
+set_option backward.isDefEq.respectTransparency false
+set_option linter.style.haveILetI false
+open Set Function Filter Topology MeasureTheory Manifold Bundle
+open scoped Topology ENNReal Manifold ContDiff
+
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306.Geometry.GG02
+open KnotHolonomy.ContractRevision20261111.SourceActualTwoCapMetricMeasure013
+open KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType
+open KnotHolonomy.ProofContracts20261013.ModuliFourGeometry
+open KnotHolonomy.Dots.Development.ImmersedCobordism
+open KnotHolonomy.FullContracts20261013 FloerObjects
+open KnotHolonomy.Geometry.SeifertRadialPushIn (ClosedBall4)
+open KnotHolonomy.ContractRevision20261109
+open SourceEndpointContracts SourceOpenCollarGluing
+open SourceCapBranchedTopology
+open SourceCapBranchedCarrier SourceCapFullDiskTransition SourceCapFilledChartedSpace SourceCapFilledSmoothManifold
+open SourceCapFilledCompact SourceCapFilledHausdorff
+open SourceCapFilledDeckSmooth SourceCapFilledDeckPeriod SourceCapMetricBoundaryCoverage
+open SourceFiniteCoverQuotientMeasure SourceCornerChartMeasure SourceCapMatchedCollarMetric
+open SourceActualCapQuotientNeighborhood
+open KnotHolonomy.ContractRevision20261110
+open SourceActualCapAttachment SourceActualIncomingUnknotCollar001
+open SourceActualTwoCapGluing001 SourceActualTwoCapShrunkCover SourceActualTwoCapComplement
+open SourceActualTwoCapMeasurePartition SourceActualIncomingMetricWindows001
+open SourceActualIncomingPhysicalMeasure001 SourceActualIncomingMetricDescent001
+open SourceActualTwoCapMetricPieces001 SourceActualCapOrdinaryMetric001
+open SourceActualTwoCapMetricRefinement002
+open KnotHolonomy.ContractRevision20261111
+open SourceActualTwoCapMeasureTransport001 SourceActualOutgoingMeasureSeam004
+open SourceActualIncomingMeasureSeam005 SourceActualTwoCapDirectFiniteMeasure001
+open SourceActualTwoCapActualPhysicalMeasure006
+
+universe u
+variable (x : TargetSpectralPoint) (d : SourceWorkingDisk x) (n : ℕ)
+  (S : ASDSetup.Raw.{u} d.disk n (x.omega : ℝ))
+local instance : MeasurableSpace (capAttachmentBall x d) := borel _
+local instance : BorelSpace (capAttachmentBall x d) := ⟨rfl⟩
+local instance : MeasurableSpace (CapFilledCarrier x d n) := borel _
+local instance : BorelSpace (CapFilledCarrier x d n) := ⟨rfl⟩
+
+open SourceCornerChartMeasure SourceChartMetricDensity
+open SourceActualCapEvenlyCovered
+open SourceActualTwoCapDivisor001 SourceActualSeifertCap
+local instance : MeasurableSpace (ActualTwoCapComplement x d S.completion) :=
+  inferInstanceAs (MeasurableSpace ↥(actualTwoCapComplementOpen x d S.completion))
+local instance : BorelSpace (ActualTwoCapComplement x d S.completion) :=
+  inferInstanceAs (BorelSpace ↥(actualTwoCapComplementOpen x d S.completion))
+
+
+open SourceActualOriginalNormalFiniteMeasure001
+
+
+theorem attachment733_regular_open_support
+    (mu : Measure (ActualTwoCapAttachment x d S.completion)) [Measure.IsOpenPosMeasure mu] :
+    Measure.IsOpenPosMeasure (attachment731RegularMeasure x d n S mu) := by
+  constructor
+  intro U hU hne
+  rw [attachment731_regular_image_mass]
+  exact ((actualTwoCapComplementOpen x d S.completion).isOpen.isOpenEmbedding_subtypeVal.isOpenMap _ hU).measure_ne_zero
+    mu (hne.image Subtype.val)
+#print axioms attachment733_regular_open_support
+end KnotHolonomy.ContractRevision20261117.SourceForward0306.Geometry.GG02

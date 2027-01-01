@@ -15,20 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourTorusCenteredBoxFourierTranspo
 open MeasureTheory Set Complex Function UnitAddTorus
 open scoped BigOperators ENNReal _root_.Topology InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B471:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_323b1e865a78_B471_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B471" then
-    IO.FS.withFile "B471_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem negative_mode_on_reals (y : Fin 4 → ℝ) (k : Fin 4 → ℤ) :
     UnitAddTorus.mFourier (-k) (fun j => (y j : UnitAddCircle)) =
@@ -41,7 +27,6 @@ private theorem negative_mode_on_reals (y : Fin 4 → ℝ) (k : Fin 4 → ℤ) :
   rw [fourier_coe_apply]
   simp only [Int.cast_neg, Complex.ofReal_one, div_one, mul_neg, neg_mul, mul_assoc]
 
-run_cmd recordBoundary "LITERAL_NEGATIVE_FOURIER_MODE"
 
 theorem original_four_torus_centered_box_exact_fourier_transport :
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩;
@@ -90,8 +75,6 @@ theorem original_four_torus_centered_box_exact_fourier_transport :
     have h := e.apply_symm_apply (⟨y, hy⟩ : C)
     rw [hInverse] at h
     exact congrArg Subtype.val h
-  run_tac do
-    liftM (recordBoundary "ACTUAL_NORMALIZED_HAAR_EQUIVALENCE")
   refine ⟨hEmbed, hPreserve, hTorus, hReal, ?_, ?_⟩
   · intro f
     change (MemLp (f ∘ q) 2 ν ↔ MemLp f 2 ((volume : Measure V).restrict C)) ∧
@@ -107,6 +90,5 @@ theorem original_four_torus_centered_box_exact_fourier_transport :
         (∑ j : Fin 4, (k j : ℂ) * (y j : ℂ))) * f y
     rw [hReal y hy, negative_mode_on_reals, smul_eq_mul]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourTorusCenteredBoxFourierTransport

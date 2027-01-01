@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofContracts20261013.Representation04SourcePeripheral
-import KnotHolonomy.Dots.V2.RepresentationInput
 import KnotHolonomy.FullContracts20261013.HonestLift
-import KnotHolonomy.Dots.Development.ReferenceConnection.Pullback
-import KnotHolonomy.Dots.Development.GaugeGeometry.ManifoldGauge
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Tactic
 

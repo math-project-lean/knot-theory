@@ -16,19 +16,6 @@ set_option maxHeartbeats 1600000
 
 namespace KnotHolonomy.ProofExecution20261113.SmoothNativeRadialConnectionPath
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B647:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_163ba61608f2_B647_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B647" then
-    IO.FS.withFile "B647_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Time := Set.Icc (0 : ℝ) 1
 
@@ -93,7 +80,6 @@ private theorem curryOn_continuousOn {E F : Type}
   rw [ContinuousMap.sub_apply, curryOn_apply f hOW hf (hsub hball), curryOn_apply f hOW hf hx]
   exact le_of_lt (by simpa only [dist_eq_norm] using hsmall y hball s)
 
-run_cmd recordBoundary "COMPACT_TUBE_UNIFORM_CURRY_CONTINUITY"
 
 private def applyAtTime {E F : Type}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -164,7 +150,6 @@ private theorem transposeTime_contDiff {E F : Type}
     ContDiff ℝ m (fun p : C(Time, E →L[ℝ] F) => transposeTimeCLM p) :=
   transposeAtTime_isBoundedLinearMap.contDiff
 
-run_cmd recordBoundary "BOUNDED_COMPACT_TIME_TRANSPOSE"
 
 private theorem curryOn_hasFDerivAt {E F : Type}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
@@ -202,7 +187,6 @@ private theorem curryOn_hasFDerivAt {E F : Type}
       abel
     _ ≤ ε * ‖y - x‖ := hmv
 
-run_cmd recordBoundary "COMPACT_TIME_SUPNORM_FRECHET_DERIVATIVE"
 
 
 private def parameterDerivative {E F : Type}
@@ -283,7 +267,6 @@ private theorem curryOn_smooth_and_fderiv {E F : Type}
   rw [hDeriv.fderiv, transposeTimeCLM_apply,
     curryOn_apply (parameterDerivative f) hOW hD.continuousOn hx]
 
-run_cmd recordBoundary "COMPACT_TIME_CURRY_IS_SMOOTH_ALL_FINITE_ORDERS"
 
 private theorem adjoint_real_smul {H : Type}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -293,7 +276,6 @@ private theorem adjoint_real_smul {H : Type}
   change ((r : ℂ) • M).adjoint = (r : ℂ) • M.adjoint
   simp only [map_smulₛₗ, Complex.conj_ofReal]
 
-run_cmd recordBoundary "REAL_SCALAR_ADJOINT_COMPATIBILITY"
 
 private abbrev Four := EuclideanSpace ℝ (Fin 4)
 private abbrev FourPair := Four × Four
@@ -371,7 +353,6 @@ private theorem radialContraction_parameterDerivative {L : Type}
         z.1 j • (fderiv ℝ (Γ j) (s • z.1, z.2)) (s • w.1, w.2)
   exact add_comm _ _
 
-run_cmd recordBoundary "FIXED_FOUR_DIRECTION_CHAIN_AND_PRODUCT_RULE"
 
 set_option linter.unusedTactic false in
 theorem native_radial_contraction_is_a_smooth_compact_time_path :
@@ -417,7 +398,6 @@ theorem native_radial_contraction_is_a_smooth_compact_time_path :
   have hA (z : Z) (hz : z ∈ Ω) (s : I) :
       A z s = ∑ j : Fin 4, z.1 j • Γ j ((s : ℝ) • z.1, z.2) :=
     curryOn_apply F hOW hF.continuousOn hz s
-  run_tac do liftM (recordBoundary "ORIGINAL_FOUR_COEFFICIENT_COMPACT_TIME_PATH")
   refine ⟨A, hJoint.1, hA, ?_, ?_⟩
   · intro z hz w s
     calc
@@ -433,7 +413,5 @@ theorem native_radial_contraction_is_a_smooth_compact_time_path :
         rw [adjoint_real_smul, hSkew j _ hzRadial, smul_neg]
       _ = _ := Finset.sum_neg_distrib _
 
-run_cmd recordBoundary "EXACT_RADIAL_VALUE_DERIVATIVE_AND_ADJOINT"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SmoothNativeRadialConnectionPath

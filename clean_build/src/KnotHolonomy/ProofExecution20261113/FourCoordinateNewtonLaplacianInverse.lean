@@ -18,23 +18,6 @@ open KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonDistribution
 open MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B351:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_fae4ad81968c_B351_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B351" then
-    IO.FS.withFile "B351_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -108,7 +91,6 @@ private theorem reflected_laplacian {w : E4 → ℝ} (hw : ContDiff ℝ ∞ w) (
   funext y
   exact Finset.sum_congr rfl fun i _ => reflected_second_direction hw x y i
 
-run_cmd recordBoundary "ACTUAL_COMPACT_LAPLACIAN_AND_DOUBLE_REFLECTION_SIGNS_END"
 
 private theorem inverse_at {w : E4 → ℝ} (hw : ContDiff ℝ ∞ w)
     (hwc : HasCompactSupport w) (x : E4) :
@@ -125,7 +107,6 @@ private theorem inverse_at {w : E4 → ℝ} (hw : ContDiff ℝ ∞ w)
   have hOrigin : φ 0 = w x := by simp only [φ, reflect, sub_zero]
   exact ⟨hTest.1, hTest.2.trans hOrigin⟩
 
-run_cmd recordBoundary "ACTUAL_B294_FUNDAMENTAL_SOLUTION_NEWTON_INVERSE_END"
 
 
 theorem original_newton_hessian_recovers_compact_laplacian :
@@ -157,7 +138,5 @@ theorem original_newton_hessian_recovers_compact_laplacian :
   rw [hInverse] at h
   exact h
 
-run_cmd recordBoundary "ACTUAL_SAME_L2_OPERATOR_ON_COMPACT_LAPLACIAN_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonLaplacianInverse

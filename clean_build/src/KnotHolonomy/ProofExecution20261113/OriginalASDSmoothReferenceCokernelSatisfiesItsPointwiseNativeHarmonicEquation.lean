@@ -1,9 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelSuppliesItsActualNormalizedGreenTests
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualScalarCokernelHasItsReciprocalWeightAndCartanPairing
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarHasItsActualCompactGreenPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDMetricVolumeHasFullSupport
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -23,21 +19,6 @@ universe u
 
 open _root_.Topology InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1392:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let path ← IO.getEnv "B1392_AUTHOR_BOUNDARIES"
-  let cwd ← IO.Process.getCurrentDir
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_9bde56b36066_B1392_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem compact_plateau {P : Type u} [TopologicalSpace P] [T2Space P]
     [ChartedSpace (Model 4) P] [IsManifold (𝓡 4) ∞ P] [SigmaCompactSpace P]
@@ -246,7 +227,6 @@ theorem the_same_smooth_reference_cokernel_is_pointwise_native_harmonic :
     rw [ha]
     change φ q • ((φ q)⁻¹ • W q) = W q
     rw [smul_smul,mul_inv_cancel₀ (hφne q),one_smul]
-  run_tac liftM (recordBoundary "COMPACT_RECIPROCAL_TEST_CORE")
 
   let deriv (T : Tensor) := Dref.val (fun q => T q 0)
   have hDeriv {T U : Tensor} (hT : CovariantSobolev.SmoothTensor ad T)
@@ -406,7 +386,6 @@ theorem the_same_smooth_reference_cokernel_is_pointwise_native_harmonic :
       _ = ∫ q : P, inner ℝ (v q 0) (Δ W q 0) ∂μ :=
         integral_congr_ae (Eventually.of_forall hPair)
       _ = 0 := hZ
-  run_tac liftM (recordBoundary "ACTUAL_GREEN_IDENTITY")
 
   refine ⟨hWeak,?_⟩
   intro q
@@ -449,6 +428,5 @@ theorem the_same_smooth_reference_cokernel_is_pointwise_native_harmonic :
   obtain ⟨hInt,hEq⟩ := hWeak W hW hK
   exact (ne_of_gt ((integral_pos_iff_support_of_nonneg hnn hInt).mpr hPos)) hEq
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSmoothReferenceCokernelSatisfiesItsPointwiseNativeHarmonicEquation

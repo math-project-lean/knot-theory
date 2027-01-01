@@ -5,7 +5,7 @@ open Set Filter MeasureTheory
 open scoped _root_.Topology ContDiff ENNReal BigOperators
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalLocalOrderedWeakRowsMultiplyByTheirActualCompactCutoff
 

@@ -8,7 +8,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 10500000
@@ -17,12 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseSubt
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B967:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_PUBLISHED_NEUMANN_AND_LIFT"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev B := Metric.ball (0 : X) 1
@@ -114,7 +108,6 @@ private theorem ball_integral_sub (a b : F) :
   rw [integral_congr_ae (Lp.coeFn_sub a b)]
   exact integral_sub ((Lp.memLp a).integrable (by norm_num)) ((Lp.memLp b).integrable (by norm_num))
 
-run_cmd recordBoundary "SAME_LIFT_JET_AND_COMPATIBLE_BODY"
 
 private theorem subtract_lift (H : Submodule ℝ A) (avg : H →L[ℝ] ℝ)
     (constant : ℝ →L[ℝ] H) (trace : H →L[ℝ] M) (P : Submodule ℝ Data)
@@ -299,6 +292,5 @@ let E4 := S4StereographicMetric.E4;
       (fun a => (hInverse a).2.2.2) data lift hSmooth (fun θ => (hNormal θ).1) hSameFlux hSameWeak
   exact ⟨ell,lapLift,e,hSmooth,hComp,hNormal,he0,he1,hLap,hZ,hVol,hSurf,hTest,hRec⟩
 
-run_cmd recordBoundary "SAME_INVERSE_AND_MEAN_ZERO_UNIQUENESS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseSubtractsItsActualNormalLift

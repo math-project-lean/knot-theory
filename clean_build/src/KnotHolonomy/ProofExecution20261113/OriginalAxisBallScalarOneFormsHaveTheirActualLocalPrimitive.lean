@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndChartValuesDescendToTheSameGlobalSection
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalWeakAdjointJetsTransferToTheirActualCover
-import KnotHolonomy.Dots.Development.FlatCorrespondence.LocalPoincare
 
 noncomputable section
 open Set Function Filter Bundle Manifold

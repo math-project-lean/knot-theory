@@ -5,7 +5,7 @@ open Set Filter Function MeasureTheory
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology InnerProductSpace ENNReal ContDiff
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000
@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDWeakEndCutoffHasItsExac
 
 universe v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1122:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7696050743b2_B1122_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def realNormalTest (o k : ℝ) (ψ : ℝ → ℝ) (t : ℝ) : ℝ :=
   (o^2-k^2) * ψ t - deriv (deriv ψ) t + 2*k * deriv ψ t
@@ -81,7 +69,6 @@ private theorem integral_mul_real_test {μ : Measure ℝ} [IsFiniteMeasureOnComp
     (Complex.continuous_ofReal.comp hp).memLp_of_hasCompactSupport (hs.comp_left (by simp))
   exact hf.integrable_mul hpL
 
-run_cmd recordBoundary "EXACT_CUTOFF_TEST_DIFFERENTIAL"
 
 private theorem cutoff_real_mode (o k : ℝ) (I : Set ℝ) (μ : Measure ℝ)
     [IsFiniteMeasureOnCompacts μ] {u du y : ℝ → ℂ}
@@ -157,7 +144,6 @@ private theorem cutoff_real_mode (o k : ℝ) (I : Set ℝ) (μ : Measure ℝ)
         simp only [A,R,Pi.mul_apply,Complex.ofReal_mul]
         ring
 
-run_cmd recordBoundary "ACTUAL_RESTRICTED_REAL_WEAK_COMMUTATOR"
 
 private theorem zero_padded_pair {I : Set ℝ} (hI : MeasurableSet I)
     {f g : ℝ → ℂ} (h : f =ᵐ[(volume : Measure ℝ)] I.indicator g) (ψ : ℝ → ℂ) :
@@ -235,7 +221,6 @@ private theorem complex_tests_of_real_tests (o k : ℝ)
       apply integral_congr_ae
       exact Eventually.of_forall fun t => by dsimp only; rw [conj_parts,hReadR,hReadJ]; ring
 
-run_cmd recordBoundary "EXACT_COMPLEX_WEAK_TESTS"
 
 private theorem coefficient_memLp {V : Type v} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [CompleteSpace V] (b : HilbertBasis ℕ ℂ V) (μ : Measure ℝ) (f : Lp V 2 μ) (j : ℕ) :
@@ -243,7 +228,6 @@ private theorem coefficient_memLp {V : Type v} [NormedAddCommGroup V] [InnerProd
   simpa only [HilbertBasis.repr_apply_apply] using
     (show MemLp (fun t : ℝ => inner ℂ (b j) (f t)) 2 μ from (innerSL ℂ (b j)).comp_memLp f)
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 theorem the_same_weak_end_cutoff_enters_the_literal_joint_Fourier_graph :
 ∀ (V : Type v) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V],
@@ -331,7 +315,6 @@ theorem the_same_weak_end_cutoff_enters_the_literal_joint_Fourier_graph :
           rw [hCoeffCast,hCoeffCast]
           simp only [mode,HilbertBasis.repr_apply_apply,inner_smul_right]
     · simp [ht,hti]
-  run_tac liftM (recordBoundary "ACTUAL_LP_CUTOFF_AND_MODE_READS")
   have hModal : modalCompactWeakNormal b (freq e) κ U Y := by
     intro j ψ hψ hψc
     apply complex_tests_of_real_tests (freq e j) κ
@@ -363,10 +346,7 @@ theorem the_same_weak_end_cutoff_enters_the_literal_joint_Fourier_graph :
           (coefficient_memLp b μ du j) (coefficient_memLp b μ y j) hfirst hsecond hχ hχI hφ hφc
       _ = _ := (zero_padded_pair hI (hUMode j)
         (fun t => (realNormalTest (freq e j) κ φ t : ℂ))).symm
-  run_tac liftM (recordBoundary "ACTUAL_FULL_LINE_MODAL_WEAK_GRAPH")
   exact ⟨U,Y,hUa,hYa,hModal,modalWeakNormal_implies_jointFourierGraph b δ freq e U Y hModal⟩
 
-run_cmd recordBoundary "ACTUAL_JOINT_FOURIER_GRAPH"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeakEndCutoffHasItsExactFullCylinderFourierGraph

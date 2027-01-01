@@ -14,17 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.SmoothUnitSectionsOfSameFiniteProj
 private abbrev Base (d : ℕ) := EuclideanSpace ℝ (Fin d)
 private abbrev Fiber (n : ℕ) := EuclideanSpace ℂ (Fin n)
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B793:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7a41825aea6a_B793_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def unitVector {n : ℕ} (v : Fiber n) : Fiber n := ‖v‖⁻¹ • v
 
@@ -69,7 +58,6 @@ private def projectionWalk {d n : ℕ} (P : Base d → Fiber n →L[ℂ] Fiber n
   | 0 => fun _ => e₀
   | k + 1 => fun x => unitVector (P (scaledPoint N (k + 1) x) (projectionWalk P N e₀ k x))
 
-run_cmd recordBoundary "SMOOTH_REAL_NORMALIZATION_AND_NONZERO_STEP"
 
 theorem the_same_smooth_projector_has_its_unit_section_near_the_closed_ball :
 ∀ (d n : ℕ),
@@ -122,7 +110,6 @@ theorem the_same_smooth_projector_has_its_unit_section_near_the_closed_ball :
   have hOperatorNear {k : ℕ} (hk : k + 1 ≤ N) {x : X} (hx : x ∈ U) :
       dist (P (scaledPoint N (k + 1) x)) (P (scaledPoint N k x)) < 1 / 2 :=
     hNear _ (hScaledIn hk hx) _ (hScaledIn ((Nat.le_succ k).trans hk) hx) (hAdjacent k hx)
-  run_tac do liftM (recordBoundary "UNIFORM_STEPS_OF_SAME_PROJECTOR_ON_CLOSED_BALL")
   have hWalk (k : ℕ) (hk : k ≤ N) :
       ContDiffOn ℝ ∞ (projectionWalk P N e₀ k) U ∧ projectionWalk P N e₀ k 0 = e₀ ∧
       ∀ x ∈ U, ‖projectionWalk P N e₀ k x‖ = 1 ∧
@@ -155,7 +142,6 @@ theorem the_same_smooth_projector_has_its_unit_section_near_the_closed_ball :
         have hFixed : P (scaledPoint N (k + 1) x) (f x) = f x :=
           congrArg (fun L : F →L[ℂ] F => L (projectionWalk P N e₀ k x)) hIdem
         simp only [unitVector, ContinuousLinearMap.map_smul_of_tower, hFixed]
-  run_tac do liftM (recordBoundary "FINITE_SMOOTH_UNIT_RECURSION_PRESERVES_ORIGINAL_CENTRE")
   obtain ⟨hFinalSmooth, hFinalCentre, hFinal⟩ := hWalk N le_rfl
   refine ⟨projectionWalk P N e₀ N, hFinalSmooth, hFinalCentre, ?_⟩
   intro x hx
@@ -163,6 +149,5 @@ theorem the_same_smooth_projector_has_its_unit_section_near_the_closed_ball :
     simp [scaledPoint, div_self (ne_of_gt hNpos)]
   simpa only [hEnd] using hFinal x hx
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SmoothUnitSectionsOfSameFiniteProjectorOnClosedBall

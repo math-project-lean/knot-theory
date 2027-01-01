@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeWeightedFullInverseHasTheSameInhomogeneousPhysicalWeakEquation
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualExtendedScalarSolutionSatisfiesItsInhomogeneousRegularWeakForm
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -24,18 +22,6 @@ set_option backward.isDefEq.respectTransparency false
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1417:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1cef743e6e6d_B1417_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -234,7 +220,6 @@ private def literalOriginalJudgment : Prop :=
                     ∫ q : P, inner ℝ ((y - gR c - (L₀ - Nref) x).val.ofLp 0 q) (val v q) ∂(Measure.restrict μ U)
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -287,7 +272,6 @@ theorem the_same_weighted_inverse_has_both_weak_equations_with_the_literal_conne
         hCore Nref Qref hNref hQx hQy ζ hζ hPar hUnit hζValue
         hν z₀ b freq readScalar ι TB hRot hι hNativeGraph hDiag
         γ hγ hδ hGap hFreqZero hFreqGap hc hfInv hb
-  run_tac liftM (recordBoundary "SAME_B1412_ACTUAL_FULL_INVERSE_AND_WEAK_FORM")
 
 
   obtain ⟨hWeight,_,hPositive,_⟩ :=
@@ -326,12 +310,10 @@ theorem the_same_weighted_inverse_has_both_weak_equations_with_the_literal_conne
       (fun p : P => (gRef c).val.ofLp 0 p) =ᵐ[μ]
        (fun p => (S.weight p)⁻¹ • val (Δref (c • cR)) p) :=
     hNormalized _ _ (hgRefCore c)
-  run_tac liftM (recordBoundary "SAME_REFERENCE_CORE_AND_CARTAN_COLUMN_NORMALIZED_READS")
   have hWeakRef :=
     OriginalASDActualExtendedScalarSolutionSatisfiesItsInhomogeneousRegularWeakForm.the_same_original_extended_scalar_solution_has_the_actual_normalized_inhomogeneous_weak_form
       S hGeom (fun e : Bool => e = false) hWeight (fun a => (hFrames a).1) (fun a => (hFrames a).2.2.2)
         S.reference Dref X Y hY encX Nref hNormCore cR gRef LrefExt hNormCartan hLref
-  run_tac liftM (recordBoundary "SAME_COMPLETED_REFERENCE_GREEN_IDENTITY")
   refine ⟨L₀,gR,gRef,L,LrefExt,hCartanSmooth,hL₀Core,hgRCore,hgRefCore,hL,hLref,hCompact,
     hFred,hRefFred,hRefCoker,hRange,hRefRange,hIndex,hRefIndex,
     R,Rfull,hR,hRfull,hInverse,hRight,hLeft,bound,hBound,hBoundRange,hBoundFull,?_⟩
@@ -351,7 +333,6 @@ theorem the_same_weighted_inverse_has_both_weak_equations_with_the_literal_conne
     _ = _ := by rw [hRefSource]
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_weighted_inverse_has_both_weak_equations_with_the_literal_connection_difference
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightedInverseHasTheReferenceWeakEquationWithItsExactConnectionForcing

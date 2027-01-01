@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheSameFixedTableCarriesBothTranslatedReadingsAndBothVanishingCosts
-import KnotHolonomy.ProofExecution20261113.OriginalOneNormalizedEndReadingSuppliesBothExteriorGauges
 
 noncomputable section
 set_option autoImplicit false

@@ -1,11 +1,8 @@
 import Lean
 import Lean.Util.CollectAxioms
 import KnotHolonomy.ProofExecution20261113.SameOriginalBodyTraceSatisfiesItsActualMixedCartanEvolution
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframe
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframeRegularity
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyAtomsKeepTheirActualPhysicalGradients
-import KnotHolonomy.ProofExecution20261113.OriginalASDPerturbedCoreHasItsActualEndRestrictions
 
 noncomputable section
 open Set Filter Function Bundle MeasureTheory Manifold Matrix

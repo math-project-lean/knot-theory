@@ -3,7 +3,7 @@ import KnotHolonomy.ProofExecution20261113.OriginalInfinityAnnularPatchesHaveThe
 noncomputable section
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 open Set Filter MeasureTheory Matrix Function
 open scoped _root_.Topology ContDiff ENNReal BigOperators InnerProductSpace Matrix Matrix.Norms.Elementwise
 

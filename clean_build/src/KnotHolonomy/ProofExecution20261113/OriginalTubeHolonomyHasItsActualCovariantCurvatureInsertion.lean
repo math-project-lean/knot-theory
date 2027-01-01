@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBoundarySignedHolonomyAtomHasItsActualBanachDerivative
 import KnotHolonomy.ProofExecution20261113.OriginalSmoothMatrixTransportHasItsActualParametricTimePath
-import KnotHolonomy.Dots.Development.ManifoldConnections.Pullback
 import Mathlib.Tactic.NoncommRing
 
 noncomputable section

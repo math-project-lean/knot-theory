@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
 import KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetQuotient
 import KnotHolonomy.ProofExecution20261113.S4NativeWeakCovariantGraph
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
 noncomputable section
@@ -44,23 +43,6 @@ open scoped MeasureTheory
 open scoped ENNReal
 open scoped Bundle
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B253:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dc5ed14dfae3_B253_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B253" then
-    IO.FS.withFile "B253_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 def roundWeakCovariantHilbertGraph :
   ∀ (V : S4StereographicMetric.S4 → Type u)
@@ -102,7 +84,6 @@ theorem roundWeakCovariantHilbertGraph_value :
   intros
   rfl
 
-run_cmd recordBoundary "LITERAL_WITHLP_GRAPH_AND_VALUE_END"
 
 
 private theorem closed_graph_hilbert_structure {Sec Jet : Type u}
@@ -174,7 +155,6 @@ private theorem closed_graph_hilbert_structure {Sec Jet : Type u}
   · intro x y
     exact WithLp.prod_inner_apply (𝕜 := ℂ) x.1 y.1
 
-run_cmd recordBoundary "HILBERT_PRODUCT_PROJECTIONS_AND_COMPLETENESS_END"
 
 theorem roundWeakCovariantHilbertGraph_complete_norm_projections :
   ∀ (V : S4StereographicMetric.S4 → Type u)
@@ -214,7 +194,5 @@ theorem roundWeakCovariantHilbertGraph_complete_norm_projections :
   exact closed_graph_hilbert_structure
     (S4NativeWeakCovariantGraph.roundWeakCovariantGraph V D ev) hClosed hSingle hDense
 
-run_cmd recordBoundary "EXACT_NATIVE_QUOTIENT_HILBERT_GRAPH_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSobolevGraphHilbert

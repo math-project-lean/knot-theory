@@ -12,23 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSameFlatNonlinearCon
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter Function
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators Matrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B491:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_55feaf306c84_B491_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B491" then
-    IO.FS.withFile "B491_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem transport_tested_identity {μ : Measure E4} {w g W V φ ψ : E4 → ℝ}
     (hW : W =ᵐ[μ] w) (hV : V =ᵐ[μ] g)
@@ -47,7 +30,6 @@ private theorem transport_tested_identity {μ : Measure E4} {w g W V φ ψ : E4 
   rw [integral_congr_ae hLeft, integral_congr_ae hRight]
   exact h.2.2
 
-run_cmd recordBoundary "EXACT_AE_REPRESENTATIVES_TRANSPORT_BOTH_WEAK_TEST_INTEGRALS"
 
 theorem original_same_flat_cutoff_has_holder_field_and_weak_gradient :
   let μ : Measure E4 := volume;
@@ -123,8 +105,6 @@ theorem original_same_flat_cutoff_has_holder_field_and_weak_gradient :
   intro c j i φ hφ hφC hφU
   exact transport_tested_identity (hW c i).2.1 (hV c j i).2.1 ((hG c j i).2.2 φ hφ hφC hφU)
 
-run_cmd recordBoundary "ONE_ACTUAL_MORREY_CONSTANT_FOR_ORIGINAL_FIELD_AND_GRADIENT_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSameFlatNonlinearContinuousGradient

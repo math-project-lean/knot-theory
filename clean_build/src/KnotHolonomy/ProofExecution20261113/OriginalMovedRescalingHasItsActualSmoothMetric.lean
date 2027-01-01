@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalNormalizedDeckMetricSuppliesItsActualSmallDilation
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallMetricSuppliesItsActualDensityAndConormalBounds
 
 noncomputable section
 open Set Filter MeasureTheory Matrix
@@ -74,7 +73,7 @@ def ExpectedActualMovedRescalingHasItsPhysicalSmoothMetricCoefficients : Prop :=
               ∀ i j : Fin 4, Gₙ (rot γ x) i j = ∑ k : Fin 4, ∑ l : Fin 4,
                 rotationEntry (rot γ) i k * Gₙ x k l * rotationEntry (rot γ) j l
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4200000
 

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalIntegralMeridianFunctionalExtendsByPhysicalExcision
-import KnotHolonomy.Topology.CircleFundamentalGroup
 
 noncomputable section
 set_option autoImplicit false

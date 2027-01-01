@@ -1,7 +1,4 @@
 import KnotHolonomy.FullContracts20261013.CobordismPerturbationData
-import KnotHolonomy.FullContracts20261013.BoundaryOrbifoldSobolevZero
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollarAdmission
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframe
 import KnotHolonomy.ProofExecution20261113.SourceNativeJetReadout
 
 /-!

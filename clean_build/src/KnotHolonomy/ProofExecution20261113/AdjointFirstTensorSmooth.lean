@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.AdjointFirstCovariantTensor
-import KnotHolonomy.ProofExecution20261113.AdjointTensorEvaluation
-import KnotHolonomy.ProofExecution20261113.LeviCivitaSmooth
 
 noncomputable section
 set_option autoImplicit false

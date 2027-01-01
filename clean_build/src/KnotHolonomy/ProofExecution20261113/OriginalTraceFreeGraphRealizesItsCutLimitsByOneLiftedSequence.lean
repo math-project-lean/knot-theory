@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalGraphCoreSequencesAdmitSimultaneousLiftedWedgeCuts
-import KnotHolonomy.ProofExecution20261113.OriginalTraceFreeGraphSuppliesSpatiallyCompactFiniteCutApproximations
 
 
 noncomputable section

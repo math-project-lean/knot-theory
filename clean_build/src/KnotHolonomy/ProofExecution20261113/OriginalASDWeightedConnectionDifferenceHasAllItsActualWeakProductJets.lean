@@ -12,21 +12,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDWeightedConnectionDifferenceHasAllItsActualWeakProductJets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1438:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1438_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_99b45cfb33da_B1438_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
@@ -285,7 +270,6 @@ private theorem packet_finset_sum {d m : ℕ} {O : Set E4} {I : Type*}
     exact packet_add (h i (Finset.mem_insert_self i s))
       (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
 
-run_cmd recordBoundary "RESTRICTION_OF_LITERAL_WEAK_JETS_AND_FINITE_SUMS"
 
 private abbrev Mmul {d : ℕ} (M : E4 → End d) (f : Field d) : Field d := fun w x =>
   ((splitWord w).map fun p => iterEnd p.1 M x (f p.2 x)).sum
@@ -448,7 +432,6 @@ private theorem bracket_rule (d : ℕ) (x₀ : E4) (R r : ℝ)
           (mul_nonneg (countWords_pos s).le ha))
     _ = C * A * B := by dsimp [C]; ring
 
-run_cmd recordBoundary "EXACT_SMOOTH_MULTIPLICATION_AND_ZERO_ORDER_BRACKET_RULES"
 
 private theorem packet_sum4 {d m : ℕ} {O : Set E4} {f : Fin 4 → Field d} {K : ℝ}
     (h : ∀ i, Packet d O m (f i) K) :
@@ -659,7 +642,6 @@ private theorem same_connection_assembly (d : ℕ) (U : Set E4) (x₀ : E4) (R r
   have he : 4 * (4 * (K * (10 * L))) = D * (α + α^2) * β := by dsimp [D,L]; ring
   exact he ▸ packet_neg hSum
 
-run_cmd recordBoundary "ALL_LITERAL_FIRST_ORDER_LOWER_AND_NESTED_BRACKET_TERMS"
 
 theorem the_same_two_first_order_and_all_lower_connection_terms_have_their_ordered_weak_jets :
 ∀ d : ℕ,
@@ -736,8 +718,6 @@ theorem the_same_two_first_order_and_all_lower_connection_terms_have_their_order
   exact ⟨out,hW,fun w hw => (hData w hw).1,
     fun k i hk => (hData (List.ofFn i) (by simpa only [List.length_ofFn] using hk)).2⟩
 
-run_cmd recordBoundary "LITERAL_AGY58_SIGNS_AND_ACTUAL_ORDERED_JETS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightedConnectionDifferenceHasAllItsActualWeakProductJets

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalFixedAxisHasItsEquivariantNativeTubeCharts
-import KnotHolonomy.ProofExecution20261113.OriginalRadiusPreservingKillingGaugeDescendsItsActualClutch
 
 noncomputable section
 open Set Filter Function
@@ -12,24 +11,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalOrderedAxisProjectionGivesItsAdaptedLocalFrame
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B868:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d8e6d98552a5_B868_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B868" then
-    IO.FS.withFile "B868_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
@@ -118,7 +99,6 @@ private theorem projection_preserves_first_eigenvalue (D : K) (lam : F) (hne : l
       rw [hzero, Matrix.mulVec_zero, smul_zero]
   exact DFunLike.congr_fun hLin v
 
-run_cmd recordBoundary "ORIGINAL_BASE_RETRACTION_AND_ORDERED_SPECTRAL_PROJECTION"
 
 private def lengthSq (v : F) : ℝ := Complex.normSq (v 0) + Complex.normSq (v 1)
 
@@ -228,7 +208,6 @@ private theorem frame_diagonalizes (D : K) (lam : F) (hprod : lam 0 * lam 1 = 1)
   · change Q 1 1 = Matrix.diagonal lam 1 1
     simpa only [Matrix.diagonal_apply_eq] using hLast
 
-run_cmd recordBoundary "ACTUAL_NORMALIZED_TWO_COLUMNS_AND_ORDERED_SPECIAL_UNITARY_DIAGONAL"
 
 private theorem projected_coord_smooth (O : Set E4) (δ : E4 → K)
     (hδ : ContDiffOn ℝ ∞ δ O) (lam v₀ : F) (i : Fin 2) :
@@ -311,7 +290,6 @@ private theorem retracted_frame (O : Set E4) (hO : IsOpen O) (W : Set E2) (hW : 
   · intro t x
     exact congrArg H (base_scale t x)
 
-run_cmd recordBoundary "SMOOTH_NATIVE_FRAME_AND_ZERO_RADIAL_DERIVATIVE"
 private theorem adapted_frame (lam : F) (hDistinct : lam 0 ≠ lam 1)
     (hProd : lam 0 * lam 1 = 1) (O : Set E4) (hO : IsOpen O) (δ : E4 → K)
     (hδ : ContDiffOn ℝ ∞ δ O) (hG : ∀ x ∈ O, δ x ∈ G)
@@ -364,7 +342,6 @@ private theorem adapted_frame (lam : F) (hDistinct : lam 0 ≠ lam 1)
   exact ⟨Real.sqrt_pos.2 hy.2, rfl, hHG y hy,
     frame_diagonalizes _ _ hProd (hG (emb y) hy.1) _ (hHG y hy) hNu⟩
 
-run_cmd recordBoundary "SAME_LOCAL_ORDERED_AXIS_FRAME_ASSEMBLED"
 
 
 theorem the_original_ordered_axis_projection_gives_its_adapted_local_frame :
@@ -412,8 +389,6 @@ let radial := fun x : E4 => (!₂[0,0,x 2,x 3] : E4);
   dsimp only [E4₀, E2₀, F₀, K₀, G₀, scale₀, base₀, emb₀, radial₀, lambda, τ, P] at hδ hG hEig hy₀ ⊢
   exact adapted_frame (phases ell ζ) hDistinct hProd O hO δ hδ hG hEig y₀ hy₀
 
-run_cmd recordBoundary "EXACT_ORIGINAL_ORDERED_FRAME_CONTRACT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalOrderedAxisProjectionGivesItsAdaptedLocalFrame

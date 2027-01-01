@@ -16,24 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalPhysicalTubeCoefficientsSa
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B874:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_68b1aabf5edd_B874_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B874" then
-    IO.FS.withFile "B874_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev S := S4StereographicMetric.S4
 private abbrev E4 := S4StereographicMetric.E4
@@ -143,7 +125,6 @@ private theorem rotating_push (θ : ℝ) (N : E4 → S)
       (mfderiv 𝓘(ℝ, E4) (𝓡 4) N (rotate θ x) a : E4)) hRotate
   exact Bundle.TotalSpace.ext hBase (heq_of_eq (hRVector.symm.trans (hSameVector.trans (hNVector.trans hNFinal))))
 
-run_cmd recordBoundary "ORIGINAL_NORMAL_ROTATION_AND_NATIVE_TANGENT_CHAIN"
 
 private def matrixEntry (i j : Fin 2) : K →L[ℝ] ℂ :=
   let row : K →L[ℝ] (Fin 2 → ℂ) := ContinuousLinearMap.proj i
@@ -259,7 +240,6 @@ private theorem physical_coefficients (E : ASDSectors.NativeSU2Bundle.{u} S)
   rw [hRead (rotate θ x) (rotate θ v), hRead x v]
   exact hn
 
-run_cmd recordBoundary "B871_READOUT_B872_SKEW_AND_B873_DECK_LAW_ON_SAME_TUBE"
 
 
 theorem the_original_physical_tube_coefficients_satisfy_their_variable_deck_law :
@@ -324,8 +304,6 @@ let read := fun (a : Fin 4 → E4 → K) (x v : E4) => ∑ i : Fin 4, v i • a 
   exact physical_coefficients E A hA hC hHerm hDetA θ lift hDetL hTransport U s hU hs hFrame
     N O hN hO hMap hRotate hEq
 
-run_cmd recordBoundary "EXACT_ORIGINAL_VARIABLE_DECK_CONTRACT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalPhysicalTubeCoefficientsSatisfyTheirVariableDeckLaw

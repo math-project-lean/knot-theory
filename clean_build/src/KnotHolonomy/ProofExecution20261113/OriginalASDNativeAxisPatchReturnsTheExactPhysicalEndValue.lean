@@ -1,12 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSingularEndFlatGreenJetsAreOneBoundedInput
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalGreenSolutionHasItsNativeLocalizedH2Return
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedFullCoverReadIdentifiesItsActualPhysicalZeroJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetReadsAndExtendsItsActualEndColors
-import KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
-import KnotHolonomy.ProofExecution20261113.OriginalASDNormalUniformizerIsTheSameOpenDeckQuotient
-import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisBodyBumpDescendsContinuouslyOnTheAmbient
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndColorsReadTheSameWeightedFullCoverFibers
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeCovariantJetSupportIsDeterminedByItsZeroRead
 
 noncomputable section
@@ -33,18 +27,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1334:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_240884dd51f5_B1334_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -324,7 +306,6 @@ private def literalOriginalJudgment : Prop :=
                                            fun _ => 0)
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev E4 := Model 4
 
@@ -457,7 +438,6 @@ theorem the_same_original_axis_end_patch_has_its_actual_native_h2_return_and_inn
   refine ⟨Full,Local,hNorm,hFull,hLocal,?_⟩
   intro read u ustar
   refine ⟨hComplexGreen,hRealGreen,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1315_CYLINDER_AND_ORIGINAL_GREEN_FIELDS")
   intro μp Z0 H0 EndColor Tensor zeroRead Jet Native ColorFrame Extend hFrame hExtend
   intro hWeight hWeightPos s basePoint V4 Mat ad Cb U Fcover off pc ec ht x₀
   intro t₀ a b₀ ha hat htb base c k₀ R S₀ hk₀ hRpos hR hRS hCenter ell q₀ hq β hβ hCollar
@@ -482,7 +462,6 @@ theorem the_same_original_axis_end_patch_has_its_actual_native_h2_return_and_inn
   dsimp only at hLoc
   obtain ⟨EndRead,gram,lower,zero,hRead,hGram,hGramPos,hLower,hZero,_,Cflat,_,Input,hInput⟩ :=
     hLoc
-  run_tac liftM (recordBoundary "SAME_FINITE_DECK_AND_B1336_BOUNDED_FLAT_INPUT")
   obtain ⟨r,R₁,χ,η,hr,hrR,hQc,hQW,hχ,hη,hχOne,hχeta,hχQ,hηQ,hInvariant,Read,Restore,
       hReadCore,hCore,hReadValue⟩ :=
     OriginalASDPhysicalGreenSolutionHasItsNativeLocalizedH2Return.the_same_weak_solution_returns_with_original_native_second_order_jets
@@ -547,7 +526,6 @@ theorem the_same_original_axis_end_patch_has_its_actual_native_h2_return_and_inn
       (∀ n (p : P), p ∉ Phys → (core n).val.val p = 0) ∧
       Tendsto (fun n => ASDDomains.jetMap S.bundle J S.atlas g μp Aref Dref 0 2 (core n))
         atTop (𝓝 (hRet j f).val) := hCore (Input j f).1 (Input j f).2.1 (Input j f).2.2
-  run_tac liftM (recordBoundary "SAME_B1310_RESTORE_AND_SATURATED_PHYSICAL_COMPACT_SET")
 
   obtain ⟨v₀,hv₀,hInv₀,hDescend⟩ :=
     OriginalASDFullAxisBodyBumpDescendsContinuouslyOnTheAmbient.same_full_axis_scalar_bump_has_the_literal_ambient_plateau_and_all_its_native_lifts
@@ -662,7 +640,6 @@ theorem the_same_original_axis_end_patch_has_its_actual_native_h2_return_and_inn
         bump (ASDGeometry.uniformizingMap G ν (S.atlas.charts t).chart z)
       have hn := (hDeckFiber z (ASDAdjoint.deckCoordinates ν k z)).2 ⟨k,rfl⟩
       exact congrArg (bump ∘ (S.atlas.charts t).chart.chart) hn⟩
-  run_tac liftM (recordBoundary "ACTUAL_AMBIENT_CUT_AND_SMALLER_RADIAL_PARTITION_BUMP")
   obtain ⟨Change,hChange,hReadNative⟩ :=
     OriginalASDCompletedFullCoverReadIdentifiesItsActualPhysicalZeroJet.the_same_full_cover_h2_read_identifies_the_exact_completed_physical_zero_jet
       S hGeom hGeom.metric.1 s basePoint Q hQc hQU (fun p hp => (hImage p hp).2) hSaturated
@@ -770,7 +747,6 @@ theorem the_same_original_axis_end_patch_has_its_actual_native_h2_return_and_inn
       rw [hT] at h
       exact h.trans hv
     rw [(ColorFrame (p z)).symm_apply_eq.mpr hC.symm, hChange, hT, ← hv, hRead]
-  run_tac liftM (recordBoundary "SAME_WEIGHTED_COORDINATE_AND_PHYSICAL_FIBER_READS")
   have hCutNorm : ∃ C : ℝ, ∀ y : M, ‖Cut y‖ ≤ C := by
     obtain ⟨C,hC⟩ := hCutCompact.exists_bound_of_continuousOn hCutCont.continuousOn
     refine ⟨max C 0,fun y => ?_⟩
@@ -813,7 +789,6 @@ theorem the_same_original_axis_end_patch_has_its_actual_native_h2_return_and_inn
       ContinuousMultilinearMap.uncurry0 ℝ V4 (χ z.val • (Input j f).1 z.val) at hz
     rw [hz,ContinuousMultilinearMap.uncurry0_apply]
     exact hw
-  run_tac liftM (recordBoundary "SAME_B1327_PHYSICAL_CUTOFF_EQUALITY_ON_THE_SATURATED_SET")
 
   let embed : Core → Jet := ASDDomains.jetMap S.bundle J S.atlas g μp Aref Dref 0 2
   have hCoreZero (a : Core) : (fun p : P => (embed a).ofLp 0 p) =ᵐ[μp] zeroRead a.val.val := by
@@ -893,14 +868,12 @@ theorem the_same_original_axis_end_patch_has_its_actual_native_h2_return_and_inn
       (fun p : P => (hRet j f).val.ofLp k p) =ᵐ[μp.restrict Physᶜ] fun _ => 0 :=
     (ae_restrict_iff' hPhys.measurableSet.compl).2
       (hSlots Phys hPhys (hRet j f) (hZeroOutside j f) k)
-  run_tac liftM (recordBoundary "ALL_MEASURED_NATIVE_JETS_HAVE_THE_EXACT_CLOSED_SUPPORT")
   exact ⟨r,R₁,χ,η,hr,hrR,hQW,hQc,hχ,hη,hχOne,hχeta,hχQ,hηQ,hInvariant,hPhys,
     (fun p hp => (hImage p hp).1),hWide,hWideCenter,hWideIn,Cut,bump,Plate,Ksupp,
     hCutCont,hCutCompact,hCutSupp,hCutValue,hCutOne,hPlate,hPlateCenter,hPlateIn,hKcomp,hKWide,
     hBcont,hBcomp,hBbounds,hBone,hBSupp,hBsmooth,hBcharts,hRet,hSupportCore,hRetAll,hWideRead,hJetOutside⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_axis_end_patch_has_its_actual_native_h2_return_and_inner_partition_bump
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeAxisPatchReturnsTheExactPhysicalEndValue

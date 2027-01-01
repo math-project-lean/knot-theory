@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSelectedSourceUsesItsActualFrames
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Matrix InnerProductSpace

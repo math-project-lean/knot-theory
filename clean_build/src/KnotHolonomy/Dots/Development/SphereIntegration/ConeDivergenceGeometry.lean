@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeHodgeRegularity
-import KnotHolonomy.Dots.Development.GaugeGeometry.TangentFormRegularity
 
 /-! Actual coordinate volume density and genuinely smooth raised coordinate
 covectors for the ordinary cone-volume divergence. -/

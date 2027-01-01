@@ -5,25 +5,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalClosedBallHasItsActualLpFirstJetInterpolation
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1033:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b473e5fa2b48_B1033_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -136,7 +124,6 @@ private theorem along_ray_deriv (f : E → ℝ) (h : ℝ) (c x : E) (s : ℝ)
   rw [hv] at hdf
   exact hdf
 
-run_cmd recordBoundary "ACTUAL_CLOSED_BALL_JETS_AND_INWARD_RAYS_DECL_DONE"
 
 private abbrev averageRay (h : ℝ) (c : E) (f : E → ℝ) (x : E) : ℝ :=
   ∫ s, |closed.indicator f (ray h c x s)| ∂timeVol
@@ -253,7 +240,6 @@ private theorem ray_taylor_bound (u : E → ℝ) (hu : ContDiffOn ℝ 2 u closed
       · intro i _
         exact (continuousOn_finsetSum _ fun j _ => hA i j).integrableOn_compact isCompact_Icc
 
-run_cmd recordBoundary "SAME_WITHIN_JETS_TAYLOR_REMAINDER_DECL_DONE"
 
 private theorem norm_power_integral (p : ℝ) (hp : 0 < p) {f : E → ℝ}
     (hf : MemLp f (ENNReal.ofReal p) volB) :
@@ -345,7 +331,6 @@ private theorem endpoint_size (p : ℝ) (hp : 0 < p) (f : E → ℝ)
   rw [norm_power_integral p hp hMF, ← hmNorm, norm_power_integral p hp hMExt]
   simpa only [F,abs_abs] using inward_affine_moment p hp _ hm M hMbound h c 1 hh hhalf hc (by simp [timeSet])
 
-run_cmd recordBoundary "LITERAL_HAAR_INWARD_AFFINE_MOMENT_AND_ENDPOINT_DECL_DONE"
 
 set_option maxHeartbeats 1200000 in
 set_option linter.unusedTactic false in
@@ -369,7 +354,6 @@ private theorem measurable_probability_average {X : Type*} [MeasurableSpace X]
   have hJoint : Integrable (Function.uncurry fun x s => G x s ^ p) (μ.prod timeVol) :=
     Integrable.of_bound hPow.aestronglyMeasurable (M^p)
       (Eventually.of_forall fun z => hPowBound z.1 z.2)
-  run_tac liftM (recordBoundary "JOINT_REAL_POWER_INTEGRABLE")
   have hFM : StronglyMeasurable F := hm.stronglyMeasurable.integral_prod_right'
   have hF0 (x : X) : 0 ≤ F x := integral_nonneg (h₀ x)
   have hGM (x : X) : Measurable (G x) := by
@@ -378,7 +362,6 @@ private theorem measurable_probability_average {X : Type*} [MeasurableSpace X]
   have hGI (x : X) : Integrable (G x) timeVol :=
     Integrable.of_bound (hGM x).aestronglyMeasurable M
       (Eventually.of_forall fun s => by rw [Real.norm_of_nonneg (h₀ x s)]; exact hM x s)
-  run_tac liftM (recordBoundary "LITERAL_AVERAGE_AND_SLICES_MEASURABLE")
   have hFB (x : X) : F x ≤ M := by
     change (∫ s, G x s ∂timeVol) ≤ M
     have hi : Integrable (fun _ : ℝ => M) timeVol := integrable_const M
@@ -394,7 +377,6 @@ private theorem measurable_probability_average {X : Type*} [MeasurableSpace X]
     intro x
     rw [Real.norm_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _), abs_of_nonneg (hF0 x)]
     exact Real.rpow_le_rpow (hF0 x) (hFB x) hp0
-  run_tac liftM (recordBoundary "LITERAL_AVERAGE_REAL_POWER_INTEGRABLE")
   have hJensen (x : X) : |F x| ^ p ≤ ∫ s, G x s ^ p ∂timeVol := by
     rw [abs_of_nonneg (hF0 x)]
     have hi : Integrable (fun s => G x s ^ p) timeVol :=
@@ -445,7 +427,6 @@ private theorem averaged_size (p : ℝ) (hp : 1 ≤ p) (f : E → ℝ)
   rw [norm_power_integral p hp0 hMF, ← heNorm, norm_power_integral p hp0 hMExt]
   exact hMoment
 
-run_cmd recordBoundary "FULL_FIXED_TIME_JENSEN_FUBINI_SIZE_DECL_DONE"
 
 private theorem size_mono (p : ℝ) {f g : E → ℝ}
     (hf : MemLp f (ENNReal.ofReal p) volB) (hg : MemLp g (ENNReal.ofReal p) volB)
@@ -591,7 +572,6 @@ private theorem uniform_interpolation_step (p : ℝ) (hp : 2 < p) (h : ℝ) (hh 
     _ ≤ 32*K*N p u + 32*h^2*K*NH := add_le_add h₁ (le_refl _)
     _ = _ := by field_simp; ring
 
-run_cmd recordBoundary "TWO_RAYS_AND_ACTUAL_LP_INTERPOLATION_STEP_DECL_DONE"
 
 theorem same_original_closed_ball_smooth_jets_have_the_lp_interpolation_bound :
 let E4 := S4StereographicMetric.E4;
@@ -630,7 +610,5 @@ let E4 := S4StereographicMetric.E4;
   refine hStep.trans (add_le_add (mul_le_mul_of_nonneg_right hAbsorb ?_) (le_refl _))
   exact Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun j _ => ENNReal.toReal_nonneg))
 
-run_cmd recordBoundary "ORIGINAL_EXACT_WITHIN_FIRST_JET_INTERPOLATION_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalClosedBallHasItsActualLpFirstJetInterpolation

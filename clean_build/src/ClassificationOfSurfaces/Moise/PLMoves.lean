@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
 import ClassificationOfSurfaces.Moise.FinitePLHomeomorph
-import ClassificationOfSurfaces.Moise.ConeExtension
-import ClassificationOfSurfaces.Moise.FreeTriangleMove
 
 set_option backward.isDefEq.respectTransparency false
 

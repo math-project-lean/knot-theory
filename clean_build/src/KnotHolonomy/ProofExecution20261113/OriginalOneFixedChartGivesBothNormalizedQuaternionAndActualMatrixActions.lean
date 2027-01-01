@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalThePhysicalEnergyBoundsTheNormalizedGaugeInEveryMovingWindow
-import KnotHolonomy.ProofExecution20261113.OriginalQuaternionNormalizationKeepsTheCovariantDerivativeSmall
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 noncomputable section

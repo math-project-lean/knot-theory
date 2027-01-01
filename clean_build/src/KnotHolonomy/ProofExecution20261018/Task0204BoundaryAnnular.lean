@@ -33,12 +33,6 @@ open KnotHolonomy.Handoff20261011.TargetCanonicalMeridian
 open KnotHolonomy.Handoff20261011.TargetCanonicalMeridian.Annular
 open KnotHolonomy.Family.KnotExteriorPeripheralLoops
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_annular"
-  IO.FS.writeFile "_tmp_boundary_annular/stage_00.txt" "ELAB_STAGE_ANNULAR_00_IMPORTS_AND_OPTIONS\n"
-  IO.println "ELAB_STAGE_ANNULAR_00_IMPORTS_AND_OPTIONS"
-  (← IO.getStdout).flush
-
 /-- Joint longitude geometry with its knot parameter abstract. -/
 private def longitudeAnnulusMap (K : KnotType.Representative) :
     C(PositiveTubeRadius K × Circle, KnotComplement.Complement K) := by
@@ -55,12 +49,6 @@ private def longitudeAnnulusMap (K : KnotType.Representative) :
           (ν p).property.2⟩
       continuous_toFun := (hraw.congr (fun _ => rfl)).subtype_mk _ }
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_annular"
-  IO.FS.writeFile "_tmp_boundary_annular/stage_01.txt" "ELAB_STAGE_ANNULAR_01_FIRST_MAP\n"
-  IO.println "ELAB_STAGE_ANNULAR_01_FIRST_MAP"
-  (← IO.getStdout).flush
-
 /-- Actual mapping is a typed ContinuousMap composition, not higher-order inference. -/
 def actualLongitudeAnnulus (m : ℕ) (hm : 2 ≤ m) :
     C(PositiveTubeRadius (OrientedDoubleTwistEmbedding.actualRepresentative m) × Circle,
@@ -71,31 +59,13 @@ def actualLongitudeAnnulus (m : ℕ) (hm : 2 ≤ m) :
       KnotComplement.Complement (sourceEndpointRepresentative m))).comp
     (longitudeAnnulusMap (OrientedDoubleTwistEmbedding.actualRepresentative m))
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_annular"
-  IO.FS.writeFile "_tmp_boundary_annular/stage_02.txt" "ELAB_STAGE_ANNULAR_02_ACTUAL_LONGITUDE_ANNULUS\n"
-  IO.println "ELAB_STAGE_ANNULAR_02_ACTUAL_LONGITUDE_ANNULUS"
-  (← IO.getStdout).flush
-
 private theorem actualLongitudeAnnulus_base (m : ℕ) (hm : 2 ≤ m)
     (r : PositiveTubeRadius (OrientedDoubleTwistEmbedding.actualRepresentative m)) :
     actualLongitudeAnnulus m hm (r, 1) = actualMappedSourceAnnulus m hm (r, 1) := rfl
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_annular"
-  IO.FS.writeFile "_tmp_boundary_annular/stage_03.txt" "ELAB_STAGE_ANNULAR_03_ACTUAL_ANNULUS_BASE\n"
-  IO.println "ELAB_STAGE_ANNULAR_03_ACTUAL_ANNULUS_BASE"
-  (← IO.getStdout).flush
-
 def canonicalTubePoint (K : KnotType.Representative) : ↥(tubePart K) :=
   ⟨boundaryToComplement K (1, 1),
     ⟨boundarySource K (1, 1), boundarySource_mem_closed K (1, 1), rfl⟩⟩
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_annular"
-  IO.FS.writeFile "_tmp_boundary_annular/stage_04.txt" "ELAB_STAGE_ANNULAR_04_CANONICAL_TUBE_POINT\n"
-  IO.println "ELAB_STAGE_ANNULAR_04_CANONICAL_TUBE_POINT"
-  (← IO.getStdout).flush
 
 theorem tubeTorusMap_canonical (K : KnotType.Representative) :
     tubeTorusMap K (canonicalTubePoint K) = (1, 1) := by
@@ -105,12 +75,6 @@ theorem tubeTorusMap_canonical (K : KnotType.Representative) :
     exact (boundaryToExterior K (1, 1)).property
   rw [tubeDeformation_boundary K 1 (canonicalTubePoint K) he] at ht
   exact (congrArg (fun x : KnotComplement.Complement K => (x : KnotType.S3)) ht).symm
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_annular"
-  IO.FS.writeFile "_tmp_boundary_annular/stage_05.txt" "ELAB_STAGE_ANNULAR_05_TORUS_MAP_CANONICAL\n"
-  IO.println "ELAB_STAGE_ANNULAR_05_TORUS_MAP_CANONICAL"
-  (← IO.getStdout).flush
 
 /-- Lift the literal local path, retaining every point and both fixed endpoints. -/
 def actualLocalTubePath (m : ℕ) (hm : 2 ≤ m) :
@@ -128,12 +92,6 @@ def actualLocalTubePath (m : ℕ) (hm : 2 ≤ m) :
   source' := Subtype.ext (actualLocalCanonicalJoiningPath m hm).source
   target' := Subtype.ext (actualLocalCanonicalJoiningPath m hm).target
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_annular"
-  IO.FS.writeFile "_tmp_boundary_annular/stage_06.txt" "ELAB_STAGE_ANNULAR_06_ACTUAL_LOCAL_TUBE_PATH\n"
-  IO.println "ELAB_STAGE_ANNULAR_06_ACTUAL_LOCAL_TUBE_PATH"
-  (← IO.getStdout).flush
-
 theorem mapped_annular_joining_comp {R : ℝ} {X : Type*} [TopologicalSpace X]
     (f : C(AnnularRadius R × Circle, X)) (a b c : AnnularRadius R) :
     (mappedAnnularJoiningPath f a c 1).Homotopic
@@ -150,12 +108,6 @@ theorem mapped_annular_joining_comp {R : ℝ} {X : Type*} [TopologicalSpace X]
   have h := (actual_radialPath_comp a b c).map f₁
   simpa only [Path.map_trans, he] using h
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_annular"
-  IO.FS.writeFile "_tmp_boundary_annular/stage_07.txt" "ELAB_STAGE_ANNULAR_07_MAPPED_RADIAL_COMPOSITION\n"
-  IO.println "ELAB_STAGE_ANNULAR_07_MAPPED_RADIAL_COMPOSITION"
-  (← IO.getStdout).flush
-
 theorem actual_longitude_joining_eq (m : ℕ) (hm : 2 ≤ m)
     (a b : PositiveTubeRadius (OrientedDoubleTwistEmbedding.actualRepresentative m)) :
     mappedAnnularJoiningPath (actualLongitudeAnnulus m hm) a b 1 =
@@ -167,12 +119,6 @@ theorem actual_longitude_joining_eq (m : ℕ) (hm : 2 ≤ m)
       actualEndpointComplementDiffeomorph m hm
         (normalAnnulusMap _ 1 (radialPath a b t, Circle.path 1 1 t))
   simp only [Circle.path_self, Path.refl_apply]
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_annular"
-  IO.FS.writeFile "_tmp_boundary_annular/stage_08.txt" "ELAB_STAGE_ANNULAR_08_ACTUAL_LONGITUDE_JOINING\n"
-  IO.println "ELAB_STAGE_ANNULAR_08_ACTUAL_LONGITUDE_JOINING"
-  (← IO.getStdout).flush
 
 #check actualLongitudeAnnulus
 #check canonicalTubePoint

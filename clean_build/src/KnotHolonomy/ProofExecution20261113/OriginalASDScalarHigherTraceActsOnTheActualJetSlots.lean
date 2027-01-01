@@ -18,18 +18,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1473:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_877f5c87b05b_B1473_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem sum_slots_le {α β : Type*} [Fintype α] [Fintype β]
     (e : α ↪ β) (f : β → ℝ) (hf : ∀ b, 0 ≤ f b) :
@@ -81,7 +69,6 @@ private theorem slotsMap_norm {α β : Type*} [Fintype α] [Fintype β]
     (hT : ∀ a, ‖T a‖ ≤ M) : ‖slotsMap e T M hM hT‖ ≤ M :=
   LinearMap.mkContinuous_norm_le _ hM _
 
-run_cmd recordBoundary "BOUNDED_PILP_MAP_ALONG_AN_INJECTIVE_SLOT_SELECTION"
 
 private abbrev ScalarIndex (r j : ℕ) := CovariantSobolev.JetIndex (n := 4) (r := r) 0 j
 
@@ -94,7 +81,6 @@ private def appendIndex (r j : ℕ) (i : Fin 4) : ScalarIndex r j ↪ ScalarInde
     have ht := congrArg (fun c : ScalarIndex r (j+2) => c.1 (Fin.castAdd 2 t)) h
     simpa only [Fin.addCases_left] using ht
 
-run_cmd recordBoundary "APPENDING_THE_SAME_TWO_DIRECTIONS_PRESERVES_THE_EARLIER_WORD_AND_COLOR"
 
 private abbrev ScalarValue (r j : ℕ) := CovariantSobolev.JetValue (n := 4) (r := r) 0 j
 
@@ -110,7 +96,6 @@ private theorem restrictCoefficient_norm (r j : ℕ) (i : Fin 4) :
     (appendIndex r j i) (fun _ => ContinuousLinearMap.id ℝ ℝ)
     1 zero_le_one (fun _ => ContinuousLinearMap.norm_id_le)
 
-run_cmd recordBoundary "EXACT_FOUR_CONTRACTIVE_COEFFICIENT_RESTRICTIONS"
 
 private def negativeTrace (r j : ℕ) : ScalarValue r (j+2) →L[ℝ] ScalarValue r j :=
   -(∑ i : Fin 4, restrictCoefficient r j i)
@@ -128,7 +113,6 @@ private theorem negativeTrace_norm (r j : ℕ) : ‖negativeTrace r j‖ ≤ 4 :
   _ ≤ ∑ _ : Fin 4, (1 : ℝ) := Finset.sum_le_sum (fun i _ => restrictCoefficient_norm r j i)
   _ = 4 := by simp
 
-run_cmd recordBoundary "EXACT_NEGATIVE_FOUR_TERM_TRACE_AND_POINTWISE_NORM"
 
 private def shiftedIndex (k : ℕ) : Fin (k+1) ↪ Fin (k+2+1) where
   toFun j := ⟨j.val+2, by omega⟩
@@ -167,7 +151,6 @@ private theorem measuredTrace_read {P : Type*} [MeasurableSpace P] (μ : Measure
       fun q => negativeTrace r j.val (x.ofLp (shiftedIndex k j) q) := by
   exact (negativeTrace r j.val).coeFn_compLpL (x.ofLp (shiftedIndex k j))
 
-run_cmd recordBoundary "SAME_LP_TRACE_AND_INJECTIVE_TWO_ORDER_SHIFT"
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in
@@ -244,8 +227,6 @@ theorem the_original_negative_trace_on_the_last_two_covariant_slots_is_bounded_a
   exact ⟨negativeTrace r, measuredTrace μ r, negativeTrace_apply r, negativeTrace_norm r,
     measuredTrace_norm μ r, measuredTrace_read μ r⟩
 
-run_cmd recordBoundary "ORIGINAL_LP_JETS_KEEP_THE_SAME_AE_TRACE_AND_UNIFORM_NORM_FOUR"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarHigherTraceActsOnTheActualJetSlots

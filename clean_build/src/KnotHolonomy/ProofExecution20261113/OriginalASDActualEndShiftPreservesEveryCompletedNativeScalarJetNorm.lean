@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDTimeShiftPreservesLocalCompletedCovariantJetNorms
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeCovariantJetSupportIsDeterminedByItsZeroRead
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -20,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftPreserves
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1464:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3fb7471e53b1_B1464_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.unusedVariables false in
@@ -103,7 +90,6 @@ private theorem actual_smooth_pullback_norms
       (Filter.Eventually.self_of_nhds (x := q) (hGerm k))
       v (fun i => mfderiv (𝓡 4) (𝓡 4) f q (v i)) (fun _ => rfl)).symm
 
-run_cmd recordBoundary "LITERAL_SMOOTH_TRANSPORT_OF_ALL_NATIVE_JETS"
 
 open scoped InnerProductSpace
 
@@ -208,7 +194,6 @@ private theorem lp_ae_norm_limit {M N F H : Type*}
   exact tendsto_nhds_unique hq.1.norm
     (hq.2.norm.congr (fun n => (he (s n)).symm))
 
-run_cmd recordBoundary "MEASURED_L2_SUBSEQUENCES_AND_RESTRICTED_GREEN_PAIRINGS"
 
 private theorem memLp_via_chart_norm {M N F H : Type*}
     [MeasurableSpace M] [MeasurableSpace N] [NormedAddCommGroup F] [NormedAddCommGroup H]
@@ -278,7 +263,6 @@ private theorem two_local_weak_slots_agree {α : Type*} [Fintype α]
   rw [← inner_lp_read _ ψ hmem,inner_sub_left,inner_lp_read _ ψ hmem,
     inner_lp_read _ ψ hmem,hL ψ hψ hψK hψV,hT ψ hψ hψK hψV,hPrev,sub_self]
 
-run_cmd recordBoundary "SMALLER_CHART_CAUCHY_COMPLETION_AND_WEIGHTED_TEST_UNIQUENESS"
 
 set_option linter.style.haveILetI false in
 private theorem smooth_jet_completion_in_one_chart
@@ -399,7 +383,6 @@ private theorem smooth_jet_completion_in_one_chart
   rw [inner_lp_read _ ψ hp,inner_lp_read _ adj hpa] at he
   exact he
 
-run_cmd recordBoundary "TRUE_COVARIANT_GREEN_PASSES_TO_THE_SMALLER_CHART_CLOSURE"
 
 private theorem chart_zero_limit_eq
     {M N Z C H : Type*} [MeasurableSpace M] [MeasurableSpace N]
@@ -439,7 +422,6 @@ private theorem chart_zero_limit_eq
   rw [sub_self,norm_zero,norm_eq_zero,sub_eq_zero] at h
   exact hLeft.trans (h.trans hRight.symm)
 
-run_cmd recordBoundary "ACTUAL_ZERO_READ_DETERMINES_THE_SMALLER_CHART_LIMIT"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -635,7 +617,6 @@ theorem the_same_actual_end_shift_preserves_all_completed_native_covariant_jet_n
         apply Subtype.ext
         refine (hPoint e (shift cz)).trans ?_
         exact congrArg (fun w => endMap e (originalCylinderTimeShift a ha w)) hn
-  run_tac liftM (recordBoundary "ORIGINAL_SAME_SHIFT_AND_ZERO_READ_SUPPLIES")
   let g := S.metricData.metric
   let A := S.reference.val.val
   let D := S.nativeAdjoint
@@ -704,7 +685,6 @@ theorem the_same_actual_end_shift_preserves_all_completed_native_covariant_jet_n
     intro v
     exact (hCoefNorm (f q) (hmap hq) _).symm.trans
       ((congrArg norm (h v).symm).trans (hCoefNorm q hq _))
-  run_tac liftM (recordBoundary "EXACT_NATIVE_CORE_SEQUENCES_AND_COVARIANT_READS")
 
   have hLocal (q₀ : P) (hq₀ : q₀ ∈ U) :
       ∃ B : Set P, IsOpen B ∧ q₀ ∈ B ∧ B ⊆ U ∧
@@ -808,7 +788,6 @@ theorem the_same_actual_end_shift_preserves_all_completed_native_covariant_jet_n
           ext v
           simp
           rfl)
-    run_tac liftM (recordBoundary "SAME_LOCAL_PLATEAU_AND_EXACT_RESTRICTED_TIME_L2")
     let r := ASDDomains.coefficientDimension
     let bF : OrthonormalBasis (Fin r) ℝ ad := stdOrthonormalBasis ℝ ad
     let JT (T : Tensor) (hT : CovariantSobolev.SmoothTensor ad T) (j : Fin (k+1)) :=
@@ -879,7 +858,6 @@ theorem the_same_actual_end_shift_preserves_all_completed_native_covariant_jet_n
       smooth_jet_completion_in_one_chart S k q₀ V hV hVW (hEc.mk ec) hC Tx hTx xp xLim hxLim hFxn hFxd
     obtain ⟨LY,LYlim,hLY,hLYlim,hLYnorm,hLYgreen⟩ :=
       smooth_jet_completion_in_one_chart S k q₀ V hV hVW (hEc.mk ec) hC Tp hTp yp yLim hyLim hFyn hFyd
-    run_tac liftM (recordBoundary "BOTH_TRUE_SMOOTH_JET_FAMILIES_ON_THE_SAME_SMALLER_CHART")
     have hDiff (n : ℕ) : ∀ᵐ q ∂μB,
         ‖LX 0 n (hEc.mk ec q) - LY 0 n (hEc.mk ec q)‖ = ‖xp 0 n q - WJ (Tp n) 0 q‖ := by
       filter_upwards [hC.quasiMeasurePreserving.ae (hLX 0 n),hC.quasiMeasurePreserving.ae (hLY 0 n),
@@ -919,7 +897,6 @@ theorem the_same_actual_end_shift_preserves_all_completed_native_covariant_jet_n
     filter_upwards [hLXnorm j,hLYnorm j,hBR j (slice j x.val),hShiftRead j (slice j y.val)] with q hL hR hxq hyq
     rw [← hxq,← hyq,← hL,← hR, hAll j.val j.isLt]
 
-  run_tac liftM (recordBoundary "MATCHED_ZERO_READS_GIVE_ALL_ORIGINAL_LOCAL_JET_NORMS")
   choose B hB hqB hBU hBN using fun q : U => hLocal q.val q.property
   have hCov : U ⊆ ⋃ q : U, B q := fun q hq => mem_iUnion.mpr ⟨⟨q,hq⟩,hqB ⟨q,hq⟩⟩
   obtain ⟨I,hI,hCI⟩ := (HereditarilyLindelofSpace.isLindelof U).elim_countable_subcover B hB hCov
@@ -935,7 +912,5 @@ theorem the_same_actual_end_shift_preserves_all_completed_native_covariant_jet_n
   rw [← hUnion,ae_eq_restrict_iUnion_iff]
   exact fun q => hBN q.val j
 
-run_cmd recordBoundary "SAME_SHIFT_ON_THE_ORIGINAL_COMPLETED_JETS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftPreservesEveryCompletedNativeScalarJetNorm

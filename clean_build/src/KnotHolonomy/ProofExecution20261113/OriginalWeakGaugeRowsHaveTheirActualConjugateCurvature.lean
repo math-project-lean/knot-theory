@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallDilationPreservesItsActualFormFiberNorms
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3HasItsActualPhysicalWeightedNeumannInverse
-import KnotHolonomy.ProofExecution20261113.AdjointUnitaryConjugation
-import KnotHolonomy.Dots.Development.GaugeGeometry.GaugeCurvature
 
 noncomputable section
 open Set MeasureTheory Matrix

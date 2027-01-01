@@ -1,11 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.SourceOriginalCollarGaugeNormalization
 import KnotHolonomy.ProofExecution20261021.SourcePhysicalDifferentialTransport
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeHilbertGauge
-import KnotHolonomy.Dots.Development.GaugeGeometry.TangentFormRegularity
-import KnotHolonomy.Dots.Development.SingularAnalysis.ExtendedColorGauge
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeCoreLinear
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeGraphDomain
-import KnotHolonomy.Dots.Development.FixedConeFamilyBridge.NativeSelfAdjoint
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 
 /-! Variable gauge transport for the original fixed three-dimensional native compact core.
@@ -14,7 +8,7 @@ The graph endpoint is the closure of the original compact Hessian graph. -/
 noncomputable section
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 600000
 set_option backward.isDefEq.respectTransparency false
 
@@ -36,11 +30,6 @@ attribute [local instance] BoundaryTransport.boundaryMatrixAddCommGroup
 attribute [local instance] LieRing.ofAssociativeRing
 
 namespace KnotHolonomy.ProofExecution20261021.SourceNativeCollarGaugeTransport
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceNativeCollarGaugeTransport.LAST.txt" "NG:01:VARIABLE_L2_NOT_PASS")
-  Lean.logInfo "NG:01:VARIABLE_L2_NOT_PASS"
 
 abbrev Gauge := KnotHolonomy.ProofContracts20261013.ModuliSmoothComplement.Gauge
 
@@ -213,10 +202,6 @@ theorem l2Gauge_toH (nu : ℝ) (z₀ : Circle) (G : Gauge K) (u : NativeField K)
     fieldCoordinates K nu z₀ (nativeGauge G u) p at hr
   rw [hp, hq, hr, nativeGauge_coordinates]
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeCollarGaugeTransport.LAST.txt" "NG:02:SMOOTH_COMPACT_CORE_NOT_PASS")
-  Lean.logInfo "NG:02:SMOOTH_COMPACT_CORE_NOT_PASS"
-
 /-- Scalar action in the original trace-Hilbert coefficient. -/
 def gaugeScalar (G : Gauge K) (s : ConeSmoothSection K HilbertSU2) :
     ConeSmoothSection K HilbertSU2 :=
@@ -341,10 +326,6 @@ theorem compactGaugeAction_toH {nu : ℝ} (hnu : 0 < nu) (z₀ : Circle) (G : Ga
       l2Gauge nu G (compactCoreToH K z₀ hnu u) := by
   exact (l2Gauge_toH nu z₀ G (smoothNativeField K u.val)
     (smoothNativeField_memL2 K hnu z₀ u.val u.property)).symm
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeCollarGaugeTransport.LAST.txt" "NG:03:NATIVE_DIFFERENTIALS_NOT_PASS")
-  Lean.logInfo "NG:03:NATIVE_DIFFERENTIALS_NOT_PASS"
 
 /-- The existing smooth gauge action read in the SmoothForm carrier. -/
 def gaugeForm (A : SmoothForm K) (G : Gauge K) : SmoothForm K :=
@@ -477,10 +458,6 @@ theorem compactHessian_gauge {nu : ℝ} (hnu : 0 < nu) (z₀ : Circle)
       (gaugeForm A G).smooth (compactGaugeAction nu z₀ G u) =
     compactGaugeAction nu z₀ G (compactCoreHessian K z₀ hnu A.form A.mem_su2 A.smooth u) :=
   Subtype.ext (nativeHessian_gauge hnu.ne' z₀ A G u.val)
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeCollarGaugeTransport.LAST.txt" "NG:04:ACTUAL_GRAPHS_NOT_PASS")
-  Lean.logInfo "NG:04:ACTUAL_GRAPHS_NOT_PASS"
 
 private def pairGauge (nu : ℝ) (G : Gauge K) : H K nu × H K nu ≃ₜ H K nu × H K nu :=
   (l2Gauge nu G).toHomeomorph.prodCongr (l2Gauge nu G).toHomeomorph
@@ -670,10 +647,6 @@ theorem minimalGraphGauge_norm {nu : ℝ} (hnu : 0 < nu) (z₀ : Circle)
       ‖nativeGraphOutput K hnu z₀ A.form A.mem_su2 A.smooth x‖ :=
   ((minimalGraphGauge hnu z₀ A G).norm_map x).trans
     (norm_nativeGraphDomain K hnu z₀ A.form A.mem_su2 A.smooth x)
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeCollarGaugeTransport.LAST.txt" "NG:05:LITERAL_SOURCE_FAMILIES_NOT_PASS")
-  Lean.logInfo "NG:05:LITERAL_SOURCE_FAMILIES_NOT_PASS"
 
 private theorem referenceBeta_smooth (m : ℕ) (hm : 2 ≤ m) (omega : ℝ) :
     SourceOriginalCollarGaugeNormalization.BetaSmooth (targetReferenceBeta m hm omega) :=
@@ -946,9 +919,5 @@ theorem familyMinimalGraphGauge_pair (m : ℕ) (hm : 2 ≤ m) (lambda : birthTar
     let B := SourceOriginalCollarGaugeNormalization.familyB m hm lambda chi tau
     NativeGraphDomain (sourceRepresentative m) hnu z₀ A.form A.mem_su2 A.smooth ≃ₗᵢ[ℝ]
       NativeGraphDomain (sourceRepresentative m) hnu z₀ B.form B.mem_su2 B.smooth)
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeCollarGaugeTransport.LAST.txt" "NG:06:SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "NG:06:SOURCE_EOF_NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261021.SourceNativeCollarGaugeTransport

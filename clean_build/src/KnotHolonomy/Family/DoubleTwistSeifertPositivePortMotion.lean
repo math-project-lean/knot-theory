@@ -1,6 +1,4 @@
 import KnotHolonomy.Family.DoubleTwistSeifertPositiveBandPreparation
-import KnotHolonomy.Family.DoubleTwistSeifertGlobalPortRotation
-import KnotHolonomy.Family.DoubleTwistSeifertGlobalPortSeparation
 
 /-! Actual generated positive signed quarter rotations and quadratic port shears.
 This module is the full second preparation; whole glued surface/genus are separate.

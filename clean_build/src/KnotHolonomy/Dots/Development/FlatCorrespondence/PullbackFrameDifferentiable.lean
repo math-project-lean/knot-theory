@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.FamilyPullbackFrameGerm
-import KnotHolonomy.Dots.Development.ReferenceConnection.Pullback
 
 /-! The actual constructed pullback frame solves the original native
 parallel equation for the literal tangent pullback of the connection. -/

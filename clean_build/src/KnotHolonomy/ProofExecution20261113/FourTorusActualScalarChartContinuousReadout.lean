@@ -32,20 +32,6 @@ set_option linter.unusedTactic false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 8192
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B508:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a912d41bae1c_B508_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B508" then
-    IO.FS.withFile "B508_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem l2_norm_sq {X : Type} [MeasurableSpace X] (ν : Measure X)
     (G : Lp ℂ 2 ν) : (∫ z : X, ‖G z‖ ^ 2 ∂ν) = ‖G‖ ^ 2 := by
@@ -85,7 +71,6 @@ private theorem physical_readout_norm_sq {X : Type} [MeasurableSpace X]
       have h₀ : g x = 0 := notMem_support.mp (fun h => hx (hSupp h))
       simp [h₀]
 
-run_cmd recordBoundary "ACTUAL_PHYSICAL_L2_NORM_IDENTITY"
 
 theorem original_actual_scalar_chart_readouts_form_bounded_torus_linear_map :
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩;
@@ -142,8 +127,6 @@ theorem original_actual_scalar_chart_readouts_form_bounded_torus_linear_map :
       f ∘ xMap =ᵐ[ν] g ∘ xMap :=
     hPreserve.quasiMeasurePreserving.ae_eq_comp
       (Measure.ae_smul_measure (ae_restrict_of_ae (s := C) h) (ENNReal.ofReal c))
-  run_tac do
-    liftM (recordBoundary "EXACT_PHYSICAL_MEASURE_AND_L2_VALUES")
   let L : G →ₗ[ℂ] H :=
     { toFun := F
       map_add' := by
@@ -171,8 +154,6 @@ theorem original_actual_scalar_chart_readouts_form_bounded_torus_linear_map :
         change F x t = z x (xMap t) at hx
         change z (b • x) (xMap t) = b • z x (xMap t) at hz
         rw [hbx, hsmul, hx, hz] }
-  run_tac do
-    liftM (recordBoundary "EXACT_COMPLEX_LINEAR_LP_MAP")
   have hNorm (x : G) : ‖L x‖ ^ 2 = c * (∫ p : E4, ‖z x p‖ ^ 2 ∂μ) :=
     physical_readout_norm_sq ν μ C xMap c hc hEmbed hPreserve (F x) (z x)
       (hRep x) ((hZ x).2.trans hKC)
@@ -183,6 +164,5 @@ theorem original_actual_scalar_chart_readouts_form_bounded_torus_linear_map :
   let R : G →L[ℂ] H := L.mkContinuous (Real.sqrt (c * M)) hBound
   exact ⟨R, L.mkContinuous_norm_le (Real.sqrt_nonneg _) hBound, hRep, hNorm⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourTorusActualScalarChartContinuousReadout

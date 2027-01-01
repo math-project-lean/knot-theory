@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalNativeAtlasLimitSuppliesItsActualSmallWindowRows
-import KnotHolonomy.ProofExecution20261113.OriginalObservedBubbleAtlasHasItsSamePositiveNativeLimit
 import KnotHolonomy.ProofExecution20261113.OriginalWeakPolarFramesCarryTheirActualNativeCurvature
 
 noncomputable section
@@ -7,7 +6,7 @@ open Set Filter MeasureTheory KnotHolonomy.FullContracts20261013
 open scoped _root_.Topology ENNReal ContDiff Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNativeCoulombLimitHasItsSameClassicalASD
 

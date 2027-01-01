@@ -13,18 +13,6 @@ set_option maxHeartbeats 8000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameAmbientTimeCutoffsHaveCompactSupport
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1061:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6e48d670d5fe_B1061_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 
@@ -89,7 +77,6 @@ private theorem compact_actual_end_band {K : Representative} (disk : ImmersedDis
     exact isCompact_univ.prod hTime
   exact hProd.image (Completion.endMap_continuous (Completion.AmbientBoundary disk))
 
-run_cmd recordBoundary "ORIGINAL_POSITIVE_END_GEOMETRY_AND_COMPACTNESS"
 
 theorem the_same_two_original_ambient_time_profiles_give_a_smooth_compact_cutoff :
 ∀ {K : Representative} (disk : ImmersedDisk K) (G : Completion.Geometry disk),
@@ -180,6 +167,5 @@ theorem the_same_two_original_ambient_time_profiles_give_a_smooth_compact_cutoff
     exact hq (hχOutside q h)
   exact ⟨hCompact, hSmooth, hCompact.of_isClosed_subset isClosed_closure hSupport, hSupport, hBand⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameAmbientTimeCutoffsHaveCompactSupport

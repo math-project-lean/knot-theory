@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalPositiveDiskNormalReadsItsActualBlowdownSection
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalRegularDiffeomorph
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 

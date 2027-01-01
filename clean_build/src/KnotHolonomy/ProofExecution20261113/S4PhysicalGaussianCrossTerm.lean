@@ -27,21 +27,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4PhysicalGaussianCrossTerm
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B665:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b8f0d77b1b26_B665_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B665" then
-    IO.FS.withFile "B665_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem fixed_slice_eval_derivative
     {E M P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -135,7 +120,6 @@ private theorem rank_cross_readout
       rw [hu, hdu, hc]
       exact congrArg read (by simp only [map_add, map_smul])
 
-run_cmd recordBoundary "EXACT_FINITE_READOUT_AND_LEFT_SLICE_GERM"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -257,7 +241,6 @@ private theorem actual_transport_of_same_normal_slice :
     hLaw ψ hψ x hx
   exact sliceTransport_to_equal_map M Dloc (normalGammaValue γP γM) δ ψ x hFs hPoint
 
-run_cmd recordBoundary "OPAQUE_SAME_FIXED_CENTRE_B654_PARENT"
 
 set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
@@ -441,7 +424,6 @@ theorem actual_projected_gaussian_cross_term_is_the_same_radial_transport :
       sliceTransportLaw (symbol f) Dloc (normalGammaValue γP γM) δ ψ z.1 (fun x => F (x,y)) :=
     actual_transport_of_same_normal_slice E A hA hC hMetric a b c Ac Bc hAcValue hBcValue
       (p y) e r hr hrHalf hCapRange hCapO (fun x => N (x,y)) hSliceValue ψ hψ z.1 hz.1
-  run_tac do liftM (recordBoundary "ACTUAL_B654_SAME_AMBIENT_NORMAL_AND_FIXED_POINT")
   have hxψ : ψ (F z) = eval (Q z) := by
     change eval (Q (Linv (S z))) = eval (Q z)
     rw [hLeft z hz]
@@ -472,7 +454,6 @@ theorem actual_projected_gaussian_cross_term_is_the_same_radial_transport :
   have hCross := hProjectedCross Q hQ f (S z) ⟨z,hz,rfl⟩ v
   change Kp f (F z) (Dp col (F z)) + Dp (fun x => Kp f x (col x)) (F z) =
     G (F z) crossPair at hCross
-  run_tac do liftM (recordBoundary "ORIGINAL_PHYSICAL_PROJECTED_CROSS_AT_THE_SAME_POINT")
   change -((2 : ℝ) • G (F z) (ψ (F z)) +
     (Kp f (F z) (Dp col (F z)) + Dp (fun x => Kp f x (col x)) (F z))) =
     G (F z) (eval (T Q (Linv (S z))))
@@ -484,7 +465,5 @@ theorem actual_projected_gaussian_cross_term_is_the_same_radial_transport :
     (Kp f (F z) (Dp col (F z)) + Dp (fun x => Kp f x (col x)) (F z))
     hxψ hDeriv hΓPair hNormal hCross
 
-run_cmd recordBoundary "SAME_NATIVE_GAUSSIAN_CROSS_SIGN_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4PhysicalGaussianCrossTerm

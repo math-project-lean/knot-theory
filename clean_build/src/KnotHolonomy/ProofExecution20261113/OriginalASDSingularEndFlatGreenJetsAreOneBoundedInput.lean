@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDTheSameEndGreenValueHasFourJettedFullAxisSlots
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndColorsReadTheSameWeightedFullCoverFibers
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 import KnotHolonomy.ProofExecution20261113.OriginalASDExactFlatGreenInputsGiveOneBoundedLocalJetMap
 
 noncomputable section
@@ -27,18 +25,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1336:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_36be7739f299_B1336_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -317,7 +303,6 @@ private def literalOriginalJudgment : Prop :=
                                         (∫ x : V4, inner ℝ (du i x) (a x) ∂flat) =
                                           -(∫ x : V4, inner ℝ (v x) (delta i a x) ∂flat)))
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem preserve_density_pullback {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     {m : Measure X} {n : Measure Y} {p : X → Y} (hp : MeasurePreserving p m n)
@@ -409,7 +394,6 @@ private theorem bounded_lift_of_exact_read
   let Ab := A.mkContinuous ‖r‖ (fun f => (hNorm f).trans (r.le_opNorm f))
   exact ⟨Ab,fun f => ⟨hNorm f,ha f,fun b hb => hReflect ((ha f).trans hb.symm)⟩⟩
 
-run_cmd recordBoundary "ACTUAL_INCLUSION_PUSH_AND_UNIQUE_BOUNDED_QUOTIENT_LIFT"
 
 private theorem flat_test_memLp_of_weighted {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -515,7 +499,6 @@ theorem the_same_actual_axis_end_normal_map_supplies_one_bounded_flat_green_jet_
   refine ⟨Full,Local,hNorm,hFull,hLocal,?_⟩
   intro read u ustar
   refine ⟨hComplexGreen,hRealGreen,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1315_CYLINDER_AND_ORIGINAL_GREEN_FIELDS")
   intro hWeight hWeightPos s basePoint V4 Mat ad Cb U Fcover off pc ec ht x₀
   intro t₀ a b₀ ha hat htb base c k₀ R S₀ hk₀ hRpos hR hRS hCenter ell q₀ hq β hβ hCollar
   obtain ⟨δ₀,hδ,hWcompact,hWU,hAbove,hEndCover,hDeck,hSelected⟩ :=
@@ -584,7 +567,6 @@ theorem the_same_actual_axis_end_normal_map_supplies_one_bounded_flat_green_jet_
   let Forget : Lp ad 2 μW →L[ℝ] H := Lp.LpToLpOfMeasureLeSMul hFin hFlatLe
   have hForget (a : Lp ad 2 μW) : (fun x : V4 => Forget a x) =ᵐ[flat] fun x => a x :=
     Lp.coeFn_LpToLpOfMeasureLeSMul hFin hFlatLe a
-  run_tac liftM (recordBoundary "B1281_SAME_NULL_AXIS_DENSITY_DECK_AND_FLAT_REPRESENTATIVES")
   obtain ⟨hPhysicalMP,hReadSupply⟩ :=
     OriginalASDEndColorsReadTheSameWeightedFullCoverFibers.the_same_actual_end_colors_pull_back_with_the_original_cover_density
       S hGeom s basePoint e (region e) (hOpen e) (fun q hq => (hRegion e q).mp hq)
@@ -613,7 +595,6 @@ theorem the_same_actual_axis_end_normal_map_supplies_one_bounded_flat_green_jet_
       funext fun z => hReadAgree z (a (p z))
     rw [hSame]
     exact (eLpNorm_mono_measure _ Measure.restrict_le_self).trans (hIbound a (Lp.memLp a)).2
-  run_tac liftM (recordBoundary "B1278_SAME_SURJECTIVE_PHYSICAL_FIBER_AND_COLOR_CONTRACTION")
   let rValue (j : Fin 2) : L →L[ℝ] Lp Color 2 (physVol e) :=
     (Local j).comp (T0.restrictScalars ℝ)
   let rLoad (j : Fin 2) : L →L[ℝ] Lp Color 2 (physVol e) :=
@@ -642,7 +623,6 @@ theorem the_same_actual_axis_end_normal_map_supplies_one_bounded_flat_green_jet_
     have hLoc := (hNorm j (Bop f)).1.trans (hNorm j (Bop f)).2
     exact ((flatNormScale_spec Forget).2 (Bw j f)).trans
       (mul_le_mul_of_nonneg_left ((hBw j f).1.trans hLoc) hCflat.le)
-  run_tac liftM (recordBoundary "LITERAL_SAME_WEIGHTED_AND_FLAT_BOUNDED_VALUE_LOAD_MAPS")
   let Qstar (v : V4 → ad) (x : V4) := (w x)^2 • Pcover (fun y => ((w y)⁻¹)^2 • v y) x
   have hTestMem (a : V4 → ad) (ha : Test a) : MemLp (Qflat a) 2 flat := by
     obtain ⟨uG,yG,_,_,_,_,hWt,_,_,hTestFormula,_,_⟩ := hEach (0 : L) (0 : Fin 2)
@@ -703,7 +683,6 @@ theorem the_same_actual_axis_end_normal_map_supplies_one_bounded_flat_green_jet_
         _ = -(∫ x : V4, inner ℝ (uG x) (delta i b x) ∂flat) := hJet i b hb
         _ = _ := congrArg Neg.neg
           (integral_congr_ae (hu.symm.mono fun x hx => congrArg (fun z => inner ℝ z (delta i b x)) hx))
-  run_tac liftM (recordBoundary "LITERAL_FLAT_GREEN_TEST_AND_ALL_FOUR_B1315_DERIVATIVES")
   have hBundle (j : Fin 2) :=
     OriginalASDExactFlatGreenInputsGiveOneBoundedLocalJetMap.the_same_flat_green_values_and_four_weak_derivatives_give_one_bounded_input.{0,0}
       ad L Wband hW (Value j) (Load j) Qflat hTestMem
@@ -722,7 +701,6 @@ theorem the_same_actual_axis_end_normal_map_supplies_one_bounded_flat_green_jet_
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_actual_axis_end_normal_map_supplies_one_bounded_flat_green_jet_input
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSingularEndFlatGreenJetsAreOneBoundedInput

@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2ReadDeterminesI
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1192:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bdc6b4228922_B1192_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev M4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -94,7 +82,6 @@ private theorem injective_on_supported_closure
   exact (hEq ⟨x, hx⟩).symm.trans
     ((congrArg restore (Subtype.ext (show read x = read y from he))).trans (hEq ⟨y, hy⟩))
 
-run_cmd recordBoundary "ZERO_EXTENSION_AND_SUPPORTED_CLOSURE_INVERSE_TYPED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -250,7 +237,6 @@ theorem same_native_H2_read_is_injective_on_the_actual_physically_supported_core
     @OriginalASDScalarFullAxisMeasuredJetClosureReturnsToItsActualH2Domain.the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return.{u}
       K disk ν omega S hGeom hAdj hTan s Q hQ hQU
   obtain ⟨restore, _, hRestore⟩ := hReturn
-  run_tac liftM (recordBoundary "ACTUAL_B1164_SAME_LOCAL_JET_RETURN")
   have hU : IsOpen U := C.uniformizing_open
   have point_over (p : P) (z : M4) (hz : z ∈ Q) (he : phi z = p.val) :
       ∃ Zp : A, Zp.val = z ∧ pc Zp = p := by
@@ -266,7 +252,6 @@ theorem same_native_H2_read_is_injective_on_the_actual_physically_supported_core
     obtain ⟨k, hk⟩ := actual_original_cover_point_fibers_are_integer_deck E C Y z hP.symm
     rw [hk]
     exact hDeckQ k (show Y.val ∈ Q by rw [hY]; exact hy)
-  run_tac liftM (recordBoundary "EXACT_DECK_SATURATION_OF_PHYSICAL_SUPPORT")
   have hCore : ∀ x ∈ coreSet, ∃ hx : read x ∈ (Z : Set Local),
       restore ⟨read x, hx⟩ = x.val := by
     intro x hx
@@ -317,7 +302,6 @@ theorem same_native_H2_read_is_injective_on_the_actual_physically_supported_core
     have hxZ : read x ∈ (Z : Set Local) :=
       Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨f, hGood, hRel⟩)
     obtain ⟨b, hb, hJet⟩ := hRestore ⟨read x, hxZ⟩ f hGood hRel
-    run_tac liftM (recordBoundary "ORIGINAL_SUPPORTED_CORE_RETURNS_ON_ALL_TWENTY_ONE_JETS")
     have hCompact : HasCompactSupport f :=
       hQ.of_isClosed_subset (isClosed_tsupport _) hf.2
     have hDesc := OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas.the_same_full_axis_equivariant_scalar_cutoff_descends_and_is_smooth_in_the_actual_atlas
@@ -341,13 +325,11 @@ theorem same_native_H2_read_is_injective_on_the_actual_physically_supported_core
         exact (hDesc.2.1 p hNot).trans (hAx0 p hp).symm
     have hBA : b = a := Subtype.ext (Subtype.ext (hb.trans hBField))
     exact ⟨hxZ, hJet.trans ((congrArg coreJet hBA).trans hAx.symm)⟩
-  run_tac liftM (recordBoundary "ACTUAL_DESCENT_IS_THE_SAME_SUPPORTED_NATIVE_CORE")
   have hInject : Set.InjOn read (closure coreSet) :=
     injective_on_supported_closure (Z : Set Local) (Submodule.isClosed_topologicalClosure _)
       coreSet read read.continuous Subtype.val continuous_subtype_val Subtype.val_injective
       restore restore.continuous hCore
   exact fun x y hx hy hxy => hInject hx hy hxy
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2ReadDeterminesItsActualCompactlySupportedCompletion

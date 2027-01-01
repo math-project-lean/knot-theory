@@ -61,7 +61,7 @@ open OriginalNormalizedBallCapHasItsActualInverseAndPasting
    the_actual_normalized_cap_inverse_has_its_paired_compact_derivative_bounds)
 open OriginalSmoothBallCapSuppliesItsActualPhysicalP3Rows (ExpectedActualPastedCapSmoothGreen)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 1600000
 

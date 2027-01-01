@@ -6,7 +6,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalBallLocalWeakJetsHaveExact
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1018:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_ORIGINAL_JET_AND_TWO_FIXED_MATHLIB_PARENTS"
 
 open scoped Convolution
 
@@ -171,7 +165,6 @@ private theorem mollified_words {R : ℝ} {N : ℕ} (β : ContDiffBump (0 : X)) 
     simp only [List.foldl_append,List.foldl_cons,List.foldl_nil]
     exact he.trans (mollify_weak_jet β (Z w) (fun i => Z (w ++ [i])) (hw w hOld) hx j)
 
-run_cmd recordBoundary "SAME_LOCAL_WEAK_JETS_AND_EXACT_KERNEL_DERIVATIVES"
 
 private theorem translation_preserves (z : X) :
     MeasurePreserving (fun x : X => x + -z) m m := measurePreserving_add_right m (-z)
@@ -471,6 +464,5 @@ let E4 := S4StereographicMetric.E4;
   refine ⟨fun x hx => (he hx).trans (mollify_eq β (extend R (Z w)) x),?_⟩
   exact approximates_on_ball hR β (Z w) (ZB w) (hRead w hw) (word f w) he hε (hNear w hw)
 
-run_cmd recordBoundary "SAME_ONE_BUMP_AND_ALL_EXACT_CLOSED_BALL_WORDS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalBallLocalWeakJetsHaveExactSmoothConvolutionApproximants

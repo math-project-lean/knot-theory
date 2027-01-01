@@ -3,7 +3,7 @@ import KnotHolonomy.ProofExecution20261113.OriginalEachFixedAnchorCarriesTheSame
 
 noncomputable section
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 159000
 set_option synthInstance.maxHeartbeats 5000000

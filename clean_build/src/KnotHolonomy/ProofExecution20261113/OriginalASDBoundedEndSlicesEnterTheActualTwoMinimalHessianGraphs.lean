@@ -17,12 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDBoundedEndSlicesEnterTh
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1241:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 open Lean in
 local macro "actual_flat_curl_of_derivative" : term => do
@@ -121,7 +115,6 @@ theorem the_same_bounded_end_slices_have_their_actual_two_angular_graphs :
   have h2 := hL2 q2 hF2
   have hf : MemLp (fun p : B => f p) 2 μ := bounded_scalar_memLp Kb hν z₀ f M hF0
   have hΔ : MemLp (fun p : B => Δ p) 2 μ := bounded_scalar_memLp Kb hν z₀ Δ M hF2
-  run_tac liftM (recordBoundary "ACTUAL_BOUNDED_NATIVE_L2_FIELDS")
   let actual := nativeConeExtendedHessian Kb hν.ne' z₀ A hA hreg
   have hOut0 : actual q0 = q1 :=
     nativeConeExtendedHessian_gauge Kb hν.ne' z₀ A hA hreg f
@@ -134,7 +127,6 @@ theorem the_same_bounded_end_slices_have_their_actual_two_angular_graphs :
     rw [coneSmoothExtendedHessian_apply]
     simp only [map_neg,map_zero,neg_zero,hCurl,zero_add]
     rfl
-  run_tac liftM (recordBoundary "SAME_FLAT_HESSIAN_OUTPUTS")
   have hPair (q q' : FixedCone.SmoothExtended Kb) (he : actual q = q')
       (hq : FixedCone.NativeMemL2 Kb (ν : ℝ) z₀ (field q))
       (hq' : FixedCone.NativeMemL2 Kb (ν : ℝ) z₀ (field q'))
@@ -151,7 +143,6 @@ theorem the_same_bounded_end_slices_have_their_actual_two_angular_graphs :
     scalar_endpoint Kb (ν : ℝ) z₀ f hf h0 ι hι
   have hx2 : FixedCone.toH Kb (ν : ℝ) z₀ (field q2) h2 = ι (hΔ.toLp (fun p : B => Δ p)) :=
     scalar_endpoint Kb (ν : ℝ) z₀ Δ hΔ h2 ι hι
-  run_tac liftM (recordBoundary "SAME_TWO_CLOSED_COMPACT_GRAPH_PAIRS")
   refine ⟨hf,hΔ,h1,?_⟩
   intro v
   refine ⟨?_,?_,?_⟩
@@ -167,6 +158,5 @@ theorem the_same_bounded_end_slices_have_their_actual_two_angular_graphs :
     exact (FixedCone.closedCompactHessianGraph_green Kb hν z₀ A hA hreg hFirst hSecond).symm.trans
       (real_inner_self_eq_norm_sq v)
 
-run_cmd recordBoundary "SAME_MINIMAL_HESSIAN_SQUARE_AND_ENERGY"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDBoundedEndSlicesEnterTheActualTwoMinimalHessianGraphs

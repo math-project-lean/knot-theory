@@ -13,20 +13,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 1450000
 
 
-private def b623Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B623:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_627009ff236a_B623_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B623" then
-    IO.FS.withFile "B623_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b623Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinatePairedWeightedChartDirac
 
@@ -109,7 +95,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
     have hEqA (i : Fin 4) : A' s i x = A s i x := (hA' s i).2.2 (hUR hx)
     have hEqB : B' s x = B s x := (hB' s).2.2 (hUR hx)
     simp only [Act, hEqA, hEqB]
-  run_tac do liftM (b623Boundary "SAME_CUTOFF_AND_COMMON_OPEN_BALL")
   refine ⟨r, chi, hr, hSmallClosed, hchi, hchiC, hchiO, fun x hx => hPlateau x (hUr₀ hx), ?_⟩
   intro n
   obtain ⟨m, C₀, hC₀, hEstimate⟩ := hOrders n
@@ -123,7 +108,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
     FourCoordinatePairedClassicalSpectralEquation.same_smooth_weighted_pair_representatives_satisfy_native_local_dirac_and_its_square
       U hU A' B' hSmoothA' hSmoothB' lam u v (fun s => (hBounds s).1) hAE
         (fun s phi hphi => hLocalEq s phi ⟨hphi.1, hphi.2.1, hphi.2.2.trans hUR⟩)
-  run_tac do liftM (b623Boundary "ACTUAL_B622_SAME_REPRESENTATIVES_ON_COMMON_BALL")
   intro s
   obtain ⟨hvs, hvc, hvK, _, hPointwise⟩ := hBounds s
   refine ⟨hvs, hvc, hvK, hAE s, ?_, ?_, hPointwise⟩
@@ -150,6 +134,5 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
         (hActEq (Bool.not s) extended hx).symm
       _ = ((lam ^ 2 : ℝ) : ℂ) • v s x := hSquare s x hx
 
-run_cmd b623Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePairedWeightedChartDirac

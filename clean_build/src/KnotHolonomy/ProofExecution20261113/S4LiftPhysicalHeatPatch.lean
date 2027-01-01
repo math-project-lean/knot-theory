@@ -26,18 +26,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4LiftPhysicalHeatPatch
 universe u
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B663:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_915510ecaccb_B663_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B663" then
-    IO.FS.withFile "B663_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev CoordPair := E4 × E4
@@ -138,7 +126,6 @@ private theorem patchRead_pair_smooth (c : Bool) :
   ((patchRead_smooth c).comp contMDiff_fst.contMDiffOn (fun _ h => h.1)).prodMk_space
     ((patchRead_smooth c).comp contMDiff_snd.contMDiffOn (fun _ h => h.2))
 
-run_cmd recordBoundary "BOTH_ORIGINAL_OPEN_CHARTS_AND_SMOOTH_READ"
 
 section Patch
 
@@ -242,7 +229,6 @@ private theorem patchLift_time_deriv (c : Bool) {k dk : @PatchField F _ _} {t : 
 
 end Patch
 
-run_cmd recordBoundary "EXACT_PATCH_VALUES_AND_GLOBAL_SMOOTH_SUPPORT"
 
 section Square
 
@@ -336,7 +322,6 @@ private theorem assemblePatch
 
 end Square
 
-run_cmd recordBoundary "GLOBAL_PROJECTED_PATCH_AND_NATIVE_SQUARE_WITH_ABSTRACT_TYPED_BOUNDARY"
 
 private def physicalPatchClaim : Prop :=
     let S4 := S4StereographicMetric.S4
@@ -503,7 +488,6 @@ theorem actual_compactly_supported_physical_heat_patch_has_the_same_global_nativ
     cp cm coordP coordM DP DM γP γM invP invM
     Ac Bc hAc hBc hAcValue hBcValue G H hG hH hHG hGH hGValue hHValue
     act Dloc Dp readP readM Dnat Z M I toSphere read
-  run_tac do liftM (recordBoundary "LITERAL_NATIVE_BUNDLE_AND_BOTH_EXACT_DIRAC_LOCALS")
   have hNative : ∀ (f : S4 → Famb), ContMDiff (𝓡 4) 𝓘(ℝ, Famb) ∞ f →
       (∀ q : S4, q ∉ tsupport f → Dnat (Dnat f) q = 0) ∧
       (∀ x ∈ O, Dnat (Dnat f) (sphereMap c x) = Dp (Dp (fun y => f (sphereMap c y))) x) := by
@@ -513,10 +497,8 @@ theorem actual_compactly_supported_physical_heat_patch_has_the_same_global_nativ
         E A hA hC hMetric n IP IM JP JM XiAmb P hJP hJM hP hIPSm hIMSm hJPSm hJMSm a b c
         Ac Bc hAc hBc hAcValue hBcValue G H hG hH hHG hGH hGValue hHValue f hf
     exact ⟨fun q hq => (hActual.2.2.1 q hq).2, fun x hx => (hActual.2.2.2.2 x hx).2⟩
-  run_tac do liftM (recordBoundary "PUBLISHED_B661_SAME_NATIVE_SQUARE")
   intro K hK hKO k dk r hk hZero hProject hResidual
   exact assemblePatch c O P Dp Dnat hNative K hK hKO k dk r hk hZero hProject hResidual
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4LiftPhysicalHeatPatch

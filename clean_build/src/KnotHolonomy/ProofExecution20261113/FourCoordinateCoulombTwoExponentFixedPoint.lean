@@ -18,23 +18,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B381:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4e5d198c012a_B381_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B381" then
-    IO.FS.withFile "B381_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev roundChartMeasure : Measure E4 := volume
 
@@ -58,7 +41,6 @@ private theorem affine_contraction {U V : Type}
       mul_le_mul_of_nonneg_left (P.le_opNorm _) (norm_nonneg _)
     _ = _ := by simp only [NNReal.coe_mul, coe_nnnorm, mul_assoc]
 
-run_cmd recordBoundary "ACTUAL_AFFINE_CONTRACTION_END"
 
 private theorem compact_memLp_two {K : Set E4} (hK : IsCompact K) {f : E4 → ℝ}
     (hf : MemLp f 3 roundChartMeasure)
@@ -85,7 +67,6 @@ private theorem compact_memLp_two {K : Set E4} (hK : IsCompact K) {f : E4 → �
     _ = eLpNorm f 2 (roundChartMeasure.restrict K) := eLpNorm_indicator_eq_eLpNorm_restrict hKmeas
     _ < ⊤ := hK2.eLpNorm_lt_top
 
-run_cmd recordBoundary "ACTUAL_COMPACTLY_SUPPORTED_L3_TO_L2_END"
 
 private abbrev ChartInput (m : ℕ) (p : ENNReal) :=
   Fin m → Fin 4 → Lp ℝ p roundChartMeasure
@@ -164,7 +145,6 @@ private theorem paired_affine_fixed_points {U₂ U₃ : Type}
     exact c₃.fixedPoint_unique' hu.symm hw₃
 
 
-run_cmd recordBoundary "ACTUAL_PAIRED_BANACH_FIXED_POINTS_AND_AE_TRANSFER_END"
 
 attribute [local irreducible]
   FourCoordinateWeakSobolevGraph.originalFourCoordinateWeakSobolevGraph
@@ -180,7 +160,6 @@ private theorem complete_original_color_graph
       p p' r r').2.1
   infer_instance
 
-run_cmd recordBoundary "ACTUAL_COMPLETE_ORIGINAL_COLOR_GRAPH_END"
 
 theorem original_two_exponent_weak_coulomb_fixed_points :
     let μ : Measure E4 := volume;
@@ -232,9 +211,7 @@ theorem original_two_exponent_weak_coulomb_fixed_points :
   have hResult := withComparison f₂ f₃ hForcing hForcingSupported
   exact hResult
 
-run_cmd recordBoundary "EXACT_TWO_FIXED_POINTS_WITH_SHARED_COORDINATES_AND_DERIVATIVES_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombTwoExponentFixedPoint
 

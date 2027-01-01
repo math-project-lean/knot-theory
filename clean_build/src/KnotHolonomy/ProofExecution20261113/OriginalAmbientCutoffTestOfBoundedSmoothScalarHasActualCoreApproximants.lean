@@ -22,12 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAmbientCutoffTestOfBounded
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1076:{stage}:NOT_PASS"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_B1001_AND_B1059"
 
 private theorem normed_scalar_multiplier_memLp
     {P F : Type*} [MeasurableSpace P] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -102,7 +96,6 @@ private theorem same_smooth_scalar_square_differential
   simp only [add_apply,smul_apply,smul_eq_mul]
   ring
 
-run_cmd recordBoundary "COEFFICIENT_LEMMAS_DONE"
 
 set_option linter.style.haveILetI false in
 theorem the_same_locally_bounded_native_scalar_cutoff_has_both_actual_deleted_axis_core_jet_limits :
@@ -511,6 +504,5 @@ theorem the_same_locally_bounded_native_scalar_cutoff_has_both_actual_deleted_ax
   · exact hfLim.congr' (Eventually.of_forall fun n =>
       congrArg (fun h : P → J0 => eLpNorm h 2 μ) (hDiff0 n).symm)
 
-run_cmd recordBoundary "THE_SAME_CUTOFF_AND_BOTH_DELETED_AXIS_JET_LIMITS_DONE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAmbientCutoffTestOfBoundedSmoothScalarHasActualCoreApproximants

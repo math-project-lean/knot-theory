@@ -17,7 +17,7 @@ abbrev bracket := OriginalASDDataToCoulombQuotient.originalModelCommutatorBiline
 open Filter KnotHolonomy.FullContracts20261013
 open scoped NNReal
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2500000
 

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCoulombForcingAtomsCarryTheirActualL2Jets
-import KnotHolonomy.ProofExecution20261113.OriginalCoulombForcingHasItsActualTwoWeakDerivatives
 
 noncomputable section
 

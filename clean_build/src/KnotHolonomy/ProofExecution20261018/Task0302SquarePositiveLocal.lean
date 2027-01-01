@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261018.Task0302PolygonBoundary
 import KnotHolonomy.ProofExecution20261018.Task0302NorthPlanePositiveCircle
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
 
 /-! Compose the accepted actual signed-boundary and literal-circle comparisons.
 The original square B relative class maps to the independently fixed original

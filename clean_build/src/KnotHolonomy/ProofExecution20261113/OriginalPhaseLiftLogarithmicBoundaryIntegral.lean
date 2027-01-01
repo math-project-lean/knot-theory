@@ -12,24 +12,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalPhaseLiftLogarithmicBoundaryIntegral
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B776:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0a06d9070b54_B776_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B776" then
-    IO.FS.withFile "B776_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem derivativeOfOriginalLift {a b t : ℝ} {z : ℝ → ℂ} {phaseLift : ℝ → ℝ}
     (ht : t ∈ Set.Ioo a b) (hzDiff : DifferentiableAt ℝ z t)
@@ -84,7 +66,6 @@ private theorem derivativeOfOriginalLift {a b t : ℝ} {z : ℝ → ℂ} {phaseL
       rw [← hValue]
       exact mul_div_cancel_left₀ _ hNonzero
 
-run_cmd recordBoundary "LOCAL_ARCSIN_DERIVATIVE_OF_THE_SAME_LIFT"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -129,7 +110,6 @@ theorem the_original_phase_lift_gives_its_logarithmic_boundary_integral :
   have hIntegral : (∫ t in a..b, logDeriv t) = ((phaseLift b - phaseLift a : ℝ) : ℂ) * Complex.I := by
     rw [hFTC, Complex.ofReal_sub]
     exact (sub_mul _ _ _).symm
-  run_tac do liftM (recordBoundary "ORIGINAL_LOG_DERIVATIVE_AND_CLOSED_INTERVAL_FTC")
   refine ⟨hCont, hInterior, hIntegral, ?_⟩
   intro m hAdvance
   rw [hIntegral, hAdvance]
@@ -139,6 +119,5 @@ theorem the_original_phase_lift_gives_its_logarithmic_boundary_integral :
     _ = (Complex.I * Complex.I) * (m : ℂ) := by field_simp [hπ]
     _ = -(m : ℂ) := by rw [Complex.I_mul_I, neg_one_mul]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalPhaseLiftLogarithmicBoundaryIntegral

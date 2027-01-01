@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
 import KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetQuotient
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 
 noncomputable section
 
@@ -47,23 +44,6 @@ universe u
 
 private abbrev Sphere4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B248:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_15de5906dd86_B248_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B248" then
-    IO.FS.withFile "B248_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 /-- The weak covariant derivative graph with the literal projected adjoint tests. -/
 def roundWeakCovariantGraph :
@@ -155,7 +135,6 @@ theorem roundWeakCovariantGraph_value :
   intros
   rfl
 
-run_cmd recordBoundary "LITERAL_NATIVE_WEAK_GRAPH_DATA_AND_VALUE_END"
 
 theorem roundWeakCovariantGraph_closed_complete_singleValued :
     ∀ (V : S4StereographicMetric.S4 → Type u)
@@ -247,7 +226,5 @@ theorem roundWeakCovariantGraph_closed_complete_singleValued :
     exact (pow_ne_zero 2 hne) hSquare
   exact sub_eq_zero.mp (norm_eq_zero.mp hNormZero)
 
-run_cmd recordBoundary "ACTUAL_GRAPH_CLOSED_COMPLETE_AND_SINGLE_VALUED_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeWeakCovariantGraph

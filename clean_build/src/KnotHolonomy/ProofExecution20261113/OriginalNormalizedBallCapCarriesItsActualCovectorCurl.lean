@@ -68,7 +68,7 @@ def ExpectedSameConormalReadIsItsActualPiolaRead : Prop :=
 open OriginalNormalZeroHalfSpaceJetsHaveTheirActualReflection (atBoundary)
 open OriginalNormalZeroBallJetsHaveTheirActualFlatCapRows (flatCollar)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2800000
 

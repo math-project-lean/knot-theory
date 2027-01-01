@@ -7,8 +7,6 @@ import Mathlib.Tactic.Module
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Topology.Order.IntermediateValue
 import KnotHolonomy.Handoff20261011.TargetCanonicalMeridian
-import KnotHolonomy.Unknotting.DiagramEquivalence.ChartDiffeotopy
-import KnotHolonomy.Unknotting.DiagramEquivalence.DiagramReparametrization
 
 /-!
 # Actual movie meridian transport: native local tube coordinates

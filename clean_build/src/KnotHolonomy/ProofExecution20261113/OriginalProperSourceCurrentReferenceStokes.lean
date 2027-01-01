@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalProperSourceAxisBoxesSupplyTheirActualPhysicalBulk
-import KnotHolonomy.Dots.Development.ImmersedCobordism.ProperSourceFormRatio
-import KnotHolonomy.Dots.Development.ImmersedCobordism.ProperSourceMeasure
-import KnotHolonomy.Dots.Development.ImmersedCobordism.PuncturedBoundaryMaps
 import Mathlib.Analysis.Normed.Module.Alternating.Curry
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv

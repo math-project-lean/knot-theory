@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEveryPuncturedScalarDensityEquationHasOneSmoothRepresentative
-import KnotHolonomy.ProofExecution20261113.OriginalOneVariableDivergenceColumnAndThreeConstantCurlColumnsRecoverTheFlatSymbol
 
 noncomputable section
 

@@ -23,18 +23,6 @@ universe u
 
 set_option backward.isDefEq.respectTransparency false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1496:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ae0cf48b60f6_B1496_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS"
 
 open KnotHolonomy.Dots.Development.GaugeGeometry
 open private core_add jetMap_add from KnotHolonomy.ProofExecution20261113.AdjointCoreSubspace
@@ -308,7 +296,6 @@ private theorem assemble_bounded_native_return
 
 end BoundedAlgebra
 
-run_cmd recordBoundary "FINITE_ORDERED_SPLITS_AND_CLOSED_MULTILINEAR_ASSEMBLY"
 
 section MeasuredAssembly
 
@@ -395,7 +382,6 @@ private theorem lp_read_list_sum {A F : Type*} [NormedAddCommGroup F]
 
 end MeasuredAssembly
 
-run_cmd recordBoundary "FINITE_MEASURED_COORDINATE_INSERTION_AND_POSTCOMPOSITION"
 
 private structure PairAtom (P : Type*) [MeasurableSpace P] (s : ℕ) where
   a : Σ j : ℕ, DirectionWord (CovariantSobolev.tensorRank 1 j)
@@ -559,7 +545,6 @@ private theorem combine_native_core_terms
     exact hδ tu tv tw hu hv hw
   · rw [hSum,hju,hjv,hjw,hJetAdd,hJetAdd,hJetAdd]
 
-run_cmd recordBoundary "OPAQUE_TYPED_CORE_AND_BOUNDED_RETURN_ASSEMBLERS"
 
 private theorem eval_negative_list_sum {A I : Type*} [Fintype I]
     (xs : List A) (f : A → EuclideanSpace ℝ I) (i : I) :
@@ -656,7 +641,6 @@ private theorem masked_negList₃_read (terms : I → List A)
 
 end MaskedSums
 
-run_cmd recordBoundary "OPAQUE_FINITE_NEGATED_MEASURED_SLOT_ASSEMBLY"
 
 
 set_option linter.style.haveILetI false in
@@ -798,7 +782,6 @@ private theorem native_delta_from_actual_diagonals :
       (ASDAdjoint.Fiber E q) => invWeight q • x) (congrFun hUnweighted q).symm
 
 
-run_cmd recordBoundary "ACTUAL_PARENT_B1491_DIAGONAL_TRACE_IN_SMALL_NATIVE_CONTEXT"
 
 set_option maxHeartbeats 34000000 in
 set_option linter.unusedTactic false in
@@ -916,7 +899,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
   have weightTail := Classical.choose_spec weightData
   let hwi := Classical.choose weightTail
   have hMeasured := Classical.choose_spec weightTail
-  run_tac liftM (recordBoundary "PARENT_NORMALIZED_WEIGHT_BOUNDS")
   have hData : KnotHolonomy.ContractRevision20261020.ASDDomains.RegularEndRescalingCondition
       S.bundle S.atlas reducible S.delta S.weight := hWeight
   have hRes : KnotHolonomy.FullContracts20261013.ASDDomains.EndRescalingCondition
@@ -927,23 +909,19 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
       S hWeight).2
   have hIorb : ASDDomains.OrbifoldScalar S.bundle S.atlas (fun q : P => (S.weight q)⁻¹) :=
     same_full_positive_lift_supplies_the_same_inverse_weight S hData.2
-  run_tac liftM (recordBoundary "DIRECT_ORIGINAL_FULL_AXIS_WEIGHT_WITNESSES")
   intro E J g Aref Dref μ Tensor Jets Native Core jet s k h wts q₀ XA XU Y hXA hXU hY
   have hPairData :=
     OriginalASDNativeConnectionJetProductsIncludeTheirHighestOrderTerm.the_actual_higher_connection_and_scalar_jet_products_are_bounded_including_the_highest_connection_slot
       S hGeom q₀ XA XU hXA hXU
   have hjPair := (Classical.choose_spec hPairData).2
-  run_tac liftM (recordBoundary "PARENT_NATIVE_MEASURED_PAIR")
   have hjTriple :=
     OriginalASDThreeNativeJetsHaveTheirActualBoundedCubicProduct.the_actual_two_connection_slots_and_scalar_slot_have_the_same_bounded_cubic_product
       S hGeom q₀ XA XU hXA hXU
-  run_tac liftM (recordBoundary "PARENT_NATIVE_MEASURED_TRIPLE")
   have bracketData :=
     OriginalASDFixedCFCBracketContractionsActOnTheActualNativeSlots.the_original_native_bracket_has_its_fixed_bilinear_and_nested_trilinear_slot_contractions S
   have hCFBr := bracketData.1
   have hPairModel := bracketData.2.1
   have hTripleModel := bracketData.2.2
-  run_tac liftM (recordBoundary "SAME_WEIGHT_READS_AND_BOUNDED_NATIVE_PRODUCTS")
   change ClosedAction (X := XA) (U := XU) (V := Y) (fun P₁ P₂ =>
     ∀ (ac : Core 1 s) (uc : Core 0 k) (a : XA) (u : XU),
       a.val = jet 1 s ac → u.val = jet 0 k uc →
@@ -955,7 +933,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
           f.val.val = (fun q : P => (S.weight q)⁻¹ •
             (scalarNativeDeltaCore E J g A DA v q - scalarNativeDeltaCore E J g Aref Dref v q)) ∧
           (P₁ a u + P₂ a a u).val = jet 0 h f)
-  run_tac liftM (recordBoundary "PUBLIC_TYPE_AND_NATIVE_BINDERS")
   let ad := ASDAdjoint.AdjointModel
   let r := ASDDomains.coefficientDimension
   let basis := ASDDomains.coefficientBasis
@@ -999,7 +976,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
   have core_read (p n : ℕ) (a : Core p n) (j : Fin (n+1)) :
       (fun q => (jet p n a).ofLp j q) =ᵐ[μ] read a.val.val j.val :=
     (a.val.property.2 j).coeFn_toLp
-  run_tac liftM (recordBoundary "SAME_CFC_JET_READ_AND_DIRECTION_WORDS")
   let plus {j : ℕ} (d : DirectionWord j) (q : P) :=
     invWeight q * originalRealScalarJet g weight hw j q (Frame q (scalarWord d))
   let minus {j : ℕ} (d : DirectionWord j) (q : P) :=
@@ -1128,7 +1104,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
     · intro j q d v w
       exact (hJet q j d v w).trans (list_split_sum d (fun n m' da du =>
         Br q (Jet T n q (pack p n da v)) (Jet U m' q (pack m m' du w))))
-  run_tac liftM (recordBoundary "ACTUAL_ORDERED_SCALAR_AND_BRACKET_LEIBNIZ")
   let weightAtom : BoundedCoefficient P :=
     ⟨weight, hw.continuous.measurable,
       ⟨1, zero_le_one, fun q => by
@@ -1185,7 +1160,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
     rw [post₃_apply, hq, hv, PiLp.smul_apply, smul_eq_mul]
     exact congrArg (c.fn q * ·) (ht _ _ _ i.1 i.2)
   choose term₃ term₃_ae using three_term
-  run_tac liftM (recordBoundary "ACTUAL_CFC_PAIR_AND_ORDERED_TRIPLE_MEASURED_ATOMS")
   have hOrder : 4 ≤ s := hGeom.order_admissible
   let derive {p : ℕ} (T : Tensor p) (hT : Smooth T) : Tensor (p+1) :=
     AdjointHigherCovariantJets.smoothJetTensor E J g Aref Dref T hT 1
@@ -1251,7 +1225,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
         scalarWord (leftDirections o (Frame q d)) := frame_scalar q (leftDirections o d)
     change CF q (_ • Jet (Tr T) n q (scalarWord (Frame q e))) = -(_ • _)
     rw [hd, map_smul, hSub, map_neg, map_sum, smul_neg]
-  run_tac liftM (recordBoundary "ACTUAL_FIRST_SLOT_AND_SIGNED_FINAL_PAIR_TRACE")
   let Input (p : ℕ) := Σ j : ℕ, DirectionWord (CovariantSobolev.tensorRank p j)
   let splitInput (p : ℕ) (a : Input p) (z : OrderedSplit a.1) : Input p :=
     ⟨OrderedSplit.right z, pack p (OrderedSplit.right z)
@@ -1337,7 +1310,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
     have hz := split_rank z
     dsimp [cubicInputs]
     omega
-  run_tac liftM (recordBoundary "ACTUAL_FINITE_ORDER_BUDGETS_AND_NORMALIZED_INPUT_SLOT_VALUES")
   let pairAtoms (j : Fin (h+1)) (d : DirectionWord j.val) (derivativeOnA : Bool) :
       List (PairAtom P s) :=
     (splits j.val).flatMap (fun o =>
@@ -1419,7 +1391,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
     ∑ j : Fin (h+1), post₂ (insertLpSlot j) (pairSlot j b)
   let tripleAll : XA →L[ℝ] XA →L[ℝ] XU →L[ℝ] Jets 0 h :=
     ∑ j : Fin (h+1), post₃ (insertLpSlot j) (tripleSlot j)
-  run_tac liftM (recordBoundary "SEPARATE_BILINEAR_AND_ORDERED_TRILINEAR_FINITE_OPERATORS")
   have smooth_weighted {p : ℕ} (T : Tensor p) (hT : Smooth T) : Smooth (wts p T) :=
     original_smooth_scalar_mul_tensor E J weight hw p T hT
   have orbifold_weighted {p : ℕ} (T : Tensor p) (hT : Orb p T) : Orb p (wts p T) :=
@@ -1539,7 +1510,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
       dsimp only [cubicInputs, Read]
       rw [read_slot, read_slot, read_slot, frame_pack, frame_pack, frame_scalar]
       rfl
-  run_tac liftM (recordBoundary "ACTUAL_SAME_SMOOTH_ORBIFOLD_CORE_BRACKET_FACTORS")
   have pair_formula (b : Bool) (A : Tensor 1) (U : Tensor 0)
       (hA : Smooth A) (hU : Smooth U) (T : Tensor 2) (hT : Smooth T)
       (hRaw : ∀ j d i q, traceRead T j d i q = pairRaw b j d i A U q)
@@ -1624,7 +1594,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
     dsimp [tripleValue, BoundedCoefficient.mul, weightAtom, minusAtom, minus]
     congr 1
     ring
-  run_tac liftM (recordBoundary "NORMALIZED_WEIGHT_AND_ITS_SQUARE_WITH_THE_SAME_SIGNED_JET_VALUES")
   have pair_atom_core (j : ℕ) (t : PairAtom P s) (ac : Core 1 s) (uc : Core 0 k)
       (a : XA) (u : XU) (ha : a.val = jet 1 s ac) (hu : u.val = jet 0 k uc) (i : I 0 j) :
       (fun q => pairOp j t a u q i) =ᵐ[μ] fun q => pairValue t ac.val.val uc.val.val q i.2 := by
@@ -1647,7 +1616,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
       core_read 1 s bc ⟨t.b.1,htb⟩, core_read 0 k uc ⟨t.u.1,htu⟩] with q h₀ h₁ h₂ h₃
     rw [h₀, ha, hb, hu, h₁, h₂, h₃]
     rfl
-  run_tac liftM (recordBoundary "ACTUAL_CORE_ATOM_READS")
   have read_output_frame (T : Tensor 0) (j : ℕ) (i : I 0 j) (q : P) :
       read T j q i = (CF q (Jet T j q
         (Frame q (scalarWord (derivativeDirections 0 j i.1))))) i.2 := by
@@ -1677,7 +1645,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
       rw [eval_negative_list_sum] at hi
       exact hi.symm.trans (read_output_frame (conjTrace T) j.val i q).symm
     exact masked_negList₂_read terms M a u v (read (conjTrace T) j.val) hAE hValue
-  run_tac liftM (recordBoundary "ACTUAL_MASKED_PAIR_OUTPUT_COORDINATE_SUM")
   have tripleSlot_core (ac bc : Core 1 s) (uc : Core 0 k)
       (a b : XA) (u : XU) (ha : a.val = jet 1 s ac) (hb : b.val = jet 1 s bc)
       (hu : u.val = jet 0 k uc) (T : Tensor 2) (hT : Smooth T)
@@ -1700,7 +1667,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
       rw [eval_negative_list_sum] at hi
       exact hi.symm.trans (read_output_frame (conjTrace T) j.val i q).symm
     exact masked_negList₃_read terms M a b u v (read (conjTrace T) j.val) hAE hValue
-  run_tac liftM (recordBoundary "ACTUAL_MASKED_TRIPLE_OUTPUT_COORDINATE_SUM")
   let PairValue (b : Bool) (α : Tensor 1) (v : Tensor 0) (T : Tensor 2) : Prop :=
     ∀ (q : P) (x y : Tan q), T q ![x,y] =
       if b then Br q (Jet α 1 q ![x,y]) (v q noDirections)
@@ -1747,7 +1713,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
       exact dependent_slots_sum (fun j => tripleSlot j a b u) j
     rw [hh]
     exact Lp.ext ((hSlots j).trans ((core_read 0 h f j).symm))
-  run_tac liftM (recordBoundary "SAME_TWO_AND_THREE_SLOT_OPERATORS_ON_THE_REAL_ORBIFOLD_CORES")
   let incA (a : Core 1 s) : XA := ⟨jet 1 s a, by
     change jet 1 s a ∈ (XA : Set (Jets 1 s))
     rw [hXA]
@@ -1800,10 +1765,8 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
     range₂ Y closedY (pairAll kind) incA incU dA dU (pair_range kind)
   have triple_in : ∀ a b u, tripleAll a b u ∈ Y :=
     range₃ Y closedY tripleAll incA incU dA dU triple_range
-  run_tac liftM (recordBoundary "NATIVE_CORE_CLOSED_RANGE_WITNESSES")
   refine finish_bounded_native_action (X := XA) (U := XU) (V := Jets 0 h)
     Y (pairAll true) (pairAll false) tripleAll (pair_in true) (pair_in false) triple_in ?_
-  run_tac liftM (recordBoundary "NATIVE_BOUNDED_ACTION_TYPED_CAPTURE")
   intro P₁ P₂ hP₁ hP₂ ac uc a u ha hu α v A DA
   let readCore (f : Core 0 h) : Tensor 0 := f.val.val
   let plusCore := core_add E J S.atlas g μ Aref Dref 0 h
@@ -1820,14 +1783,12 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
       (fun q x => by simpa only [ite_true] using hTU q x x)
       (fun q x => by simpa only [Bool.false_eq_true, ite_false] using hTV q x x)
       (fun q x => hTW q x x) invWeight
-  run_tac liftM (recordBoundary "ACTUAL_WEIGHTED_DIAGONALS_IN_SMALL_TYPED_CONTEXT")
   have hValAdd (x y : Core 0 h) : readCore (plusCore x y) = readCore x + readCore y := rfl
   have hJetAdd (x y : Core 0 h) : jet 0 h (plusCore x y) = jet 0 h x + jet 0 h y :=
     jetMap_add E J S.atlas g μ Aref Dref 0 h x y
   have hOp : (P₁ a u + P₂ a a u).val =
       pairAll true a u + pairAll false a u + pairAll false a u + tripleAll a a u :=
     congrArg₂ (fun x y : Jets 0 h => x+y) (hP₁ a u) (hP₂ a a u)
-  run_tac liftM (recordBoundary "THREE_EXACT_NATIVE_CORES_PASSED_TO_TYPED_ASSEMBLER")
   exact combine_native_core_terms (T := Tensor 2) (F := Core 0 h) (A := Tensor 0) (Y := Jets 0 h)
     readCore (jet 0 h) conjTrace plusCore hValAdd hJetAdd
     (PairValue true α v) (PairValue false α v) (TripleValue α α v)
@@ -1837,7 +1798,6 @@ theorem the_actual_weight_conjugated_native_connection_difference_has_the_same_c
     (pair_core false ac uc a u ha hu)
     (triple_core ac ac uc a a u ha ha hu)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_weight_conjugated_native_connection_difference_has_the_same_closed_higher_action
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightConjugatedConnectionDifferenceHasItsSameHigherClosedAction

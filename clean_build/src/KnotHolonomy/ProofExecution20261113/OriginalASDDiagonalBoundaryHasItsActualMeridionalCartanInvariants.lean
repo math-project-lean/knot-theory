@@ -5,7 +5,7 @@ noncomputable section
 open Set Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.FlatCorrespondence KnotHolonomy.Dots.Development.RepresentationDeformation KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Analysis.SU2BoundaryPlane
 open scoped Manifold ContDiff Matrix Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000
@@ -17,18 +17,6 @@ attribute [local instance] nativeSU2Module
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDDiagonalBoundaryHasItsActualMeridionalCartanInvariants
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1128:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7a8450373538_B1128_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Function
@@ -143,7 +131,6 @@ private theorem diagonal_lie_mem_invariants (K : Representative)
     (complementParallelFrame_mdifferentiableAt K A hA hreg hflat)
     (complementParallelFrame_mvfderiv K A hA hreg hflat) hComm g
 
-run_cmd recordBoundary "LITERAL_MERIDIAN_PULLBACK_PHASE_AND_DIAGONAL_TRANSPORT"
 
 
 set_option linter.unusedVariables false in
@@ -191,6 +178,5 @@ theorem the_same_diagonal_boundary_has_actual_meridional_cartan_invariants :
     subst Y
     exact diagonal_lie_mem_invariants K A.val A.property.1 A.property.2 hflat hDiag (meridian 0)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDDiagonalBoundaryHasItsActualMeridionalCartanInvariants

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyGradientHasItsActualContinuousWeakPairing
-import KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyFiniteGradientHasItsActualCompactSupport
 
 /-!
 A smooth local limit of the original finite-cut gradients is identified by

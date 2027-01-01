@@ -5,7 +5,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 260000
@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndWeakModesAreClosedIn
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1098:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8fca93616adc_B1098_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def conjugateLp (μ : Measure ℝ) : Lp ℂ 2 μ →L[ℝ] Lp ℂ 2 μ :=
   Complex.conjLIE.toLinearIsometry.toContinuousLinearMap.compLpL 2 μ
@@ -97,7 +85,6 @@ private theorem actual_drift_time_tests_memLp {μ : Measure ℝ} [IsLocallyFinit
   have h₂ := complexify_compact_time_test (μ := μ) (hψ₁.continuous_deriv le_rfl) hC.deriv.deriv
   exact ⟨h₀, ((h₀.const_mul (l - k^2)).sub h₂).add (h₁.const_mul (2*k))⟩
 
-run_cmd recordBoundary "ACTUAL_COMPLEX_L2_TEST_PAIRINGS"
 
 set_option linter.unusedTactic false in
 theorem same_original_physical_end_modes_define_a_closed_weak_normal_graph :
@@ -213,7 +200,6 @@ theorem same_original_physical_end_modes_define_a_closed_weak_normal_graph :
   obtain ⟨cyl,hPoint,hRead,hMeasure,U,zeroExtend,hComplex,hReadValue,hZero⟩ :=
     OriginalASDEndScalarComplexificationHasTheActualFourierInput.same_original_physical_end_colors_supply_the_exact_complex_time_l2_input
       S hS region readTime hOpen hRegion hTime V readScalar hI
-  run_tac liftM (recordBoundary "SAME_ACTUAL_PHYSICAL_FOURIER_INPUT")
   refine ⟨cyl,hPoint,hRead,hMeasure,U,zeroExtend,hComplex,hReadValue,hZero,?_⟩
   intro mode
   let modeVec (j : ℕ) : V →L[ℝ] ℂ :=
@@ -258,7 +244,6 @@ theorem same_original_physical_end_modes_define_a_closed_weak_normal_graph :
         (hModeRead e j a).mono fun t ht => congrArg (fun z => z * η t) ht
       exact ⟨(hPairValue (toMode e j a)).1.congr hre,
         (hPairValue (toMode e j a)).2.trans (integral_congr_ae hre)⟩
-  run_tac liftM (recordBoundary "SAME_ACTUAL_MODAL_COORDINATES_AND_TEST_VALUES")
   refine ⟨pair,hPair,?_⟩
   intro e weighted κ Test asC rhs
   have hTests (j : ℕ) (ψ : ℝ → ℝ) (hTest : Test ψ) :
@@ -298,6 +283,5 @@ theorem same_original_physical_end_modes_define_a_closed_weak_normal_graph :
   · intro aN a ha hmem
     exact hClosed.mem_of_tendsto ha (Eventually.of_forall hmem)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndWeakModesAreClosedInTheirActualPhysicalRead

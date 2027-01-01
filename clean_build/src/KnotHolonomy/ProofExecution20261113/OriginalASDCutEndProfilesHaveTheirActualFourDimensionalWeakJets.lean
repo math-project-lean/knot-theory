@@ -1,14 +1,13 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthGraphReadsTheSameEndCutoffAndItsTimeProduct
 import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthH1TimeProfilesSupplyTheSameFourProductWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthSpaceTimeHasItsActualAmbientFourCoordinates
-import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredWeakFirstJetsExtendAcrossTheActualDeletedAxis
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open Set Function Filter Topology Manifold MeasureTheory Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence
 open scoped Manifold ContDiff InnerProductSpace Matrix Matrix.Norms.Elementwise BigOperators Topology ENNReal
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 open KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry
@@ -17,18 +16,6 @@ open scoped SchwartzMap LineDeriv
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDCutEndProfilesHaveTheirActualFourDimensionalWeakJets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1271:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_11f77e3e34bc_B1271_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 section Internal
 
@@ -103,7 +90,6 @@ private theorem physical_pair_integral (c : (ℝ × Spatial) ≃ᵐ Ambient4)
       filter_upwards [h] with p hp
       rw [hp]
 
-run_cmd recordBoundary "SAME_COORDINATE_MEASURE_AND_L2_READBACK_HELPERS"
 
 private theorem profiles_to_original_ambient_jets
     (E : ST ≃ₗᵢ[ℝ] Ambient4)
@@ -160,7 +146,6 @@ private theorem profiles_to_original_ambient_jets
     filter_upwards [hp,hu] with x h1 h2
     exact h1.trans h2
   refine ⟨A,D,hValue,hTime,hSpace,?_⟩
-  run_tac liftM (recordBoundary "ORIGINAL_B1268_ALL_FIVE_L2_SLICES_IN_AMBIENT_COORDINATES")
   intro ψ hψ hψK i
   let ψp : ST → ComplexForm := ψ ∘ E
   have hψp : ContDiff ℝ ∞ ψp := hψ.comp E.toContinuousLinearEquiv.contDiff
@@ -193,7 +178,6 @@ private theorem profiles_to_original_ambient_jets
 
 end Internal
 
-run_cmd recordBoundary "EXACT_AMBIENT_COMPLEX_WEAK_TESTS_AND_L2_READS"
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 10000000 in
@@ -302,13 +286,10 @@ theorem the_same_cut_end_field_has_its_actual_four_ambient_weak_jets :
   have hPres : MeasurePreserving (E ∘ pack) (dt.prod dx) dv :=
     actual_coordinate_preserves_measure E hRaw hE
   refine ⟨Read,E,(fun t x => hCoor (pack (t,x))),hPres,hRead,?_⟩
-  run_tac liftM (recordBoundary "SAME_CHOSEN_B1269_SPATIAL_GRAPH_AND_ORIGINAL_B1267_COORDINATES")
   intro u g ut hu hg hut hGraph hWeak angle far body bodySlot θ ht
   obtain ⟨h,hh,hHt,hBound,hValuesSlot,hWeakSlot⟩ := hSlot u g ut hu hg hut hGraph hWeak bodySlot
   refine ⟨h,hh,hHt,hBound,hValuesSlot,hWeakSlot,?_⟩
   exact profiles_to_original_ambient_jets E hDir hPres h ht hh hHt hWeakSlot
 
-run_cmd recordBoundary "ORIGINAL_TWO_CUTOFFS_AND_SAME_ALL_FOUR_WEAK_JETS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCutEndProfilesHaveTheirActualFourDimensionalWeakJets

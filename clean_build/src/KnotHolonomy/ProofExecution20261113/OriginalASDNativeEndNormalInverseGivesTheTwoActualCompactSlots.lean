@@ -1,9 +1,7 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeEndInputHasItsActualNormalInverseAndEntrance
 import KnotHolonomy.ProofExecution20261113.OriginalASDTranslatedNativeEndStripsGiveTheirBoundedGlobalReturn
 import KnotHolonomy.ProofExecution20261113.OriginalASDExhaustedEndStripsGiveTheirExactGlobalCutoffGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDRestoredNativeEndHasItsExactClosedScalarOutput
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeEndReturnSuppliesBothCompactParametrixDefects
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndSpectralColorAndNativeEntranceAreTheSameRead
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -24,18 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndNormalInverseG
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1345:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f17d83b02335_B1345_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem product_value_from_time_slices {A B : Type*}
     [MeasurableSpace B] [NormedAddCommGroup A] [MeasurableSpace A] [BorelSpace A]
@@ -70,7 +56,6 @@ private theorem measure_equiv_ae_values {A B Z : Type*}
   change f (c (c.symm b)) = g (c (c.symm b)) at hb
   simpa only [MeasurableEquiv.apply_symm_apply] using hb
 
-run_cmd recordBoundary "ORIGINAL_PRODUCT_READS_AND_CYLINDER_AE_HELPERS"
 
 set_option linter.style.haveILetI false in
 theorem the_same_native_scalar_end_has_its_actual_cut_parametrix_and_two_compact_defects :
@@ -357,7 +342,6 @@ theorem the_same_native_scalar_end_has_its_actual_cut_parametrix_and_two_compact
       hModes TB hReduction hTB hFinite T0 Tt Ttt Tww Bop hT0 hTt hTtt hTww hBop
       Full Local hNorm hFull hLocal ColorFrame Extend hFrame hExtend X Y hX hY E0 hE0 N0 hN0
       γ hδ hγ hGap p₀.2 ht₀
-  run_tac liftM (recordBoundary "SAME_ACTUAL_NORMAL_INVERSE_AND_NATIVE_ENTRANCE")
   obtain ⟨_Cenergy,_hEnergy,M0,M1,M2,Gstrip,hM0,hM1,hM2,hGstrip,hStripOps,
     _hStripSupport,_hStripEnergy,_hStripSum,Rall,_hRbound,_hRsum,_hRCoeSum,hRlow⟩ :=
     OriginalASDTranslatedNativeEndStripsGiveTheirBoundedGlobalReturn.the_original_native_end_returns_glue_with_the_same_translated_strip_energy
@@ -400,7 +384,6 @@ theorem the_same_native_scalar_end_has_its_actual_cut_parametrix_and_two_compact
     rw [hC0Eq,sub_sub] at hh
     exact hh
   obtain ⟨hCompT,hComp0,hComp20⟩ := hCutCompact 0
-  run_tac liftM (recordBoundary "SAME_STRIPS_AND_SINE_CUTOFF_FORM_THE_COMPACT_COMMUTATOR")
   have hPhysicalMul (f : L) :
       (fun p : P => χ (readTime e p) • Value f p) =ᵐ[μp]
         fun p => Cend p • Value f p := by
@@ -464,7 +447,6 @@ theorem the_same_native_scalar_end_has_its_actual_cut_parametrix_and_two_compact
       (hCutSupp 0 f).mono fun _ ht hlt => ⟨(ht hlt).2.1,(ht hlt).2.2.1⟩
     have he := hExactGreen (CutGraph f) 0 (R f) hSupp hzero
     exact (congrArg E0 he).trans (E0.apply_symm_apply _)
-  run_tac liftM (recordBoundary "SAME_FUBINI_AND_PHYSICAL_CYLINDER_IDENTIFY_THE_LITERAL_NATIVE_LOAD")
   let realMap (D : L →L[ℂ] L) : L →L[ℝ] L := D.restrictScalars ℝ
   let Kr := (2 : ℝ) • (realMap D1).comp (realMap Tt) +
     (realMap D2 + (2 * κ) • realMap D1).comp (realMap T0)
@@ -511,7 +493,5 @@ theorem the_same_native_scalar_end_has_its_actual_cut_parametrix_and_two_compact
     change Yval (Kr (Ip (TimeCut (JY y)))) = Yval (Kcut (Ip (TimeCut (JY y))))
     rw [hKvalue]
 
-run_cmd recordBoundary "ACTUAL_CUT_PARAMETRIX_AND_BOTH_COMPACT_NATIVE_DEFECTS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndNormalInverseGivesTheTwoActualCompactSlots

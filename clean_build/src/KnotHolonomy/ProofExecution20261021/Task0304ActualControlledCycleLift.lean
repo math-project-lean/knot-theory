@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualControlledGridRounding
 import KnotHolonomy.ProofExecution20261021.Task0304ActualIteratedSubdivisionChainSmallness
 import KnotHolonomy.ProofExecution20261021.Task0304ActualSubdivisionDegreeFour
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSphereSmallChainExactness
 import Mathlib.Algebra.Module.LinearMap.End
 import Batteries.Tactic.OpenPrivate
 

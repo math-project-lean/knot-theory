@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.TubeArclengthInverse
 import KnotHolonomy.Dots.Development.SphereIntegration.TubeLongitudeAngleChart
-import KnotHolonomy.Dots.Development.SphereIntegration.TubeLongitudeForm
 
 /-! A genuine positive native arclength chart and its exact unit-longitude tangent transport. -/
 noncomputable section

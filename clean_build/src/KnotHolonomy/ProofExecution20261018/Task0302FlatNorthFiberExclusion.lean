@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261018.Task0302StandardPhaseCarrierPieces
-import KnotHolonomy.Handoff20261011.IntegralHurewiczSphereEquator
 
 /-!
 # Whole flat-Bowl exclusion from the actual positive-z fibre

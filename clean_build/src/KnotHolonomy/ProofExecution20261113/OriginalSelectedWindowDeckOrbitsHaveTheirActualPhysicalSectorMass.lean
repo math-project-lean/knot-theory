@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalObservedCountableAtlasQuotientsItsSameCyclicSphereGeometry
 import KnotHolonomy.ProofExecution20261113.OriginalInvertedBubbleHasItsActualQuantizedSignedCharge
-import KnotHolonomy.Dots.Development.SingularAnalysis.CompatibleCoverMeasure
 
 noncomputable section
 open Set MeasureTheory Filter

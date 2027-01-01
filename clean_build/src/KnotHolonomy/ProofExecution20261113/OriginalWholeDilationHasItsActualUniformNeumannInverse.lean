@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseTakesUniformActualBranchInputs
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3MetricDefectHasItsActualGreenRows
 
 noncomputable section
 open Set Filter MeasureTheory Matrix
@@ -88,7 +87,7 @@ open private neumann_inverse_of_small_metric_defect from
 local instance : Fact (1 ≤ (3 : ℝ≥0∞)) := ⟨by norm_num⟩
 local instance : Fact (1 ≤ (4 : ℝ≥0∞)) := ⟨by norm_num⟩
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option maxHeartbeats 14000000
 set_option synthInstance.maxHeartbeats 300000

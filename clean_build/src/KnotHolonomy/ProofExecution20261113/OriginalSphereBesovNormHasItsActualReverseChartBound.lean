@@ -11,24 +11,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalSphereBesovNormHasItsActualReverseChartBound
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1067:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_83b5a293a407_B1067_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1067" then
-    IO.FS.withFile "B1067_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric Function
@@ -239,7 +221,6 @@ private theorem smooth_extension (O : OMap) {h : Y → ℝ} (hh : ContDiff ℝ �
       (by linarith only [h0,ha]) (by positivity)
     simp only [u,push,indicator_of_notMem hx,Real.smoothTransition.zero_of_nonpos hhgt,zero_mul]
 
-run_cmd recordBoundary "ACTUAL_READBACK_HEIGHT_SUPPORT_AND_SMOOTH_PHYSICAL_REPRESENTATIVE"
 
 
 private abbrev ep (a p : ℝ) := ENNReal.ofReal (a ^ p)
@@ -352,7 +333,6 @@ private theorem cap_pair_le {O : OMap} {s : ↥Disk → S} {ρ : ↥Disk → ℝ
     _ = _ := by
       rw [lintegral_const_mul _ hg.lintegral_prod_right',← mul_assoc,lintegral_prod _ hg.aemeasurable]
 
-run_cmd recordBoundary "ACTUAL_DENSITY_PUSHFORWARD_ON_THE_SAME_CAP_AND_ITS_PRODUCT"
 
 
 private theorem norm_quotient_le {p a d D : ℝ}
@@ -521,7 +501,6 @@ private theorem bounded_push {O : OMap} {s : ↥Disk → S} {ρ : ↥Disk → �
       add_le_add (mul_le_mul' hCL le_rfl) (mul_le_mul' hCC le_rfl)
     _ = _ := (mul_add _ _ _).symm
 
-run_cmd recordBoundary "ACTUAL_FLAT_PAIR_INTERIOR_AND_FINITE_SEPARATED_SPHERE_TAIL"
 
 
 set_option linter.unusedTactic false in
@@ -609,6 +588,5 @@ let E4 := S4StereographicMetric.E4;
   exact smooth_extension O hSmooth (rad_pos h₀.le (h₀₁.trans h₁)) (fun x hx => (hSupport x hx).2)
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereBesovNormHasItsActualReverseChartBound

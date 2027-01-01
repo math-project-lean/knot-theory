@@ -84,7 +84,7 @@ def ExpectedActualGaugeCurvatureSmallBranchGain : Prop :=
               ‖j₃‖ + ‖a₁₂‖ ≤ (4 * C₃ * (1 + C₁₂) ^ 2) * (‖R₃‖ + ‖values j₃‖) ∧
               (‖R₂‖ < ε → ‖a₄‖ < η / 2)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4096
 

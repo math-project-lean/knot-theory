@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalSiteLineLocalTotalMap
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalCollarMaps
 
 /-! # The actual exterior unitary trivialization covers both retained old collars -/
 noncomputable section

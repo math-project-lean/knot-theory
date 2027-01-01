@@ -1,0 +1,13 @@
+import KnotHolonomy.ContractRevision20261117.SourceForward0306.Finitecap.SC20
+set_option autoImplicit false
+set_option debug.skipKernelTC false
+open CategoryTheory
+open scoped Simplicial
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306.AD01Reentry1013
+#check SC20.actual
+#check SC20Actual.hasSmoothNeighborhood
+#check SC20Actual.smoothSingularSubcomplex
+#check SC20Actual.smoothChainInclusion
+#print axioms SC20Actual.smoothSingularSubcomplex
+#print axioms SC20Actual.smoothChainInclusion
+end KnotHolonomy.ContractRevision20261117.SourceForward0306.AD01Reentry1013

@@ -17,23 +17,6 @@ set_option linter.ambiguousOpen false
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateQuantitativeSmoothFourierRepresentative
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B582:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_232187e66cd8_B582_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B582" then
-    IO.FS.withFile "B582_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Fiber := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev μ₀ : Measure E4 := volume
@@ -78,7 +61,6 @@ private theorem repeated_coordinate_transform {K : Set E4} (hK : IsCompact K)
             multiplier i ξ • (𝓕 (V (List.replicate k i))) ξ := hStep.2.2 ξ
         have hk' : k ≤ r := Nat.le_of_succ_le hk
         rw [List.replicate_succ, hTrans, (ih hk').2 ξ, smul_smul, pow_succ']
-run_cmd recordBoundary "ACTUAL_REPEATED_WEAK_FOURIER_SYMBOL"
 
 private def l1Mass (f : E4 → Fiber) : ℝ := ∫ x : E4, ‖f x‖ ∂μ₀
 
@@ -179,7 +161,6 @@ private theorem six_derivative_fourier_bound (u : E4 → Fiber) (v : Fin 4 → E
       mul_le_mul_of_nonneg_left (fourier_norm_le_l1Mass (v i) ξ) (pow_nonneg hπ _)
     _ ≤ D := mul_le_mul_of_nonneg_left hFinite (pow_nonneg hπ _)
 
-run_cmd recordBoundary "QUANTITATIVE_SIX_DERIVATIVE_HAAR_DECAY"
 
 private theorem inverse_fourier_norm_le_l1Mass (g : E4 → Fiber) (x : E4) :
     ‖(𝓕⁻ g) x‖ ≤ l1Mass g := by
@@ -231,8 +212,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
   obtain ⟨hSmooth, hAE, hSupport⟩ :=
     FourCoordinateFourierSmoothRepresentative.original_fourier_inverse_smooth_compact_representative
       K u hK hSupp hu hMom
-  run_tac do
-    liftM (recordBoundary "SAME_ORIGINAL_SMOOTH_INVERSE_REPRESENTATIVE")
   refine ⟨hSmooth, hAE, hSupport, ?_⟩
   intro W hBase hMem hWeak x
   let v : Fin 4 → E4 → Fiber := fun i => W (List.replicate 6 i)
@@ -255,7 +234,5 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
   rw [hFactor] at hInt
   exact hInv.trans hInt
 
-run_cmd recordBoundary "SAME_INVERSE_SUPREMUM_BOUND"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateQuantitativeSmoothFourierRepresentative

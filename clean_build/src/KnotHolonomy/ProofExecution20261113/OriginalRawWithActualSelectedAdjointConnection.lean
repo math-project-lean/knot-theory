@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalRawWithActualSelectedAdjoi
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B743:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_ORIGINAL_SMOOTH_TEST_BEGIN"
 
 open KnotHolonomy.FullContracts20261013.ASDSectors in
 open scoped Bundle in
@@ -100,7 +94,6 @@ private theorem smooth_original_test_at {K : Representative} {d : ImmersedDisk K
     (vb := ASDSectors.FramedSU2Bundle.realVectorBundle E)
     (sb := originalFiberSmooth E) (𝓡 4) q w
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_SMOOTH_TEST_SURJECTIVITY"
 
 set_option linter.unusedTactic false in
 theorem the_actual_raw_has_selected_frames_with_the_same_native_connection_on_its_smooth_domain :
@@ -223,7 +216,6 @@ theorem the_actual_raw_has_selected_frames_with_the_same_native_connection_on_it
       S.nativeAdjoint.property.2 T σ hT hσ q v
     rw [← hσq]
     exact hRead.trans hOld.symm
-  run_tac do liftM (recordBoundary "SAME_POINTWISE_NATIVE_DERIVATIVE")
   have hCover (s : Completion.Surface disk) (C : H → H →L[ℝ] F →L[ℝ] F) :
       ASDAdjoint.CoverConnectionCondition E (R.atlas.charts s) R.adjoint
         R.reference.val.val R.nativeAdjoint C ↔
@@ -260,6 +252,5 @@ theorem the_actual_raw_has_selected_frames_with_the_same_native_connection_on_it
   intro a
   exact ⟨(hAdj a).1, (hAdj a).2, (hTan a).1, (hTan a).2⟩
 
-run_cmd recordBoundary "SAME_COVER_CONDITIONS_AND_FOUR_BOREL_READBACKS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRawWithActualSelectedAdjointConnection

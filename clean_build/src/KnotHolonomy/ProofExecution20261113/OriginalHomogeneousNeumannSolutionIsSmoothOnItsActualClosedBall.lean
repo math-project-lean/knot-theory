@@ -14,7 +14,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalHomogeneousNeumannSolutionIsSmoothOnItsActualClosedBall
 
-#eval IO.eprintln "B1025:START:NOT_PASS"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -116,7 +115,6 @@ private theorem one_finite_approximation (Z : Word → L2)
     _ ≤ ‖hm.toLp (word g w) - R j w‖ + ‖R j w - Z w‖ := norm_add_le _ _
     _ < 2 * ε := by linarith [hj w hw]
 
-#eval IO.eprintln "B1025:SAME_DILATION_AND_CONVOLUTION_PER_INDEX:NOT_PASS"
 
 private def err (n : ℕ) : ℝ := ((n : ℝ) + 1)⁻¹
 
@@ -155,7 +153,6 @@ private theorem simultaneous_smooth_approximation (Z : Word → L2)
   rw [dist_eq_norm]
   exact (hBound n (hw.trans (Nat.le_succ n))).trans hn
 
-#eval IO.eprintln "B1025:ONE_SEQUENCE_ALL_WORDS:NOT_PASS"
 
 private theorem uniform_sum_four {F : Fin 4 → ℕ → E → ℝ} {G : Fin 4 → E → ℝ}
     (h : ∀ i, TendstoUniformlyOn (F i) (G i) atTop C) :
@@ -197,7 +194,6 @@ private theorem same_laplace_limit {g : E → ℝ} {F : ℕ → E → ℝ}
   have hCont := hLap.continuousOn (Eventually.of_forall fun n => (hl n).continuousOn).frequently
   exact ⟨pointwise_of_original_ae hCont hf hAE, hLap⟩
 
-#eval IO.eprintln "B1025:CLOSED_BALL_POISSON_READOUT:NOT_PASS"
 
 
 theorem same_original_homogeneous_neumann_inverse_has_actual_smooth_value_and_poisson :
@@ -261,6 +257,5 @@ let E4 := S4StereographicMetric.E4;
   have hLap := same_laplace_limit (fun n => (hFreg n).1) hLimitWords hf.continuous.continuousOn hPoisson
   exact ⟨g, F, hg, hg0, hg1, hLap.1, hFreg, hLimitWords [], fun i => hLimitWords [i], hLap.2⟩
 
-#eval IO.eprintln "B1025:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalHomogeneousNeumannSolutionIsSmoothOnItsActualClosedBall

@@ -1,6 +1,5 @@
 import KnotHolonomy.FullContracts20261013.ASDSectors
 import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalTopologicalRelativeLineBundle
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalIntegerSiteFrames
 
 /-! The original integer compact-bundle bridge, separated from the arbitrary
 rank-two configuration carrier. Existing declaration FQNs are preserved.

@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLeftBodyCutoffCommutesM
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1191:{stage}:NOT_PASS {← IO.monoMsNow}"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 section MeasuredMultipliers
 
@@ -75,7 +69,6 @@ private theorem zero_scalar_comp (L M : Lp C 2 μ →L[ℝ] Lp C 2 μ)
   rfl
 end MeasuredMultipliers
 
-run_cmd recordBoundary "ACTUAL_AE_MULTIPLIER_COMPOSITIONS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -197,7 +190,6 @@ theorem same_body_left_graph_commutator_is_the_compact_sum_of_the_actual_first_j
     dsimp only [W, K0, K1]
     simp only [ContinuousLinearMap.add_comp, ContinuousLinearMap.finsetSum_comp,
       ContinuousLinearMap.comp_assoc, h1Big, h2Big, hDBig]
-  run_tac liftM (recordBoundary "EXACT_REPLACEMENT_BY_THE_SAME_BIGGER_JETS")
   have hApre (i j : Fin 4) (L : X →L[ℝ] H) :
       (A0 i j).comp (M.comp L) = M.comp ((A0 i j).comp L) := by
     rw [← ContinuousLinearMap.comp_assoc, hAM, ContinuousLinearMap.comp_assoc]
@@ -229,6 +221,5 @@ theorem same_body_left_graph_commutator_is_the_compact_sum_of_the_actual_first_j
       exact (compactOperator (RingHom.id ℝ) X H).sum_mem fun j _ => hFirstTerm j
     exact hZeroTerm.add hFirstSum
 
-run_cmd recordBoundary "SAME_COMPACT_LEFT_GRAPH_IDENTITY"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLeftBodyCutoffCommutesModuloTheSameCompactFirstJets

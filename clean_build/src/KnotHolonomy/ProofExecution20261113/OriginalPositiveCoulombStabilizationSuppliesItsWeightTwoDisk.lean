@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalGaugeWeightedCore
-import KnotHolonomy.ProofExecution20261113.CFCMetricReadout
-import KnotHolonomy.FullContracts20261013.ASDSetup
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic

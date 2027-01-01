@@ -25,12 +25,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatWithItsV
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B789:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B773_B757_B782_B734_IMPORTS"
 
 local elab "same_original " h:ident : tactic =>
   Lean.Elab.Tactic.closeMainGoalUsing `sameOriginalField fun expected _ => do
@@ -605,7 +599,6 @@ theorem the_same_original_spectral_heat_has_its_vanishing_twisted_leading_term :
                 (Module.finrank ℂ Vminus : ℂ) = (∫ x : S4, density x ∂μ) / (8 * (Real.pi : ℂ)^2) ∧
                 ∀ t : ℝ, 0 < t → heatIntegral t = -(Module.finrank ℂ Vminus : ℂ) := by
   conv => whnf
-  run_tac do liftM (recordBoundary "ORIGINAL_INPUT_HEAD_READY")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -636,7 +629,6 @@ theorem the_same_original_spectral_heat_has_its_vanishing_twisted_leading_term :
     ι _ eig ev e T hEigRead hEigProj hDiag hNorm hMult Ccount Aeval porder
     hCount0 hEval0 hCount hEval Heat m hm Camb XiAmb jointPos
     ν θgen Rg Rginv lift liftP liftM hLiftP hLiftM Tdeck Tpow hDeck hPowZero hPowRec
-  run_tac do liftM (recordBoundary "ORIGINAL_B773_INPUTS_AND_CYCLIC_LIFTS")
   have hSupply :=
     S4SameOriginalSpectralHeatSuppliesTheIdentityDimension.the_same_original_spectral_heat_gives_the_identity_dimension.{u,v}
       E A hA hLeib hHerm gSP gSM iSP iSM completeSP completeSM n
@@ -645,7 +637,6 @@ theorem the_same_original_spectral_heat_has_its_vanishing_twisted_leading_term :
       PP PM cPP bPP cPM bPM hPP hPM eP eM LP LM hLP hLM hJ hP hTangent
       ι eig ev e T hEigRead hEigProj hDiag hNorm hMult
       Ccount Aeval porder hCount0 hEval0 hCount hEval m hm
-  run_tac do liftM (recordBoundary "SAME_B773_HEAT_WITNESS_APPLIED")
   refine Exists.elim hSupply ?_
   intro k hChosen1
   refine Exists.elim hChosen1 ?_
@@ -671,7 +662,6 @@ theorem the_same_original_spectral_heat_has_its_vanishing_twisted_leading_term :
   refine ⟨Bschur,hBschur,W,hW₀,hWJoint,hWRec,hHeatCont,hHeatProj,hVolterra,hSupport,
     hDiagonal,hGaussian,hAlpha,B,hB,hRemainder,?_⟩
   intro V Ktensor wedge tr heatIntegral Axis normalRadius
-  run_tac do liftM (recordBoundary "B773_ORIGINAL_PHYSICAL_AND_SPECTRAL_FIELDS_REATTACHED")
 
   classical
   choose q c y₀ rad R₀ hPatch using hGeometry
@@ -705,7 +695,6 @@ theorem the_same_original_spectral_heat_has_its_vanishing_twisted_leading_term :
       (fun i => (hNormal i).2.2.2.2.2.2.1)
       (fun i => (hRadial i).2.2.1) hActive
   obtain ⟨ε,hε,hεπ,_,hFits⟩ := hFits
-  run_tac do liftM (recordBoundary "ONE_TUBE_RADIUS_FOR_ALL_ORIGINAL_CUTOFFS")
   have hBases (s : Axis) : ∃ Baxis : Basis (Fin 4) ℝ (TangentSpace (𝓡 4) (s : S4StereographicMetric.S4)),
       Baxis.orientation = S4OutwardNativeOrientation.nativeOutwardOrientation (s : S4StereographicMetric.S4) ∧
       (∀ i j, roundInner (s : S4StereographicMetric.S4) (Baxis i) (Baxis j) = if i = j then 1 else 0) ∧
@@ -757,7 +746,6 @@ theorem the_same_original_spectral_heat_has_its_vanishing_twisted_leading_term :
       rw [← hTubeValue]
       exact hφ
     obtain ⟨Baxis,hOrient,hOrtho,hTwo,hThree⟩ := hBases s
-    run_tac do liftM (recordBoundary "SAME_ACTUAL_TUBE_COORDINATES_AND_FORWARD_ROTATION")
     apply Finset.sum_eq_zero
     intro i _
     by_cases hi : ρ i y = 0
@@ -813,7 +801,6 @@ theorem the_same_original_spectral_heat_has_its_vanishing_twisted_leading_term :
     have hSourceInverse : x = RoundS4CyclicGeometry.sphereRotate (-ang)
         (RoundS4CyclicGeometry.sphereRotate ang x) :=
       hxRot.trans (congrArg (RoundS4CyclicGeometry.sphereRotate (-ang)) hyRot.symm)
-    run_tac do liftM (recordBoundary "SAME_PATCH_INVERSE_FRAMES_AND_PHYSICAL_CUTOFF")
     have hLeading :=
       S4SamePhysicalCutoffLeadingHeatHasZeroCyclicTrace.the_same_physical_cutoff_leading_heat_has_zero_cyclic_trace.{u}
         E θgen lift liftP liftM hLiftP hLiftM n IP IM JP JM Xi hJP hJM
@@ -850,6 +837,5 @@ theorem the_same_original_spectral_heat_has_its_vanishing_twisted_leading_term :
   · have hOriginalIdentity := hIdentity ν
     same_original hOriginalIdentity
 
-run_cmd recordBoundary "SAME_ORIGINAL_TWISTED_LEADING_ZERO_AND_IDENTITY"
 
 end KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatWithItsVanishingTwistedLeadingTerm

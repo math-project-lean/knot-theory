@@ -25,18 +25,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualLiftOfTheSameNativeHeatCut
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B685:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1b9a0c79d109_B685_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B685" then
-    IO.FS.withFile "B685_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 section ChartAssembly
 
@@ -693,7 +681,6 @@ private theorem originalAngle_continuous :
   have hAngle := InnerProductGeometry.continuousAt_angle (x := f q) (hne q.2) (hne q.1)
   exact ContinuousAt.comp_of_eq (f := f) hAngle hf.continuousAt rfl
 
-run_cmd recordBoundary "COORDINATE_ASSEMBLY_AND_ACTUAL_BOTH_CHARTS_COMPLETE"
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 5200000 in
@@ -980,7 +967,6 @@ theorem the_same_native_normal_cutoff_extends_to_the_actual_global_physical_heat
   let common := @S4ActualPhysicalGaussianCutoffPatch.actual_native_radial_heat_family_produces_the_same_cutoff_patch_and_residual.{u}
     E A hA hC hMetric n IP IM JP JM XiAmb P hJP hJM hP hIPSm hIMSm hJPSm hJMSm
     a₀ b c Ac Bc hAc hBc hAcValue hBcValue G H hG hH hHG hGH hGValue hHValue y₀ hy₀
-  run_tac do liftM (recordBoundary "SAME_ACTUAL_B671_APPLICATION")
   obtain ⟨r, R, N, hr, hrpi, hR, hN, hOpen, hF, hVShape, hGeometry, hDiagonal,
     Linv, Γ, Pnorm, Rpar, U, hLinv, hLeft, hRight, hΓSm, hΓSkew, hΓ,
     hPnorm, hRpar, hRparUnitary, hRparDiag, hU, hUZero, hUSucc, hTZero, hTSucc,
@@ -995,23 +981,19 @@ theorem the_same_native_normal_cutoff_extends_to_the_actual_global_physical_heat
   intro kernel
   refine ⟨hKernels, hKDiag, hKProj, hKSquare, hRawHeat, hO, hVO, hφ, ?_⟩
   intro Finish
-  run_tac do liftM (recordBoundary "ORIGINAL_GEOMETRY_RECURSION_AND_UNCUT_READBACKS")
   have hB663 : squareLift p physicalRead O P Dp Dnat :=
     @S4LiftPhysicalHeatPatch.actual_compactly_supported_physical_heat_patch_has_the_same_global_native_residual.{u}
       E A hA hC hMetric n IP IM JP JM XiAmb P hJP hJM hP hIPSm hIMSm hJPSm hJMSm
       a₀ b c Ac Bc hAc hBc hAcValue hBcValue G H hG hH hHG hGH hGValue hHValue
   have hChart : ChartLaws p physicalRead := actualChartLaws c
   have hd : Continuous d := originalAngle_continuous
-  run_tac do liftM (recordBoundary "SAME_B663_SQUARE_AND_LITERAL_INVERSE")
   let symbol : (E4 → ℝ) → E4 → Famb → Famb := fun b x v =>
     let u := WithLp.ofLp (H x v)
     G x (WithLp.toLp 2
       (∑ i : Fin 4, fderiv ℝ b x (S4StereographicMetric.basis i) • Ac true i x u.2,
        ∑ i : Fin 4, fderiv ℝ b x (S4StereographicMetric.basis i) • Ac false i x u.1))
-  run_tac do liftM (recordBoundary "BEFORE_EXACT_B671_CUTOFF_TAIL_TRANSPORT")
   have hCutTyped : originalCutoffTail p d P Dp Y V (fun j => kernel (U j))
       (fun j => kernel (Pnorm (U j))) symbol := hCut
-  run_tac do liftM (recordBoundary "EXACT_B671_CUTOFF_TAIL_TRANSPORTED")
   have hFinish : ∀ (a : ℝ), 0 < a →
       ∀ (K Bnd : Set Z), IsCompact K → K ⊆ V → Bnd ⊆ K →
       (∀ w ∈ K, d (toSphere w) ≤ a) → (∀ w ∈ Bnd, a ^ 2 / 16 ≤ φ w) →
@@ -1026,7 +1008,6 @@ theorem the_same_native_normal_cutoff_extends_to_the_actual_global_physical_heat
       hAnnulus χ hχ hSupp hOne hConst
     exact finish_assembly p physicalRead d hd hChart O P Dp Dnat Y
       (fun j => kernel (U j)) K a χ hK (hKV.trans hVO) hAngle hSupp hB663 hLoc
-  run_tac do liftM (recordBoundary "UNIVERSAL_ACTUAL_CUTOFF_FINISH")
   refine ⟨hFinish, ?_⟩
   intro a ha har ε K
   have hS : ContDiffOn ℝ ∞ S Ω := hF.prodMk contDiff_snd.contDiffOn
@@ -1039,9 +1020,7 @@ theorem the_same_native_normal_cutoff_extends_to_the_actual_global_physical_heat
   refine ⟨cy, cx, hcyIn, hcyOut, hcxIn, hcxOut, ?_⟩
   intro χ
   let Bnd : Set Z := {w ∈ K | ε ≤ φ w}
-  run_tac do liftM (recordBoundary "B684_ACTUAL_ARBITRARY_ANGULAR_RADIUS_AND_INNER_DIAGONAL")
   exact ⟨hInner, hFinish a ha K Bnd hK hKV hBK hAngle hAnnulus χ hχ hSupp hOne hConst⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualLiftOfTheSameNativeHeatCutoff

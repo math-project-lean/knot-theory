@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOutgoingGaussCoordinateAddsOnItsActualComplement
 import KnotHolonomy.ProofExecution20261113.OriginalOutgoingGaussCoordinateDescendsToItsActualBasedGroup
-import KnotHolonomy.Family.DoubleTwistComplementPushout
 
 /-! The literal B4331 meridian: exactly one preimage of the negative physical
 third axis in the original two positive clocks. The access and return arcs,

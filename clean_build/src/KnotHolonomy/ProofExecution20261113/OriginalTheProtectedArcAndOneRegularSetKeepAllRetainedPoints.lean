@@ -5,7 +5,6 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import KnotHolonomy.ProofExecution20261113.OriginalAllAdditionalSmoothColumnsKeepTheSameOrdinaryIndexAndMixedSurjectivity
-import KnotHolonomy.ProofExecution20261113.TheActualFredholmParameterLiftsGiveOneRegularSequenceForAllOpenCharts
 import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Topology.Sequences
 

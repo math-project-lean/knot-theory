@@ -48,20 +48,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B424:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c517a5fdb71e_B424_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B424" then
-    IO.FS.withFile "B424_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private theorem closure_coercive {P N : Type u}
@@ -89,7 +75,6 @@ private theorem closure_coercive {P N : Type u}
   · rintro rfl
     exact T.graph.zero_mem
 
-run_cmd recordBoundary "CLOSED_GRAPH_AND_ZERO_KERNEL_READY"
 
 theorem original_positive_native_closed_dirac_asd_vanishing :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -189,6 +174,5 @@ theorem original_positive_native_closed_dirac_asd_vanishing :
       E A hA hC hUnitary hASD s.1 hs).2.2.2
   exact closure_coercive TP smoothGraph hGraph hSmooth
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4PositiveNativeDiracASDKernelVanishing

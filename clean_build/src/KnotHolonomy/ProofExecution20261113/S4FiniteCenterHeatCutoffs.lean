@@ -12,22 +12,8 @@ set_option debug.skipKernelTC false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 8192
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B662:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3f2e6d38f983_B662_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B662" then
-    IO.FS.withFile "B662_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4FiniteCenterHeatCutoffs
 
-run_cmd recordBoundary "BEGIN"
 
 private theorem finite_center_cover {M : Type*} [TopologicalSpace M] [CompactSpace M]
     (U : M → Set M) (hOpen : ∀ q, IsOpen (U q)) (hPoint : ∀ q, q ∈ U q) :
@@ -110,7 +96,6 @@ private theorem sum_one_of_finite_partition {M N H : Type*} [TopologicalSpace M]
     ∑ i : Fin n, ρ i q = 1 := by
   simpa only [finsum_eq_sum_of_fintype] using ρ.sum_eq_one (Set.mem_univ q)
 
-run_cmd recordBoundary "FINITE_COVER_AND_COMMON_RADIAL_SCALARS"
 
 private abbrev Joint := E4 × E4
 
@@ -208,7 +193,6 @@ private theorem actual_local_cutoff (c : Bool) (y : E4) (O : Set E4) (r R a : �
     exact h
   · simpa only [hOut,hIn] using hGerm
 
-run_cmd recordBoundary "ACTUAL_STEREOGRAPHIC_READ_AND_ORIGINAL_B659_BOUNDARY"
 
 private def finiteCutoffClaim : Prop :=
     let Z := E4 × E4
@@ -317,7 +301,6 @@ theorem actual_finite_center_caps_have_one_radial_cutoff_and_a_smooth_right_part
     ⟨ρPack.nonneg i q,ρPack.le_one i q⟩
   have hρOne (q : S4) : ∑ i : Fin n, ρ i q = 1 :=
     sum_one_of_finite_partition (𝓡 4) n ρPack q
-  run_tac do liftM (recordBoundary "ACTUAL_FINITE_CENTER_IMAGES_AND_SMOOTH_RIGHT_PARTITION")
   have hLocal (i : Fin n) : ∃ chi : Z → ℝ,
       localCutoffData (c i) (y i) (O i) (r i) (R i) a (F i) β (ξ i) chi := by
     obtain ⟨hri, _hriHalf, hRi, _hO, hV, hF, hVShape, hPhase, hI, hIL, hIR, _hCap⟩ := (hCarry i).1
@@ -364,7 +347,6 @@ theorem actual_finite_center_caps_have_one_radial_cutoff_and_a_smooth_right_part
       rw [hqValue]
       exact hx.trans (har i)
     exact ⟨hCap i (read (c i) q) (hCenterOuter i q hq) x hAngle, hqRange, hCenterOne i q hq⟩
-  run_tac do liftM (recordBoundary "EXACT_B659_CUTOFF_ANNULUS_AND_NATIVE_LIFTS")
   let lift (i : Fin n) (x q : S4) : ℝ :=
     if x ∈ Set.range (p (c i)) ∧ q ∈ Set.range (p (c i)) then
       χ i (read (c i) x,read (c i) q) else 0
@@ -406,6 +388,5 @@ theorem actual_finite_center_caps_have_one_radial_cutoff_and_a_smooth_right_part
   exact ⟨a,β,ξ,ρ,χ,ha,haHalf,har,rfl,rfl,fun _ => ⟨rfl,rfl⟩,
     hρSmooth,hρSupport,hρBound,hρOne,hNear,hχ,hSum,hScalar⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4FiniteCenterHeatCutoffs

@@ -1,9 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOrthogonalPullbackKeepsItsActualWeakJets
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3FirstJetsDescendToTheirActualP2Trace
-import KnotHolonomy.ProofExecution20261113.OriginalMetricNormalZeroGraphHasItsActualCriticalValues
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallQuadraticCurvatureHasItsActualCriticalProducts
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallConnectionDilationKeepsItsActualCurvatureAndEnergy
-import KnotHolonomy.ProofExecution20261113.OriginalWeakGaugeRowsHaveTheirActualConjugateCurvature
 
 noncomputable section
 open Set Filter MeasureTheory Matrix
@@ -66,7 +61,7 @@ open private test_derivative_smooth from
 open private compact_smooth_jet_mem from
   KnotHolonomy.ProofExecution20261113.OriginalUnitBallNormalZeroGraphHasItsActualSmoothCore
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 

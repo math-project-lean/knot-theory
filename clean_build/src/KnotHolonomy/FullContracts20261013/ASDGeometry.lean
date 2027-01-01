@@ -1,9 +1,6 @@
 import KnotHolonomy.FullContracts20261013.Completion
 import KnotHolonomy.Dots.Development.ImmersedCobordism.RealCovectorWedge
-import KnotHolonomy.Dots.Development.ManifoldConnections.TangentForms
-import KnotHolonomy.Dots.Development.GaugeGeometry.LocalGauge
 import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeMetric
-import KnotHolonomy.Dots.Development.SingularAnalysis.NormalConeCover
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.MeasureTheory.Measure.WithDensity
 

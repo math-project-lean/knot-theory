@@ -1,7 +1,6 @@
 import KnotHolonomy.FullContracts20261013.FloerObjects
 import KnotHolonomy.ProofContracts20261013.ModuliSmoothComplement
 import KnotHolonomy.ProofContracts20261013.RepresentationShared
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementGaugeClassification
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.LinearAlgebra.Orientation

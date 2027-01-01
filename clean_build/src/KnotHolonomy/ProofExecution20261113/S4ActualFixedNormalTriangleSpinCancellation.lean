@@ -14,17 +14,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4ActualFixedNormalTriangleSpinCancellation
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B720:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_71d47bacb6b1_B720_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -99,7 +88,6 @@ private theorem transport_in_half_angles (p q : S4) (v : E5) (s : ℝ)
   unfold shortTransport
   rw [hInner, hRoot, hProd, hNumerator, smul_add, smul_smul, smul_smul, hScalarCos, hScalarSin]
 
-run_cmd recordBoundary "ACTUAL_SHORT_TRANSPORT_IDENTITY_AND_HALF_ANGLES"
 
 private theorem short_arc_of_distinct_positive (a b : S4) (hab : a ≠ b)
     (hPos : 0 < inner ℝ (a : E5) (b : E5)) :
@@ -194,7 +182,6 @@ private theorem radial_pair_positive (p x x' : S4) (ρ φ ψ : ℝ)
   rw [hxy]
   nlinarith only [hLower, hCos, Real.sin_sq_add_cos_sq ρ]
 
-run_cmd recordBoundary "SAME_FIXED_AXIS_ROTATION_AND_POSITIVE_SHORT_TRIANGLE"
 
 private theorem cliff_anticommute_of_orthogonal (x y : E5) (h : inner ℝ x y = 0) :
     G x * G y = -(G y * G x) := by
@@ -249,7 +236,6 @@ private theorem close_triangle_intertwiner (A B C P Q R : Mat)
     _ = (C * R) * B * A := by rw [hB]; noncomm_ring
     _ = _ := by rw [hC]; noncomm_ring
 
-run_cmd recordBoundary "UNTOUCHED_TANGENT_CLIFFORD_INTERTWINER_AROUND_TRIANGLE"
 
 theorem the_actual_short_normal_triangle_gives_zero_twisted_u0_supertrace :
   let M := S4AmbientClifford.M;
@@ -362,13 +348,10 @@ theorem the_actual_short_normal_triangle_gives_zero_twisted_u0_supertrace :
       (transport_intertwines_fixed_tangent p x w hpw hxw)
       (transport_intertwines_fixed_tangent x x' w hxw hx'w)
       (transport_intertwines_fixed_tangent x' p w hx'w hpw)
-  run_tac do liftM (recordBoundary "ACTUAL_CYCLIC_SPIN_HOLONOMY_COMMUTES")
   exact ⟨hH, fun B =>
     S4FixedSurfaceSpinHeatCoefficients.fixed_surface_parallel_tangent_u0_supertrace_zero
       p e hp he2 he3 he θ H B hH⟩
 
-run_cmd recordBoundary "ACTUAL_TWISTED_U0_SUPERTRACE_ZERO"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualFixedNormalTriangleSpinCancellation

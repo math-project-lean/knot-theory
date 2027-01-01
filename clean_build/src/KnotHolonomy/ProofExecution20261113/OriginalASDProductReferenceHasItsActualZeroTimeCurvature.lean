@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPerturbedReferenceHasItsActualSpatialEndCurvature
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceAndAffineConnectionHaveTheirActualCartanAction
 
 noncomputable section
 open Bundle Function Manifold Set Filter ContinuousLinearMap

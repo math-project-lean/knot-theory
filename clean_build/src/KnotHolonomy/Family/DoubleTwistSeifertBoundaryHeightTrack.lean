@@ -1,8 +1,5 @@
 import KnotHolonomy.Family.DoubleTwistSeifertCarrierEndTrimming
 import KnotHolonomy.Family.DoubleTwistSeifertDiskComplementCoordinates
-import KnotHolonomy.Family.DoubleTwistDiagram
-import KnotHolonomy.Family.OrientedDoubleTwistEmbedding
-import KnotHolonomy.Unknotting.DiagramEquivalence.CircleIntervalMotion
 
 /-!
 # Same-source boundary height track and actual oriented-chart endpoint motion

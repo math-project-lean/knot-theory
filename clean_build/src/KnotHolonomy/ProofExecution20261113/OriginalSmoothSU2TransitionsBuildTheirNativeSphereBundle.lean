@@ -14,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalSmoothSU2TransitionsBuildT
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B842:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_673df2308934_B842_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B842" then
-    IO.FS.withFile "B842_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev Fiber := ASDSectors.SU2Model
@@ -91,7 +73,6 @@ private theorem smoothAction {O : Set Sphere} {g : Sphere → Mat}
   rw [hFun]
   exact (((h 0 0).add (h 0 1)).add (h 1 0)).add (h 1 1)
 
-run_cmd recordBoundary "ACTUAL_COMPLEX_MATRIX_ACTION_AND_ENTRYWISE_SMOOTHNESS"
 
 private def coordinates : Fiber →ₗ[ℂ] (Fin 2 → ℂ) where
   toFun v := fun i => v i
@@ -176,7 +157,6 @@ private theorem modelDet_smooth : ContDiff ℝ ∞ (fun p : Fiber × Fiber => mo
     (fun p => p.1 0 * p.2 1 - p.1 1 * p.2 0) from funext fun p => modelDet_pair _ _]
   exact hc
 
-run_cmd recordBoundary "ACTUAL_UNITARY_METRIC_AND_DETERMINANT_POLYNOMIAL"
 
 private def nativeCore {ι : Type u} (U : ι → Set Sphere) (g : ι → ι → Sphere → Mat)
     (hOpen : ∀ i, IsOpen (U i)) (hCover : ∀ p, ∃ i, p ∈ U i)
@@ -256,7 +236,6 @@ private abbrev DeterminantChanges : Prop :=
   ∀ i j p, p ∈ Z.baseSet i ∩ Z.baseSet j → ∀ v w : Fiber,
     modelDet ![Z.coordChange i j p v,Z.coordChange i j p w] = modelDet ![v,w]
 
-run_cmd recordBoundary "ONE_COMPLEX_CORE_SAME_TOTAL_SPACE_REAL_SMOOTH_STRUCTURE"
 
 private theorem chart_norm_sq (hUnitary : UnitaryChanges Z) (i : ι)
     (p : Z.TotalSpace) (hp : p.proj ∈ Z.baseSet i) :
@@ -332,7 +311,6 @@ private def actualBundle (hSmooth : SmoothChanges Z)
       determinant_normalized := fun _ => detGram
       determinant_smooth := native_det_smooth Z hDet }
 
-run_cmd recordBoundary "SAME_NATIVE_NORM_AND_DETERMINANT_SMOOTH_IN_ACTIVE_CHARTS"
 
 private theorem localTrivLinearComplex (i : ι) : (Z.localTriv i).IsLinear ℂ where
   linear p _ := by
@@ -391,6 +369,5 @@ let G := Matrix.specialUnitaryGroup (Fin 2) ℂ;
   have hD : DeterminantChanges Z := fun i j p hp => action_det (g i j p) (hGroup i j p hp)
   exact bundle_has_charts Z hSm hU hD
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSmoothSU2TransitionsBuildTheirNativeSphereBundle

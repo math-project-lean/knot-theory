@@ -21,23 +21,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B382:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7adeadb676a4_B382_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B382" then
-    IO.FS.withFile "B382_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev EVolume : Measure E4 := volume
 private abbrev ScalarLp (p : ENNReal) := Lp ℝ p EVolume
@@ -89,7 +72,6 @@ private theorem contraction_nnnorm (t p : ℝ≥0) (B : ℝ)
     (mul_le_mul ht hP p.2 (t.2.trans ht)).trans_lt h
   exact_mod_cast hReal
 
-run_cmd recordBoundary "ACTUAL_COLORWISE_OPERATOR_AND_FLAT_INJECTIVITY_LINK_END"
 
 private abbrev RawVector := Fin 4 → E4 → ℝ
 private abbrev RawJet := Fin 4 → Fin 4 → E4 → ℝ
@@ -163,7 +145,6 @@ private theorem literal_perturbation_congr {m : ℕ}
   filter_upwards [hAllSection, hAllJet] with x hxSection hxJet
   simp only [literalPerturbation, hxSection, hxJet]
 
-run_cmd recordBoundary "COMPACT_SOURCE_AND_LITERAL_PERTURBATION_COMPATIBILITY_HELPERS_END"
 
 theorem original_weak_coulomb_improves_from_two_to_three :
   let μ : Measure E4 := volume;
@@ -265,27 +246,18 @@ theorem original_weak_coulomb_improves_from_two_to_three :
     exact flat_injective_of_real A 3 p₃' 12 r₁₂' 12 e
       (FourCoordinateWeakSobolevCoulombInjectivity.original_weak_sobolev_coulomb_green_and_injective
         3 p₃' 12 r₁₂' (by norm_num)).2
-  run_tac do
-    let _ ← recordBoundary "R1_V4_FLAT_LINKS_READY"
-    pure ()
   let C₂ := ‖T₂‖ + 1
   let C₃ := ‖T₃‖ + 1
   refine ⟨C₂, C₃, add_pos_of_nonneg_of_pos (norm_nonneg T₂) zero_lt_one,
     add_pos_of_nonneg_of_pos (norm_nonneg T₃) zero_lt_one, ?_⟩
   intro K hK E B M_E M_B hME hMB hNormE hNormB hSuppE hSuppB hSmall₂ hSmall₃
     P₂ P₃ f₂ f₃ hForcing hSupported v₂ hEquation
-  run_tac do
-    let _ ← recordBoundary "R1_V4_POSITIVE_CONSTANTS_READY"
-    pure ()
   obtain ⟨p₂, hPNorm₂, hP₂⟩ :=
     FourCoordinateWeakCoulombPerturbationNamespaced.original_finite_color_weak_coulomb_perturbation
       2 p₂' 4 r₄' m K hK E B M_E M_B hME hMB hNormE hNormB hSuppE hSuppB
   obtain ⟨p₃, hPNorm₃, hP₃⟩ :=
     FourCoordinateWeakCoulombPerturbationNamespaced.original_finite_color_weak_coulomb_perturbation
       3 p₃' 12 r₁₂' m K hK E B M_E M_B hME hMB hNormE hNormB hSuppE hSuppB
-  run_tac do
-    let _ ← recordBoundary "R1_V4_ACTUAL_PERTURBATIONS_READY"
-    pure ()
   let agrees (f : V₂) (g : V₃) :=
     ∀ c a, (fun x : E4 => f c a x) =ᵐ[μ] (fun x : E4 => g c a x)
   let supported (f : V₃) :=
@@ -310,73 +282,40 @@ theorem original_weak_coulomb_improves_from_two_to_three :
         (fun x : E4 => (WithLp.ofLp (T₃ g c).val).2 j i x)
       rw [hT₂Val f c, hT₃Val g c]
       exact hJet c j i
-  run_tac do
-    let _ ← recordBoundary "R1_V4_ACTUAL_T_COMPATIBILITY_READY"
-    pure ()
   have hCompatibleP (u : U₂) (v : U₃) (h : same u v) : agrees (p₂ u) (p₃ v) := by
     intro c a
-    run_tac do
-      let _ ← recordBoundary "R1_V5_P_TEST_INPUTS_READY"
-      pure ()
     let s₂ : Fin m → RawVector := fun d i x => (WithLp.ofLp (u d).val).1 i x
     let s₃ : Fin m → RawVector := fun d i x => (WithLp.ofLp (v d).val).1 i x
     let J₂ : Fin m → RawJet := fun d j i x => (WithLp.ofLp (u d).val).2 j i x
     let J₃ : Fin m → RawJet := fun d j i x => (WithLp.ofLp (v d).val).2 j i x
     have hSec : ∀ d i, s₂ d i =ᵐ[EVolume] s₃ d i := h.1
     have hJet : ∀ d j i, J₂ d j i =ᵐ[EVolume] J₃ d j i := h.2
-    run_tac do
-      let _ ← recordBoundary "R1_V5_P_RAW_VALUES_READY"
-      pure ()
     have hLiteral := literal_perturbation_congr E B s₂ s₃ J₂ J₃ hSec hJet c a
-    run_tac do
-      let _ ← recordBoundary "R1_V5_P_LITERAL_AE_READY"
-      pure ()
     have hRead₂ : (fun x : E4 => p₂ u c a x) =ᵐ[EVolume] literalPerturbation E B s₂ J₂ c a :=
       (hP₂ u c a).1
     have hRead₃ : (fun x : E4 => p₃ v c a x) =ᵐ[EVolume] literalPerturbation E B s₃ J₃ c a :=
       (hP₃ v c a).1
-    run_tac do
-      let _ ← recordBoundary "R1_V5_P_PARENT_READOUTS_READY"
-      pure ()
     exact hRead₂.trans (hLiteral.trans hRead₃.symm)
   have hp₃Supported (u : U₃) : supported (p₃ u) := fun c a => (hP₃ u c a).2
-  run_tac do
-    let _ ← recordBoundary "R1_V5_P_SUPPORT_READY"
-    pure ()
   let bound : ℝ := (m : ℝ) * (16 * M_E + 4 * M_B)
   have hNo₂ : (↑‖p₂‖₊ : ℝ) ≤ bound := hPNorm₂
   have hNo₃ : (↑‖p₃‖₊ : ℝ) ≤ bound := hPNorm₃
-  run_tac do
-    let _ ← recordBoundary "R1_V6_P_NNNORM_BOUNDS_READY"
-    pure ()
   have hBound₂ : ((↑‖T₂‖₊ : ℝ) + 1) * bound < 1 := hSmall₂
   have hBound₃ : ((↑‖T₃‖₊ : ℝ) + 1) * bound < 1 := hSmall₃
-  run_tac do
-    let _ ← recordBoundary "R1_V6_USER_SMALLNESS_READY"
-    pure ()
   have hContract₂ : ‖T₂‖₊ * ‖p₂‖₊ < 1 :=
     contraction_nnnorm ‖T₂‖₊ ‖p₂‖₊ bound hNo₂ hBound₂
   have hContract₃ : ‖T₃‖₊ * ‖p₃‖₊ < 1 :=
     contraction_nnnorm ‖T₃‖₊ ‖p₃‖₊ bound hNo₃ hBound₃
-  run_tac do
-    let _ ← recordBoundary "R1_V6_ACTUAL_CONTRACTIONS_READY"
-    pure ()
   obtain ⟨w₂, w₃, hw₂, hw₃, hSame, hUnique₂, hUnique₃⟩ :=
     FourCoordinateCoulombTwoExponentFixedPoint.original_two_exponent_weak_coulomb_fixed_points
       p₂' p₃' r₄' r₁₂' m K hK T₂ T₃ p₂ p₃ hContract₂ hContract₃
       hCompatibleT hCompatibleP hp₃Supported f₂ f₃ hForcing hSupported
-  run_tac do
-    let _ ← recordBoundary "R1_V4_ACTUAL_FIXED_POINTS_READY"
-    pure ()
   have hSum₂ (v : U₂) (c : Fin m) (a : Fin 4) :
       (fun x : E4 => (f₂ + p₂ v) c a x) =ᵐ[μ] fun x : E4 => f₂ c a x + P₂ v c a x :=
     (Lp.coeFn_add (f₂ c a) (p₂ v c a)).trans (Filter.EventuallyEq.rfl.add (hP₂ v c a).1)
   have hSum₃ (v : U₃) (c : Fin m) (a : Fin 4) :
       (fun x : E4 => (f₃ + p₃ v) c a x) =ᵐ[μ] fun x : E4 => f₃ c a x + P₃ v c a x :=
     (Lp.coeFn_add (f₃ c a) (p₃ v c a)).trans (Filter.EventuallyEq.rfl.add (hP₃ v c a).1)
-  run_tac do
-    let _ ← recordBoundary "R1_V4_ACTUAL_SUM_READOUTS_READY"
-    pure ()
   have hv₂Fixed : v₂ = T₂ (f₂ + p₂ v₂) := by
     funext c
     exact hInject₂ (v₂ c) (T₂ (f₂ + p₂ v₂) c) fun a =>
@@ -395,8 +334,6 @@ theorem original_weak_coulomb_improves_from_two_to_three :
     exact hInject₃ (v c) (T₃ (f₃ + p₃ v) c) fun a =>
       (hEq c a).trans ((hSum₃ v c a).symm.trans (hFlat₃ (f₃ + p₃ v) c a).symm)
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_TWO_EXPONENT_WEAK_SOLUTIONS_AND_UNIQUENESS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateOriginalWeakCoulombLpImprovement
 

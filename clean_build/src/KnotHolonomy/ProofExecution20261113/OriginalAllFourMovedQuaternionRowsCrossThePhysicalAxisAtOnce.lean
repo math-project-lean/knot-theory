@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalThreeQuaternionTestsAlreadyDetermineTheFourOffAxisFirstRows
-import KnotHolonomy.ProofExecution20261113.OriginalCodimensionTwoSobolevExtension
 
 noncomputable section
 set_option autoImplicit false

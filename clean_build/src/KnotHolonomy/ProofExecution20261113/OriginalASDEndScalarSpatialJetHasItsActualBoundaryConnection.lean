@@ -8,7 +8,7 @@ open KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Developme
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -25,12 +25,6 @@ open scoped Matrix.Norms.Elementwise
 
 set_option linter.style.haveILetI false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stderr ← IO.getStderr
-  stderr.putStrLn s!"B1038_BOUNDARY {stage} {← IO.monoMsNow}"
-  stderr.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem boundaryInclusion_invertible (B : Representative)
     (p : KnotHolonomy.Family.KnotComplement.Complement B) :
@@ -102,7 +96,6 @@ private theorem boundary_spatial_slice_derivative
   rw [mfderiv_prodMk hi ht, mfderiv_const]
   exact Prod.ext hInv hw.symm
 
-run_cmd recordBoundary "SPATIAL_SLICE_DIFFERENTIAL_CHECKED"
 
 private abbrev RealEnd := SU2Model →L[ℝ] SU2Model
 
@@ -183,8 +176,6 @@ private theorem hilbert_matrix_injective : Function.Injective SU2HilbertTrace.to
   apply Subtype.val_injective
   exact h
 
-run_cmd recordBoundary "ACTUAL_MATRIX_COMMUTATOR_CHECKED"
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 theorem same_original_native_reference_spatial_scalar_jet_is_the_boundary_covariant_derivative :
@@ -375,7 +366,5 @@ theorem same_original_native_reference_spatial_scalar_jet_is_the_boundary_covari
     SU2HilbertTrace.toMatrix (hilbertNativeAdjointConnection (𝓡 3) A hA (fun b : B => sl b) y Z)
   rw [hilbertNativeAdjointConnection_apply, map_add, SU2HilbertTrace.toMatrix_adjoint,
     tangentFormToSU2_coe, hColorDiff, ← hRMatrix, hBalance, ← hWc, ← hSlMatrix]
-run_cmd recordBoundary "EXACT_ORIGINAL_SPATIAL_JET_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarSpatialJetHasItsActualBoundaryConnection

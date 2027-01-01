@@ -4,9 +4,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarOperatorIsD
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetReadsAndExtendsItsActualEndColors
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndEntranceHasItsExactBufferedNormalGraph
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeReadLoadAndTimeJetFeedTheSameEndEntrance
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedScalarCylinderHasCompactLocalizedFirstTimeJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndSquareCutoffsHaveTheirSameFullAxisFirstAndSecondJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDExactEndParametricesActOnTheirSameClosedTailGraph
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndSquarePartitionActsOnTheSameNativeSobolevJets
 
 noncomputable section
@@ -29,18 +26,6 @@ universe u v
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1342:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1b724bd2752b_B1342_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -175,7 +160,6 @@ private def literalOriginalJudgment : Prop :=
            IsCompactOperator DX ∧ IsCompactOperator DY
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem dense_submodule_inclusion
     {A X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -243,7 +227,6 @@ theorem the_same_end_inverse_with_its_native_square_has_the_exact_two_compact_de
     · rw [indicator_of_mem hq]
     · rw [indicator_of_notMem hq,hCutOff q hq]
       simp
-  run_tac liftM (recordBoundary "SAME_BOUNDED_ZERO_SLOT_SQUARE_MULTIPLIER")
   let coreZero := fun a : ASDAdjoint.CovariantTensor E 0 =>
     CovariantSobolev.weightedJet ad g Dref.val ASDDomains.coefficientBasis (fun _ => 1) a 0
   have hCoreZero (k : ℕ) (a : Core k) :
@@ -312,7 +295,6 @@ theorem the_same_end_inverse_with_its_native_square_has_the_exact_two_compact_de
     intro j
     apply Lp.ext
     simpa only [Measure.restrict_univ] using hAllJets univ isOpen_univ a b hZero j
-  run_tac liftM (recordBoundary "DENSE_ORIGINAL_CORE_SQUARES_AND_FULL_NATIVE_ZERO_INJECTIVITY")
   have hInvLeft (z : L) : Ip (Bop z) = z :=
     congrArg (fun f : L →L[ℝ] L => f z) hIpBop
   have hInvRight (z : L) : Bop (Ip z) = z :=
@@ -352,7 +334,6 @@ theorem the_same_end_inverse_with_its_native_square_has_the_exact_two_compact_de
       (Value (TimeCut (TimeCut (Enter (E0 y)))) - Value (Kerror (Ip (TimeCut (Enter (E0 y)))))) =
       Value (Kerror (Ip (TimeCut (Enter (E0 y)))))
     abel
-  run_tac liftM (recordBoundary "EXACT_LEFT_NEGATIVE_AND_RIGHT_POSITIVE_END_DEFECTS")
   have hExpand : Kerror = (2 : ℝ) • D1.comp Tt + (D2.comp T0 + (2 * κ) • D1.comp T0) := by
     apply ContinuousLinearMap.ext
     intro z
@@ -367,7 +348,6 @@ theorem the_same_end_inverse_with_its_native_square_has_the_exact_two_compact_de
   exact ⟨Bend,DX,DY,rfl,rfl,rfl,hLeft,hRight,hCompactX,hCompactY⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_end_inverse_with_its_native_square_has_the_exact_two_compact_defects
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeEndReturnSuppliesBothCompactParametrixDefects

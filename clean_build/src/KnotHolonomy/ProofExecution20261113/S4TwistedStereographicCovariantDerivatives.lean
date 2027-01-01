@@ -57,23 +57,6 @@ open scoped ComplexConjugate
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B262:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_71d15d4986cc_B262_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B262" then
-    IO.FS.withFile "B262_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev Column := Fin 2 × Fin 2
@@ -100,7 +83,6 @@ private theorem pullback_derivative
     mvfderiv (𝓡 4) g (sphereMap c x) (nativeTangent c x v) at h
   exact h.symm
 
-run_cmd recordBoundary "NATIVE_TO_EUCLIDEAN_EXACT_DERIVATIVE_END"
 
 section Fiberwise
 
@@ -171,7 +153,6 @@ private theorem chart_coefficients_smooth
     simp only [map_smul]
   exact (((hSmoothSum.contMDiffAt (hW.mem_nhds hxW)).congr_of_eventuallyEq hNear).contDiffAt).contDiffWithinAt
 
-run_cmd recordBoundary "LOCAL_COORDINATE_CONNECTION_COLUMNS_SMOOTH_END"
 
 private theorem stereographic_coordinate_laws
     (D : CovariantDerivative (𝓡 4) TensorModel V) (column : Column → (p : S4) → V p)
@@ -231,7 +212,6 @@ private theorem stereographic_coordinate_laws
 
 end Fiberwise
 
-run_cmd recordBoundary "STEREOGRAPHIC_SKEW_AND_COEFFICIENT_DERIVATIVE_END"
 
 set_option linter.style.haveILetI false in
 theorem twistedPlus_stereographic_covariant_derivative :
@@ -311,7 +291,6 @@ theorem twistedPlus_stereographic_covariant_derivative :
   exact stereographic_coordinate_laws (V := TwistedPlus E) D column U
     (S4LocalTwistedCharts.plus_base_open E a b) hCoord hLaws.1 hLaws.2.1 hLaws.2.2 c
 
-run_cmd recordBoundary "ACTUAL_PLUS_CHART_LAWS_END"
 
 set_option linter.style.haveILetI false in
 theorem twistedMinus_stereographic_covariant_derivative :
@@ -391,9 +370,7 @@ theorem twistedMinus_stereographic_covariant_derivative :
   exact stereographic_coordinate_laws (V := TwistedMinus E) D column U
     (S4LocalTwistedCharts.minus_base_open E a b) hCoord hLaws.1 hLaws.2.1 hLaws.2.2 c
 
-run_cmd recordBoundary "ACTUAL_MINUS_CHART_LAWS_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedStereographicCovariantDerivatives
 

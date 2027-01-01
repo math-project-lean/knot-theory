@@ -20,23 +20,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonCompactL2OffSupport
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B324:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f43b7a1ca403_B324_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B324" then
-    IO.FS.withFile "B324_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ : Measure E4 := volume
 
@@ -95,7 +78,6 @@ private theorem approximation_input_integrable (f : L2Real) (g : E4 → ℝ)
     change g z - (g z - f z) = f z
     ring)
 
-run_cmd recordBoundary "ACTUAL_SUPPORTED_SMOOTH_L1_AND_L2_APPROXIMATION_END"
 
 private theorem closed_separation (S : Set E4) (hS : IsClosed S) (x : E4) (hx : x ∉ S) :
     ∃ d : ℝ, 0 < d ∧ ∀ z ∈ S, d ≤ ‖x - z‖ := by
@@ -234,7 +216,6 @@ private theorem local_kernel_limits (i j : Fin 4) (S : Set E4) (hS : IsClosed S)
     _ ≤ kernelMajorant (d / 2) * ε n :=
       mul_le_mul_of_nonneg_left (hError n).le (kernelMajorant_nonneg (d / 2))
 
-run_cmd recordBoundary "ACTUAL_KERNEL_INTEGRABILITY_AND_POINTWISE_APPROXIMATION_LIMITS_END"
 
 private theorem extend_off_support (i j : Fin 4) (T : L2Real →L[ℝ] L2Real)
     (hCore : ∀ g : E4 → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g →
@@ -288,7 +269,6 @@ private theorem extend_off_support (i j : Fin 4) (T : L2Real →L[ℝ] L2Real)
     hIntegral.comp hns.tendsto_atTop
   exact tendsto_nhds_unique hxSub (hLimit.congr' hEventually.symm)
 
-run_cmd recordBoundary "ACTUAL_L2_OPERATOR_AE_OFF_SUPPORT_EXTENSION_END"
 
 theorem original_newton_l2_operator_compact_off_support_kernel :
     let μ : Measure E4 := volume;
@@ -314,6 +294,5 @@ theorem original_newton_l2_operator_compact_off_support_kernel :
   refine ⟨T, hNorm, fun f hs hc hf => (hCore f hs hc hf).1, ?_⟩
   exact extend_off_support i j T (fun g hs hc hg => (hCore g hs hc hg).2)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonCompactL2OffSupport

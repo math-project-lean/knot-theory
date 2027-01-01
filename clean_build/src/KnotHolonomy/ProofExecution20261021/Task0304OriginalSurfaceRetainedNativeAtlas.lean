@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalSurfaceRetainedCutLevelRegularity
-import KnotHolonomy.Geometry.SurfaceRegularSublevelAtlas
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Tactic.Linarith
 

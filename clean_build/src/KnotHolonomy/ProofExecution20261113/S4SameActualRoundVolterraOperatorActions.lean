@@ -14,21 +14,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4SameActualRoundVolterraOperatorActions
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B680:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6df45a8eb424_B680_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B680" then
-    IO.FS.withFile "B680_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 universe u v
 
@@ -157,7 +142,6 @@ private theorem action_norm_from_slice (μ : Measure X) [IsFiniteMeasure μ]
   have hEq := same_kernel_actions_at μ hRead hReadB ht (fun _ => rfl)
   simpa only [hEq, Real.sqrt_mul_self hD'] using (hB t ht).1
 
-run_cmd recordBoundary "SAME_READOUT_SLICE_NORM"
 
 omit [SecondCountableTopology X] in
 private theorem norm_integral_add_bound (μ : Measure X) [IsFiniteMeasure μ]
@@ -215,7 +199,6 @@ private theorem read_cancel_at (μ : Measure X) [IsFiniteMeasure μ]
   have hh0 := congrArg (ContinuousMap.toLp 2 μ ℂ) heq
   simpa only [map_add, map_zero, eg, eh, ek] using hh0
 
-run_cmd recordBoundary "BOCHNER_READOUT_LINEARITY"
 
 private theorem assemble_same_actions (μ : Measure X) [IsFiniteMeasure μ]
     (P : X → F →L[ℂ] F) (Q : Lp F 2 μ →L[ℂ] Lp F 2 μ)
@@ -362,7 +345,6 @@ private theorem assemble_same_actions (μ : Measure X) [IsFiniteMeasure μ]
       exact read_sum_at μ hReadH hReadHS hReadK ht (fun w => (hResidual t ht w).2.2.2.1) f
 end
 
-run_cmd recordBoundary "FOUR_SCHUR_ACTIONS_AND_TWO_EXACT_COMPOSITIONS"
 
 theorem the_same_round_volterra_correction_has_exact_schur_actions_and_operator_resolvent :
     letI : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace;
@@ -472,7 +454,5 @@ theorem the_same_round_volterra_correction_has_exact_schur_actions_and_operator_
   · exact assemble_same_actions μ P Q hSchur hV H R S K a c b m ha hc hb
       hH hR hSJoint hKJoint hPH hPR hPS hPK hHrow hHcol hRbound hResidual
 
-run_cmd recordBoundary "ACTUAL_B673_B674_SINGLE_W_S_K_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameActualRoundVolterraOperatorActions

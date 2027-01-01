@@ -31,20 +31,6 @@ attribute [local instance]
   KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction.plusConstContinuous
   KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction.minusConstContinuous
 
-private def b644Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B644:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_eb01ad6c9a9a_B644_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B644" then
-    IO.FS.withFile "B644_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b644Boundary "BEGIN"
 
 
 
@@ -143,7 +129,6 @@ private theorem contracted_clifford_covariance
 
 end CliffordSum
 
-run_cmd b644Boundary "SYMMETRIC_CLIFFORD_TRACE_AND_PARSEVAL_CONTRACTION"
 
 private def metricRow (p : S4) (v : TangentSpace (𝓡 4) p) :
     TangentSpace (𝓡 4) p →ₗ[ℝ] ℝ :=
@@ -278,7 +263,6 @@ theorem original_dirac_clifford_gradient_anticommutator_is_covariant_transport_a
       _ = _ := by
         change (algebraMap ℝ ℂ ((-2 : ℝ) * g v w)) • z = _
         exact algebraMap_smul ℂ ((-2 : ℝ) * g v w) z
-  run_tac do liftM (b644Boundary "ACTUAL_B176_B214_RAW_DIRAC_AND_TWO_CLIFFORD_SIGNS")
   constructor
   · intro s hs
     change DM (CP s) p + cM (W p) (DP s p) = (-2 : ℝ) • AP s p (W p) - δ • s p
@@ -301,6 +285,5 @@ theorem original_dirac_clifford_gradient_anticommutator_is_covariant_transport_a
     exact contracted_clifford_covariance X g hg hFrame K hK cM cP hLinM hRelM
       (AM s p).toLinearMap (W p) (s p)
 
-run_cmd b644Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeDiracRadialCliffordAnticommutator

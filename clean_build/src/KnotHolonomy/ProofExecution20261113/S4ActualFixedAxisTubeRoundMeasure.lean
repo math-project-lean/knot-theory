@@ -18,18 +18,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisTubeRoundMeasure
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B729:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_841fa19d35ab_B729_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
 private abbrev Space := EuclideanSpace ℝ (Fin 4)
@@ -92,7 +80,6 @@ private theorem normal_weight_nonneg (r ε : ℝ) (hr : 0 ≤ r) (hlt : r < ε)
   have hπ : r < Real.pi := hlt.trans (hε.trans (by linarith [Real.pi_pos]))
   exact div_nonneg (Real.sin_pos_of_pos_of_lt_pi hr' hπ).le hr
 
-run_cmd recordBoundary "MEASURE_PRESERVING_SPLIT_AND_FINITE_AXIS_DENSITY"
 
 private theorem change_chart_measure {S : Type} [MeasurableSpace S]
     (σ G : Space → S) (chart : Space → Space) (d J : Space → ℝ) (μ : Measure S)
@@ -206,7 +193,6 @@ private theorem factor_tube_measure {A S : Type} [MeasurableSpace A] [Measurable
   rw [← Measure.map_map hF (hAxisMap.comp hsplit.measurable), ← Measure.map_map hAxisMap hsplit.measurable,
     hSplit, hAxis, hProduct]
 
-run_cmd recordBoundary "JACOBIAN_AND_PRODUCT_MEASURE_TRANSPORT"
 
 theorem actual_fixed_tube_transports_round_volume_with_exact_normal_weight :
 let E2 := EuclideanSpace ℝ (Fin 2);
@@ -296,7 +282,6 @@ let j := fun z : W => (Real.cos (radius z))^2 * Real.sinc (radius z);
     change 2 * x 0 / S4StereographicMetric.denominator x = 0 at h₁
     exact (mul_eq_zero.mp ((div_eq_zero_iff.mp h₁).resolve_right
       (S4StereographicMetric.denominator_positive x).ne')).resolve_left (by norm_num)
-  run_tac do liftM (recordBoundary "ACTUAL_SPLIT_AND_MISSING_FIBRE_NULL")
   obtain ⟨axisChart, hAxis, hAxisCont, _, hAxisRange, _, _, hJacobian⟩ :=
     S4ActualFixedAxisTubeStereographicJacobian.actual_fixed_tube_chart_has_the_round_cos_squared_sinc_jacobian
       F hFormula
@@ -383,7 +368,6 @@ let j := fun z : W => (Real.cos (radius z))^2 * Real.sinc (radius z);
       Measure.map F ((μprod.restrict B).withDensity (fun q => ENNReal.ofReal (j q.2))) =
         μ.restrict tube :=
     hFact.symm.trans (hChange.trans hSub)
-  run_tac do liftM (recordBoundary "ACTUAL_B728_COV_AND_TUBE_PRODUCT_DENSITY")
   refine ⟨hTrans, ?_⟩
   intro f hf
   rw [← hTrans, integral_map hF.aemeasurable hf.aestronglyMeasurable]
@@ -398,8 +382,6 @@ let j := fun z : W => (Real.cos (radius z))^2 * Real.sinc (radius z);
     normal_weight_nonneg (radius q.2) ε (Real.sqrt_nonneg _) hq hHalf
   rw [ENNReal.toReal_ofReal hNonneg]
 
-run_cmd recordBoundary "ORIGINAL_ROUND_MEASURE_AND_COMPLEX_INTEGRAL"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisTubeRoundMeasure

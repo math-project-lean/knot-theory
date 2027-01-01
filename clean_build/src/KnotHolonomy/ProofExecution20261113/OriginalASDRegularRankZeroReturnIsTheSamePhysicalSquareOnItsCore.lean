@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularNativeZeroTargetReadsAndReturnsItsActualCutoff
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRestoresItsActualCompactCores
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartRecoversItsActualFirstAndSecondJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicEntranceAndReturnGiveItsActualPhysicalCutoffSquare
 
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularRankZeroReturnIs
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1260:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ebbbd72e12c9_B1260_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V := EuclideanSpace ℝ (Fin 4)
 
@@ -76,7 +63,6 @@ private theorem cutoff_square_support {F : Type*} [NormedAddCommGroup F] [Normed
   apply hz
   simp only [hχz, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_smul]
 
-run_cmd recordBoundary "COMPACT_SMOOTH_EXTENSION_AND_LITERAL_SQUARE_SUPPORT"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -225,7 +211,6 @@ theorem the_regular_target_return_is_the_same_original_physical_square_on_the_na
     have hCompact : HasCompactSupport (square θ) :=
       hQ.of_isClosed_subset (isClosed_tsupport (square θ)) hSQ
     refine ⟨θ, hθ, hθQ, hCompact, hSQ, ?_⟩
-    run_tac liftM (recordBoundary "EXACT_SMOOTH_RANK_ZERO_REPRESENTATIVE_ON_SAME_Q")
     intro p v
     by_cases hp : p ∈ c.source ∧ p ∈ tr.baseSet
     · have hPhys : χphys p = χ (c p) := ite_eq_left hp
@@ -279,7 +264,6 @@ theorem the_regular_target_return_is_the_same_original_physical_square_on_the_na
       have hLocal : fromLocal (square θ) p = 0 := ite_eq_right hp
       rw [hPhys, hLocal]
       simp
-  run_tac liftM (recordBoundary "EXACT_ORTHONORMAL_RECONSTRUCTION_AND_PHYSICAL_SQUARE")
   refine ⟨chooseCore, ?_⟩
   intro Y _hY readY CutY hRead hReturn s y hy
   obtain ⟨θ, hθ, hθQ, _, _, hPhysical⟩ := chooseCore s
@@ -292,9 +276,6 @@ theorem the_regular_target_return_is_the_same_original_physical_square_on_the_na
   intro v
   change b.val.val p v = (χphys p)^2 • s.val.val p v
   exact (hb p v).trans (hPhysical p v)
-  run_tac liftM (recordBoundary "ACTUAL_TARGET_CORE_AND_EXACT_COMPLETED_JET")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularRankZeroReturnIsTheSamePhysicalSquareOnItsCore

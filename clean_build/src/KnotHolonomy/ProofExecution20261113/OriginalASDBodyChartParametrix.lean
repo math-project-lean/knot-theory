@@ -16,24 +16,13 @@ noncomputable section
 open Set Function MeasureTheory Filter ContinuousLinearMap KnotHolonomy.FullContracts20261013
 open scoped Topology ContDiff MeasureTheory ENNReal InnerProductSpace BigOperators Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix
 universe u v w z
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"AGY17:{stage}:NOT_PASS {stamp}"
-  IO.FS.withFile "AGY17_BOUNDARIES.log" .append fun out => do
-    out.putStrLn message
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev FibreIndex := Fin 3 × Fin 4
@@ -579,26 +568,20 @@ private theorem coefficient_stage (κ : Fin 3 → Fin 3 → Fin 3 → ℝ) :
   refine ⟨θ,hθ,hθc,hθs,hθ01,hθ1,?_⟩
   let F (j : Fin 4) (x : E4) : End12 := θ x • (Aphys j x - a0 j)
   let G (x : E4) : End12 := θ x • lower x
-  run_tac liftM (recordBoundary "COEFFICIENT_STAGE_CUTOFF")
   have hAf (j : Fin 4) : ContDiffOn ℝ ∞ (Aphys j) U :=
     smooth_principal hg (fun x hx => (hdata x hx).1) j
-  run_tac liftM (recordBoundary "SMOOTH_PRINCIPAL")
   have hLf : ContDiffOn ℝ ∞ lower U :=
     smooth_lower hU κ hg hΓ hA hφ (fun x hx => (hdata x hx).1)
       (fun x hx => (hdata x hx).2.2)
-  run_tac liftM (recordBoundary "SMOOTH_LOWER")
   have hFs (j : Fin 4) : ContDiff ℝ ∞ (F j) :=
     cutoff_smul_contDiff hU hθ hθs ((hAf j).sub contDiffOn_const)
-  run_tac liftM (recordBoundary "SMOOTH_CUTOFF_PRINCIPAL")
   have hGs : ContDiff ℝ ∞ G := cutoff_smul_contDiff hU hθ hθs hLf
-  run_tac liftM (recordBoundary "SMOOTH_CUTOFF_LOWER")
   have hFc (j : Fin 4) : HasCompactSupport (F j) :=
     cutoff_compact hθc (fun x => Aphys j x - a0 j)
   have hGc : HasCompactSupport G := cutoff_compact hθc lower
   have hFu (j : Fin 4) : tsupport (F j) ⊆ openBox :=
     (cutoff_tsupport θ (fun x => Aphys j x - a0 j) |>.trans hθs).trans hUb
   have hGu : tsupport G ⊆ openBox := (cutoff_tsupport θ lower |>.trans hθs).trans hUb
-  run_tac liftM (recordBoundary "SUPPORT_LOWER")
   have hFn (j : Fin 4) (x : E4) : ‖F j x‖ ≤ (1 / 16 : ℝ) := by
     by_cases hx : x ∈ U
     · have hb := hδb (g x) (hdata x hx).2.1 j
@@ -609,7 +592,6 @@ private theorem coefficient_stage (κ : Fin 3 → Fin 3 → Fin 3 → ℝ) :
       change ‖θ x • (Aphys j x - a0 j)‖ ≤ _
       rw [norm_smul,hz,Real.norm_eq_abs,abs_zero,zero_mul]
       norm_num
-  run_tac liftM (recordBoundary "COEFFICIENT_STAGE_BOUNDS")
   let Aper (j : Fin 4) (x : E4) : End12 := a0 j + periodize (F j) x
   let Bper : E4 → End12 := periodize G
   refine ⟨Aper,Bper,?_,periodize_contDiff hGs hGc,?_,?_,?_⟩
@@ -872,14 +854,12 @@ private theorem realProjection_tail (R : ℕ) (PC : HC →L[ℂ] HC)
       intro j _
       exact (norm_sq_coordinates (g j)).symm
 
-run_cmd recordBoundary "FOURIER_graph1_norm_sq_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem graph1_norm_sq (u : graph1) :
     ‖u‖ ^ 2 = ‖read0 u‖ ^ 2 + ∑ j : Fin 4, ‖(u : W1).ofLp (some j)‖ ^ 2 := by
   change ‖(u : W1)‖ ^ 2 = _
   rw [PiLp.norm_sq_eq_of_L2,Fintype.sum_option]
   rfl
-run_cmd recordBoundary "FOURIER_first_projection_tail_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem first_projection_tail (R : ℕ) (hR : 0 < R) (PC : HC →L[ℂ] HC)
     (hreal : ∀ (r : FibreIndex) (f : H12),
@@ -902,7 +882,6 @@ private theorem first_projection_tail (R : ℕ) (hR : 0 < R) (PC : HC →L[ℂ] 
       have h := graph1_norm_sq u
       nlinarith [sq_nonneg ‖read0 u‖]
     _ = ((R : ℝ)⁻¹ * ‖u‖) ^ 2 := by rw [mul_pow,inv_pow]
-run_cmd recordBoundary "FOURIER_first_projection_finite_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem first_projection_finite (PC : HC →L[ℂ] HC)
     (hPC : FiniteDimensional ℂ PC.range) :
@@ -917,7 +896,6 @@ private def slotsProjection (F : H12 →L[ℝ] H12) : W1 →L[ℝ] W1 :=
     (ContinuousLinearMap.pi fun j => F.comp (proj1 j))
 private theorem slotsProjection_apply (F : H12 →L[ℝ] H12) (u : W1) (j : FirstSlots) :
     (slotsProjection F u).ofLp j = F (u.ofLp j) := rfl
-run_cmd recordBoundary "FOURIER_projected_mem_graph1_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem projected_mem_graph1 (R : ℕ) (PC : HC →L[ℂ] HC)
     (hPC : ∀ f k, scalarCoeff k (PC f) = if k ∈ modes R then scalarCoeff k f else 0)
@@ -940,7 +918,6 @@ private def firstGraphProjection (R : ℕ) (PC : HC →L[ℂ] HC)
   ((slotsProjection (realProjection PC)).comp graph1.subtypeL).codRestrict graph1
     (projected_mem_graph1 R PC hPC hreal)
 
-run_cmd recordBoundary "FOURIER_finite_range_comp_right_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem finite_range_comp_right {X Y Z : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -951,7 +928,6 @@ private theorem finite_range_comp_right {X Y Z : Type*}
   apply Submodule.finiteDimensional_of_le (S₂ := F.range)
   rintro y ⟨x,rfl⟩
   exact ⟨D x,rfl⟩
-run_cmd recordBoundary "FOURIER_finite_range_injective_comp_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem finite_range_injective_comp {X Y Z : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -971,7 +947,6 @@ private theorem finite_range_injective_comp {X Y Z : Type*}
       map_smul' := by intro a y; apply Subtype.ext; exact L.map_smul _ _ }
   exact FiniteDimensional.of_injective m (fun y z h =>
     Subtype.ext (hL (congrArg Subtype.val h)))
-run_cmd recordBoundary "FOURIER_slotsProjection_finite_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem slotsProjection_finite (F : H12 →L[ℝ] H12)
     (hF : FiniteDimensional ℝ F.range) : FiniteDimensional ℝ (slotsProjection F).range := by
@@ -990,7 +965,6 @@ private theorem slotsProjection_finite (F : H12 →L[ℝ] H12)
     rfl
   rw [hfac]
   exact finite_range_comp_right B A inferInstance
-run_cmd recordBoundary "FOURIER_firstGraphProjection_finite_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem firstGraphProjection_finite (R : ℕ) (PC : HC →L[ℂ] HC)
     (hPC : ∀ f k, scalarCoeff k (PC f) = if k ∈ modes R then scalarCoeff k f else 0)
@@ -1013,7 +987,6 @@ private theorem secondDirection_coeff (z : graph2) (s : FirstSlots) (r : FibreIn
   cases s with
   | none => exact hfirst r j k
   | some i => exact hsecond r i j k
-run_cmd recordBoundary "FOURIER_secondDirection_norm_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem secondDirection_norm (z : graph2) :
     (∑ s : FirstSlots, ∑ j : Fin 4, ‖secondDirection z s j‖ ^ 2) ≤ ‖z‖ ^ 2 := by
@@ -1023,7 +996,6 @@ private theorem secondDirection_norm (z : graph2) :
   rw [Finset.sum_add_distrib]
   nlinarith [sq_nonneg ‖(z : W2).ofLp none‖]
 
-run_cmd recordBoundary "FOURIER_second_projection_tail_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem second_projection_tail (R : ℕ) (hR : 0 < R) (PC : HC →L[ℂ] HC)
     (hPC : ∀ f k, scalarCoeff k (PC f) = if k ∈ modes R then scalarCoeff k f else 0)
@@ -1073,7 +1045,6 @@ private theorem compact_of_fourier_tails {X Y : Type*} [NormedAddCommGroup X] [N
   exact isCompactOperator_of_tendsto (tendsto_iff_norm_sub_tendsto_zero.mpr hnorm)
     (Eventually.of_forall fun n => finite_range_compact (F n) (hfin n))
 
-run_cmd recordBoundary "FOURIER_lower21_injective_BEGIN"
 set_option maxHeartbeats 300000 in
 private theorem lower21_injective : Function.Injective lower21 := by
   intro u v huv
@@ -1097,7 +1068,6 @@ private theorem lower21_injective : Function.Injective lower21 := by
       rw [map_sub,((graph2_mem _).mp u.property).2 r i j k,
         ((graph2_mem _).mp v.property).2 r i j k,hfirst,sub_self]
 
-run_cmd recordBoundary "FOURIER_GRAPH_PROJECTIONS_BEGIN"
 private theorem actual_graph_fourier_projections (R : ℕ) (hR : 0 < R) :
     ∃ (F10 : graph1 →L[ℝ] H12) (F21 : graph2 →L[ℝ] graph1),
       FiniteDimensional ℝ F10.range ∧ FiniteDimensional ℝ F21.range ∧
@@ -1117,7 +1087,6 @@ private theorem actual_graph_fourier_projections (R : ℕ) (hR : 0 < R) :
     change fcRead r k ((slotsProjection (realProjection PC) (lower21 z)).ofLp j) = _
     rw [slotsProjection_apply,realProjection_coeff R PC hPC hreal]
 
-run_cmd recordBoundary "FOURIER_GRAPH_COMPACTNESS_BEGIN"
 private theorem actual_graph_compact_inclusions :
     IsCompactOperator (read0 : graph1 → H12) ∧ IsCompactOperator (lower21 : graph2 → graph1) := by
   classical
@@ -1215,7 +1184,6 @@ private theorem coefficientMultiplier_value (a : E4 → End12) (ha : Continuous 
   variableLp_value (a ∘ physicalRead) (ha.aestronglyMeasurable.comp_measurable physicalRead_measurable)
     (coefficient_bound a ha).choose (coefficient_bound a ha).choose_spec.2 u
 
-run_cmd recordBoundary "ACTUAL_PERIODIC_FIRST_ORDER_MAPS_BEGIN"
 private def graphDerivative (j : Fin 4) : graph1 →L[ℝ] H12 := (proj1 (some j)).comp graph1.subtypeL
 private def periodicDifferential (A : Fin 4 → E4 → End12) (hA : ∀ j, Continuous (A j))
     (B : E4 → End12) (hB : Continuous B) : graph1 →L[ℝ] H12 :=
@@ -1319,7 +1287,6 @@ private theorem physical_integrable (f : E4 → ℂ) (hf : Continuous f) :
   exact (integrable_const K).mono' (hf.aestronglyMeasurable.comp_measurable physicalRead_measurable)
     (ae_of_all _ fun z => hK ⟨physicalRead z,physicalRead_in_closed z,rfl⟩)
 
-run_cmd recordBoundary "PERIODIC_HAAR_DERIVATIVE_BEGIN"
 set_option maxHeartbeats 500000 in
 private theorem periodic_integral_derivative_zero (f : E4 → ℂ) (hf : ContDiff ℝ ∞ f)
     (hp : ∀ n x, f (x+lattice n) = f x) (j : Fin 4) :
@@ -1439,7 +1406,6 @@ private theorem physical_fourier_integral (f : E4 → ℂ) (k : Fin 4 → ℤ) :
   rw [hc]
   simpa only [physicalWave_exact,period] using ht.symm
 
-run_cmd recordBoundary "SMOOTH_PERIODIC_FOURIER_DERIVATIVE_BEGIN"
 private theorem smooth_periodic_fourier_derivative (f : E4 → ℂ) (hf : ContDiff ℝ ∞ f)
     (hp : ∀ n x, f (x+lattice n) = f x) (j : Fin 4) (k : Fin 4 → ℤ) :
     UnitAddTorus.mFourierCoeff ((fun x => fderiv ℝ f x (EuclideanSpace.single j (1 : ℝ))) ∘ physicalRead) k =
@@ -1660,7 +1626,6 @@ private theorem real_inner_coordinates (f g : H12) :
 private theorem scalar_real_inner_eq (f g : HC) : inner ℝ f g = (inner ℂ f g).re := by
   exact (real_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two f g).trans
     (re_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two (𝕜 := ℂ) f g).symm
-run_cmd recordBoundary "FOURIER_GRAPH_INTEGRATION_BY_PARTS_BEGIN"
 private theorem graphDerivative_integration_by_parts (u v : graph1) (j : Fin 4) :
     inner ℝ (graphDerivative j u) (read0 v) = -inner ℝ (read0 u) (graphDerivative j v) := by
   rw [real_inner_coordinates,real_inner_coordinates,← Finset.sum_neg_distrib]
@@ -1674,7 +1639,6 @@ private theorem graphDerivative_integration_by_parts (u v : graph1) (j : Fin 4) 
     (fun k => ((graph1_mem _).mp v.property) r j k)
   rw [h,Complex.neg_re]
 
-run_cmd recordBoundary "ARBITRARY_PERIODIC_SCALAR_TEST_IBP_BEGIN"
 private theorem scalar_periodic_distribution_test (u du : HC) (j : Fin 4)
     (hu : ∀ k, scalarCoeff k du = frequency j k * scalarCoeff k u)
     (φ : E4 → ℂ) (hφ : ContDiff ℝ ∞ φ) (hpφ : ∀ n x, φ (x+lattice n) = φ x) :
@@ -1735,7 +1699,6 @@ private theorem periodic_test_integrable (φ : E4 → ℂ) (hφ : Continuous φ)
   change inner ℂ ((starRingEnd ℂ) (φ (physicalRead z))) (u z) = _
   simp [RCLike.inner_apply]
   ring
-run_cmd recordBoundary "SCALAR_VARIABLE_COEFFICIENT_LEIBNIZ_BEGIN"
 private theorem scalar_coefficient_leibniz (c : E4 → ℂ) (hc : ContDiff ℝ ∞ c)
     (hp : ∀ n x, c (x+lattice n) = c x) (u du : HC) (j : Fin 4)
     (hu : ∀ k, scalarCoeff k du = frequency j k * scalarCoeff k u) (k : Fin 4 → ℤ) :
@@ -1847,7 +1810,6 @@ private theorem coefficientMultiplier_fourier (a : E4 → End12) (ha : Continuou
       exact periodic_test_integrable (fun x => physicalWave k x * matrixEntry r s (a x))
         ((physicalWave_smooth k).continuous.mul ((matrixEntry r s).continuous.comp ha))
         ((coord s).compLpL 2 Haar4 u)
-run_cmd recordBoundary "ACTUAL_H1_MATRIX_LEIBNIZ_BEGIN"
 private theorem coefficientMultiplier_jet (a : E4 → End12) (ha : ContDiff ℝ ∞ a)
     (hp : ∀ n x, a (x+lattice n) = a x) (u : graph1) (r : FibreIndex) (j : Fin 4) (k : Fin 4 → ℤ) :
     fcRead r k (coefficientMultiplier a ha.continuous (graphDerivative j u) +
@@ -1951,7 +1913,6 @@ private theorem adjointGraphMultiplier_derivative (a : E4 → End12) (ha : ContD
     fderiv ℝ (fun x => (a x).adjoint) (physicalRead z) (EuclideanSpace.single j 1) (read0 v z) = _
   rw [adjoint_derivative a ha]
 
-run_cmd recordBoundary "ACTUAL_FORMAL_ADJOINT_DECOMPOSITION_BEGIN"
 private theorem periodicFormalAdjoint_decomposition (A : Fin 4 → E4 → End12)
     (hA : ∀ j, ContDiff ℝ ∞ (A j)) (hpA : ∀ j n x, A j (x+lattice n) = A j x)
     (B : E4 → End12) (hB : Continuous B) (v : graph1) :
@@ -1984,7 +1945,6 @@ private theorem periodicFormalAdjoint_decomposition (A : Fin 4 → E4 → End12)
       (fderiv ℝ (A j) (physicalRead z) (EuclideanSpace.single j (1 : ℝ))).adjoint (read0 v z)) = _
   abel
 
-run_cmd recordBoundary "ACTUAL_P_PSTAR_INTEGRATION_BY_PARTS_BEGIN"
 private theorem periodicDifferential_integration_by_parts (A : Fin 4 → E4 → End12)
     (hA : ∀ j, ContDiff ℝ ∞ (A j)) (hpA : ∀ j n x, A j (x+lattice n) = A j x)
     (B : E4 → End12) (hB : Continuous B) (u v : graph1) :
@@ -2013,7 +1973,6 @@ private abbrev CC12 := EuclideanSpace ℂ FibreIndex
 private def flatComplexBlock (ξ : Fin 4 → ℝ) (v : CC12) : CC12 := WithLp.toLp 2 fun r =>
   (Fin.cases (-1 : ℝ) (fun _ : Fin 3 => 1) r.2 : ℂ) *
     ∑ i : Fin 4, (flatSymbol ξ r.2 i : ℂ) * v.ofLp (r.1,i)
-run_cmd recordBoundary "COMPLEX_FLAT_SYMBOL_NORM_BEGIN"
 set_option maxHeartbeats 500000 in
 private theorem flatComplexBlock_norm (ξ : Fin 4 → ℝ) (v : CC12) :
     ‖flatComplexBlock ξ v‖ ^ 2 = (∑ j : Fin 4, (ξ j) ^ 2) * ‖v‖ ^ 2 := by
@@ -2025,7 +1984,6 @@ private theorem flatComplexBlock_norm (ξ : Fin 4 → ℝ) (v : CC12) :
     Complex.add_re,Complex.add_im,Complex.neg_re,Complex.neg_im,Complex.ofReal_re,Complex.ofReal_im]
   ring
 private def coefficientVector (f : H12) (k : Fin 4 → ℤ) : CC12 := WithLp.toLp 2 fun r => fcRead r k f
-run_cmd recordBoundary "VECTOR_FOURIER_PARSEVAL_BEGIN"
 private theorem coefficientVector_parseval (f : H12) :
     HasSum (fun k : Fin 4 → ℤ => ‖coefficientVector f k‖ ^ 2) (‖f‖ ^ 2) := by
   have hcoord (r : FibreIndex) : HasSum (fun k : Fin 4 → ℤ => ‖fcRead r k f‖ ^ 2)
@@ -2083,7 +2041,6 @@ private theorem flatSymbol_complex_linear (k : Fin 4 → ℤ) (r i : Fin 4) :
       (flatSymbol (fun j => (k j : ℝ)) r i : ℂ) := by
   have h := congrArg (fun t : ℝ => (t : ℂ)) (flatSymbol_linear (fun j => (k j : ℝ)) r i)
   simpa only [Complex.ofReal_sum,Complex.ofReal_mul,Complex.ofReal_intCast] using h
-run_cmd recordBoundary "ACTUAL_FLAT_L2_SYMBOL_BEGIN"
 private theorem flatDifferential_fourier (u : graph1) (k : Fin 4 → ℤ) :
     coefficientVector (flatDifferential u) k =
       Complex.I • flatComplexBlock (fun j => (k j : ℝ)) (coefficientVector (read0 u) k) := by
@@ -2126,7 +2083,6 @@ private theorem graphDerivative_fourier_vector (u : graph1) (j : Fin 4) (k : Fin
   apply WithLp.ofLp_injective 2
   funext r
   exact ((graph1_mem _).mp u.property) r j k
-run_cmd recordBoundary "ACTUAL_FLAT_L2_ENERGY_BEGIN"
 private theorem flatDifferential_energy (u : graph1) :
     ∑ j : Fin 4, ‖graphDerivative j u‖ ^ 2 = ‖flatDifferential u‖ ^ 2 := by
   have hgrad := hasSum_sum (fun j (_ : j ∈ (Finset.univ : Finset (Fin 4))) =>
@@ -2149,7 +2105,6 @@ private theorem rowFlip_eq_if (r : Fin 4) : Fin.cases (-1 : ℝ) (fun _ : Fin 3 
   refine Fin.cases ?_ (fun q => ?_) r
   · simp only [Fin.cases_zero,if_pos rfl,if_true]
   · simp only [Fin.cases_succ,Fin.succ_ne_zero,if_false]
-run_cmd recordBoundary "ACTUAL_FLAT_ADJOINT_SYMBOL_BEGIN"
 private theorem principal_identity_adjoint (j : Fin 4) :
     (principalCoefficient 1 j).adjoint = timeSign j • principalCoefficient 1 j := by
   apply Eq.symm
@@ -2175,7 +2130,6 @@ private theorem weightedFlatDifferential_value (σ : Fin 4 → ℝ) (u : graph1)
   filter_upwards [hall,hsum] with z hj hs
   rw [hs]
   exact Finset.sum_congr rfl (fun j _ => hj j)
-run_cmd recordBoundary "SIGNED_FLAT_FOURIER_SYMBOL_BEGIN"
 private theorem weightedFlatDifferential_fourier (σ : Fin 4 → ℝ) (u : graph1) (k : Fin 4 → ℤ) :
     coefficientVector (weightedFlatDifferential σ u) k =
       Complex.I • flatComplexBlock (fun j => σ j * (k j : ℝ)) (coefficientVector (read0 u) k) := by
@@ -2253,7 +2207,6 @@ end FlatFourierEnergy
 
 section PhysicalSmoothCore
 local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-run_cmd recordBoundary "ACTUAL_PERIODIZATION_DERIVATIVE_BEGIN"
 private theorem periodize_derivative {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : E4 → F) (hf : ContDiff ℝ ∞ f) (hc : HasCompactSupport f) (x : E4) (j : Fin 4) :
     fderiv ℝ (periodize f) x (EuclideanSpace.single j (1 : ℝ)) =
@@ -2302,7 +2255,6 @@ private theorem compact_periodize_graph (f : E4 → C12) (hf : ContDiff ℝ ∞ 
       ((subset_tsupport _).trans ((tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single j (1 : ℝ))).trans hs))
       (physicalRead_in_closed z)
 
-run_cmd recordBoundary "ACTUAL_PHYSICAL_OPERATOR_CORE_BEGIN"
 private theorem physical_operator_core (U : Set E4) (hUbox : U ⊆ openBox) (θ : E4 → ℝ)
     (a0 : Fin 4 → End12) (Aphys : Fin 4 → E4 → End12) (lower : E4 → End12)
     (Aper : Fin 4 → E4 → End12) (hAper : ∀ j, Continuous (Aper j))
@@ -2389,7 +2341,6 @@ private theorem packFamily_coordinate (c : FibreIndex → HC) (r : FibreIndex) :
   rw [map_sum]
   simp only [coord_packLp]
   simp
-run_cmd recordBoundary "ACTUAL_REAL_FOURIER_RECONSTRUCTION_BEGIN"
 private theorem real_field_of_fourier_coefficients (c : FibreIndex → (Fin 4 → ℤ) → ℂ)
     (hc : ∀ r, Memℓp (c r) 2)
     (hs : ∀ r k, (starRingEnd ℂ) (c r (-k)) = c r k) :
@@ -2480,7 +2431,6 @@ private theorem periodicDifferential_difference (A : Fin 4 → E4 → End12)
   change ((∑ j : Fin 4, A j (physicalRead z) (graphDerivative j u z)) +
     B (physicalRead z) (read0 u z)) - ∑ j : Fin 4, a0 j (graphDerivative j u z) = _
   abel
-run_cmd recordBoundary "ACTUAL_PRINCIPAL_RELATIVE_ERROR_BEGIN"
 private theorem periodicDifferential_relative_error (A : Fin 4 → E4 → End12)
     (hA : ∀ j, Continuous (A j)) (a0 : Fin 4 → End12)
     (hsmall : ∀ j x, ‖A j x-a0 j‖ ≤ (1 / 16 : ℝ)) (B : E4 → End12) (hB : Continuous B)
@@ -2520,7 +2470,6 @@ private theorem coercive_from_relative_error (P F : graph1 →L[ℝ] H12)
   nlinarith [norm_nonneg (P u),norm_nonneg (read0 u),norm_nonneg (F u),
     mul_nonneg hK (norm_nonneg (P u)),mul_nonneg hK (norm_nonneg (read0 u))]
 
-run_cmd recordBoundary "ACTUAL_TWO_SIDED_COERCIVITY_BEGIN"
 private theorem actual_first_order_estimates (A : Fin 4 → E4 → End12)
     (hA : ∀ j, ContDiff ℝ ∞ (A j))
     (hsmall : ∀ j x, ‖A j x-principalCoefficient 1 j‖ ≤ (1 / 16 : ℝ))
@@ -2610,7 +2559,6 @@ private theorem real_projection_contraction (R : ℕ) (PC : HC →L[ℂ] HC)
   by_cases hp : 0 < ‖realProjection PC f‖
   · exact (mul_le_mul_iff_left₀ hp).mp (by nlinarith only [hb])
   · exact (not_lt.mp hp).trans (norm_nonneg _)
-run_cmd recordBoundary "FINITE_FOURIER_LIFT_ALL_L2_BEGIN"
 private theorem real_projection_lifts (R : ℕ) (PC : HC →L[ℂ] HC)
     (hc : ∀ f k, scalarCoeff k (PC f) = if k ∈ modes R then scalarCoeff k f else 0)
     (hr : ∀ (r : FibreIndex) (f : H12), scalarReal (PC ((coord r).compLpL 2 Haar4 f)) = PC ((coord r).compLpL 2 Haar4 f))
@@ -2634,7 +2582,6 @@ private theorem some_mode_bound (k : Fin 4 → ℤ) : ∃ R : ℕ, 0 < R ∧ k �
     have hl := (abs_le.mp hj).1
     have hu := (abs_le.mp hj).2
     exact Finset.mem_Icc.mpr ⟨by exact_mod_cast hl,by exact_mod_cast hu⟩
-run_cmd recordBoundary "ACTUAL_H1_TEST_SEPARATION_BEGIN"
 private theorem read0_inner_separates (f : H12) (hf : ∀ u : graph1, inner ℝ f (read0 u) = 0) : f = 0 := by
   have hproj (R : ℕ) (hR : 0 < R) : ∃ PC : HC →L[ℂ] HC,
       (∀ g k, scalarCoeff k (PC g) = if k ∈ modes R then scalarCoeff k g else 0) ∧
@@ -2654,7 +2601,6 @@ private theorem read0_inner_separates (f : H12) (hf : ∀ u : graph1, inner ℝ 
   rw [hzero,map_zero,if_pos hk] at h
   exact h.symm
 
-run_cmd recordBoundary "BOUNDED_FOURIER_GRAPHS_CLOSED_DOMAIN_BEGIN"
 private theorem graph1_of_bounded_fourier_lifts (u : H12) (v : ℕ → graph1) (C : ℝ)
     (hb : ∀ n j, ‖graphDerivative j (v n)‖ ≤ C)
     (hc : ∀ r k, ∀ᶠ n : ℕ in atTop, fcRead r k (read0 (v n)) = fcRead r k u) :
@@ -2720,7 +2666,6 @@ private theorem flatComplexBlock_zero (ξ : Fin 4 → ℝ) : flatComplexBlock ξ
   change (Fin.cases (-1 : ℝ) (fun _ : Fin 3 => 1) r.2 : ℂ) *
     (∑ i : Fin 4, (flatSymbol ξ r.2 i : ℂ) * (0 : CC12).ofLp (r.1,i)) = 0
   simp [PiLp.zero_apply]
-run_cmd recordBoundary "FOURIER_CUBE_COMMUTES_WITH_FLAT_SYSTEM_BEGIN"
 private theorem weightedFlat_cube_commutes (σ : Fin 4 → ℝ) (R : ℕ) (hR : 0 < R) (u : graph1) :
     weightedFlatDifferential σ (cubeG R hR u) = cubeP R hR (weightedFlatDifferential σ u) := by
   have he (k : Fin 4 → ℤ) : coefficientVector (weightedFlatDifferential σ (cubeG R hR u)) k =
@@ -2786,7 +2731,6 @@ private theorem constant_pairing_from_values (a : Fin 4 → End12) (F Q : graph1
 private theorem flat_pairing (u v : graph1) : inner ℝ (flatDifferential u) (read0 v) =
     inner ℝ (read0 u) (flatAdjointDifferential v) :=
   constant_pairing_from_values _ _ _ flatDifferential_value flatAdjointDifferential_value u v
-run_cmd recordBoundary "FLAT_MAXIMAL_DOMAIN_VIA_REAL_FOURIER_PROJECTIONS_BEGIN"
 private theorem maximal_domain_of_commuting_cubes (F Q : graph1 →L[ℝ] H12)
     (hEnergy : ∀ u : graph1, ∑ j : Fin 4, ‖graphDerivative j u‖ ^ 2 = ‖F u‖ ^ 2)
     (hPair : ∀ u v : graph1, inner ℝ (F u) (read0 v) = inner ℝ (read0 u) (Q v))
@@ -3211,7 +3155,6 @@ private theorem diracBlock_surjective_swap (P Q J : V →L[ℝ] H) (a : ℝ)
     have hh := congrArg (fun z : H => -z) he1
     simpa only [neg_add,neg_neg,add_comm] using hh
 
-run_cmd recordBoundary "VARIABLE_MAXIMAL_DOMAINS_NEUMANN_BEGIN"
 private theorem diracBlock_perturbed_surjective (P Q F G J : V →L[ℝ] H)
     (hJ : Function.Injective J)
     (hpair : ∀ x y : V, inner ℝ (F x) (J y) = inner ℝ (J x) (G y))
@@ -3535,7 +3478,6 @@ private theorem formalAdjoint_derivative_lifts (A : Fin 4 → E4 → End12) (hA 
   rw [differentiated_adjoint A hA B hB j] at hh
   exact hh
 
-run_cmd recordBoundary "ACTUAL_H2_WEAK_COMMUTATORS_BEGIN"
 private theorem weak_derivative_equation (A : Fin 4 → E4 → End12) (hA : ∀ i, ContDiff ℝ ∞ (A i))
     (hpA : ∀ i n x, A i (x+lattice n) = A i x) (B : E4 → End12) (hB : ContDiff ℝ ∞ B)
     (hpB : ∀ n x, B (x+lattice n) = B x) (u v : graph1)
@@ -3691,7 +3633,6 @@ end SecondGraphRegularity
 
 
 
-run_cmd recordBoundary "AGY17_DECL_0_BEGIN"
 
  theorem original_body_chart_real_riesz_parametrices_with_exact_compact_defects :
     let E := EuclideanSpace ℝ (Fin 4)
@@ -3823,16 +3764,12 @@ run_cmd recordBoundary "AGY17_DECL_0_BEGIN"
  := by
   intro E I C M G4 d w box closedBox haarBox Hodge b raw a a0
   intro T ν readBox toT H W1 W2 fc mult jet1 jet2 κ
-  run_tac liftM (recordBoundary "FULL_TYPE_INPUT_LETS")
   obtain ⟨δ,hδ,hstage⟩ := coefficient_stage κ
-  run_tac liftM (recordBoundary "FULL_TYPE_DELTA")
   refine ⟨δ,hδ,?_⟩
   intro U K g Γ Aref φ hU hK hKU hUbox hg hΓ hAref hφ hdata
   intro Aphys cov lower
-  run_tac liftM (recordBoundary "FULL_TYPE_PHYSICAL_INPUTS")
   obtain ⟨θ,hθ,hθc,hθs,hθ01,hθ1,A,B,hA,hB,hper,hmatch,hsmall⟩ :=
     hstage U K g Γ Aref φ hU hK hKU hUbox hg hΓ hAref hφ hdata
-  run_tac liftM (recordBoundary "FULL_TYPE_COEFFICIENT_STAGE")
   refine ⟨θ,hθ,hθc,hθs,hθ01,hθ1,A,B,hA,hB,?_,hmatch,hsmall,?_,?_,?_⟩
   · intro n x
     exact hper n x
@@ -3843,7 +3780,7 @@ run_cmd recordBoundary "AGY17_DECL_0_BEGIN"
       simpa only [fcRead_apply,frequency] using graph1_mem u
     · intro u
       simpa only [fcRead_apply,frequency] using graph2_mem u
-    · run_tac liftM (recordBoundary "FULL_TYPE_GRAPH_VALUES")
+    ·
       let P := periodicDifferential A (fun j => (hA j).continuous) B hB.continuous
       let Q := periodicFormalAdjoint A hA B hB.continuous
       have hAp : ∀ j n x, A j (x+lattice n) = A j x := fun j n x => (hper n x).1 j
@@ -3851,11 +3788,8 @@ run_cmd recordBoundary "AGY17_DECL_0_BEGIN"
       have hpq : ∀ u v : graph1, inner ℝ (P u) (read0 v) = inner ℝ (read0 u) (Q v) :=
         periodicDifferential_integration_by_parts A hA hAp B hB.continuous
       obtain ⟨_,_,_,_,c,hc,hcoer⟩ := actual_first_order_estimates A hA hsmall B hB.continuous
-      run_tac liftM (recordBoundary "FULL_TYPE_COERCIVITY")
       have hmax := actual_maximal_domains A hA hAp hsmall B hB.continuous
-      run_tac liftM (recordBoundary "FULL_TYPE_MAXIMAL_DOMAINS")
       obtain ⟨C,hC,hreg⟩ := actual_two_H2_estimates A hA hAp hsmall B hB hBp
-      run_tac liftM (recordBoundary "FULL_TYPE_H2")
       refine ⟨read0,lower21,P,Q,read0_injective,(fun _ => rfl),lower21_values,?_,?_,hpq,?_,⟨c,hc,hcoer⟩,hmax,⟨C,hC,hreg⟩,?_,?_⟩
       · exact periodicDifferential_value A (fun j => (hA j).continuous) B hB.continuous
       · exact periodicFormalAdjoint_value A hA B hB.continuous
@@ -3864,7 +3798,7 @@ run_cmd recordBoundary "AGY17_DECL_0_BEGIN"
           (lowerCoefficient κ g Γ Aref φ) A (fun j => (hA j).continuous) B hB.continuous hmatch f hf hfc hfs
       · intro R hR
         simpa only [fcRead_apply,modes,fc] using actual_graph_fourier_projections R hR
-      · run_tac liftM (recordBoundary "FULL_TYPE_RIESZ_FINAL")
+      ·
         exact abstract_two_riesz_parametrices P Q read0 read0_injective lower21 lower21_injective
           c hc (fun u => (hcoer u).1) (fun u => (hcoer u).2)
           (fun u f => (hmax u f).1) (fun u f => (hmax u f).2)
@@ -3874,6 +3808,5 @@ run_cmd recordBoundary "AGY17_DECL_0_BEGIN"
 
 
 
-run_cmd recordBoundary "AGY17_SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix

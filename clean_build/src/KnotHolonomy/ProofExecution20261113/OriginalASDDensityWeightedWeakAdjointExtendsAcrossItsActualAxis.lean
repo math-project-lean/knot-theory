@@ -4,7 +4,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -16,18 +16,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1265:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_87f473a75958_B1265_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -76,7 +64,6 @@ let d := fun i : Fin 4 => EuclideanSpace.single i (1 : ℝ);
             ∫ x : V, inner ℝ (g x) (v x) ∂phys
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredWeakFirstJetsExtendAcrossTheActualDeletedAxis
@@ -207,7 +194,6 @@ private theorem weighted_derivative_tends_zero {F : Type u}
   rw [eLpNorm_congr_ae he]
   exact eLpNorm_add_le (by norm_num)
 
-run_cmd recordBoundary "LOCAL_COEFFICIENT_TESTS_AND_MEASURED_FIRST_JET_LIMITS"
 
 
 private theorem inner_L2 {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -333,7 +319,6 @@ private theorem adjoint_integral_as_first_order {F : Type u}
     exact (hWeak i _ (hB i)).symm
   simp only [ep, eq]
 
-run_cmd recordBoundary "SAME_DENSITY_AND_GENUINE_FIRST_ORDER_PAIRING"
 
 
 private theorem field_apply_sub {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -473,7 +458,6 @@ theorem the_actual_density_weighted_formal_adjoint_accepts_full_axis_tests : lit
   obtain ⟨hL,hG,heL,heG⟩ := hInfo v hv
   exact ⟨hL,hG,heL,heL.trans (hAll.trans heG.symm)⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_density_weighted_formal_adjoint_accepts_full_axis_tests
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDDensityWeightedWeakAdjointExtendsAcrossItsActualAxis

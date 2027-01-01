@@ -1,7 +1,4 @@
 import KnotHolonomy.Family.RileyImplicitBranch
-import KnotHolonomy.DiagonalInverse
-import KnotHolonomy.DiagonalRiley
-import KnotHolonomy.BirthBounds
 
 /-! A new reconstruction of the analytic signed-phase germ at the reducible
 endpoint. Every regularity and derivative statement is a theorem about the

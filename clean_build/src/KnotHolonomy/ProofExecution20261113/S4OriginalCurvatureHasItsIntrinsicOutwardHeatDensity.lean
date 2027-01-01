@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4OriginalCurvatureHasItsIntrinsic
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B768:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B574_AND_B763_IMPORTS"
 
 open S4StereographicMetric in
 private theorem sphere_map_cover (p : S4) : ∃ (c : Bool) (x : E4), sphereMap c x = p := by
@@ -119,7 +113,6 @@ let wedge := fun (a p : S4) (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E
     S4IdentityHeatIndexGluing.round_original_wedge_trace_covariant_on_all_frames p (F p) (hSkew p)
   let wedgeForm (p : S4) : AlternatingMap ℝ (V p) ℂ (Fin 4) :=
     Classical.choose (hWedge p)
-  run_tac do liftM (recordBoundary "SAME_B210_AND_B202_NATIVE_CURVATURE")
   have hChart (a p : S4) (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E a).baseSet)
       (e : Fin 4 → V p) : wedgeForm p e = wedge a p hp e := by
     let ca := S4LocalTwistedCharts.fundamentalChart E p
@@ -137,7 +130,6 @@ let wedge := fun (a p : S4) (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E
         _ = _ := by rw [hK]
     have hEval := (Classical.choose_spec (hWedge p)).2.1 T U hUT e
     simpa only [wedge, hChange] using hEval
-  run_tac do liftM (recordBoundary "ACTUAL_OVERLAP_AND_GAUGE_INVARIANT_WEDGE")
   let b := fun p : S4 => Classical.choose (basis_with_nonzero_volume p)
   let density (p : S4) : ℂ :=
     wedgeForm p (b p) / (S4OutwardRoundVolume.outwardRoundVolume p (b p) : ℂ)
@@ -162,6 +154,5 @@ let wedge := fun (a p : S4) (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E
       simpa only [hVol, Complex.ofReal_one, one_mul] using (hDensity p frame).symm
     _ = wedge a p hp frame := hChart a p hp frame
 
-run_cmd recordBoundary "ACTUAL_OUTWARD_VOLUME_DENSITY"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalCurvatureHasItsIntrinsicOutwardHeatDensity

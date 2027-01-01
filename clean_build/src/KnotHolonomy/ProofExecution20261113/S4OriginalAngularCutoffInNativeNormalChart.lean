@@ -11,20 +11,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4OriginalAngularCutoffInNativeNormalChart
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B684:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f0a87e55aae9_B684_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B684" then
-    IO.FS.withFile "B684_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem the_same_native_normal_chart_has_a_compact_smooth_cutoff_with_exact_angular_annulus :
     ∀ (c : Bool) (y₀ : E4) (r R : ℝ), 0 < r → 0 < R →
@@ -70,7 +56,6 @@ theorem the_same_native_normal_chart_has_a_compact_smooth_cutoff_with_exact_angu
   let cx : ContDiffBump (0 : ℝ) := ⟨ε, a ^ 2 / 4, hε, hRadii⟩
   refine ⟨cy, cx, rfl, rfl, rfl, rfl, ?_⟩
   intro χ
-  run_tac do liftM (recordBoundary "EXACT_BUMPS")
   have hQΩ : Q ⊆ Ω := by
     intro z hz
     refine ⟨?_, ?_⟩
@@ -137,7 +122,6 @@ theorem the_same_native_normal_chart_has_a_compact_smooth_cutoff_with_exact_angu
       have hGerm : χ =ᶠ[𝓝 w] (fun _ : Z => (0 : ℝ)) :=
         hNear.mono fun z hz => hZero z hz
       exact contDiffAt_const.congr_of_eventuallyEq hGerm
-  run_tac do liftM (recordBoundary "COMPACT_IMAGE_SUPPORT_AND_SMOOTHNESS")
   have hUnitInterval (w : Z) : 0 ≤ χ w ∧ χ w ≤ 1 := by
     by_cases hw : w ∈ V
     · simp only [χ, hw, ite_true]
@@ -191,9 +175,7 @@ theorem the_same_native_normal_chart_has_a_compact_smooth_cutoff_with_exact_angu
   have hxOne := hXOne (y, y) (hφDiag.trans_le hε.le)
   refine ⟨hKdiag, ?_⟩
   have hVdiag := hKV hKdiag
-  run_tac do liftM (recordBoundary "EXACT_ANNULUS_AND_INNER_DIAGONAL")
   simp only [χ, hVdiag, ite_true, hyOne, hxOne, mul_one]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalAngularCutoffInNativeNormalChart

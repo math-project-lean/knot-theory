@@ -21,18 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularInverseHasItsSam
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1460:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cd799e032880_B1460_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 
@@ -277,7 +265,6 @@ private theorem shift_bound {D N M y b t c : ℝ}
     add_nonneg (mul_nonneg (mul_nonneg hD hN) hb) (mul_nonneg hM hy)
   exact h₁.trans (by nlinarith only [h₂])
 
-run_cmd recordBoundary "AFFINE_TRANSPORT_AND_WEAK_DIFFERENCE"
 
 set_option linter.unusedVariables false in
 set_option linter.unusedTactic false in
@@ -467,7 +454,6 @@ theorem the_actual_regular_chart_right_hand_side_is_the_same_high_target_minus_i
   obtain ⟨N, hN, hNbound⟩ := finite_word_upper m
     (fun w => (Fintype.card (Fin w.length → Fin 4) : ℝ))
   obtain ⟨M, hM, hMbound⟩ := finite_word_upper m (fun w => ‖cart w‖)
-  run_tac liftM (recordBoundary "SAME_ACTUAL_HIGH_AND_CARTAN_JET_ARRAYS")
   have hBopen : IsOpen B := Metric.isOpen_ball
   have hBsub : B ⊆ Uhat := Metric.ball_subset_closedBall.trans hClose
   have hqCont : ContinuousOn qMap Uhat :=
@@ -493,7 +479,6 @@ theorem the_actual_regular_chart_right_hand_side_is_the_same_high_target_minus_i
     have hR := (ae_of_ae_map hqHat hF).filter_mono (ae_mono
       (show phys ≤ physHat from hpRestr.symm ▸ Measure.restrict_le_self))
     exact hR.filter_mono hAC.ae_le
-  run_tac liftM (recordBoundary "SAME_MEASURABLE_CHART_AND_POSITIVE_PHYSICAL_DENSITY")
   let C := A * (N * D) + M
   refine ⟨C, add_pos (mul_pos hA (mul_pos hN hD)) hM, cart, hCweak, hCread, ?_⟩
   intro y y₀ b unweight force
@@ -584,7 +569,6 @@ theorem the_actual_regular_chart_right_hand_side_is_the_same_high_target_minus_i
     filter_upwards [Lp.coeFn_sub (target []) (b • cart []), Lp.coeFn_smul b (cart []),
       hTread, hCread, hShift] with x hsub hs htx hcx hx
     exact hsub.trans ((congrArg₂ (· - ·) htx (hs.trans (congrArg (b • ·) hcx))).trans hx.symm)
-  run_tac liftM (recordBoundary "SAME_SHIFTED_PHYSICAL_F_B_ZERO_SLOT")
   refine ⟨target, source, ht, hs, hTread, fun _ => rfl, hSread, ?_, ?_⟩
   · intro w hwm
     have hTarget : ‖target w‖ ≤ A * (N * D * ‖y‖) := by
@@ -605,7 +589,5 @@ theorem the_actual_regular_chart_right_hand_side_is_the_same_high_target_minus_i
   · intro fB hFB
     exact hSread.trans ((hAC.ae_eq hFB).symm)
 
-run_cmd recordBoundary "SAME_PHYSICAL_SOURCE_AND_UNIFORM_JET_BOUND"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularInverseHasItsSameShiftedHighSource

@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceCanonicalHolonomyReadback
-import KnotHolonomy.Handoff20261011.ActualTargetBirthMeridional
-import KnotHolonomy.Handoff20261011.BirthMeridionalCohomology
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.Tactic
 
@@ -31,11 +29,6 @@ attribute [local instance] BoundaryTransport.boundaryMatrixAddCommGroup
 attribute [local instance] LieRing.ofAssociativeRing
 local instance nativeAdjointSU2Module : Module ℝ su2 :=
   (inferInstance : NormedSpace ℝ su2).toModule
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceAdjointH1Transport.LAST.txt" "ADJOINT_H1_START")
-  Lean.logInfo "ADJOINT_H1_START"
 
 /-- Complete pointwise inputs. Both groups are Type 0 because the actual
 Mathlib cohomology coefficient field is Real : Type 0. -/
@@ -265,10 +258,6 @@ namespace Transport
 export KnotHolonomy.ProofExecution20261021.SourceAdjointH1Transport (h1Equiv_projection)
 end Transport
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceAdjointH1Transport.LAST.txt" "ADJOINT_H1_QUOTIENT_DECLARED")
-  Lean.logInfo "ADJOINT_H1_QUOTIENT_DECLARED"
-
 /-- The actual invariant submodules, before converting back to Mathlib H0. -/
 def invariantEquiv : (adjointRep D.rhoT).ρ.invariants ≃ₗ[ℝ]
     (adjointRep D.rhoS).ρ.invariants where
@@ -467,10 +456,6 @@ namespace Transport
 export KnotHolonomy.ProofExecution20261021.SourceAdjointH1Transport (rank_receiver)
 end Transport
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceAdjointH1Transport.LAST.txt" "ADJOINT_H1_MERIDIONAL_RANK_DECLARED")
-  Lean.logInfo "ADJOINT_H1_MERIDIONAL_RANK_DECLARED"
-
 /-- Literal native target versus native SOURCE comparison. In particular kappa
 is q_A * W, not q_A * C_A from the different old SOURCE full model. -/
 def nativeTransport (m : ℕ) (hm : 2 ≤ m)
@@ -640,10 +625,6 @@ meridionalH1Image (nativeTargetRepresentation m hm A hflat) (targetBasedMeridian
     (groupCohomology.H0 (adjointRep (nativeSourceRepresentation m hm A hflat)) ×
       meridionalH1Image (nativeSourceRepresentation m hm A hflat)
         (KnotExteriorPeripheralLoops.complementMeridian (sourceRep m))))
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceAdjointH1Transport.LAST.txt" "ADJOINT_H1_SOURCE_EOF")
-  Lean.logInfo "ADJOINT_H1_SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261021.SourceAdjointH1Transport
 

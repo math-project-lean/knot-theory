@@ -40,23 +40,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeWeakCovariantArbitraryTest
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B258:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_455cf4b80806_B258_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B258" then
-    IO.FS.withFile "B258_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev T (p : S4) := TangentSpace (𝓡 4) p
 private abbrev μ := S4RoundVolume.roundVolume
@@ -157,7 +140,6 @@ private theorem sum_component_pairings
       exact (inner_smul_real_left (𝕜 := ℂ) (L (X p i)) (t p) (coeff Y i p)).trans
         (inner_smul_real_right (𝕜 := ℂ) (L (X p i)) (t p) (coeff Y i p)).symm
 
-run_cmd recordBoundary "POINTWISE_ADJOINT_AND_PAIRING_SUMS_END"
 
 private abbrev Sec (V : S4 → Type u)
     [∀ p, Norm (V p)] [TopologicalSpace (Bundle.TotalSpace TensorModel V)] :=
@@ -196,7 +178,6 @@ private theorem integrable_raw_pair {n : ℕ} (I : (p : S4) → V p →ₗᵢ[�
   rw [hp, hq]
   exact (I p).inner_map_map _ _
 
-run_cmd recordBoundary "ENCODED_NATIVE_PAIR_INTEGRABLE_END"
 
 set_option linter.style.haveILetI false in
 private theorem arbitrary_tests
@@ -291,7 +272,6 @@ private theorem arbitrary_tests
 
 end Fiberwise
 
-run_cmd recordBoundary "ACTUAL_ARBITRARY_WEAK_TESTS_END"
 
 set_option linter.style.haveILetI false in
 theorem native_weak_covariantPlus_arbitrary_smooth_tests :
@@ -389,7 +369,6 @@ theorem native_weak_covariantPlus_arbitrary_smooth_tests :
   letI : TopologicalSpace (Jet (TwistedPlus E)) := gJ.toMetricSpace.toUniformSpace.toTopologicalSpace
   exact arbitrary_tests (V := TwistedPlus E) D hRaw hAdj
 
-run_cmd recordBoundary "ORIGINAL_PLUS_ARBITRARY_SMOOTH_TESTS_END"
 
 set_option linter.style.haveILetI false in
 theorem native_weak_covariantMinus_arbitrary_smooth_tests :
@@ -487,9 +466,7 @@ theorem native_weak_covariantMinus_arbitrary_smooth_tests :
   letI : TopologicalSpace (Jet (TwistedMinus E)) := gJ.toMetricSpace.toUniformSpace.toTopologicalSpace
   exact arbitrary_tests (V := TwistedMinus E) D hRaw hAdj
 
-run_cmd recordBoundary "ORIGINAL_MINUS_ARBITRARY_SMOOTH_TESTS_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeWeakCovariantArbitraryTests
 

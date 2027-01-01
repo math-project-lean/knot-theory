@@ -2,7 +2,6 @@ import KnotHolonomy.ProofExecution20261021.SourceOriginalCollarGaugeNormalizatio
 import KnotHolonomy.ProofExecution20261021.SourceNormalizedBNativeConsumers
 import KnotHolonomy.ProofExecution20261021.SourceNativeCollarGaugeTransport
 import KnotHolonomy.ProofExecution20261021.SourceActualOriginalPhiSupply
-import KnotHolonomy.ProofExecution20261021.SourceAdjointH1Transport
 import KnotHolonomy.ProofExecution20261021.SourceGenericRealTimeInverse
 import KnotHolonomy.ProofExecution20261021.SourceGenericEndpointShiftCoercivity
 import KnotHolonomy.ProofExecution20261113.OriginalTwoEndWeightedASDOperator
@@ -817,12 +816,6 @@ theorem real_resolvent_from_shifted_bound
     exact he
 
 
-private def recordShift (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  IO.FS.withFile "AGY18_BOUNDARIES.log" .append fun out => do
-    out.putStrLn s!"{stamp}: {stage}: NOT_PASS"
-    out.flush
-run_cmd recordShift "ACTUAL_SHIFTED_BOUNDS_BEGIN"
 set_option maxHeartbeats 200000
 
 def EndSlotBounds (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
@@ -850,7 +843,6 @@ theorem actual_shifted_lower_bounds
       let kap := fun s : Bool => if s then eta else delta
       ∀ s : Bool, EndSlotBounds E (T s) (shift s) (kap s) := by
   dsimp only
-  run_tac (liftM (recordShift "SHIFT_ENTERED_BODY") : Lean.Elab.Tactic.TacticM Unit)
   let K : Representative := sourceRepresentative m
   let E : Type := H K (n : ℝ)
   letI : NormedAddCommGroup E := inferInstance
@@ -860,23 +852,19 @@ theorem actual_shifted_lower_bounds
     (endConnection m hm lambda s).mem_su2 (endConnection m hm lambda s).smooth
   obtain ⟨eta, heta, hgap⟩ := common_positive_gap m hm n hnu hlarge z₀ lambda
   have hk := (end_kernel_values m hm n hnu hlarge z₀ lambda hlo).2.2
-  run_tac (liftM (recordShift "SHIFT_PARENT_GAP_AND_KERNEL") : Lean.Elab.Tactic.TacticM Unit)
   refine ⟨eta, heta, ?_⟩
   intro delta hdelta hsmall
   let shift := fun s : Bool => if s then (0 : ℝ) else -delta
   let kap := fun s : Bool => if s then eta else delta
   have hkap (s : Bool) : 0 < kap s := by cases s <;> assumption
-  run_tac (liftM (recordShift "SHIFT_KAP_POS") : Lean.Elab.Tactic.TacticM Unit)
   have hb (s : Bool) (u : (T s).domain) :
       kap s * ‖(u : E)‖ ≤ ‖T s u + shift s • (u : E)‖ := by
     cases s with
     | false =>
-      run_tac (liftM (recordShift "SHIFT_R_COERCIVITY_BEGIN") : Lean.Elab.Tactic.TacticM Unit)
       exact SourceGenericEndpointShiftCoercivity.endpoint_shift_coercivity E (T false)
         (end_maximal_domain m hm n hnu hlarge z₀ lambda false).1
         eta heta (hgap false) delta hdelta hsmall (-delta) (Or.inr rfl) u
     | true =>
-      run_tac (liftM (recordShift "SHIFT_C_COERCIVITY_BEGIN") : Lean.Elab.Tactic.TacticM Unit)
       have horth : ∀ v : (T true).domain, T true v = 0 → inner ℝ (u : E) (v : E) = 0 := by
         intro v hv
         have hg : ((v : E), (0 : E)) ∈ (T true).graph := by
@@ -887,17 +875,14 @@ theorem actual_shifted_lower_bounds
       change eta * ‖(u : E)‖ ≤ ‖T true u + (0 : ℝ) • (u : E)‖
       simpa only [zero_smul, add_zero] using h
   intro s
-  run_tac (liftM (recordShift "SHIFT_BOUNDS_DONE") : Lean.Elab.Tactic.TacticM Unit)
   refine ⟨hkap s, hb s, ?_⟩
   intro a ha
   exact real_resolvent_from_shifted_bound E (T s)
     (end_adjoint_and_compact m hm n hnu hlarge z₀ lambda s).1
     (shift s) (kap s) (hkap s) (hb s) a ha
 
-run_cmd recordShift "ACTUAL_SHIFTED_BOUNDS_END"
 set_option maxHeartbeats 300000
 
-run_cmd recordShift "ACTUAL_TIME_INVERSE_BEGIN"
 
 theorem actual_rc_constant_time_inverse
     (m : ℕ) (hm : 2 ≤ m) (n : ℕ) (hnu : 0 < (n : ℝ))
@@ -917,7 +902,6 @@ theorem actual_rc_constant_time_inverse
           (if s then (0 : ℝ) else -delta) (if s then eta else delta) := by
   dsimp only
   obtain ⟨eta, heta, hb⟩ := actual_shifted_lower_bounds m hm n hnu hlarge z₀ lambda hlo
-  run_tac (liftM (recordShift "ACTUAL_TIME_BOUND_SUPPLIED") : Lean.Elab.Tactic.TacticM Unit)
   refine ⟨eta, heta, ?_⟩
   intro delta hd hs sig hsig s
   obtain ⟨hkap, hgap, hres⟩ := hb delta hd hs s
@@ -927,7 +911,6 @@ theorem actual_rc_constant_time_inverse
     (sig s) (if s then (0 : ℝ) else -delta) (if s then eta else delta)
     (hsig s) hkap hgap
 
-run_cmd recordShift "ACTUAL_TIME_INVERSE_END"
 
 run_cmd Lean.logInfo "AGY18:COMPACT_SMOOTHING_BEGIN_NOT_PASS"
 
@@ -1019,7 +1002,6 @@ theorem convolution_values_in_common_compact_set
 
 run_cmd Lean.logInfo "AGY18:COMPACT_VALUES_END_NOT_PASS"
 
-run_cmd recordShift "AFTER_COMPACT_SMOOTHING_HELPER"
 
 run_cmd Lean.logInfo "AGY18:TIME_MULTIPLIERS_BEGIN_NOT_PASS"
 
@@ -1208,7 +1190,6 @@ theorem cutoff_jet_maps_and_exact_commutator
 
 run_cmd Lean.logInfo "AGY18:CUTOFF_JET_MAPS_END_NOT_PASS"
 
-run_cmd recordShift "AFTER_CUTOFF_HELPER"
 
 
 open scoped Convolution SchwartzMap
@@ -1395,7 +1376,6 @@ theorem weak_time_mollification_error
 
 run_cmd Lean.logInfo "AGY18:UNIFORM_MOLLIFICATION_ERROR_END_NOT_PASS"
 
-run_cmd recordShift "AFTER_COMPACT_TRANSLATION_HELPER"
 
 
 run_cmd Lean.logInfo "AGY18:FINITE_GRID_BEGIN_NOT_PASS"
@@ -1472,7 +1452,6 @@ theorem weighted_lipschitz_family_totallyBounded
 
 run_cmd Lean.logInfo "AGY18:FINITE_GRID_END_NOT_PASS"
 
-run_cmd recordShift "AFTER_COMPACT_GRID_HELPER"
 
 
 def mollifierL
@@ -1616,7 +1595,6 @@ theorem compact_time_cutoff_from_spatial_graph
 
 run_cmd Lean.logInfo "AGY18:ORIGINAL_WEAK_JET_CUTOFF_COMPACT_END_NOT_PASS"
 
-run_cmd recordShift "AFTER_COMPACT_APPROX_HELPER"
 
 run_cmd Lean.logInfo "AGY18:CLOSED_CYLINDER_JET_BEGIN_NOT_PASS"
 set_option synthInstance.maxHeartbeats 100000
@@ -1697,7 +1675,6 @@ theorem closed_cylinder_jet_from_inverse
 
 run_cmd Lean.logInfo "AGY18:CLOSED_CYLINDER_JET_END_NOT_PASS"
 
-run_cmd recordShift "AFTER_CYLINDER_HELPER"
 
 run_cmd Lean.logInfo "AGY18:HALF_CYLINDER_L2_BEGIN_NOT_PASS"
 
@@ -1813,7 +1790,6 @@ theorem cutoff_half_cylinder_maps
 
 run_cmd Lean.logInfo "AGY18:HALF_CYLINDER_L2_END_NOT_PASS"
 
-run_cmd recordShift "AFTER_HALF_HELPER"
 
 
 run_cmd Lean.logInfo "AGY18:FULL_GENERIC_CYLINDER_BEGIN_NOT_PASS"
@@ -1881,10 +1857,8 @@ theorem closed_cylinder_with_compact_cutoffs_from_inverse
 
 run_cmd Lean.logInfo "AGY18:FULL_GENERIC_CYLINDER_END_NOT_PASS"
 
-run_cmd recordShift "AFTER_FULL_CYLINDER_HELPER"
 
 
-run_cmd recordShift "GENERIC_BOTH_END_SUPPLY_BEGIN"
 
 theorem both_end_slots_from_fixed_supply
     (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
@@ -1953,7 +1927,6 @@ let L := TimeL2 E
   exact ⟨hb.2.1,hb.2.2,closed_cylinder_with_compact_cutoffs_from_inverse E (T s)
     (sig s) (if s then (0:ℝ) else -delta) (if s then eta else delta) (G s) (hGeq s) (hG s) hi⟩
 
-run_cmd recordShift "GENERIC_BOTH_END_SUPPLY_END"
 
 run_cmd Lean.logInfo "AGY18:FULL_FIRST_CONTRACT_BEGIN_NOT_PASS"
 
@@ -1968,12 +1941,10 @@ theorem original_rc_normalized_native_hessian_has_its_maximal_domain_and_kernel 
 run_cmd Lean.logInfo "AGY18:FULL_FIRST_CONTRACT_END_NOT_PASS"
 
 
-run_cmd recordShift "FULL_ORIGINAL_CYLINDER_BEGIN"
 
 theorem original_rc_shifted_cylinder_inverses_supply_both_end_slots :
     original_rc_shifted_cylinder_inverses_supply_both_end_slotsExpected := by
   intro m hm n hnu hlarge z₀ lambda hlo
-  run_tac (liftM (recordShift "FULL_CYLINDER_BINDERS_ENTERED") : Lean.Elab.Tactic.TacticM Unit)
   exact both_end_slots_from_fixed_supply
     (H (sourceRepresentative m) (n:ℝ))
     (fun s => minimalHessian (sourceRepresentative m) hnu z₀
@@ -1986,6 +1957,5 @@ theorem original_rc_shifted_cylinder_inverses_supply_both_end_slots :
     (fun s => (end_adjoint_and_compact m hm n hnu hlarge z₀ lambda s).2)
     (actual_rc_constant_time_inverse m hm n hnu hlarge z₀ lambda hlo)
 
-run_cmd recordShift "FULL_ORIGINAL_CYLINDER_END"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndHessianCylinderParametrix

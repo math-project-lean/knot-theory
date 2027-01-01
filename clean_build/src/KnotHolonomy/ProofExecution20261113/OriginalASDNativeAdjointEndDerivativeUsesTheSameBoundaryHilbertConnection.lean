@@ -23,18 +23,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeAdjointEndDerivat
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1299:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5a9695692d72_B1299_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotComplement
 open scoped Matrix MatrixOrder Matrix.Norms.Elementwise
@@ -130,7 +118,6 @@ private theorem endColorProjection_recovers_actual_model (a : ASDAdjoint.Adjoint
     (originalModelAdjointCoefficientRetraction (ASDAdjoint.AdjointFiber.realEndInclusion SU2Model a)) = _
   rw [original_model_adjoint_coefficient_retraction_full_value]
 
-run_cmd recordBoundary "LITERAL_REAL_MATRIX_CLM_AND_ORDERED_COMPLEX_CONJUGATION_CHECKED"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -219,7 +206,6 @@ theorem the_native_adjoint_reference_derivative_is_the_literal_boundary_hilbert_
         unfold originalActualAdjointEndSection
         rw [dite_eq_right hq]
       simp only [hZero,map_zero]
-  run_tac liftM (recordBoundary "SAME_NATIVE_END_VALUE_AND_ACTUAL_MODEL_MATRIX_READ")
 
   have hWSmooth : ContMDiffAt Completion.ambientEndModel 𝓘(ℝ,RealEnd) ∞ W p :=
     original_actual_adjoint_endSection_smooth E J side T hT p hp
@@ -243,7 +229,6 @@ theorem the_native_adjoint_reference_derivative_is_the_literal_boundary_hilbert_
     change mvfderiv Completion.ambientEndModel (fun q => endMatrix (W q)) p w = endMatrix D at hRight
     rw [show (fun q => SU2HilbertTrace.toMatrix (f q)) = (fun q => endMatrix (W q)) from funext hReadMatrix] at hLeft
     exact hLeft.symm.trans hRight
-  run_tac liftM (recordBoundary "REAL_CLM_MATRIX_PROJECTION_COMMUTES_WITH_THE_ACTUAL_END_DERIVATIVE")
 
   let R : RealEnd := (originalActualEndomorphismCoefficient E side z Dz).restrictScalars ℝ
   let Wc := originalActualEndomorphismCoefficient E side z (T z)
@@ -273,7 +258,6 @@ theorem the_native_adjoint_reference_derivative_is_the_literal_boundary_hilbert_
       W p (originalActualBoundaryEndAction G S.boundary side p hp w b) at he
     simpa only [hAction,hWc,ContinuousLinearMap.coe_restrictScalars'] using he
   have hComm := endMatrix_connection_formula R D Wc boundaryMatrix hFormula
-  run_tac liftM (recordBoundary "SAME_BOUNDARY_MATRIX_AND_ORDERED_NATIVE_COMMUTATOR")
   refine ⟨hValue,?_⟩
   apply hilbert_matrix_injective
   change SU2HilbertTrace.toMatrix (I result) =
@@ -282,7 +266,5 @@ theorem the_native_adjoint_reference_derivative_is_the_literal_boundary_hilbert_
   rw [map_add,SU2HilbertTrace.toMatrix_adjoint,tangentFormToSU2_coe,hColorDiff,
     ← hRMatrix,hComm,← hWc,← hReadMatrix p]
 
-run_cmd recordBoundary "ORIGINAL_END_DERIVATIVE_AND_ORDERED_BOUNDARY_COMMUTATOR_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeAdjointEndDerivativeUsesTheSameBoundaryHilbertConnection

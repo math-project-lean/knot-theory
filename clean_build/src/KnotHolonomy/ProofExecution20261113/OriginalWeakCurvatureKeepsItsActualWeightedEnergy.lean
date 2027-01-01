@@ -39,7 +39,7 @@ def ExpectedActualWeakCurvatureKeepsItsWeightedEnergyLimit : Prop :=
         ∀ ε > (0 : ℝ), actualWeakBallCurvatureEnergy g ρ F < ENNReal.ofReal (ε ^ 2) →
           ∀ᶠ m in atTop, originalBallCurvatureEnergy g ρ (A m) 1 < ENNReal.ofReal (ε ^ 2)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 

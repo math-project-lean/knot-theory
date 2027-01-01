@@ -1,5 +1,4 @@
 import KnotHolonomy.Unknotting.DiagramEquivalence.CompactSupportFlow
-import TauCeti.Analysis.ODE.GlobalSolution
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 /-!

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.SourceActualGeometryBindings
 import KnotHolonomy.ProofExecution20261021.SourceCanonicalHolonomyReadback
-import KnotHolonomy.FullContracts20261013.FloerConstruction
 
 noncomputable section
 set_option autoImplicit false

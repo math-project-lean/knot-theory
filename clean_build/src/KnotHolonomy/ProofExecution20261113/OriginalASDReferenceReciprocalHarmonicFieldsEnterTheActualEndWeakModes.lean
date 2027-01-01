@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndTestsHaveTheirActualJointAngularTimeGraphs
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeFubiniBindsTheActualWeakModeGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndLaplacianHasItsActualReciprocalWeightedSplit
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualOpenEndsSupplyTheSameGlobalTimeAndProductCylinder
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedIncomingCartanUsesEverySamePhysicalNormalJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalColorAndAngularJetsGiveTheSameSpectralGreenPairing
@@ -21,21 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceReciprocalHarm
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1368:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1368_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_3c3ed1f3fb01_B1368_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 
@@ -457,7 +440,6 @@ theorem the_same_original_reference_harmonic_field_satisfies_every_reciprocal_en
     dsimp only at h
     rw [hPoint x t] at h
     exact ⟨h.2.2.1.trans h.1, h.2.2.2.2.2.2.2⟩
-  run_tac liftM (recordBoundary "SAME_MEASURED_COMPACT_CORE")
   obtain ⟨_, hSmoothWeight, hPosWeight, _⟩ :=
     OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift.the_original_regular_weight_has_the_same_positive_full_axis_lift_and_signed_end_jets
       S hGeom (fun e : Bool => e = false) hReg
@@ -502,7 +484,6 @@ theorem the_same_original_reference_harmonic_field_satisfies_every_reciprocal_en
   have hSwap := Measure.measurePreserving_swap (μ := timeVol) (ν := μb)
   have hTimeHarm : ∀ᵐ t : ↥I ∂timeVol, ∀ᵐ x : B ∂μb, Δ v (q x t) 0 = 0 :=
     Measure.ae_ae_of_ae_prod (hSwap.quasiMeasurePreserving.tendsto_ae hPullAE)
-  run_tac liftM (recordBoundary "SAME_RECIPROCAL_GERM")
   let fzero : Fin 3 → B × ℝ → C := fun _ _ => 0
   obtain ⟨zTime, z, hZ0, hZ1, hZ, _, hIBP, _⟩ :=
     OriginalASDPhysicalColorPairsGiveTimeTestsInTheSameSpectralHilbertSpace.the_same_physical_color_pair_time_tests_are_in_the_actual_spectral_Hilbert_space
@@ -651,6 +632,5 @@ theorem the_same_original_reference_harmonic_field_satisfies_every_reciprocal_en
         obtain ⟨h0,h1,h2⟩ := locally_zero_test hSupp t hti
         simp [h0, h1, h2]
 
-run_cmd recordBoundary "ACTUAL_RECIPROCAL_WEAK_MODE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceReciprocalHarmonicFieldsEnterTheActualEndWeakModes

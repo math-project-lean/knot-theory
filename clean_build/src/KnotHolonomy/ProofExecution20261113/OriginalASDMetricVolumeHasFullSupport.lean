@@ -13,18 +13,6 @@ set_option maxHeartbeats 8000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDMetricVolumeHasFullSupport
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1069:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7e13fe935026_B1069_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 
@@ -96,6 +84,5 @@ theorem the_same_original_metric_volume_is_positive_on_every_nonempty_open_set :
     (mul_ne_zero (ENNReal.ofReal_pos.mpr hLower).ne' hLebesgue.ne')
   exact ((hPositive.trans_le hIntegral).trans_le (measure_mono hSub)).ne'
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDMetricVolumeHasFullSupport

@@ -143,7 +143,7 @@ def ExpectedActualGoodBallCoulombReturnsItsSamePhysicalHolderFields : Prop :=
         ∀ i, Tendsto (fun n => W (s n) i) atTop (nhds (A i))
 
 
-set_option Elab.async false
+set_option Elab.async true
 
 private theorem indicator_eq_of_zero_outside {O : Set E4} {f : E4 → ℝ}
     (h : ∀ x ∉ O, f x = 0) : O.indicator f = f := by

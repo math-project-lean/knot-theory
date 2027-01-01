@@ -80,7 +80,7 @@ open OriginalUnitBallSecondWeakJetsHaveTheirActualContinuousRepresentative (Clos
 open OriginalSmoothDilationGaugesHaveTheirActualStrongFirstJets
   (the_actual_continuous_closed_reads_have_their_bounded_carriers)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 private instance : IsFiniteMeasure μ :=

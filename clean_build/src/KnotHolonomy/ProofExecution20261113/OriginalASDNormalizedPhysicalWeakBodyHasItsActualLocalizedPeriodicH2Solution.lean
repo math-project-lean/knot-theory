@@ -1,9 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedScalarChartSuppliesItsActualFivePeriodicMultipliers
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompactPhysicalWeakJetsEnterTheSamePeriodicHaarProblem
-import KnotHolonomy.ProofExecution20261113.OriginalASDSameLocalizedWeakSourceEntersThePeriodicStrongGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalCellTestsMatchTheActualPeriodicWeakTests
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalVolumeAdjointTransfersToTheSameFlatChart
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyPeriodicInversePreservesActualRealCoefficientJets
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -15,18 +11,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedPhysicalWeakBodyHasItsActualLocalizedPeriodicH2Solution
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1179:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5c859d1e554c_B1179_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev Color (r : ℕ) := EuclideanSpace ℝ (Fin r)
@@ -47,7 +31,6 @@ private theorem cut_jets_from_cell_germ {f g : E4 → ℝ} {x : E4}
   have hDeriv : fderiv ℝ (part j f) x = fderiv ℝ (part j g) x := (hPart j).fderiv_eq
   exact congrArg (fun L : E4 →L[ℝ] ℝ => L (EuclideanSpace.single i 1)) hDeriv
 
-run_cmd recordBoundary "CLOSED_CELL_CUTOFF_TWO_JET_GERM"
 
 set_option linter.unusedTactic false in
 theorem same_actual_normalized_physical_weak_input_has_periodic_H2_value_and_forcing :
@@ -188,7 +171,6 @@ theorem same_actual_normalized_physical_weak_input_has_periodic_H2_value_and_for
   obtain ⟨J, D, T, _, _, _, hJ, hD, hT, _, hJT, _, _⟩ :=
     OriginalASDScalarBodyPeriodicInversePreservesActualRealCoefficientJets.periodic_scalar_H2_inverse_and_jets_act_on_the_same_real_coefficient_L2 r
   have hsmall' : 16 * ε < 1 := by linarith
-  run_tac liftM (recordBoundary "SAME_NORMALIZED_CHART_AND_REAL_FOURIER_JETS")
   refine ⟨V, hV, hxV, hVcomp, hVU, hError, ?_⟩
   intro K hK hKV
   have hKbox := hKV.trans (subset_closure.trans (hVU.trans hUbox))
@@ -202,7 +184,6 @@ theorem same_actual_normalized_physical_weak_input_has_periodic_H2_value_and_for
   obtain ⟨ret, hRetRead, hRetTests⟩ :=
     OriginalASDCompactPhysicalWeakJetsEnterTheSamePeriodicHaarProblem.compact_physical_Pstar_and_first_weak_jets_transfer_to_same_periodic_Haar
       r K hK hKbox
-  run_tac liftM (recordBoundary "SAME_MULTIPLIERS_PERIODIC_SOLVER_AND_PHYSICAL_RETURN")
   refine ⟨θ, hθ, hθc, hθV, hθ01, hθK, a, b, c, ha, hb, hc, hper, haε, hbc,
     hcell, hPphys, Au, Bu, Bs, Cu, Cs, hAu, hAuRead, hBuRead, hBsRead, hCuRead, hCsRead,
     J, D, T, hJ, hD, hT, ?_⟩
@@ -243,7 +224,6 @@ theorem same_actual_normalized_physical_weak_input_has_periodic_H2_value_and_for
     ContinuousLinearMap.pi fun i => ret.comp (ContinuousLinearMap.proj i)
   let Solve : (HK × (HK × (Fin 4 → HK))) →L[ℝ] H :=
     SolvePer.comp (ret.prodMap (ret.prodMap retJet))
-  run_tac liftM (recordBoundary "SAME_COMPACT_CUTOFF_COMMITATOR_VALUES")
   refine ⟨ret, Mchi, K0, K1, Solve, hRetRead, ?_, ?_, ?_, lambda, hLambda, ?_⟩
   · intro f
     filter_upwards [hMchi f] with z hz
@@ -268,6 +248,5 @@ theorem same_actual_normalized_physical_weak_input_has_periodic_H2_value_and_for
       (fun v hv hp hs => hHaarEq v ⟨hv, hp, hs⟩)
       (fun i v hv hp hs => hHaarFirst i v ⟨hv, hp, hs⟩)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedPhysicalWeakBodyHasItsActualLocalizedPeriodicH2Solution

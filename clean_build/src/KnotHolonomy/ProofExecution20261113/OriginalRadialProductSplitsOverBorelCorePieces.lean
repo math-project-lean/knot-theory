@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalRadialCurlPairsWithTheProperSourceMeasure
-import KnotHolonomy.ProofExecution20261113.OriginalProperSourceCurrentReferenceStokes
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import Mathlib.Analysis.Calculus.ContDiff.Deriv

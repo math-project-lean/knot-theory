@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDChosenBoundariesGiveTheClosedNativeWeightedScalarInverse
 import KnotHolonomy.ProofExecution20261113.OriginalASDClosedConnectionPerturbationHasItsSameLocalHigherWeakJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsRestrictUniquelyToTheSameSmallerChart
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanColumnDifferenceHasItsActualWeightedWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCartanShellHasItsActualSmoothWeightedCoverJets
 
@@ -21,18 +20,6 @@ universe u
 
 open _root_.Topology
 open scoped InnerProductSpace
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1455:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d9d7b474590b_B1455_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := Model 4
 
@@ -140,7 +127,6 @@ private theorem lp_eq_of_ae_inclusion {I F : Type*} [MeasurableSpace I] [NormedA
   apply (congrArg (fun m : Measure E4 => (fun x => f x) =ᵐ[m] (fun x => g x)) hMap.map_eq).mp
   exact hI.ae_map_iff.mpr hEq
 
-run_cmd recordBoundary "MEASURE_PRESERVING_CONULL_INCLUSION_AND_ACTUAL_PHYSICAL_PUSH"
 
 section Pairing
 
@@ -226,7 +212,6 @@ private theorem same_weak_right_hand_side {B : Set E4} {m : ℕ} (c : ℝ)
 
 end Pairing
 
-run_cmd recordBoundary "EXACT_L2_PAIRINGS_KEEP_THE_FOUR_ORIGINAL_WEAK_RIGHT_HAND_SIDE_TERMS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -444,14 +429,12 @@ theorem the_same_reference_right_hand_side_uses_the_original_cartan_and_closed_p
   have hSmallU : Metric.closedBall x₀ r₂ ⊆ U :=
     (Metric.closedBall_subset_closedBall (hr₂₁.le.trans hr₁R.le)).trans hClosedU
   obtain ⟨hInc,hMap,hPQ⟩ := same_chart_off_axis_measure S hν hGeom s q₀ x₀ r₂ hSmallU
-  run_tac liftM (recordBoundary "SAME_OFF_AXIS_FLAT_AND_PHYSICAL_MEASURES_ON_THE_INNER_BALL")
   obtain ⟨RX,RY,hRXWeak,hRXCore,hRY,hPerturb⟩ :=
     OriginalASDClosedConnectionPerturbationHasItsSameLocalHigherWeakJets.the_actual_closed_weighted_connection_difference_has_the_same_local_higher_jets
       S hν hGeom hOrder hWeight hWeightPos s w hw hwPos hwRead
       q₀ x₀ R r₁ r₂ hr₂ hr₂₁ hr₁R hClosed hChart A1 hA1 aH aRef hPhysA Aactual hAactual DA model
       X Y hX hY encX encY L₀ Nref readY hEncX hEncY hPhysY hLCore hNCore
   refine ⟨RX,RY,hRXWeak,hRXCore,hRY,?_⟩
-  run_tac liftM (recordBoundary "SAME_RX_RY_AND_CLOSED_CONNECTION_PERTURBATION")
   obtain ⟨_,_,_,hReference⟩ :=
     OriginalASDReferenceCartanShellHasItsActualSmoothWeightedCoverJets.the_same_reference_cartan_column_has_its_literal_shell_and_all_local_weak_jets
       S hGeom hEndWeight hFrames region readTime hOpen hDisj hRegion hTime ζ hζ hζPar
@@ -491,7 +474,6 @@ theorem the_same_reference_right_hand_side_uses_the_original_cartan_and_closed_p
     rfl
   refine ⟨Dcart,Dpert,cartRef,cartDiff,hDcart,hDpert,hRefWeak,hCartWeak,
     hRefZero,hDiffZero,hCartBound,?_⟩
-  run_tac liftM (recordBoundary "SAME_CARTAN_REFERENCE_AND_DIFFERENCE_ZERO_SLOTS")
   intro y target hTargetWeak hTargetZero dsol x c u hUWeak hU0
   obtain ⟨pert,hPertWeak,hPertZero,hPertBound⟩ := hPert x u hUWeak hU0
   let out : List (Fin 4) → Lp F 2 innerFlat :=
@@ -521,8 +503,6 @@ theorem the_same_reference_right_hand_side_uses_the_original_cartan_and_closed_p
   exact ⟨pert,out,hPertWeak,hPertZero,hPertBound,hOutWeak,fun _ => rfl,hOut,
     hOut.trans (congrArg RY hCollapse)⟩
 
-run_cmd recordBoundary "SAME_INVERSE_RIGHT_HAND_SIDE_AND_EVERY_ORDERED_WEAK_SLOT"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameInverseRightHandSideHasItsActualHigherWeakJets

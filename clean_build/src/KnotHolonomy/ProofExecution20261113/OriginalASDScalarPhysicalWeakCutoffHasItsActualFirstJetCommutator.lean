@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPeriodicFormalAdjointHasItsActualPrincipalPart
-import KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -33,17 +32,6 @@ private abbrev physicalRead (z : Torus) : Physical :=
     (UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 4 => -(1/2 : ℝ)) z).val)
 private def closedCell : Set Physical := {x | ∀ i : Fin 4, x i ∈ Icc (-Real.pi) Real.pi}
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1163:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_259bbd96883e_B1163_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def exactParametrixLemma (suffix : Lean.Name) (levels : List Lean.Level := []) :
     Lean.Elab.Tactic.TacticM Unit := do
@@ -200,7 +188,6 @@ private theorem coefficientMultiplier_value {r : ℕ} (a : Physical → (EndColo
   variableLp_value (a ∘ physicalRead) (ha.aestronglyMeasurable.comp_measurable physicalRead_measurable)
     (coefficient_bound a ha).choose (coefficient_bound a ha).choose_spec.2 u
 
-run_cmd recordBoundary "ACTUAL_HAAR_POINTWISE_L2_MULTIPLIERS_CHECKED"
 
 private abbrev Principal := Fin 4 → Fin 4 → Physical → ℝ
 private abbrev FirstField (r : ℕ) := Fin 4 → Physical → EndColor r
@@ -295,7 +282,6 @@ private theorem cutoffFirst_support (m : Principal) (χ : Physical → ℝ) (j :
     rfl
   exact hx (by simp only [cutoffFirst,hd,mul_zero,Finset.sum_const_zero])
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_COEFFICIENTS_AND_TEST_SUPPORT_CHECKED"
 
 private theorem partialD_mul {f g : Physical → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
     (j : Fin 4) (x : Physical) :
@@ -419,7 +405,6 @@ private theorem cutoff_commutator_test {r : ℕ} {a : Principal} (b : FirstField
   simp only [hAdj,cutoffZeroTest,map_smul,smul_add,add_smul,Finset.sum_sub_distrib,Finset.sum_smul]
   abel
 
-run_cmd recordBoundary "SIGNED_WEAK_COMMUTATOR_AND_PRINCIPAL_CANCELLATION_CHECKED"
 
 private theorem physical_test_memLp {r : ℕ} (v : Physical → Color r) (hv : Continuous v) :
     MemLp (fun z => v (physicalRead z)) 2 haar := by
@@ -523,7 +508,6 @@ private theorem weakPair_zero_read {r : ℕ} (u u' : PhysicalLp r) (m : Principa
     ContinuousLinearMap.id_apply,inner_add_left,inner_add_right,sum_inner,inner_sum,
     real_inner_smul_left,real_inner_smul_right,ContinuousLinearMap.adjoint_inner_right]
 
-run_cmd recordBoundary "ACTUAL_WEAK_L2_PAIRINGS_AND_ADJOINT_CUTOFF_READS_CHECKED"
 
 theorem the_same_local_scalar_weak_graph_cutoff_has_its_exact_physical_value_and_source :
 ∀ r : ℕ,
@@ -646,7 +630,5 @@ theorem the_same_local_scalar_weak_graph_cutoff_has_its_exact_physical_value_and
   change weakPair u p = _
   linarith
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_WEAK_SOURCE_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalWeakCutoffHasItsActualFirstJetCommutator

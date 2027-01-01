@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalCompactFormDefinition
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalExceptionalEmbeddings
 
 /-! # Actual global local-piece and exceptional pullback squares -/
 noncomputable section

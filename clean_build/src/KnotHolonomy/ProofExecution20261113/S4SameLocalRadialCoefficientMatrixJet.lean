@@ -16,17 +16,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4SameLocalRadialCoefficientMatrixJet
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B717:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3de36a0a9aed_B717_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -132,7 +121,6 @@ private theorem derivatives_of_same_ray {V W : Type*}
   obtain ⟨d, dd⟩ := derivatives_of_read_ray hO hy C f hf i
   exact ⟨h.deriv_eq.trans d, h.deriv.deriv_eq.trans dd⟩
 
-run_cmd recordBoundary "MATRIX_READ_AND_EXACT_FIRST_AND_SECOND_RADIAL_DERIVATIVES"
 
 private abbrev quadratic {X V : Type*} [Ring V] [Module ℝ V]
     (g : Fin 4 → Fin 4 → X → ℝ) (A : Fin 4 → X → V) (x : X) : V :=
@@ -271,7 +259,6 @@ private theorem same_radial_matrix_jet (b : Basis Index ℂ Fiber8)
     exact congrArg (fun m : Mat => a (x, y) • m)
       ((intervalIntegral.integral_congr (fun s hs => hfOn (s • x) (hRay s hs))).trans
         (R.intervalIntegral_comp_comm hInt))
-  run_tac do liftM (recordBoundary "SAME_CUT_RAY_INTEGRAL_AND_READOUT")
   have hda (i : Fin 4) : deriv (fun t : ℝ => ag (ray i t)) 0 = 0 :=
     (derivatives_of_same_ray hO hCenter (ContinuousLinearMap.id ℝ ℝ) a ha ag (hGermR a) i).1.trans (hda0 i)
   have hla : rayLap ag = 2 :=
@@ -294,7 +281,6 @@ private theorem same_radial_matrix_jet (b : Basis Index ℂ Fiber8)
       (fun i => hcutM (A i) (hA i)) (hcutM L hL) (hcutM V hV)
       ((hOnR a 0 hSmall0).trans ha0) ((hOnR q 0 hSmall0).trans hq0) hda hla
       (fun i j => (hOnR (g i j) 0 hSmall0).trans (hg0 i j)) hA0g hL0g
-  run_tac do liftM (recordBoundary "PUBLISHED_FILTERED_DIAGONAL_JET_ON_SAME_GERMS")
   have hU0 := hUOn 0 hSmall0
   have hV0 : Vg 0 = R (V (0, y)) := hOnM V 0 hSmall0
   have hLapU := same_rayLap hO hCenter R W₁ hW Ug (hsSmall.mono fun x hx => hUOn x hx)
@@ -396,8 +382,6 @@ theorem the_local_actual_radial_second_coefficient_has_the_same_matrix_jet :
       ha0 hq0 hda0 hlap_a hg0 hA0 hL0 hW₂
   exact ⟨hW₀, hJet⟩
 
-run_cmd recordBoundary "ACTUAL_LOCAL_RADIAL_COEFFICIENT_MATRIX_JETS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameLocalRadialCoefficientMatrixJet

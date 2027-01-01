@@ -59,7 +59,7 @@ open scoped BoundedContinuousFunction
 open OriginalCoulombGraphKeepsItsActualPhysicalColorJets
   (colorRead the_same_actual_color_reads_preserve_the_original_adjoint_values)
 
-set_option Elab.async false
+set_option Elab.async true
 
 /-- Reconstruct a bounded continuous coordinate family on its original compact set. -/
 private def nativeColorRep {K : Set E4} {m : ℕ} (b : OrthonormalBasis (Fin m) ℝ V)

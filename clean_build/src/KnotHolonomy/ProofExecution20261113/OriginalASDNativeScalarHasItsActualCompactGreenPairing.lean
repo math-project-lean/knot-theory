@@ -8,7 +8,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -22,7 +22,6 @@ universe u
 open KnotHolonomy.Dots.Development.GaugeGeometry CovariantSobolev InnerProductSpace
 open OriginalASDNativeAdjointConnectionPreservesItsActualInnerProduct OriginalASDCompactChartDivergenceHasItsActualMetricVolumeCancellation
 
-#eval IO.eprintln "B1040:BEGIN:NOT_PASS"
 
 private abbrev Model4 := Model 4
 private abbrev Mat4 := Matrix (Fin 4) (Fin 4) ℝ
@@ -124,7 +123,6 @@ private theorem inverse_metric_direction {U : Set Model4} (hU : IsOpen U)
     rw [← mul_assoc (A z)⁻¹ (A z) Γ, left z hz, one_mul]
   rw [h1, h2, neg_add, neg_mul, sub_eq_add_neg]
 
-#eval IO.eprintln "B1040:INVERSE_GRAM_DIFFERENTIATION:NOT_PASS"
 
 
 
@@ -156,7 +154,6 @@ private theorem divergence_of_dual {Ginv : Model4 → Mat4} {α : Fin 4 → Mode
       simp only [hInv, V, Fin.sum_univ_succ]
       ring
 
-#eval IO.eprintln "B1040:DUAL_DIVERGENCE_INDEX_CANCELLATION:NOT_PASS"
 
 private theorem metric_gram_contraction
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
@@ -204,7 +201,6 @@ private theorem metric_gram_contraction
       rw [← hRR]
       exact bilinear_diagonal_frame_change B e R
 
-#eval IO.eprintln "B1040:INVERSE_GRAM_BILINEAR_TRACE:NOT_PASS"
 
 
 
@@ -287,7 +283,6 @@ private theorem chart_lift_coordinate_value (a : M) (X : VectorField (n := 4) (M
 
 end Charts
 
-#eval IO.eprintln "B1040:ACTUAL_FIXED_CHART_INVERSE_GRAM:NOT_PASS"
 
 
 section FixedNativeChart
@@ -500,7 +495,6 @@ private theorem chartCoordinate_leviCivita :
 
 end FixedNativeChart
 
-#eval IO.eprintln "B1040:FIXED_NATIVE_CHART_KOSZUL:NOT_PASS"
 
 
 section GermLocality
@@ -566,7 +560,6 @@ private theorem leviCivita_germ {g : SmoothMetric (n := 4) M} {q : M}
 
 end GermLocality
 
-#eval IO.eprintln "B1040:SAME_CHART_GERM_LOCALITY:NOT_PASS"
 
 
 
@@ -683,7 +676,6 @@ private theorem chart_metric_trace_readout
 
 end OriginalFrameReadouts
 
-#eval IO.eprintln "B1040:SAME_ACTUAL_CFC_PAIRING:NOT_PASS"
 
 
 
@@ -724,7 +716,6 @@ private theorem actual_weight_one_first_jet_coordinate
   rw [one_mul, hv]
   rfl
 
-#eval IO.eprintln "B1040:SAME_WEIGHT_ONE_ADJOINT_JET_COORDINATE:NOT_PASS"
 
 
 
@@ -784,7 +775,6 @@ private theorem actual_metric_volume_locally_finite
       ((Measure.restrict_le_self (μ := (volume : Measure Model4)) (s := c.target) C).trans_lt
         hCcompact.measure_lt_top))
 
-#eval IO.eprintln "B1040:SAME_VOLUME_LOCALLY_FINITE:NOT_PASS"
 
 
 private theorem chart_compact_green :
@@ -1213,7 +1203,6 @@ private theorem chart_compact_green :
   exact (sub_eq_zero.mp hZero').symm
 
 
-#eval IO.eprintln "B1040:CHART_COMPACT_GREEN:NOT_PASS"
 
 theorem same_original_native_scalar_laplacian_and_gradient_have_their_compact_green_pairing :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -1400,6 +1389,5 @@ theorem same_original_native_scalar_laplacian_and_gradient_have_their_compact_gr
   exact Finset.sum_congr rfl fun i _ => (hResult i).2.2
 
 
-#eval IO.eprintln "B1040:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarHasItsActualCompactGreenPairing

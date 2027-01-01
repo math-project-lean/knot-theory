@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261021.SourceAdjointH1Transport
 import KnotHolonomy.ProofExecution20261021.SourcePhysicalDifferentialTransport
 import KnotHolonomy.Handoff20261011.BirthOriginalPhysicalClosedness
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveClassIndependence
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrincipalReconstruction
 import Mathlib.Tactic
 
 /-! Actual original closed-one-form pullback at the unchanged fixed F/W.
@@ -38,11 +36,6 @@ local instance originalDeRhamAdjointModule : Module ℝ su2 :=
   (inferInstance : NormedSpace ℝ su2).toModule
 attribute [local instance] coreFiber_topologicalAddGroup coreFiber_continuousSMul
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalClosedPullback.LAST.txt" "ORIGINAL_CLOSED_PULLBACK_START_NOT_PASS")
-  Lean.logInfo "ORIGINAL_CLOSED_PULLBACK_START_NOT_PASS"
-
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
 private def sourceValue (m : ℕ) (hm : 2 ≤ m)
@@ -75,10 +68,6 @@ private theorem sourceValue_function :
   intro m hm A BS
   rfl
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalClosedPullback.LAST.txt" "ORIGINAL_CLOSED_PULLBACK_SOURCE_VALUE_COMMAND_NOT_PASS")
-  Lean.logInfo "ORIGINAL_CLOSED_PULLBACK_SOURCE_VALUE_COMMAND_NOT_PASS"
-
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
 private def targetValue (m : ℕ) (hm : 2 ≤ m)
@@ -108,10 +97,6 @@ private theorem targetValue_function :
   intro m hm A BT
   rfl
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalClosedPullback.LAST.txt" "ORIGINAL_CLOSED_PULLBACK_TARGET_VALUE_COMMAND_NOT_PASS")
-  Lean.logInfo "ORIGINAL_CLOSED_PULLBACK_TARGET_VALUE_COMMAND_NOT_PASS"
-
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
 theorem actual_hPB_condition_readback :
@@ -128,10 +113,6 @@ theorem actual_hPB_condition_readback :
           (BT.val (fixedMap m hm x) (mfderiv (𝓡 3) (𝓡 3) (fixedMap m hm) x v))) := by
   intro m hm A BT BS
   rfl
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalClosedPullback.LAST.txt" "ORIGINAL_CLOSED_PULLBACK_HPB_CONDITION_COMMAND_NOT_PASS")
-  Lean.logInfo "ORIGINAL_CLOSED_PULLBACK_HPB_CONDITION_COMMAND_NOT_PASS"
 
 /-- Return the actual Hom(TM,su2) section from the faithful Hilbert realization. -/
 private def originalOfHilbertOne {K : Representative}
@@ -162,10 +143,6 @@ private theorem originalPhysicalExtended_originalOfHilbertOne {K : Representativ
   rw [(originalPhysicalExtended_apply K (originalOfHilbertOne a) p v).2]
   rfl
 
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalClosedPullback.LAST.txt" "ORIGINAL_CLOSED_PULLBACK_HILBERT_ROUNDTRIP_COMMAND_NOT_PASS")
-  Lean.logInfo "ORIGINAL_CLOSED_PULLBACK_HILBERT_ROUNDTRIP_COMMAND_NOT_PASS"
 
 /-- The literal fixed-W original smooth covector pullback. -/
 private def pullOriginalOne {K L : Representative}
@@ -265,10 +242,6 @@ private theorem pullOriginalClosed_full_readback :
   exact pullOriginalClosed_apply F A B x v
 
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalClosedPullback.LAST.txt" "ORIGINAL_CLOSED_PULLBACK_GENERIC_SUPPLIER_COMMAND_NOT_PASS")
-  Lean.logInfo "ORIGINAL_CLOSED_PULLBACK_GENERIC_SUPPLIER_COMMAND_NOT_PASS"
-
 theorem actual_original_pullback_closed_exists :
   ∀ (m : ℕ) (hm : 2 ≤ m)
     (A : ChernSimonsFunctional.SmoothForm (targetRep m))
@@ -285,10 +258,6 @@ theorem actual_original_pullback_closed_exists :
   intro x v
   exact pullOriginalClosed_apply (fixedMap m hm) A BT x v
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalClosedPullback.LAST.txt" "ORIGINAL_CLOSED_PULLBACK_ACTUAL_EXISTS_COMMAND_NOT_PASS")
-  Lean.logInfo "ORIGINAL_CLOSED_PULLBACK_ACTUAL_EXISTS_COMMAND_NOT_PASS"
-
 end KnotHolonomy.ProofExecution20261021.SourceOriginalClosedPullback
 
 attribute [local instance] BoundaryTransport.boundaryMatrixAddCommGroup
@@ -298,6 +267,3 @@ attribute [local instance]
   KnotHolonomy.ProofExecution20261021.SourceOriginalClosedPullback.originalDeRhamAdjointModule
 attribute [local instance] coreFiber_topologicalAddGroup coreFiber_continuousSMul
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalClosedPullback.LAST.txt" "ORIGINAL_CLOSED_PULLBACK_SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "ORIGINAL_CLOSED_PULLBACK_SOURCE_EOF_NOT_PASS"

@@ -10,7 +10,7 @@ open MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal NNReal BigOperators
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
@@ -18,23 +18,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSmoothSobolevNoncompact
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B364:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_49a555b41e0f_B364_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B364" then
-    IO.FS.withFile "B364_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev μ : Measure E4 := volume
@@ -119,7 +102,6 @@ private theorem cut_fderiv_bound :
   rw [cut_fderiv, norm_smul, Real.norm_of_nonneg (scale_positive n).le, mul_comm M]
   exact mul_le_mul_of_nonneg_left (hM (scale n • x)) (scale_positive n).le
 
-run_cmd recordBoundary "ACTUAL_DILATED_CUTOFFS_AND_DECAYING_OPERATOR_DERIVATIVE_END"
 
 private theorem basis_reconstruct (v : E4) : ∑ i : Fin 4, v i • basis i = v := by
   simpa only [EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply, basis] using
@@ -159,7 +141,6 @@ private theorem cutProduct_fderiv_pointwise {g : E4 → ℝ} (hg : ContDiff ℝ 
         (by rw [mul_comm (M * scale n)]; exact mul_le_mul_of_nonneg_left (hM n x) (abs_nonneg _))
     _ ≤ _ := add_le_add (norm_fderiv_le_coordinates (fderiv ℝ g x)) le_rfl
 
-run_cmd recordBoundary "ORIGINAL_COORDINATE_OPERATOR_NORM_AND_POINTWISE_PRODUCT_BOUND_END"
 
 
 private abbrev gradSum (p : NNReal) (g : E4 → ℝ) : ℝ≥0∞ :=
@@ -195,7 +176,6 @@ private theorem cutProduct_fderiv_eLpNorm (p : NNReal) (hp : 1 ≤ p)
       eLpNorm_add_le hpE
     _ ≤ _ := add_le_add hSides hError.le
 
-run_cmd recordBoundary "ACTUAL_FINITE_GRADIENT_SEMINORM_AND_DECAYING_ERROR_END"
 
 private theorem cutoff_sobolev_limit (p pstar : NNReal) (hp : 1 ≤ p)
     (hRelation : ((pstar : ℝ)⁻¹ = (p : ℝ)⁻¹ - (4 : ℝ)⁻¹))
@@ -246,7 +226,6 @@ private theorem cutoff_sobolev_limit (p pstar : NNReal) (hp : 1 ≤ p)
   have hB : B < ⊤ := ENNReal.sum_lt_top.mpr fun i _ => (hGrad i).eLpNorm_lt_top
   exact ⟨memLp_iff.mpr (hFinal.trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top hB)), hFinal⟩
 
-run_cmd recordBoundary "ACTUAL_HAAR_GNS_AND_LIMINF_ON_SMOOTH_NONCOMPACT_INPUT_END"
 
 theorem original_four_coordinate_smooth_homogeneous_sobolev :
     let μ : Measure E4 := volume;
@@ -262,6 +241,5 @@ theorem original_four_coordinate_smooth_homogeneous_sobolev :
   intro μ D p pstar hp _hpLt _hpstar hRelation g hg hgLp hGrad
   exact cutoff_sobolev_limit p pstar hp hRelation hg hgLp hGrad
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSmoothSobolevNoncompact

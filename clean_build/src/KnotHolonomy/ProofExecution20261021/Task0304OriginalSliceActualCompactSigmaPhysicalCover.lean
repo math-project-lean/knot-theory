@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceGloballyCapturedUnionBothSeams
-import KnotHolonomy.Geometry.SurfaceRegularSublevelAtlas
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Maps.Basic
 

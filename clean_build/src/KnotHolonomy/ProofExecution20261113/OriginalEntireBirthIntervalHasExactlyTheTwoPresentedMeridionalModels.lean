@@ -1,7 +1,4 @@
 import KnotHolonomy.Handoff20261011.BirthMeridionalFullInterval
-import KnotHolonomy.Family.SU2CharacterChamber
-import KnotHolonomy.Family.SU2SmoothCharacterFamily
-import KnotHolonomy.Analysis.SU2BoundaryPlane
 
 noncomputable section
 set_option autoImplicit false

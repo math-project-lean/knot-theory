@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalPlanarDiskBoundaryIntegral
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B775:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "FIXED_MATHLIB_IMPORTS"
 
 private theorem hasDerivAt_pair
     {f g : ℝ → ℝ} {x f' g' : ℝ} (hf : HasDerivAt f f' x) (hg : HasDerivAt g g' x) :
@@ -185,7 +179,6 @@ theorem original_planar_disk_curl_is_its_positive_boundary_integral :
   · intro s hs t
     rw [(hDr s hs t).deriv, (hDt s hs t).deriv]
     exact hPointwise s t
-  run_tac do liftM (recordBoundary "ACTUAL_POLAR_PARTIALS_AND_CURL")
   let rect := Icc (0 : ℝ) R ×ˢ Icc (-Real.pi) Real.pi
   let P : Point → G := fun z => z.1 • curl (polar z.1 z.2)
   let small := Ioc (0 : ℝ) R ×ˢ Ioo (-Real.pi) Real.pi
@@ -217,7 +210,6 @@ theorem original_planar_disk_curl_is_its_positive_boundary_integral :
       setIntegral_indicator (continuous_polarCoord_symm.measurable hDiskClosed.measurableSet),
       hSmall]
     exact setIntegral_congr_set (Measure.set_prod_ae_eq Ioc_ae_eq_Icc Ioo_ae_eq_Icc)
-  run_tac do liftM (recordBoundary "DISK_INDICATOR_AND_POLAR_RECTANGLE")
   have hMap : MapsTo (fun z : Point => polar z.1 z.2) rect O :=
     fun z hz => hDiskO (hPolarDisk z.1 hz.1 z.2)
   have hPolarCont : Continuous (fun z : Point => polar z.1 z.2) := continuous_polarCoord_symm
@@ -252,6 +244,5 @@ theorem original_planar_disk_curl_is_its_positive_boundary_integral :
         (fun s hs t _ => hDr s hs t) (fun s hs t _ => hDt s hs t)
         hcDr hcDt' hCenter hSeam
 
-run_cmd recordBoundary "COMPACT_FUBINI_FTC_AND_POSITIVE_BOUNDARY"
 
 end KnotHolonomy.ProofExecution20261113.OriginalPlanarDiskBoundaryIntegral

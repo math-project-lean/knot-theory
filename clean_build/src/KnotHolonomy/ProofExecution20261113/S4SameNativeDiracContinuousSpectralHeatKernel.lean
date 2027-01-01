@@ -27,20 +27,6 @@ attribute [local instance]
 namespace KnotHolonomy.ProofExecution20261113.S4SameNativeDiracContinuousSpectralHeatKernel
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B606:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2cf1f8eb263f_B606_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B606" then
-    IO.FS.withFile "B606_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 set_option linter.unusedTactic false in
 theorem same_native_dirac_heat_has_continuous_pointwise_range_kernel :
@@ -250,8 +236,6 @@ let MaxM : Set (SM × SP) := {x | ∃ (s : RM) (t : RP), x = (qm s,qp t) ∧ Wea
       hNormP hNormM hInnerP hInnerM hComplete ι b ev hGraph
   obtain ⟨σP, σM, C₀, m, hC₀, hσP, hσM, hSmooth, hContinuous, hAE, hSize, hBasisFixed⟩ :=
     hBasis
-  run_tac do
-    liftM (recordBoundary "ACTUAL_B604_SINGLE_NATIVE_BASIS_READOUT_READY")
   let F := EuclideanSpace ℂ (Fin (n+n))
   let e : ι → S4 → F := fun j y =>
     Xi (WithLp.toLp 2 (IP y (σP j y), IM y (σM j y)))
@@ -271,8 +255,6 @@ let MaxM : Set (SM × SP) := {x | ∃ (s : RM) (t : RP), x = (qm s,qp t) ∧ Wea
     change HT t.toNNReal f = _
     exact hSum.tsum_eq.symm.trans (tsum_congr fun j => congrArg (fun c : ℂ => c • b j) (hCoordinate j))
   have hUnit (j : ι) : ‖b j‖ = 1 := b.orthonormal.norm_eq_one j
-  run_tac do
-    liftM (recordBoundary "SAME_HEAT_BASIS_COEFFICIENT_SUM_READY")
   have hMajorant :=
     S4SameCoordinateSpectralHeatKernel.original_coordinate_spectral_kernel_has_locally_uniform_majorant
       (n+n) ι ev Ccount hCcount hBands e C₀ m hC₀ hContinuous hSize
@@ -288,7 +270,5 @@ let MaxM : Set (SM × SP) := {x | ∃ (s : RM) (t : RP), x = (qm s,qp t) ∧ Wea
     σP, σM, C₀, m, hC₀, hσP, hσM, hSmooth, hContinuous, hAE, hSize, hBasisFixed,
     hMajorant.1, hMajorant.2, hRange, hIntegral⟩
 
-run_cmd recordBoundary "SAME_NATIVE_HEAT_KERNEL_WHOLE_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeDiracContinuousSpectralHeatKernel

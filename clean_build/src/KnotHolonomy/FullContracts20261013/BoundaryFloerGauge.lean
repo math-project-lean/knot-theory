@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.FloerGeometricContracts
-import KnotHolonomy.Dots.Development.RepresentationDeformation.MeridianConstraint
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Algebra.Group.Quotient
 

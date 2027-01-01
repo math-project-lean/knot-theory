@@ -12,18 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeBoundaryHasItsAct
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1115:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5338c24db3c5_B1115_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 
@@ -164,6 +152,5 @@ theorem the_actual_native_boundary_hessian_has_its_compact_squared_graph_resolve
   exact ⟨R,D,hRBound,hRCompact,fun f => ⟨hFirst f,hSecond f⟩,
     hForm,hInverse,hSymm,hEnergy,hInjective⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeBoundaryHasItsActualSquaredGraphResolvent

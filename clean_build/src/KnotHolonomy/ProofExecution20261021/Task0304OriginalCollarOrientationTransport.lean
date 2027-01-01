@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalBoundaryCollarFrameSign
-import KnotHolonomy.Geometry.SurfaceOuterCollar
 import Mathlib.Geometry.Manifold.Immersion
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Calculus.ContDiff.Comp

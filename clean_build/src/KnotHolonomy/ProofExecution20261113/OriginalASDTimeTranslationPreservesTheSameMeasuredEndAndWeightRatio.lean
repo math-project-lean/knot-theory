@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
 import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSameParallelPhysicalDifferential
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameSpectralColorsSatisfyTheActualFlatEndAdjointLaw
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientTensorTimeTransport
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -20,21 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDTimeTranslationPreserve
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1318:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1318_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_7316187de7af_B1318_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev EndTime := ↥(Ioi (1 : ℝ))
 
@@ -200,7 +184,6 @@ private theorem end_cylinder_measure_translation {X Y : Type*}
       using h
   exact ⟨hSrc, hDst, hSlab, reverse src dst hSrc (fun _ hq => hq.1) hSlab⟩
 
-run_cmd recordBoundary "ACTUAL_LEBESGUE_TIME_SHIFT_AND_CYLINDER_DISINTEGRATION"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -388,7 +371,6 @@ theorem literal_physical_time_translation_preserves_each_slab_measure_and_exact_
       have hpre : (cyl e z0).val ∈ f.source := hSource.symm ▸ (cyl e z0).property
       have hm := f.map_source hpre
       rwa [hShift z0, hback, hz] at hm
-  run_tac liftM (recordBoundary "EXACT_PHYSICAL_SHIFT_IN_SAME_CYLINDER")
   have hPhysicalWeight (q : P) (hq : q ∈ region e) :
       S.weight q = Real.exp (κ * readTime e q) := by
     obtain ⟨z, hz, ht, hzq⟩ := (hRegion e q).mp hq
@@ -414,6 +396,5 @@ theorem literal_physical_time_translation_preserves_each_slab_measure_and_exact_
   exact end_cylinder_measure_translation μ (baseVol e) (region e) (hOpen e) (readTime e)
     (cyl e) (hCylTime e) (hMeasure e) a ha f hSource hTarget hShift hTimeShift
 
-run_cmd recordBoundary "ORIGINAL_SAME_PHYSICAL_TIME_TRANSLATION_AND_WEIGHT_RATIO"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTimeTranslationPreservesTheSameMeasuredEndAndWeightRatio

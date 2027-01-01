@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCoarseAtlasPartitionSuppliesItsActualOrderedGauge
 import KnotHolonomy.ProofExecution20261113.OriginalMarkedOperatorGaugeHasItsActualMatrixAndLine
-import KnotHolonomy.ProofExecution20261113.OriginalCoarseLogPathHasItsActualOrderedGauge
 
 noncomputable section
 

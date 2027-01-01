@@ -12,24 +12,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalKillingLogDerivativeIsThePrescribedAngularResidue
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B849:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a2242b8c729b_B849_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B849" then
-    IO.FS.withFile "B849_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := S4StereographicMetric.E4
 
@@ -183,7 +165,6 @@ private theorem unit_fderiv {z : ℂ} (hz : z ≠ 0) (v : ℂ) :
     _ = u * ((a.im : ℂ) * Complex.I) := by rw [hImag]
     _ = _ := by rw [← hAngle]; ring
 
-run_cmd recordBoundary "ORIGINAL_ANGULAR_COORDINATES_AND_UNIT_DERIVATIVE"
 
 
 private def phase (ell : ℕ) (z : ℂ) : ℂ := unitNormal z ^ ell
@@ -354,7 +335,6 @@ private theorem killing_inverse (ν ell : ℕ) (hEll : 0 < 2 * ell) (hLt : 2 * e
   have hu := (Matrix.mem_specialUnitaryGroup_iff.mp hg).1
   exact ⟨Matrix.mem_unitaryGroup_iff'.mp hu, Matrix.mem_unitaryGroup_iff.mp hu⟩
 
-run_cmd recordBoundary "ORIGINAL_KILLING_LOG_DIAGONAL_AND_ADJOINT_INVERSES"
 
 
 private theorem angular_coordinate (n : ℕ) (x : E4) :
@@ -409,7 +389,6 @@ private theorem angular_eta (n : ℕ) (hn : 0 < n) (x : E4) (hx : x ∈ regular)
   exact ⟨norm_ne_zero_iff.mp ((norm_normalMap n (z4 x)).trans_ne (norm_ne_zero_iff.mpr hz)),
     normal_eta n hz (z4 v)⟩
 
-run_cmd recordBoundary "ACTUAL_ANGULAR_COVER_MULTIPLIES_ETA"
 
 
 
@@ -464,6 +443,5 @@ let eta := fun (z v : ℂ) => ((star z) * v).im / ‖z‖^2;
   exact hLog
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalKillingLogDerivativeIsThePrescribedAngularResidue

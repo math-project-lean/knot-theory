@@ -19,23 +19,6 @@ open KnotHolonomy.ProofExecution20261113.FourCoordinateDyadicStoppingCubes
 open MeasureTheory Set Filter
 open scoped Topology MeasureTheory ENNReal BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B337:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a6a04a6a054d_B337_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B337" then
-    IO.FS.withFile "B337_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -143,7 +126,6 @@ private theorem bad_integral_and_local_bound {f : E4 → ℝ} (hf : Integrable f
       rw [integral_add hFAbs hCAbs, setIntegral_const, smul_eq_mul]
     _ ≤ _ := by linarith
 
-run_cmd recordBoundary "ACTUAL_SINGLE_PIECE_CANCELLATION_AND_L1_ESTIMATE_END"
 
 private theorem total_l1 {f : E4 → ℝ} (hf : Integrable f μ) {t : ℝ} (ht : 0 < t) :
     (∑' q : J f t, ENNReal.ofReal (∫ x : E4, |bad f t q x| ∂μ)) ≤
@@ -172,7 +154,6 @@ private theorem total_l1 {f : E4 → ℝ} (hf : Integrable f μ) {t : ℝ} (ht :
       exact Measure.restrict_le_self
     _ = _ := by rw [← hIntegralTotal, ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)]
 
-run_cmd recordBoundary "ACTUAL_DISJOINT_TOTAL_L1_MASS_END"
 
 private theorem finite_sum_indicator {ι : Type} (C : ι → Set E4)
     (hDisj : Pairwise (fun i j => Disjoint (C i) (C j)))
@@ -269,7 +250,6 @@ private theorem hasSum_disjoint_indicators {ι : Type} [Countable ι] (C : ι �
   rw [hRep K, Lp.edist_toLp_toLp]
   exact hK
 
-run_cmd recordBoundary "ACTUAL_UNCONDITIONAL_L2_SUM_END"
 
 
 theorem original_dyadic_bad_parts_cancellation_and_l2_sum :
@@ -322,7 +302,5 @@ theorem original_dyadic_bad_parts_cancellation_and_l2_sum :
       (Eventually.of_forall fun x => congrFun (hBad q) x)
   · exact hasSum_disjoint_indicators C hMeas (maximal_disjoint hf ht) hd hZero
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_BAD_PARTS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateDyadicBadParts

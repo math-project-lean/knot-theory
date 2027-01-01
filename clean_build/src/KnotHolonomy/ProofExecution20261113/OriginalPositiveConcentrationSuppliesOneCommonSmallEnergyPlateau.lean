@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalPositiveConcentrationSuppl
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B942:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B936_B939_PARENTS"
 
 private abbrev X := S4StereographicMetric.E4
 
@@ -184,7 +178,6 @@ private theorem nested_cutoffs {T : ℝ} (hT : 1 < T) :
     rw [χ.tsupport_eq] at hx
     exact bump_constant θ (Metric.closedBall_subset_ball hχθ hx)
 
-run_cmd recordBoundary "SAME_RESCALED_MASS_AND_NESTED_SMOOTH_CUTOFFS"
 
 theorem the_original_concentration_selects_one_positive_mass_plateau_below_its_local_threshold :
 let E4 := S4StereographicMetric.E4;
@@ -277,6 +270,5 @@ let E4 := S4StereographicMetric.E4;
       centres hCover (hEr n) (hErNonneg n) (fun z hz => hn z (hCentres hz) 1 le_rfl)
   exact ⟨hEr, hIntegral, hCentral, hInside, hSmall, hKSmall, nested_cutoffs hT⟩
 
-run_cmd recordBoundary "SAME_POSITIVE_MASS_AND_COMMON_SMALL_ENERGY"
 
 end KnotHolonomy.ProofExecution20261113.OriginalPositiveConcentrationSuppliesOneCommonSmallEnergyPlateau

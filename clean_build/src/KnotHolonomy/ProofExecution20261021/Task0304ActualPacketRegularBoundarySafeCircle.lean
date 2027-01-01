@@ -8,7 +8,6 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import KnotHolonomy.Unknotting.SphereChart
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
@@ -1327,17 +1326,6 @@ private theorem m442_exists_regular_perturbation_core
       (∀ x : SphereChart.E4, |kappa x| < (1 / 384 : ℝ)) ∧
       ∀ x ∈ K1, f x = kappa x →
         fderiv ℝ (fun y => f y - kappa y) x ≠ 0 := by
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M496_PROGRESS CORE_ENTRY {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   classical
   -- 1. Actual critical plateau from the existing cutoff constructor.
   obtain ⟨chi, U0, hU0, hCriticalU0, _hU0D, hchi, hchiRange, hchiSupport,
@@ -1358,17 +1346,6 @@ private theorem m442_exists_regular_perturbation_core
     exists_compact_scalar_extension V H hH hHV f hf
   obtain ⟨hGradient, hGradientSupport, hGradientIff⟩ :=
     actualGradient_properties g hg hgSupport
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M496_PROGRESS CORE_GRADIENT_SUPPLIED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   have hfAt : ∀ x ∈ K1, ContDiffAt ℝ ∞ f x := by
     intro x hx
     exact hf.contDiffAt (V.isOpen.mem_nhds (hK1V hx))
@@ -1398,17 +1375,6 @@ private theorem m442_exists_regular_perturbation_core
   obtain ⟨alpha, _hAlphaNonzero, hAlphaSmall, _hAlphaRegular, hQFinite⟩ :=
     actual_compact_support_small_regular_finite_fibre
       (actualGradient g) hGradient hGradientSupport eta heta
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M496_PROGRESS CORE_SARD_SUPPLIED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   let Q : Set SphereChart.E4 := actualGradient g ⁻¹' ({alpha} : Set SphereChart.E4)
   have hQ : Q.Finite := hQFinite
   let gAlpha : SphereChart.E4 → ℝ := fun x => g x - inner ℝ alpha x
@@ -2019,32 +1985,10 @@ let T : N → SphereChart.E4 := fun z => P.iSigma z.val.1 + z.val.2
                    fderiv ℝ fReg x ≠ 0
 ) := by
   classical
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M496_PROGRESS PUBLIC_BODY_ENTRY {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   intro e c m hm h2 w P
   have hParent :=
     Task0304ActualPacketBoundarySafeCircle.ball_safe_packet_actual_boundary_safe_circle
       e c m hm h2 w P
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M496_PROGRESS CALL_CACHED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hParent with ⟨cSigma,hParent⟩
   letI : ChartedSpace Plane P.Sigma := cSigma
   refine ⟨cSigma,?_⟩
@@ -2083,17 +2027,6 @@ let T : N → SphereChart.E4 := fun z => P.iSigma z.val.1 + z.val.2
   refine ⟨PsiSafe,hSafeSmooth,hSafeLiteral,hSafeGerm,hSafeRay,hAvoid,Lsafe,hLsafePhase,?_⟩
   rcases hParent with ⟨hSafeSheet,homRotate,hHomRotateLiteral,homSafe,hHomSafeLiteral,hHomSafeFixed⟩
   refine ⟨hSafeSheet,homRotate,hHomRotateLiteral,homSafe,hHomSafeLiteral,hHomSafeFixed,?_⟩
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M496_PROGRESS PARENT163_RETURNED_NEW_TAIL_ONLY {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   as_aux_lemma =>
     let Y := unitNormalTotalSpace P.Sigma P.iSigma
     let Z := ULift.{u} {x : SphereChart.E4 // x ∉ P.K}
@@ -2233,17 +2166,6 @@ let T : N → SphereChart.E4 := fun z => P.iSigma z.val.1 + z.val.2
     obtain ⟨kappa,hKappa,hKappaCompact,hKappaD,hKappaSmall,hKappaRegular⟩ :=
       m442_exists_regular_perturbation_core K1 Dpert ⟨V0,hV0⟩ hK1 hK1Ball hArcV
         hDOpen hDBall hDV f hf hCritical hCriticalD
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M496_PROGRESS NEW_REGULAR_SUPPLIED {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     have hKappaSupport : tsupport kappa ⊆
         {x : SphereChart.E4 | ‖x‖ < 1 ∧ x ∉ Csigma} := by
       intro x hx
@@ -2385,54 +2307,10 @@ let T : N → SphereChart.E4 := fun z => P.iSigma z.val.1 + z.val.2
           rw [ambientCircle_apply O Fsafe xo,hOldAtNewOne xo hxOne]
           exact rightArcPhase_periodOneCircle _ ((hKappaSmall x).trans (by norm_num))
         exact hKappaRegular x hxK1 hfk
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M496_PROGRESS CONSTRUCTION_DONE_NEW32_TAIL {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨sigmaProtect,hSigma,hTwoSigma,hCsigma,hCsigmaClosed,hUsigma,kappa,hKappa,?_⟩
     refine ⟨hKappaCompact,hKappaSupport,hKappaExterior,hKappaProtected,PsiReg,hRegSmooth,hRegLiteral,hRegFixed,?_⟩
     refine ⟨hRegGerm,hRegRay,hRegAvoid,homReg,hHomRegLiteral,hHomRegFixed,Vreg,hVreg,?_⟩
     exact ⟨hVregO,hRegFibre,fReg,hFreg,(fun x hx => (hFregFacts x hx).2.1),(fun x hx => (hFregFacts x hx).2.2.1),(fun x hx => (hFregFacts x hx).2.2.2),hRegDf⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M496_PROGRESS NEW32_TAIL_TACTICS_DONE {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M496_PROGRESS NEW32_TAIL_AUX_RETURNED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
 
 end KnotHolonomy.ProofExecution20261021.Task0304ActualPacketRegularBoundarySafeCircle
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M496_PROGRESS SOURCE_DONE {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M496_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)

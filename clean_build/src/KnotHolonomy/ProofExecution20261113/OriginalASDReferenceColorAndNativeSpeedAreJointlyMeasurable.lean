@@ -1,8 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceHarmonicColorsHaveTheirActualNativeTimeDerivative
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore
-import KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndTestsHaveTheirActualJointAngularTimeGraphs
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarEndL2HasItsLiteralBoundaryColors
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarComplexificationHasTheActualFourierInput
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -20,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceColorAndNative
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1387:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c19f402e2668_B1387_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem exp_smul_time_derivative {C : Type*}
     [NormedAddCommGroup C] [NormedSpace ℝ C]
@@ -212,7 +196,6 @@ theorem the_same_physical_reference_color_and_native_time_derivative_are_jointly
       change idColor (originalActualAdjointEndCoefficientLinear E e q w) = _
       rw [original_actual_adjoint_end_coefficient_linear_full_value]
     simpa only [hL] using L.map_smul c a
-  run_tac liftM (recordBoundary "SAME_NATIVE_TIME_DERIVATIVE_AND_SIGNED_WEIGHT")
   have hLocal (lo hi : ℝ) (hlo : 1 < lo) (hOrd : lo ≤ hi) :
       ∃ L : B × ℝ → C × C, StronglyMeasurable L ∧
         ∀ z : B × ℝ, z.2 ∈ Ioo lo hi → L z = (F z,dF z) := by
@@ -259,7 +242,6 @@ theorem the_same_physical_reference_color_and_native_time_derivative_are_jointly
     refine ⟨fun z => (f₀ z,f₁ z),hf₀.prodMk hf₁,?_⟩
     intro ⟨y,t⟩ ht
     exact Prod.ext (hValue y t ht).symm (hValueD y t ht).symm
-  run_tac liftM (recordBoundary "ACTUAL_BOTH_COLOR_FIELDS_STRONGLY_MEASURABLE_ON_LITERAL_INTERIOR_STRIPS")
   let lo (n : ℕ) := 1 + 1 / ((n : ℝ) + 1)
   let hi (n : ℕ) := 2 + (n : ℝ)
   have hlo (n : ℕ) : 1 < lo n := by
@@ -307,7 +289,5 @@ theorem the_same_physical_reference_color_and_native_time_derivative_are_jointly
   have h := stronglyMeasurable_of_tendsto atTop hY hT
   exact ⟨h.fst,h.snd⟩
 
-run_cmd recordBoundary "SAME_PHYSICAL_VALUE_AND_SPEED_JOINTLY_STRONGLY_MEASURABLE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceColorAndNativeSpeedAreJointlyMeasurable

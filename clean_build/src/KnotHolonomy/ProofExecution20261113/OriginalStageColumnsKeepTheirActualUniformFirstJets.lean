@@ -77,7 +77,7 @@ open OriginalFiniteCoulombCocycleHasItsAmbientProjection
 open OriginalProjectionWeightsHaveTheirActualSupportedRows
   (the_same_actual_projection_weights_have_their_supported_ordered_rows)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 private def assembleColumn {I : Type u} (A : I → Matrix2) : FrameColumn I :=

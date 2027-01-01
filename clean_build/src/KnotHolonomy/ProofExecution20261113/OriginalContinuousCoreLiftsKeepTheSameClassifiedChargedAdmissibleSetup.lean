@@ -3,7 +3,7 @@ import KnotHolonomy.ProofExecution20261113.OriginalTheSameStrongPhysicalCoverHas
 
 noncomputable section
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 197000
 set_option synthInstance.maxHeartbeats 8200000

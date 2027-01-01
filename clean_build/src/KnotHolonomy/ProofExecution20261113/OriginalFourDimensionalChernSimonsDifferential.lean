@@ -12,24 +12,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFourDimensionalChernSimonsDifferential
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B786:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f5979819619c_B786_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B786" then
-    IO.FS.withFile "B786_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev KMat := Matrix (Fin 2) (Fin 2) ℂ
 
@@ -150,7 +132,6 @@ private theorem wedgeSplit (D C : Fin 4 → Fin 4 → KMat) :
   simp only [wedgeTrace, mul_add, add_mul, Matrix.trace_add]
   ring
 
-run_cmd recordBoundary "TRACE_CYCLICITY_AND_ALTERNATING_POLYNOMIALS"
 
 
 private def coreMatrix (P Q R U V W : KMat) : KMat :=
@@ -170,7 +151,6 @@ private theorem smoothBracket {X : Type*} [NormedAddCommGroup X] [NormedSpace �
     ContDiffOn ℝ ∞ (fun y => bracket (f y) (g y)) O :=
   (smoothMatrixProduct hf hg).sub (smoothMatrixProduct hg hf)
 
-run_cmd recordBoundary "REAL_MATRIX_CALCULUS_AND_TRACE_DIRECTION"
 
 
 set_option linter.style.haveILetI false in
@@ -250,7 +230,6 @@ let dc := fun (i : Fin 4) (f : E4 → ℂ) (x : E4) => fderiv ℝ f x (b i);
     rw [hsub l (smoothMatrixProduct (hA i) (hA j)) (smoothMatrixProduct (hA j) (hA i)),
       hmul l (hA i) (hA j), hmul l (hA j) (hA i)]
     abel
-  run_tac do liftM (recordBoundary "ACTUAL_DIRECTIONAL_DERIVATIVES_AND_MIXED_SYMMETRY")
   have hDerivative (l i j k : Fin 4) :
       dc l (CS i j k) x = firstContribution D l i j k + secondContribution a H l i j k +
         2 * cubicContribution a D l i j k := by
@@ -298,7 +277,6 @@ let dc := fun (i : Fin 4) (f : E4 → ℂ) (x : E4) => fderiv ℝ f x (b i);
       (Matrix.trace_smul c L).trans (smul_eq_mul c _)
     simp only [firstContribution, secondContribution, cubicContribution, hTraceAdd, hTraceSmul]
     ring
-  run_tac do liftM (recordBoundary "ACTUAL_DIFFERENTIATED_CHERN_SIMONS_COEFFICIENT")
   let C : Fin 4 → Fin 4 → K := fun i j => bracket (a i) (a j)
   have hF (i j : Fin 4) : F i j x = skew D i j + C i j := by
     dsimp only [F, C, da, skew, bracket, a, D]
@@ -320,6 +298,5 @@ let dc := fun (i : Fin 4) (f : E4 → ℂ) (x : E4) => fderiv ℝ f x (b i);
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFourDimensionalChernSimonsDifferential

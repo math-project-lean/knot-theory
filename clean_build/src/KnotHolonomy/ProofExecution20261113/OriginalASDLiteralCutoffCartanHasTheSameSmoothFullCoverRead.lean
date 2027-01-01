@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDIncomingPhysicalCartanHasItsSameFullAxisParallelLift
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeCutoffsHaveTheirActualPhysicalDerivatives
-import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSameParallelPhysicalDifferential
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -18,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLiteralCutoffCartanHasT
 universe u
 
 open _root_.Topology
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1448:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1f1a464693f3_B1448_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V4 := Model 4
 
@@ -121,7 +106,6 @@ private theorem cutoff_zero_germ {A F : Type*} [TopologicalSpace A] [NormedAddCo
   change Λ (cover y) • f y = 0
   rw [show Λ (cover y) = 0 from hy,zero_smul]
 
-run_cmd recordBoundary "OPEN_OVERLAPS_GLUE_THE_SAME_LITERAL_CARTAN_READS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -276,7 +260,6 @@ theorem the_original_cutoff_cartan_and_its_weighted_normalization_lift_smoothly_
     exact ⟨r,hr,f,Metric.ball_subset_closedBall.trans hClose,hFs,hFr,hFn⟩
   obtain ⟨cartan,hCartanSmooth,hCartanRead,hCartanNorm⟩ :=
     glue_ball_reads O Ω (hOU.trans hDenseU) read hLocal
-  run_tac liftM (recordBoundary "SAME_CARTAN_READS_GLUE_OVER_THE_OPEN_INCOMING_COVER")
   have hΛOn : EqOn (Λ ∘ cover) (fun x => Real.smoothTransition (time x - 2)) O := by
     intro x hx
     obtain ⟨p,_,hp⟩ := hx.2
@@ -328,7 +311,6 @@ theorem the_original_cutoff_cartan_and_its_weighted_normalization_lift_smoothly_
     · have h0 := image_eq_zero_of_notMem_tsupport (hNoSupport z.val z.property.1 hzO)
       have hχ : χ (pc z) = 0 := hval.symm.trans h0
       simp only [hχ,zero_smul]
-  run_tac liftM (recordBoundary "LITERAL_STEP_HAS_ITS_SMOOTH_AND_ZERO_COVER_GERMS")
   refine ⟨u,hSmooth,hRead,hNorm,hZeroGerm,?_,?_⟩
   · intro k
     let Rk := ASDAdjoint.deckCoordinates ν k
@@ -364,8 +346,6 @@ theorem the_original_cutoff_cartan_and_its_weighted_normalization_lift_smoothly_
     change (w z.val)⁻¹ • u z.val = _
     rw [hwRead z,hRead z,map_smul,map_smul]
 
-run_cmd recordBoundary "GLUED_LITERAL_CUTOFF_DECK_EQUIVARIANCE_AND_WEIGHTED_READ"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLiteralCutoffCartanHasTheSameSmoothFullCoverRead

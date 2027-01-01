@@ -14,20 +14,6 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 8192
 set_option debug.skipKernelTC false
 
-private def b641Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B641:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1d29a814e90d_B641_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B641" then
-    IO.FS.withFile "B641_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b641Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateProjectedDiracGaussianProduct
 universe u
@@ -102,7 +88,6 @@ private theorem pd_eq_on (hU : IsOpen U) {g : E4 → V} (heq : EqOn f g U) (hx :
 
 end OpenCalculus
 
-run_cmd b641Boundary "REAL_DERIVATIVE_OF_COMPLEX_LINEAR_EVALUATION"
 
 private abbrev CM := Spin →L[ℂ] Spin
 private abbrev symbolF {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] :=
@@ -238,7 +223,6 @@ private theorem linearAction_eq_on {P : @symbolF F _ _} {L : E4 → F →L[ℂ] 
 
 end Normalized
 
-run_cmd b641Boundary "ORIGINAL_PROJECTED_OPERATOR_HAS_H_DERIVATIVE_LOWER_TERM"
 
 
 section FirstOrderProduct
@@ -316,7 +300,6 @@ private theorem linearAction_const_smul {f : E4 → F}
 
 end FirstOrderProduct
 
-run_cmd b641Boundary "LITERAL_PROJECTED_SYMBOL_AND_REAL_LEIBNIZ"
 
 private def gaussianWeight (t a : ℝ) : ℝ :=
   ((4 * Real.pi * t) ^ 2)⁻¹ * Real.exp (-a / t)
@@ -356,7 +339,6 @@ private theorem gaussian_space_direction {φ : E4 → ℝ} {x : E4}
     gaussianWeight]
   ring
 
-run_cmd b641Boundary "EXACT_GAUSSIAN_TIME_AND_DIRECTIONAL_DERIVATIVES"
 
 section FiniteAmplitude
 
@@ -447,7 +429,6 @@ private theorem gaussian_residual_algebra (t a k : ℝ) (s st p cross m : F) :
 
 end GaussianResidual
 
-run_cmd b641Boundary "EXACT_TWO_PROJECTED_DIRAC_PRODUCTS_AND_RESIDUAL_ALGEBRA"
 
 private def gaussianProductClaim : Prop :=
   let E4 := EuclideanSpace ℝ (Fin 4);
@@ -547,7 +528,6 @@ theorem same_projected_native_dirac_has_exact_gaussian_product_and_heat_residual
   apply And.intro hrR
   let V : Set E4 := Metric.ball c r
   refine And.intro hEigen ?_
-  run_tac do liftM (b641Boundary "ACTUAL_B626_SAME_BALL_AND_ALL_EIGENWORD_VALUES")
   have hV : IsOpen V := Metric.isOpen_ball
   have hVU : V ⊆ U := Metric.ball_subset_ball hrR.le
   let P := projectedPrincipal A G H
@@ -593,7 +573,6 @@ theorem same_projected_native_dirac_has_exact_gaussian_product_and_heat_residual
       matrixSymbol P φ x (op (S t) x) + op (fun y => matrixSymbol P φ y (S t y)) x := by
     dsimp only [cross]
     rw [hM, hDp (S t) hS hx, hDp _ hMS hx]
-  run_tac do liftM (b641Boundary "SAME_NATIVE_PROJECTED_PRODUCT_AND_SQUARE_LOCALITY")
   constructor
   · have hTime : HasDerivAt (fun τ => HN τ x)
         (K t x • St t x + (K t x * ((-2) / t + φ x / t ^ 2)) • S t x) t :=
@@ -610,6 +589,5 @@ theorem same_projected_native_dirac_has_exact_gaussian_product_and_heat_residual
     exact gaussian_residual_algebra t (φ x) (K t x) (S t x) (St t x)
       (op (op (S t)) x) _ _
 
-run_cmd b641Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateProjectedDiracGaussianProduct

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalGaussFillingReadsItsActualOrientedProductRim
-import KnotHolonomy.ProofExecution20261113.OriginalGaussFillingHasItsActualGlobalIntersectionDegree
 
 noncomputable section
 set_option autoImplicit false

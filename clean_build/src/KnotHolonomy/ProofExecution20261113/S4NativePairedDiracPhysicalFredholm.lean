@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
 import KnotHolonomy.ProofExecution20261113.ComplexPairedClosedDiracFredholm
@@ -180,17 +179,6 @@ private theorem adjoint_eq_opposite
 end NativeTests
 
 run_cmd recordBoundary "NATIVE_FREDHOLM_ASSEMBLY_START"
-
-private def recordProofBoundary (stage : String) : IO Unit := do
-  let message := s!"B406:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if (cwd.parent.bind fun p => p.fileName) == some "B406" then
-    IO.FS.withFile "B406_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
 
 private def PhysicalFredholmResult
     (HP HM SP SM : Type u)
@@ -440,7 +428,7 @@ let X := fun (p : S4) (i : Fin 5) =>
             TP.adjoint = TM ∧ TM.adjoint = TP ∧
             PhysicalFredholmResult HP HM SP SM iP iM FP FM := by
   run_tac do
-    liftM (recordProofBoundary "PROOF_ENTERED")
+    pure ()
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -452,13 +440,13 @@ let X := fun (p : S4) (i : Fin 5) =>
   letI := S4TwistedComplexVectorBundle.minusComplexVectorBundle E
   intro hA hComplex hMetric VP VM SP SM JP JM DP DM μ X
   run_tac do
-    liftM (recordProofBoundary "ORIGINAL_HYPOTHESES")
+    pure ()
   obtain ⟨n, gSP, gSM, gJP, gJM, iSP, iSM, iJP, iJM,
     cSP, cSM, cJP, cJM, hNative⟩ :=
     S4NativePairedDiracWithCompactInclusion.exists_actual_paired_closed_native_dirac_with_compact_inclusions
       E A hA hComplex hMetric
   run_tac do
-    liftM (recordProofBoundary "ORIGINAL_B405_WITNESSES")
+    pure ()
   refine ⟨n, gSP, gSM, gJP, gJM, iSP, iSM, iJP, iJM, ?_⟩
   refine ⟨cSP, cSM, cJP, cJM, ?_⟩
   letI : NormedAddCommGroup SP := gSP
@@ -482,7 +470,7 @@ let X := fun (p : S4) (i : Fin 5) =>
     hFP, hFPBound, hDomP, hDenseP, hGraphP, hSmoothP,
     hFM, hFMBound, hDomM, hDenseM, hGraphM, hSmoothM, hP, hM, hInclusions⟩ := hNative
   run_tac do
-    liftM (recordProofBoundary "SAME_SECTION_JET_GRAPH_DATA")
+    pure ()
   refine ⟨IP, IM, encP, encM, evP, evM, ?_⟩
   refine ⟨hEncP, hInnerP, hNormP, hJetInnerP, hJetNormP, hEvalP, hGClosedP, hHCompleteP, hHNormP,
     hEncM, hInnerM, hNormM, hJetInnerM, hJetNormM, hEvalM, hGClosedM, hHCompleteM, hHNormM, ?_⟩
@@ -498,14 +486,14 @@ let X := fun (p : S4) (i : Fin 5) =>
     adjoint_eq_opposite (V := VM) (W := VP) TM TP (S4TwistedDirac.diracMinus E A)
       hDenseM hM.2.1 hP.2.2 hSmoothM hIntM hIntP hInnerM hInnerP
   run_tac do
-    liftM (recordProofBoundary "ACTUAL_BOTH_ADJOINTS")
+    pure ()
   obtain ⟨iP, iM, hiP, hiM, hInjectiveP, hInjectiveM, hDenseRangeP, hDenseRangeM,
     hProjectionGraphP, hProjectionGraphM, hCompactP, hCompactM⟩ := hInclusions
   refine ⟨iP, iM, hiP, hiM, hInjectiveP, hInjectiveM, hDenseRangeP, hDenseRangeM,
     hProjectionGraphP, hProjectionGraphM, hCompactP, hCompactM,
     cSP, cSM, hAdjP, hAdjM, ?_⟩
   run_tac do
-    liftM (recordProofBoundary "FINAL_SAME_PHYSICAL_RANGE_GOAL")
+    pure ()
   exact @physical_ranges_for_product_submodules SP SM JP JM
     gSP iSP cSP gSM iSM cSM gJP iJP gJM iJM _ _ hHCompleteP hHCompleteM
     iP iM FP FM TP TM hInjectiveP hInjectiveM hDenseP hDenseM hP.1 hM.1

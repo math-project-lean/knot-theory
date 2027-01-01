@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.BirthOriginalPhysicalExactCorrection
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeHessianGreen
 
 /-!
 # The actual flat native compact-core cross term

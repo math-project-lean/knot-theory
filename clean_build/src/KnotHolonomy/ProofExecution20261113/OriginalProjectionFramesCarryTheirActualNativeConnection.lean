@@ -7,7 +7,7 @@ open Set Matrix Manifold Bundle TopologicalSpace
 open scoped _root_.Topology ContDiff Manifold Bundle InnerProductSpace Matrix Matrix.Norms.L2Operator
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 2000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalProjectionFramesCarryTheirActualNativeConnection

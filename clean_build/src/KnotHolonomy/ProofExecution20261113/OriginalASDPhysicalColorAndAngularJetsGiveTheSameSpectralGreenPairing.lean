@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalColorPairsGiveTimeTestsInTheSameSpectralHilbertSpace
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalSquaredAngularTestsEnterTheSameFourierGreenGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryColorL2HasItsActualTimeSlices
 import KnotHolonomy.ProofExecution20261113.OriginalASDBoundedEndSlicesEnterTheActualTwoMinimalHessianGraphs
 
 noncomputable section
@@ -10,7 +9,7 @@ open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 240000
@@ -20,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalColorAndAngular
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1251:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_39cb360e9489_B1251_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem derivative_zero_off_closed_interval
     {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -197,7 +184,6 @@ private theorem two_time_values_have_same_paired_read
   rw [C.apply_symm_apply]
   simp only [← WithLp.toLp_add, Prod.mk_add_mk, add_zero, zero_add]
 
-run_cmd recordBoundary "ACTUAL_TWO_COLOR_L2_SLICE_HELPERS"
 
 private theorem physical_time_inner_integral
     {X A V : Type*} [MeasurableSpace X] [NormedAddCommGroup A] [InnerProductSpace ℝ A]
@@ -276,7 +262,6 @@ private theorem signed_time_color_read
     (P (w t) - P (f₂ t) + a • P (f₁ t)) y - (b • P (f₀ t)) y at hTotal
   rw [hTotal, hAdd, hSub, hScale₁, hScale₀, hy, hy₂, hy₁, hy₀]
 
-run_cmd recordBoundary "ORIGINAL_COMPLEX_ROTATION_AND_PHYSICAL_FUBINI_HELPERS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -402,7 +387,6 @@ theorem the_same_original_physical_two_color_angular_and_time_tests_give_Green :
     filter_upwards [(hUTime j).2.2.1] with t ht
     rw [ht]
     exact ⟨hRead₀ j t, hRead₁ j t⟩
-  run_tac liftM (recordBoundary "ORIGINAL_TIME_WEAK_TESTS_AND_TWO_COLOR_READS")
 
   obtain ⟨U,_Ut,hU,_hUInv,_hUt,_hUtInv⟩ :=
     OriginalASDBoundaryColorL2HasItsActualTimeSlices.actual_boundary_color_product_L2_is_the_same_space_of_time_slices
@@ -446,7 +430,6 @@ theorem the_same_original_physical_two_color_angular_and_time_tests_give_Green :
     have hm : mid t = Classical.choose ht := by exact dite_eq_left ht
     rw [hm]
     exact Classical.choose_spec ht
-  run_tac liftM (recordBoundary "SAME_ANGULAR_VALUES_AND_PHYSICAL_MIDDLE_GRAPH")
 
   have hAngular :=
     OriginalASDPhysicalSquaredAngularTestsEnterTheSameFourierGreenGraph.the_same_physical_angular_square_tests_enter_the_original_cylinder_Green_graph
@@ -456,7 +439,6 @@ theorem the_same_original_physical_two_color_angular_and_time_tests_give_Green :
       (z 0) (z 1) (z 2) uww
       (fun j ψ hψ hSupp => hModal b 0 j ψ hψ hSupp)
       (fun j ψ hψ hSupp => hModal b 1 j ψ hψ hSupp) mid hMid
-  run_tac liftM (recordBoundary "ORIGINAL_NATIVE_SQUARE_AND_SPECTRAL_GREEN_IDENTITY")
 
   have hf₀ := actual_color_time_jets_memLp μ aTime bTime M hM f₀
     (fun j => (hMeas j).1) (fun j y t => (hDeriv j y t).1) (fun j y t => (hBound j y t).1)
@@ -484,7 +466,6 @@ theorem the_same_original_physical_two_color_angular_and_time_tests_give_Green :
     signed_time_color_read μ dt P₁ (2 * κ) (κ^2) uww (z 2) (z 1) (z 0)
       fww₁ (f₁ 2) (f₁ 1) (f₁ 0) (hUWRead.mono fun _ h => h.2)
       ((hZRead 2).mono fun _ h => h.2) ((hZRead 1).mono fun _ h => h.2) ((hZRead 0).mono fun _ h => h.2)
-  run_tac liftM (recordBoundary "SAME_SIGNED_TWO_COLOR_DRIFT_TEST_IN_PRODUCT_L2")
   refine ⟨hTBGraph,hFourier,hExact0,hExact1,hExact2,hExactW,hExactBo,hNorm,hTest₀,hTest₁,?_⟩
   intro f gB₀ gB₁ g0₀ g0₁ hgB₀ hgB₁ hg0₀ hg0₁ hgB hg0
   obtain ⟨hLeftInt,hLeft⟩ := hTimePairing gB₀ gB₁ (Bop f) hgB₀ hgB₁ hgB 0
@@ -493,7 +474,5 @@ theorem the_same_original_physical_two_color_angular_and_time_tests_give_Green :
       hg0₀ hg0₁ hTest₀ hTest₁ hg0 (hDrift₀.and hDrift₁)
   exact ⟨hLeftInt,hRightInt,hLeft.symm.trans ((hSpectralPairing f).2.2.trans hRight)⟩
 
-run_cmd recordBoundary "ORIGINAL_PHYSICAL_SPECTRAL_GREEN_PAIRING_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalColorAndAngularJetsGiveTheSameSpectralGreenPairing

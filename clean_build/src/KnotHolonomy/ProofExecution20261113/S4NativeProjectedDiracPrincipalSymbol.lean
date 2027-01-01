@@ -40,19 +40,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeProjectedDiracPrincipalSym
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B642:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bb16174a593d_B642_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B642" then
-    IO.FS.withFile "B642_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 set_option linter.unusedTactic false in
 private theorem inverse_conformal_polarization (c : Bool) (x : E4) :
@@ -91,7 +78,6 @@ private theorem inverse_conformal_polarization (c : Bool) (x : E4) :
   dsimp only [q]
   field_simp [ne_of_gt hpos]
 
-run_cmd recordBoundary "ACTUAL_ROUND_INVERSE_CONFORMAL_POLARIZATION"
 
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Physical := EuclideanSpace ℂ Column
@@ -204,7 +190,6 @@ private theorem square_of_anticommutator {F : Type*}
       congr 1
       ring
 
-run_cmd recordBoundary "COORDINATE_CLIFFORD_TRANSPORT_AND_PROJECTION_ALGEBRA"
 
 set_option maxHeartbeats 450000 in
 private theorem native_plus_linear_at
@@ -216,7 +201,6 @@ private theorem native_plus_linear_at
   have h := twisted_clifford_real_tangent_linearity.1 E p v w r
   exact congrArg (fun f : TwistedPlus E p →L[ℂ] TwistedMinus E p => f z) h
 
-run_cmd recordBoundary "ACTUAL_PLUS_VALUED_TANGENT_LINEARITY"
 
 set_option maxHeartbeats 450000 in
 set_option linter.unusedTactic false in
@@ -231,17 +215,14 @@ private theorem native_plus_column_sum
   have hCompatible (r : ℝ) (w : TwistedMinus E p) :
       rm (scale r w) = r • rm w :=
     LinearMap.map_smul_of_tower rm r w
-  run_tac do liftM (recordBoundary "PLUS_EXACT_READOUT_SCALAR_COMPATIBILITY")
   let act : TangentSpace (𝓡 4) p → TwistedPlus E p →ₗ[ℂ] TwistedMinus E p :=
     fun t => (twistedCliffordPlus E p t).toLinearMap
   have hEvaluate (v w : TangentSpace (𝓡 4) p) (r : ℝ) (z : TwistedPlus E p) :
       act (v + r • w) z = act v z + scale r (act w z) :=
     native_plus_linear_at E p v w r z
   have hCoordinate := read_preserves_tangent_linearity act rm scale hCompatible hEvaluate
-  run_tac do liftM (recordBoundary "PLUS_ORIGINAL_EVALUATION_IN_COMPLEX_COORDINATES")
   exact apply_clifford_columns (fun t => rm.comp (act t)) hCoordinate cp t ξ z
 
-run_cmd recordBoundary "ACTUAL_PLUS_LITERAL_COLUMN_SUM"
 
 set_option maxHeartbeats 450000 in
 private theorem native_minus_linear_at
@@ -253,7 +234,6 @@ private theorem native_minus_linear_at
   have h := twisted_clifford_real_tangent_linearity.2 E p v w r
   exact congrArg (fun f : TwistedMinus E p →L[ℂ] TwistedPlus E p => f z) h
 
-run_cmd recordBoundary "ACTUAL_MINUS_VALUED_TANGENT_LINEARITY"
 
 set_option maxHeartbeats 450000 in
 set_option linter.unusedTactic false in
@@ -268,17 +248,14 @@ private theorem native_minus_column_sum
   have hCompatible (r : ℝ) (w : TwistedPlus E p) :
       rp (scale r w) = r • rp w :=
     LinearMap.map_smul_of_tower rp r w
-  run_tac do liftM (recordBoundary "MINUS_EXACT_READOUT_SCALAR_COMPATIBILITY")
   let act : TangentSpace (𝓡 4) p → TwistedMinus E p →ₗ[ℂ] TwistedPlus E p :=
     fun t => (twistedCliffordMinus E p t).toLinearMap
   have hEvaluate (v w : TangentSpace (𝓡 4) p) (r : ℝ) (z : TwistedMinus E p) :
       act (v + r • w) z = act v z + scale r (act w z) :=
     native_minus_linear_at E p v w r z
   have hCoordinate := read_preserves_tangent_linearity act rp scale hCompatible hEvaluate
-  run_tac do liftM (recordBoundary "MINUS_ORIGINAL_EVALUATION_IN_COMPLEX_COORDINATES")
   exact apply_clifford_columns (fun t => rp.comp (act t)) hCoordinate cm t ξ z
 
-run_cmd recordBoundary "ACTUAL_MINUS_LITERAL_COLUMN_SUM"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -380,7 +357,6 @@ let VM := TwistedMinus E;
   obtain ⟨hOpen, G, H, hGSmooth, hHSmooth, hG, hH, hHG, hGH, hGFields⟩ :=
     S4NativeProjectedKernelChartFrames.same_native_projection_has_smooth_two_way_physical_chart_coordinates
       E n IP IM JP JM Xi P hJP hJM hP hIPSm hIMSm hJPSm hJMSm a b c
-  run_tac do liftM (recordBoundary "SAME_ACTUAL_B628_G_H_AND_P_SELECTED")
   refine ⟨hOpen, G, H, hGSmooth, hHSmooth, hG, hH, hHG, hGH, hGFields, ?_⟩
   intro x hx q Y v Ap Am M
   have hMetric (ξ η : Fin 4 → ℝ) :
@@ -404,18 +380,15 @@ let VM := TwistedMinus E;
     intro i
     change inner ℂ (cm i (p x)) (∑ j : Column, z j • cm j (p x)) = z i
     exact hColumnsM.1.inner_right_fintype (fun j => z j) i
-  run_tac do liftM (recordBoundary "SAME_B227_BASIS_AND_LITERAL_COLUMN_READOUTS")
   let T := TangentSpace (𝓡 4) (p x)
   let Kp : T → VP (p x) →L[ℂ] VM (p x) := twistedCliffordPlus E (p x)
   let Km : T → VM (p x) →L[ℂ] VP (p x) := twistedCliffordMinus E (p x)
   have hAp (ξ : Fin 4 → ℝ) (z : C₄) :
       (∑ i : Fin 4, ξ i • Ap i z) = rm (Kp (v ξ) (sp z)) :=
     native_plus_column_sum E (p x) (fun j => cp j (p x)) rm (fun i => q • Y i) ξ z
-  run_tac do liftM (recordBoundary "PLUS_COLUMNS_MATCH_ACTUAL_SYMBOL")
   have hAm (ξ : Fin 4 → ℝ) (z : C₄) :
       (∑ i : Fin 4, ξ i • Am i z) = rp (Km (v ξ) (sm z)) :=
     native_minus_column_sum E (p x) (fun j => cm j (p x)) rp (fun i => q • Y i) ξ z
-  run_tac do liftM (recordBoundary "MINUS_COLUMNS_MATCH_ACTUAL_SYMBOL")
   let kp (t : T) := (Kp t).toLinearMap
   let km (t : T) := (Km t).toLinearMap
   let S (t : T) := swapPair (rp.comp ((km t).comp sm)) (rm.comp ((kp t).comp sp))
@@ -427,7 +400,6 @@ let VM := TwistedMinus E;
       _ = G x (WithLp.toLp 2 (rp (Km (v ξ) (sm (WithLp.ofLp (H x z)).2)),
           rm (Kp (v ξ) (sp (WithLp.ofLp (H x z)).1)))) := by rw [hAm, hAp]
       _ = _ := rfl
-  run_tac do liftM (recordBoundary "LITERAL_B625_SYMBOL_IS_THE_SAME_CHIRAL_ACTION")
   let κ : T → T → ℂ := fun a b => (-2 : ℂ) * (roundInner (p x) a b : ℂ)
   have hp (a b : T) (z : VP (p x)) : km a (kp b z) + km b (kp a z) = κ a b • z :=
     twisted_clifford_relations.1 E (p x) a b z
@@ -453,7 +425,5 @@ let VM := TwistedMinus E;
   rw [← Complex.ofReal_neg]
   exact algebraMap_smul ℂ (-(q * ∑ i : Fin 4, ξ i * ξ i) : ℝ) (P (p x) z)
 
-run_cmd recordBoundary "SAME_ACTUAL_PROJECTED_CLIFFORD_SQUARE_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeProjectedDiracPrincipalSymbol

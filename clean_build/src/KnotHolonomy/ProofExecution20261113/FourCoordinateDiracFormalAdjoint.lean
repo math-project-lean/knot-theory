@@ -11,7 +11,7 @@ open MeasureTheory Set
 open scoped ContDiff MeasureTheory BigOperators InnerProductSpace
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
@@ -19,23 +19,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateDiracFormalAdjoint
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B318:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_886a009f3fed_B318_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B318" then
-    IO.FS.withFile "B318_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 
@@ -106,7 +89,6 @@ private theorem integral_complex_direction_zero (q : E4 → ℂ) (hq : ContDiff 
   · change Complex.im (∫ x : E4, direction i q x) = 0
     exact (Complex.imCLM.integral_comp_comm hInt).symm.trans (hParts Complex.imCLM)
 
-run_cmd recordBoundary "ACTUAL_REAL_AND_COMPLEX_DIRECTIONAL_INTEGRALS_END"
 
 private theorem compact_inner_integrable {v s : E4 → Coordinates}
     (hv : Continuous v) (hs : Continuous s) (hC : HasCompactSupport v) :
@@ -149,7 +131,6 @@ private theorem inner_directional_parts (v s : E4 → Coordinates)
   rw [integral_add hInt1 hInt2] at hZero
   exact eq_neg_iff_add_eq_zero.mpr hZero
 
-run_cmd recordBoundary "COMPLEX_HERMITIAN_DIRECTIONAL_INTEGRATION_BY_PARTS_END"
 
 private abbrev adjointApply (T : E4 → Operator) (φ : E4 → Coordinates) (x : E4) : Coordinates :=
   (T x).adjoint (φ x)
@@ -228,8 +209,6 @@ theorem original_euclidean_dirac_formal_adjoint :
     integral_finsetSum Finset.univ (fun i _ => hLeft i),
     integral_finsetSum Finset.univ (fun i _ => hRight i), hSum]
 
-run_cmd recordBoundary "FINITE_DIRAC_ADJOINT_INTEGRABLE_GREEN_IDENTITY_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateDiracFormalAdjoint

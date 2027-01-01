@@ -1,16 +1,13 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeOperatorOfTheSamePeriodicReturnIsItsDeckAveragedValue
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameDeckProjectionPreservesTheActualPhysicalSquareCutoff
-import KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDPeriodicBodyHasItsExactTwoSquareCutoffDefects
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarOperatorPreservesTheActualPhysicalSupport
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetHasItsActualLocalInvariantCoverRead
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open scoped InnerProductSpace _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 450000
@@ -19,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRightPhysicalScalarBody
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1195:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c6e478529589_B1195_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V := Model 4
 private abbrev Color := EuclideanSpace ℝ (Fin ASDDomains.coefficientDimension)
@@ -113,7 +98,6 @@ private theorem cutoff_zero_germ {χ : V → ℝ} {coord : V → V} (hCoord : Co
   · intro i j
     rw [((hb j).fderiv_eq (𝕜 := ℝ)), fderiv_const_apply, zero_apply]
 
-run_cmd recordBoundary "ACTUAL_HAAR_PULL_AE_AND_CUTOFF_ZERO_GERM"
 
 private theorem average_ae_congr {μ : Measure V} (Γ : Subgroup Deck) [Fintype Γ]
     (hMP : ∀ h : Γ, MeasurePreserving (h.val.1.symm : V → V) μ μ)
@@ -199,7 +183,6 @@ private theorem exact_average_fixed (Γ : Subgroup Deck) [Fintype Γ] (w : V →
   simp only [fullCoverTensorDeckAverage, hw, Finset.sum_const, Finset.card_univ,
     ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, inv_mul_cancel₀ hCard, one_smul]
 
-run_cmd recordBoundary "ACTUAL_DECK_AVERAGE_AND_SMOOTH_SQUARE_SUPPORT"
 
 section AffinePull
 local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
@@ -241,7 +224,6 @@ private theorem affine_pull_color
   exact affine_ae hEmb (ENNReal.ofReal_pos.mpr hm).ne' hMap' hLeft hp
 
 
-run_cmd recordBoundary "ACTUAL_AFFINE_COLOR_PULL_AND_FIXED_INVERSE"
 
 private theorem pointwise_l2_postcompose {X Z E F : Type}
     [MeasurableSpace X] [MeasurableSpace Z]
@@ -257,7 +239,6 @@ private theorem pointwise_l2_postcompose {X Z E F : Type}
   refine ⟨mapOut.comp pull, fun f => ?_⟩
   exact (out.coeFn_compLpL (pull f)).trans ((hPull f).mono fun z hz => congrArg out hz)
 
-run_cmd recordBoundary "POINTWISE_L2_POSTCOMPOSITION_IN_EXACT_NORMED_TYPES"
 
 section TensorPull
 attribute [local instance] originalCoverAdjointNormedGroup originalCoverAdjointNormedSpace
@@ -280,15 +261,12 @@ private theorem actual_pull (ads : Color ≃ₗᵢ[ℝ] Ad)
       ∀ pred : Torus → Prop, (∀ᵐ z ∂torusVolume, pred z) → ∀ᵐ x ∂μQ, pred (τ x) := by
   intro μQ chart τ
   obtain ⟨pull, hPull, hRight, hFrom⟩ := affine_pull_color x0 L hJac hvol Q hQ hBox
-  run_tac liftM (recordBoundary "SAME_COLOR_PULL_SELECTED")
   obtain ⟨P, hP⟩ := pointwise_l2_postcompose (E := Color) (F := Tensor) (τ := τ) pull hPull (encode ads)
-  run_tac liftM (recordBoundary "SAME_L2_TENSOR_POSTCOMPOSITION_SELECTED")
   exact ⟨P, hP, hRight, hFrom⟩
 
 end TensorPull
 end AffinePull
 
-run_cmd recordBoundary "ACTUAL_AFFINE_HAAR_PULL_BOUNDED_AND_FIXED_INVERSE"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -450,7 +428,6 @@ private def literalOriginalJudgment : Prop :=
                 ∃ aχ : Core, aχ.val.val = actualOriginalCoverTensorDescend S hGeom s 0 (square θ) ∧
                   (CutSquare y).val = coreJet aχ
 
-run_cmd recordBoundary "ORIGINAL_LITERAL_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -486,7 +463,6 @@ theorem same_native_scalar_right_composition_has_its_actual_physical_square_and_
     fun q => inferInstanceAs (NormedSpace ℝ (ASDAdjoint.AdjointFiber (S.bundle.Fiber q)))
   letI : MeasurableSpace P := borel P
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-  run_tac liftM (recordBoundary "ORIGINAL_GEOMETRY_INSTANCES_RETAINED")
   intro E J g Aref Dref ad μ hGeom Adj Tan AdjMap TanMap hAdj hTan s C U Core
     Q hQ hQU Fc muQ L Jnative Ynative covered coreJet lift Y hY read hCoreRead
     Gamma instGamma hDeck hMPdeck hDeckExact hDeckBack hInvariant χ η hχ hχQ hχDeck hη hηQ hηOne
@@ -495,19 +471,16 @@ theorem same_native_scalar_right_composition_has_its_actual_physical_square_and_
     chart τ region enc eval0 κ dκ ddκ R N0 IY hIY hN0Supp
     J0 D T aCoef bCoef cCoef Au Bu Cu hAu hBu hCu Pper
     M Scut Inv M1 M2 hM hM1 hM2 hCut0 hCut1 hCut2 hNative B ER hER square
-  run_tac liftM (recordBoundary "EXACT_ORIGINAL_DATA_NAMED_WITHOUT_REDUCING_TYPE")
   let e := encode ads
   obtain ⟨Pull, hPull0, hRight0, hFrom⟩ := actual_pull ads x0 Laff hjac hvol Q hQ hBox
   have hPull (f : H) : (fun x => Pull f x) =ᵐ[muQ] (fun x => e (f (τ x))) := hPull0 f
   have hChartRight (x : V) (hx : x ∈ Q) : chart (τ x) = x := hRight0 x hx
   have fromHaar {pred : Torus → Prop} (hp : ∀ᵐ z ∂muT, pred z) : ∀ᵐ x ∂muQ, pred (τ x) :=
     hFrom pred hp
-  run_tac liftM (recordBoundary "ACTUAL_AFFINE_PULL_INSTANTIATED_ON_NATIVE_BLOCK")
   let CutSquare : Y →L[ℝ] Y := Ret.comp (Pull.comp ((M.comp M).comp IY))
   let KY : Y →L[ℝ] Y := Ret.comp (Pull.comp (ER.comp IY))
   have hCompact : IsCompactOperator KY :=
     ((hER.comp_clm IY).clm_comp Pull).clm_comp Ret
-  run_tac liftM (recordBoundary "ACTUAL_B1174_BOUNDED_HAAR_PULL_AND_SAME_COMPACT_PERIODIC_DEFECT")
   let rsupp := chart ⁻¹' tsupport χ
   have hCoord : Continuous coord := continuous_const.add Laff.continuous
   have hκ (z : Torus) (hz : z ∉ rsupp) := cutoff_zero_germ hCoord (x := xp z) hz
@@ -596,7 +569,6 @@ theorem same_native_scalar_right_composition_has_its_actual_physical_square_and_
     change Ret (Pull (M (M (IY y)))) - N0 (R (Inv (M (IY y)))) =
       Ret (Pull (M (M (IY y)) - Pper (Scut (Inv (M (IY y))))))
     rw [← hReturn (Inv (M (IY y))), map_sub, map_sub]
-  run_tac liftM (recordBoundary "SUPPORTED_RIGHT_COMPOSITION_AND_IDENTICAL_DESCENDED_DEFECT")
   have hχInv (h : Gamma) (x : V) : χ (h.val.1.symm x) = χ x := by
     obtain ⟨j, hj, _⟩ := hDeckBack h
     have hh := hχDeck j (h.val.1.symm x)
@@ -636,7 +608,6 @@ theorem same_native_scalar_right_composition_has_its_actual_physical_square_and_
       (hPullSq y).mono fun x hx => (congrArg (η x • ·) hx).trans (eta_square (fun z => read y z) x)
     exact (hRetRead _).trans ((average_ae_congr Gamma hMPdeck he).trans
       (average_cutoff_square Gamma χ hχInv (fun z => read y z) (hInvariant y)))
-  run_tac liftM (recordBoundary "SAME_MEASURED_PHYSICAL_SQUARE_ON_ORIGINAL_Y")
   refine ⟨CutSquare, KY, hRightEq, hCompact, fun y => ⟨hRetSupp _, hSquareRead y⟩, ?_⟩
   intro a y hy θ hlo
   let w (x : V) : Tensor := (χ x)^2 • θ x
@@ -663,6 +634,5 @@ theorem same_native_scalar_right_composition_has_its_actual_physical_square_and_
   have hW : w = square θ := hwEq
   have hf : (avg (fun x => η x • w x)) = square θ := hLoc.trans hW
   exact hA.trans (congrArg (fun φ : V → Tensor => actualOriginalCoverTensorDescend S hGeom s 0 φ) hf)
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRightPhysicalScalarBodyHasItsActualCompactDefect

@@ -13,7 +13,7 @@ open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators InnerPro
 open scoped BoundedContinuousFunction NNReal Pointwise ComplexConjugate
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
@@ -29,20 +29,6 @@ private abbrev WordTable := Word → Field
 private abbrev Term := (E4 → Operator) × Word
 private abbrev volume4 : Measure E4 := volume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B415:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_56e8ca9aefe6_B415_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B415" then
-    IO.FS.withFile "B415_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev direction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 4) (f : E4 → F) (x : E4) : F := fderiv ℝ f x (basis i)
@@ -152,7 +138,6 @@ private theorem weak_add (i : Fin 4) {u v g h : Field}
   refine ⟨hgu.add hgv, huu.add huv, ?_⟩
   rw [integral_add hgu hgv, integral_add huu huv, heqU, heqV, neg_add]
 
-run_cmd recordBoundary "WEAK_EDGE_AND_L2_OPERATIONS"
 
 private abbrev evaluate (V : WordTable) (terms : List Term) : Field :=
   fun x => (terms.map fun t => t.1 x (V t.2 x)).sum
@@ -236,7 +221,6 @@ private theorem evaluate_correction (i : Fin 4) (A : Fin 4 → E4 → Operator)
     List.sum_ofFn, Function.comp_apply, Pi.neg_apply, neg_apply, Finset.sum_neg_distrib]
   abel
 
-run_cmd recordBoundary "FINITE_SOURCE_CERTIFICATES_READY"
 
 private abbrev Certificate (A : Fin 4 → E4 → Operator) (B : E4 → Operator)
     (V Fword : WordTable) (w : Word) : Prop :=
@@ -364,7 +348,6 @@ private theorem extend_table {K : Set E4} {A : Fin 4 → E4 → Operator} {B : E
       rw [hkeep (i :: w) hs]
       exact hEdges w i (by omega)
 
-run_cmd recordBoundary "SUPPORTED_TABLE_EXTENSION_READY"
 
 private theorem finite_regularity {K : Set E4} {A : Fin 4 → E4 → Operator} {B : E4 → Operator}
     {v f : Field} (hv : SupportedLp K v) (hEq : WeakEquation A B v f)
@@ -422,7 +405,6 @@ private theorem finite_regularity {K : Set E4} {A : Fin 4 → E4 → Operator} {
   exact ⟨V', (hkeep [] (Nat.zero_le r)).trans hzero, hV', hEdges',
     fun w hw => transfer_certificate (fun s hs => hkeep s (hs.trans hw)) (hCert w hw)⟩
 
-run_cmd recordBoundary "FINITE_REGULARITY_READY"
 
 theorem original_compact_weak_dirac_l2_direction_words :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -485,6 +467,5 @@ theorem original_compact_weak_dirac_l2_direction_words :
     exact supported_direction i hK.isClosed hu hw hwd
   exact finite_regularity ⟨hV, hVSupport⟩ hEq hA hB hBC lift r Fword hFzero hF hFEdges
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactWeakDiracAllOrderRegularity

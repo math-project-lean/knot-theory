@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.SourceNFScalarReadbackV2
 import KnotHolonomy.ProofExecution20261021.SourceCanonicalHolonomyReadback
-import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarScalarExtension
-import KnotHolonomy.Dots.Development.FlatCorrespondence.DiagonalExponentialCalculus
-import KnotHolonomy.ProofContracts20261013.ModuliSmoothComplement
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
@@ -10,7 +7,7 @@ noncomputable section
 set_option autoImplicit false
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 200000
 open Set Function Filter Topology Manifold MeasureTheory Bundle
 open scoped Manifold ContDiff Matrix Matrix.Norms.Elementwise InnerProductSpace
@@ -27,11 +24,6 @@ attribute [local instance] BoundaryTransport.boundaryMatrixAddCommGroup
   BoundaryTransport.boundaryMatrixModule BoundaryTransport.boundaryMatrixTopology
 attribute [local instance] LieRing.ofAssociativeRing
 namespace KnotHolonomy.ProofExecution20261021.SourceOriginalCollarGaugeNormalization
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalCollarGaugeNormalization.LAST.txt" "G0:01:PREFIX_SYNC_200K_NOT_PASS")
-  Lean.logInfo "G0:01:PREFIX_SYNC_200K_NOT_PASS"
 
 abbrev CircleForm := (s : Circle) → TangentSpace (𝓡 1) s →L[ℝ] ℝ
 
@@ -196,9 +188,6 @@ theorem nativeCorrection_near (m : ℕ) (hm : 2 ≤ m) (omega : ℝ) (beta : Cir
   rw [globalCorrection, if_pos hd, hi, (cutoff_spec m hm).2.1 _ hx.le, one_mul]
   rfl
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalCollarGaugeNormalization.LAST.txt" "G0:02:ACTUAL_EXTENSION_PREFIX_EOF_NOT_PASS")
-  Lean.logInfo "G0:02:ACTUAL_EXTENSION_PREFIX_EOF_NOT_PASS"
 set_option maxHeartbeats 2400000
 
 private theorem nativeCorrection_germ (m : ℕ) (hm : 2 ≤ m) (omega : ℝ) (beta : CircleForm)
@@ -292,10 +281,6 @@ theorem gauge_based (m : ℕ) (hm : 2 ≤ m) (omega : ℝ) (beta : CircleForm) :
   have hd : sourceBasepoint m ∉ extensionDomain m hm := fun h => hb h.1
   classical
   simp only [gaugeFunction, globalCorrection, hd, ↓reduceIte, meridian_zero]
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalCollarGaugeNormalization.LAST.txt" "G0:03:ACTUAL_SU2_ACTION_NOT_PASS")
-  Lean.logInfo "G0:03:ACTUAL_SU2_ACTION_NOT_PASS"
 
 private theorem meridian_H_commute (q : ℝ) :
     (SU2Characters.meridian q : Matrix2) * KnotHolonomy.Analysis.SU2AngularConnection.H =
@@ -473,10 +458,6 @@ theorem family_collar (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResidueInter
       (sourceBeta m hm lambda.val (SourceNFScalarReadbackV2.familyBeta m hm lambda chi tau)) (r0 m hm) :=
   normalized_native_from_scalar m hm lambda.val _ (family_beta_smooth m hm lambda chi tau)
     (fixedFamily m hm lambda chi tau) (SourceNFScalarReadbackV2.fixed_family_scalar_readback m hm lambda chi tau)
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalCollarGaugeNormalization.LAST.txt" "G1:04:ACTUAL_ALL_PARAMETER_NF_NOT_PASS")
-  Lean.logInfo "G1:04:ACTUAL_ALL_PARAMETER_NF_NOT_PASS"
 
 theorem reference_compatible (m : ℕ) (hm : 2 ≤ m) (omega : ℝ) (n ell : ℕ)
     (hcompat : (n : ℝ)*omega=(ell : ℝ))
@@ -689,9 +670,6 @@ theorem familyB_readback :
 #check (@KnotHolonomy.ProofExecution20261021.SourceOriginalCollarGaugeNormalization.familyB : ∀ (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResidueInterval m) (chi : ℝ → ℝ) (tau : ℝ),
   ChernSimonsFunctional.SmoothForm (sourceRepresentative m))
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalCollarGaugeNormalization.LAST.txt" "G1:05:SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "G1:05:SOURCE_EOF_NOT_PASS"
 end KnotHolonomy.ProofExecution20261021.SourceOriginalCollarGaugeNormalization
 attribute [local instance] KnotHolonomy.Dots.Development.BoundaryTransport.boundaryMatrixAddCommGroup
   KnotHolonomy.Dots.Development.BoundaryTransport.boundaryMatrixModule

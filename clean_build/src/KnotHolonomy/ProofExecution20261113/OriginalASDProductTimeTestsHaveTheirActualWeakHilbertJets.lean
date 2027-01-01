@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013
 open scoped ContDiff InnerProductSpace ENNReal BigOperators _root_.Topology
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 320000
@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDProductTimeTestsHaveThe
 open _root_.Topology
 open KnotHolonomy.Dots.Development.SphereIntegration
 open KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1231:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_12d894939046_B1231_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -69,7 +57,6 @@ private def literalOriginalJudgment : Prop :=
               ∫ p : B × ℝ, inner ℂ (g p) (f j.castSucc p) ∂(μ.prod dt)
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem uniform_time_difference {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     (f f₁ : ℝ → A) (C : ℝ) (hD : ∀ t, HasDerivAt f (f₁ t) t)
@@ -172,7 +159,6 @@ private theorem slice_hasDerivative {X A : Type*} [MeasurableSpace X] [NormedAdd
     _ = ((angularMassFactor μ * C) * ‖s - t‖) * ‖s - t‖ := by ring
     _ ≤ c * ‖s - t‖ := mul_le_mul_of_nonneg_right hs.le (norm_nonneg _)
 
-run_cmd recordBoundary "UNIFORM_POINTWISE_ESTIMATES_AND_ACTUAL_ANGULAR_L2_DIFFERENTIATION"
 
 private theorem derivative_zero_off_closed_interval
     {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -245,7 +231,6 @@ private theorem product_L2_pair_integrable {X A : Type*} [MeasurableSpace X]
   filter_upwards [hg.coeFn_toLp, hf.coeFn_toLp] with p hp hq
   rw [hp, hq]
 
-run_cmd recordBoundary "ACTUAL_FULL_TIME_INTEGRATION_BY_PARTS_AND_PRODUCT_PAIR_INTEGRABILITY"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -266,7 +251,6 @@ theorem actual_physical_product_tests_supply_their_literal_time_weak_graph : lit
     (hSliceMem j t).toLp (fun x : B => f j.castSucc (x,t))
   have hRead (j : Fin 3) (t : ℝ) :
       (fun x : B => u j t x) =ᵐ[μ] fun x => f j.castSucc (x,t) := (hSliceMem j t).coeFn_toLp
-  run_tac liftM (recordBoundary "ACTUAL_FINITE_PATCHED_ANGULAR_SLICES")
   have hCont (j : Fin 3) : Continuous (u j) :=
     slice_continuous μ (fun x t => f j.castSucc (x,t)) (fun x t => f j.succ (x,t))
       (u j) (hRead j) hC (hDeriv j) (hBound j.succ)
@@ -300,7 +284,6 @@ theorem actual_physical_product_tests_supply_their_literal_time_weak_graph : lit
     (hCont j).memLp_of_hasCompactSupport (hCompact j)
   let z (j : Fin 3) : L := (hUMem j).toLp (u j)
   have hZ (j : Fin 3) : (fun t : ℝ => z j t) =ᵐ[dt] u j := (hUMem j).coeFn_toLp
-  run_tac liftM (recordBoundary "ACTUAL_TIME_DERIVATIVES_AND_COMPACT_TIME_L2_VALUES")
   refine ⟨u, z, hRead, fun j => ⟨(hCont j).stronglyMeasurable, hUMem j, hZ j⟩,
     hSupport, hUDeriv, ?_, ?_⟩
   · intro basis j k ψ hψ _hψSupp
@@ -340,7 +323,6 @@ theorem actual_physical_product_tests_supply_their_literal_time_weak_graph : lit
     filter_upwards [ht, hRead j t] with x hx hxj
     rw [hx, hxj]
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms actual_physical_product_tests_supply_their_literal_time_weak_graph
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDProductTimeTestsHaveTheirActualWeakHilbertJets

@@ -10,7 +10,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateFlatWeakEquationSecondL6Derivative
@@ -18,23 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateFlatWeakEquationSeco
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter Function
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators Matrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B474:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_46b23686fa1d_B474_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B474" then
-    IO.FS.withFile "B474_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ : Measure E4 := volume
 private abbrev C4 := EuclideanSpace ℂ (Fin 2 × Fin 2)
@@ -159,7 +142,6 @@ private theorem real_directional_mollification (k : E4 → ℝ)
       (congrArg (fun T : E4 →L[ℝ] C4 => T (basis i)) hD).symm
     _ = _ := hAct
 
-run_cmd recordBoundary "REAL_WEAK_DERIVATIVES_COMMUTE_WITH_ACTUAL_MOLLIFICATION"
 
 private abbrev Directional (w : E4 → ℝ) (l : Fin 4) (x : E4) : ℝ :=
   fderiv ℝ w x (basis l)
@@ -258,7 +240,6 @@ private theorem differentiate_flat_row (B : Fin 4 → Fin 4 → ℝ)
   simpa only [sum_apply, smul_apply, smul_eq_mul] using
     (congrArg (fun L : E4 →L[ℝ] ℝ => L (basis l)) hDeriv.fderiv).symm
 
-run_cmd recordBoundary "EXACT_AFFINE_HAAR_MOLLIFIED_ROWS_AND_MIXED_CLASSICAL_DERIVATIVES"
 
 private abbrev DualExp : ENNReal := ENNReal.ofReal (6 / 5)
 
@@ -376,7 +357,6 @@ private theorem compact_weakDerivative_indicator {K : Set E4} (hK : IsCompact K)
   · exact Set.indicator_of_mem hx _
   · rw [Set.indicator_of_notMem hx, hzero hx]
 
-run_cmd recordBoundary "LP_PAIRING_LIMITS_AND_LITERAL_COMPACT_REPRESENTATIVE_SUPPORT_READY"
 
 theorem original_flat_coulomb_same_second_weak_l6_derivatives :
   let μ : Measure E4 := volume;
@@ -515,8 +495,6 @@ theorem original_flat_coulomb_same_second_weak_l6_derivatives :
     Function.support_subset_iff'.2 (fun x hx => Set.indicator_of_notMem hx _),
     weakDerivative_congr_output hLeft hIndicator.symm, weakDerivative_congr_output hRight hIndicator.symm⟩
 
-run_cmd recordBoundary "ACTUAL_SAME_MIXED_SECOND_WEAK_DERIVATIVE_IN_L6_WITH_LITERAL_SUPPORT_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateFlatWeakEquationSecondL6Derivative

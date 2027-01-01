@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.GaugeGeometry.ManifoldGauge
-import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import Mathlib.Topology.Algebra.Module.Alternating.Basic
 
 /-!

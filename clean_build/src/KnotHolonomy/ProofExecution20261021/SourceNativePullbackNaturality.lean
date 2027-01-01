@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceExistingFamilyTransport
-import KnotHolonomy.Dots.Development.GaugeGeometry.GlobalCurvatureCovariance
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativePathTransport
 
 /-!
 Actual native curvature and parallel-frame pullback naturality.
@@ -25,11 +23,6 @@ namespace KnotHolonomy.ProofExecution20261021.SourceNativePullbackNaturality
 
 attribute [local instance] BoundaryTransport.boundaryMatrixAddCommGroup
   BoundaryTransport.boundaryMatrixModule BoundaryTransport.boundaryMatrixTopology
-
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourceNativePullbackNaturality.LAST.txt" "SOURCE_BOUNDARY_START_NATIVE_PULLBACK_NATURALITY\n"
-  Lean.logInfo "SOURCE_BOUNDARY_START_NATIVE_PULLBACK_NATURALITY"
 
 /-- The same actual pulled form and actual constant frame as the frozen constructor. -/
 def framedPullback {K L : Representative}
@@ -122,11 +115,6 @@ theorem complementChartForm_pullback_eventuallyEq {K L : Representative}
     he.continuousAt.eventually ((isOpen_extChartAt_source b).mem_nhds hb)] with y hy hyb
   exact complementChartForm_pullback e A a b hy hyb
 
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourceNativePullbackNaturality.LAST.txt" "SOURCE_BOUNDARY_BEFORE_CHART_VELOCITY\n"
-  Lean.logInfo "SOURCE_BOUNDARY_BEFORE_CHART_VELOCITY"
-
 /-- Genuine coordinate velocity naturality at the centered source and target charts. -/
 theorem coordinateMap_chartVelocity {K L : Representative}
     (e : Complement K ≃ₘ⟮𝓡 3, 𝓡 3⟯ Complement L)
@@ -161,11 +149,6 @@ theorem coordinateMap_chartVelocity {K L : Representative}
   change fderiv ℝ (coordinateMap e p (e p)) x (chartVelocity K p p u) =
     chartVelocity L (e p) (e p) (mfderiv (𝓡 3) (𝓡 3) e p u) at h
   exact h
-
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourceNativePullbackNaturality.LAST.txt" "SOURCE_BOUNDARY_NATIVE_PULLBACK_CHART_GERMS_DECLARED\n"
-  Lean.logInfo "SOURCE_BOUNDARY_NATIVE_PULLBACK_CHART_GERMS_DECLARED"
 
 /-- Naturality of the original actual complementCurvature, with all C2 and
 coefficient regularity premises supplied by e and A themselves. -/
@@ -227,11 +210,6 @@ theorem framedPullback_flat {K L : Representative}
   rw [complementCurvature_framedPullback, hflat]
   simp
 
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourceNativePullbackNaturality.LAST.txt" "SOURCE_BOUNDARY_NATIVE_PULLBACK_CURVATURE_AND_FLAT_DECLARED\n"
-  Lean.logInfo "SOURCE_BOUNDARY_NATIVE_PULLBACK_CURVATURE_AND_FLAT_DECLARED"
-
 /-- The real-curve tangent uses the existing canonical source unit tangent. -/
 theorem realCurveTangent_comp {K L : Representative}
     (e : Complement K ≃ₘ⟮𝓡 3, 𝓡 3⟯ Complement L) (γ : ℝ → Complement K) (t : ℝ)
@@ -261,11 +239,6 @@ def conjugateFrame (g : SU2) (U : ℝ → SU2) : ℝ → SU2 := fun t => g * U t
 @[simp] theorem conjugateFrame_initial (g : SU2) (U : ℝ → SU2) (t₀ : ℝ)
     (hU : U t₀ = 1) : conjugateFrame g U t₀ = 1 := by
   simp only [conjugateFrame, hU, mul_one, mul_inv_cancel]
-
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourceNativePullbackNaturality.LAST.txt" "SOURCE_BOUNDARY_BEFORE_CONJUGATE_DERIVATIVE\n"
-  Lean.logInfo "SOURCE_BOUNDARY_BEFORE_CONJUGATE_DERIVATIVE"
 
 /-- Actual ODE naturality: no uniqueness or regularity of totalized solutions
 is assumed. The derivative is transported by differentiating constant products. -/
@@ -320,11 +293,6 @@ theorem framedPullback_adjoint_parallel {K L : Representative}
     (framedPullback e g A).mem_su2 γ (conjugateFrame g U) X t
     (framedPullback_parallel e g A γ hγ U hU t)
 
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourceNativePullbackNaturality.LAST.txt" "SOURCE_BOUNDARY_NATIVE_PULLBACK_PARALLEL_DECLARED\n"
-  Lean.logInfo "SOURCE_BOUNDARY_NATIVE_PULLBACK_PARALLEL_DECLARED"
-
 open KnotHolonomy.Handoff20261011.ActualTargetBirthInputs
 open KnotHolonomy.Handoff20261011.TargetConvention
 
@@ -337,11 +305,6 @@ theorem framedPullback_retainedReference_flat {K : Representative}
   exact framedPullback_flat e g (HonestLift.retainedReference m hm lambda)
     (targetReferenceForm_flat m hm lambda.val) p
 
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourceNativePullbackNaturality.LAST.txt" "SOURCE_BOUNDARY_RETAINED_REFERENCE_FLAT_DECLARED\n"
-  Lean.logInfo "SOURCE_BOUNDARY_RETAINED_REFERENCE_FLAT_DECLARED"
-
 /-- Existing actual retained full flatness supplies this endpoint directly. -/
 theorem framedPullback_retainedFull_flat {K : Representative}
     (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResidueInterval m)
@@ -350,11 +313,6 @@ theorem framedPullback_retainedFull_flat {K : Representative}
     complementCurvature K (framedPullback e g (HonestLift.retainedFull m hm lambda)).form p = 0 := by
   exact framedPullback_flat e g (HonestLift.retainedFull m hm lambda)
     (targetFullNativeForm_flat m hm (targetFullResidueParameter m hm lambda)) p
-
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourceNativePullbackNaturality.LAST.txt" "SOURCE_BOUNDARY_RETAINED_FULL_FLAT_DECLARED\n"
-  Lean.logInfo "SOURCE_BOUNDARY_RETAINED_FULL_FLAT_DECLARED"
 
 /-- The baseline also uses its pre-existing actual flatness proof. -/
 theorem framedPullback_targetBaseline_flat {K : Representative}
@@ -374,10 +332,5 @@ theorem framedPullback_targetBaseline_flat {K : Representative}
     (targetBaseline m hm).flat
   change complementCurvature K (framedPullback e g A).form p = 0
   exact framedPullback_flat e g A hA p
-
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourceNativePullbackNaturality.LAST.txt" "SOURCE_EOF_NATIVE_PULLBACK_NATURALITY_NOT_A_PASS\n"
-  Lean.logInfo "SOURCE_EOF_NATIVE_PULLBACK_NATURALITY_NOT_A_PASS"
 
 end KnotHolonomy.ProofExecution20261021.SourceNativePullbackNaturality

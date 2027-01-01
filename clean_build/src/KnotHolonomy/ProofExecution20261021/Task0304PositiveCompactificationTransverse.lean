@@ -1,5 +1,4 @@
 import KnotHolonomy.Family.DoubleTwistSeifertPositiveBandSurface
-import KnotHolonomy.Geometry.OrientedSphereChart
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!

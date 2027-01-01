@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4RoundJetCoordinates
 import KnotHolonomy.ProofExecution20261113.S4RoundL2Projection
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Logic.Equiv.Fin.Basic
 
@@ -27,23 +25,6 @@ private abbrev Coordinates (n : ℕ) := EuclideanSpace ℂ (Fin n)
 private abbrev Blocks (n : ℕ) := PiLp 2 (fun _ : Fin 5 => Coordinates n)
 private abbrev End (n : ℕ) := Coordinates n →L[ℂ] Coordinates n
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B239:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3912b318a655_B239_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B239" then
-    IO.FS.withFile "B239_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def index (n : ℕ) : (Σ _ : Fin 5, Fin n) ≃ Fin (5 * n) :=
   (Equiv.sigmaEquivProd (Fin 5) (Fin n)).trans finProdFinEquiv
@@ -86,7 +67,6 @@ private theorem radialCoordinate_complex_squares (p : S4) :
       simp only [pow_two, map_mul, Complex.ofRealHom_eq_coe]
     _ = 1 := by rw [h, map_one]
 
-run_cmd recordBoundary "FLATTEN_AND_RADIAL_COORDINATES_END"
 
 private def blockMap (n : ℕ) {M : Type*} [NormedAddCommGroup M] [NormedSpace ℂ M]
     (f : Fin 5 → M →L[ℂ] Coordinates n) : M →L[ℂ] Blocks n :=
@@ -164,7 +144,6 @@ private theorem eraseRadial_norm (n : ℕ) (p : S4) (y : Blocks n) :
   rw [hSq]
   exact le_add_of_nonneg_left (mul_self_nonneg _)
 
-run_cmd recordBoundary "RADIAL_COMPLEMENT_END"
 
 private def blockProject (n : ℕ) (A : End n) : Blocks n →L[ℂ] Blocks n :=
   blockMap n (fun i => A.comp (PiLp.proj 2 (fun _ : Fin 5 => Coordinates n) i))
@@ -233,7 +212,6 @@ private theorem block_action_continuous (n : ℕ) (P : S4 → End n) (hP : Conti
   let pack := (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin 5 => Coordinates n)).symm
   exact pack.continuous.comp (continuous_pi hCoord)
 
-run_cmd recordBoundary "BLOCK_PROJECTOR_CONTINUITY_END"
 
 
 theorem exists_round_measured_jet_projector :
@@ -348,8 +326,6 @@ theorem exists_round_measured_jet_projector :
     filter_upwards [h] with p hp
     simpa only [e.apply_symm_apply] using (hFixed p (e.symm (f p))).2 hp
 
-run_cmd recordBoundary "MEASURED_PROJECTOR_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4RoundMeasuredJetProjector
 

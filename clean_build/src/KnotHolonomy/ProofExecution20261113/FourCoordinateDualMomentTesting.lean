@@ -19,23 +19,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateDualMomentTesting
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B348:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d9db0648bb16_B348_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B348" then
-    IO.FS.withFile "B348_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev μ : Measure E4 := volume
@@ -138,7 +121,6 @@ private theorem local_readouts (p : ℝ) (hp : 2 < p) (v : E4 → ℝ) (n : ℕ)
       show localMoment p v n x = 0 from indicator_of_notMem hx _]
     simp [Real.zero_rpow hq.ne']
 
-run_cmd recordBoundary "MEASURABLE_BOUNDED_ACTUAL_DUAL_TESTS_END"
 
 
 private theorem cancel_dual_bound (p J A : ℝ) (hp : 2 < p) (hJ : 0 ≤ J) (hA : 0 ≤ A)
@@ -206,7 +188,6 @@ private theorem finite_local_moment (p : ℝ) (hp : 2 < p) (F : L2Real)
   rw [hJN]
   exact ENNReal.ofReal_le_ofReal (cancel_dual_bound p J A hp hJ hA hAt)
 
-run_cmd recordBoundary "ACTUAL_FINITE_BOTH_MOMENTS_AND_CANCELLATION_END"
 
 private theorem whole_moment (p : ℝ) (hp : 2 < p) (F : L2Real)
     (A : ℝ) (hA : 0 ≤ A) (hDual : DualBound p F A) :
@@ -251,7 +232,6 @@ private theorem memLp_from_moment (p : ℝ) (hp : 0 < p) (F : L2Real)
     (ENNReal.ofReal_pos.mpr hp).ne' ENNReal.ofReal_ne_top).mp
   simpa only [Real.norm_eq_abs, ENNReal.toReal_ofReal hp.le] using hInt
 
-run_cmd recordBoundary "ACTUAL_MONOTONE_GLOBAL_MOMENT_AND_MEMLP_END"
 
 theorem original_real_l2_dual_test_controls_lp_moment :
     let μ : Measure E4 := volume;
@@ -269,6 +249,5 @@ theorem original_real_l2_dual_test_controls_lp_moment :
   have hp0 : 0 < p := by linarith
   exact ⟨memLp_from_moment p hp0 F (hBound.trans_lt ENNReal.ofReal_lt_top), hBound⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateDualMomentTesting

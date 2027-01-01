@@ -15,20 +15,6 @@ universe u v w
 open Set Filter Submodule
 open scoped _root_.Topology
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B394:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c8c497de9e0f_B394_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B394" then
-    IO.FS.withFile "B394_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 section Hilbert
 
@@ -77,7 +63,6 @@ private theorem kernel_finite [CompleteSpace E]
   exact ⟨x₀, Metric.isClosed_closedBall.mem_of_tendsto hx₀
     (Eventually.of_forall fun n => hx (φ n)), φ, hφ, hx₀⟩
 
-run_cmd recordBoundary "CAUCHY_TRANSFER_AND_FINITE_KERNEL_READY"
 
 private theorem is_zero_of_orthogonal_mem_kernel
     (T : E →L[ℂ] H) {x : E} (hxO : x ∈ T.kerᗮ) (hTx : T x = 0) : x = 0 := by
@@ -141,7 +126,6 @@ private theorem orthogonal_coercivity [CompleteSpace E]
   rw [is_zero_of_orthogonal_mem_kernel T hz₀O hz₀T, norm_zero] at hz₀Norm
   exact zero_ne_one hz₀Norm
 
-run_cmd recordBoundary "ORTHOGONAL_COERCIVITY_READY"
 
 private theorem orthogonal_preimage [CompleteSpace E]
     (T : E →L[ℂ] H) {y : H} (hy : y ∈ T.range) :
@@ -189,7 +173,6 @@ private theorem closed_range_of_orthogonal_coercivity [CompleteSpace E]
 
 end Hilbert
 
-run_cmd recordBoundary "ORTHOGONAL_PREIMAGE_AND_CLOSED_RANGE_READY"
 
 theorem finite_kernel_closed_range_of_compact_embedding :
   ∀ (E : Type u) (F : Type v) (H : Type w)
@@ -211,7 +194,5 @@ theorem finite_kernel_closed_range_of_compact_embedding :
   exact ⟨kernel_finite i T C hest hseq, closed_range_of_orthogonal_coercivity T C' hcoercive,
     C', hC', hcoercive, fun y hy => orthogonal_preimage T hy⟩
 
-run_cmd recordBoundary "EXACT_WHOLE_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.ComplexCompactEmbeddingClosedRange

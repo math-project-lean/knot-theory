@@ -15,17 +15,11 @@ open KnotHolonomy.ProofContracts20261013.ModuliFourGeometry
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalAdjointCoulombNeumannInverseOnItsActualCompleteSpaces
 
-private def liveBoundary (name : String) : IO Unit := do
-  if (← IO.currentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e45145a1750d_B1097_LIVE.log" .append fun out => do
-      out.putStrLn name
-      out.flush
-
 private def recordBoundary (name : String) : Lean.Elab.Command.CommandElabM Unit := do
   let out ← IO.getStdout
   out.putStrLn ("B1097_BOUNDARY " ++ name)
   out.flush
-  liftM <| liveBoundary name
+  pure ()
 
 run_cmd recordBoundary "IMPORTS_READY"
 
@@ -486,7 +480,6 @@ private theorem bounded_solver {H : Submodule ℝ A} {P : Submodule ℝ G}
     (hLap : ∀ a : W, lapV a = ∑ i : Fin 4, a.val.2.2 i i) :
     SolverConclusion trace lift p K defect avgV lapV := by
   classical
-  run_tac liftM <| liveBoundary "SOLVER_PROOF_BEGIN"
   let Ya := LinearMap.ker defect.toLinearMap
   let Wa := LinearMap.ker avgV.toLinearMap
   have hOut (y : Ya) : Nonempty (Readout trace lift p K avgV lapV
@@ -498,12 +491,10 @@ private theorem bounded_solver {H : Submodule ℝ A} {P : Submodule ℝ G}
     intro h hh
     have hB := hBesov y.val.2 h hh
     exact ⟨hB.1, hB.2.2.trans (mul_le_mul_of_nonneg_left (norm_snd_le y.val) (by norm_num))⟩
-  run_tac liftM <| liveBoundary "EVERY_DATUM_HAS_ACTUAL_READOUT"
   let out (y : Ya) := Classical.choice (hOut y)
   let coords := signedCoords p hp Trace
   have hCoord (y : Ya) (j : I) : ((out y).datum j).val = coords y.val j :=
     datum_eq_signedCoords p hp Trace y.val (out y).datum (out y).bulk (out y).boundary j
-  run_tac liftM <| liveBoundary "CANONICAL_SIGNED_COORDINATES_IDENTIFIED"
   let allData : Ya →ₗ[ℝ] (I → P) :=
     { toFun := fun y => (out y).datum
       map_add' := by
@@ -520,7 +511,6 @@ private theorem bounded_solver {H : Submodule ℝ A} {P : Submodule ℝ G}
         change ((out (r • y)).datum j).val = r • ((out y).datum j).val
         rw [hCoord (r • y), hCoord y]
         exact congrFun (map_smul coords r y.val) j }
-  run_tac liftM <| liveBoundary "SIGNED_DATA_LINEAR"
   let liftValues : (I → LinearMap.ker avg.toLinearMap) →ₗ[ℝ] (I → H) :=
     LinearMap.pi (fun j => (LinearMap.ker avg.toLinearMap).subtype.comp (LinearMap.proj j))
   let observe : Ya →ₗ[ℝ] Lp C 2 μ :=
@@ -529,7 +519,6 @@ private theorem bounded_solver {H : Submodule ℝ A} {P : Submodule ℝ G}
     apply Lp.ext
     exact (lowerLp_read p hp (out y).solution.val.val.1).trans
       ((out y).value.trans ((readHLinear_ae 0 (fun j => (lift (out y).datum j).val)).symm))
-  run_tac liftM <| liveBoundary "LINEAR_HILBERT_READ_IDENTIFIED"
   let first : Wa →ₗ[ℝ] U p :=
     (LinearMap.fst ℝ (U p) ((Fin 4 → U p) × (Fin 4 → Fin 4 → U p))).comp
       (W.subtype.comp Wa.subtype)
@@ -543,7 +532,6 @@ private theorem bounded_solver {H : Submodule ℝ A} {P : Submodule ℝ G}
   let linearSolve : Ya →ₗ[ℝ] Wa :=
     linear_of_injective_read (fun y => (out y).solution) wRead wInj observe
       (fun y => hObserve y)
-  run_tac liftM <| liveBoundary "SOLUTION_VALUES_LINEAR"
   let cap := 3 * (Module.finrank ℝ C : ℝ) * K
   have hBound (y : Ya) : ‖linearSolve y‖ ≤ cap * ‖y‖ := by
     change ‖(out y).solution.val.val‖ ≤ cap * ‖y.val‖
@@ -783,31 +771,23 @@ let E4 := S4StereographicMetric.E4;
                             (∫ x : E4, inner ℝ (f x) (JH v 0 x) ∂μ))
 := by
   intro E4 B S μ σ F M A G V b d Smooth Weak C dc lapC normalC normal lap
-  run_tac liftM <| liveBoundary "B1094_FIRST_TELESCOPE_BEGIN"
   obtain ⟨hVol, H, avg, constant, trace, hWeak, hSmooth, hClosed, hFaithful, hAvg, hConst,
     hTrace, hCoercive, hTraceRead, P, hCompatible, hPClosed, inverse, hWeakSolve, hSmoothSolve,
     hEstimate⟩ :=
     OriginalUnitBallNeumannInverseSuppliesActualAdjointCoulombData.same_unit_ball_neumann_inverse_solves_original_adjoint_coulomb_data
-  run_tac liftM <| liveBoundary "B1094_FIRST_TELESCOPE_READ"
   refine ⟨hVol, H, avg, constant, trace, hWeak, hSmooth, hClosed, hFaithful, hAvg, hConst,
     hTrace, hCoercive, hTraceRead, P, hCompatible, hPClosed, inverse, hWeakSolve, hSmoothSolve, ?_⟩
   intro p hp
   letI : Fact (1 ≤ ENNReal.ofReal p) := ⟨ep_ge_one hp⟩
   intro ep dS surf N W₂
-  run_tac liftM <| liveBoundary "B1094_EXPONENT_BRANCH_BEGIN"
   obtain ⟨K, hK, hSmoothEstimate, hRough, hLiftSupply⟩ := hEstimate p hp
-  run_tac liftM <| liveBoundary "B1094_FIXED_ESTIMATE_READ"
   refine ⟨K, hK, hSmoothEstimate, hRough, ?_⟩
   intro C₀ I basis coord sumCoord VNorm VB
   obtain ⟨lift, hLift, hVector⟩ := hLiftSupply
-  run_tac liftM <| liveBoundary "B1094_FIXED_ADJOINT_LIFT_READ"
   refine ⟨lift, hLift, hVector, ?_⟩
   intro B₀ B₁ gap U Jets Weak
-  run_tac liftM <| liveBoundary "B1095_GRAPH_BEGIN"
   let target := Classical.choice (actual_target_graph p hp)
-  run_tac liftM <| liveBoundary "B1096_GRAPH_BEGIN"
   let domain := Classical.choice (actual_domain_graph p hp)
-  run_tac liftM <| liveBoundary "B1095_AND_B1096_FIELDS_READ"
   refine ⟨target.trace, domain.jets, target.carrier, ?_, target.closed, domain.closed,
     target.complete, domain.complete, domain.injective, target.defect, domain.average,
     domain.lap, target.defect_read, domain.average_read, domain.lap_read,

@@ -7,31 +7,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalReflectedNeumannHasItsFiniteTangentialWeakJetTower
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B991:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4f8f7dc3fbb6_B991_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B991" then
-    IO.FS.withFile "B991_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev E := S4StereographicMetric.E4
@@ -165,7 +147,6 @@ private theorem get_hessian {r M L c₀ : ℝ} (hr : 0 < r) (hCut : r/4 ≤ r) (
   exact ⟨H, fun j i => wd_ae (cut_ae hCut (g j)).symm Filter.EventuallyEq.rfl
       (fun φ hφ hK hSupp => hH j φ hφ hK hSupp i), hS⟩
 
-run_cmd recordBoundary "SAME_LP_RESTRICTION_AND_B971_HESSIAN"
 private def splitStep (ps : List Split) (ℓ : Dir) : List Split :=
   ps.flatMap fun p => [(p.1 ++ [ℓ], p.2), (p.1, p.2 ++ [ℓ])]
 
@@ -283,7 +264,6 @@ private structure Tower (r ρ : ℝ) (N : ℕ) (q : Fin 4 → Fin 4 → ℕ) (c 
     u (w ++ [ℓ]) = g w ℓ.val ∧ (∀ j, g (w ++ [ℓ]) j = H w j ℓ.val) ∧
     ∀ i j, WD ρ (H w i j) (H (w ++ [ℓ]) i j) ℓ.val
 
-run_cmd recordBoundary "EXACT_FORCE_TRANSPORT_USES_ONLY_PROPER_PREFIX_LENGTHS"
 
 private theorem base_tower {r M L c₀ : ℝ} (hr : 0 < r) (hM : 0 ≤ M) (hL : 0 ≤ L) (hc₀ : 0 < c₀)
     {q : Fin 4 → Fin 4 → ℕ} {c : MatrixField} (he : Elliptic r (aCoeff q c []) M L c₀)
@@ -374,7 +354,6 @@ private theorem advance_branch {r ρ R M L c₀ : ℝ} {N : ℕ}
     hK, hKsym, hm.mono_measure (measure_mono hCut),
     eq_ae (fun j => (cut_ae hCut (T.H w j ℓ.val)).symm) Filter.EventuallyEq.rfl (eq_cut hCut hEqNew)⟩
 
-run_cmd recordBoundary "B990_SINGLETON_CANCELED_IN_THE_SAME_B981_PDE_BEFORE_B971"
 
 private def lastDir (w : Word) : Dir := w.getLast?.getD ⟨0, by decide⟩
 
@@ -554,7 +533,6 @@ private theorem finite_tower {r R M L c₀ : ℝ} (hr : 0 < r) (hR : r < R)
     have hle := radius_le hr N
     exact tower_step T hp hle (hle.trans_lt hR) hM hL hc₀ hc (he.cut hle) hF
 
-run_cmd recordBoundary "FINITE_TOWER_AND_B986_SAME_HESSIAN_LINKS"
 
 set_option linter.unusedTactic false in
 theorem the_same_reflected_neumann_equation_has_its_actual_finite_tangent_tower :
@@ -625,6 +603,5 @@ let E4 := S4StereographicMetric.E4;
   obtain ⟨T⟩ := hAll
   exact ⟨T.u, T.g, T.H, T.baseU, T.baseG, T.solved, T.link⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalReflectedNeumannHasItsFiniteTangentialWeakJetTower

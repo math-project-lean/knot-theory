@@ -1,8 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceOriginalCollarGaugeNormalization
-import KnotHolonomy.ProofExecution20261021.SourceCanonicalHolonomyReadback
-import KnotHolonomy.FullContracts20261013.FloerConstruction
-import KnotHolonomy.Dots.Development.HolonomyPerturbation.CurveHolonomy
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementMeridianConvention
 
 noncomputable section
 set_option autoImplicit false

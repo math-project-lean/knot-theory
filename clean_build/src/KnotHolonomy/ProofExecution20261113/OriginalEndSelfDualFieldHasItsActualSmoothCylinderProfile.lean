@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOpenEndMetricHasItsActualProductGerm
 import KnotHolonomy.ProofExecution20261113.SmoothFirstCovariantTensor
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeOrthonormalFrame
 
 noncomputable section
 

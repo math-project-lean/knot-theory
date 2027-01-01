@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalDiskPushOffHasItsUniformCommonPolePath
-import KnotHolonomy.ProofExecution20261113.OriginalDiskGaussDegreeHasItsFixedOutwardInteger
-import KnotHolonomy.Dots.Development.SphereIntegration.ChartSmoothInverse
 
 noncomputable section
 set_option autoImplicit false

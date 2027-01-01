@@ -1,6 +1,5 @@
 import KnotHolonomy.Family.TwoTermRationalNumerator
 import KnotHolonomy.Handoff20261011.ClassicalGenusComparison
-import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import Mathlib.Geometry.Manifold.Diffeomorph
 
 noncomputable section

@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPeriodicReciprocalWeakEquationSuppliesItsFirstMeasuredJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarActualPeriodicAdjointTestsIdentifyItsMaximalH2Graph
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameLocalizedWeakSourceEntersThePeriodicStrongGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDSamePeriodicRealScalarJetsHaveSmoothPhysicalFourierCores
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPeriodicFormalAdjointHasItsActualPrincipalPart
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -14,18 +11,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDTwoNestedPeriodicCutoffsRegularizeTheSameReciprocalDistribution
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1365:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5a0c220423fa_B1365_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 
@@ -284,7 +269,6 @@ private theorem cutoff_reciprocal {r : ℕ}
     Finset.sum_neg_distrib]
   linarith only [ht]
 
-run_cmd recordBoundary "TWO_CUTOFFS_USE_THE_SAME_SIGNED_PRIMAL_PRODUCT"
 
 
 private abbrev ScalarLp := Lp ℂ 2 haar
@@ -402,7 +386,6 @@ private theorem smooth_periodic_is_graph {r : ℕ}
     rw [← read_represented,← read_represented,hD,hEq,hFirst]
   simpa only [hEqD] using hV₁ i
 
-run_cmd recordBoundary "EVERY_ACTUAL_SMOOTH_PERIODIC_TEST_HAS_THE_SAME_GRAPH_JETS"
 
 private abbrev combine {r : ℕ} (Au : Fin 4 → Fin 4 → Event r)
     (B : Fin 4 → Event r) (C : Event r)
@@ -442,26 +425,21 @@ private theorem weak_full_graph {r : ℕ}
     OriginalASDSamePeriodicRealScalarJetsHaveSmoothPhysicalFourierCores.the_same_real_periodic_H2_resolvent_has_an_actual_smooth_physical_core
       r J D T (by simpa only [read_represented] using hJ) (by simpa only [read_represented] using hD)
       (by simpa only [read_represented] using hT) f
-  run_tac liftM (recordBoundary "SMOOTH_APPROXIMANTS_FOR_WEAK_TESTS")
   let W (n : ℕ) := combine Au B C (V₀ n) (fun i => V₁ i n) (fun i j => V₂ i j n)
   have hWL : Tendsto W atTop (𝓝 (normOp J D T Au B C f)) := by
     have hCombine : Tendsto W atTop (𝓝 (combine Au B C (J f) (fun i => D i f) (fun i j => T i j f))) :=
       (pinned1365% OriginalASDScalarActualPeriodicAdjointTestsIdentifyItsMaximalH2Graph combined_tendsto)
         Au B C V₀ V₁ V₂ (J f) (fun i => D i f) (fun i j => T i j f) hL₀ hL₁ hL₂
-    run_tac liftM (recordBoundary "FIXED_JET_SLOT_LIMIT_BEFORE_OPERATOR_TRANSPORT")
     exact (normOp_apply J D T Au B C f).symm ▸ hCombine
-  run_tac liftM (recordBoundary "NORMAL_OPERATOR_LIMIT_FROM_FIXED_JET_SLOTS")
   have hLeft : Tendsto (fun n => inner ℝ u (W n)) atTop
       (𝓝 (inner ℝ u (normOp J D T Au B C f))) := tendsto_const_nhds.inner hWL
   have hZero : Tendsto (fun n => inner ℝ g (V₀ n)) atTop
       (𝓝 (inner ℝ g (J f))) := tendsto_const_nhds.inner hL₀
   have hFirst (i : Fin 4) : Tendsto (fun n => inner ℝ (du i) (V₁ i n)) atTop
       (𝓝 (inner ℝ (du i) (D i f))) := tendsto_const_nhds.inner (hL₁ i)
-  run_tac liftM (recordBoundary "FOUR_FIRST_PAIRING_LIMITS")
   have hRight : Tendsto (fun n => inner ℝ g (V₀ n) + ∑ i : Fin 4, inner ℝ (du i) (V₁ i n)) atTop
       (𝓝 (inner ℝ g (J f) + ∑ i : Fin 4, inner ℝ (du i) (D i f))) :=
     hZero.add (tendsto_finsetSum Finset.univ fun i _ => hFirst i)
-  run_tac liftM (recordBoundary "SAME_WEAK_PAIRING_LIMITS")
   apply tendsto_nhds_unique_of_forall hLeft hRight
   intro n
   have hRead : (fun z => W n z) =ᵐ[haar] fun z => physicalOp a b c (v n) (physicalRead z) :=
@@ -490,7 +468,6 @@ private theorem derivative_returns_to_physical {r : ℕ}
     _ = -inner ℝ u (D i f) := hJet i f
     _ = -pair u (jet i v) := congrArg Neg.neg (read_inner _ _ _ (hfi i))
 
-run_cmd recordBoundary "ACTUAL_GRAPH_DENSITY_AND_ALL_PHYSICAL_FIRST_TESTS"
 
 private theorem absorb_first_commutator {r : ℕ} (u du : HL r)
     (i : Fin 4) (q : Phys → ℝ) (hq : SmoothPeriodic q)
@@ -597,7 +574,6 @@ private theorem reciprocal_strong_graph {H : Type} [NormedAddCommGroup H] [Inner
   rw [hValue] at hf
   exact ⟨f,hValue,add_right_cancel hf⟩
 
-run_cmd recordBoundary "SAME_ACTUAL_GREEN_DUALITY_AND_STRONG_RECIPROCAL_GRAPH"
 
 set_option linter.style.haveILetI false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -728,7 +704,6 @@ theorem the_same_local_periodic_l2_weak_solution_has_its_first_jets_and_inner_st
       r J D T hJ hD hT hFlat a b c ε hε hSmall haε ha hb hc hper Au Bu Cu hAu hBu hCu
   obtain ⟨du,hDu,_,_⟩ := hFirst uχ s0 s1 hGraphOuter
   have hPhysDu := derivative_returns_to_physical J D hJRead hDRead uχ du hDu
-  run_tac liftM (recordBoundary "ACTUAL_OUTER_CUTOFF_AND_FIRST_DERIVATIVES")
   have hEtaInW : tsupport η ⊆ W := by
     intro x hx
     have hOne : χ x = 1 := interior_subset (s := {y : E | χ y = 1}) (hSuppη hx)
@@ -776,7 +751,6 @@ theorem the_same_local_periodic_l2_weak_solution_has_its_first_jets_and_inner_st
     have he := weak_full_graph J D T hJRead hDRead hTRead a b c Au Bu Cu hAu hBu hCu
       uη source (fun _ => 0) hEtaWeak h
     simpa only [inner_zero_left,Finset.sum_const_zero,add_zero] using he
-  run_tac liftM (recordBoundary "SAME_INNER_CUTOFF_AND_BOTH_LITERAL_FIRST_SOURCE_TERMS")
   obtain ⟨lambda,Rp,Rs,_,_,hRp,_,hRs,_,_,_⟩ :=
     OriginalASDScalarActualPeriodicAdjointTestsIdentifyItsMaximalH2Graph.the_actual_periodic_weak_adjoint_graph_is_the_same_strong_H2_graph
       r J D T hJ hD hT hFlat a b c ε hε hSmall haε ha hb hc hper Au Bu Bs Cu Cs hAu hBu hBs hCu hCs
@@ -795,6 +769,5 @@ theorem the_same_local_periodic_l2_weak_solution_has_its_first_jets_and_inner_st
   exact ⟨uχ,uη,source,du,f,hMχ u,hMη u,hDu,fun i v hv hp => hPhysDu i v ⟨hv,hp⟩,
     hSrc,hJf,hPsf⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTwoNestedPeriodicCutoffsRegularizeTheSameReciprocalDistribution

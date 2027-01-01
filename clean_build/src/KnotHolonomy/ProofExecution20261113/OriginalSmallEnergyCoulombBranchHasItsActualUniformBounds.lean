@@ -98,7 +98,7 @@ open OriginalUnitBallGaugeResidualHasItsActualSignedRows (metricConormal)
 open private dilation_maps_unitClosed from
   KnotHolonomy.ProofExecution20261113.OriginalUnitBallConnectionDilationKeepsItsActualCurvatureAndEnergy
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 private instance : IsFiniteMeasure μ :=

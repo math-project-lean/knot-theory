@@ -13,22 +13,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B202:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2164c1c15b60_B202_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B202" then
-    IO.FS.withFile "B202_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4FundamentalGaugeCurvatureTensor
 
 universe u
@@ -42,7 +26,6 @@ private abbrev DirectionDiffAt (p : S4) (X : DirectionField) : Prop :=
     (fun q : S4 => (⟨q, X q⟩ : TangentBundle (𝓡 4) S4)) p
 private abbrev Gamma := (q : S4) → TangentSpace (𝓡 4) q →ₗ[ℝ] Mat2
 
-run_cmd recordBoundary "BEGIN"
 
 -- Each entry is a composition of the actual connection evaluation and chart coordinates.
 private def gammaLinear (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -70,7 +53,6 @@ private def gammaLinear (E : ASDSectors.NativeSU2Bundle.{u} S4)
 private def gammaAlong (G : Gamma) (X : DirectionField) (q : S4) : Mat2 :=
   G q (X q)
 
-run_cmd recordBoundary "GAMMA_REAL_LINEAR_DONE"
 
 private theorem fundamental_gamma_along_mdiff (E : ASDSectors.NativeSU2Bundle.{u} S4)
     (A : CovariantDerivative (𝓡 4) ASDSectors.SU2Model E.Fiber)
@@ -90,7 +72,6 @@ private theorem fundamental_gamma_along_mdiff (E : ASDSectors.NativeSU2Bundle.{u
     (lift p) hmem).contMDiffAt (hopen.mem_nhds hmem)
   exact (hGamma.mdifferentiableAt (by simp)).comp p hX
 
-run_cmd recordBoundary "GAMMA_LOCAL_DIFFERENTIABLE_DONE"
 
 private def cartan (G : Gamma) (p : S4) (X Y : DirectionField) : Mat2 :=
   mvfderiv (𝓡 4) (gammaAlong G Y) p (X p) -
@@ -145,7 +126,6 @@ private theorem cartan_tensorial_right (G : Gamma) (p : S4)
       Matrix.mul_add, Matrix.add_mul]
     abel
 
-run_cmd recordBoundary "RIGHT_SLOT_LEIBNIZ_DONE"
 
 private theorem cartan_swap (G : Gamma) (p : S4) (X Y : DirectionField) :
     cartan G p X Y = -cartan G p Y X := by
@@ -178,7 +158,6 @@ private theorem cartan_tensorial_left (G : Gamma) (p : S4)
       _ = cartan G p X Y + cartan G p Z Y :=
         congrArg₂ (· + ·) (cartan_swap G p X Y).symm (cartan_swap G p Z Y).symm
 
-run_cmd recordBoundary "LEFT_SLOT_AND_ALTERNATION_DONE"
 
 private theorem cartan_tensor_lift (G : Gamma) (p : S4)
     (hG : ∀ Y : DirectionField, DirectionDiffAt p Y →
@@ -205,9 +184,7 @@ private theorem cartan_tensor_lift (G : Gamma) (p : S4)
   · intro X Y hX hY
     exact TensorialAt.mkHom₂_apply h₁ h₂ hX hY
 
-run_cmd recordBoundary "LITERAL_TENSOR_LIFT_DONE"
 
-run_cmd recordBoundary "WHOLE_ACTION_BEGIN"
 
 theorem fundamental_gauge_curvature_tensor_and_action :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -269,8 +246,6 @@ let Φ := fun (X Y : (q : S4StereographicMetric.S4) → TangentSpace (𝓡 4) q)
   rw [hF]
   exact hAction
 
-run_cmd recordBoundary "WHOLE_ACTION_DONE"
 
 end KnotHolonomy.ProofExecution20261113.S4FundamentalGaugeCurvatureTensor
 
-run_cmd recordBoundary "SOURCE_EOF"

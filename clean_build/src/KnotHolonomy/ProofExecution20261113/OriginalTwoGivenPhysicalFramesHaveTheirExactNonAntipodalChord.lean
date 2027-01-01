@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalWeightedComparisonsHaveTheSameEquivariantSpecialUnitaryNormalization
-import KnotHolonomy.ProofExecution20261113.OriginalNormalizedInfinityTransitionsGlueTheirActualSmallAnnularGauge
 
 noncomputable section
 set_option autoImplicit false

@@ -34,18 +34,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B185:{stage}:NOT_PASS {stamp}"
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4becbafbe9d8_B185_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "SMOOTH_OPERATIONS_BEGIN"
 
 private theorem smooth_directional_derivative
     (f : S4 → ℂ) (V : (q : S4) → TangentSpace (𝓡 4) q)
@@ -94,7 +82,6 @@ private theorem smooth_complex_smul_section
   exact (Bundle.contMDiffAt_section (IB := 𝓡 4) (F := TensorModel) (s := f • s) q).mpr
     (hProduct.congr_of_eventuallyEq hEq)
 
-run_cmd recordBoundary "POINTWISE_ALGEBRA_BEGIN"
 
 private theorem curvature_add_cancel {V : Type*} [AddCommGroup V]
     (xy xy' yx yx' bracket bracket' : V) :
@@ -110,7 +97,6 @@ private theorem curvature_scale_cancel {V : Type*} [AddCommGroup V] [Module ℂ 
   simp only [sub_smul, smul_sub]
   abel
 
-run_cmd recordBoundary "PLUS_INPUT_BEGIN"
 
 theorem twistedPlusDifferentialCurvature_section_linear :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -243,7 +229,6 @@ R (σ + τ) = R σ + R τ ∧ R (f • σ) = f p • R σ := by
     rw [hSecondScale X Y hY, hSecondScale Y X hX, hLeibniz σ hσ f hf p bracket, hBracket]
     exact curvature_scale_cancel _ _ _ _ _ _ _ _ _ _ _
 
-run_cmd recordBoundary "MINUS_INPUT_BEGIN"
 
 theorem twistedMinusDifferentialCurvature_section_linear :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -376,7 +361,6 @@ R (σ + τ) = R σ + R τ ∧ R (f • σ) = f p • R σ := by
     rw [hSecondScale X Y hY, hSecondScale Y X hX, hLeibniz σ hσ f hf p bracket, hBracket]
     exact curvature_scale_cancel _ _ _ _ _ _ _ _ _ _ _
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedDifferentialCurvatureLinearity
 

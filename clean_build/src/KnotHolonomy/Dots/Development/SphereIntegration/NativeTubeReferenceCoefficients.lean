@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeSourcePullback
-import KnotHolonomy.Dots.Development.ReferenceConnection.GlobalForm
 
 /-! Exact coefficients of the unchanged global reference in the positive true-speed tube frame. -/
 noncomputable section

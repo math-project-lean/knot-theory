@@ -24,24 +24,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameFirstHeatCoefficientInItsFix
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B750:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4c801d798ed9_B750_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B750" then
-    IO.FS.withFile "B750_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def nativeBetaZetaShape (e : Lean.Expr) : Lean.MetaM Lean.Expr := do
   let z ← Lean.Core.betaReduce (← Lean.Meta.zetaReduce e)
@@ -185,7 +167,6 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
               Matrix.kronecker (S4AmbientClifford.U θ) D * readM J U₁) =
           4 * (Real.sin (θ / 2) : ℂ) * Matrix.trace (D * F 0 1) := by
   intro E
-  run_tac do liftM (recordBoundary "BOUND_ORIGINAL_BUNDLE")
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
   letI := (plusRealPrebundle E).toFiberBundle
@@ -194,26 +175,19 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
   letI := (minusRealPrebundle E).toVectorBundle
   letI := S4TwistedComplexVectorBundle.plusComplexVectorBundle E
   letI := S4TwistedComplexVectorBundle.minusComplexVectorBundle E
-  run_tac do liftM (recordBoundary "SAME_CHIRAL_DICTIONARIES")
   intro a b c y N hN hAxis x hxP hxM B I C Pair F₈ H W idx Xi e V tBasis hBasis rT eP eM cp cm unP unM
     A nD gram gi tN dG γG F Cmat readM K pullGauge readP readMch curvP curvM
     potMatrix ordered J Vpot U₁ hJ hVpot hU₁
-  run_tac do liftM (recordBoundary "LITERAL_OPERATOR_INPUTS_BOUND")
   have centreAt :=
     S4SameChiralPotentialHasItsActualCentreMatrix.the_original_chiral_potential_reads_the_same_cartan_matrix_at_the_centre.{u}
       E a b c y N hN hxP hxM
-  run_tac do liftM (recordBoundary "B746_NATIVE_CHART_ARGUMENTS")
   have centreOperators := centreAt A J Vpot U₁
-  run_tac do liftM (recordBoundary "B746_NATIVE_OPERATOR_ARGUMENTS")
   have centreFrame := centreOperators hJ
-  run_tac do liftM (recordBoundary "B746_SAME_FRAME_VALUE")
   run_tac bindSamePotential
-  run_tac do liftM (recordBoundary "B746_SAME_CHIRAL_POTENTIAL_VALUE")
   have centreResult := centrePotential hU₁
   have hV : readM J Vpot = potMatrix := centreResult.1
   have hOrdered : potMatrix = (3 : ℂ) • (1 : W) + ordered := centreResult.2.1
   have hFirst : readM J U₁ = -(1 : W) - ordered := centreResult.2.2
-  run_tac do liftM (recordBoundary "SAME_B746_POTENTIAL_AND_FIRST_MATRIX")
   refine ⟨hV, hOrdered, hFirst, ?_⟩
   have axisData :=
     S4ActualNormalChartsMatchTheFixedAxisTube.the_same_actual_local_normal_chart_matches_the_fixed_axis_tube
@@ -234,7 +208,6 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
   have hGrade : -(Cmat 0 * Cmat 1 * Cmat 2 * Cmat 3) = S4AmbientClifford.G (x : E5) := by
     have hv := S4NativeClifford.OutwardVolume.native_outward_volume x frame hOrientation hRound
     simpa only [hColumn] using hv
-  run_tac do liftM (recordBoundary "SAME_FIXED_AXIS_AND_ORDERED_OUTWARD_NORMALS")
   intro θ d D
   have hSpin :=
     (S4FixedSurfaceSpinHeatCoefficients.fixed_surface_u1_same_actual_curvature_supertrace
@@ -246,6 +219,5 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
   rw [hGrade, ← hFirst] at hSpin
   exact hSpin
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameFirstHeatCoefficientInItsFixedAxisTrace

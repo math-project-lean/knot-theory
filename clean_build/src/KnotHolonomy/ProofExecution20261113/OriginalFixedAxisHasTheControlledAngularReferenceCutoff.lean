@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalFixedAxisHasTheControlledA
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B900:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B798_B850_B849"
 
 private abbrev S := S4StereographicMetric.S4
 private abbrev E5 := S4StereographicMetric.E5
@@ -94,7 +88,6 @@ private theorem uniform_radius {T : Set S} (hT : IsOpen T) (hAxis : RoundS4Cycli
     by_contra hp
     exact hne ⟨p, hp⟩
 
-run_cmd recordBoundary "ORIGINAL_COMPACT_FIXED_AXIS_AND_UNIFORM_TUBE"
 
 private def normalDerivative (p : S) : Vec p →L[ℝ] ℂ :=
   mfderiv (𝓡 4) 𝓘(ℝ, ℂ) normal p
@@ -152,7 +145,6 @@ private theorem angularForm_smooth {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ
     exact hχAt.mul hDiv
   exact hd.contMDiffWithinAt
 
-run_cmd recordBoundary "ORIGINAL_ANGULAR_FORM_AND_BUNDLED_TANGENT_SMOOTHNESS"
 
 theorem the_original_fixed_axis_has_the_controlled_angular_reference_cutoff :
 let S := S4StereographicMetric.S4;
@@ -206,7 +198,6 @@ let dz := fun (p : S) (v : Vec p) => (show ℂ from mfderiv (𝓡 4) 𝓘(ℝ,�
     have hzero : B (radius p) = 0 := B.zero_of_le_dist (hAbs.symm ▸ hp.le)
     rw [angularForm, hzero, zero_div, zero_smul]
 
-run_cmd recordBoundary "EXACT_CONTROLLED_REFERENCE_CUTOFF"
 end KnotHolonomy.ProofExecution20261113.OriginalFixedAxisHasTheControlledAngularReferenceCutoff
 
 run_cmd do

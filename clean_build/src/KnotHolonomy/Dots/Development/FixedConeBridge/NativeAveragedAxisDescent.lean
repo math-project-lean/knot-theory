@@ -2,8 +2,6 @@ import KnotHolonomy.Dots.Development.FixedConeBridge.NativeTensorGraphDescent
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeWholeDeckAverageL2
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeDescentProjection
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeMaximalAxisApproximation
-import KnotHolonomy.Dots.Development.SingularAnalysis.NativeRegularRowsAverage
-import KnotHolonomy.Dots.Development.SingularAnalysis.RegularCollarRowsRestriction
 
 /-!
 # Actual native descent of the regular axis graph approximation

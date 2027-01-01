@@ -16,23 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateLocalWeakDiracSmooth
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal BigOperators InnerProductSpace BoundedContinuousFunction NNReal Pointwise FourierTransform
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B428:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_79c828de711c_B428_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B428" then
-    IO.FS.withFile "B428_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem compact_cutoff_on_inner_ball (c : E4) {r R : ℝ}
     (hr : 0 < r) (hrR : r < R) :
@@ -51,7 +34,6 @@ private theorem compact_cutoff_on_inner_ball (c : E4) {r R : ℝ}
   · intro x hx
     exact χ.one_of_mem_closedBall (Metric.ball_subset_closedBall hx)
 
-run_cmd recordBoundary "EXACT_INNER_BALL_PLATEAU_COMPACT_CUTOFF"
 
 private theorem smooth_representative_from_cutoff_moments
     {c : E4} {r R : ℝ} {χ : E4 → ℝ} {u : E4 → EuclideanSpace ℂ (Fin 2 × Fin 2)}
@@ -86,7 +68,6 @@ private theorem smooth_representative_from_cutoff_moments
   change χ x • u x = u x
   rw [hχone hxr, one_smul]
 
-run_cmd recordBoundary "FOURIER_REPRESENTATIVE_AND_RESTRICTED_AE_READY"
 
 theorem original_local_weak_dirac_kernel_smooth_representative :
 let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -134,6 +115,5 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
       (tsupport χ) v hχcompact hvSupport hvMemLp hWord
   exact smooth_representative_from_cutoff_moments hχcompact hχU hχone hvSupport hvL1 hvMoments
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateLocalWeakDiracSmoothRepresentative

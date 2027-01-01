@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCompactifiedOrbitsHaveTheirActualBoundaryParity
-import KnotHolonomy.ProofExecution20261113.OriginalASDRankedCompactificationHasItsExactBoundary
-import KnotHolonomy.ProofExecution20261113.OriginalASDRankedPhysicalProfilesSupplyTheirActualCollar
 
 noncomputable section
 open Set Filter

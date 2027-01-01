@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTrivialOuterFrameGivesTheActualFlatComplementComparison
-import KnotHolonomy.ProofExecution20261113.TrivialAmbientFramedReference
 
 noncomputable section
 open Set Filter Bundle Manifold

@@ -16,24 +16,6 @@ set_option maxHeartbeats 10500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallActualMeanZeroNeumannWeakInverse
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B952:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b59bc8d1ea72_B952_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B952" then
-    IO.FS.withFile "B952_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem real_l2_inner {X : Type} [MeasurableSpace X] {μ : Measure X}
     (f g : Lp ℝ 2 μ) : inner ℝ f g = ∫ x, f x * g x ∂μ := by
@@ -108,7 +90,6 @@ private theorem solveMeanZero {D X : Type} [NormedAddCommGroup D] [NormedSpace �
     linarith only [h, show ‖w.val‖ ^ 2 = ‖w.val‖ * ‖w.val‖ from pow_two _]
   exact ⟨laxMilgramInverse a₀ hCoercive r₀, laxMilgramInverse_apply a₀ hCoercive r₀⟩
 
-run_cmd recordBoundary "ACTUAL_L2_PAIRINGS_AND_LAX_MILGRAM"
 
 set_option linter.unusedTactic false in
 theorem the_original_compatible_ball_data_have_their_mean_zero_weak_neumann_inverse :
@@ -219,7 +200,6 @@ let E4 := S4StereographicMetric.E4;
     have h₀ := hSolve₀ d ⟨v - c, hz⟩
     change a u (v - c) = rhs d.val (v - c) at h₀
     simpa only [map_sub, c, hConstA, hConstRhs, sub_zero] using h₀
-  run_tac liftM (recordBoundary "ACTUAL_MEAN_ZERO_INVERSE_AND_ALL_ORIGINAL_TESTS")
   have hTraceNorm (v : H) : ‖trace v‖ ≤ Real.sqrt 32 * ‖v‖ := by
     apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))).mp
     rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 32)]
@@ -268,6 +248,5 @@ let E4 := S4StereographicMetric.E4;
     nlinarith
   exact sub_eq_zero.mp hzZero
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallActualMeanZeroNeumannWeakInverse

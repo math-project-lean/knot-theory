@@ -1,6 +1,5 @@
 import KnotHolonomy.Family.KnotTubeMap
 import KnotHolonomy.Dots.Development.SingularAnalysis.NormalConeFrame
-import TauCeti.KnotTheory.SmoothCircle
 
 noncomputable section
 open Set Filter Function Bundle Manifold Module KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotNormalFrame KnotHolonomy.Family.KnotNormalTwoFrame
@@ -21,18 +20,6 @@ private abbrev nativePhase (s : Circle) : ℂ := normalCoordinate (unitNormal ac
 
 local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨finrank_euclideanSpace_fin⟩
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B701:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4fea66f09148_B701_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem firstPlane_coordinates (z : ℂ) :
     (TauCeti.complexToEuclideanFour z) 0 = z.re ∧
@@ -84,7 +71,6 @@ private theorem sphereCoordinate_zero_iff (p : S3) :
     rw [actual_position, normalCoordinate_zero_iff]
     exact (firstPlane_coordinates (s : ℂ)).2.2
 
-run_cmd recordBoundary "ACTUAL_UNKNOT_ZERO_SET_END"
 
 private theorem actual_unit_tangent (s : Circle) :
     unitTangent actualUnknot s = TauCeti.complexToEuclideanFour ((s : ℂ) * Complex.I) := by
@@ -175,7 +161,6 @@ private theorem oriented_normal_phase (s : Circle) :
   rw [SingularReference.normalCoordinate_apply, SingularReference.normalCoordinate_apply, hc2, hc3]
   rfl
 
-run_cmd recordBoundary "ACTUAL_COFACTOR_POSITIVE_NORMAL_END"
 
 private theorem actual_tube_coordinate (s : Circle) (v : E2) :
     sphereCoordinate (tubeMap actualUnknot (s,v)) = scale v • (nativePhase s * normalReadCLM v) := by
@@ -196,7 +181,6 @@ private theorem actual_tube_coordinate_norm (s : Circle) (v : E2) :
   rw [actual_tube_coordinate, norm_smul, Real.norm_of_nonneg (scale_pos v).le,
     norm_mul, (oriented_normal_phase s).1, hRead, one_mul]
 
-run_cmd recordBoundary "ACTUAL_NATIVE_TUBE_VALUE_END"
 
 private theorem actual_normal_derivative (s : Circle) :
     (∀ w : E2, fderiv ℝ (fun v : E2 => sphereCoordinate (tubeMap actualUnknot (s,v))) 0 w =
@@ -226,7 +210,6 @@ private theorem actual_normal_derivative (s : Circle) :
     (Complex.orthonormalBasisOneI.repr ((nativePhase s)⁻¹ * c))) = c
   rw [LinearIsometryEquiv.symm_apply_apply, ← mul_assoc, mul_inv_cancel₀ hNonzero, one_mul]
 
-run_cmd recordBoundary "ACTUAL_NORMAL_DERIVATIVE_ONTO_END"
 
 /-- The literal positive normal coordinate of the actual unknot and its native tube map. -/
 theorem the_original_round_incoming_unknot_has_the_positive_complex_normal_and_its_actual_tube_phase :
@@ -263,7 +246,5 @@ theorem the_original_round_incoming_unknot_has_the_positive_complex_normal_and_i
     fun s v => ⟨actual_tube_coordinate s v, actual_tube_coordinate_norm s v⟩,
     actual_normal_derivative⟩
 
-run_cmd recordBoundary "EXACT_ACTUAL_UNKNOT_COORDINATE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S3ActualIncomingUnknotComplexCoordinate

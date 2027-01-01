@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualRecoveredFactoryPositiveAtlas
-import KnotHolonomy.ProofExecution20261021.Task0304ActualCompactPageBoundaryAtlas
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSingularRelativePair
 import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import Mathlib.Algebra.Category.ModuleCat.Colimits

@@ -11,18 +11,6 @@ set_option maxHeartbeats 9000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalRescalingSuppliesItsActualMetricChristoffelAndForcing
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B938:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d6238b48f169_B938_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Coordinates := S4StereographicMetric.E4
 
@@ -82,7 +70,6 @@ private theorem map_affine_volume (y : Coordinates) (ρ : ℝ) (hρ : 0 < ρ) :
   rw [← Measure.map_map hAdd.measurable hDilate, hMapDilate,
     Measure.map_smul _ hAdd.measurable.aemeasurable, hAdd.map_eq]
 
-run_cmd recordBoundary "ACTUAL_AFFINE_VOLUME_DERIVATIVE_AND_COMPACT_ESTIMATE"
 
 set_option linter.unusedTactic false in
 theorem the_same_original_rescaling_supplies_its_metric_inverse_christoffel_and_forcing :
@@ -197,7 +184,6 @@ let E4 := S4StereographicMetric.E4;
       rw [hGFixed z hz]
     rw [hΓFixed x hx]
     simp only [Christ, D, hGFixed x hx, hDerivative]
-  run_tac liftM (recordBoundary "POSITIVE_DETERMINANT_NEIGHBORHOOD_AND_MEASURABLE_EXTENSIONS")
   refine ⟨hMeasG,hMeasInv,hMeasChrist,hOriginal,?_⟩
   intro y ρ hy hρ hpos ψ gρ Γρ
   have hAffineCont (n : ℕ) : Continuous (ψ n) :=
@@ -229,7 +215,6 @@ let E4 := S4StereographicMetric.E4;
       (fun l => D j (fun z => g z i l) (ψ n x))
       (fun l => D i (fun z => g z j l) (ψ n x))
       (fun l => D l (fun z => g z j i) (ψ n x))
-  run_tac liftM (recordBoundary "ACTUAL_AFFINE_DERIVATIVES_AND_CHRISTOFFEL")
   refine ⟨fun n => hMeasG.comp (hAffineCont n).measurable,
     fun n j i => (hMeasInv j i).comp (hAffineCont n).measurable,
     fun n j i k => measurable_const.mul ((hMeasChrist j i k).comp (hAffineCont n).measurable),
@@ -290,7 +275,6 @@ let E4 := S4StereographicMetric.E4;
       rw [hΓFixed (ψ n x) (hn x hx), norm_mul, Real.norm_of_nonneg (hpos n).le]
       exact (mul_le_mul_of_nonneg_left hEffect (hpos n).le).trans (le_of_lt hSmallN)
     exact hAll.mono fun n hn x hx j i k => hn j i k x hx
-  run_tac liftM (recordBoundary "COMPACT_UNIFORM_METRIC_INVERSE_AND_CHRISTOFFEL_LIMITS")
   refine ⟨hInV,hUniformG,hUniformInv,hUniformChrist,?_⟩
   intro m ζ M hM hMeas hBound ζρ
   have hForcing (n : ℕ) (c : Fin m) (k : Fin 6) :
@@ -328,7 +312,5 @@ let E4 := S4StereographicMetric.E4;
     exact ⟨memLp_top_of_bound hMeasSource.restrict _ hBoundK,hBoundK⟩
   exact ⟨fun n c k => (hForcing n c k).1, fun n c k => (hForcing n c k).2⟩
 
-run_cmd recordBoundary "EXACT_METRIC_CHRISTOFFEL_AND_FORCING"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRescalingSuppliesItsActualMetricChristoffelAndForcing

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSmoothAdjointCorrectionHasItsActualNativeCurvature
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceAndAffineConnectionHaveTheirActualCartanAction
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

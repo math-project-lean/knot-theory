@@ -6,7 +6,7 @@ open KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Developme
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 240000
@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarProjectionPreserv
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1113:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dcb09cf1b1cf_B1113_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem norm_le_of_orthogonal_residual {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (v y : E) (h : inner ℝ v (y - v) = 0) :
@@ -91,7 +79,6 @@ private theorem closed_graph_projection {E C : Type*} [NormedAddCommGroup E]
   have hortho : inner ℝ v (y - v) = 0 := tendsto_nhds_unique hlimOrth hzeroOrth
   exact ⟨v,hp,hr,hortho,norm_le_of_orthogonal_residual v y hortho⟩
 
-run_cmd recordBoundary "CLOSED_GRAPH_LIMIT_END"
 
 private theorem original_scalar_Lp_maps (K : Representative) (ν : ℝ) :
     let B := KnotHolonomy.Family.KnotComplement.Complement K
@@ -138,7 +125,6 @@ private theorem original_scalar_Lp_maps (K : Representative) (ν : ℝ) :
     rw [hp,hx,PiLp.inner_apply]
     simp [FixedCone.zeroFormInclusion,Fin.sum_univ_succ]
 
-run_cmd recordBoundary "ACTUAL_LP_MAPS_AND_ADJOINT_END"
 
 private theorem graph_same_input {E F : Type*} [AddCommGroup E] [Module ℝ E]
     [AddCommGroup F] [Module ℝ F] (T : E →ₗ.[ℝ] F) {x : E} {y z : F}
@@ -192,8 +178,6 @@ private theorem scalar_square_value {K : Representative} {disk : ImmersedDisk K}
       S hflat e hν z₀ ι hι f hfCompact
   exact ⟨hf,hΔ.toLp _,w,hwFirst,hwSecond⟩
 
-run_cmd recordBoundary "ACTUAL_SCALAR_SQUARE_TWO_GRAPH_ROWS_END"
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 theorem the_actual_boundary_hessian_form_splits_orthogonally_by_scalar_degree :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -223,7 +207,6 @@ theorem the_actual_boundary_hessian_form_splits_orthogonally_by_scalar_degree :
   intro K disk ν omega S hflat e hν z₀ Kb B μ V EndR EndH A hA hreg H
   obtain ⟨ι,ρ,hι,hρ,hleft,hadj⟩ := original_scalar_Lp_maps Kb (ν : ℝ)
   refine ⟨ι,ρ,hι,hρ,hleft,hadj,?_⟩
-  run_tac liftM (recordBoundary "ACTUAL_SCALAR_LP_MAPS_SELECTED")
   let Core := FixedCone.compactSmoothCore Kb (ν : ℝ) z₀
   let X : Core →ₗ[ℝ] EndH := FixedCone.compactCoreToH Kb z₀ hν
   let D := FixedCone.compactCoreHessian Kb z₀ hν A hA hreg
@@ -266,7 +249,6 @@ theorem the_actual_boundary_hessian_form_splits_orthogonally_by_scalar_degree :
     change X (scalar a) p = ι (ρ (X a)) p
     rw [hp,hI,hR,hX,hcoord]
     exact congrFun (FixedCone.nativeZeroForm_coordinates Kb (ν : ℝ) z₀ (fun p : B => a.val.1 p)) p
-  run_tac liftM (recordBoundary "ACTUAL_CORE_PROJECTION_READ")
   have hgraph (a : Core) : (X a,Y a) ∈ H.graph := by
     change (X a,Y a) ∈ (H.graph : Set (EndH × EndH))
     rw [show (H.graph : Set (EndH × EndH)) = FixedCone.closedCompactHessianGraph Kb hν z₀ A hA hreg
@@ -276,7 +258,6 @@ theorem the_actual_boundary_hessian_form_splits_orthogonally_by_scalar_degree :
   have hProj (a : Core) : (P (X a),Z a) ∈ H.graph := by
     rw [← hScalarValue]
     exact hgraph (scalar a)
-  run_tac liftM (recordBoundary "ACTUAL_CORE_GRAPH_PAIRS")
   have hGraphEq : (H.graph : Set (EndH × EndH)) =
       FixedCone.closedCompactHessianGraph Kb hν z₀ A hA hreg :=
     FixedCone.minimalHessian_graph Kb hν z₀ A hA hreg
@@ -287,37 +268,26 @@ theorem the_actual_boundary_hessian_form_splits_orthogonally_by_scalar_degree :
   have hGreen ⦃x y b c : EndH⦄ (hxy : (x,y) ∈ H.graph) (hbc : (b,c) ∈ H.graph) :
       inner ℝ y b = inner ℝ x c :=
     FixedCone.closedCompactHessianGraph_green Kb hν z₀ A hA hreg (hClosedPair hxy) (hClosedPair hbc)
-  run_tac liftM (recordBoundary "ACTUAL_ORIGINAL_HESSIAN_GREEN")
   have hOrth (a : Core) : inner ℝ (Z a) (Y a - Z a) = 0 := by
     obtain ⟨hf,g,w,hwFirst,hwSecond⟩ := scalar_square_value S hflat e hν z₀ ι hι a.val.1 (hsupport a)
-    run_tac liftM (recordBoundary "ACTUAL_CORE_SCALAR_SQUARE_APPLIED")
     exact orthogonal_projected_output H hGreen ι ρ hleft hadj
       (hScalar a hf) (hgraph a) (hProj a) hwFirst hwSecond
-  run_tac liftM (recordBoundary "ACTUAL_CORE_ORTHOGONALITY")
   have hRange : (Set.range fun a : Core => (X a,Y a)) =
       FixedCone.compactHessianGraph Kb hν z₀ A hA hreg :=
     FixedCone.compactHessianGraphSubmodule_coe Kb hν z₀ A hA hreg
-  run_tac liftM (recordBoundary "ACTUAL_COMPACT_GRAPH_RANGE")
   have hClosure : (H.graph : Set (EndH × EndH)) =
       closure (Set.range fun a : Core => (X a,Y a)) :=
     hGraphEq.trans (congrArg (fun g : Set (EndH × EndH) => closure g) hRange.symm)
-  run_tac liftM (recordBoundary "ACTUAL_LITERAL_COMPACT_GRAPH_CLOSURE")
   have hProjectContinuous : Continuous (fun x : EndH => ι (ρ x)) :=
     ι.continuous.comp ρ.continuous
   have hProjLiteral (a : Core) : (ι (ρ (X a)),Z a) ∈ H.graph := hProj a
-  run_tac liftM (recordBoundary "ACTUAL_LITERAL_PROJECTION_CONTINUITY")
   have hDist (a b : Core) : dist (Z a) (Z b) ≤ dist (Y a) (Y b) :=
     linear_dist_le_of_orthogonal_residual Y Z hOrth a b
-  run_tac liftM (recordBoundary "ACTUAL_CORE_DIFFERENCE_CONTRACTION")
   intro x y hxy
-  run_tac liftM (recordBoundary "ACTUAL_PUBLIC_GRAPH_POINT_INTRODUCED")
   obtain ⟨v,hv,hr,ho,hn⟩ :=
     closed_graph_projection H.graph X Y Z (fun w => ι (ρ w)) hProjectContinuous
       hClosure hProjLiteral hOrth hDist x y hxy
-  run_tac liftM (recordBoundary "ACTUAL_CLOSED_GRAPH_LIMIT_APPLIED")
   exact ⟨v,hv,hr,ho,hn⟩
 
-run_cmd recordBoundary "ACTUAL_COMPACT_AND_CLOSED_SPLIT_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarProjectionPreservesTheActualBoundaryHessianForm

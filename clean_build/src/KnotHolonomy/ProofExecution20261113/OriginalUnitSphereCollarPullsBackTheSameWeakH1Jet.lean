@@ -9,7 +9,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -18,12 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalUnitSphereCollarPullsBackT
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B963:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_PUBLISHED_COLLAR_AND_PHYSICAL_H1"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -171,7 +165,6 @@ private theorem chart_measure (O : OMap) (r : ℝ) (hK : K r ⊆ U) :
     rw [hW]
     exact map_withDensity_abs_det_fderiv_eq_addHaar vol hP.nullMeasurableSet hDer hInj
 
-run_cmd recordBoundary "SAME_NORMAL_COLLAR_AND_POSITIVE_DENSITY"
 
 private theorem pull_bound {O : OMap} {r C : ℝ} (hC : 1 ≤ C)
     (hLow : ∀ z ∈ K r, C⁻¹ ≤ Jvol O z)
@@ -550,6 +543,5 @@ let E4 := S4StereographicMetric.E4;
     obtain ⟨hm, hj, u, hu, hV, hJ⟩ := pull_jets hC hK (hBound O) hB hMap a ha
     exact ⟨hm, hj, W_limit hK a hm hj u hu hV hJ, u, hu, hV, hJ⟩
 
-run_cmd recordBoundary "SAME_L2_PULLBACK_AND_DISTRIBUTIONAL_LIMIT"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitSphereCollarPullsBackTheSameWeakH1Jet

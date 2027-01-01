@@ -26,18 +26,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSamePhysicalGreenValueH
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1312:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4e2cf6ed0cd8_B1312_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.Family.KnotComplement
 open KnotHolonomy.Dots.Development.ReferenceConnection
@@ -122,7 +110,6 @@ private theorem joint_arclength_read
   rw [← hMap]
   exact (ae_map_iff hPres.measurable.aemeasurable (measurableSet_eq_fun hu hv)).mpr hProduct
 
-run_cmd recordBoundary "JOINT_AE_AND_POSITIVE_COVER_DENSITY_TRANSPORT"
 
 private abbrev Modes := lp (fun _ : ℕ => ℂ) 2
 private abbrev ModeL2 := Lp Modes 2 (volume : Measure ℝ)
@@ -238,7 +225,6 @@ private theorem arclength_weak_values_from_same_multiplier
     rw [one_mul,hGFrame y hyΩ hNative,hZero] at hVal
     exact hVal
 
-run_cmd recordBoundary "SAME_B1308_UNCUT_FOUR_WEAK_JETS_AND_LITERAL_COLOR"
 
 set_option linter.style.haveILetI false in
 private theorem end_color_surjective
@@ -261,7 +247,6 @@ private theorem end_color_surjective
       ((congrArg (fun D => D a) hL).symm.trans ha)
   exact ⟨a,(congrArg (fun w : ASDAdjoint.AdjointModel => I w) hlit).trans (I.apply_symm_apply v)⟩
 
-run_cmd recordBoundary "ACTUAL_PHYSICAL_END_COLOR_READING_SURJECTIVE"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -637,7 +622,6 @@ theorem the_same_two_Green_values_match_the_physical_arclength_jets_on_every_bra
   refine ⟨Full,Local,hNorm,hFull,hLocal,?_⟩
   intro read u ustar
   refine ⟨hComplexGreen,hRealGreen,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1300_PHYSICAL_CYLINDER_AND_BOTH_GREEN_PAIRINGS")
   intro hWeight hWeightPos s basePoint V4 Mat ad Cb U Fcover off pc ec ht
     Wband hW hWcompact hWU hAbove hEndCover w hw hwPos hwRead
     Gamma iGamma hMaps IsActual hFromDeck hToDeck hFree ρ μW ZR p pos μZ avg dir EndA mi
@@ -655,7 +639,6 @@ theorem the_same_two_Green_values_match_the_physical_arclength_jets_on_every_bra
   refine ⟨hInv,hWeighted,?_⟩
   intro flat Test delta Qflat
   refine ⟨huFlat,hyFlat,hFormula,hGreen,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1300_U_G_Y_G_AND_ACTUAL_FLAT_GREEN_LAW")
   intro Sp sp Woff
   have hCoverMaps (h : Gamma) : MapsTo (h.val.1 : V4 → V4) U U := (hMaps h).1
   obtain ⟨Cphys,hCphys,hFrame⟩ :=
@@ -694,7 +677,6 @@ theorem the_same_two_Green_values_match_the_physical_arclength_jets_on_every_bra
   have hRhoPos (x : V4) : ρ x ≠ 0 :=
     ne_of_gt (ENNReal.ofReal_pos.mpr (original_cone_volume_density_pos hGeom.metric.1
       (S.metricData.surfaceMetrics s) x))
-  run_tac liftM (recordBoundary "SAME_B1301_PHYSICAL_FRAME_AND_ORIGINAL_MEASURE_ON_THE_OFF_AXIS_SUBTYPE")
   intro ell q₀ hq β hβ S₀ hCollar base c R hR0 hR hRS Ω arc p₃
   obtain ⟨Garc,Carc,hGarc,hCarc,hCarcB,_,hGRead,hFrameDeriv⟩ :=
     hArc ell (q₀ : ℝ) hq β hβ S₀ hCollar base c z₀ R hR hRS
@@ -772,7 +754,6 @@ theorem the_same_two_Green_values_match_the_physical_arclength_jets_on_every_bra
         rw [hs,(hCoord t y).1,hGtotVal y hy]
   have hJoint : Uarc =ᵐ[dv.restrict Oarc] target :=
     joint_arclength_read hΩ Earc hCoord hPres hUmeas hMeasTarget hNested
-  run_tac liftM (recordBoundary "SAME_B1308_B1300_COLOR_SLICES_ON_THE_ACTUAL_JOINT_CHART")
   intro branch τ O hO hOCompact hOsrc hOW hSrc he heInv hBranch hCut M
   obtain ⟨hMsmooth,hMNorm,_,hMDeriv⟩ := hFrameDeriv branch τ hSrc he hBranch
   refine ⟨hMsmooth,hMNorm,hMDeriv,?_⟩
@@ -795,7 +776,6 @@ theorem the_same_two_Green_values_match_the_physical_arclength_jets_on_every_bra
   have hCoverOn : ∀ᵐ x ∂dv.restrict O, ∀ z : ZR, pos z = x →
       uG (pos z) = Read z (Local j (T0 f) (p z)) :=
     ae_cover_to_flat dv pos hPosEmbed ρ hRho hW.measurableSet hO.measurableSet hOW hOPos hODensity _ huG
-  run_tac liftM (recordBoundary "B1311_BRANCH_CYLINDER_NULL_SETS_AND_SAME_POSITIVE_DENSITY_READ")
   filter_upwards [hArcOn,hLocalOn,hCoverOn,ae_restrict_mem hO.measurableSet] with x hU hL hCoverX hx
   have hxSrc := hInside x hx
   obtain ⟨hy,htau,hTimeEq,hBase⟩ := hBranch x hxSrc
@@ -854,7 +834,5 @@ theorem the_same_two_Green_values_match_the_physical_arclength_jets_on_every_bra
     _ = M x (Uarc (branch x)) :=
       (congrArg (M x) ((hU'.trans hTargetVal).symm))
 
-run_cmd recordBoundary "SAME_ARCLENGTH_VALUE_AND_WEAK_JETS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSamePhysicalGreenValueHasItsArclengthRepresentative

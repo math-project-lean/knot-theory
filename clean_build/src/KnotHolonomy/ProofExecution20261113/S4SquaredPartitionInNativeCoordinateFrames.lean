@@ -23,23 +23,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SquaredPartitionInNativeCoordina
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B264:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0973c9573047_B264_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B264" then
-    IO.FS.withFile "B264_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def originalChart (c : Bool) : OpenPartialHomeomorph S4 E4 :=
   if c then RoundS4CyclicGeometry.chartInfinityOPH else RoundS4CyclicGeometry.chartZeroOPH
@@ -122,7 +105,6 @@ private theorem tsupport_disjoint_open_zero {f : S4 → ℝ} {U : Set S4}
   intro p hp hpU
   exact hp (hZero p hpU)
 
-run_cmd recordBoundary "ORIGINAL_CHARTS_AND_COMPACT_PULLBACK_END"
 
 private theorem native_two_chart_cutoffs :
     ∃ g : Bool → S4 → ℝ,
@@ -180,7 +162,6 @@ private theorem native_two_chart_cutoffs :
   simpa only [Fintype.sum_bool, g, Bool.false_eq_true, if_false, if_true, add_comm] using
     Real.sin_sq_add_cos_sq (angle p)
 
-run_cmd recordBoundary "SMOOTH_SINE_COSINE_POLE_CUTOFFS_END"
 
 private theorem mvfderiv_finite_sum {ι : Type*} (s : Finset ι) (f : ι → S4 → ℝ)
     (hSmooth : ∀ i, ContMDiff (𝓡 4) 𝓘(ℝ, ℝ) ∞ (f i)) (p : S4)
@@ -225,7 +206,6 @@ private theorem exact_partition_derivative {ι : Type*} [Fintype ι] (f : ι →
         (fun i => (hSmooth i).pow 2) p v).symm
     _ = 0 := by rw [hConstant, mvfderiv_const, ContinuousLinearMap.zero_apply]
 
-run_cmd recordBoundary "EXACT_DERIVATIVE_CANCELLATION_END"
 
 theorem exists_native_coordinate_and_unitary_squared_partition :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -266,8 +246,6 @@ theorem exists_native_coordinate_and_unitary_squared_partition :
   obtain ⟨hCompact, hSupport⟩ := compact_chart_pullback k.2 (ψ k) hChart
   exact ⟨fun _ hp => ⟨hCommon hp, hChart hp⟩, hCompact, hSupport.trans (Set.preimage_mono hCommon)⟩
 
-run_cmd recordBoundary "NATIVE_COORDINATE_PARTITION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SquaredPartitionInNativeCoordinateFrames
 

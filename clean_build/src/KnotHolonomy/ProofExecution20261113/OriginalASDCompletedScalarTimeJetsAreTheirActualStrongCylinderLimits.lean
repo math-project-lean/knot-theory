@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeJetsHaveActualProductL2Bounds
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarCompletionHasItsActualStrongEndRestriction
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverGeometry
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -19,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarTimeJets
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1123:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_528f9d186544_B1123_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open CovariantSobolev
 open private smooth_add smooth_smul weightedJet_add weightedJet_smul from
@@ -70,7 +57,6 @@ private theorem strong_limit_of_rank_contractions {V W : Type*}
   obtain ⟨y,hy⟩ := cauchySeq_tendsto_of_complete hc
   exact ⟨y,hy,le_of_tendsto_of_tendsto hy.norm hb.norm (Eventually.of_forall hNorm)⟩
 
-run_cmd recordBoundary "CONTRACTION_AND_TIME_DIFFERENCE_HELPERS"
 
 set_option linter.unusedTactic false in
 theorem the_same_original_completed_scalar_jets_restrict_strongly_to_the_actual_cylinder :
@@ -197,7 +183,6 @@ theorem the_same_original_completed_scalar_jets_restrict_strongly_to_the_actual_
       S hGeom hWeight region readTime hOpen hRegion hTime
   refine ⟨cyl,hChart,hReadTime,hMap,?_⟩
   intro Sob Core ofCore Phys e fallback a x T hX hPhys coeff profile normalize
-  run_tac liftM (recordBoundary "SAME_PRODUCT_CHART_AND_ACTUAL_CORE_SEQUENCE")
 
   let J (F : Tensor) (j : Fin 3) :=
     weightedJet ASDAdjoint.AdjointModel g S.nativeAdjoint.val
@@ -283,7 +268,6 @@ theorem the_same_original_completed_scalar_jets_restrict_strongly_to_the_actual_
     · exact hVal z.2.property
     · exact hDeriv.1
     · exact hDeriv.2
-  run_tac liftM (recordBoundary "ACTUAL_CFC_AND_PROFILE_DIFFERENCES")
 
   have hNormBound (j : Fin 3) (p : Lp Color 2 (cylVol e))
       (r : Lp (JetValue (n := 4) (r := ASDDomains.coefficientDimension) 0 j.val) 2 S.measure)
@@ -322,7 +306,6 @@ theorem the_same_original_completed_scalar_jets_restrict_strongly_to_the_actual_
   choose y hy using fun j : Fin 3 =>
     strong_limit_of_rank_contractions (hGlobalLimit j) (hNorm j) (hDiff j)
   refine ⟨v,y,hv,hDiff,hy,?_⟩
-  run_tac liftM (recordBoundary "THREE_ACTUAL_STRONG_CYLINDER_LIMITS")
 
   let cfc (f : Tensor) := CovariantWeakSobolev.weightedTensor ASDAdjoint.AdjointModel g
     ASDDomains.coefficientBasis (fun _ => 1) f
@@ -378,6 +361,5 @@ theorem the_same_original_completed_scalar_jets_restrict_strongly_to_the_actual_
   rw [hSameLimit]
   exact (hPullRead w₀).trans (hPres.quasiMeasurePreserving.ae_eq_comp hw₀)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarTimeJetsAreTheirActualStrongCylinderLimits

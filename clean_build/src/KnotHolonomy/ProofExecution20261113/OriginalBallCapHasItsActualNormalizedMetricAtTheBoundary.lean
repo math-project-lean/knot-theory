@@ -65,7 +65,7 @@ open Filter Module Metric
 open OriginalUnitBallCapHasItsActualPaddedReturn
   (uncollar the_same_ball_cap_has_its_actual_smooth_inverse_and_normal_direction)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option maxHeartbeats 7000000
 

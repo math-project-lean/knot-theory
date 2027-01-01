@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261018.Task0302DisjointLocalization
 import KnotHolonomy.ProofExecution20261018.Task0302FiniteLocalizationNaturality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
 
 /-!
 # Finite disjoint localization by the original inclusion maps

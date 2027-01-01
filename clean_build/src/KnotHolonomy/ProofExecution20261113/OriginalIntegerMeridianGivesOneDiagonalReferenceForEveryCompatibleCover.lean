@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.BoundaryModelRetained
-import KnotHolonomy.Dots.Development.FlatCorrespondence.AbelianNormalizedRealization
 import KnotHolonomy.FullContracts20261013.FloerConstruction
 
 noncomputable section

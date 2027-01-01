@@ -1,13 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalThresholdChildHasItsActualGlobalPhysicalFrame
-import KnotHolonomy.ProofExecution20261113.OriginalObservedCountableConnectionHasItsSameInvertedExterior
-import KnotHolonomy.ProofExecution20261113.OriginalThresholdChildHasItsActualCovariantCurvatureOverlap
-import KnotHolonomy.ProofExecution20261113.OriginalNativeMatrixConnectionsReadTheirActualAdjointRows
 
 noncomputable section
 open Set Filter MeasureTheory Matrix
 open scoped _root_.Topology ENNReal ContDiff BigOperators Matrix Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 900000

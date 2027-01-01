@@ -4,9 +4,6 @@ import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
 import KnotHolonomy.ProofExecution20261113.S4TwistedFiniteCoordinateProjector
 import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
 import KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetQuotient
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 
 noncomputable section
 
@@ -51,23 +48,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open MeasureTheory
 open scoped BigOperators Topology Manifold ContDiff TensorProduct InnerProductSpace Matrix Matrix.Norms.Elementwise ComplexConjugate
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B246:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d358c0134c9f_B246_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B246" then
-    IO.FS.withFile "B246_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -128,7 +108,6 @@ private theorem raw_of_continuous_coordinates {V : S4 → Type u}
       hjNorm.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)⟩
   exact ⟨sRaw, jRaw, fun _ => rfl, fun _ => rfl⟩
 
-run_cmd recordBoundary "NATIVE_BOREL_AND_BOTH_RAW_END"
 
 theorem smooth_native_sections_and_covariant_jets_are_round_L2 :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -207,7 +186,5 @@ theorem smooth_native_sections_and_covariant_jets_are_round_L2 :
     exact raw_of_continuous_coordinates Iminus hIminus.continuous σ D hσ.continuous
       hD.continuous (fun i => (hEval i).continuous)
 
-run_cmd recordBoundary "BOTH_ACTUAL_SMOOTH_COVARIANT_JETS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSmoothMeasuredCovariantJet

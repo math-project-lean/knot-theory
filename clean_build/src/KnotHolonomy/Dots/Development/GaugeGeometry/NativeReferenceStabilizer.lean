@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.GaugeGeometry.ManifoldNativeGauge
-import KnotHolonomy.Analysis.SU2BoundaryAngular
 
 /-!
 # The actual diagonal parallel direction of the constructed reference

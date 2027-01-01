@@ -2,7 +2,6 @@ import KnotHolonomy.Dots.Development.GaugeGeometry.AdjointExterior
 import KnotHolonomy.Dots.Development.GaugeGeometry.NativeChartFrame
 import KnotHolonomy.Dots.Development.GaugeGeometry.NativePullback
 import KnotHolonomy.Dots.Development.GaugeGeometry.NativeSmoothGauge
-import KnotHolonomy.Dots.Development.ManifoldConnections.SU2Inclusion
 
 /-!
 # Actual coordinate coefficients of the native covariant one-form derivative

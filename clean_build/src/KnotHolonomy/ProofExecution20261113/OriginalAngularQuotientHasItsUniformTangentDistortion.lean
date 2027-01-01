@@ -11,24 +11,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalAngularQuotientHasItsUniformTangentDistortion
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B852:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_75b44d07074f_B852_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B852" then
-    IO.FS.withFile "B852_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := S4StereographicMetric.E4
 
@@ -120,7 +102,6 @@ private theorem angular_derivatives (n : ℕ) (hSmooth : ContDiffOn ℝ ∞ (ang
   rw [hComp] at hL
   exact hL.symm.trans hR
 
-run_cmd recordBoundary "ACTUAL_EUCLIDEAN_TANGENT_COORDINATES"
 
 
 private theorem complex_sq (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
@@ -211,7 +192,6 @@ private theorem inverse_from_lower_bound (D : E4 →L[ℝ] E4) (hD : ∀ v, ‖v
   intro w
   exact (hD (L w)).trans_eq (congrArg norm (hRight w))
 
-run_cmd recordBoundary "SHARP_SQUARE_BOUNDS_NATIVE_LENGTH_AND_BOUNDED_INVERSE"
 
 
 
@@ -287,6 +267,5 @@ let roundLength := fun (c : Bool) (x v : E4) =>
       exact mul_le_mul_of_nonneg_left (hInv w) hp
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAngularQuotientHasItsUniformTangentDistortion

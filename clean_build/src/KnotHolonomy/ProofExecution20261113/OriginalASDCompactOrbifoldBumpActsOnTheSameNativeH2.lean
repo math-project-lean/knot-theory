@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCoreJetsAreBoundedOnTheSameCompactPhysicalSlab
-import KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
-import KnotHolonomy.ProofExecution20261113.OriginalASDLocalBodyPlateausGiveTheActualFiniteNativeSquarePartition
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -21,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactOrbifoldBumpActs
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1326:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_71d128e95539_B1326_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open _root_.Topology
@@ -262,7 +247,6 @@ private theorem compact_scalar_jets_in_actual_unit_slots :
             (mul_le_mul hb (hu i) (norm_nonneg _) (by positivity))
             (hu j) (norm_nonneg _) (mul_nonneg (by positivity) hA.le)
     exact sumBound q D A₂ hDiff hHess
-  run_tac liftM (recordBoundary "FULL_AXIS_SCALAR_DERIVATIVE_BOUNDS")
   letI : LocallyCompactSpace P := ChartedSpace.locallyCompactSpace (Model 4) P
   have hRegular (p₀ : P) :
       ∃ O : Set M, IsOpen O ∧ p₀.val ∈ O ∧
@@ -320,7 +304,6 @@ private theorem compact_scalar_jets_in_actual_unit_slots :
     exact ⟨by simpa [h0] using hpos,fun i => by simpa [h1 i] using hpos,
       fun i j => by simpa [h2 i j] using hpos⟩
 
-run_cmd recordBoundary "ACTUAL_SCALAR_JETS_BOUND_AND_SUPPORT"
 
 
 private abbrev JetCoordinates (r : ℕ) (j : Fin 3) :=
@@ -605,7 +588,6 @@ private theorem extend_core_jet_matrix
   filter_upwards [hM (addCore a),hFormula a] with p hm ha
   exact (hm j).trans (ha j).symm
 
-run_cmd recordBoundary "THREE_LP_SLOTS_AND_CLOSED_CORE_EXTENSION"
 
 
 theorem the_actual_compact_orbifold_scalar_bump_multiplies_the_same_native_h2_completion :
@@ -829,7 +811,6 @@ theorem the_actual_compact_orbifold_scalar_bump_multiplies_the_same_native_h2_co
     change slots (crop a.val.val) j p = _
     rw [hSlot a.val.val a.val.property.1 p j]
     exact congrArg (fun z => matrix p z j) (funext ha).symm
-  run_tac liftM (recordBoundary "LITERAL_LEIBNIZ_AND_CORE_MEMBERSHIP")
   let C₀ : Submodule ℝ Jet := AdjointCoreSubspace.coreJetSubmodule E J S.atlas g μ Aref Dref 0 2
   have hC₀ : (C₀ : Set Jet) = range coreJet :=
     AdjointCoreSubspace.coreJetSubmodule_carrier E J S.atlas g μ Aref Dref 0 2
@@ -907,6 +888,5 @@ theorem the_actual_compact_orbifold_scalar_bump_multiplies_the_same_native_h2_co
     rw [hOne,one_smul] at hp
     exact hp.symm.trans hz
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactOrbifoldBumpActsOnTheSameNativeH2

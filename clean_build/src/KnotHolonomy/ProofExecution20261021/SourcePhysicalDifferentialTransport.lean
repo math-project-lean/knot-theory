@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceSmoothCoreTransport
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeHilbertConnection
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativePullback
-import KnotHolonomy.Dots.Development.GaugeGeometry.ManifoldNativeGauge
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.Tactic
@@ -28,11 +25,6 @@ open SourceExistingFamilyTransport SourceAnalyticTransport SourceSmoothCoreTrans
 attribute [local instance] BoundaryTransport.boundaryMatrixAddCommGroup
   BoundaryTransport.boundaryMatrixModule BoundaryTransport.boundaryMatrixTopology
 attribute [local instance] LieRing.ofAssociativeRing nativeSU2Module
-
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourcePhysicalDifferentialTransport.LAST.txt" "PHYSICAL_DIFFERENTIAL_START_NOT_A_PASS\n"
-  Lean.logInfo "PHYSICAL_DIFFERENTIAL_START_NOT_A_PASS"
 
 /-- The same actual constructor as pending framedPullback, independent of its proofs. -/
 def framedForm {K L : Representative}
@@ -131,10 +123,6 @@ theorem nativeAdjoint_framedPullback {K L : Representative}
   have hp := nativeAdjointConnection_pullback_section (𝓡 3) (𝓡 3)
     A.form A.mem_su2 e σ p v he hσ
   simpa only [framedForm, constantFrameSmoothForm, pullbackSmoothForm, hp] using hc
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/SourcePhysicalDifferentialTransport.LAST.txt" "PHYSICAL_DIFFERENTIAL_W_NATIVE_ALGEBRA_DECLARED_NOT_A_PASS\n"
-  Lean.logInfo "PHYSICAL_DIFFERENTIAL_W_NATIVE_ALGEBRA_DECLARED_NOT_A_PASS"
 
 /-- Point-local native Hilbert derivative formula; actual differentiability is retained. -/
 theorem nativeConnection_framedPullback_at {K L : Representative}
@@ -276,10 +264,6 @@ theorem nativeD1_pullback {K L : Representative}
   have h := nativeD1_on_pulled_fields e A a p X Y hX hY
   simpa only [hx, hy, hX0, hY0] using h
 
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/SourcePhysicalDifferentialTransport.LAST.txt" "PHYSICAL_DIFFERENTIAL_NATIVE_D0_D1_DECLARED_NOT_A_PASS\n"
-  Lean.logInfo "PHYSICAL_DIFFERENTIAL_NATIVE_D0_D1_DECLARED_NOT_A_PASS"
-
 /-- Actual one-form coefficient readback in the existing source-point L2 model.
 No L2 admission of an arbitrary noncompact derivative is asserted. -/
 theorem nativeD0_coordinate_readback {K L : Representative}
@@ -308,10 +292,6 @@ theorem nativeD1_frame_readback {K L : Representative}
       weylColor (nativeD1 A a (e p)
         (patchedConeFrame L nu z₀ (e p) i) (patchedConeFrame L nu z₀ (e p) j)) := by
   rw [nativeD1_pullback, inverseDerivative_right, inverseDerivative_right]
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/SourcePhysicalDifferentialTransport.LAST.txt" "PHYSICAL_DIFFERENTIAL_SOURCE_EOF_NOT_A_PASS\n"
-  Lean.logInfo "PHYSICAL_DIFFERENTIAL_SOURCE_EOF_NOT_A_PASS"
 
 end KnotHolonomy.ProofExecution20261021.SourcePhysicalDifferentialTransport
 

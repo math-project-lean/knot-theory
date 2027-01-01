@@ -6,7 +6,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option linter.style.haveILetI false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 450000
@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisMeasuredJ
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1164:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f0f2e1bd7a52_B1164_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -108,7 +96,6 @@ private def literalOriginalJudgment : Prop :=
           core.val.val = actualOriginalCoverTensorDescend S hGeom s 0 theta ∧
           R y = ASDDomains.jetMap E J S.atlas g μ Aref Dref 0 2 core)
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDSameFullAxisScalarDescentsEnterTheMeasuredH2Core
@@ -166,7 +153,6 @@ private theorem bounded_return_on_represented_closure (W : Submodule ℝ (A × Y
 
 end LinearCompletion
 
-run_cmd recordBoundary "BOUNDED_LINEAR_RETURN_ON_EXACT_SPAN_CLOSURE"
 
 attribute [local instance] originalCoverAdjointNormedGroup originalCoverAdjointNormedSpace
   originalCoverTensorNormedGroup originalCoverTensorNormedSpace
@@ -217,7 +203,6 @@ private theorem d1_zero (i : Fin 4) : d1 0 i = 0 := by
 private theorem d2_zero (i k : Fin 4) : d2 0 i k = 0 := by
   simp only [d2, d1_zero]
 
-run_cmd recordBoundary "SMOOTH_ORDINARY_DIFFERENTIATION_LINEAR"
 
 private def JetRel (μ : Measure M4) (f : M4 → V0) (y : Slots μ) : Prop :=
   ((y.1 : M4 → V0) =ᵐ[μ] f) ∧
@@ -263,7 +248,6 @@ private theorem rel_smul {μ : Measure M4} {f : M4 → V0} {x : Slots μ}
     rw [d2_smul hf]
     exact ae_smul_slot c (hx.2.2 i k)
 
-run_cmd recordBoundary "MEASURED_COORDINATE_RELATIONS_LINEAR"
 
 private def DeckEq (ν : ℕ) (ρ : ℤ → ASDAdjoint.AdjointModel ≃ₗᵢ[ℝ] ASDAdjoint.AdjointModel)
     (f : M4 → V0) : Prop :=
@@ -320,7 +304,6 @@ private def represented (ν : ℕ) (ρ : ℤ → ASDAdjoint.AdjointModel ≃ₗ�
   smul_mem' := fun c _ hx => ⟨good_smul hQ hx.1 c,rel_smul hx.1.1 c hx.2⟩
 
 end CoordinateRelations
-run_cmd recordBoundary "ACTUAL_DECK_AND_ALL_21_MEASURED_SLOTS_ARE_LINEAR"
 
 
 private def nativeCoreLinearName (leaf : String) : Lean.Name :=
@@ -379,7 +362,6 @@ private theorem piLp_two_norm_le_sum {ι : Type*} [Fintype ι]
     _ ≤ ∑ i, ‖PiLp.single 2 i (v i)‖ := norm_sum_le _ _
     _ = _ := Finset.sum_congr rfl fun i _ => PiLp.norm_single 2 β i _
 
-run_cmd recordBoundary "TWENTY_ONE_LITERAL_L2_NORMS_CONTROL_OPERATOR"
 
 
 
@@ -529,7 +511,6 @@ private theorem descend_smul
     change (0 : ASDAdjoint.Fiber S.bundle q) = c • 0
     exact (smul_zero c).symm
 
-run_cmd recordBoundary "EXACT_ORIGINAL_NATIVE_DESCENT_LINEAR"
 
 
 set_option maxHeartbeats 2200000 in
@@ -567,7 +548,6 @@ theorem the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
   letI : MeasurableSpace P := borel P
   dsimp only
   intro hGeom hAdj hTan s Q hQ hQU
-  run_tac liftM (recordBoundary "HAVE_LITERAL_ORIGINAL_GEOMETRY_AND_MEASURE")
   let μ := S.measure
   let μQ := (volume : Measure M4).restrict Q
   let E := S.bundle
@@ -580,11 +560,9 @@ theorem the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
   let Native := ASDDomains.JetSpace μ 0 2
   let embed : Core → Native := ASDDomains.jetMap E J S.atlas g μ Aref Dref 0 2
   let T : (M4 → V0) → ASDAdjoint.CovariantTensor E 0 := actualOriginalCoverTensorDescend S hGeom s 0
-  run_tac liftM (recordBoundary "TYPED_NATIVE_DESCENT_AND_CORE_MAP")
   let W : Submodule ℝ ((M4 → V0) × Slots μQ) := represented ν C.isotropy Q hQ.isClosed μQ
   have hGood (w : W) : Good ν C.isotropy Q w.val.1 := w.property.1
   have hRel (w : W) : JetRel μQ w.val.1 w.val.2 := w.property.2
-  run_tac liftM (recordBoundary "TYPED_ORIGINAL_REPRESENTED_SUBMODULE")
   let read := fun (T' : ASDAdjoint.CovariantTensor E 0) j =>
     CovariantSobolev.weightedJet ASDAdjoint.AdjointModel g Dref.val ASDDomains.coefficientBasis
       (fun _ => 1) T' j
@@ -592,7 +570,6 @@ theorem the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
     eLpNorm f 2 μQ + (∑ i, eLpNorm (d1 f i) 2 μQ) + ∑ i, ∑ k, eLpNorm (d2 f i k) 2 μQ
   have hBparent := the_actual_smooth_full_axis_scalar_value_has_its_same_native_H2_core_and_norm_bound
     S hGeom hAdj hTan s Q hQ hQU
-  run_tac liftM (recordBoundary "ACTUAL_B1151_PARENT_APPLIED")
   obtain ⟨B,hB,hBactual⟩ := hBparent
   have hcores (w : W) : ∃ t : Core, t.val.val = T w.val.1 ∧ ∀ j : Fin 3,
       eLpNorm (read (T w.val.1) j.val) 2 μ ≤ B * sumL2 w.val.1 :=
@@ -602,7 +579,6 @@ theorem the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
   have hbound (w : W) (j : Fin 3) :
       eLpNorm (read (T w.val.1) j.val) 2 μ ≤ B * sumL2 w.val.1 :=
     (hcores w).choose_spec.2 j
-  run_tac liftM (recordBoundary "HAVE_B1151_SAME_CORE_AND_BOUNDS")
   have hadd (w₁ w₂ : W) : (a (w₁+w₂)).val.val = (a w₁).val.val + (a w₂).val.val := by
     rw [ha (w₁+w₂),ha w₁,ha w₂]
     exact descend_add S hGeom s w₁.val.1 w₂.val.1 (hGood w₁).2.2 (hGood w₂).2.2
@@ -610,7 +586,6 @@ theorem the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
   have hsmul (c : ℝ) (w : W) : (a (c • w)).val.val = c • (a w).val.val := by
     rw [ha (c • w),ha w]
     exact descend_smul S hGeom s c w.val.1 (hGood w).2.2 (hGood (c • w)).2.2
-  run_tac liftM (recordBoundary "HAVE_ORIGINAL_DESCENT_ADD_SMUL")
   have haAdd (w₁ w₂ : W) : embed (a (w₁+w₂)) = embed (a w₁) + embed (a w₂) := by
     apply WithLp.ofLp_injective 2
     funext j
@@ -632,7 +607,6 @@ theorem the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
       _ = read (a w₁).val.val j.val x + read (a w₂).val.val j.val x := congrFun hjet x
       _ = l₁ x + l₂ x := congrArg₂ (· + ·) h₁.symm h₂.symm
       _ = (l₁+l₂) x := hs.symm
-  run_tac liftM (recordBoundary "SAME_NATIVE_LP_ADD")
   have haSmul (c : ℝ) (w : W) : embed (a (c • w)) = c • embed (a w) := by
     apply WithLp.ofLp_injective 2
     funext j
@@ -651,7 +625,6 @@ theorem the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
       _ = c • read (a w).val.val j.val x := congrFun hjet x
       _ = c • l₀ x := congrArg (c • ·) h₀.symm
       _ = (c • l₀) x := hs.symm
-  run_tac liftM (recordBoundary "SAME_NATIVE_LP_SMUL")
   let q : W →ₗ[ℝ] Native :=
     { toFun := fun w => embed (a w), map_add' := haAdd, map_smul' := haSmul }
   let B' := B.toReal * 21
@@ -669,7 +642,6 @@ theorem the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
     change ‖((a w).val.property.2 j).toLp (read (a w).val.val j.val)‖ ≤ _
     rw [Lp.norm_toLp,ha w]
     exact hr
-  run_tac liftM (recordBoundary "NATIVE_COMPONENTS_BOUNDED_BY_LITERAL_21_SLOTS")
   have hOp (w : W) : ‖q w‖ ≤ (3 * B') * ‖w.val.2‖ := by
     calc
       _ ≤ ∑ j : Fin 3, ‖q w j‖ := piLp_two_norm_le_sum (q w)
@@ -680,15 +652,12 @@ theorem the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
   have hq (w : W) : q w ∈ X := subset_closure ⟨a w,rfl⟩
   let Z : Submodule ℝ (Slots μQ) :=
     (Submodule.span ℝ {y : Slots μQ | ∃ f : M4 → V0, (f,y) ∈ W}).topologicalClosure
-  run_tac liftM (recordBoundary "LITERAL_NATIVE_CLOSURE_READY")
   letI : CompleteSpace Native := inferInstanceAs
     (CompleteSpace (CovariantSobolev.JetL2 (n := 4) (r := ASDDomains.coefficientDimension) μ 0 2))
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_JET_SPACE_COMPLETE")
   have hReturned : ∃ R : Z →L[ℝ] Native,
       (∀ y : Z, R y ∈ X) ∧ ∀ (y : Z) (w : W), y.val = w.val.2 → R y = q w :=
     bounded_return_on_represented_closure (A := M4 → V0) (Y := Slots μQ) (H := Native)
       W q X hX hq (3*B') hOp
-  run_tac liftM (recordBoundary "ACTUAL_DENSE_SPAN_EXTENSION_TYPED")
   have hResult : ∃ R : Z →L[ℝ] Native,
       (∀ y : Z, R y ∈ X) ∧ (∀ (y : Z) (f : M4 → V0),
         Good ν C.isotropy Q f → JetRel μQ f y.val →
@@ -700,11 +669,8 @@ theorem the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
     have hw : w.val.2 = y.val := rfl
     refine ⟨a w,ha w,?_⟩
     exact htag y w hw.symm
-  run_tac liftM (recordBoundary "ORIGINAL_CORE_WITNESS_ON_EACH_REPRESENTED_VALUE")
   exact hResult
 
-run_cmd recordBoundary "ORIGINAL_H2_NATIVE_VALUE_AND_MEASURED_CLOSED_RETURN"
 #print axioms the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisMeasuredJetClosureReturnsToItsActualH2Domain

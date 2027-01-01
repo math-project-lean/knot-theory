@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0608KernelClassesR1
-import KnotHolonomy.ProofExecution20261021.Task0608OriginalKernelNativeInput
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementBasedGauge
 import Mathlib.Topology.Bases
 import Mathlib.Topology.ContinuousOn
 import Mathlib.Topology.Homeomorph.Lemmas
@@ -9,12 +7,6 @@ import Mathlib.Topology.Homotopy.Contractible
 import Mathlib.Tactic.Abel
 import Batteries.Tactic.OpenPrivate
 import KnotHolonomy.ProofExecution20261021.Task0608LocalWeakPrimitiveRigidity
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveClassIndependence
-import KnotHolonomy.Dots.Development.FlatCorrespondence.CoveringMonodromySection
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveCocycleLinearity
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveCorrectionSection
-import KnotHolonomy.Dots.Development.FlatCorrespondence.DiscreteBundleTransport
-import KnotHolonomy.Dots.Development.FlatCorrespondence.AdjointBundle
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 import Mathlib.MeasureTheory.Measure.WithDensity
@@ -32,22 +24,10 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import KnotHolonomy.ProofExecution20261021.Task0608OriginalScalarLocalization
 import KnotHolonomy.ProofExecution20261021.Task0608OriginalScalarGraph
-import KnotHolonomy.Handoff20261011.BirthMeridionalDeRham
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeZeroFormL2
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Tactic.Group
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import KnotHolonomy.FullContracts20261013.IndexContracts
-import KnotHolonomy.Dots.Development.FlatCorrespondence.AdjointDiscreteTransport
-import KnotHolonomy.Dots.Development.FlatCorrespondence.AdjointReconstructionSmooth
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrincipalReconstruction
-import KnotHolonomy.Dots.Development.FlatCorrespondence.LocalSectionCalculus
-import KnotHolonomy.ProofExecution20261021.Task0608OriginalScalarProjection
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeParallelGraph
-import KnotHolonomy.Dots.Development.SingularAnalysis.SU2HilbertGauge
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ParallelFrameAdjointDerivative
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeHilbertConnection
 
 /-!
 Connected mutable implementation draft for the remaining fixed 6.8 class nodes.
@@ -67,10 +47,7 @@ Measure import cycle or new provider hypothesis is introduced. All new declarati
 -/
 
 noncomputable section
-set_option Elab.async false
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_BODY_BEGIN\n"
-
+set_option Elab.async true
 set_option autoImplicit false
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency true
@@ -867,9 +844,6 @@ open scoped BigOperators ENNReal NNReal Manifold ContDiff InnerProductSpace Matr
 attribute [local instance] boundaryMatrixAddCommGroup boundaryMatrixModule boundaryMatrixTopology
 attribute [local instance] LieRing.ofAssociativeRing nativeSU2Module
 attribute [local instance] coreFiber_topologicalAddGroup coreFiber_continuousSMul
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_FIXED_GEOMETRY_FRAMES_NATIVE\n"
-
 section AEClassConstructionDraft
 open private kphiNativeBoundaryRegularity
   native_input_Data_kphiNativeCoordinateVector_whole_rfl
@@ -1536,9 +1510,6 @@ private theorem kphi_f4_psi_shift
             kphiNativeChartCenter K z0 pi)) hrightj)
   exact hleft.injective (hrighti.trans hshift.symm)
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_BEFORE_GENERIC_MFDERIV\n"
-
 #n6cc_no_info in
 private theorem kphi_f4_mfderiv_translation_apply_cp134c
     {E F H M : Type*}
@@ -1572,9 +1543,6 @@ private theorem kphi_f4_mfderiv_translation_apply_cp134c
   rw [hcomp, hτder] at hv
   exact hv
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_GENERIC_MFDERIV\n"
-
 -- Insert these two private opaque Prop helpers immediately before the existing
 -- scoped options and kphi_f4_coordinate_vector_shift. No new imports or options.
 #n6cc_no_info in
@@ -1603,9 +1571,6 @@ private theorem kphi_f4_psi_translation_eventually_cp134c
   filter_upwards [hni, hnj] with x hix hjx
   exact kphi_f4_psi_shift K z0 pi pj x hix hjx
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_PSI_GERM\n"
-
 #n6cc_no_info in
 private theorem kphi_f4_psi_mdifferentiableAt_of_patch_cp134c
     (K : Representative) (z0 : Circle) (p0 : Complement K)
@@ -1619,9 +1584,6 @@ private theorem kphi_f4_psi_mdifferentiableAt_of_patch_cp134c
       (kphiNativePsi K z0 p0) x :=
     kphiNativePsi_contMDiffAt K z0 p0 x hxΩ
   exact hC.mdifferentiableAt (by simp)
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_PSI_MDIFF\n"
 
 -- Preserve the two pre-existing scoped options at their original theorem.
 set_option backward.isDefEq.respectTransparency false in
@@ -1650,9 +1612,6 @@ private theorem kphi_f4_coordinate_vector_shift
   · exact kphi_f4_psi_translation_eventually_cp134c K z0 pi pj y hi hj
   · exact kphi_f4_psi_mdifferentiableAt_of_patch_cp134c K z0 pi
       (y + (kphiNativeChartCenter K z0 pj - kphiNativeChartCenter K z0 pi)) hi
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_VECTOR_SHIFT\n"
 
 #n6cc_no_info in
 private theorem kphi_f4_overlap_neighborhood_generic
@@ -1803,9 +1762,6 @@ private theorem kphi_f4_native_coefficient_value_core
           (kphiNativePsi K z0 p0 x) : Matrix2) := rfl
   simpa only [kphiNativeCoefficients, dif_pos hx, hGauge, cp134WeakGauge]
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_NATIVE_COEFFICIENT_VALUE\n"
-
 #n6cc_no_info in
 /-- Pure point/vector/value transport. This is an opaque same-source theorem;
 its proof never sees a manifold, native field, SU2 construction, or gauge body. -/
@@ -1818,9 +1774,6 @@ private theorem kphi_f4_gauge_coefficient_transport_core
   cases hxy
   cases huv
   exact congrArg (U (frame x)) hField
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_GAUGE_COEFFICIENT_TRANSPORT\n"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
@@ -1943,9 +1896,6 @@ private theorem kphi_f4_chosen_coefficients_pointwise_core
     (kphiNativeCoefficients K z0 A hA hreg hflat b pi N₁ k (y + δ))
     (kphiNativeCoefficients K z0 A hA hreg hflat b pj N₂ k y)
     v hai haj hcancel_i hcancel_j hrelative
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_COEFFICIENT_POINTWISE\n"
 
 #n6cc_no_info in
 private theorem kphi_f4_chosen_coefficients_ae
@@ -3705,11 +3655,6 @@ private theorem cc_ae_weakFamily_class_linear
 
 end AEGenericFamilyContracts
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_AE_FAMILIES\n"
-
-
-
 /-! BEGIN connected draft integration: compat/PHYSICAL_LOCAL_AND_NATIVE_SUB.lean.txt -/
 
 /- DRAFT ONLY; insert inside Task0608KernelClassConstruction.
@@ -4288,10 +4233,6 @@ let Z := adjointBundleCore D P0 rho
 
 end GivenPhysicalWeakLocal
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_PHYSICAL_LOCAL\n"
-
-
 /-! END connected draft integration: compat/PHYSICAL_LOCAL_AND_NATIVE_SUB.lean.txt -/
 
 /-! BEGIN connected draft integration: compat/SMOOTH_FORWARD.lean.txt -/
@@ -4303,10 +4244,6 @@ kernel-free smooth family constructor required by the sealed C-SMOOTH-FAMILY.
 -/
 
 section SmoothAndForwardConstruction
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_BEFORE_SMOOTH_COVER_H1\n"
-
 
 #n6cc_no_info in
 private theorem kphi_smooth_chosen_cover_H1
@@ -4550,9 +4487,6 @@ private theorem kphi_smooth_chosen_cover_H1
   exact sub_eq_zero.mp hzero
 
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_SMOOTH_COVER_H1\n"
-
 #n6cc_no_info in
 /-- Compact support, with continuity only where the compact factor can be nonzero. -/
 private theorem kphi_smooth_compact_mul_integrable
@@ -4585,9 +4519,6 @@ private theorem kphi_smooth_compact_mul_integrable
   have hcompact : HasCompactSupport (fun x => f x * g x) :=
     hgs.of_isClosed_subset isClosed_closure hts
   exact hc.integrable_of_hasCompactSupport hcompact
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_SMOOTH_COMPACT_INTEGRABLE\n"
 
 #n6cc_no_info in
 /-- Local genuine smoothness near the closed ball gives the actual weak identity.
@@ -4722,9 +4653,6 @@ private theorem kphi_smooth_local_derivative_weak
 open private kphiNativePsi_contMDiffAt
   kphiNativeCenteredPatch_subset_domain
   from KnotHolonomy.ProofExecution20261021.Task0608OriginalKernelNativeInput
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_SMOOTH_LOCAL_DERIVATIVE\n"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
@@ -4937,9 +4865,6 @@ private theorem kphi_smooth_canonical_primitive_coordinates
   rw [kphiNativeCoefficients, dif_pos hp]
   exact (hJinv (G0 ai (ψ x)) ((NB (ψ x)).2 v)).symm
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_SMOOTH_CANONICAL_COORDS\n"
-
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 private theorem cc_smooth_fixed_cover_family
@@ -5141,9 +5066,6 @@ private theorem cc_smooth_fixed_cover_family
 
 
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_SMOOTH_FIXED_COVER_FAMILY\n"
-
 #n6cc_no_info in
 /-- Exact C-SMOOTH-FAMILY for the canonical pure native realization of B. -/
 theorem actual_smooth_fixed_cover_family :
@@ -5202,9 +5124,6 @@ theorem actual_smooth_fixed_cover_family :
     exact ContinuousLinearEquiv.apply_symm_apply toActual _
   exact cc_smooth_fixed_cover_family K hnu z0 A hA hreg hflat b
     Rgeom S D Bframe hgeometry hframes Bclosed NB hNB hphysical
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_PUBLIC_SMOOTH_FAMILY\n"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
@@ -5422,9 +5341,6 @@ private theorem kphi_actual_class_smooth_realizes
       _ = groupCohomology.H1π (adjointRep ρ)
           (primitiveMonodromyCocycle D P0 ρ qhat hshift) := hcomparison.symm
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_SMOOTH_REALIZES\n"
-
 #n6cc_no_info in
 theorem actual_original_forward_class : _root_.KnotHolonomy.ProofExecution20261021.Task0608KernelClasses.closedForwardClassGoal := by
   classical
@@ -5547,10 +5463,6 @@ theorem actual_original_forward_class : _root_.KnotHolonomy.ProofExecution202610
       ((complementOriginalExactOneForms K A hA hAr).mkQ B) (L u) hB (hfany u)).symm
 
 end SmoothAndForwardConstruction
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_ORIGINAL_FORWARD\n"
-
 
 /-! END connected draft integration: compat/SMOOTH_FORWARD.lean.txt -/
 
@@ -6516,10 +6428,6 @@ theorem actual_weak_exact_correction_preserves_original_class :
   exact (hL.2.2.1 u ((complementOriginalExactOneForms K A hA hAr).mkQ Bclosed) hFalse).symm
 
 end GivenPhysicalSameClass
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_WEAK_SAME_CLASS\n"
-
 
 /-! END connected draft integration: compat/PHYSICAL_SAME_CLASS.lean.txt -/
 
@@ -7940,10 +7848,6 @@ letI := @coreFiber_continuousSMul
     exact cc_weakPrimitive_congr_ae r a (fun x => Q i x + ci i) qf hShift hInverseAE
 
 end ZeroClassGlobalLocalPotential
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_ZERO_GLUE\n"
-
 
 /-! BEGIN explicit actual scalar H0 reconstruction and original three branches -/
 
@@ -9724,40 +9628,11 @@ The exact public theorem type is saved directly from sealed JSON fields plus
 explicit actual-FQN normalization in HANDOFF.json, never cut at an inner := by.
 -/
 
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_AFTER_H0_THREE_BRANCHES\n"
-
 end KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation
 
 set_option linter.unreachableTactic true
 set_option linter.unusedTactic true
 
-meta section
-private def n6ccPostSourceCommandObserver (ownerName : Lean.Name) :
-    Lean.Elab.Command.Linter where
-  name := `n6ccPostSourceCommandObserver
-  run := fun stx => do
-    let currentOwner := (← Lean.getEnv).header.mainModule
-    if currentOwner != ownerName then
-      return
-    let phase ← liftM <| IO.FS.readFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt"
-    if phase != "N6CC_SOURCE_EOF_BEFORE_EXPECTED\n" then
-      return
-    let preview := String.ofList ((stx.reprint.getD "").toList.take 120)
-    liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_POST_SOURCE_COMMAND_LAST.txt"
-      (toString stx.getKind ++ "\n" ++ reprStr (stx.getPos?) ++ "\n" ++ preview ++ "\n")
-run_cmd do
-  let ownerName := (← Lean.getEnv).header.mainModule
-  let phase ← liftM <| IO.FS.readFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt"
-  let phaseByteCount : Nat := phase.toUTF8.size
-  liftM <| Lean.Elab.Command.addLinter (n6ccPostSourceCommandObserver ownerName)
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_POST_SOURCE_REGISTRATION.txt"
-    ("ownerName=" ++ toString ownerName ++ "\nphase_utf8_bytes=" ++
-      toString phaseByteCount ++ "\nphase_begin\n" ++ phase ++ "phase_end\n")
-end
-
-run_elab do
-  liftM <| IO.FS.writeFile ".lake/build/log_a51801bf68b5_NATIVE_PROGRESS.txt" "N6CC_SOURCE_EOF_BEFORE_EXPECTED\n"
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false

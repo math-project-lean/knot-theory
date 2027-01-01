@@ -1,0 +1,8 @@
+import P037AuxiliaryBandFieldReadouts
+
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306.P037BandFields
+#print axioms outgoingFieldEquiv
+#print axioms incomingFieldEquiv
+#print axioms outgoingFieldEquiv_true_two_slots
+#print axioms incomingFieldEquiv_true_two_slots
+end KnotHolonomy.ContractRevision20261117.SourceForward0306.P037BandFields

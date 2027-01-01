@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.SourceTensorBorelReadout
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeFiniteVolume
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Geometry.Manifold.Algebra.SMul
 

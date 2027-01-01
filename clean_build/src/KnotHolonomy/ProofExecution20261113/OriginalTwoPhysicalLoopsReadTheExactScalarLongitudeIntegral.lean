@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalFlatDiagonalCurveTransportReadsItsActualScalarIntegral
 import KnotHolonomy.FullContracts20261013.BoundaryModelRetained
-import KnotHolonomy.Dots.Development.FlatCorrespondence.AbelianNormalizedRealization
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PeripheralTorusLoops
-import KnotHolonomy.Topology.CircleFundamentalGroup
 
 noncomputable section
 set_option autoImplicit false

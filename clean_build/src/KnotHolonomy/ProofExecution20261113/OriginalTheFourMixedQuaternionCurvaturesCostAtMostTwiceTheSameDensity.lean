@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOneColourReadsBothTheEndColumnAndItsLiteralCartanCurvature
 import KnotHolonomy.ProofExecution20261113.OriginalTheActualRepeatedEndSamplesPayOneCommonSeamBound
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeEndTensorFrameNorm
 
 noncomputable section
 
@@ -21,7 +20,7 @@ attribute [local instance] boundaryMatrixAddCommGroup boundaryMatrixModule bound
 attribute [local instance] LieRing.ofAssociativeRing
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false

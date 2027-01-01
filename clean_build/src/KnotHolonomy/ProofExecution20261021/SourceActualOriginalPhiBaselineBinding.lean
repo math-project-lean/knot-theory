@@ -28,11 +28,6 @@ local notation "sourceRepresentative" => SourceMarkedFamilyAlignment.sourceRepre
 
 namespace KnotHolonomy.ProofExecution20261021.SourceActualOriginalPhiBaselineBinding
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceActualOriginalPhiBaselineBinding.LAST.txt"
-    "PHIB:01:REFERENCE_AT_BIRTH_NOT_PASS")
-  Lean.logInfo "PHIB:01:REFERENCE_AT_BIRTH_NOT_PASS"
 
 theorem sourceReferenceAF_birth_eq_pulledBaseline (m : ℕ) (hm : 2 ≤ m) :
     let D : SmoothForm (targetRepresentative m) :=
@@ -47,10 +42,6 @@ theorem sourceReferenceAF_birth_eq_pulledBaseline (m : ℕ) (hm : 2 ≤ m) :
   exact (congrArg (targetReferenceForm m hm) (targetBirthFrequency_eq_lower m hm).symm).trans
     (targetReferenceForm_birth m hm)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualOriginalPhiBaselineBinding.LAST.txt"
-    "PHIB:02:LITERAL_BASELINE_GRAPH_NOT_PASS")
-  Lean.logInfo "PHIB:02:LITERAL_BASELINE_GRAPH_NOT_PASS"
 
 theorem pulledBaseline_native_of_integer_threshold (m : ℕ) (hm : 2 ≤ m) {nu : ℕ}
     (hnu : 0 < (nu : ℝ)) (z₀ : Circle)
@@ -72,9 +63,5 @@ theorem pulledBaseline_native_of_integer_threshold (m : ℕ) (hm : 2 ≤ m) {nu 
   have href : P (sourceReferenceAF m hm (HonestLift.birthResidue m hm).val) :=
     reference_native_of_integer_threshold m hm hnu z₀ hlarge (HonestLift.birthResidue m hm)
   exact Eq.mp (congrArg P (sourceReferenceAF_birth_eq_pulledBaseline m hm)) href
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualOriginalPhiBaselineBinding.LAST.txt" "PHIB:03:SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "PHIB:03:SOURCE_EOF_NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261021.SourceActualOriginalPhiBaselineBinding

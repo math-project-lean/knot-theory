@@ -2,13 +2,6 @@ import KnotHolonomy.Unknotting.DiagramEquivalence.CuspGlobalDiagram
 import KnotHolonomy.Unknotting.DiagramEquivalence.CuspEndpointPhysical
 import KnotHolonomy.Unknotting.DiagramEquivalence.CuspEndpointCapture
 import KnotHolonomy.Unknotting.DiagramEquivalence.CuspEndpointHeightBridge
-import KnotHolonomy.Unknotting.DiagramEquivalence.CollaredCuspPairTracking
-import KnotHolonomy.Unknotting.DiagramEquivalence.CircleTangentComparison
-import KnotHolonomy.Unknotting.DiagramEquivalence.PlaneDiagramAction
-import KnotHolonomy.Unknotting.DiagramEquivalence.CriticalFibreIsolation
-import KnotHolonomy.Unknotting.DiagramEquivalence.CuspHeightOrder
-import KnotHolonomy.Unknotting.DiagramEquivalence.RegularDiagramMovie
-import KnotHolonomy.Unknotting.DiagramEquivalence.CuspCollisionCapture
 
 /-!
 # Global Diagram geometry of the actual original-to-localized RI curves

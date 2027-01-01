@@ -20,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceParallelScalar
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1394:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_594ecc52b20e_B1394_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 
@@ -153,7 +141,6 @@ theorem the_same_zero_energy_reference_scalar_vanishes_using_the_actual_outgoing
   have hCommonNorm (p q : P) : ‖T q 0‖ = ‖T p 0‖ :=
     (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
       (hLocallyConstant.apply_eq_of_preconnectedSpace q p)
-  run_tac liftM (recordBoundary "ACTUAL_COMPLEMENT_PARALLEL_NORM_IS_CONSTANT")
   let C : Set P := {q | q ∈ region true ∧ (4 : ℝ) ≤ time true q}
   have hC : MeasurableSet C ∧ μ C = ⊤ :=
     (each_same_original_physical_end_tail_has_infinite_volume
@@ -186,7 +173,6 @@ theorem the_same_zero_energy_reference_scalar_vanishes_using_the_actual_outgoing
     · exact norm_eq_zero.mp h
     · rw [hInf] at h
       exact (lt_irrefl _ h).elim
-  run_tac liftM (recordBoundary "SAME_OUTGOING_TAIL_FORCES_ZERO_FIBER_VALUE")
   refine ⟨hValue, ?_⟩
   funext q
   apply ContinuousMultilinearMap.ext
@@ -196,6 +182,5 @@ theorem the_same_zero_energy_reference_scalar_vanishes_using_the_actual_outgoing
   change T q 0 = 0
   exact hValue q
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceParallelScalarVanishesOnTheActualComplement

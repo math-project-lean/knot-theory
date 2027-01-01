@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.CoordinateFrame
-import KnotHolonomy.Dots.Development.SphereIntegration.RotatedOrientation
 
 /-! Reconstructed after the 2026-10-06 workspace loss. The determinant is
 computed on genuine native tangent vectors through their actual ambient

@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyCoefficientsNormalizeInTheirSameActualSmallCell
-import KnotHolonomy.ProofExecution20261113.OriginalASDCompactChartDivergenceHasItsActualMetricVolumeCancellation
 import KnotHolonomy.ProofExecution20261113.PhysicalChartL2Comparison
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsAc
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1230:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_05239a65f0e4_B1230_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem realize_bounded_l2_map
     {P V A : Type*} [MeasurableSpace P] [MeasurableSpace V]
@@ -67,7 +54,6 @@ private theorem real_l2_bound {a b k : ℝ≥0∞} (hk : k ≠ ⊤) (hb : b ≠ 
   exact hReal.trans (mul_le_mul_of_nonneg_right
     (le_add_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 1)) ENNReal.toReal_nonneg)
 
-run_cmd recordBoundary "BOUNDED_L2_REPRESENTATIVE_HELPERS_CHECKED"
 
 set_option linter.unusedTactic false in
 private theorem measured_chart_l2
@@ -174,7 +160,6 @@ private theorem measured_chart_l2
           (p := 2) (f := fun z => f z) hHi)
   obtain ⟨R, hR, hRN⟩ := realize_bounded_l2_map Dr read hReadMem hReadAdd hReadSmul hReadBound
   obtain ⟨E, hE, hEN⟩ := realize_bounded_l2_map De extend hExtendMem hExtendAdd hExtendSmul hExtendBound
-  run_tac liftM (recordBoundary "ACTUAL_L2_READ_AND_ZERO_EXTENSION_BOUNDED")
   have hRE : R.comp E = ContinuousLinearMap.id ℝ H := by
     apply ContinuousLinearMap.ext
     intro f
@@ -225,7 +210,6 @@ private theorem measured_chart_l2
         filter_upwards [ae_restrict_mem hQ] with z hz
         rw [ENNReal.toReal_ofReal (hρpos z hz), smul_eq_mul]
 
-run_cmd recordBoundary "GENERIC_RESTRICTED_CHART_INVERSES_AND_DENSITY_PAIRING_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -296,7 +280,6 @@ theorem the_actual_regular_chart_has_its_bounded_read_and_supported_zero_extensi
   have hLo : ENNReal.ofReal lo • muHaar ≤ muDens := hLow
   have hHi : muDens ≤ ENNReal.ofReal hi • muHaar := hHigh
   refine ⟨hPq, hMap, lo, hi, hlo, hhi, hBounds, hLo, hHi, ?_⟩
-  run_tac liftM (recordBoundary "ACTUAL_COMPACT_PHYSICAL_CHART_AND_FIXED_PUSH_DENSITY_ATTACHED")
   intro ι instι A Y H
   have hChart : AEMeasurable c (μ.restrict Pq) :=
     (MetricVolumeChartRestriction.chart_aemeasurable_restrict_source (G := G) a μ).mono_measure
@@ -321,7 +304,5 @@ theorem the_actual_regular_chart_has_its_bounded_read_and_supported_zero_extensi
     (ENNReal.ofReal lo)⁻¹ (ENNReal.ofReal hi) (ENNReal.inv_ne_top.mpr hl0)
     ENNReal.ofReal_ne_top hReverse hHi
 
-run_cmd recordBoundary "SAME_PHYSICAL_READ_ZERO_RESTORE_AND_PAIRING_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension

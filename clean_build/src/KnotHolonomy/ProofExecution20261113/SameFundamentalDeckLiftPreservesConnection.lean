@@ -20,23 +20,6 @@ open scoped Topology ContDiff Manifold Matrix.Norms.Operator
 
 universe u v w
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B559:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_87f5ac8af1d7_B559_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B559" then
-    IO.FS.withFile "B559_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def assemble :
     (Fin 2 → Fin 2 → ℂ) →L[ℝ] Matrix (Fin 2) (Fin 2) ℂ :=
@@ -51,7 +34,6 @@ private theorem push_total_eq {X : Type u} {G : Type w} [Group G] [MulAction G X
     pack x v = pack (g • (g⁻¹ • x)) v :=
   congrArg (fun y : X => pack y v) (smul_inv_smul g x).symm
 
-run_cmd recordBoundary "ORIGINAL_DECK_AND_MATRIX_INPUTS"
 
 
 theorem same_fundamental_deck_lift_intertwines_original_connection :
@@ -201,7 +183,5 @@ let M := Matrix (Fin 2) (Fin 2) ℂ;
   have hPoints : pL = pR := (Zℝ.localTriv j).toOpenPartialHomeomorph.injOn hpL hpR hImages
   exact congrArg (fun p : Zℝ.TotalSpace => (show F from p.2)) hPoints
 
-run_cmd recordBoundary "SAME_DECK_CONNECTION_OVERLAP_AND_CHAIN_RULE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameFundamentalDeckLiftPreservesConnection

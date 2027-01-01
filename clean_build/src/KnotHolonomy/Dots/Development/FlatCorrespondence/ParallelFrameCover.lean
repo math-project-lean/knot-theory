@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.ParallelFrameTransitions
 import KnotHolonomy.Dots.Development.FlatCorrespondence.DiscreteBundleTransport
-import KnotHolonomy.Dots.Development.FlatCorrespondence.RepresentationBundle
 
 /-!
 # Native covering of genuine local full SU2 parallel frames

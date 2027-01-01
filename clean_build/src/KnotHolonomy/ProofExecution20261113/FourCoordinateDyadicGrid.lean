@@ -14,23 +14,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open Set
 open scoped Topology
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B327:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_75330d27ecf5_B327_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B327" then
-    IO.FS.withFile "B327_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private def cell (j : ℤ) (k : Fin 4 → ℤ) : Set E4 :=
@@ -79,7 +62,6 @@ private theorem cell_pairwise (j : ℤ) :
   intro k m hne
   exact Set.disjoint_left.mpr fun _ hk hm => hne (cell_of_common_point hk hm)
 
-run_cmd recordBoundary "HALF_OPEN_UNIQUE_FLOOR_AND_DISJOINT_END"
 
 private theorem integer_ancestor_bounds (k : ℤ) (n : ℕ) :
     let N := (2 : ℤ) ^ n;
@@ -124,7 +106,6 @@ private theorem cell_ancestor (j : ℤ) (k : Fin 4 → ℤ) (n : ℕ) :
       _ ≤ (((q : ℝ) + 1) * (N : ℝ)) * s := mul_le_mul_of_nonneg_right hUpper hs.le
       _ = _ := by ring
 
-run_cmd recordBoundary "EXACT_ANCESTOR_FROM_EUCLIDEAN_INTEGER_DIVISION_END"
 
 private theorem cell_nested (j l : ℤ) (k m : Fin 4 → ℤ) (hjl : j ≤ l)
     (hMeet : (cell j k ∩ cell l m).Nonempty) : cell j k ⊆ cell l m := by
@@ -151,7 +132,5 @@ theorem original_four_coordinate_dyadic_grid :
   ∀ (j l : ℤ) (k m : Fin 4 → ℤ), j ≤ l → (Q j k ∩ Q l m).Nonempty → Q j k ⊆ Q l m := by
   exact ⟨cell_unique, cell_pairwise, cell_ancestor, cell_nested⟩
 
-run_cmd recordBoundary "ACTUAL_GRID_AND_NESTING_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateDyadicGrid

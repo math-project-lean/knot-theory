@@ -26,19 +26,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameProjectedGaussianEikonalCanc
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B648:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f53fea08845d_B648_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B648" then
-    IO.FS.withFile "B648_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def cancellationClaim : Prop :=
 let S4 := S4StereographicMetric.S4;
@@ -231,7 +218,6 @@ theorem physical_gaussian_cancels_the_second_inverse_time_term_on_the_same_nativ
   have hHG (x : E4) (hx : x ∈ O) (z : Pair) : H x (G x z) = z := by
     rw [hSameG x hx, hSameH x hx]
     exact hHG' x hx z
-  run_tac do liftM (recordBoundary "ORIGINAL_CLIFFORD_FRAMES_AGREE_WITH_GIVEN_G_H")
   have hNormalData :=
     S4NativeNormalToProjectedDiracPhase.actual_round_normal_phase_transfers_to_the_physical_stereographic_symbol
       p₀ e₀ ρ hρ hHalf
@@ -267,7 +253,6 @@ theorem physical_gaussian_cancels_the_second_inverse_time_term_on_the_same_nativ
     change M x (M x z) =
       -(q x * (∑ i : Fin 4, fderiv ℝ φ x (S4StereographicMetric.basis i) ^ 2)) • P (p x) z at hSquare
     rwa [hEikonal x hx.2] at hSquare
-  run_tac do liftM (recordBoundary "EXACT_PHYSICAL_PHASE_AND_SAME_PRINCIPAL_SQUARE")
   have hOpen : IsOpen (O ∩ p ⁻¹' cap) := hO.inter hCap
   let ballData := Metric.isOpen_iff.mp hOpen center hc
   let R : ℝ := Classical.choose ballData
@@ -357,7 +342,6 @@ theorem physical_gaussian_cancels_the_second_inverse_time_term_on_the_same_nativ
         T + Dp (Dp (HN t)) x =
           K t x • (St t x + Dp (Dp (S t)) x -
             t⁻¹ • ((2 : ℝ) • S t x + cross))
-  run_tac do liftM (recordBoundary "ORIGINAL_PROJECTED_GAUSSIAN_PRODUCT_ON_ACTUAL_SMALL_BALL")
   have hTail : Tail V := by
     dsimp (config := { zeta := false }) only [Tail]
     intro N Uj hUj hUFixed K S St HN t ht x hx T cross
@@ -380,7 +364,6 @@ theorem physical_gaussian_cancels_the_second_inverse_time_term_on_the_same_nativ
     have hLeading : φ x • S t x + M x (M x (S t x)) = 0 := by
       rw [hMSquare x (hV hx), hSFixed, neg_smul, add_neg_cancel]
     rw [hFull.2, hLeading, smul_zero, add_zero]
-  run_tac do liftM (recordBoundary "FINITE_PROJECTED_SERIES_CANCELLATION")
   let Result (r : ℝ) : Prop :=
     0 < r ∧
       let V := Metric.ball center r
@@ -391,7 +374,5 @@ theorem physical_gaussian_cancels_the_second_inverse_time_term_on_the_same_nativ
   change ∃ r : ℝ, Result r
   exact Exists.intro (p := Result) r hResult
 
-run_cmd recordBoundary "EXACT_SAME_PROJECTION_GAUSSIAN_LEADING_TERM_CANCELLED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameProjectedGaussianEikonalCancellation

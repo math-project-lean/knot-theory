@@ -19,23 +19,6 @@ open scoped Topology ContDiff Manifold InnerProductSpace
 
 universe v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B544:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_025c696fef65_B544_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B544" then
-    IO.FS.withFile "B544_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Model := KnotHolonomy.FullContracts20261013.ASDSectors.SU2Model
 
@@ -55,7 +38,6 @@ private theorem complexBundleOnRealCore {X : Type} [TopologicalSpace X] {ι : Ty
   let hType := congrArg (fun C => ComplexBundleOn C) h.symm
   exact ⟨cast hType c₀, cast_heq hType c₀⟩
 
-run_cmd recordBoundary "SAME_COMPLEX_ATLAS_TRANSPORT"
 
 
 theorem same_fundamental_cocycle_builds_native_SU2_bundle :
@@ -127,7 +109,5 @@ let M := Matrix (Fin 2) (Fin 2) ℂ;
     N, rfl, HEq.rfl, HEq.rfl, HEq.rfl, hComplex,
     fun _ => HEq.rfl, fun _ => HEq.rfl, fun _ => HEq.rfl, fun _ => HEq.rfl⟩
 
-run_cmd recordBoundary "NATIVE_SU2_ON_SAME_FUNDAMENTAL_CORES"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.NativeSU2BundleFromSameFundamentalCocycle

@@ -1,0 +1,45 @@
+import KnotHolonomy.ContractRevision20261109.SourceCapPuncturedDensity
+import OriginalFiniteQuotientReceiver
+import OriginalOutgoingCoverDomainReadback
+noncomputable section
+set_option autoImplicit false
+set_option linter.style.haveILetI false
+open Set Function Filter Topology MeasureTheory Manifold Bundle
+open scoped Topology ENNReal Manifold ContDiff
+
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306.Geometry.GG02
+open KnotHolonomy.ContractRevision20261111.SourceActualTwoCapMetricMeasure013
+open KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType
+open KnotHolonomy.ProofContracts20261013.ModuliFourGeometry
+open KnotHolonomy.Dots.Development.ImmersedCobordism
+open KnotHolonomy.FullContracts20261013 FloerObjects
+open KnotHolonomy.Geometry.SeifertRadialPushIn (ClosedBall4)
+open KnotHolonomy.ContractRevision20261109
+open SourceEndpointContracts SourceOpenCollarGluing
+open SourceCapBranchedTopology
+open SourceCapBranchedCarrier SourceCapFullDiskTransition SourceCapFilledChartedSpace SourceCapFilledSmoothManifold
+open SourceCapFilledCompact SourceCapFilledHausdorff
+open SourceCapFilledDeckSmooth SourceCapFilledDeckPeriod SourceCapMetricBoundaryCoverage
+open SourceFiniteCoverQuotientMeasure SourceCornerChartMeasure SourceCapMatchedCollarMetric
+open SourceActualCapQuotientNeighborhood
+open KnotHolonomy.ContractRevision20261110
+open SourceActualCapAttachment SourceActualIncomingUnknotCollar001
+open SourceActualTwoCapGluing001 SourceActualTwoCapShrunkCover SourceActualTwoCapComplement
+open SourceActualTwoCapMeasurePartition SourceActualIncomingMetricWindows001
+open SourceActualIncomingPhysicalMeasure001 SourceActualIncomingMetricDescent001
+open SourceActualTwoCapMetricPieces001 SourceActualCapOrdinaryMetric001
+open SourceActualTwoCapMetricRefinement002
+open KnotHolonomy.ContractRevision20261111
+open SourceActualTwoCapMeasureTransport001 SourceActualOutgoingMeasureSeam004
+open SourceActualIncomingMeasureSeam005 SourceActualTwoCapDirectFiniteMeasure001
+open SourceActualTwoCapActualPhysicalMeasure006
+
+theorem original_closedCap_puncture_dense (x : TargetSpectralPoint) (d : SourceWorkingDisk x) (n : ℕ) :
+    Dense (SourceActualCapEvenlyCovered.capPuncturedBallOpen x d : Set ClosedBall4) := by
+  have dense := (SourceCapProjectionMatchingNeighborhood.capBranchedProjection_surjective x d n).denseRange.dense_image
+    (capBranchedProjection_continuous x d n) (SourceCapPuncturedDensity.capCoverInclusion_dense x d n)
+  apply dense.mono
+  rintro y ⟨z,hz,rfl⟩
+  rw [SourceActualCapEvenlyCovered.capCoverInclusion_range_eq_projection_complement] at hz
+  exact hz
+end KnotHolonomy.ContractRevision20261117.SourceForward0306.Geometry.GG02

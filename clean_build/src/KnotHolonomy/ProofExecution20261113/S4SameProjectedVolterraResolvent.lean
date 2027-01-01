@@ -13,21 +13,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4SameProjectedVolterraResolvent
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B674:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ba9803539a90_B674_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B674" then
-    IO.FS.withFile "B674_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 universe u v
 
@@ -94,7 +79,6 @@ private theorem projected_kernelJoin [CompleteSpace E]
     exact integral_congr_ae hr
 end
 
-run_cmd recordBoundary "ENDPOINT_COMPOSITION_THROUGH_PRODUCT_INTEGRAL"
 
 private abbrev residualSign (q : ℕ) : ℝ := (-1 : ℝ) ^ (q+1)
 
@@ -146,7 +130,6 @@ private theorem residual_order {Y : Type*}
       mul_le_mul_of_nonneg_left (Real.sum_le_exp_of_nonneg (mul_nonneg hB hv) l) (by positivity)
     _ = _ := by ring
 
-run_cmd recordBoundary "SIGNED_SERIES_FIXED_POINTS_AND_NORM_BOUND"
 
 private theorem augment_same_volterra_witness
     {X : Type u} [MeasurableSpace X] {E : Type v}
@@ -200,7 +183,6 @@ private theorem augment_same_volterra_witness
   exact residual_order (fun q => W q t w) B vol t m hB hv ht.le ht₁
     (hLast t ht ht₁ w).1 (fun q => (hStep q t ht ht₁ w).2.2)
 
-run_cmd recordBoundary "PROJECTIONS_FOR_ONE_FIXED_RESOLVENT"
 
 theorem the_same_round_volterra_resolvent_preserves_both_original_projections_and_residual_order :
     letI : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace
@@ -280,7 +262,5 @@ theorem the_same_round_volterra_resolvent_preserves_both_original_projections_an
   exact ⟨W, hW0, hWjoint, hWstep, hSjoint, hKjoint, hWproj, hSproj, hKproj,
     hSbound, hSuni, hKuni, hLast⟩
 
-run_cmd recordBoundary "ACTUAL_B669_W_S_K_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameProjectedVolterraResolvent

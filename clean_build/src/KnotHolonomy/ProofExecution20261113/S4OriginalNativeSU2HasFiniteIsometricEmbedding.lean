@@ -19,19 +19,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B798:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c77b61574dda_B798_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem chart_weight_partition (E : NativeSU2Bundle.{u} S4) :
     ∃ t : Finset S4, ∃ weight : (↥(t : Set S4)) → S4 → ℝ,
@@ -89,7 +76,6 @@ private theorem chart_weight_partition (E : NativeSU2Bundle.{u} S4) :
     simp only [weight, div_pow, ← Finset.sum_div, Real.sq_sqrt (hm q).le]
     exact div_self (hm q).ne'
 
-run_cmd recordBoundary "NORMALIZED_ACTUAL_PARTITION_END"
 
 private theorem section_chart_coordinates_smooth (E : NativeSU2Bundle.{u} S4) (a : S4)
     (s : (q : S4) → E.Fiber q)
@@ -137,7 +123,6 @@ private theorem complex_coordinate_operators_smooth {n : ℕ} {V : Type u}
       simp only [map_sum, map_smul, sum_apply, ContinuousLinearMap.smulRight_apply]
       rfl
 
-run_cmd recordBoundary "FINITE_COORDINATE_SMOOTHNESS_END"
 
 private theorem weighted_pair_reconstruction {V : Type u}
     [NormedAddCommGroup V] [InnerProductSpace ℂ V] [NormedSpace ℝ V] [IsScalarTower ℝ ℂ V]
@@ -156,7 +141,6 @@ private theorem weighted_pair_reconstruction {V : Type u}
   rw [hReal, Complex.ofReal_pow]
   ring
 
-run_cmd recordBoundary "WEIGHTED_SYNTHESIS_END"
 
 private theorem chart_inverse_smooth (E : NativeSU2Bundle.{u} S4) (a : S4)
     (z : S4 → SU2Model)
@@ -236,7 +220,6 @@ private theorem chart_pairing_smooth (E : NativeSU2Bundle.{u} S4) (a : S4)
   push_cast at h ⊢
   simpa only [e, map_add, map_sub, map_smul] using! h
 
-run_cmd recordBoundary "ACTUAL_HERMITIAN_SMOOTHNESS_END"
 
 theorem the_original_native_su2_has_its_smooth_finite_isometric_embedding :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4),
@@ -338,6 +321,5 @@ theorem the_original_native_su2_has_its_smooth_finite_isometric_embedding :
       rw [hR, map_sum]
       simp only [map_smul]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalNativeSU2HasFiniteIsometricEmbedding

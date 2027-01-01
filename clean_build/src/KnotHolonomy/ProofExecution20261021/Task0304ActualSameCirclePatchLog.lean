@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualPacketCircleMeridianMap
-import KnotHolonomy.ProofExecution20261021.Task0304ActualProductBallMeridianIso
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Covering.AddCircle

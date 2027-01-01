@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredWeakFirstJetsExtendAcrossTheActualDeletedAxis
 import KnotHolonomy.ProofExecution20261113.OriginalASDExistingFullAxisPairHasItsSameShiftedPrimalEquation
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualFullAxisScalarInverseBootstrapsTheSameSolution
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedInverseSuppliesItsFullAxisReferencePair
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceWeakPairMovesToTheSameEndChart
 
 noncomputable section
@@ -38,18 +37,6 @@ private abbrev Flat (W : Set X) := (volume : Measure X).restrict W
 private abbrev Density (W : Set X) (r : X → ℝ) :=
   (Flat W).withDensity (fun x => ENNReal.ofReal (r x))
 
-private def markBoundary (stage : String) : IO Unit := do
-  let message := s!"AGY68:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_22b5f9e7aed9_AGY68_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd markBoundary "IMPORTS_READY"
 
 private theorem mem_continuous {F : Type*} [NormedAddCommGroup F]
     {W U : Set X} (hW : IsOpen W) (hC : IsCompact (closure W))
@@ -216,7 +203,6 @@ private theorem op_continuous {U : Set X} {gram : X → Mat4}
   · exact continuousOn_finsetSum _ fun i _ =>
       (hl i).continuousOn.clm_apply (diff_smooth hv i).continuous.continuousOn
 
-run_cmd markBoundary "DENSITY_AND_LOCAL_TESTS"
 
 private abbrev Energy (τ : X → ℝ) (a : Fin 4 → Fin 4 → X → ℝ)
     (lower : Fin 4 → X → EndAd) (zero : X → EndAd)
@@ -346,7 +332,6 @@ private theorem energy_identity {U W : Set X} (hU : IsOpen U) (hW : IsOpen W)
     integral_finsetSum _ (fun j _ => (hParts i j).2.1)]
   exact Finset.sum_congr rfl fun j _ => (hParts i j).2.2
 
-run_cmd markBoundary "EXACT_WEIGHTED_FIRST_ORDER_INTEGRATION_BY_PARTS"
 
 private theorem energy_limit {U W : Set X} (hU : IsOpen U) (hW : IsOpen W)
     (hC : IsCompact (closure W)) (hCU : closure W ⊆ U)
@@ -514,7 +499,6 @@ private theorem extend_shifted {U W : Set X} (hU : IsOpen U) (hW : IsOpen W)
   exact (hEn hv).trans ((tendsto_nhds_unique hALimit (hFLimit.congr fun n => (hEq n).symm)).trans
     (hRead hv.1).symm)
 
-run_cmd markBoundary "LOG_CUTOFF_LIMIT_FOR_THE_SAME_MEASURED_TESTS"
 
 private abbrev Q (w : X → ℝ) (gram : X → Mat4) (lower : Fin 4 → X → EndAd)
     (zero : X → EndAd) (v : X → Ad) (x : X) : Ad :=
@@ -595,7 +579,6 @@ private theorem full_reference_equation {U W : Set X} (hU : IsOpen U) (hW : IsOp
   have hExtended := extend_shifted hU hW hC hCU hτ hτPos hg hp hl hz hu hf hdu hJet hShift (hUnweight hv)
   exact ⟨hSame.1, hSame.2.1, hSame.2.2.1.trans (hExtended.trans hSame.2.2.2.symm)⟩
 
-run_cmd markBoundary "FULL_AXIS_ADJOINT_AND_EXACT_CONJUGATION"
 
 set_option linter.unusedVariables false in
 private def originalJudgment : Prop :=
@@ -709,7 +692,6 @@ private def originalJudgment : Prop :=
                 ∫ x : V, inner ℝ (fShift x) (v x) ∂physShift
 
 
-run_cmd markBoundary "ORIGINAL_CONTRACT_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 theorem the_same_measured_reference_solution_and_source_supply_the_full_axis_weak_equation :
@@ -776,7 +758,5 @@ theorem the_same_measured_reference_solution_and_source_supply_the_full_axis_wea
   intro v hv
   exact (hRet.2.2.2.2.2.2 v hv).2.2
 
-run_cmd markBoundary "B1463_SAME_FULL_AXIS_PAIR_AND_UNIFORM_NORM_BOUND"
-run_cmd markBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTransportedReferenceEquationCrossesItsActualDeletedAxis

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitaryParallelSolutionsAreStableUnderTheActualL1Difference
 import KnotHolonomy.FullContracts20261013.FloerConstruction
-import KnotHolonomy.Dots.Development.HolonomyPerturbation.CurveHolonomy
 
 noncomputable section
 set_option autoImplicit false

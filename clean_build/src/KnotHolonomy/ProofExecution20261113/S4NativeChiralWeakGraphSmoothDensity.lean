@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4NativeChiralWeakCovariantDerivative
 import KnotHolonomy.ProofExecution20261113.S4NativeSobolevGraphHilbert
@@ -36,23 +35,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeChiralWeakGraphSmoothDensi
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B282:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2cbed66d835d_B282_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B282" then
-    IO.FS.withFile "B282_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 section OneChirality
 
@@ -153,7 +135,6 @@ private theorem core_density_of_smooth_approximation
 
 end OneChirality
 
-run_cmd recordBoundary "ORIGINAL_GRAPH_CLOSURE_AND_WITHLP_SUBTYPE_DENSITY_END"
 
 set_option linter.style.haveILetI false in
 theorem exists_closed_original_chiral_weak_covariant_graphs_with_smooth_core :
@@ -628,7 +609,6 @@ theorem exists_closed_original_chiral_weak_covariant_graphs_with_smooth_core :
     exact ⟨ev, hEvalValue, hRawEval, hBound, hInner, hNorm, hGraphClosed, hGraphComplete,
       hGraphSingle, hGraphDense, hSmoothPair, hCore⟩
 
-run_cmd recordBoundary "BOTH_ACTUAL_B249_GRAPHS_HAVE_THEIR_ORIGINAL_SMOOTH_CORES_END"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeChiralWeakGraphSmoothDensity
 

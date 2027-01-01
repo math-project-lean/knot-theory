@@ -6,7 +6,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -16,24 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeAdjointConnection
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1035:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d78a2aaee131_B1035_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1035" then
-    IO.FS.withFile "B1035_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private def halfReal : ℂ →L[ℝ] ℝ := (1 / 2 : ℝ) • Complex.reCLM
@@ -94,7 +76,6 @@ private theorem skew_basis_terms_cancel
     _ = 0 := by
       simp only [← Finset.sum_add_distrib, ← add_mul, hC, zero_mul, Finset.sum_const_zero]
 
-run_cmd recordBoundary "LITERAL_FROBENIUS_TRACE_AND_SKEW_HERMITIAN_CANCELLATION"
 
 private theorem mvfderiv_equal_of_local_equality
     {M : Type*} [TopologicalSpace M] [ChartedSpace (Model 4) M]
@@ -234,7 +215,6 @@ theorem same_original_unitary_connection_derives_the_actual_adjoint_frobenius_pa
       have hb : β p = 1 := hp
       exact (congrArg (fun x : ℝ => x • b p j) hb).trans (one_smul ℝ _)
     have hAt : ∀ j, s j q = b q j := Filter.Eventually.self_of_nhds hGerm
-    run_tac liftM (recordBoundary "ACTUAL_COMMON_UNITARY_FRAME_GERM")
     have hCoord (σ : ASDConfiguration.Section E) (hσ : ASDConfiguration.SmoothSection E σ) :
         ContMDiffAt (𝓡 4) 𝓘(ℝ,SU2Model) ∞ (fun p : P => F p.val (σ p)) q := by
       let e := trivializationAt SU2Model E.AmbientFiber q.val
@@ -342,7 +322,6 @@ theorem same_original_unitary_connection_derives_the_actual_adjoint_frobenius_pa
       calc
         _ = good 0 + good 1 + (extra 0 + extra 1) := by abel
         _ = _ := by rw [hc,add_zero]
-    run_tac liftM (recordBoundary "ACTUAL_DA_HERMITIAN_RULE_AND_FINITE_CANCELLATION")
     have hHalfDiff : MDifferentiableAt 𝓘(ℝ,ℂ) 𝓘(ℝ,ℝ) halfReal (fsum q) :=
       (halfReal.hasFDerivAt (x := fsum q)).hasMFDerivAt.mdifferentiableAt
     have hHalf : mvfderiv 𝓘(ℝ,ℂ) halfReal (fsum q) = halfReal :=
@@ -361,6 +340,5 @@ theorem same_original_unitary_connection_derives_the_actual_adjoint_frobenius_pa
   exact ⟨fun q => (hLocal q).1, fun q => (hLocal q).2⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeAdjointConnectionPreservesItsActualInnerProduct

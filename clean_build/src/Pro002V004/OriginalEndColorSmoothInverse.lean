@@ -1,5 +1,4 @@
 import Pro002Resume.OriginalEndColorSmoothRead
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeEndFiberRead
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 noncomputable section

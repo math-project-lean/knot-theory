@@ -1,5 +1,4 @@
 import KnotHolonomy.Unknotting.DiagramEquivalence.CollaredCuspArcStability
-import KnotHolonomy.Unknotting.DiagramEquivalence.DiagramStability
 
 /-!
 # Actual positive-endpoint pair tracking for a collared normalized cusp

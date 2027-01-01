@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261020.Task0303TorusH1Bimap
 import KnotHolonomy.ProofExecution20261020.Task0303WholeSurfaceGauss
-import KnotHolonomy.ProofContracts20261013.ClassicalPairing
 import Mathlib.Algebra.Module.Equiv.Basic
 
 /-! The physical fixed-base Gauss form and its positive loop evaluation.

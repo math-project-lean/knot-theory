@@ -18,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompletedReferenceDomai
 
 universe u v w
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1112:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_217db3d476c3_B1112_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem paired_physical_convergence {E : Type*} [NormedAddCommGroup E]
     {f₁ h₁ f₂ h₂ : ℕ → E} {x₁ y₁ x₂ y₂ : E}
@@ -46,7 +34,6 @@ private theorem paired_physical_convergence {E : Type*} [NormedAddCommGroup E]
       (continuous_fst.snd.prodMk continuous_snd.snd))
   exact (hp.tendsto ((x₁,y₁),(x₂,y₂))).comp (hOne.prodMk_nhds hTwo)
 
-run_cmd recordBoundary "PRODUCT_L2_NORM_CONVERGENCE_OF_THE_FOUR_ACTUAL_PHYSICAL_REPRESENTATIVES"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -264,7 +251,6 @@ theorem the_same_completed_weighted_reference_laplacian_enters_the_actual_weak_e
       S hGeom hWeight hFrame hLift region readTime hOpen hRegion hTime
       X Y encX encY readX readY hPhysX hPhysY hLinearX hLinearY
   refine ⟨N0,hCore,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1110_ACTUAL_BOUNDED_OPERATOR_AND_LITERAL_CORE_ACTION")
   obtain ⟨cyl,hCyl,hReadTime,hMeasure,U,zeroExtend,hComplex,hSlice,hZero,pair,hPair,hGraph⟩ :=
     OriginalASDAxisInclusiveSmoothCoreLiesInItsActualWeakEndModeGraph.same_actual_axis_inclusive_scalar_core_enters_the_original_closed_weak_end_graph
       S hGeom hFlat hWeight region readTime hOpen hRegion hTime hMeasTime V readScalar hI eb freq
@@ -274,7 +260,6 @@ theorem the_same_completed_weighted_reference_laplacian_enters_the_actual_weak_e
   refine ⟨W,hW,hClosed,hComplete,hTests,hLimit,?_⟩
   intro hν z₀ fallback hFallback Kb A hA hreg EndH H hSelf ι hι squared TB hReduction hBasis
     idColor read x₁ x₂
-  run_tac liftM (recordBoundary "SAME_B1109_WEIGHTED_GRAPH_AND_ANGULAR_SELF_ADJOINT_DATA")
   obtain ⟨a₁,b₁,hRep₁,_hX₁,_hY₁,hEnds₁⟩ := hApprox x₁
   obtain ⟨a₂,b₂,hRep₂,_hX₂,_hY₂,hEnds₂⟩ := hApprox x₂
   obtain ⟨u₁,v₁,p₁,q₁,hu₁,hv₁,hLim₁,hp₁,hq₁,_⟩ := hEnds₁ e
@@ -319,6 +304,5 @@ theorem the_same_completed_weighted_reference_laplacian_enters_the_actual_weak_e
     filter_upwards [hu₁ n,hu₂ n,hReadOut₁,hReadOut₂] with p h₁ h₂ h₃ h₄
     exact ⟨h₁,h₂,h₃,h₄⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedReferenceDomainLiesInTheSameWeakEndGraph

@@ -25,12 +25,6 @@ universe u
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stderr ← IO.getStderr
-  stderr.putStrLn s!"B1065:{stage}:NOT_PASS"
-  stderr.flush
-
-run_cmd recordBoundary "ACTUAL_FROZEN_PARENTS"
 
 private theorem restricted_memLp_of_finite_band
     {P F : Type*} [MeasurableSpace P] [NormedAddCommGroup F] {μ : Measure P}
@@ -48,7 +42,6 @@ private theorem restricted_memLp_of_finite_band
   filter_upwards [ae_restrict_mem hK₀] with p hp
   exact hPoint p hp
 
-run_cmd recordBoundary "TRUE_FINITE_BAND_MAJORANT_RESTRICTS_IN_L2"
 
 set_option linter.style.haveILetI false in
 theorem the_same_cartan_corrected_zero_jet_is_l2_on_the_original_restricted_finite_time_band :
@@ -220,6 +213,5 @@ theorem the_same_cartan_corrected_zero_jet_is_l2_on_the_original_restricted_fini
     simp only [hZeroLin p, hStep, mul_zero, zero_smul, Set.indicator_of_notMem hInside,
       add_zero, le_refl]
 
-run_cmd recordBoundary "SAME_CARTAN_ZERO_JET_ON_ITS_ORIGINAL_FINITE_TIME_BAND"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCartanCorrectedScalarHasLocalL2OnItsActualFiniteEndBands

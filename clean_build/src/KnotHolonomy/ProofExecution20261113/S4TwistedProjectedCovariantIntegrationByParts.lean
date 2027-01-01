@@ -1,11 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4ProjectedScalarIntegrationByParts
-import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivativeRegularity
-import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
 import KnotHolonomy.ProofExecution20261113.S4TwistedFiniteCoordinateProjector
-import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
@@ -47,23 +41,6 @@ private abbrev projected (i : Fin 5) (p : S4) :=
 private abbrev weight (i : Fin 5) (p : S4) : ℝ :=
   4 * inner ℝ (p : E5) (EuclideanSpace.single i (1 : ℝ))
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B244:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_73e6051c2300_B244_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B244" then
-    IO.FS.withFile "B244_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem weight_smooth (i : Fin 5) :
     ContMDiff (𝓡 4) 𝓘(ℝ, ℝ) ∞ (weight i) := by
@@ -111,7 +88,6 @@ private theorem coordinate_inner_smooth (n : ℕ)
   rw [hEq] at h
   exact h
 
-run_cmd recordBoundary "ORIGINAL_HERMITIAN_PAIRING_SMOOTH_END"
 
 private theorem integrate_projected_pair
     (n : ℕ) (I : (p : S4) → V p →ₗᵢ[ℂ] Coordinates n)
@@ -179,7 +155,6 @@ private theorem integrate_projected_pair
 
 end Fiberwise
 
-run_cmd recordBoundary "SCALAR_TO_SECTIONS_INTEGRATION_END"
 
 theorem round_twisted_projected_covariant_integration_by_parts :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -289,7 +264,5 @@ theorem round_twisted_projected_covariant_integration_by_parts :
         S4TwistedCovariantDerivativeRegularity.tensor_connection_local_metric.2 E A hA hComplex hMetric
           Set.univ isOpen_univ σ τ hσ.contMDiffOn hτ.contMDiffOn p (Set.mem_univ p) (projected i p))
 
-run_cmd recordBoundary "BOTH_ORIGINAL_PROJECTED_COVARIANT_INTEGRALS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedProjectedCovariantIntegrationByParts

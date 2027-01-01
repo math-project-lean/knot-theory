@@ -1,7 +1,6 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CompatibleFrameHolonomy
 import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementFlatHolonomy
 import KnotHolonomy.Dots.Development.FlatCorrespondence.FrameGaugeTransport
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ManifoldCover
 
 /-! The canonical actual complement holonomy recovers a compatible full-SU2
 representation with its literal base-frame conjugation, on all continuous paths. -/

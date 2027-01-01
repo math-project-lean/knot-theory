@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherNativeOperators
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002LowRealizations
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmNativeHigherLocalRellich
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDHigherExtendedScalarActionHasTheSameLiteralLowOperator
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeHighPatchesReturnTheSameGlobalScalarInverse
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocalHighEndReturnEnergiesSumAgainstTheActualInputJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndStripsHaveTheirLiteralSmoothCutoffs
-import KnotHolonomy.ProofExecution20261113.OriginalASDTranslatedEndStripsHaveTheirSameNativeJetEnergyBound
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -31,17 +29,6 @@ private theorem restricted_l2_sq_norm {M F : Type*} [MeasurableSpace M]
   rw [real_inner_self_eq_norm_sq, hq]
 
 
-private def recordAssemblyBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn ("B1513: " ++ stage)
-  out.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e7a1f28c263a_B1513_BOUNDARIES.log" .append fun log => do
-      log.putStrLn stage
-      log.flush
-
-run_cmd recordAssemblyBoundary "IMPORTS_READY"
 
 private theorem bounded_two_factor_norm_sq {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -83,7 +70,6 @@ private theorem one_side_energy_le {v : Bool × ℕ → ℝ}
   exact ⟨hSumSide,Summable.tsum_le_tsum_of_inj side hInj (fun p _ => hn p)
     (fun _ => le_rfl) hSumSide hs⟩
 
-run_cmd recordAssemblyBoundary "GENERIC_SQUARE_ESTIMATES"
 
 set_option linter.style.haveILetI false in
 set_option maxHeartbeats 2500000 in
@@ -196,9 +182,7 @@ private theorem uniform_supported_returns :
 
   intro μ cyl em off region readTime hOpen hDisj hRegion hHeight hReadCont
     strip shell s h k Jet X a loY Rlow β α Dbody Dend hDbody hDend inputEnergy hPatch
-  run_tac liftM (recordAssemblyBoundary "ENERGY_CONTEXT")
   let lowMap := Rlow.symm.toContinuousLinearMap.comp loY
-  run_tac liftM (recordAssemblyBoundary "LOW_MAP_BOUND")
   let M₀ := ‖lowMap‖
   let C₀ := 2 * ‖a‖^2 + 2
   let Ebound := Dend * (2 + 2 * M₀^2 + M₀^2 * C₀)
@@ -207,7 +191,6 @@ private theorem uniform_supported_returns :
   have hD : 0 < D := by dsimp [D]; positivity
   have hBD : Dbody ≤ D := by dsimp [D]; linarith [Real.sqrt_nonneg Ebound]
   have hSqrtD : Real.sqrt Ebound ≤ D := by dsimp [D]; linarith
-  run_tac liftM (recordAssemblyBoundary "SAME_UNIFORM_BOUND")
   have hReturns (y : X h) :
       let low := WithLp.ofLp (Rlow.symm (loY y));
       let z := fun q : P => low.1.val.ofLp 0 q;
@@ -222,11 +205,9 @@ private theorem uniform_supported_returns :
           fun q => α e m q • z q := by
     let low := WithLp.ofLp (Rlow.symm (loY y))
     obtain ⟨body, piece, hBody, hBodyRead, hSupp, hPieceRead, hEnergy⟩ := hPatch y
-    run_tac liftM (recordAssemblyBoundary "ACTUAL_PATCH_INPUT")
     obtain ⟨Yr, Xr, Ar, hYr, hXr, hAr, hJoint⟩ :=
       OriginalASDLocalHighEndReturnEnergiesSumAgainstTheActualInputJets.the_actual_high_scalar_end_pieces_have_a_joint_square_energy_bound S region readTime hOpen hDisj hRegion hHeight hReadCont
         y.val low.1.val a
-    run_tac liftM (recordAssemblyBoundary "JOINT_ENERGY_PARENT")
     let u (p : Bool × ℕ) : Jet 0 k := (piece p.1 p.2).val
     have hYsq (e : Bool) (m : ℕ) (j : Fin (h+1)) :
         ‖Yr j (e,m)‖ ^ 2 = ∫ q in strip e m, ‖y.val.ofLp j q‖ ^ 2 ∂μ :=
@@ -252,26 +233,20 @@ private theorem uniform_supported_returns :
         Finset.sum_congr rfl (fun j _ => hAsq e m j)
       rw [hY,hX,hA]
       exact hEnergy e m
-    run_tac liftM (recordAssemblyBoundary "SAME_PHYSICAL_STRIP_INTEGRALS")
     obtain ⟨hSummable, hTotal⟩ := hJoint low.2 Dend hDend.le u hEnergies
-    run_tac liftM (recordAssemblyBoundary "LOCAL_ENERGY_TO_JOINT_SUM")
     have hLowBound := bounded_two_factor_norm_sq (X := ↥(X 2)) (Y := ↥(X h)) lowMap y
-    run_tac liftM (recordAssemblyBoundary "LOW_PAIR_SQUARED")
     have hFirstSq : ‖low.1‖^2 ≤ (M₀ * ‖y‖)^2 := hLowBound.1
     have hSecondSq : low.2^2 ≤ (M₀ * ‖y‖)^2 := hLowBound.2
     have hScalarBound : Dend * (2*‖y‖^2 + 2*‖low.1‖^2 + low.2^2*C₀) ≤ (D * ‖y‖)^2 :=
       uniform_square_bound (K := Dend) (M := M₀) (r := ‖y‖) (x := ‖low.1‖)
         (c := low.2) (C := C₀) (d := D) hDend.le (norm_nonneg y) hC₀ hD.le hSqrtD hFirstSq hSecondSq
-    run_tac liftM (recordAssemblyBoundary "SCALAR_ENERGY_COMPARISON")
     have hTotalD : (∑' p, ‖u p‖^2) ≤ (D * ‖y‖)^2 := hTotal.trans hScalarBound
-    run_tac liftM (recordAssemblyBoundary "GLOBAL_ENERGY_BOUND")
     refine ⟨body,piece,?_,?_,?_,?_,?_⟩
     · exact hBody.trans (mul_le_mul_of_nonneg_right hBD (norm_nonneg y))
-    · run_tac liftM (recordAssemblyBoundary "ASYMPTOTIC_SIDE_ESTIMATE_GOAL")
+    ·
       intro e
       have hSide := one_side_energy_le (v := fun p : Bool × ℕ => ‖u p‖^2)
         (fun p => sq_nonneg ‖u p‖) hSummable e
-      run_tac liftM (recordAssemblyBoundary "SIDE_ENERGY_SUMS")
       change Summable (fun m => ‖u (e,m)‖^2) ∧
         (∑' m, ‖u (e,m)‖^2) ≤ (D * ‖y‖)^2
       exact ⟨hSide.1,hSide.2.trans hTotalD⟩
@@ -280,7 +255,6 @@ private theorem uniform_supported_returns :
     · exact hPieceRead
   exact ⟨D, hD, hReturns⟩
 
-run_cmd recordAssemblyBoundary "UNIFORM_SUPPORTED_RETURNS"
 
 set_option linter.style.haveILetI false in
 theorem the_same_original_higher_operator_gives_the_inverse_from_actual_supported_local_returns :
@@ -527,13 +501,11 @@ theorem the_same_original_higher_operator_gives_the_inverse_from_actual_supporte
   refine ⟨endWeight, bodyWeight, localCut, hEndSmooth, hBodySmooth, hCompact, hOn, hOutside,
     hLocal, hSum, hOne, hCover, ?_⟩
   intro β α σ strip shell inputEnergy Dbody Dend hDbody hDend hPatch
-  run_tac liftM (recordAssemblyBoundary "PHYSICAL_CUTOFFS")
   obtain ⟨Ghigh, hSquare, hCore⟩ :=
     OriginalASDHigherExtendedScalarActionHasTheSameLiteralLowOperator.the_original_higher_extended_action_has_the_same_low_operator_and_physical_core_value S hAdj hTan hGeom hRegular region readTime hOpen hDisj hRegion hTime
       hHeight hReadCont hNonempty hShells ζ hζ hζPar h2 q₀ model XA hXA aH aRef hPhysARef
       haRef DA X hX loX loY hLoX hLoY encY readY hEnc hPhysY hReadLin Nref L₀ gRef gR Rlow
       hNrefCore hLcore hGRef hGR hLowOp
-  run_tac liftM (recordAssemblyBoundary "ACTUAL_HIGH_OPERATOR")
   obtain ⟨hStrip, hOverlap, _⟩ :=
     OriginalASDTranslatedEndStripsHaveTheirSameNativeJetEnergyBound.the_actual_two_end_strips_have_overlap_two_and_square_summable_native_jet_reads S region readTime hOpen hDisj hRegion hHeight hReadCont
   have hPatchMeas (e : Bool) (m : ℕ) : MeasurableSet (strip e m) := hStrip (e,m)
@@ -554,12 +526,10 @@ theorem the_same_original_higher_operator_gives_the_inverse_from_actual_supporte
   obtain ⟨D, hD, hReturns⟩ :=
     uniform_supported_returns S region readTime hOpen hDisj hRegion hHeight hReadCont
       X aH.val loY Rlow β α Dbody Dend hDbody hDend hPatch
-  run_tac liftM (recordAssemblyBoundary "ACTUAL_END_RETURNS")
   obtain ⟨Rhigh, C, hCLM, hC, hInverse⟩ :=
     OriginalASDNativeHighPatchesReturnTheSameGlobalScalarInverse.the_same_native_body_and_two_end_high_returns_assemble_the_original_scalar_inverse S hGeom X hX h2 loY loX hLoY hLoX Rlow Ghigh hSquare
       strip hPatchMeas hOverlapSide β α σ hSumP hOneP D hD hReturns
   exact ⟨Ghigh, Rhigh, C, hCLM, hC, hSquare, hCore, hInverse⟩
 
-run_cmd recordAssemblyBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLiteralHigherOperatorAndEndEnergiesAssembleTheSameInverse

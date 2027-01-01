@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitCutoffCurvatureHasItsActualSixResidueComponents
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002ActualComplementInclusionDerivative
 
 noncomputable section
 set_option autoImplicit false

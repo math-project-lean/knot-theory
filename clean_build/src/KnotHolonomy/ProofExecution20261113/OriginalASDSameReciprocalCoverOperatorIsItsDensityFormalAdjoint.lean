@@ -1,14 +1,12 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalCoverOperatorHasItsExactLocalPhysicalGreenPairing
 import KnotHolonomy.ProofExecution20261113.OriginalASDSecondOrderChartHasItsExactDensityGreenPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm MeasureTheory Function KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped ContDiff Manifold _root_.Topology BigOperators Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 480000
@@ -19,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameReciprocalCoverOper
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1287:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b66a115c07f1_B1287_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped ENNReal Pointwise
 
@@ -176,7 +162,6 @@ private theorem formalFlat_germ (a : Fin 4 → Fin 4 → X4 → ℝ)
   unfold formalFlat
   rw [hp,hl,h.eq_of_nhds]
 
-run_cmd recordBoundary "LITERAL_INVERSE_GRAM_AND_BOTH_ADJOINT_GERM_TESTS_CHECKED"
 
 
 private abbrev flatVol (O : Set X4) : Measure X4 := (volume : Measure X4).restrict O
@@ -250,7 +235,6 @@ private theorem continuous_field_zero_from_smooth_real_pairings {O : Set X4}
     setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy => hOff y (fun hz => hy (hχ hz).1)
   exact hPositive.ne' (hRest.symm.trans (hInt f hf))
 
-run_cmd recordBoundary "EXACT_DENSITY_CHANGE_AND_CONTINUOUS_SMOOTH_TEST_SEPARATION_CHECKED"
 
 private theorem compare_local_compact_green_partners {O D : Set X4}
     (hD : IsOpen D) (hDO : D ⊆ O)
@@ -312,7 +296,6 @@ private theorem compare_local_compact_green_partners {O D : Set X4}
   have he : rho x • (Q1 x - Q2 x) = 0 := hAnn hx
   exact sub_eq_zero.mp ((smul_eq_zero.mp he).resolve_left (hρPos x).ne')
 
-run_cmd recordBoundary "EXACT_LOCAL_GREEN_PARTNERS_IDENTIFIED_BY_SAME_TESTS"
 
 
 private abbrev primalFlat (a : Fin 4 → Fin 4 → X4 → ℝ)
@@ -371,7 +354,6 @@ private theorem same_density_formula_is_the_literal_flat_adjoint
   rw [hOld] at hCont' hSupport' hRight' hGreen'
   exact ⟨hCont',hSupport',hLeft,hRight',hGreen'⟩
 
-run_cmd recordBoundary "SAME_B1283_FORMULA_AND_LITERAL_FLAT_WEIGHTED_TEST_IDENTIFIED"
 
 
 private theorem continuous_from_local_compact_support {O : Set X4} (hO : IsOpen O)
@@ -564,7 +546,6 @@ theorem the_same_reciprocal_green_test_has_the_actual_flat_formal_adjoint_formul
   intro weightLift hWeightSmooth hLiftPos hWeightRead a
   have hLocal := hReciprocal weightLift hWeightSmooth hLiftPos hWeightRead a
   refine ⟨hLocal,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1286_PRIMAL_COVARIANCE_AND_LOCAL_GREEN_DATA")
   intro W hW hWC hWCU hTarget
   let L := localOperator gram lower zero
   let recip (v : X4 → Ad) (x : X4) :=
@@ -647,7 +628,6 @@ theorem the_same_reciprocal_green_test_has_the_actual_flat_formal_adjoint_formul
     · exact inter_subset_right
     · intro x hx
       exact hW.closure_inter ⟨actual_full_source_subset_closure_off_axis ν C.chart (hWU hx),hx⟩
-  run_tac liftM (recordBoundary "EXACT_SAME_RECIPROCAL_ADJOINT_ACROSS_THE_DELETED_AXIS")
   refine ⟨hEquality,?_⟩
   intro u g hu hg
   let flat := flatVol W
@@ -698,7 +678,6 @@ theorem the_same_reciprocal_green_test_has_the_actual_flat_formal_adjoint_formul
     rw [hOne] at hC hs
     have hCont := continuous_from_local_compact_support hW hC (hs.trans hv.2.2)
     exact hCont.memLp_of_hasCompactSupport (hv.2.1.of_isClosed_subset (isClosed_tsupport _) hs)
-  run_tac liftM (recordBoundary "SAME_COMPACT_PHYSICAL_AND_FLAT_L2_AND_TEST_DOMAINS")
   refine ⟨huFlat,hgFlat,?_⟩
   have hChange (v : X4 → Ad) (hv : smoothTest W v) :
       (Integrable (fun x => inner ℝ (u x) (recip v x)) phys ∧
@@ -737,7 +716,5 @@ theorem the_same_reciprocal_green_test_has_the_actual_flat_formal_adjoint_formul
     have hFrom := hChange v hv
     exact hFrom.1.2.trans ((hWeak (fun x => rho x • v x) (hρScale v hv)).trans hFrom.2.2.symm)
 
-run_cmd recordBoundary "EXACT_RECIPROCAL_AND_FLAT_WEAK_EQUATIONS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameReciprocalCoverOperatorIsItsDensityFormalAdjoint

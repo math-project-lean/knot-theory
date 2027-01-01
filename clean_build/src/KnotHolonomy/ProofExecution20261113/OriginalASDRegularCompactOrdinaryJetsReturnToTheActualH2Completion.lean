@@ -1,13 +1,12 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRestoresItsActualCompactCores
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartBoundsItsActualForwardCovariantJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisMeasuredJetClosureReturnsToItsActualH2Domain
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularCompactOrdinaryJ
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1238:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_35c817b6285c_B1238_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 section Locality
 
@@ -97,7 +84,6 @@ private theorem weighted_jets_zero_on_open
 
 end Locality
 
-run_cmd recordBoundary "ORIGINAL_COVARIANT_JETS_VANISH_ON_OPEN_ZERO_GERMS"
 
 section LinearCompletion
 
@@ -206,7 +192,6 @@ private theorem restrictLpL_zero_iff {X F : Type*} [MeasurableSpace X] [NormedAd
   · intro hz
     exact Lp.ext ((restrictLpL_read h f).trans (hz.trans (Lp.coeFn_zero F 2 η).symm))
 
-run_cmd recordBoundary "BOUNDED_LINEAR_EXTENSION_AND_CLOSED_SLOT_RESTRICTIONS_CHECKED"
 
 private abbrev M4 := Model 4
 private abbrev Coord (k : ℕ) := EuclideanSpace ℝ (TensorHSReadout.Index 4 ASDDomains.coefficientDimension k)
@@ -254,7 +239,6 @@ private theorem d1_zero (i : Fin 4) : d1 0 i = 0 := by
 private theorem d2_zero (i k : Fin 4) : d2 0 i k = 0 := by
   simp only [d2, d1_zero]
 
-run_cmd recordBoundary "SMOOTH_ORDINARY_DIFFERENTIATION_LINEAR"
 
 private def JetRel (μ : Measure M4) (f : M4 → V0) (y : Slots μ) : Prop :=
   ((y.1 : M4 → V0) =ᵐ[μ] f) ∧
@@ -300,7 +284,6 @@ private theorem rel_smul {μ : Measure M4} {f : M4 → V0} {x : Slots μ}
     rw [d2_smul hf]
     exact ae_smul_slot c (hx.2.2 i k)
 
-run_cmd recordBoundary "MEASURED_COORDINATE_RELATIONS_LINEAR"
 
 private def Good (Q : Set M4) (f : M4 → V0) : Prop := ContDiff ℝ ∞ f ∧ tsupport f ⊆ Q
 
@@ -358,7 +341,6 @@ private theorem measured_smooth_slots {Q : Set M4} (hQ : IsCompact Q)
   exact ⟨(h0.toLp f,fun i => (h1 i).toLp (d1 f i),fun i j => (h2 i j).toLp (d2 f i j)),
     h0.coeFn_toLp,fun i => (h1 i).coeFn_toLp,fun i j => (h2 i j).coeFn_toLp⟩
 
-run_cmd recordBoundary "EXACT_COMPACT_SMOOTH_21_SLOT_GRAPH_CHECKED"
 
 private def nativeCoreLinearName (leaf : String) : Lean.Name :=
   (Lean.Name.mkNum `_private.KnotHolonomy.ProofExecution20261113.AdjointCoreSubspace 0).append
@@ -416,7 +398,6 @@ private theorem piLp_two_norm_le_sum {ι : Type*} [Fintype ι]
     _ ≤ ∑ i, ‖PiLp.single 2 i (v i)‖ := norm_sum_le _ _
     _ = _ := Finset.sum_congr rfl fun i _ => PiLp.norm_single 2 β i _
 
-run_cmd recordBoundary "TWENTY_ONE_LITERAL_L2_NORMS_CONTROL_OPERATOR"
 
 private def pointJet (f : M4 → V0) (z : M4) :
     V0 × ((Fin 4 → V0) × (Fin 4 → Fin 4 → V0)) :=
@@ -514,7 +495,6 @@ private theorem physical_slot_bound {P A B : Type*} [MeasurableSpace P]
     _ ≤ _ := by
       simpa only [smul_eq_mul] using (eLpNorm_le_of_measure_le_smul (p := 2) (f := r) hDensity)
 
-run_cmd recordBoundary "COMPACT_ORDINARY_SLOT_AND_EXACT_PHYSICAL_DENSITY_NORMS_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -648,7 +628,6 @@ theorem the_same_regular_compact_ordinary_jets_have_a_bounded_native_H2_return :
   · intro f hF
     obtain ⟨y, h⟩ := measured_smooth_slots hQ f hF.1
     exact ⟨y, h, Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨f,hF,h⟩)⟩
-  run_tac liftM (recordBoundary "EXACT_REGISTERED_SMOOTH_SLOTS_AND_PHYSICAL_GEOMETRY_OPENED")
   have hQt : Q ⊆ c.target := fun z hz => (hQU hz).1
   have hBack : MapsTo c.symm Q Pq := by
     intro z hz
@@ -698,7 +677,6 @@ theorem the_same_regular_compact_ordinary_jets_have_a_bounded_native_H2_return :
     (hCores w).choose_spec.2.1
   have hCoreZero (w : W) : ∀ q ∉ Pq, (core w).val.val q = 0 :=
     (hCores w).choose_spec.2.2
-  run_tac liftM (recordBoundary "PUBLISHED_COMPACT_PHYSICAL_MEASURE_AND_SAME_NATIVE_CORE_ATTACHED")
   let base := ASDDomains.coefficientBasis
   let read (T : ASDAdjoint.CovariantTensor E 0) j :=
     CovariantSobolev.weightedJet ad g Dref.val base (fun _ => 1) T j
@@ -758,7 +736,6 @@ theorem the_same_regular_compact_ordinary_jets_have_a_bounded_native_H2_return :
       _ = read (core w₁).val.val j.val x + read (core w₂).val.val j.val x := congrFun hjet x
       _ = l₁ x + l₂ x := congrArg₂ (· + ·) h₁.symm h₂.symm
       _ = (l₁+l₂) x := hs.symm
-  run_tac liftM (recordBoundary "SAME_NATIVE_LP_ADD")
   have haSmul (c : ℝ) (w : W) : embed (core (c • w)) = c • embed (core w) := by
     apply WithLp.ofLp_injective 2
     funext j
@@ -777,7 +754,6 @@ theorem the_same_regular_compact_ordinary_jets_have_a_bounded_native_H2_return :
       _ = c • read (core w).val.val j.val x := congrFun hjet x
       _ = c • l₀ x := congrArg (c • ·) h₀.symm
       _ = (c • l₀) x := hs.symm
-  run_tac liftM (recordBoundary "SAME_NATIVE_LP_SMUL")
   let q : W →ₗ[ℝ] Jnative :=
     { toFun := fun w => embed (core w), map_add' := haAdd, map_smul' := haSmul }
   have hForward :=
@@ -841,7 +817,6 @@ theorem the_same_regular_compact_ordinary_jets_have_a_bounded_native_H2_return :
     change ‖readJ w j.val z‖ = ‖read (core w).val.val j.val (c.symm z)‖ at hNorm
     rw [show c.symm z = p from c.left_inv hp.1] at hNorm
     exact hNorm.symm
-  run_tac liftM (recordBoundary "ACTUAL_FIRST_AND_SECOND_FORWARD_SLOTS_AND_PHYSICAL_NORMS_ATTACHED")
   let Kbound : NNReal := ⟨1+C, by positivity⟩
   have hOneK : (1 : ℝ) ≤ Kbound := le_add_of_nonneg_right hC.le
   have hCK : C ≤ (Kbound : ℝ) := le_add_of_nonneg_left (by norm_num)
@@ -924,7 +899,6 @@ theorem the_same_regular_compact_ordinary_jets_have_a_bounded_native_H2_return :
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by norm_num)) (norm_nonneg _)
-  run_tac liftM (recordBoundary "TRUE_NATIVE_H2_NORM_BOUNDED_BY_SAME_MEASURED_ORDINARY_JETS")
   let outside := fun (j : Fin 3) (x : Jnative) => restrictLpL
     (μ := μ) (η := μ.restrict Pqᶜ) Measure.restrict_le_self (x j)
   let Kclose : Set Jnative := Xnative ∩ ⋂ j : Fin 3, {x | outside j x = 0}
@@ -952,7 +926,5 @@ theorem the_same_regular_compact_ordinary_jets_have_a_bounded_native_H2_return :
     let w : W := ⟨(f,y.val),hF,hJ⟩
     exact ⟨core w,hCoreValue w,hValue y w rfl⟩
 
-run_cmd recordBoundary "ACTUAL_REGULAR_H2_RETURN_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularCompactOrdinaryJetsReturnToTheActualH2Completion

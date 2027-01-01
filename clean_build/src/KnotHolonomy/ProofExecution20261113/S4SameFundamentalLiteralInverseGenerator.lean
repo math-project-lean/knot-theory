@@ -16,20 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameFundamentalLiteralInverseGen
 
 universe u
 
-private def recordBoundary (stage : String) : Lean.Elab.Command.CommandElabM Unit := do
-  let message := s!"B593:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a93840924163_B593_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B593" then
-    IO.FS.withFile "B593_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  Lean.logInfo m!"{message}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev F := ASDSectors.SU2Model
 
@@ -45,7 +31,6 @@ private theorem total_mul_inverse {G : Type} [Group G] {X : Type u}
     change (T g ∘ T g⁻¹) z = z
     rw [← hMul, mul_inv_cancel, hOne, id_eq]
 
-run_cmd recordBoundary "ACTUAL_GROUP_INVERSE"
 
 private theorem same_right_inverse {X : Type u} {D I J : X → X}
     (hD : Function.Injective D) (hI : Function.RightInverse I D)
@@ -53,7 +38,6 @@ private theorem same_right_inverse {X : Type u} {D I J : X → X}
   funext z
   exact hD ((hI z).trans (hJ z).symm)
 
-run_cmd recordBoundary "INVERSE_VALUE"
 
 private theorem inverse_equals_group_action {X : Type u} (n : ℕ)
     (T : Multiplicative (ZMod n) → X → X) (hOne : T 1 = id)
@@ -66,7 +50,6 @@ private theorem inverse_equals_group_action {X : Type u} (n : ℕ)
   have hLaws := total_mul_inverse T hOne hMul γ
   exact same_right_inverse hLaws.1.injective hU hLaws.2
 
-run_cmd recordBoundary "ABSTRACT_UNIQUE_INVERSE_DONE"
 
 private theorem native_cancel_fiber (E : ASDSectors.NativeSU2Bundle.{u} RoundS4CyclicGeometry.S4)
     {p q b : RoundS4CyclicGeometry.S4} (h : q = b)
@@ -76,7 +59,6 @@ private theorem native_cancel_fiber (E : ASDSectors.NativeSU2Bundle.{u} RoundS4C
   cases h
   exact congrArg (Bundle.TotalSpace.mk' ASDSectors.SU2Model q) (d.apply_symm_apply z)
 
-run_cmd recordBoundary "NATIVE_POINT_CANCEL_DONE"
 
 set_option maxHeartbeats 75000 in
 private theorem literal_native_right_inverse :
@@ -99,7 +81,6 @@ private theorem literal_native_right_inverse :
   intro S4 F E ν _hν θ R Rinv hR d D Dinv z
   exact native_cancel_fiber E (hR z.proj) (d (Rinv z.proj)) z.snd
 
-run_cmd recordBoundary "LITERAL_POINTWISE_RIGHT_INVERSE_DONE"
 
 private theorem inverse_equality_and_smooth
     (E : ASDSectors.NativeSU2Bundle.{u} RoundS4CyclicGeometry.S4)
@@ -110,7 +91,6 @@ private theorem inverse_equality_and_smooth
   subst f
   exact ⟨rfl, hg⟩
 
-run_cmd recordBoundary "EXACT_NATIVE_SMOOTHNESS_TRANSFER"
 
 set_option maxHeartbeats 110000 in
 private theorem native_inverse_and_smooth_from_right :
@@ -145,9 +125,7 @@ private theorem native_inverse_and_smooth_from_right :
   exact inverse_equality_and_smooth E Dinv (ATotal γ⁻¹)
     (inverse_equals_group_action ν ATotal hOne hMul D Dinv hRight hD) hSmooth
 
-run_cmd recordBoundary "NATIVE_INVERSE_AND_SMOOTH_FROM_RIGHT"
 
-run_cmd recordBoundary "EXACT_LITERAL_INVERSE_AND_SMOOTHNESS_BEGIN"
 
 set_option maxHeartbeats 140000 in
 theorem same_original_fundamental_fiber_isometry_has_literal_group_inverse_and_smoothness :
@@ -181,7 +159,5 @@ theorem same_original_fundamental_fiber_isometry_has_literal_group_inverse_and_s
   exact native_inverse_and_smooth_from_right E ν hν A hOne hMul d hD
     (literal_native_right_inverse E ν hν d) hSmooth
 
-run_cmd recordBoundary "EXACT_LITERAL_INVERSE_AND_SMOOTHNESS_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameFundamentalLiteralInverseGenerator

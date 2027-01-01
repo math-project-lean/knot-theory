@@ -3,31 +3,18 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.LinearAlgebra.Matrix.Defs
-import KnotHolonomy.ProofExecution20261113.OriginalWeakUnitBallDifferenceQuotientHasItsDirectionalNorm
 
 noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalWeakEllipticEquationBoundsItsActualGradientDifferences
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B962:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bdfeb7d782f1_B962_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -251,7 +238,6 @@ private theorem choose_cutoff :
       _ ≤ ‖fderiv ℝ (ψ : E → ℝ) x‖ * ‖b i‖ := ContinuousLinearMap.le_opNorm _ _
       _ ≤ max 0 J := by rw [norm_basis,mul_one]; exact (hJ x (Metric.ball_subset_closedBall hx)).trans (le_max_right _ _)
 
-run_cmd recordBoundary "ACTUAL_L2_HAAR_AND_CUTOFF_TOOLS"
 
 private theorem l2_restrict_le {f : E → ℝ} (hf : MemLp f 2 m) (S : Set E) :
     l2 (m.restrict S) f ≤ l2 m f :=
@@ -339,7 +325,6 @@ private theorem coefficient_quotient_bound
   rw [abs_div,abs_of_pos hh]
   exact (div_le_iff₀ hh).mpr he
 
-run_cmd recordBoundary "ACTUAL_FORCING_DIRECTIONAL_BOUND"
 
 private abbrev energySize (ν : Measure E) (s : Fin 4 → E → ℝ) :=
   Real.sqrt (∑ i : Fin 4, (l2 ν (s i))^2)
@@ -512,7 +497,6 @@ private theorem local_energy
     nlinarith only [hLower,hE₁,hE₂,hE₃,hEq,hR]
   exact fun j => (ht j).trans (absorb_energy hc hL hM hJ hN hEx)
 
-run_cmd recordBoundary "ACTUAL_MATRIX_ENERGY_AND_QUADRATIC_ABSORPTION"
 
 private theorem prove_with_actual_cutoff_jet (getTest :
 let E4 := S4StereographicMetric.E4;
@@ -759,7 +743,6 @@ let E4 := S4StereographicMetric.E4;
     _ = ENNReal.ofReal (l2 ν (s j)) := (ENNReal.ofReal_toReal (hs j).eLpNorm_ne_top).symm
     _ ≤ _ := ENNReal.ofReal_le_ofReal hFinal
 
-run_cmd recordBoundary "ACTUAL_WEAK_TEST_AND_LOCAL_GRADIENT_ESTIMATE"
 
 
 theorem the_same_weak_solution_has_bounded_actual_gradient_difference_quotients :
@@ -803,6 +786,5 @@ let E4 := S4StereographicMetric.E4;
   prove_with_actual_cutoff_jet
     OriginalWeakBallHasTheActualEllipticDifferenceQuotientTestJet.the_original_elliptic_cutoff_difference_quotient_is_an_actual_weak_test_jet
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalWeakEllipticEquationBoundsItsActualGradientDifferences

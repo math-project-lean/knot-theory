@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalContinuousCurvatureReadsPreserveEveryLocalEnergyBound
-import KnotHolonomy.ProofExecution20261113.OriginalZeroFixedEndsGiveTheChosenInverseScaledFieldsTheirSharpLocalEnergy
 
 noncomputable section
 

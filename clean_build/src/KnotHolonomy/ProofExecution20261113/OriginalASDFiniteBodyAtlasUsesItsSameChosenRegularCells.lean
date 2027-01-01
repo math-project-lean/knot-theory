@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightAndFiniteBodyAtlasHaveTheSameNativeCutoffs
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyCoefficientsNormalizeInTheirSameActualSmallCell
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFiniteBodyAtlasUsesItsS
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1229:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3646341eeb22_B1229_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 private def literalOriginalJudgment : Prop :=
@@ -442,7 +429,6 @@ theorem the_same_original_selected_body_atlas_uses_its_actual_regular_small_cell
   obtain ⟨_,hWeightSmooth,hWeightBounds,_⟩ :=
     OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift.the_original_regular_weight_has_the_same_positive_full_axis_lift_and_signed_end_jets
       S hS reducible hReg
-  run_tac liftM (recordBoundary "SAME_B1225_WEIGHT_SMOOTH_AND_POSITIVE")
   have hCells : ∀ a : P, ∃ Ureg : Set V,
       ActualCell a Ureg ∧ IsOpen Ureg ∧ extChartAt (𝓡 4) a a ∈ Ureg := by
     intro a
@@ -460,7 +446,6 @@ theorem the_same_original_selected_body_atlas_uses_its_actual_regular_small_cell
       L,hUhat,hUhatZero,hUnit,hGhat,hGhatPos,hBhat,hChat,hJac,hMap,hNormalized,
       Vsmall,hSmallOpen,hSmallZero,hSmallCompact,hSmallSub,hSmallEstimate,rfl,
       hRegOpen,hRegAt,hRegSub,hBack⟩
-  run_tac liftM (recordBoundary "SAME_B1226_AFFINE_CELLS_AT_REQUESTED_EPSILON")
   choose Ureg hActual hOpen hAt using hCells
   have hOn : ∀ p : P, IsOpen (W p) ∧ p.val ∈ W p ∧ IsOpen (Ureg p) ∧
       extChartAt (𝓡 4) p p ∈ Ureg p := fun p => ⟨(hW p).1,(hW p).2,hOpen p,hAt p⟩
@@ -468,7 +453,5 @@ theorem the_same_original_selected_body_atlas_uses_its_actual_regular_small_cell
   exact OriginalASDRegularWeightAndFiniteBodyAtlasHaveTheSameNativeCutoffs.the_original_regular_weight_and_actual_chosen_body_atoms_share_the_same_native_cutoffs
     S hS reducible hReg ε hε hε' W Ureg hOn
 
-run_cmd recordBoundary "SAME_B1227_FINITE_NATIVE_ATLAS_WITH_CHOSEN_REGULAR_CELLS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFiniteBodyAtlasUsesItsSameChosenRegularCells

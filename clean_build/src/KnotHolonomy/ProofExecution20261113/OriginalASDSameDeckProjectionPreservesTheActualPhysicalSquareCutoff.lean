@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter MeasureTheory Function
 open scoped ContDiff BigOperators ENNReal InnerProductSpace _root_.Topology
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameDeckProjectionPrese
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1183:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_96f0b93f9d75_B1183_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Physical := EuclideanSpace ℝ (Fin 4)
 private abbrev DeckGroup (C : Type u) [NormedAddCommGroup C] [NormedSpace ℝ C] :=
@@ -158,7 +146,6 @@ private theorem same_deck_orthogonal_projection {C : Type u}
     rw [Equiv.sum_comp (Equiv.inv Gamma) (fun g => inner ℝ f (deck g k))]
   exact ⟨Avg,hAvgRead,hAvgNorm,hIdem,hAdj,hFixed⟩
 
-run_cmd recordBoundary "ACTUAL_DECK_ORTHOGONAL_PROJECTION_CHECKED"
 
 private theorem same_affine_cutoff_transport {A : Type} [MeasurableSpace A]
     {C : Type u} [NormedAddCommGroup C] [NormedSpace ℝ C]
@@ -197,7 +184,6 @@ private theorem same_affine_cutoff_transport {A : Type} [MeasurableSpace A]
   change read (M (M (ret f))) = read (M (ret (Cut f)))
   rw [hInter f]
 
-run_cmd recordBoundary "ACTUAL_AFFINE_RESTRICTION_AND_CUTOFF_INTERTWINING_CHECKED"
 
 private theorem deck_average_commutes_with_same_cutoff {C : Type u}
     [NormedAddCommGroup C] [NormedSpace ℝ C]
@@ -230,7 +216,6 @@ private theorem deck_average_commutes_with_same_cutoff {C : Type u}
     rw [halong g,hChi g x hqx,map_smul]
   rw [hSum,smul_comm]
 
-run_cmd recordBoundary "ORIGINAL_AVERAGE_COMMUTES_WITH_PHYSICAL_CUTOFF_CHECKED"
 
 theorem actual_deck_projection_and_affine_Haar_read_preserve_the_same_physical_square_cutoff :
 ∀ (C : Type u) [NormedAddCommGroup C] [InnerProductSpace ℝ C] [CompleteSpace C],
@@ -314,7 +299,5 @@ theorem actual_deck_projection_and_affine_Haar_read_preserve_the_same_physical_s
   filter_upwards [hCut (Cut f),hCut f] with x hOuter hInner
   rw [hOuter,hInner,smul_smul,pow_two]
 
-run_cmd recordBoundary "ORIGINAL_DECK_INVARIANT_PHYSICAL_SQUARE_READ_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameDeckProjectionPreservesTheActualPhysicalSquareCutoff

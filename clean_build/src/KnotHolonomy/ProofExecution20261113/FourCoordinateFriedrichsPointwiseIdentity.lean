@@ -10,7 +10,7 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
@@ -22,23 +22,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open MeasureTheory Set Filter
 open scoped ContDiff MeasureTheory BigOperators InnerProductSpace Convolution
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B323:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_79c7899cc690_B323_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B323" then
-    IO.FS.withFile "B323_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Fiber := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev Operator := Fiber →L[ℂ] Fiber
@@ -154,7 +137,6 @@ private theorem transport_scaled_integral {F G : E4 → Fiber} (x : E4)
   refine ⟨hEq.symm ▸ hPhysical.smul (dilationFactor ε), ?_⟩
   rw [hEq, integral_smul, hVolume, smul_smul, mul_inv_cancel₀ hFactor, one_smul]
 
-run_cmd recordBoundary "ACTUAL_SCALED_KERNEL_DERIVATIVE_AND_HAAR_CHANGE_END"
 
 private theorem weighted_operator_integrable (s : E4 → ℝ) (hs : Continuous s)
     (hsCompact : HasCompactSupport s) (Q : E4 → Operator) (hQ : Continuous Q)
@@ -184,7 +166,6 @@ private theorem weighted_operator_integrable (s : E4 → ℝ) (hs : Continuous s
   exact ((U y).le_opNorm (w y)).trans
     (mul_le_mul_of_nonneg_right (hBound ⟨y, hy, rfl⟩) (norm_nonneg _))
 
-run_cmd recordBoundary "COMPACT_OPERATOR_INTEGRABILITY_END"
 
 private def adjointReal : Operator →L[ℝ] Operator where
   toFun Q := Q.adjoint
@@ -272,7 +253,6 @@ private theorem adjoint_reflected_pair (A : Fin 4 → E4 → Operator) (B : E4 �
       rw [inner_add_right, inner_sum, hB]
       exact congrArg (· + inner ℂ c (K (x - y) • B y v)) (Finset.sum_congr rfl (fun i _ => hTerm i))
 
-run_cmd recordBoundary "ADJOINT_TEST_REFLECTION_AND_COMPACT_INTEGRABILITY_END"
 
 private theorem integral_inner_left {F : E4 → Fiber} (hF : Integrable F μ) (c : Fiber) :
     (∫ y : E4, inner ℂ c (F y) ∂μ) = inner ℂ c (∫ y : E4, F y ∂μ) :=
@@ -421,7 +401,5 @@ theorem original_weak_dirac_mollifier_commutator_identity :
   simp_rw [hIntegralR, hScaledR0.2]
   exact hPhysicalResult
 
-run_cmd recordBoundary "ACTUAL_POINTWISE_COMMUTATOR_AND_POSITIVE_COEFFICIENT_DERIVATIVE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateFriedrichsPointwiseIdentity

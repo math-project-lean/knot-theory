@@ -12,24 +12,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallSmoothNeumannInverseHasActualBesovAPrioriEstimate
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1064:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bf577d7910e8_B1064_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1064" then
-    IO.FS.withFile "B1064_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private theorem bound_from_actual_lift {C K F S L : ℝ}
@@ -42,7 +24,6 @@ private theorem bound_from_actual_lift {C K F S L : ℝ}
     _ ≤ C * (max 1 K * F + max 1 K * S) := mul_le_mul_of_nonneg_left (add_le_add hf hs) hC
     _ = _ := by rw [← mul_add, mul_assoc]
 
-run_cmd recordBoundary "ORDINARY_REAL_BOUND_FROM_THE_SAME_LIFT_NORM"
 
 
 set_option linter.unusedTactic false in
@@ -173,6 +154,5 @@ let E4 := S4StereographicMetric.E4;
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallSmoothNeumannInverseHasActualBesovAPrioriEstimate

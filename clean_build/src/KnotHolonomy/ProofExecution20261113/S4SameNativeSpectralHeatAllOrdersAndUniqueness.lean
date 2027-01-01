@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
 import KnotHolonomy.ProofExecution20261113.S4TwistedDirac
@@ -72,20 +71,6 @@ open scoped Bundle
 open scoped KnotHolonomy.ProofExecution20261113.S4RoundVolume
 open scoped NNReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B535:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5eb68c683b75_B535_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B535" then
-    IO.FS.withFile "B535_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem exists_same_original_counted_native_dirac_heat_with_all_actual_powers_and_unique_evolution :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -410,8 +395,6 @@ theorem exists_same_original_counted_native_dirac_heat_with_all_actual_powers_an
       (∀ t : ℝ, 0 < t → ∃ y : H, (f t,y) ∈ P.graph ∧ HasDerivAt f (-y) t) →
       ∀ t : ℝ, 0 ≤ t → f t = HT t.toNNReal x)))
               ) := by
-  run_tac do
-    liftM (recordBoundary "PROOF_ENTERED")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -441,8 +424,6 @@ theorem exists_same_original_counted_native_dirac_heat_with_all_actual_powers_an
   letI : InnerProductSpace ℂ SM := iSM
   letI : InnerProductSpace ℂ JP := iJP
   letI : InnerProductSpace ℂ JM := iJM
-  run_tac do
-    liftM (recordBoundary "SAME_NATIVE_HILBERT_WITNESSES")
   obtain ⟨IP, IM, encP, encM, evP, evM, hMeasurements⟩ := hNative
   refine ⟨IP, IM, encP, encM, evP, evM, ?_⟩
   obtain ⟨hEncP, hInnerP, hNormP, hJetInnerP, hJetNormP, hEvalP, hGClosedP, hHCompleteP, hHNormP,
@@ -453,8 +434,6 @@ theorem exists_same_original_counted_native_dirac_heat_with_all_actual_powers_an
     hContraction⟩ := hMeasurements
   refine ⟨hEncM, hInnerM, hNormM, hJetInnerM, hJetNormM, hEvalM, hGClosedM, hHCompleteM,
     hHNormM, ?_⟩
-  run_tac do
-    liftM (recordBoundary "RETAINED_ORIGINAL_MEASURED_FIELDS")
   obtain ⟨CP, CM, hCPBound, hCP, hCMBound, hCM, hOperators⟩ := hContraction
   refine ⟨CP, CM, hCPBound, hCP, hCMBound, hCM, ?_⟩
   obtain ⟨FP, FM, TP, TM, hOperators⟩ := hOperators
@@ -471,8 +450,6 @@ theorem exists_same_original_counted_native_dirac_heat_with_all_actual_powers_an
   refine ⟨completeP, completeM, hAdjP, hAdjM, hFredholm, ?_⟩
   letI : CompleteSpace SP := completeP
   letI : CompleteSpace SM := completeM
-  run_tac do
-    liftM (recordBoundary "RETAINED_SAME_ADJOINT_AND_FREDHOLM")
   obtain ⟨D, i, AF, hBlockDomain, hBlockGraph, hBlockDense, hBlockClosed, hSelfAdjoint,
     hRemainder⟩ := hBlock
   refine ⟨D, i, AF, hBlockDomain, hBlockGraph, hBlockDense, hBlockClosed, hSelfAdjoint, ?_⟩
@@ -488,8 +465,6 @@ theorem exists_same_original_counted_native_dirac_heat_with_all_actual_powers_an
     hInnerK, hNormK, hGraphK, ?_⟩
   obtain ⟨hCountable, hFinitePositive, b, ev, hEigen, hCount⟩ := hSpectral
   refine ⟨hCountable, hFinitePositive, b, ev, hEigen, ?_⟩
-  run_tac do
-    liftM (recordBoundary "SAME_DIRAC_AND_EIGENBASIS")
   obtain ⟨nAtlas, C₀, Ccount, approx, hC₀, hCcount, hFiniteDim, hRank, hError, hBand, hSummable,
     hDiracGraph, hDiracDomain, hHeat⟩ := hCount
   refine ⟨nAtlas, C₀, Ccount, approx, hC₀, hCcount, hFiniteDim, hRank,
@@ -497,21 +472,14 @@ theorem exists_same_original_counted_native_dirac_heat_with_all_actual_powers_an
   let H := WithLp 2 (SP × SM)
   obtain ⟨P, HT, hComposition, hClosed, hSquareGraph, hSquareDomain,
     hPositive, hCoeff, hBasis, hZero, hSemigroup, hContinuous, hIntoSquare⟩ := hHeat
-  run_tac do
-    liftM (recordBoundary "RETAINED_ALL_SAME_SPECTRAL_HEAT_VALUES")
   have hAllPowers :=
     SameHeatEvolutionAndGraphUniqueness.original_same_heat_all_square_powers_and_time_derivatives
       H _ b ev P HT hSquareGraph hCoeff
-  run_tac do
-    liftM (recordBoundary "REUSED_SAME_ALL_ORDER_HEAT")
   have hUnique :=
     SameHeatEvolutionAndGraphUniqueness.original_same_heat_classical_graph_ivp_unique
       H _ b ev P HT hSquareGraph hCoeff
-  run_tac do
-    liftM (recordBoundary "REUSED_SAME_GRAPH_IVP_UNIQUENESS")
   exact ⟨P, HT, hComposition, hClosed, hSquareGraph, hSquareDomain, hPositive, hCoeff, hBasis, hZero,
     hSemigroup, hContinuous, hIntoSquare, hAllPowers, hUnique⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeSpectralHeatAllOrdersAndUniqueness

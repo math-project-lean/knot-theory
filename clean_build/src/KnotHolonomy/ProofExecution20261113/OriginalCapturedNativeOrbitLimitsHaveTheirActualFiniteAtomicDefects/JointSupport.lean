@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
-import KnotHolonomy.ProofExecution20261113.RoundS4CyclicGeometry
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.MeasureTheory.Measure.Portmanteau

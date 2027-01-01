@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDTargetSmoothCompactExha
 
 universe v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B989:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8f6abe2959e4_B989_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem l2_norm_eq_sqrt_integral {P F : Type*} [MeasurableSpace P]
     [NormedAddCommGroup F] (μ : Measure P) (u : Lp F 2 μ) :
@@ -74,7 +62,6 @@ private theorem tendsto_l2_cutoffs {P F : Type*} [MeasurableSpace P]
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   exact hRoot.congr' (Eventually.of_forall fun n => (l2_norm_eq_sqrt_integral μ (d n)).symm)
 
-run_cmd recordBoundary "L2_CONVERGENCE_DECL_DONE"
 
 theorem the_original_physical_target_has_smooth_compact_exhaustion_multipliers :
 ∀ {K : Representative} {d : ImmersedDisk K} (G : Completion.Geometry d),
@@ -135,7 +122,5 @@ theorem the_original_physical_target_has_smooth_compact_exhaustion_multipliers :
       (fun q => (hGerm q).mono fun n hq =>
         show q ∈ {y : P | χ n y = 1} from mem_of_mem_nhds hq) hRead
 
-run_cmd recordBoundary "PHYSICAL_EXHAUSTION_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTargetSmoothCompactExhaustionMultipliers

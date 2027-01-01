@@ -65,17 +65,6 @@ private abbrev E4 := S4StereographicMetric.E4
 private def recordBoundary (stage : String) : Lean.Elab.Command.CommandElabM Unit := do
   Lean.logInfo m!"B432:{stage}:NOT_PASS {← IO.monoMsNow}"
 
-private def recordProofBoundary (stage : String) : IO Unit := do
-  let message := s!"B432:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if (cwd.parent.bind fun p => p.fileName) == some "B432" then
-    IO.FS.withFile "B432_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 run_cmd recordBoundary "ORIGINAL_CHART_GEOMETRY_START"
 
 private def originalChart (c : Bool) : OpenPartialHomeomorph S4 E4 :=
@@ -198,7 +187,7 @@ theorem twistedPlus_smooth_chart_representative_pushes_to_round_section :
             (fun y : S4 => Bundle.TotalSpace.mk' TensorModel (E := TwistedPlus E) y (τ y)) ∧
           (∀ᵐ y ∂(ν.restrict O), τ y = s.1 y) := by
   run_tac do
-    liftM (recordProofBoundary "PLUS_PROOF_ENTERED")
+    pure ()
   intro E
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -212,18 +201,18 @@ theorem twistedPlus_smooth_chart_representative_pushes_to_round_section :
   dsimp only
   intro s x₀ r φ hr hBall hSmooth hCompact hSupport hφ
   run_tac do
-    liftM (recordProofBoundary "PLUS_LITERAL_ORIGINAL_INPUTS")
+    pure ()
   obtain ⟨τ, hτ, hEval, _⟩ :=
     S4TwistedChartCompactTests.twistedPlus_global_compact_chart_test E a b c φ
       hSmooth hCompact hSupport
   run_tac do
-    liftM (recordProofBoundary "PLUS_ACTUAL_SMOOTH_CHART_SECTION")
+    pure ()
   let columns (j : Fin 2 × Fin 2) (y : S4) : TwistedPlus E y :=
     ((S4LocalTwistedCharts.plusChart a).symmL ℂ y (EuclideanSpace.basisFun (Fin 2) ℂ j.1)) ⊗ₜ[ℂ]
       S4FundamentalUnitaryColumns.fundamentalUnitaryColumns E b j.2 y
   have hColumns := (S4TwistedUnitaryColumns.twistedPlus_unitary_columns E a b).2
   run_tac do
-    liftM (recordProofBoundary "PLUS_ACTUAL_UNITARY_RECONSTRUCTION")
+    pure ()
   refine ⟨τ, (sphereMap_openEmbedding c).isOpenMap _ Metric.isOpen_ball,
     ⟨x₀, Metric.mem_ball_self hr, rfl⟩, hτ, ?_⟩
   exact reconstructed_section_ae_on_image (V := TwistedPlus E)
@@ -267,7 +256,7 @@ theorem twistedMinus_smooth_chart_representative_pushes_to_round_section :
             (fun y : S4 => Bundle.TotalSpace.mk' TensorModel (E := TwistedMinus E) y (τ y)) ∧
           (∀ᵐ y ∂(ν.restrict O), τ y = s.1 y) := by
   run_tac do
-    liftM (recordProofBoundary "MINUS_PROOF_ENTERED")
+    pure ()
   intro E
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -281,18 +270,18 @@ theorem twistedMinus_smooth_chart_representative_pushes_to_round_section :
   dsimp only
   intro s x₀ r φ hr hBall hSmooth hCompact hSupport hφ
   run_tac do
-    liftM (recordProofBoundary "MINUS_LITERAL_ORIGINAL_INPUTS")
+    pure ()
   obtain ⟨τ, hτ, hEval, _⟩ :=
     S4TwistedChartCompactTests.twistedMinus_global_compact_chart_test E a b c φ
       hSmooth hCompact hSupport
   run_tac do
-    liftM (recordProofBoundary "MINUS_ACTUAL_SMOOTH_CHART_SECTION")
+    pure ()
   let columns (j : Fin 2 × Fin 2) (y : S4) : TwistedMinus E y :=
     ((S4LocalTwistedCharts.minusChart a).symmL ℂ y (EuclideanSpace.basisFun (Fin 2) ℂ j.1)) ⊗ₜ[ℂ]
       S4FundamentalUnitaryColumns.fundamentalUnitaryColumns E b j.2 y
   have hColumns := (S4TwistedUnitaryColumns.twistedMinus_unitary_columns E a b).2
   run_tac do
-    liftM (recordProofBoundary "MINUS_ACTUAL_UNITARY_RECONSTRUCTION")
+    pure ()
   refine ⟨τ, (sphereMap_openEmbedding c).isOpenMap _ Metric.isOpen_ball,
     ⟨x₀, Metric.mem_ball_self hr, rfl⟩, hτ, ?_⟩
   exact reconstructed_section_ae_on_image (V := TwistedMinus E)

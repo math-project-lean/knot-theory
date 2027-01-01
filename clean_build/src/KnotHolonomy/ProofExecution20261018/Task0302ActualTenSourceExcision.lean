@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261018.Task0302ActualTenTorusWindow
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
 
 /-! Open excision carries the same actual ordered-clock window pair to the
 original Torus puncture pair, with the original quotient as its forward map. -/

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedDirac
-import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
 import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
 import KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetQuotient
 import KnotHolonomy.ProofExecution20261113.S4NativeSmoothMeasuredCovariantJet
@@ -66,23 +65,6 @@ open scoped Bundle
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B255:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3e35a641e3bb_B255_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B255" then
-    IO.FS.withFile "B255_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private theorem graph_contraction {Sec Jet Out : Type u}
@@ -140,7 +122,6 @@ private theorem graph_contraction {Sec Jet Out : Type u}
       change C (U w) = t
       rw [hValue, ht]
 
-run_cmd recordBoundary "LITERAL_DENSE_PARTIAL_GRAPH_AND_BOUND_END"
 
 theorem native_diracPlus_same_sobolev_graph :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -252,7 +233,6 @@ theorem native_diracPlus_same_sobolev_graph :
       _ = S4TwistedDirac.diracPlus E A σ p :=
         (congrFun (congrFun (S4TwistedDirac.dirac_data_values.1 E A) σ) p).symm
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_DIRAC_1_END"
 
 theorem native_diracMinus_same_sobolev_graph :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -364,8 +344,6 @@ theorem native_diracMinus_same_sobolev_graph :
       _ = S4TwistedDirac.diracMinus E A σ p :=
         (congrFun (congrFun (S4TwistedDirac.dirac_data_values.2 E A) σ) p).symm
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_DIRAC_2_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeDiracOnSobolevGraph

@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.ConeOneFormPairing
 import KnotHolonomy.Dots.Development.ChernSimonsFunctional.ConeFrameVolumeBasis
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeHodgeTwo
 
 /-! The actual Hilbert-valued wedge pairing and its genuine oriented cone-volume coefficient. -/
 noncomputable section

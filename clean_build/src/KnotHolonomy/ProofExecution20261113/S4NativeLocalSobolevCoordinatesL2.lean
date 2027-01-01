@@ -60,23 +60,6 @@ open scoped MeasureTheory
 open scoped ENNReal
 open scoped Bundle
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B259:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ce309ca9516c_B259_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B259" then
-    IO.FS.withFile "B259_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -137,7 +120,6 @@ private theorem smooth_scalar_memLp_top (f : S4 → ℝ)
   exact memLp_top_of_bound hf.continuous.aestronglyMeasurable M
     (Filter.Eventually.of_forall fun p => hM (Set.mem_range_self p))
 
-run_cmd recordBoundary "TRUE_CHART_MEASURE_AND_COMPACT_DENSITY_END"
 
 private def columnReadout {V : S4 → Type u}
     [∀ p, NormedAddCommGroup (V p)] [∀ p, InnerProductSpace ℂ (V p)]
@@ -205,7 +187,6 @@ private theorem raw_readout_memLp (U : Set S4) (L : (p : S4) → V p →ₗ[ℝ]
     rw [hZero, norm_zero, zero_pow (by decide : (2 : ℕ) ≠ 0)]
     exact sq_nonneg _
 
-run_cmd recordBoundary "LITERAL_BOREL_ZERO_EXTENDED_RAW_MEMLP_END"
 
 private theorem chart_compact_memLp (U : Set S4) (L : (p : S4) → V p →ₗ[ℝ] Coordinates)
     (hU : IsOpen U)
@@ -272,7 +253,6 @@ private theorem chart_compact_memLp (U : Set S4) (L : (p : S4) → V p →ₗ[�
 
 end RawCoordinates
 
-run_cmd recordBoundary "TRUE_GLOBAL_JET_RECONSTRUCTION_AND_CHART_MEMLP_END"
 
 set_option maxHeartbeats 250000 in
 set_option synthInstance.maxHeartbeats 30000 in
@@ -344,7 +324,6 @@ theorem nativePlus_chart_section_and_jet_memLp_on_compact :
   have hRaw := representativeProof chart K hK hKU
   exact hRaw
 
-run_cmd recordBoundary "EXACT_NATIVE_CHIRAL_1_END"
 
 set_option maxHeartbeats 250000 in
 set_option synthInstance.maxHeartbeats 30000 in
@@ -416,8 +395,6 @@ theorem nativeMinus_chart_section_and_jet_memLp_on_compact :
   have hRaw := representativeProof chart K hK hKU
   exact hRaw
 
-run_cmd recordBoundary "EXACT_NATIVE_CHIRAL_2_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeLocalSobolevCoordinatesL2

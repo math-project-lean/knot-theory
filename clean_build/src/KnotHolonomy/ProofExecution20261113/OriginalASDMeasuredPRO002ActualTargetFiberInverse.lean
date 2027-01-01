@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002ActualAffineTargetRead
-import KnotHolonomy.ProofExecution20261113.OriginalASDHighNativeDomainHasItsPhysicalChartAndAffineConfiguration
 
 noncomputable section
 open Set Function Filter Manifold Bundle

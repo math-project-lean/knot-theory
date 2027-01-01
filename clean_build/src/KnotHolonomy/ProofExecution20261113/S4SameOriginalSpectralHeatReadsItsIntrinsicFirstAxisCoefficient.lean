@@ -2,7 +2,6 @@ import KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatWithItsVani
 import KnotHolonomy.ProofExecution20261113.S4ActualDeckGeneratorHasItsIntrinsicFirstLineCurvature
 import KnotHolonomy.ProofExecution20261113.S4SamePhysicalCutoffFirstHeatReadsItsCyclicLineTrace
 import KnotHolonomy.ProofExecution20261113.S4OriginalDeterminantMakesTheFundamentalCurvatureTraceless
-import KnotHolonomy.ProofExecution20261113.S4OriginalBivectorCurvatureInTheSameNormalHeatPatch
 
 noncomputable section
 open Set Function Filter Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.FullContracts20261013.ASDSectors KnotHolonomy.ProofExecution20261113 KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle KnotHolonomy.ProofExecution20261113.S4TwistedClifford KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory
@@ -26,12 +25,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatReadsIts
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B796:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B789_B774_B783_B784_B765_IMPORTS"
 
 local elab "same_original " h:ident : tactic =>
   Lean.Elab.Tactic.closeMainGoalUsing `sameOriginalField fun expected _ => do
@@ -673,7 +666,6 @@ theorem the_same_original_spectral_heat_reads_its_intrinsic_first_axis_coefficie
                 (Module.finrank ℂ Vminus : ℂ) = (∫ x : S4, density x ∂μ) / (8 * (Real.pi : ℂ)^2) ∧
                 ∀ t : ℝ, 0 < t → heatIntegral t = -(Module.finrank ℂ Vminus : ℂ) := by
   conv => whnf
-  run_tac do liftM (recordBoundary "ORIGINAL_INPUT_HEAD_READY")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -705,7 +697,6 @@ theorem the_same_original_spectral_heat_reads_its_intrinsic_first_axis_coefficie
     hCount0 hEval0 hCount hEval Heat m hm Camb XiAmb jointPos
     ν ell hEll hEllν θgen Rg Rginv lift liftP liftM hLiftP hLiftM Tdeck Tpow hDeck hPowZero hPowRec
     hPowCont AxisGeom fixedDeck eigFirst eigOther hEigen hDet hDetLeibniz
-  run_tac do liftM (recordBoundary "ORIGINAL_HEAT_AND_ORDERED_DECK_INPUTS")
   have hSupply :=
     S4SameOriginalSpectralHeatWithItsVanishingTwistedLeadingTerm.the_same_original_spectral_heat_has_its_vanishing_twisted_leading_term.{u,v}
       E A hA hLeib hHerm gSP gSM iSP iSM completeSP completeSM n
@@ -715,7 +706,6 @@ theorem the_same_original_spectral_heat_reads_its_intrinsic_first_axis_coefficie
       ι eig ev e T hEigRead hEigProj hDiag hNorm hMult
       Ccount Aeval porder hCount0 hEval0 hCount hEval m hm
       ν lift liftP liftM hLiftP hLiftM Tdeck Tpow hDeck hPowZero hPowRec
-  run_tac do liftM (recordBoundary "SAME_B789_HEAT_WITNESS_APPLIED")
   refine Exists.elim hSupply ?_
   intro k hChosen1
   refine Exists.elim hChosen1 ?_
@@ -751,7 +741,6 @@ theorem the_same_original_spectral_heat_reads_its_intrinsic_first_axis_coefficie
   refine ⟨?_,?_⟩
   swap
   · exact hIdentity
-  run_tac do liftM (recordBoundary "SAME_B789_PATCHES_TUBE_AND_IDENTITY_RETAINED")
 
   classical
   choose q c y₀ rad R₀ hPatch using hGeometry
@@ -778,7 +767,6 @@ theorem the_same_original_spectral_heat_reads_its_intrinsic_first_axis_coefficie
   obtain ⟨hDistinct,_,hRead,axisBivector,lineCurvature,hAxisBivector,hLineChart⟩ :=
     S4ActualDeckGeneratorHasItsIntrinsicFirstLineCurvature.the_actual_deck_generator_has_its_intrinsic_first_line_curvature.{u}
       E A hA hLeib ν ell hEll hEllν lift hEigen hBases
-  run_tac do liftM (recordBoundary "SAME_NATIVE_DECK_PROJECTION_AND_LINE_CURVATURE")
   let phaseFactor (r : ℕ) : ℂ :=
     (4 * (Real.sin (((r : ℝ) * θgen) / 2) : ℂ)) * (eigFirst ^ r - eigOther ^ r)
   have hLocalTrace (i : Fin k) (s : Axis) (hi : ρ i (s : S4StereographicMetric.S4) ≠ 0)
@@ -851,7 +839,6 @@ theorem the_same_original_spectral_heat_reads_its_intrinsic_first_axis_coefficie
       have hReadValue : readProj (q i) sx = projector := hRead (q i) sx (hChart (0,b) hCentre)
       rw [hReadValue] at hChartVal
       exact hChartVal.trans (congrArg (fun M => Matrix.trace (projector * M)) (hSameF 0 1))
-    run_tac do liftM (recordBoundary "SAME_NORMAL_CARTAN_TRACE_AND_CHART_PROJECTOR")
     let ang : ℝ := (r : ℝ) * θgen
     have hyx : RoundS4CyclicGeometry.sphereRotate ((r : ℝ) * θgen) x = x :=
       RoundS4CyclicGeometry.axis_fixed ang x hCenterAxis
@@ -878,7 +865,6 @@ theorem the_same_original_spectral_heat_reads_its_intrinsic_first_axis_coefficie
     change (Rpar i (0,b)).adjoint * U i 1 (0,b) = _ at hU₁
     rw [hRZero] at hU₁
     simp only [ContinuousLinearMap.adjoint_one, one_mul] at hU₁
-    run_tac do liftM (recordBoundary "ACTUAL_DIAGONAL_U1_AND_CENTER_POTENTIAL")
     have hDiag : (Fnorm (0,b),(0,b).2) = (b,b) := (hNormal i).2.2.2.2.2.2.1 b hb
     have hInv : Linv i (b,b) = (0,b) := by
       rw [← hDiag]
@@ -920,7 +906,6 @@ theorem the_same_original_spectral_heat_reads_its_intrinsic_first_axis_coefficie
       exact hFirst.trans (congrArg (fun z => phaseFactor r * z) hLine.symm)
     rw [← hsx]
     exact hLocal
-  run_tac do liftM (recordBoundary "SAME_DIAGONAL_FIRST_HEAT_CYCLIC_TRACE")
   have hSum (r : ℕ) (hr : 0 < r) (s : Axis) :
       (∑ i : Fin k, (ρ i (s : S4StereographicMetric.S4) : ℂ) *
         tr ((Tpow r (s : S4StereographicMetric.S4)).comp
@@ -991,6 +976,5 @@ theorem the_same_original_spectral_heat_reads_its_intrinsic_first_axis_coefficie
     exp_angle_multiple (Complex.I * (ell : ℂ)) θgen r]
   exact hSum r hr s
 
-run_cmd recordBoundary "SAME_ORIGINAL_AXIS_COEFFICIENT_AND_IDENTITY"
 
 end KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatReadsItsIntrinsicFirstAxisCoefficient

@@ -8,7 +8,7 @@ open MeasureTheory Set
 open scoped Topology MeasureTheory ContDiff ENNReal BigOperators Matrix
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
@@ -16,23 +16,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonGradientMatrixLp
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B360:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_366b08b68fbb_B360_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B360" then
-    IO.FS.withFile "B360_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private def coefficient (k : Fin 4) : Matrix (Fin 4) (Fin 4) ℝ :=
@@ -46,7 +29,6 @@ private theorem coefficient_abs (k a i : Fin 4) : |coefficient k a i| ≤ 1 := b
   fin_cases k <;> fin_cases a <;> fin_cases i <;>
     norm_num [coefficient, Pi.single_apply]
 
-run_cmd recordBoundary "ACTUAL_LITERAL_FLAT_COEFFICIENT_BOUNDS_END"
 
 section Assembly
 
@@ -98,7 +80,6 @@ private theorem assemble_norm (A : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ)
 
 end Assembly
 
-run_cmd recordBoundary "ACTUAL_FINITE_COORDINATE_OPERATOR_AND_SUP_NORM_END"
 
 theorem original_newton_gradient_matrix_whole_lp :
     let μ : Measure E4 := volume;
@@ -158,8 +139,6 @@ theorem original_newton_gradient_matrix_whole_lp :
     refine ⟨S, G, hS, assemble_apply A S, ?_⟩
     exact assemble_norm A hCoeff S L.toReal ENNReal.toReal_nonneg (fun j k => (hS j k).1)
 
-run_cmd recordBoundary "ACTUAL_SAME_SCALAR_COMPONENTS_BOTH_WHOLE_MATRIX_OPERATORS_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonGradientMatrixLp

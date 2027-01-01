@@ -1,8 +1,5 @@
 import KnotHolonomy.FullContracts20261013.FloerObjects
 import KnotHolonomy.FullContracts20261013.FloerCriticalContracts
-import KnotHolonomy.ProofContracts20261013.ModuliSmoothComplement
-import KnotHolonomy.Family.KnotComplement
-import KnotHolonomy.Family.KnotTubularNeighborhood
 
 /-!
 Literal ambient representative transport for the ORIGINAL unoriented knot

@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.NativeCompactDegreeEnergy
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeZeroFormL2
 
 /-!
 # The literal gauge-degree projection in the original native L2 space

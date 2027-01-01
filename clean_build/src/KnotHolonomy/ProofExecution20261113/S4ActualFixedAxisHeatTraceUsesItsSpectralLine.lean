@@ -22,18 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisHeatTraceUsesItsS
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B770:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_02b34a6ec432_B770_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev GaugeMatrix := Matrix (Fin 2) (Fin 2) ℂ
 
@@ -121,7 +109,6 @@ private theorem trace_of_power_split (D P F : GaugeMatrix) (a b : ℂ) (r : ℕ)
     Matrix.trace_smul, Matrix.trace_sub, hF, zero_sub, smul_eq_mul]
   ring
 
-run_cmd recordBoundary "SPECTRAL_PROJECTION_AND_ALL_POWERS_CHECKED"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisHeatTraceUsesItsSpectralLine
 
@@ -132,7 +119,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisHeatTraceUsesItsS
 
 universe u
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -251,7 +237,6 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
               Matrix.kronecker (S4AmbientClifford.U θ) (Mcoord dr) * readM J U₁) =
           (4 * (Real.sin (θ / 2) : ℂ)) * (eigFirst ^ r - eigOther ^ r) * line
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro E
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -263,14 +248,12 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
   letI := S4TwistedComplexVectorBundle.minusComplexVectorBundle E
   intro a b c y N hN hAxis x hxP hxM B I C Pair F₈ H W idx Xi e V tBasis hBasis rT eP eM cp cm unP unM
     A nD gram gi tN dG γG F readM K pullGauge readP readMch curvP curvM J Vpot U₁ hJ hPot hU₁ hTraceF
-  run_tac do liftM (recordBoundary "ACTUAL_B750_ARGUMENTS_READY")
   have hFixedHeat :=
     S4SameFirstHeatCoefficientInItsFixedAxisTrace.the_same_first_heat_coefficient_has_its_exact_fixed_axis_trace
       E a b c y N hN hAxis hxP hxM A J Vpot U₁ hJ
       (by
         run_tac do
           Lean.Elab.Tactic.closeMainGoalUsing `useOriginalPotential fun expected _ => do
-            liftM (recordBoundary "ACTUAL_B750_POTENTIAL_COMPARISON_BEGIN")
             let witness := Lean.mkFVar (← Lean.Meta.getLocalDeclFromUserName `hPot).fvarId
             let original ← Lean.Meta.inferType witness
             let started ← liftM IO.getNumHeartbeats
@@ -281,10 +264,8 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
                 let e ← Lean.Meta.whnf expected
                 if a == e then pure true else Lean.Meta.isDefEq a e
             unless linked do throwError "B750's potential differs from the original fixed-axis input"
-            liftM (recordBoundary "ACTUAL_B750_POTENTIAL_COMPARISON_CHECKED")
             pure witness)
       hU₁
-  run_tac do liftM (recordBoundary "ACTUAL_B750_SAME_FIRST_COEFFICIENT_LINKED")
   intro eigFirst eigOther hDifferent d eigBasis hFirst hOther Mcoord D proj line
   have hxGauge : x ∈ e.baseSet := hxP.2
   let chart := e.linearEquivAt ℂ x hxGauge
@@ -311,7 +292,6 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
     dsimp only [proj]
     rw [hDChart]
     exact spectral_decomposition eigBasis bc T eigFirst eigOther hDifferent hFirst hOther
-  run_tac do liftM (recordBoundary "ACTUAL_CHART_EIGENLINE_AND_POWER_SPLIT")
   refine ⟨hSpectral.1, ?_, ?_⟩
   · intro hDiag
     have hProj : proj = firstCoordinateProjection := by
@@ -338,7 +318,5 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
       hFixedHeat.2.2.2 θ dr
     simpa only [hTrace, mul_assoc] using hActualHeat
 
-run_cmd recordBoundary "ACTUAL_SPECTRAL_LINE_THEOREM_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisHeatTraceUsesItsSpectralLine

@@ -1,13 +1,12 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients
 import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndHasItsActualUnitParallelTimeDirection
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndSquareCutoffsHaveTheirSameFullAxisFirstAndSecondJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDParallelTimeFunctionIsSmoothAcrossTheActualFullAxis
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -17,12 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedEndCutoff
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1221:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev V4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -388,7 +381,6 @@ private theorem pointwise_time_commutator (g : Metric) (O : Set V4) (hO : IsOpen
   rw [map_smul]
   first | module
 
-run_cmd recordBoundary "SAME_COVARIANT_TIME_CONTRACTION"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -579,7 +571,6 @@ theorem actual_weight_normalized_end_operator_has_its_literal_time_cutoff_commut
       fderiv ℝ T x a + originalCoverChristoffelLinear gc x a (T x) = 0 := by
     rw [hΓ x hx a (T x)]
     exact hParallelEnd x hx a
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_METRIC_AND_UNIT_DIRECTION")
   obtain ⟨hGramS,hPos,hLower,hZero,hCore⟩ := hCoeffs
   refine ⟨gc,B,hB,hPull,?_⟩
   intro gramExact Γ I Bφ lower zero
@@ -592,7 +583,6 @@ theorem actual_weight_normalized_end_operator_has_its_literal_time_cutoff_commut
     have hu := (hUnitEnd x hx).2
     exact ⟨(hDual x hx (T x)).trans hu,hu⟩
   intro covTime φ f hφ hf x hx
-  run_tac liftM (recordBoundary "SAME_ACTUAL_PARENT_OPERATOR")
   have hMat : (gram gc x).PosDef := hPos x hx.1
   let b : Fin 4 → EndAd := fun i => weightConnectionAt (B x) (w x)⁻¹ (fderiv ℝ w x) (axis i)
   have hBφ : b = fun i => Bφ i x := by
@@ -605,6 +595,5 @@ theorem actual_weight_normalized_end_operator_has_its_literal_time_cutoff_commut
   exact pointwise_time_commutator gc O hO time hTime T x hx (hH x hx) hMat (hDual x hx)
     (hUnitEnd x hx).2 (B x) (w x)⁻¹ (fderiv ℝ w x) (zero x) φ f hφ hf
 
-run_cmd recordBoundary "SAME_ACTUAL_WEIGHTED_END_COMMUTATOR"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedEndCutoffHasItsCovariantTimeCommutator

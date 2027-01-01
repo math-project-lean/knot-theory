@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSmoothDilationGaugeHasItsActualUniformMatrixJets
-import KnotHolonomy.ProofExecution20261113.OriginalSU2WeakGaugeRowsHaveTheirActualMatrixAlgebra
 import Mathlib.MeasureTheory.Function.Holder
 
 noncomputable section
 
 open Set Filter MeasureTheory Matrix
 open scoped _root_.Topology ENNReal ContDiff BigOperators Matrix Matrix.Norms.Elementwise
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 350000
 set_option autoImplicit false
 set_option debug.skipKernelTC false

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualPacketNormalOrbitDegree
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSmoothNormalProjector
 import Mathlib.Geometry.Manifold.SmoothApprox
 import Mathlib.Tactic
 

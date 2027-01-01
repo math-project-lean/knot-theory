@@ -24,18 +24,6 @@ open scoped Matrix.Norms.Elementwise
 
 set_option linter.style.haveILetI false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let text := s!"B1041_BOUNDARY {stage} {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn text
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1c40a6f80b96_B1041_LIVE.log" .append fun log => do
-      log.putStrLn text
-      log.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Mat3 := Matrix (Fin 3) (Fin 3) ℝ
 
@@ -64,7 +52,6 @@ private theorem raisedEntries_mul_gram (K : Representative) {ν : ℝ} (hν : ν
   rw [complementCoordinateFrame_velocity]
   simp [Pi.single_apply, Matrix.one_apply]
 
-run_cmd recordBoundary "RAISED_FRAME_INVERSE_CHECKED"
 
 private theorem raised_entry_smooth (K : Representative) {ν : ℝ} (hν : ν ≠ 0)
     (z₀ : Circle) (i j : Fin 3) : ContMDiff (𝓡 3) 𝓘(ℝ,ℝ) ∞
@@ -82,7 +69,6 @@ private theorem raised_entry_smooth (K : Representative) {ν : ℝ} (hν : ν �
   intro k _
   exact (nativeConeRaisedCoordinateCoefficient_contMDiff K hν z₀ i k).mul
     (nativeConeRaisedCoordinateCoefficient_contMDiff K hν z₀ j k)
-run_cmd recordBoundary "RAISED_ENTRY_SMOOTH_CHECKED"
 
 private theorem raisedEntries_smooth (K : Representative) {ν : ℝ} (hν : ν ≠ 0)
     (z₀ : Circle) : ContMDiff (𝓡 3) 𝓘(ℝ,Mat3) ∞ (raisedEntries K ν z₀) := by
@@ -90,7 +76,6 @@ private theorem raisedEntries_smooth (K : Representative) {ν : ℝ} (hν : ν �
     (fun p : Complement K => fun i j => nativeCoordinateCovector K z₀ p j (nativeConeRaisedCoordinate K ν z₀ p i))
   exact contMDiff_pi_space.mpr fun i => contMDiff_pi_space.mpr fun j => raised_entry_smooth K hν z₀ i j
 
-run_cmd recordBoundary "RAISED_MATRIX_SMOOTH_CHECKED"
 private theorem coordinateGram_smooth (K : Representative) (ν : ℝ) (z₀ : Circle) :
     ContMDiff (𝓡 3) 𝓘(ℝ,Mat3) ∞ (patchedConeCoordinateGram K ν z₀) := by
   have hs : ContMDiff (𝓡 3) 𝓘(ℝ,ℝ) ∞ (complementFrameScale K z₀) := by
@@ -127,7 +112,6 @@ private theorem mvderiv_mat_entry (K : Representative) (F : Complement K → Mat
   let L := col.comp row
   exact DFunLike.congr_fun (clm_mvfderiv_comp (𝓡 3) L hF) v
 
-run_cmd recordBoundary "MATRIX_ENTRY_DERIVATIVE_CHECKED"
 
 private theorem mvderiv_mat_mul (K : Representative) (F H : Complement K → Mat3)
     (p : Complement K)
@@ -164,7 +148,6 @@ private theorem mvderiv_mat_mul (K : Representative) (F H : Complement K → Mat
   apply Finset.sum_congr rfl
   intro k _
   ring
-run_cmd recordBoundary "MATRIX_PRODUCT_DERIVATIVE_CHECKED"
 
 private theorem density_row_derivative (K : Representative) {ν : ℝ} (hν : ν ≠ 0)
     (z₀ : Circle) (p : Complement K) (Γ : Fin 3 → Mat3)
@@ -257,7 +240,6 @@ private theorem density_row_derivative (K : Representative) {ν : ℝ} (hν : ν
   simp only [hEntry, Finset.sum_sub_distrib, hCancel, Matrix.mul_apply]
   ring
 
-run_cmd recordBoundary "SPATIAL_DENSITY_CANCELLATION_CHECKED"
 private theorem patchedConeInner_zero_right (K : Representative) (ν : ℝ)
     (p : Complement K) (u : TangentSpace (𝓡 3) p) :
     patchedConeInner K ν p u 0 = 0 := by
@@ -320,7 +302,6 @@ private theorem published_end_chart_in_the_same_named_coordinates :
 := by
   exact @OriginalASDEndHasItsPureSpatialTimeProductChart.the_actual_end_slice_has_its_literal_forward_and_inverse_product_chart_reads
 
-run_cmd recordBoundary "PUBLISHED_B1068_LITERAL_BRIDGE_CHECKED"
 
 private def spatialLift {K : Representative} {disk : ImmersedDisk K}
     (G : Completion.Geometry disk) (e : Bool)
@@ -551,7 +532,6 @@ private theorem cone_divergence_from_actual_spatial_connection
   simp only [Fin.sum_univ_three]
   first | module
 
-run_cmd recordBoundary "ACTUAL_BOUNDARY_DIVERGENCE_CHECKED"
 private theorem tensor2_apply_left {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] (H : E [×2]→L[ℝ] F) (a b : E) :
     H.toContinuousLinearMap ![0,b] 0 a = H ![a,b] := by
@@ -612,7 +592,6 @@ private theorem spatial_trace_in_raised_coordinates
       simp only [map_sum,map_smul,tensor2_apply_right] at h
       exact h.symm
 
-run_cmd recordBoundary "ACTUAL_PRODUCT_TRACE_CHECKED"
 private theorem apply_linear_to_double_sum
     {F G : Type*} [AddCommMonoid F] [Module ℝ F] [AddCommMonoid G] [Module ℝ G]
     (L : F →ₗ[ℝ] G) (coeff : Fin 3 → Fin 3 → ℝ)
@@ -637,7 +616,7 @@ private def recordCheckedBoundary (decl : String) (stage : String) :
     | throwError "Missing checked declaration {decl}"
   if ci.type.hasSorry || (ci.value? (allowOpaque := true)).any Lean.Expr.hasSorry then
     throwError "Unfinished checked declaration {decl}"
-  liftM <| recordBoundary stage
+  pure ()
 
 private structure SpatialConnectionData {P : Type*} [TopologicalSpace P] [ChartedSpace (Model 4) P]
     [IsManifold (𝓡 4) ∞ P]
@@ -685,7 +664,6 @@ private structure SpatialEndChartData {P : Type*} [TopologicalSpace P] [ChartedS
     mvfderiv (𝓡 4) (fun p => g.tensor p (X (Pi.single i 1,0) p) (X (Pi.single j 1,0) p))
       (slice y) (X (0,1) (slice y)) = 0
 
-run_cmd recordBoundary "ACTUAL_PRODUCT_FIELDS_FROM_READS_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 /- A proof's asynchronous info tree can arrive after the tactic-coverage lint. -/
@@ -757,14 +735,12 @@ private theorem actual_product_fields_from_chart_reads {K : Representative} {dis
         ((hA p hp).contMDiffAt (A.open_source.mem_nhds hp)) hi (by simp)).contMDiffWithinAt
   have hXS (v : EndCoordinates) : ContMDiffOn (𝓡 4) (𝓡 4).tangent ∞
       (fun p => (⟨p,X v p⟩ : TangentBundle (𝓡 4) P)) A.source := hXSLiteral v
-  run_tac do liftM <| recordBoundary "ACTUAL_PRODUCT_PULLBACK_FIELDS_READY"
   let timeField := X (0,1)
   have hXP (y : EndCoordinates) (hy : y ∈ A.target) (v : EndCoordinates) :
       X v (A.symm y) =
         ASDGeometry.endVector G e (productChart.symm y) (hDom y hy).2 (productTangent y v) := by
     rw [hXInv _ (A.map_target hy), A.right_inv hy]
     exact hAinvVal y hy v
-  run_tac do liftM <| recordBoundary "ACTUAL_PRODUCT_PULLBACK_INVERSE_READY"
   have hLiftTime (y : EndCoordinates) : productTangent y (0,1) = (0,1) := by
     simp [productTangent]
 
@@ -780,7 +756,6 @@ private theorem actual_product_fields_from_chart_reads {K : Representative} {dis
   have hSpRead : sp.symm ∘ complementCoordinates Kb z₀ = inc := by
     funext b
     exact sp.left_inv b.property
-  run_tac do liftM <| recordBoundary "ACTUAL_PRODUCT_BOUNDARY_COORDINATES_READY"
   have hLiftSpatial (r : EndCoordinates) (hr : r ∈ A.target) (components : EndCoordinates) :
       ASDGeometry.endSpatialVector G e (productChart.symm r) (hDom r hr).2 (productTangent r components) =
         complementCoordinateFrame Kb z₀ (bOf r hr) components.1 := by
@@ -803,7 +778,6 @@ private theorem actual_product_fields_from_chart_reads {K : Representative} {dis
       have hread := congrArg (fun x : R3 =>
         (mfderiv 𝓘(ℝ,R3) (𝓡 3) sp.symm x components.1 : Model 3)) (hbCoord r hr)
       exact (boundaryInclusion_invertible Kb b).inverse_apply_eq.mpr (hp.trans hread).symm
-  run_tac do liftM <| recordBoundary "ACTUAL_PRODUCT_SPATIAL_VECTOR_READ_READY"
   have hPair (r : EndCoordinates) (hr : r ∈ A.target) (components b : EndCoordinates) :
       g.tensor (A.symm r) (X components (A.symm r)) (X b (A.symm r)) = components.2*b.2 +
         patchedConeInner Kb (ν : ℝ) (bOf r hr) (complementCoordinateFrame Kb z₀ (bOf r hr) components.1)
@@ -816,7 +790,6 @@ private theorem actual_product_fields_from_chart_reads {K : Representative} {dis
       rw [hSymmRead r hr] at ha hb ⊢
       rw [ha,hb]
       exact h
-  run_tac do liftM <| recordBoundary "ACTUAL_PRODUCT_FULL_METRIC_PAIR_READY"
   have hTimePair (p : P) (hpA : p ∈ A.source) (components : EndCoordinates) :
       g.tensor p (X components p) (timeField p) = components.2 := by
     as_aux_lemma =>
@@ -827,7 +800,6 @@ private theorem actual_product_fields_from_chart_reads {K : Representative} {dis
         components.2 * 1 + patchedConeInner Kb (ν : ℝ) _ (complementCoordinateFrame Kb z₀ _ components.1)
           (complementCoordinateFrame Kb z₀ _ 0) at h
       simpa only [map_zero,patchedConeInner_zero_right,mul_one,add_zero] using h
-  run_tac do liftM <| recordBoundary "ACTUAL_PRODUCT_METRIC_PAIRINGS_READY"
   let coordinateDirection (i : Fin 3) : EndCoordinates := (Pi.single i 1,0)
   let coordinate (b : B) : EndCoordinates := (complementCoordinates Kb z₀ b,tm.val)
   have hReadQ (b : B) : slice b ∈ A.source ∧ A (slice b) = coordinate b :=
@@ -890,7 +862,6 @@ private theorem actual_product_fields_from_chart_reads {K : Representative} {dis
       have hh := h.trans hNative
       rw [hvel] at hh
       exact hh
-  run_tac do liftM <| recordBoundary "ACTUAL_PRODUCT_SPATIAL_LIFT_READY"
   have hSpatialPair (b : B) (j k : Fin 3) :
       g.tensor (slice b) (X (coordinateDirection j) (slice b)) (X (coordinateDirection k) (slice b)) =
         patchedConeCoordinateGram Kb (ν : ℝ) z₀ b j k := by
@@ -960,12 +931,10 @@ private theorem actual_product_fields_from_chart_reads {K : Representative} {dis
       timePairing := hTimePair
       commute := hComm
       spaceTimeDerivative := hConstantTime }
-  run_tac do liftM <| recordBoundary "ACTUAL_SPACE_CHART_CALCULUS_BODY_READY"
   exact ⟨data⟩
 
 run_cmd recordCheckedBoundary "actual_product_fields_from_chart_reads" "ACTUAL_PRODUCT_FIELDS_FROM_READS_KERNEL_CHECKED"
 
-run_cmd recordBoundary "ACTUAL_SPACE_CHART_CALCULUS_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 /- A proof's asynchronous info tree can arrive after the tactic-coverage lint. -/
@@ -1000,13 +969,11 @@ private theorem actual_end_spatial_chart_calculus {K : Representative} {disk : I
   obtain ⟨endChart, _, _, hA, hAi, hPublishedSlice, hDom, hSymmRead, hAinvVal⟩ :=
     published_end_chart_in_the_same_named_coordinates G e U hU hRegion z₀ tm ht hp y
   let A := endChart.trans productChart
-  run_tac do liftM <| recordBoundary "ACTUAL_PUBLISHED_B1068_READS_CONSUMED"
   exact actual_product_fields_from_chart_reads G ν D _hProduct e z₀ tm hp y A
     (fun _ hr => hr.1) hA hAi hPublishedSlice hDom hSymmRead hAinvVal
 
 run_cmd recordCheckedBoundary "actual_end_spatial_chart_calculus" "ACTUAL_SPACE_CHART_CALCULUS_KERNEL_CHECKED"
 
-run_cmd recordBoundary "ACTUAL_PURE_SPACE_GEOMETRY_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 /- A proof's asynchronous info tree can arrive after the tactic-coverage lint. -/
@@ -1170,12 +1137,10 @@ private theorem actual_end_spatial_geometry {K : Representative} {disk : Immerse
       connection := hLC
       symmetric := hΓsym
       metricCompatibility := hMetric }
-  run_tac do liftM <| recordBoundary "ACTUAL_PURE_SPACE_GEOMETRY_BODY_READY"
   exact ⟨data⟩
 
 run_cmd recordCheckedBoundary "actual_end_spatial_geometry" "ACTUAL_PURE_SPACE_GEOMETRY_KERNEL_CHECKED"
 
-run_cmd recordBoundary "ACTUAL_SPATIAL_THEOREM_TYPE_BEGIN"
 
 /- The live progress tactics only write their checkpoint. -/
 set_option linter.unusedTactic false in
@@ -1314,7 +1279,6 @@ private theorem actual_product_spatial_contraction :
       Matrix.of (mvfderiv (𝓡 3) (patchedConeCoordinateGram Kb (ν : ℝ) z₀) y (bframe Kb z₀ y i)) =
         Γ i * patchedConeCoordinateGram Kb (ν : ℝ) z₀ y + patchedConeCoordinateGram Kb (ν : ℝ) z₀ y * (Γ i)ᵀ :=
     coordinates.metricCompatibility i
-  run_tac do liftM <| recordBoundary "ACTUAL_PRODUCT_CONNECTION_CHECKED"
   have hDiv : readL (∑ i : Fin 3, ∑ j : Fin 3, raisedEntries Kb (ν : ℝ) z₀ y i j •
       H ![lift y (bframe Kb z₀ y i),lift y (bframe Kb z₀ y j)]) = div α y := by
     have hYAt (j : Fin 3) : Y j Q = lift y (bframe Kb z₀ y j) := hNear.self_of_nhds j
@@ -1353,7 +1317,6 @@ private theorem actual_product_spatial_contraction :
       have hEqual := cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
         ((sl'.contMDiff y).mdifferentiableAt (by simp)) (ha.mdifferentiableAt (by simp)) (by simp) heq
       exact hS.trans (DFunLike.congr_fun hEqual (bframe Kb z₀ y i))
-    run_tac do liftM <| recordBoundary "ACTUAL_BOUNDARY_SECOND_DERIVATIVE_PROOF_READY"
     have hFirstAt (j : Fin 3) : readL (Dref.val σ Q (Y j Q)) = a j y := by
       rw [hL,hYAt,hSpatialCov]
       exact (hα y j).symm
@@ -1370,24 +1333,18 @@ private theorem actual_product_spatial_contraction :
       simp only [hFirstAt]
       rw [hL]
       exact congrArg (fun x => x - ∑ k : Fin 3, Γ i j k • a k y) (hDerivative i j)
-    run_tac do liftM <| recordBoundary "ACTUAL_SPATIAL_HESSIAN_PROOF_READY"
     have hReadRows := apply_linear_to_double_sum readL.toLinearMap
       (fun i j => raisedEntries Kb (ν : ℝ) z₀ y i j)
       (fun i j => H ![lift y (bframe Kb z₀ y i),lift y (bframe Kb z₀ y j)])
       (fun i j => cov (a j) y (bframe Kb z₀ y i) - ∑ k : Fin 3, Γ i j k • a k y)
       hHess
-    run_tac do liftM <| recordBoundary "ACTUAL_SPATIAL_LINEAR_READ_READY"
     have hCone := cone_divergence_from_actual_spatial_connection Kb hν.ne' z₀ cov hcov α y Γ hΓ hMetric
     change div α y = _ at hCone
-    run_tac do liftM <| recordBoundary "ACTUAL_SPATIAL_CONE_CONTRACTION_READY"
     exact hReadRows.trans hCone.symm
-  run_tac do liftM <| recordBoundary "ACTUAL_SPATIAL_DIVERGENCE_PROOF_READY"
-  run_tac do liftM <| recordBoundary "ACTUAL_SPATIAL_THEOREM_BODY_READY"
   exact hDiv
 
 run_cmd recordCheckedBoundary "actual_product_spatial_contraction" "ACTUAL_SPATIAL_THEOREM_KERNEL_CHECKED"
 
-run_cmd recordBoundary "ACTUAL_POINTWISE_TYPE_BEGIN"
 
 /- The live progress tactics only write their checkpoint. -/
 set_option linter.unusedTactic false in
@@ -1603,14 +1560,12 @@ private theorem actual_pointwise_product_scalar_split :
   have hFinal := substitute_weighted_read (read Q ((φ Q)⁻¹ • Δ (fun b : P => φ b • T b) Q 0))
     (read Q (Δ T Q 0)) spatial temporal (deriv coeff tm.val) (coeff tm.val) (sl y) (κ e)
     hweighted hUnweighted hCoeff
-  run_tac do liftM <| recordBoundary "ACTUAL_WEIGHTED_PROOF_READY"
   run_tac do
     let finalTerm := Lean.mkIdent `hFinal
     Lean.Elab.Tactic.evalTactic (← `(tactic| exact $finalTerm))
-    liftM <| recordBoundary "PUBLIC_PROOF_TERM_ASSIGNED"
+    pure ()
 run_cmd recordCheckedBoundary "actual_pointwise_product_scalar_split" "ACTUAL_POINTWISE_KERNEL_CHECKED"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 /- A proof's asynchronous info tree can arrive after the tactic-coverage lint. -/
 set_option linter.unreachableTactic false in
@@ -1728,6 +1683,5 @@ theorem same_original_reference_scalar_laplacian_splits_on_its_literal_product_c
     hν z₀ tm ht T hT hp sl hValue hSpatial y
 
 run_cmd recordCheckedBoundary "same_original_reference_scalar_laplacian_splits_on_its_literal_product_colors" "EXACT_ORIGINAL_PRODUCT_LAPLACIAN_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarLaplacianHasItsActualProductSplit

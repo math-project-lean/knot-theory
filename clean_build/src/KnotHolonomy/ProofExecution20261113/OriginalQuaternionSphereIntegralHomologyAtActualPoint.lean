@@ -19,19 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereIntegralHo
 
 open scoped unitInterval
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B811:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b66c1e33cba1_B811_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin (3 + 1))
@@ -54,7 +41,6 @@ private theorem euclidean_contraction : ContractibleSpace E3 := by
   · intro x
     simp
 
-run_cmd recordBoundary "ORIGINAL_PUNCTURED_CHART_AND_CONTRACTION"
 
 private theorem positive_integral_homology_zero
     (X : Type) [TopologicalSpace X] [ContractibleSpace X] (n : ℕ) (hn : n ≠ 0) :
@@ -73,7 +59,6 @@ private theorem positive_integral_homology_zero
   change 𝟙 (H.obj (TopCat.of X)) = 0
   rw [← H.map_id, hMap, H.map_comp, hPoint.eq_of_src (H.map fromPoint) 0, comp_zero]
 
-run_cmd recordBoundary "POSITIVE_DEGREE_ACTUAL_INTEGRAL_VANISHING"
 
 theorem the_original_quaternion_sphere_integral_h3_is_its_actual_point_relative_h3 :
 let E3 := EuclideanSpace ℝ (Fin 3);
@@ -108,7 +93,6 @@ let R := integralSingularCoefficients.{0};
     (ShortComplex.exact_iff_epi _ hLast).1 (Q.homology_exact₃ R 3 2)
   exact isIso_of_mono_of_epi (Q.homologyπ R 3)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereIntegralHomologyAtActualPoint
 

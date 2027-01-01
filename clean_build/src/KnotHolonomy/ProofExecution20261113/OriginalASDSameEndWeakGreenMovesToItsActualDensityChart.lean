@@ -24,21 +24,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameEndWeakGreenMovesTo
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1280:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1280_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_34aa17ef2755_B1280_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem weighted_band_embedding {X Y : Type*}
     [MeasurableSpace X] [MeasurableSpace Y] (i : X → Y) (hi : MeasurableEmbedding i)
@@ -100,7 +85,6 @@ private theorem same_localized_pairing {X Y A : Type*}
     _ = _ := integral_restrict_eq_of_zero_outside m _ (hi.measurable hW) _
       (fun x hx => by rw [hg x hx, inner_zero_right])
 
-run_cmd recordBoundary "EXACT_WEIGHTED_BAND_EMBEDDING_AND_PAIRING"
 
 private abbrev V4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -137,7 +121,6 @@ private theorem average_smooth_in_original_open_support
   obtain ⟨h,y,hy,rfl⟩ := Set.mem_iUnion.mp (hSupp hx)
   exact hW h (hvW hy)
 
-run_cmd recordBoundary "FINITE_NATIVE_DECK_AVERAGE_KEEPS_OPEN_SUPPORT"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -426,7 +409,6 @@ theorem the_actual_end_green_test_is_the_same_local_density_weighted_adjoint_equ
   refine ⟨Full,Local,hNorm,hFull,hLocal,?_⟩
   intro read u ustar
   refine ⟨hComplexGreen,hRealGreen,?_⟩
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_END_COLORS_AND_GREEN_FUNCTIONAL")
   intro hWeight hWeightPos s basePoint V4 Mat ad Cb U Fcover off pc ec ht
     Wband hW hWcompact hWU hAbove hEndCover w hw hwPos hwRead
     Gamma iGamma hMaps IsActual hFromDeck hToDeck hFree ρ μW ZR p pos μZ avg dir EndA mi
@@ -485,11 +467,9 @@ theorem the_actual_end_green_test_is_the_same_local_density_weighted_adjoint_equ
     exact propext ⟨And.left, fun hw => ⟨hw,hx⟩⟩
   have hPres : MeasurePreserving pos (μZ.restrict (pos ⁻¹' Wband)) μW :=
     weighted_band_embedding pos hPos volume Wband hW.measurableSet ρ hSameRestriction
-  run_tac liftM (recordBoundary "SAME_NESTED_CHART_MEASURE_ON_ORIGINAL_BAND")
   obtain ⟨gc,Bcov,_hConnection,_hMetric,hFields⟩ :=
     OriginalASDSameFullCoverHasItsActualReciprocalWeightCoefficients.the_same_full_cover_operator_has_the_original_reciprocal_weight_and_coefficients
       S hGeom hWeight hWeightPos s w hw hwPos hwRead
-  run_tac liftM (recordBoundary "SAME_B1276_COEFFICIENT_PROVIDER_APPLIED")
   let gram : V4 → Mat := fun x i j =>
     gc.tensor x ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm (dir i))
       ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm (dir j))
@@ -510,7 +490,6 @@ theorem the_actual_end_green_test_is_the_same_local_density_weighted_adjoint_equ
   intro Pcover
   refine ⟨hPrimal,?_⟩
   intro Qstar
-  run_tac liftM (recordBoundary "SAME_PRIMAL_OPERATOR_AND_COEFFICIENTS_SELECTED")
   have hDeckClosure (h : Gamma) : MapsTo (h.val.1 : V4 → V4) (closure Wband) (closure Wband) :=
     (hMaps h).2.closure_of_continuousOn h.val.1.continuous.continuousOn
   obtain ⟨hImage,lo,hi,hLo,hLe,_hHeight,hBand⟩ :=
@@ -539,7 +518,6 @@ theorem the_actual_end_green_test_is_the_same_local_density_weighted_adjoint_equ
     obtain ⟨z,hz,hgt,he⟩ := hRegionEnd a.val a.property
     rw [← he,hTime e z hz hgt]
     exact (actualCompletedHeight_openEnd disk e z).symm
-  run_tac liftM (recordBoundary "SAME_NATIVE_BAND_CORE_SUPPORT_AND_RECIPROCAL_COEFFICIENTS")
   intro f j
   let ux : ZR → ad := fun z => Read z (Local j (T0 f) (p z))
   let yx : ZR → ad := fun z => Read z (Local j (Bop f) (p z))
@@ -547,7 +525,6 @@ theorem the_actual_end_green_test_is_the_same_local_density_weighted_adjoint_equ
   have hYx : MemLp yx 2 μZ := (hPullLp _ (Lp.memLp (Local j (Bop f)))).1
   obtain ⟨uG,huG⟩ := same_l2_value_on_embedding pos hPos hPres ux (hUx.restrict _)
   obtain ⟨yG,hyG⟩ := same_l2_value_on_embedding pos hPos hPres yx (hYx.restrict _)
-  run_tac liftM (recordBoundary "SAME_LOCAL_COLOR_L2_REPRESENTATIVES_ON_WEIGHTED_BAND")
   refine ⟨uG,yG,huG,hyG,?_⟩
   intro v hv hvC hvW
   obtain ⟨hAvg,hAvgComp,hAvgSupp⟩ :=
@@ -560,7 +537,6 @@ theorem the_actual_end_green_test_is_the_same_local_density_weighted_adjoint_equ
     rw [hTimeZero q.val hq, zero_apply]
   have hCall := hRealGreen Kphys hKphys lo hi hLo hLe a hPointZero hCoreTime
   obtain ⟨_hTestSupp,hU,hUStar,hGreen⟩ := hCall
-  run_tac liftM (recordBoundary "SAME_NATIVE_CORE_REAL_TEST_GREEN")
   have hSmoothA : CovariantSobolev.SmoothTensor ad a.val.val := a.val.property.1
   have hActual (z : off) : avg v z.val = Cb.fiberIsometry z (a.val.val (pc z) 0) :=
     (hAvgVal z.val).symm.trans (hAvgRead z).symm
@@ -569,7 +545,6 @@ theorem the_actual_end_green_test_is_the_same_local_density_weighted_adjoint_equ
   have hReciprocalRead (z : ZR) : Read z (ustar a (p z)) = Qstar (avg v) (pos z) :=
     (hRead z _).trans ((hRecipRead a.val.val (avg v) hSmoothA hAvg.contDiffOn hActual z.val).trans
       (hRecip (avg v) hAvg.contDiffOn (pos z) (hPosMem z)))
-  run_tac liftM (recordBoundary "SAME_ACTUAL_PRIMAL_AND_RECIPROCAL_FIBER_VALUES")
   have hQOutside (z : ZR) (hz : pos z ∉ Wband) : Qstar (avg v) (pos z) = 0 := by
     have vanishes {q : V4 → ad} (hq : tsupport q ⊆ tsupport (avg v)) : q (pos z) = 0 :=
       image_eq_zero_of_notMem_tsupport (fun h => hz (hAvgSupp (hq h)))
@@ -581,7 +556,6 @@ theorem the_actual_end_green_test_is_the_same_local_density_weighted_adjoint_equ
   have hYIntegral := (hPair (Local j (Bop f)) (u a) (Lp.memLp (Local j (Bop f))) hU).2
   change (∫ z : ZR, inner ℝ (yx z) (Read z (u a (p z))) ∂μZ) =
     ∫ q : region e, inner ℝ (Local j (Bop f) q) (u a q) ∂((physVol e).restrict D) at hYIntegral
-  run_tac liftM (recordBoundary "SAME_TWO_REAL_PAIRINGS_TYPED_ON_THE_ORIGINAL_CHART")
   have hEq := (hGreen D hD hDK f j).2.2
   refine ⟨hAvgComp,hAvgSupp,?_⟩
   calc
@@ -601,6 +575,5 @@ theorem the_actual_end_green_test_is_the_same_local_density_weighted_adjoint_equ
     _ = _ := (same_localized_pairing pos hPos Wband hW.measurableSet hPres yx yG hyG (avg v)
       (fun z hz => image_eq_zero_of_notMem_tsupport (fun hs => hz (hAvgSupp hs)))).symm
 
-run_cmd recordBoundary "ACTUAL_DENSITY_GREEN_READY"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameEndWeakGreenMovesToItsActualDensityChart

@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import KnotHolonomy.ProofExecution20261113.OriginalSphereAngularQuotientCommutesWithItsTwoNativeCharts
 import KnotHolonomy.ProofExecution20261113.OriginalRadiusPreservingAngularMapHasPositiveCoverJacobian
-import KnotHolonomy.ProofExecution20261113.OriginalRadiusPreservingKillingGaugeDescendsItsActualClutch
 
 noncomputable section
 open Set Filter Function Complex KnotHolonomy.ProofExecution20261113
@@ -14,12 +13,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalKillingTransitionsAreSmoothOnTheirActualRegularOverlaps
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B847:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B837_B838_B836_AND_MATHLIB"
 
 open scoped ComplexConjugate
 
@@ -85,7 +78,6 @@ private theorem matrix_axis_off_diagonal (ell : ℕ) {a : ℂ} (hUnit : (phase e
     exact (mul_eq_zero.mp hZero).resolve_left (sub_ne_zero.mpr hij)
   exact ⟨hCoeff 0 1 hDifferent,hCoeff 1 0 hDifferent.symm⟩
 
-run_cmd recordBoundary "SAME_PHASE_AND_AXIS_NORM"
 
 private def gauged {D : Type} (ell : ℕ) (N : D → ℂ) (U : D → ComplexMatrix)
     (p : D) : ComplexMatrix :=
@@ -277,7 +269,6 @@ private theorem smooth_gauged_at (ell : ℕ) (U : E4 → ComplexMatrix) {x : E4}
   filter_upwards [hv] with y hy
   simp only [gauged,kill,ite_eq_right hy,phase_entry,a]
 
-run_cmd recordBoundary "LOCAL_TWO_SIDED_INVERSE_AND_SMOOTH_GAUGE"
 
 theorem the_original_Killing_transitions_are_smooth_on_their_actual_regular_overlaps :
 let E4 := S4StereographicMetric.E4;
@@ -475,6 +466,5 @@ let unit := fun z : ℂ => z / (‖z‖ : ℂ);
     obtain ⟨x,rfl⟩ := hQsurj y
     exact Subtype.ext ((h.1 x).trans (hRead x).symm)
 
-run_cmd recordBoundary "UNIQUE_ACTUAL_DESCENT_WITH_REGULAR_SMOOTHNESS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalKillingTransitionsAreSmoothOnTheirActualRegularOverlaps

@@ -1,13 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedPlusHermitianPairingSmooth
 import KnotHolonomy.ProofExecution20261113.S4TwistedPlusEnergyFlux
-import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
 import KnotHolonomy.ProofExecution20261113.S4TwistedProjectedHessianTrace
 import KnotHolonomy.ProofExecution20261113.S4OrientedRoundBasis
 import KnotHolonomy.ProofExecution20261113.S4PositiveDiracSquareRoundASD
 import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
 import KnotHolonomy.ProofExecution20261113.S4ClosedRoundDivergenceIntegral
-import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivativeRegularity
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 
 noncomputable section
 
@@ -50,23 +47,6 @@ universe u
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev roundMeasure := S4RoundVolume.roundVolume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B219:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d0db36a52bff_B219_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B219" then
-    IO.FS.withFile "B219_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem reInner_self {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℂ F] (s : F) :
     (inner ℂ s s).re = ‖s‖ ^ 2 :=
@@ -118,7 +98,6 @@ private theorem integrate_energy (q g n div : S4 → ℝ)
       integral_add (hDivIntegrable.neg.add hGI) hN3
     _ = _ := congrArg₂ (· + ·) hDivPlus (integral_const_mul 3 n)
 
-run_cmd recordBoundary "SCALAR_ENERGY_INTEGRATION_END"
 
 theorem twistedPlus_integrated_energy_of_roundASD :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -248,7 +227,5 @@ theorem twistedPlus_integrated_energy_of_roundASD :
 
   exact integrate_energy q g n div hPoint hDivContinuous hDivIntegrable hDivZero hG hN
 
-run_cmd recordBoundary "ACTUAL_POSITIVE_ENERGY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4PositiveDiracIntegratedEnergy

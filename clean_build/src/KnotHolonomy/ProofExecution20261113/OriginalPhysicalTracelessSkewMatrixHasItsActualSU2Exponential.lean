@@ -52,7 +52,7 @@ def ExpectedActualAlmostEverywhereSU2Lift : Prop :=
       ((fun x : E4 => (U x : Matrix2)) =ᵐ[μ] G) ∧
       (∀ᵐ x ∂μ, HasSum (expTerms (-(A x))) (((U x)⁻¹ : SU2) : Matrix2))
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 4096
 

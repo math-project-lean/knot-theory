@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheInverseEndGaugeCancelsAllThreeActualBoundaryDerivatives
-import KnotHolonomy.ProofExecution20261113.OriginalTheSelectedEndRestrictionHasExactlyThoseThreeSpatialRows
 
 noncomputable section
 set_option autoImplicit false

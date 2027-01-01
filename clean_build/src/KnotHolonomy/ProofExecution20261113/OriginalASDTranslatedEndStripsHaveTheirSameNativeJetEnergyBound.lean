@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDChosenBoundariesGiveTheClosedNativeWeightedScalarInverse
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeAxisAndOrdinaryPatchReturnsGlueEveryEndStrip
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocallyFiniteNativeJetPatchesSumInTheSameClosedDomain
 
 noncomputable section
@@ -17,18 +16,6 @@ universe u
 
 open scoped InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1462:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c7884dfa9bb3_B1462_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem same_end {P : Type*} {region : Bool → Set P}
     (hDisjoint : Disjoint (region false) (region true))
@@ -122,7 +109,6 @@ private theorem restrict_strip_slots {P F A : Type*} [MeasurableSpace P]
     summable_of_sum_le (fun s => sq_nonneg _) hFinite
   exact ⟨slots,hRead,hFinite,hSummable,hSummable.tsum_le_of_sum_le hFinite⟩
 
-run_cmd recordBoundary "L2_RESTRICTION_AND_EXACT_MULTIPLICITY_BOUND"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -214,7 +200,6 @@ theorem the_actual_two_end_strips_have_overlap_two_and_square_summable_native_je
   intro p k j Z f
   exact restrict_strip_slots μ strip hMeas hOverlap f
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_two_end_strips_have_overlap_two_and_square_summable_native_jet_reads
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTranslatedEndStripsHaveTheirSameNativeJetEnergyBound

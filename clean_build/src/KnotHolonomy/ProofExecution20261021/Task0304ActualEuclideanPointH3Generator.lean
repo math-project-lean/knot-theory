@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualEuclideanBallRelativeH3
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSingularRelativePair
 
 /-! Actual point-relative H3 generators and their literal translation field.
 This is a source-only dependency. Positive coordinate-change invariance and

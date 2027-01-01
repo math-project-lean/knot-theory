@@ -13,17 +13,6 @@ set_option maxHeartbeats 2000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalGaugeCurvatureAndASDGraph
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"AGY10:{stage}:NOT_PASS {stamp}"
-  IO.FS.withFile "AGY10_BOUNDARIES.log" .append fun out => do
-    out.putStrLn message
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Mat := Matrix (Fin 2) (Fin 2) ℂ
 
@@ -95,7 +84,6 @@ private theorem dir_sub (i : Fin 4) {f g : E4 → Mat} {x : E4}
 
 -- Proposed source for corrected contract only. NOT verified against current registered contract.
 
-run_cmd recordBoundary "AGY10_DECL_0_BEGIN"
 theorem native_reference_curvature_and_selfdual_rows_transform_by_the_same_gauge :
 let M := Matrix (Fin 2) (Fin 2) ℂ;
 let Field := E4 → M;
@@ -181,7 +169,6 @@ let D := fun (i : Fin 4) (f : Field) (x : E4) => fderiv ℝ f x (basis i);
     rw [hrows coeff r x hx, hz r, mul_zero, zero_mul]
 
 
-run_cmd recordBoundary "AGY10_DECL_1_BEGIN"
 theorem same_bare_curvature_rows_and_quadratic_terms_pass_to_strong_gauge_limits :
 let M := Matrix (Fin 2) (Fin 2) ℂ;
 let Field := E4 → M;
@@ -260,7 +247,6 @@ letI : BorelSpace M := ⟨rfl⟩;
     exact sub_eq_zero.mp hx
 
 
-run_cmd recordBoundary "AGY10_DECL_2_BEGIN"
 theorem same_bare_asd_graph_zero_fibre_and_direct_orbit_are_gauge_invariant :
 ∀ (G : Type u) (CoreX CoreY X Y : Type v),
   ∀ [Group G] [TopologicalSpace X] [TopologicalSpace Y]
@@ -320,5 +306,4 @@ theorem same_bare_asd_graph_zero_fibre_and_direct_orbit_are_gauge_invariant :
     fun _ _ => heq.eqvGen_iff⟩
 
 
-run_cmd recordBoundary "AGY10_PROPOSED_SOURCE_EOF"
 end KnotHolonomy.ProofExecution20261113.OriginalGaugeCurvatureAndASDGraph

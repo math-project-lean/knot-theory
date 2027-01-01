@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheSameMeasuredReferencePreservesItsActualFirstColumn
-import KnotHolonomy.ProofExecution20261113.OriginalTheMeasuredChangeKeepsTheWholeOuterFrameAndItsActualFirstProjection
 
 noncomputable section
 open Set Function Bundle Manifold

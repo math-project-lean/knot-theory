@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedIncomingCartanUsesEverySamePhysicalNormalJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalEndModesReconstructTheirPhysicalDecayingTail
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceGreenFluxIsItsPhysicalIncomingCartanTimeAverage
-import KnotHolonomy.ProofExecution20261113.OriginalASDMovingCutoffHasItsExactIncomingCartanSlope
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarColorTimeDerivativesAreStrongInActualBoundaryL2
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone Topology KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -16,18 +14,6 @@ set_option maxHeartbeats 18000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalIncomingCartanSlopeIsItsActualColorFlux
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1375:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_57e4f219d802_B1375_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private theorem physical_cartan_mode_in_the_real_color
@@ -134,7 +120,6 @@ private theorem actual_color_moment_has_time_derivative
   simp only [G,slope_def_module]
   rw [integral_smul,integral_sub (hInt s hs.1) (hInt t ht)]
 
-run_cmd recordBoundary "BOTH_PHYSICAL_COLOR_COMPONENTS_AND_DOMINATED_MOMENT_DERIVATIVE"
 
 set_option linter.style.haveILetI false in
 theorem the_same_affine_incoming_cartan_slope_is_the_exact_physical_color_flux :
@@ -243,7 +228,6 @@ theorem the_same_affine_incoming_cartan_slope_is_the_exact_physical_color_flux :
   refine ⟨?_,haImag,hkImag,?_⟩
   · intro t ht
     exact ⟨(hD t ht).1,(hD t ht).2.1,(hD t ht).2.2,hmEq ht,hdmEq t ht⟩
-  run_tac liftM (recordBoundary "ACTUAL_AFFINE_VALUE_AND_SAME_IMAGINARY_PART_ZERO")
   obtain ⟨_hρDerivative,hρFacts,_hTheorem⟩ :=
     OriginalASDMovingCutoffHasItsExactIncomingCartanSlope.the_original_moving_cutoff_flux_has_total_mass_one_and_recovers_the_cartan_slope
   have hFlux (n : ℕ) : Integrable (fun t : ℝ => ρ n t * dm t) dt ∧
@@ -268,7 +252,5 @@ theorem the_same_affine_incoming_cartan_slope_is_the_exact_physical_color_flux :
   have hkReal : k.re = 0 := (mul_eq_zero.mp ((hFlux n).2.symm.trans hZero)).resolve_left hf
   exact Complex.ext hkReal hkImag
 
-run_cmd recordBoundary "SAME_UNIT_MASS_PHYSICAL_FLUX_KILLS_THE_COMPLEX_SLOPE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalIncomingCartanSlopeIsItsActualColorFlux

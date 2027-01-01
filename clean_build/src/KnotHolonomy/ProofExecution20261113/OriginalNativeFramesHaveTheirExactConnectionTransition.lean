@@ -14,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNativeFramesHaveTheirExact
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B804:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_54f8ccc1209d_B804_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B804" then
-    IO.FS.withFile "B804_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open ASDSectors Filter
 open scoped _root_.Topology
@@ -190,7 +172,6 @@ private theorem gauge_formula (g h dg dh B C : Mat) (hinv : g * h = 1)
     C = g * (h * C) := by rw [← mul_assoc, hinv, one_mul]
     _ = g * B * h - dg * h := by rw [hconn, mul_add, ← mul_assoc, hder, sub_eq_add_neg]
 
-run_cmd recordBoundary "ORIGINAL_CHART_AND_INVERSE_DIFF"
 
 private theorem pair_sum {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (b : Fin 2 → V) (z x : V) (c : Fin 2 → ℂ) (hz : (∑ i, c i • b i) = z) :
@@ -361,7 +342,6 @@ private theorem two_frames_connection (E : NativeSU2Bundle.{u} S4)
     _ = _ := connection_frame_expansion E A hC U hU s t hs ht
       (fun q hq => (hus q hq).1) (fun q hq => (hus q hq).2.2) p hp v i j
 
-run_cmd recordBoundary "ACTUAL_UNITARY_FRAME_CHANGE"
 
 private theorem smooth_product_at {z : TangentBundle (𝓡 4) S4}
     {f g : TangentBundle (𝓡 4) S4 → ℂ}
@@ -415,7 +395,6 @@ private theorem connection_coefficients_smooth (E : NativeSU2Bundle.{u} S4)
   have hval := pair_sum (fun k => b k t.proj) (A (s j) t.proj t.snd) (s i t.proj) (fun k => c t k) hsum
   simpa only [Γ, Matrix.of_apply, Fin.sum_univ_two, Pi.add_apply] using hval.symm
 
-run_cmd recordBoundary "ACTUAL_TANGENT_CONNECTION_COEFFICIENTS"
 
 private theorem ordinary_chart_connection (E : NativeSU2Bundle.{u} S4)
     (A : CovariantDerivative (𝓡 4) FiberModel E.Fiber) (hC : ComplexLeibniz E A)
@@ -467,7 +446,6 @@ private theorem ordinary_chart_connection (E : NativeSU2Bundle.{u} S4)
   simpa [coord, e, h, chartRead, S4NativeSpinBundles.matrixActionComplex,
     Matrix.mul_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two, add_comm, mul_comm] using hcoord
 
-run_cmd recordBoundary "ACTUAL_ORDINARY_CHART_TRANSITION"
 
 
 theorem the_original_native_frames_have_their_exact_connection_transition :
@@ -534,6 +512,5 @@ let SmoothMat := fun (U : Set S) (M : S → K) =>
     exact ordinary_chart_connection E A hC U (hO.inter e.open_baseSet) s a
       inter_subset_right (fun i => (hs i).mono inter_subset_left) (fun p hp => hus p hp.1)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeFramesHaveTheirExactConnectionTransition

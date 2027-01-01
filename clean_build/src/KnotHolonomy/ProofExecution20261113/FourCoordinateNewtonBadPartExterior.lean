@@ -22,23 +22,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonBadPartExterior
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B339:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d62a4cbd0405_B339_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B339" then
-    IO.FS.withFile "B339_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev volume4 : Measure E4 := volume
 private abbrev L2 := Lp ℝ 2 volume4
@@ -100,7 +83,6 @@ private theorem countable_sum_restricted_exterior_bound {J : Type} [Countable J]
   rw [← lintegral_enorm_eq_ofReal_integral_abs hbInt]
   exact hBound
 
-run_cmd recordBoundary "ACTUAL_L2_FINITE_SUBSET_AE_SUBSEQUENCE_AND_FATOU_END"
 
 private abbrev CubeIndex := ℤ × (Fin 4 → ℤ)
 
@@ -155,7 +137,6 @@ private theorem enlarged_union_measure {J : Type} [Countable J] (q : J → CubeI
       rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 625)]
       norm_num
 
-run_cmd recordBoundary "ACTUAL_CUBE_ENLARGEMENT_MEASURE_625_END"
 
 theorem original_newton_dyadic_bad_part_exterior_bound :
   let μ : Measure E4 := volume;
@@ -263,8 +244,6 @@ theorem original_newton_dyadic_bad_part_exterior_bound :
   exact countable_sum_restricted_exterior_bound S (fun q => T (B q)) b hSumT mass hEach
     ((2 * C) * ∫ y : E4, |f y| ∂μ) hNonneg hTotal
 
-run_cmd recordBoundary "ACTUAL_NEWTON_BAD_PART_EXTERIOR_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonBadPartExterior
 

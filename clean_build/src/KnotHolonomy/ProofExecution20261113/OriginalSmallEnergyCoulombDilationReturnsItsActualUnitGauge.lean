@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSmallEnergyCoulombDilationBranchIsActuallyClosed
 import KnotHolonomy.ProofExecution20261113.OriginalSmallEnergyCoulombDilationBranchIsActuallyOpen
 import KnotHolonomy.ProofExecution20261113.OriginalWholeDilationHasItsActualUniformNeumannInverse
-import KnotHolonomy.ProofExecution20261113.OriginalOrthogonalPullbackKeepsItsActualWeakJets
 
 noncomputable section
 open Set Filter MeasureTheory Matrix
@@ -80,7 +79,7 @@ def ExpectedActualSmallEnergyCoulombDilationReturnsItsUnitGauge : Prop :=
                 metricTwoSquare (g x)⁻¹ F = metricTwoSquare (g x)⁻¹ (fun i j => originalCurvature A i j x)
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 open OriginalUnitBallGaugeResidualHasItsActualSignedRows

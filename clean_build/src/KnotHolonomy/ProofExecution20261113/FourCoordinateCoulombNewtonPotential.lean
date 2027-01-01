@@ -6,7 +6,7 @@ import KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonGradientMatrixLp
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombNewtonPotential
@@ -16,23 +16,6 @@ open KnotHolonomy.ProofExecution20261113
 open MeasureTheory Set
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators Matrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B362:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_116097559c58_B362_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B362" then
-    IO.FS.withFile "B362_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev EVolume : Measure E4 := volume
 private abbrev Field := Fin 4 → E4 → ℝ
@@ -98,7 +81,6 @@ private theorem lp_double_sum_readout {r : ℝ≥0∞}
   rw [hxRow k]
   exact Finset.sum_congr rfl fun a _ => hTerm k a
 
-run_cmd recordBoundary "ACTUAL_DIFFERENTIATED_COEFFICIENTS_AND_LP_READOUT_END"
 
 theorem original_flat_coulomb_newton_right_inverse_and_gradient :
   let μ : Measure E4 := volume;
@@ -201,8 +183,6 @@ theorem original_flat_coulomb_newton_right_inverse_and_gradient :
       (fun k a => D (D (U g a) k) j) hScalar).trans
       (Filter.Eventually.of_forall fun x => (hReadGradient g hSmooth j i x).symm)
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_COULOMB_RIGHT_INVERSE_AND_WHOLE_GRADIENT_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombNewtonPotential
 

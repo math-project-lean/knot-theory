@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualSingularCup11
 import KnotHolonomy.ProofExecution20261021.Task0304ActualSingularRelativePair
-import KnotHolonomy.Unknotting.SphereChart
 import Mathlib.LinearAlgebra.Finsupp.Defs
 import Mathlib.LinearAlgebra.Prod
 import Mathlib.Data.Finsupp.Basic

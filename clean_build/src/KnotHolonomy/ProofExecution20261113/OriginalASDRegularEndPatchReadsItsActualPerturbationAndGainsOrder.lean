@@ -2,7 +2,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDRegularCovariantJetsAreThe
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedConnectionDifferenceHasAllItsActualWeakProductJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularFrameRecoversEveryOrderedCoordinateJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSmoothCompactFunctionHasItsAllOrderNativeCore
-import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredOrderedJetsMultiplyByTheActualSmoothScalar
 import KnotHolonomy.ProofExecution20261113.OriginalASDSmoothAdjointAdditionHasTheActualInducedConnection
 import KnotHolonomy.ProofExecution20261113.OriginalASDHigherExtendedScalarActionHasTheSameLiteralLowOperator
 import KnotHolonomy.ProofExecution20261113.OriginalASDTimeShiftJoinsTheSameNativeLowPairAndPuncturedConeTests
@@ -11,7 +10,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDSameHigherCartanDifference
 import KnotHolonomy.ProofExecution20261113.OriginalASDTransportedEndReferenceWeakPairHasItsActualOrdinaryHighChart
 import KnotHolonomy.ProofExecution20261113.OriginalASDTransportedNativeForcingHasItsSameOrdinaryAnchorWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDTransportedConnectionHasItsFourPhysicalOrdinaryAnchorJetArrays
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientTensorTimeTransport
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -263,13 +261,6 @@ private def the_actual_ordinary_transported_hessian_difference_is_the_same_close
                               ‖out word‖ ≤ D * (MA+MA^2) * mass O (m+1) u
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let now ← IO.monoMsNow
-  IO.FS.withFile "B1529_ACTUAL_ORDINARY_BOUNDARIES.log" .append fun out => do
-    out.putStrLn s!"B1529:{stage}:NOT_PASS {now}"
-    out.flush
-
-run_cmd recordBoundary "SOURCE_BEGIN"
 
 set_option linter.style.haveILetI false in
 private theorem actualFixedFrameComm
@@ -356,7 +347,6 @@ private theorem firstSlotOfSameWeakValue
   have hz0 : R (z []) = a [] := (hid (z [])).trans h0
   exact (hid (z [i])).symm.trans (hunique 1 1 z a hz hA hz0 [i] (by simp) (by simp))
 
-run_cmd recordBoundary "FIXED_FRAME_AND_SAME_FIRST_WEAK_SLOT"
 
 
 section ClosedOrdinaryRead
@@ -499,7 +489,6 @@ private theorem closedReadOnSameDenseCore
 
 end ClosedOrdinaryRead
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_COEFFICIENTS_AND_CLOSED_DENSE_EXTENSION"
 
 section FixedFrameProducts
 
@@ -580,7 +569,6 @@ private theorem fixedFrameOrderedHessianDifference
 
 end FixedFrameProducts
 
-run_cmd recordBoundary "SAME_ORDERED_WEAK_HESSIAN_DIFFERENCE_FORMULA"
 
 section SameAffineChart
 
@@ -721,7 +709,6 @@ private theorem globalSmoothFieldInSameLocalDirection
 
 end SameAffineChart
 
-run_cmd recordBoundary "ACTUAL_AFFINE_CHART_TANGENT_GERMS"
 
 section ActualTransportedScalarSlot
 
@@ -808,7 +795,6 @@ private theorem actualFixedScalarFrameSmoothAt
 
 end ActualTransportedScalarSlot
 
-run_cmd recordBoundary "ACTUAL_END_UNITARY_BRACKET_AND_FIXED_SCALAR_FRAME"
 
 section FirstReferenceRead
 
@@ -965,7 +951,6 @@ private theorem transportedFirstReferenceInSameFrame
 
 end FirstReferenceRead
 
-run_cmd recordBoundary "SAME_ACTUAL_REFERENCE_FIRST_SLOT_UNDER_TIME_TRANSLATION"
 
 section SameTranslatedOrdinaryFrame
 
@@ -1069,7 +1054,6 @@ private theorem ordinaryWeightedDifferenceSlot
 
 end SameTranslatedOrdinaryFrame
 
-run_cmd recordBoundary "TRANSLATED_WEIGHTED_DIFFERENCE_ARITHMETIC"
 
 
 section SmoothCoreHessian
@@ -1350,7 +1334,6 @@ private theorem actualTranslatedSmoothScalarDifference
 
 end SmoothCoreHessian
 
-run_cmd recordBoundary "ACTUAL_TRANSLATED_SMOOTH_SCALAR_HESSIAN_AND_METRIC_TRACE"
 
 
 private theorem ordinarySmoothDirectional {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -1769,7 +1752,6 @@ theorem the_actual_ordinary_transported_hessian_difference_is_the_same_closed_op
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_right _ _)
     (by positivity)) (by positivity)
 
-run_cmd recordBoundary "SAME_CLOSED_NATIVE_HESSIAN_DIFFERENCE_AND_HIGH_WEAK_ARRAY"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularEndPatchReadsItsActualPerturbationAndGainsOrder
 

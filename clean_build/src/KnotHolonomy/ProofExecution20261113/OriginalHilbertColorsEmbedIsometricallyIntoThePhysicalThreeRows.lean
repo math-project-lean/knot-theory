@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalNormalizedThreeRowCubicHasTheExactMixedTransgression
-import KnotHolonomy.Dots.Development.SingularAnalysis.SU2HilbertTrace
-import KnotHolonomy.ProofExecution20261113.OriginalFullPerturbedBodyHasItsActualEnergyControl
 
 noncomputable section
 set_option autoImplicit false

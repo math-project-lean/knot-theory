@@ -14,24 +14,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalAngularCoverHasItsActualDisjointFullMeasureSheets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B839:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_48da8f82b9aa_B839_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B839" then
-    IO.FS.withFile "B839_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev Plane := ℝ × ℝ
@@ -158,7 +140,6 @@ private theorem angular_of_sector {n : ℕ} (hn : 0 < n) {z : ℂ} (hz : z ≠ 0
     norm_ne_zero_iff.mp (hNorm.trans_ne hr.ne')⟩, ?_⟩
   rw [firstRoot,hNorm,hArg,mul_div_cancel_left₀ _ hreal.ne',radial_arg_self]
 
-run_cmd recordBoundary "RADIUS_PRESERVING_CANONICAL_SECTOR_ROOT"
 private abbrev OrbitLaw (n : ℕ) (ζ : ℂ) :=
   ∀ z w : ℂ, angular n z = angular n w ↔
     ∃ r : ℕ, r < n ∧ w = ζ ^ r * z
@@ -265,7 +246,6 @@ private theorem sheets_union {n : ℕ} {ζ : ℂ} (hn : 0 < n) (hζ : ζ ≠ 0)
     obtain ⟨r,hr,hVal⟩ := (hOrbit (firstRoot n (angular n (normalCoordinates x))) (normalCoordinates x)).mp hRoot
     exact ⟨⟨r,hr⟩, (sheet_characterization hn hζ hOrbit x ⟨r,hr⟩).mpr ⟨hx,hVal⟩⟩
 
-run_cmd recordBoundary "ACTUAL_FIBRES_GIVE_OPEN_DISJOINT_SHEETS"
 private def cutFunctional (a : ℂ) : E4 →ₗ[ℝ] ℝ :=
   (Complex.imCLM.comp (a⁻¹ • normalCoordinates)).toLinearMap
 
@@ -337,7 +317,6 @@ private theorem source_cuts_null {n : ℕ} {ζ : ℂ} (hn : 0 < n) (hζ : ζ ≠
     refine ⟨j',cut_membership.mpr ?_⟩
     rw [hCoord,← mul_assoc,inv_mul_cancel₀ (hRay j'),one_mul,Complex.ofReal_im]
 
-run_cmd recordBoundary "ACTUAL_CUTS_ZERO_HAAR_VOLUME"
 theorem the_original_angular_cover_has_its_disjoint_full_measure_sheets :
 let E4 := S4StereographicMetric.E4;
 let z4 := fun x : E4 => (x 2 : ℂ) + (x 3 : ℂ) * Complex.I;
@@ -392,6 +371,5 @@ let W := {x : E4 | z4 x ∈ Complex.slitPlane};
     fun j => ⟨sheet_open hn hζ j, sheet_image hn hζ hOrbit j, sheet_injective hn hζ hOrbit j⟩,
     sheets_disjoint hn hPrimitive hζ hOrbit, sheets_union hn hζ hOrbit, source_cuts_null hn hζ hOrbit hN⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAngularCoverHasItsActualDisjointFullMeasureSheets

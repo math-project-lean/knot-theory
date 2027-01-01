@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.NativeCollarFromBaseline
-import KnotHolonomy.Dots.Development.GaugeGeometry.TangentFormRegularity
 
 /-!
 Joint parameter/spatial-tangent smoothness of the actual normalized birth

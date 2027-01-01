@@ -12,12 +12,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFixedAxisTubeHasItsSmoothRetraction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B850:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B727_AND_B837_PARENTS"
 
 private abbrev Ambient := RoundS4CyclicGeometry.E5
 private abbrev Sphere := RoundS4CyclicGeometry.S4
@@ -83,7 +77,6 @@ private theorem norm_of_inverse_scale {x b : Ambient} {a : ℝ}
     ‖b‖ = a * (a⁻¹ * ‖b‖) := by rw [← mul_assoc,mul_inv_cancel₀ ha.ne',one_mul]
     _ = a := by rw [hs,mul_one]
 
-run_cmd recordBoundary "ORIGINAL_TANGENTIAL_PROJECTION_AND_SMOOTH_NORMALIZATION"
 
 theorem the_original_fixed_axis_tube_has_its_smooth_retraction :
 let E5 := RoundS4CyclicGeometry.E5;
@@ -213,6 +206,5 @@ let T : Set S4 := {p | basePart p ≠ 0};
     · intro p
       exact (hInv p).2
 
-run_cmd recordBoundary "ACTUAL_TUBE_RETRACTION_AND_LITERAL_NORMAL_READ"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFixedAxisTubeHasItsSmoothRetraction

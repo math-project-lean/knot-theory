@@ -1,5 +1,4 @@
 import Pro002Resume.OriginalEndSmoothChartFields
-import Pro002Resume.OriginalEndSmoothMap
 
 noncomputable section
 open Set Function Bundle Manifold

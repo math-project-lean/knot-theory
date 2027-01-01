@@ -19,23 +19,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B379:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8d6e81a60fb2_B379_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B379" then
-    IO.FS.withFile "B379_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev ValueSpace (r : ENNReal) :=
   Fin 4 → Lp ℝ r (volume : Measure E4)
@@ -70,7 +53,6 @@ private theorem lift_to_original_graph
       add_le_add (potential.le_opNorm g) (gradient.le_opNorm g)
     _ = (‖potential‖ + ‖gradient‖) * ‖g‖ := (add_mul _ _ _).symm
 
-run_cmd recordBoundary "ORIGINAL_GRAPH_CONTINUOUS_LINEAR_PAIR_AND_SUM_NORM_END"
 
 theorem original_common_coulomb_into_weak_sobolev_graph :
     let μ : Measure E4 := volume;
@@ -176,9 +158,7 @@ theorem original_common_coulomb_into_weak_sobolev_graph :
     hCoreQ, hCoreG₂, hCoreG₃, hCoreG₆, hWeak₂, hWeak₃, hCommonG₂₃, hCommonG₂₆, hCommonQ,
     T₂, T₃, hValue₂, hValue₃, hBound₂, hBound₃⟩
 
-run_cmd recordBoundary "EXACT_SHARED_COULOMB_WITNESSES_AND_BOTH_GRAPH_MAPS_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombIntoWeakSobolevGraph
 

@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSamePhysicalGreenValueHasItsArclengthRepresentative
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndAxisChartHasOneBoundedCountableBranchCover
 import KnotHolonomy.ProofExecution20261113.OriginalASDOneArclengthProfilePastesItsActualFourPhysicalWeakJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
-import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSameParallelPhysicalDifferential
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -28,18 +26,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1315:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d9a60d60c600_B1315_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -330,7 +316,6 @@ private def literalOriginalJudgment : Prop :=
                                         (∫ x : V4, inner ℝ (du i x) (v x) ∂flat) =
                                           -(∫ x : V4, inner ℝ (uG x) (delta i v x) ∂flat)))
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem spatial_projection_norm (x : Model 4) :
     ‖(WithLp.toLp 2 (fun j : Fin 3 => x.ofLp j.succ) : Model 3)‖ ≤ ‖x‖ := by
@@ -407,7 +392,6 @@ private theorem moving_frame_derivative_bound {F G : Type*}
         (mul_le_mul hBv hM (norm_nonneg _) (mul_nonneg hc (norm_nonneg _)))
     _ = (b * a + c) * ‖v‖ := by ring
 
-run_cmd recordBoundary "TRUE_BRANCH_NULL_SETS_AND_UNIFORM_FRAME_CHAIN_BOUND"
 
 
 
@@ -457,7 +441,6 @@ theorem the_same_original_physical_green_value_and_forcing_have_actual_full_axis
   refine ⟨Full,Local,hNorm,hFull,hLocal,?_⟩
   intro read u ustar
   refine ⟨hComplexGreen,hRealGreen,?_⟩
-  run_tac liftM (recordBoundary "SAME_ARCLENGTH_GREEN_AND_PHYSICAL_OUTPUTS")
   intro hWeight hWeightPos s basePoint V4 Mat ad Cb U Fcover off pc ec ht x₀
   intro t₀ a b₀ ha hat htb base c k₀ R S₀ hk₀ hRpos hR hRS hCenter ell q₀ hq β hβ hCollar
   obtain ⟨hx₀,hAxis,_,_⟩ :=
@@ -492,7 +475,6 @@ theorem the_same_original_physical_green_value_and_forcing_have_actual_full_axis
     · change pc z ∈ (originalComplementAdaptedChart G Cb.chart basePoint).target
       rw [original_complement_adapted_chart_target]
       exact Cb.chart.chart.map_source z.property.1
-  run_tac liftM (recordBoundary "ONE_B1307_BALL_ACTUAL_HEIGHT_AND_COMPLEMENT_TARGET")
   refine ⟨δ₀,?_⟩
   intro Wout
   refine ⟨hδ,hWcompact,hWU,hAbove,hEndCover,hDeck,?_⟩
@@ -512,7 +494,6 @@ theorem the_same_original_physical_green_value_and_forcing_have_actual_full_axis
   refine ⟨hInv,hWeighted,?_⟩
   intro flat Test delta Qflat
   refine ⟨huFlat,hyFlat,hFormula,hGreen,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1312_GREEN_VALUES_FRAME_AND_LITERAL_FLAT_TEST")
   obtain ⟨Ωp,χp,Kbranch,Uj,Pj,branch,τ,M,lo,hi,hΩp,hKp,hΩpc,hΩpAll,hχpc,hχps,hχone,
     hKbranch,hM,hlo,hHi,hDegree,hOpenCover,hPieceCover,hDisjoint,hP,hBranch,hDist,hMP,hSum⟩ :=
     hBranches
@@ -559,7 +540,6 @@ theorem the_same_original_physical_green_value_and_forcing_have_actual_full_axis
           exact ⟨hy,htPos,htEq,hF⟩)
         (fun x hx => hχone (subset_closure ((hk.2.2.2.2.2.2.2 x (subset_closure hx)).2)))
     exact ⟨hSmooth,hNorm,hDerivative,hAE⟩
-  run_tac liftM (recordBoundary "ACTUAL_ARCLENGTH_CUTOFF_AND_ALL_SAME_BRANCH_FRAME_FORMULAS")
   have hCphysSmooth : ContDiffOn ℝ ∞ Cphys U := hCphys.1
   obtain ⟨Bbound,hBnorm⟩ :=
     hWcompact.exists_bound_of_continuousOn (hCphysSmooth.continuousOn.mono hWU)
@@ -583,7 +563,6 @@ theorem the_same_original_physical_green_value_and_forcing_have_actual_full_axis
     exact moving_frame_derivative_bound sp spatial_projection_norm _ hn _ _ _ _
       hM.le hCbound.le (le_max_left _ _) ht.1 (hCnorm _) ((hBnorm x hxW).trans (le_max_right _ _))
       ((hLocal k).2.2.1 x hxS)
-  run_tac liftM (recordBoundary "ONE_UNIFORM_PHYSICAL_FRAME_BOUND_ON_THE_SAME_BALL")
   let dv := (volume : Measure V4)
   let uArcLp : Lp Color 2 dv := hUm.toLp Uarc
   let dArcLp (i : Fin 4) : Lp Color 2 dv := (hDm i).toLp (Darc i)
@@ -616,14 +595,12 @@ theorem the_same_original_physical_green_value_and_forcing_have_actual_full_axis
           (hLocal k).1,(hP k).1,(hP k).2⟩)
       hMP lo M D _ hlo hM.le hD (ENNReal.natCast_ne_top _) hBound hSum
       uArcLp dArcLp hWeakLp (fun x => uG x) huFlat hSame
-  run_tac liftM (recordBoundary "ACTUAL_FOUR_FULL_AXIS_WEAK_JETS_FOR_THE_SAME_U_G")
   exact ⟨du,hDu,hUse⟩
 
 
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_physical_green_value_and_forcing_have_actual_full_axis_first_jets
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTheSameEndGreenValueHasFourJettedFullAxisSlots

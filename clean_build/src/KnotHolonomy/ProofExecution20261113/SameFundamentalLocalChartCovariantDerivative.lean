@@ -23,20 +23,6 @@ open scoped Manifold
 open scoped ContDiff
 open scoped Matrix.Norms.Operator
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B548:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b03132841458_B548_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B548" then
-    IO.FS.withFile "B548_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem same_fundamental_local_matrix_form_gives_smooth_covariant_derivative :
     let E := EuclideanSpace ℝ (Fin 4);
@@ -122,8 +108,6 @@ theorem same_fundamental_local_matrix_form_gives_smooth_covariant_derivative :
   have matrixRealSmul (M : Matrix (Fin 2) (Fin 2) ℂ) (r : ℝ) (z : F) :
       Matrix.toEuclideanLin M (r • z) = r • Matrix.toEuclideanLin M z :=
     ((Matrix.toEuclideanLin M).restrictScalars ℝ).map_smul r z
-  run_tac do
-    liftM (recordBoundary "ACTUAL_MODEL_CONNECTION")
   refine ⟨C, ?_, ?_, ?_⟩
   · constructor
     · intro σ τ x hσ hτ hx
@@ -147,7 +131,7 @@ theorem same_fundamental_local_matrix_form_gives_smooth_covariant_derivative :
         inverseValue, smul_add]
       exact add_right_comm _ _ _
   · run_tac do
-      liftM (recordBoundary "COVARIANT_DERIVATIVE_LAWS")
+      pure ()
     constructor
     intro σ hσ x₀ hx₀
     let t := trivializationAt E (TangentSpace I : X → Type) x₀
@@ -203,7 +187,7 @@ theorem same_fundamental_local_matrix_form_gives_smooth_covariant_derivative :
     simp only [C, model, ContinuousLinearMap.comp_apply, add_apply,
       e.continuousLinearMapAt_symmL hy, liftTangent, Pi.add_apply]
   · run_tac do
-      liftM (recordBoundary "SMOOTH_IN_NATIVE_HOM_CHART")
+      pure ()
     intro σ x hx _ u
     rw [← e.continuousLinearMapAt_apply_of_mem ℝ hx]
     change e.continuousLinearMapAt ℝ x (e.symmL ℝ x (model σ x u)) = _
@@ -212,7 +196,6 @@ theorem same_fundamental_local_matrix_form_gives_smooth_covariant_derivative :
     rw [correctionValue]
     rfl
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameFundamentalLocalChartCovariantDerivative
 

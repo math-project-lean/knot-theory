@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalInfinityCoulombCurvatureKeepsItsActualWeakTests
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3FirstJetsDescendToTheirActualP2Trace
 
 noncomputable section
 

@@ -14,12 +14,6 @@ set_option maxHeartbeats 6000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFixedAxisHasItsEquivariantNativeTubeCharts
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B855:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B727_B728_B837_B850_PARENTS"
 
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E4 := S4StereographicMetric.E4
@@ -215,7 +209,6 @@ private theorem flip_tube (F : Axis × W → S4)
   rw [hF,hF,map_add,map_smul,map_smul,flipL_normal]
   rfl
 
-run_cmd recordBoundary "NATIVE_TWO_SIGN_STEREOGRAPHIC_FLIP"
 
 private theorem tube_coordinates (F : Axis × W → S4)
     (hF : ∀ (y : Axis) (z : W), (F (y,z) : E5) =
@@ -419,7 +412,6 @@ private theorem tubeCover (a b : E4 → S4) (D : Set E4) (ε : ℝ)
       rw [hFlip,hSameRadius]
       exact ha.1
 
-run_cmd recordBoundary "TUBE_EQUIVARIANCE_INVERSE_AND_COVER_HELPERS"
 
 theorem the_original_fixed_axis_has_its_equivariant_native_tube_charts :
 let E2 := EuclideanSpace ℝ (Fin 2);
@@ -587,6 +579,5 @@ let readNormal := fun x : E4 => (x 2,x 3);
       simpa only [one_mul] using mul_le_mul_of_nonneg_right ht.2 (radius_nonneg (read x))
     exact hle.trans_lt hx
 
-run_cmd recordBoundary "ACTUAL_PAIRED_CHARTS_RETRACTION_AND_RADIAL_SCALING"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFixedAxisHasItsEquivariantNativeTubeCharts

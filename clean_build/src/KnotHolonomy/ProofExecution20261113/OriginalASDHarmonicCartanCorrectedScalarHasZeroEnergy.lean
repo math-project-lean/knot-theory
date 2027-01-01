@@ -20,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDHarmonicCartanCorrected
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1066:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d2fa3de84d24_B1066_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 theorem the_same_original_harmonic_cartan_corrected_scalar_has_zero_energy_from_its_actual_time_cutoffs :
@@ -214,7 +202,6 @@ theorem the_same_original_harmonic_cartan_corrected_scalar_has_zero_energy_from_
   have hDerivative (n : ℕ) (i : Fin 4) (p : P) :
       |mvfderiv (𝓡 4) (χP n) p (CovariantSobolev.metricFrame g p i)| ≤ B :=
     hLUnit n p _ (original_preferred_metric_frame_has_native_unit_length g p i)
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_TIME_CUTOFF_AND_TANGENT_BOUND")
   have hGreen (n : ℕ) : Integrable (flux (χ n)) μ ∧ Integrable (energy (χ n)) μ ∧
       (∫ p, energy (χ n) p ∂μ) = -2 * ∫ p, flux (χ n) p ∂μ := by
     obtain ⟨_, hχAS, hχAC, hSupport, hEndBand⟩ :=
@@ -242,7 +229,6 @@ theorem the_same_original_harmonic_cartan_corrected_scalar_has_zero_energy_from_
         T V ζ c hTValue hζ hT hV₂ (4+(n : ℝ)) hM s hs hTimeUpper
     have hGradK : MemLp (grad T) 2 (μ.restrict s) :=
       hGrad₂.mono_measure Measure.restrict_le_self
-    run_tac liftM (recordBoundary "LITERAL_SUPPORT_SUPPLIES_LOCAL_TWO_JETS")
     obtain ⟨_, _, hGradU, W, hSupportW, _, _, hLimW⟩ :=
       OriginalAmbientCutoffTestHasActualDeletedAxisH1Approximants.the_same_ambient_cutoff_test_has_actual_deleted_axis_approximation_in_both_jets
         S hTan hS A DA (χA n) hχAS hχAC (hRange n) ⟨B,hB.le,hDerivative n⟩
@@ -253,14 +239,11 @@ theorem the_same_original_harmonic_cartan_corrected_scalar_has_zero_energy_from_
         ⟨W, fun m => (hSupportW m).1, hLimW⟩
     rw [← hχEq n]
     exact hSigned.2.2
-  run_tac liftM (recordBoundary "ACTUAL_APPROXIMATE_CORE_TO_SIGNED_GREEN")
   have hFinal :=
     OriginalASDCartanEnergyVanishesFromItsActualSignedCutoffIdentities.the_same_original_cartan_energy_vanishes_from_its_signed_finite_cutoff_identities
       S hS A DA region time hOpen hDisjoint hRegion hTime hTimeMeas T V ζ c
       hTValue hζ hV₂ hGrad₂ hGreen
   exact ⟨hGreen,hFinal⟩
 
-run_cmd recordBoundary "EXACT_ORIGINAL_HARMONIC_ENERGY_AND_GRADIENT_ZERO"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDHarmonicCartanCorrectedScalarHasZeroEnergy

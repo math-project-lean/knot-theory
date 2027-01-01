@@ -16,20 +16,6 @@ open scoped BigOperators _root_.Topology InnerProductSpace ComplexConjugate
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B467:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e856f792db99_B467_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B467" then
-    IO.FS.withFile "B467_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem orthonormal_sum_norm_sq {H : Type u} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] {J : Type v} [Fintype J] {b : J → H}
@@ -40,7 +26,6 @@ private theorem orthonormal_sum_norm_sq {H : Type u} [NormedAddCommGroup H]
   rw [map_sum]
   simp only [Complex.conj_mul', Complex.reCLM_apply, ← Complex.ofReal_pow, Complex.ofReal_re]
 
-run_cmd recordBoundary "ORTHONORMAL_FINITE_ENERGY"
 
 theorem original_same_dirac_finite_band_card_le_approximation_rank :
   ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -120,6 +105,5 @@ theorem original_same_dirac_finite_band_card_le_approximation_rank :
   simpa only [Module.finrank_pi, Fintype.card_coe] using
     LinearMap.finrank_le_finrank_of_injective hInjective
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.DiracCountingFromExactFiniteRankGraphApproximation

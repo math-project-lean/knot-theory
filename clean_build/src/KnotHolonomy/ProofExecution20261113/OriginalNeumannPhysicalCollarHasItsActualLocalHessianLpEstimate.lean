@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNeumannPhysicalCollarHasIt
 
 open scoped BigOperators InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1034:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B954_B1031_B1032"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev Iso := X ≃ₗᵢ[ℝ] X
@@ -483,7 +477,6 @@ private theorem norm_half_support {p r : ℝ} {v : X → ℝ} (hv : MemLp v (ep 
   rw [hEq] at hN
   exact congrArg ENNReal.toReal hN.symm
 
-run_cmd recordBoundary "SAME_CLOSED_HALF_CUTOFF_AND_JACOBIAN"
 
 private theorem dc_smooth {f : X → ℝ} (hf : ContDiffOn ℝ 2 f C)
     (i : Fin 4) : ContDiffOn ℝ 1 (dc f i) C :=
@@ -1182,6 +1175,5 @@ let E4 := S4StereographicMetric.E4;
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, A]
       ring
 
-run_cmd recordBoundary "SAME_PHYSICAL_COLLAR_HESSIAN_BOUND"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNeumannPhysicalCollarHasItsActualLocalHessianLpEstimate

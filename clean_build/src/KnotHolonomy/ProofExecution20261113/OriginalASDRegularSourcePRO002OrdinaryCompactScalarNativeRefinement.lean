@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeCutoffRows
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002PartitionGeometry
-import KnotHolonomy.ProofExecution20261113.OriginalASDCompactScalarCutoffsPreserveNativeTargetTensors
 
 noncomputable section
 open Set Function Filter MeasureTheory Manifold Bundle ContinuousLinearMap

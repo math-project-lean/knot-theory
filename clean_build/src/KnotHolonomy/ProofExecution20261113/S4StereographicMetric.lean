@@ -10,12 +10,11 @@ The native sphere maps, inverses, derivatives, Gram determinant, and the actual
 noncomputable section
 open scoped BigOperators InnerProductSpace Manifold ContDiff
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 
-#eval IO.eprintln "NOT_PASS S4StereographicMetric BEGIN"
 
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
 abbrev E5 := EuclideanSpace ℝ (Fin 5)
@@ -64,7 +63,6 @@ def candidateFrameNorm (x : E4)
     (F : Fin 4 → Fin 4 → Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=
   (conformalFactor x)⁻¹ ^ 4 * physicalSixPair F
 
-#eval IO.eprintln "NOT_PASS S4StereographicMetric DEF"
 
 theorem denominator_positive (x : E4) : 0 < denominator x := by
   unfold denominator
@@ -296,7 +294,6 @@ def gram (c : Bool) (x : E4) : Matrix (Fin 4) (Fin 4) ℝ :=
   fun i j => roundInner (sphereMap c x) (nativeTangent c x (basis i))
     (nativeTangent c x (basis j))
 
- #eval IO.eprintln "NOT_PASS S4StereographicMetric WHOLE"
 
 /-- Chain rule into the actual embedded sphere, tangency, and metric pullback. -/
 
@@ -487,7 +484,6 @@ theorem data_full_values :
       if i < j then -Complex.re (Matrix.trace (F i j * F i j)) / 2 else 0) := by
   exact ⟨rfl, rfl, rfl, rfl⟩
 
-#eval IO.eprintln "NOT_PASS S4StereographicMetric SOURCE_EOF"
 end KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 
 

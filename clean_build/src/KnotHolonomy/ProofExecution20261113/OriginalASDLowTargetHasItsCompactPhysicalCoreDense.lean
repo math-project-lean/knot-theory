@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLowTargetHasItsCompactP
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B994:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9e98d338aa7a_B994_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem representative_memLp {P E : Type*} [MeasurableSpace P]
     [NormedAddCommGroup E] {μ : Measure P} (u : Lp E 2 μ) (f : P → E)
@@ -52,7 +40,6 @@ private theorem singleJet_tendsto {β : Fin 1 → Type*} [∀ j, TopologicalSpac
     exact hf
   exact (PiLp.continuous_toLp 2 β).continuousAt.tendsto.comp h
 
-run_cmd recordBoundary "L2_AND_SINGLE_JET_DECLS_DONE"
 
 theorem the_original_low_target_is_the_closure_of_its_actual_compact_core :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -214,7 +201,5 @@ theorem the_original_low_target_is_the_closure_of_its_actual_compact_core :
       (WithLp.prod_continuous_toLp 2 _ _).continuousAt.tendsto.comp (h₀.prodMk_nhds h₂)
     exact mem_closure_of_tendsto hlimit (Eventually.of_forall hMem)
 
-run_cmd recordBoundary "ORIGINAL_COMPACT_TARGET_CLOSURE_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLowTargetHasItsCompactPhysicalCoreDense

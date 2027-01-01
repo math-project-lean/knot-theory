@@ -30,20 +30,6 @@ open KnotHolonomy.ProofExecution20261113
 open MeasureTheory Set Filter
 open scoped _root_.Topology BigOperators ENNReal Matrix Matrix.Norms.Elementwise
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B411:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8cbdcd1a0bee_B411_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B411" then
-    IO.FS.withFile "B411_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev Gram := Matrix (Fin 4) (Fin 4) ℝ
@@ -145,7 +131,6 @@ private theorem measurable_lower {m : ℕ} {g : E4 → Gram} {Γ : E4 → Connec
         (measurable_const : Measurable (fun _ : E4 => (0 : ℝ)))
   · exact measurable_const
 
-run_cmd recordBoundary "ACTUAL_GRAM_HODGE_AND_COEFFICIENT_MEASURABILITY_READY"
 
 private theorem inverse_entry_at_one (i j : Fin 4) :
     ContinuousAt (fun g : Gram => g⁻¹ i j) (1 : Gram) := by
@@ -229,7 +214,6 @@ private theorem indicator_zero_off {L : Set E4} (hL : MeasurableSet L)
   filter_upwards [ae_restrict_of_ae (s := Lᶜ) hF, ae_restrict_mem hL.compl] with x hx hmem
   exact hx.trans (Set.indicator_of_notMem hmem f)
 
-run_cmd recordBoundary "UNIFORM_INVERSE_AND_EXACT_COMPACT_LINFTY_EXTENSIONS_READY"
 
 theorem original_physical_coefficient_supported_lp_and_weak_equation :
   let G4 := Matrix (Fin 4) (Fin 4) ℝ;
@@ -346,9 +330,7 @@ theorem original_physical_coefficient_supported_lp_and_weak_equation :
   refine ⟨E_L, Z_L, q_L, hE, hZ, hq, ?_, ?_⟩
   · intro c a d j i
     exact indicator_zero_off hLm _ _ (hE c a d j i).2
-  · run_tac do
-      let _ ← recordBoundary "ACTUAL_THREE_LINFTY_FAMILIES_AND_SUPPORT_READY"
-      pure ()
+  ·
     intro u J ζ ζ₄ F hζ hDiv hCurv
     refine ⟨?_, ?_⟩
     · intro c a
@@ -376,7 +358,5 @@ theorem original_physical_coefficient_supported_lp_and_weak_equation :
       exact hPhysical.2.2.2.2 (g x) (Γ x) (fun c i => u c i x) (fun c j i => J c j i x)
         (fun c k => ζ c k x) hxDiv hxCurv c a
 
-run_cmd recordBoundary "ORIGINAL_PHYSICAL_WEAK_EQUATION_AND_ALL_COEFFICIENT_VALUES_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalCoulombCoefficientExtension

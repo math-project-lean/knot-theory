@@ -15,7 +15,7 @@ open KnotHolonomy.ProofExecution20261113.OriginalFiniteDeckKeepsItsActualSpatial
 open KnotHolonomy.Analysis.SU2AngularConnection (Matrix2)
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 attribute [local instance]
   KnotHolonomy.ProofExecution20261113.S4TwistedCliffordSmooth.importSafeH4InnerProductSpace

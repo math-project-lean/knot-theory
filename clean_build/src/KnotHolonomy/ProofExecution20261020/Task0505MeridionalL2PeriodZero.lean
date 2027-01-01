@@ -2,9 +2,6 @@ import KnotHolonomy.ProofExecution20261020.Task0505MeridionalRadialPeriod
 import KnotHolonomy.ProofExecution20261020.Task0505MeridionalAngularMetric
 import KnotHolonomy.ProofExecution20261020.Task0505MeridionalDualEnergy
 import KnotHolonomy.Handoff20261011.BirthOriginalCompactPhysicalCore
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeSmoothCore
-import KnotHolonomy.Dots.Development.SingularAnalysis.SU2HilbertGauge
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeInnerPolarDensity
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.Analysis.Fourier.AddCircle
 import Mathlib.MeasureTheory.Constructions.UnitInterval

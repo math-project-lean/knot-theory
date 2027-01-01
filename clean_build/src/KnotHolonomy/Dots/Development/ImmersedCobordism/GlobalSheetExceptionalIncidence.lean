@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalExceptionalOrientationAlignment
-import KnotHolonomy.Dots.Development.ImmersedCobordism.ProperTransformEmbedding
 
 /-! # Actual proper-transform/exceptional incidences
 

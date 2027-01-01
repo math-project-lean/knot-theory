@@ -21,18 +21,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1492:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6250a71e85c5_B1492_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private def castSlots {A : ℕ → Type*} {p q : ℕ} (h : p = q) (T : A p) : A q :=
   h ▸ T
@@ -57,7 +45,6 @@ private theorem castSlots_eval {A : ℕ → Type*} {M : Type*} {V W : M → Type
   cases h
   rfl
 
-run_cmd recordBoundary "FINITE_SLOT_CASTS_COMMUTE_WITH_THE_NATIVE_SUCCESSOR"
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in
@@ -108,7 +95,6 @@ private theorem metric_trace_smooth
   exact (hSum.neg_section.congr (fun p hp => congrArg
     (fun v => (⟨p,v⟩ : TotalSpace ad (ASDAdjoint.Fiber E))) (hTrace p hp))).contMDiffAt (hU.mem_nhds hq)
 
-run_cmd recordBoundary "SAME_NATIVE_NEGATIVE_METRIC_TRACE_IS_SMOOTH_IN_ACTUAL_LOCAL_FRAMES"
 
 set_option linter.style.haveILetI false in
 set_option linter.unnecessarySimpa false in
@@ -210,7 +196,6 @@ theorem the_same_original_metric_trace_of_a_native_two_tensor_commutes_with_ever
       ASDAdjoint.OrbifoldSmoothTensor E S.atlas 0 (Tr T) :=
     same_original_raw_scalar_metric_trace_orbifold S hGeom T h
   refine ⟨hTr,hOrb,?_⟩
-  run_tac liftM (recordBoundary "SAME_TRACE_TENSOR_HAS_ITS_ORIGINAL_SMOOTH_AND_ORBIFOLD_LIFTS")
   let rank := R 0
   let Family := fun p => CovariantSobolev.Tensor (n := 4) (V := ASDAdjoint.Fiber E) p
   let smooth (p : ℕ) (Q : Family p) := CovariantSobolev.SmoothTensor ad Q
@@ -240,7 +225,6 @@ theorem the_same_original_metric_trace_of_a_native_two_tensor_commutes_with_ever
         congrArg (fun Q : Family (rank j+2+1) => Q q (fun i => X i q)) (hHighStep j)
       _ = _ := (AdjointFirstCovariantTensor.covariantStep_eq_firstTensor E J
         g Dref.val (H j) (hH j) q X hX).symm
-  run_tac liftM (recordBoundary "NATIVE_HIGHER_JETS_CAST_ONLY_THE_ORDERED_SLOTS")
   have deltaStep (j : ℕ) (q : P) (X : Fin (rank j + 1) → field)
       (hX : ∀ i, MDifferentiableAt (𝓡 4) (𝓡 4).tangent
         (fun p => (⟨p,X i p⟩ : TangentBundle (𝓡 4) P)) q) :
@@ -463,7 +447,6 @@ theorem the_same_original_metric_trace_of_a_native_two_tensor_commutes_with_ever
       exact hdelta.trans ((negative_trace_balance
         (fun i => Dref.val (σ i) q vn) correction endCorrection hVan).trans
           (congrArg Neg.neg (Finset.sum_congr rfl (fun i hi => (hlocal i).symm))))
-  run_tac liftM (recordBoundary "ALL_ORDERS_PURE_TRACE_CANCELLATION_WITH_THE_ACTUAL_METRIC")
   have hJetTrace (j : ℕ) (q : P) (v : Fin (rank j) → TangentSpace (𝓡 4) q) :
       CovariantSobolev.jetAt ad g Dref.val (Tr T) j q v =
         -(∑ i : Fin 4, CovariantSobolev.jetAt ad g Dref.val T j q
@@ -505,8 +488,6 @@ theorem the_same_original_metric_trace_of_a_native_two_tensor_commutes_with_ever
       funext l
       exact (congrFun (evaluate_append (f q) s.1 (fun _ : Fin 2 => i)) (Fin.cast (rk j) l)).symm
 
-run_cmd recordBoundary "ORIGINAL_METRIC_TRACE_COMMUTES_WITH_ALL_POINTWISE_AND_CFC_JET_VALUES"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualMetricTraceCommutesWithHigherCovariantJets

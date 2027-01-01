@@ -11,21 +11,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDLocalInhomogeneousEquationReturnsTheSameUnweightedScalarJet
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1408:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1408_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_8d8d6f3dc9d7_B1408_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 private def orderedWordBound (n : ℕ) : ℝ :=
@@ -48,7 +33,6 @@ private theorem ordered_sum_le (n : ℕ) (f : List (Fin 4) → ℝ) {a : ℝ} (h
     _ ≤ orderedWordBound n * a := mul_le_mul_of_nonneg_right
       (by change N ≤ 1+N; linarith) ha
 
-run_cmd recordBoundary "FINITE_ORDERED_WORD_SUM_BOUND_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -134,7 +118,6 @@ theorem the_same_actual_local_scalar_solution_has_its_unweighted_ordered_jets :
   have hSS : 0 < SScale := mul_pos (orderedWordBound_pos n) hCρ
   have hGS : 0 < GScale := mul_pos hCg (by linarith)
   have hC : 0 < C := mul_pos hCi (mul_pos (orderedWordBound_pos _) hGS)
-  run_tac liftM (recordBoundary "SAME_RADIUS_AND_THREE_JET_ESTIMATES_FIXED_BEFORE_INPUT")
   refine ⟨C,hC,?_⟩
   intro u g hu sourceJets hSource0 hSourceD
   obtain ⟨weightedSource,hSourceRead,hWeightedSourceD,hSourceBound⟩ :=
@@ -187,7 +170,6 @@ theorem the_same_actual_local_scalar_solution_has_its_unweighted_ordered_jets :
         _ = _ := by dsimp [GScale]; ring
     have hJ : J ≤ orderedWordBound (n+2) * (GScale*N) :=
       ordered_sum_le (n+2) (fun w => ‖weightedJets w‖) (mul_nonneg hGS.le hN) hEach
-    run_tac liftM (recordBoundary "BOTH_ORDERED_WORD_NORM_SUMS_CONTROL_THE_ACTUAL_READ")
     intro m i hm
     change ‖jets (List.ofFn i)‖ ≤ C*N
     calc
@@ -195,8 +177,6 @@ theorem the_same_actual_local_scalar_solution_has_its_unweighted_ordered_jets :
       _ ≤ Ci * (orderedWordBound (n+2) * (GScale*N)) := mul_le_mul_of_nonneg_left hJ hCi.le
       _ = _ := by dsimp [C]; ring
 
-run_cmd recordBoundary "RECIPROCAL_DENSITY_RETURNS_THE_SAME_PHYSICAL_SOLUTION_AND_BOUND"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLocalInhomogeneousEquationReturnsTheSameUnweightedScalarJet

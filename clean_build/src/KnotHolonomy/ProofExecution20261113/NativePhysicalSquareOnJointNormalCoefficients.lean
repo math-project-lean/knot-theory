@@ -14,20 +14,6 @@ set_option debug.skipKernelTC false
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 8192
 
-private def b653Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B653:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6e3ab70db59d_B653_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B653" then
-    IO.FS.withFile "B653_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b653Boundary "BEGIN"
 
 
 
@@ -105,7 +91,6 @@ private theorem pd_eq_on (hU : IsOpen U) {g : E4 → V} (heq : EqOn f g U) (hx :
 
 end OpenCalculus
 
-run_cmd b653Boundary "REAL_DERIVATIVE_OF_COMPLEX_LINEAR_EVALUATION"
 
 private abbrev CM := Spin →L[ℂ] Spin
 private abbrev symbolF {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] :=
@@ -235,7 +220,6 @@ private theorem linearAction_eq_on {P : @symbolF F _ _} {L : E4 → F →L[ℂ] 
 
 end Normalized
 
-run_cmd b653Boundary "ORIGINAL_PROJECTED_OPERATOR_HAS_H_DERIVATIVE_LOWER_TERM"
 
 private abbrev Z := E4 × E4
 private def sliceMap (y : E4) (x : E4) : Z := (x, y)
@@ -282,7 +266,6 @@ private theorem literalDp_eq_on (A : Bool → Fin 4 → E4 → CM) (B : Bool →
 
 end LiteralLocality
 
-run_cmd b653Boundary "LITERAL_PROJECTED_DIRAC_LOCAL_ON_ARBITRARY_FIELDS"
 
 section JointAction
 
@@ -346,7 +329,6 @@ private theorem literalDp_slice
 
 end JointAction
 
-run_cmd b653Boundary "JOINT_SMOOTH_PHYSICAL_SLICE_AND_DERIVATIVE"
 
 private abbrev Coordinates (n : ℕ) := EuclideanSpace ℂ (Fin n)
 private abbrev MatrixOperator (n : ℕ) := Coordinates n →L[ℂ] Coordinates n
@@ -455,7 +437,6 @@ private theorem coefficientMatrix_real_linear {n : ℕ} {Ω : Set Z}
   have hsV : ContDiffOn ℝ ∞ (fun w => s • g w v) Ω := column_smooth hs v
   rw [hAdd htV hsV z hz, hReal (column_smooth hf v) t, hReal (column_smooth hg v) s]
 
-run_cmd b653Boundary "EXACT_COMPLEX_COLUMN_RECONSTRUCTION_AND_REAL_FIELD_LINEARITY"
 
 private def physicalSquareClaim : Prop :=
   let E := EuclideanSpace ℝ (Fin 4)
@@ -559,7 +540,6 @@ theorem physical_projected_dirac_square_pulls_back_to_smooth_normal_kernel_coeff
       change Dp (fun y => f (Inv (y, (Inv (x, z.2)).2))) (X (Inv (x, z.2))) = _
       rw [h.2.2, hx']
     exact literalDp_eq_on A B G H (hOSlice z.2) hSlice (show X z ∈ sliceMap z.2 ⁻¹' O from hSO hz)
-  run_tac do liftM (b653Boundary "ACTUAL_JOINT_INVERSE_IDENTIFIES_ORIGINAL_PHYSICAL_DIRAC_SQUARE")
   have hAt {f : Z → F} (hf : ContDiffOn ℝ ∞ f Ω) {z : Z} (hz : z ∈ Ω) :
       DifferentiableAt ℝ (f ∘ Inv) (S z) :=
     ((hCom hf).differentiableOn (by simp) (S z) (hSO hz)).differentiableAt (hO.mem_nhds (hSO hz))
@@ -607,6 +587,5 @@ theorem physical_projected_dirac_square_pulls_back_to_smooth_normal_kernel_coeff
   · intro f g hf hg t s z hz
     exact coefficientMatrix_real_linear Q hQLocal hQAdd hQSmul hf hg t s z hz
 
-run_cmd b653Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.NativePhysicalSquareOnJointNormalCoefficients

@@ -25,22 +25,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativePlusParentQuotientAction
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B638:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let e ← IO.getStderr
-  e.putStrLn message
-  e.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c1181589e51e_B638_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B638" then
-    IO.FS.withFile "B638_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def exprHeadDescription (expr : Lean.Expr) : Lean.MetaM String := do
   let expr := expr.consumeMData
@@ -122,7 +106,7 @@ local elab "b638_exact_native_parent_prefix " rawTerm:term : term => do
     let inner := Lean.mkAppN (Lean.mkConst ``TensorProduct.instInnerProductSpace levels)
       group.getAppArgs
     pure (← Lean.Meta.mkLambdaFVars points group, ← Lean.Meta.mkLambdaFVars points inner)
-  liftM (recordBoundary "ORIGINAL_RAW_FIBRE_AND_TOPOLOGY_READY")
+  liftM (IO.println "ORIGINAL_RAW_FIBRE_AND_TOPOLOGY_READY")
   let proof := Lean.mkAppN
     (Lean.mkConst
       ``S4OriginalRotationRoundL2Isometry.original_native_action_isometric_on_the_same_round_l2_quotient
@@ -130,7 +114,7 @@ local elab "b638_exact_native_parent_prefix " rawTerm:term : term => do
     #[rawArgs[0]!, group, inner, rawArgs[2]!]
   if proof.hasMVar || proof.hasSorry then
     throwError "B638 the actual native B565 specialization has an unresolved input"
-  liftM (recordBoundary "ACTUAL_B565_NATIVE_PREFIX_SUBMITTED")
+  liftM (IO.println "ACTUAL_B565_NATIVE_PREFIX_SUBMITTED")
   pure proof
 
 set_option linter.defProp false in
@@ -151,7 +135,7 @@ run_cmd do
     | throwError "B638 missing the checked native B565 specialization value"
   if declaration.isAxiom || declaration.type.hasSorry || proof.hasSorry then
     throwError "B638 incomplete native B565 specialization"
-  liftM (recordBoundary "ACTUAL_B565_NATIVE_PREFIX_DECLARATION_AVAILABLE")
+  liftM (IO.println "ACTUAL_B565_NATIVE_PREFIX_DECLARATION_AVAILABLE")
 
 local elab "b638_fully_apply_native_parent " bundleTerm:term : term => do
   let bundle ← Lean.Elab.Term.elabTerm bundleTerm none
@@ -173,12 +157,12 @@ local elab "b638_fully_apply_native_parent " bundleTerm:term : term => do
     let inverseType := (← Lean.Meta.zetaReduce (← Lean.Meta.inferType parameters[5]!)).consumeMData
     unless inverseType.isAppOfArity ``Continuous 5 do
       throwError "B638 expected the exact parent-compatible inverse continuity argument"
-    liftM (recordBoundary "B565_ALL_EXPLICIT_NATIVE_PARAMETERS_READY")
+    liftM (IO.println "B565_ALL_EXPLICIT_NATIVE_PARAMETERS_READY")
     let applied := Lean.mkAppN parent parameters
     let proof ← Lean.Meta.mkLambdaFVars parameters applied
     if proof.hasMVar || proof.hasSorry then
       throwError "B638 cannot check the fully applied actual B565 term"
-    liftM (recordBoundary "FULLY_SATURATED_ACTUAL_B565_TERM_SUBMITTED")
+    liftM (IO.println "FULLY_SATURATED_ACTUAL_B565_TERM_SUBMITTED")
     pure proof
 
 set_option linter.defProp false in
@@ -193,7 +177,7 @@ run_cmd do
     | throwError "B638 missing the fully applied actual B565 value"
   if declaration.isAxiom || declaration.type.hasSorry || proof.hasSorry then
     throwError "B638 did not accept the fully applied actual B565 value"
-  liftM (recordBoundary "FULLY_SATURATED_ACTUAL_B565_DECLARATION_AVAILABLE")
+  liftM (IO.println "FULLY_SATURATED_ACTUAL_B565_DECLARATION_AVAILABLE")
 
 private def normalizedNativeResultShape (type : Lean.Expr) : Lean.MetaM Lean.Expr := do
   let type ← Lean.Meta.zetaReduce (← Lean.instantiateMVars type)
@@ -223,10 +207,10 @@ private def exactNativeTensorModuleEq (native parent : Lean.Expr) : Lean.MetaM L
   let expected := Lean.mkAppN (Lean.mkConst ``Eq [level]) #[moduleType, native, parent]
   let refl := Lean.mkApp2 (Lean.mkConst ``Eq.refl [level]) moduleType native
   let proof := Lean.mkApp (.lam `sameModule expected (.bvar 0) .default) refl
-  liftM (recordBoundary "POINTWISE_MODULE_EQUALITY_KERNEL_BEGIN")
+  liftM (IO.println "POINTWISE_MODULE_EQUALITY_KERNEL_BEGIN")
   match Lean.Kernel.check (← Lean.getEnv) (← Lean.getLCtx) proof with
   | .ok _ =>
-      liftM (recordBoundary "POINTWISE_MODULE_EQUALITY_KERNEL_ACCEPTED")
+      liftM (IO.println "POINTWISE_MODULE_EQUALITY_KERNEL_ACCEPTED")
       pure proof
   | .error error =>
       throwError m!"B638 exact Module argument: {error.toMessageData (← Lean.getOptions)}"
@@ -316,7 +300,7 @@ local elab "b638_exact_native_inverse_pointwise "
     unless originalValue.getAppFn.isConstOf ``Bundle.TotalSpace.mk' &&
         parentValue.getAppFn.isConstOf ``Bundle.TotalSpace.mk' do
       throwError "B638 expected the exact original total-space constructor on both sides"
-    liftM (recordBoundary "POINTWISE_ORIGINAL_AND_PARENT_INVERSE_VALUES_READY")
+    liftM (IO.println "POINTWISE_ORIGINAL_AND_PARENT_INVERSE_VALUES_READY")
     let congruent ← nativeInversePointwiseHEq originalValue parentValue 64
     let pointwise ← Lean.Meta.mkEqOfHEq congruent (check := false)
     let proof ← Lean.Meta.mkLambdaFVars #[q] pointwise
@@ -328,7 +312,7 @@ local elab "b638_exact_native_inverse_pointwise "
       throwError ("B638 unresolved pointwise inverse proof fields: " ++ String.intercalate "\n" subjects.toList)
     if proof.hasSorry then
       throwError "B638 pointwise inverse equality contains a placeholder"
-    liftM (recordBoundary "POINTWISE_ORIGINAL_AND_PARENT_INVERSE_EQUALITY_SUBMITTED")
+    liftM (IO.println "POINTWISE_ORIGINAL_AND_PARENT_INVERSE_EQUALITY_SUBMITTED")
     pure proof
 
 set_option linter.defProp false in
@@ -360,7 +344,7 @@ run_cmd do
     | throwError "B638 missing the actual same-point inverse equality value"
   if declaration.isAxiom || declaration.type.hasSorry || proof.hasSorry then
     throwError "B638 did not accept the actual same-point inverse equality"
-  liftM (recordBoundary "POINTWISE_ORIGINAL_AND_PARENT_INVERSE_EQUALITY_DECLARATION_AVAILABLE")
+  liftM (IO.println "POINTWISE_ORIGINAL_AND_PARENT_INVERSE_EQUALITY_DECLARATION_AVAILABLE")
 
 local elab "b638_exact_native_inverse_transport "
     "[" bundleTerm:term "," angleTerm:term "," actionTerm:term "," sourceTypeTerm:term "]" : term => do
@@ -386,7 +370,7 @@ local elab "b638_exact_native_inverse_transport "
       throwError ("B638 unresolved continuity transport proof fields: " ++ String.intercalate "\n" subjects.toList)
     if proof.hasSorry then
       throwError "B638 pointwise continuity transport contains a placeholder"
-    liftM (recordBoundary "ACTUAL_NATIVE_INVERSE_CONTINUITY_VIA_FUNCTION_EQUALITY_SUBMITTED")
+    liftM (IO.println "ACTUAL_NATIVE_INVERSE_CONTINUITY_VIA_FUNCTION_EQUALITY_SUBMITTED")
     pure proof
 
 set_option linter.defProp false in
@@ -418,7 +402,7 @@ run_cmd do
     | throwError "B638 missing the actual inverse continuity transport value"
   if declaration.isAxiom || declaration.type.hasSorry || proof.hasSorry then
     throwError "B638 did not accept the actual inverse continuity transport"
-  liftM (recordBoundary "ACTUAL_NATIVE_INVERSE_CONTINUITY_VIA_FUNCTION_EQUALITY_DECLARATION_AVAILABLE")
+  liftM (IO.println "ACTUAL_NATIVE_INVERSE_CONTINUITY_VIA_FUNCTION_EQUALITY_DECLARATION_AVAILABLE")
 
 private def originalNativePlusQuotientJudgment : Prop :=
 letI : InnerProductSpace ℂ S4NativeSpinBundles.H4 :=
@@ -520,14 +504,14 @@ local elab "b638_v9_actual_forward_values" : term => do
       unless originalValue.getAppFn.isConstOf ``Bundle.TotalSpace.mk' &&
           parentValue.getAppFn.isConstOf ``Bundle.TotalSpace.mk' do
         throwError "B638 forward probe lost either original total-space value"
-      liftM (recordBoundary "V9_EXACT_FORWARD_VALUES_ON_SHARED_POINT")
+      liftM (IO.println "V9_EXACT_FORWARD_VALUES_ON_SHARED_POINT")
       let comparison ← nativeInversePointwiseHEq originalValue parentValue 64
       let proof ← Lean.Meta.mkEqOfHEq comparison (check := false)
       let proof ← Lean.instantiateMVars
         (← Lean.Meta.mkLambdaFVars ((args.extract 0 3).push point) proof)
       if proof.hasMVar || proof.hasSorry then
         throwError "B638 unresolved pointwise forward proof"
-      liftM (recordBoundary "V9_INDEPENDENT_FORWARD_VALUES_EQUALITY_SUBMITTED")
+      liftM (IO.println "V9_INDEPENDENT_FORWARD_VALUES_EQUALITY_SUBMITTED")
       pure proof
 
 set_option linter.defProp false in
@@ -540,7 +524,7 @@ run_cmd do
     | throwError "B638 missing the exact forward value proof"
   if declaration.isAxiom || declaration.type.hasSorry || value.hasSorry then
     throwError "B638 invalid exact forward value proof"
-  liftM (recordBoundary "V9_INDEPENDENT_FORWARD_VALUES_EQUALITY_AVAILABLE")
+  liftM (IO.println "V9_INDEPENDENT_FORWARD_VALUES_EQUALITY_AVAILABLE")
 
 local elab "b638_v9_actual_forward_continuity" : term => do
   liftM <| withOriginalNativePremises fun args _ => do
@@ -556,7 +540,7 @@ local elab "b638_v9_actual_forward_continuity" : term => do
         (← Lean.Meta.mkLambdaFVars ((args.extract 0 3).push hForward) result)
       if result.hasMVar || result.hasSorry then
         throwError "B638 unresolved original forward continuity transport"
-      liftM (recordBoundary "V9_INDEPENDENT_FORWARD_CONTINUITY_SUBMITTED")
+      liftM (IO.println "V9_INDEPENDENT_FORWARD_CONTINUITY_SUBMITTED")
       pure result
 
 set_option linter.defProp false in
@@ -569,7 +553,7 @@ run_cmd do
     | throwError "B638 missing the exact forward continuity transport proof"
   if declaration.isAxiom || declaration.type.hasSorry || value.hasSorry then
     throwError "B638 invalid exact forward continuity transport proof"
-  liftM (recordBoundary "V9_INDEPENDENT_FORWARD_CONTINUITY_AVAILABLE")
+  liftM (IO.println "V9_INDEPENDENT_FORWARD_CONTINUITY_AVAILABLE")
 
 
 private def nativeArgumentShape (value : Lean.Expr) : Lean.MetaM Lean.Expr := do
@@ -577,13 +561,13 @@ private def nativeArgumentShape (value : Lean.Expr) : Lean.MetaM Lean.Expr := do
   Lean.Core.betaReduce shape
 
 private def reportNativeArgumentShape (role : String) (native parent : Lean.Expr) : Lean.MetaM Unit := do
-  liftM (recordBoundary ("V9_SHAPE_BEGIN:" ++ role))
+  liftM (IO.println ("V9_SHAPE_BEGIN:" ++ role))
   let native ← nativeArgumentShape native
   let parent ← nativeArgumentShape parent
   if let some difference ← firstShapeDifference native parent role 76 then
-    liftM (recordBoundary ("V9_SHAPE_FIRST_DIFFERENCE:" ++ difference))
+    liftM (IO.println ("V9_SHAPE_FIRST_DIFFERENCE:" ++ difference))
   else
-    liftM (recordBoundary ("V9_SHAPE_MATCH:" ++ role))
+    liftM (IO.println ("V9_SHAPE_MATCH:" ++ role))
 
 private def isOriginalNativeProofConstant (field : String) : Lean.Expr → Bool
   | .const name _ =>
@@ -601,16 +585,16 @@ private def checkObservedProofEquality (label : String)
   let previous ← nativeArgumentShape oldType
   let current ← nativeArgumentShape newType
   if let some difference ← firstShapeDifference previous current label 76 then
-    liftM (recordBoundary ("V9_OBSERVED_PROOF_TYPE_RESIDUAL_SHAPE:" ++ difference))
+    liftM (IO.println ("V9_OBSERVED_PROOF_TYPE_RESIDUAL_SHAPE:" ++ difference))
   else
-    liftM (recordBoundary ("V9_OBSERVED_PROOF_PROPOSITIONS_MATCH:" ++ label))
+    liftM (IO.println ("V9_OBSERVED_PROOF_PROPOSITIONS_MATCH:" ++ label))
   let level ← Lean.Meta.getLevel oldType
   let equality := Lean.mkAppN (Lean.mkConst ``Eq [level]) #[oldType, old, new]
   let refl := Lean.mkApp2 (Lean.mkConst ``Eq.refl [level]) oldType old
   let typed := Lean.mkApp (.lam `hObservedProof equality (.bvar 0) .default) refl
-  liftM (recordBoundary ("V9_OBSERVED_PROOF_EQUALITY_KERNEL_BEGIN:" ++ label))
+  liftM (IO.println ("V9_OBSERVED_PROOF_EQUALITY_KERNEL_BEGIN:" ++ label))
   match Lean.Kernel.check (← Lean.getEnv) (← Lean.getLCtx) typed with
-  | .ok _ => liftM (recordBoundary ("V9_OBSERVED_PROOF_EQUALITY_KERNEL_ACCEPTED:" ++ label))
+  | .ok _ => liftM (IO.println ("V9_OBSERVED_PROOF_EQUALITY_KERNEL_ACCEPTED:" ++ label))
   | .error error =>
       let options ← Lean.getOptions
       throwError m!"B638 observed {label} proof equality: {error.toMessageData options}"
@@ -628,10 +612,10 @@ private partial def checkObservedProofUnderSharedBinders
     let nativeType := (← Lean.Meta.whnf (← Lean.Meta.inferType native)).consumeMData
     let parentType := (← Lean.Meta.whnf (← Lean.Meta.inferType parent)).consumeMData
     if nativeType.getAppFn.isConstOf expectedClass && parentType.getAppFn.isConstOf expectedClass then
-      liftM (recordBoundary ("V9_EXACT_APPLIED_PROOF_CLASS_BOUND:" ++ label))
+      liftM (IO.println ("V9_EXACT_APPLIED_PROOF_CLASS_BOUND:" ++ label))
       checkObservedProofEquality label native parent
       return some (originalArity, actualArity)
-    liftM (recordBoundary ("V9_EXACT_ARITY_PROOF_CLASS_DIFFERENCE:" ++ label))
+    liftM (IO.println ("V9_EXACT_ARITY_PROOF_CLASS_DIFFERENCE:" ++ label))
   let descend lhs rhs :=
     checkObservedProofUnderSharedBinders label field actualHead expectedClass
       originalArity actualArity lhs rhs (depth - 1)
@@ -692,7 +676,7 @@ run_elab do
       let (source, target) := domains[index]!
       reportNativeArgumentShape (label ++ "/after-two-scoped-class-proofs")
         (commonProof source) (commonProof target)
-    liftM (recordBoundary "V9_QUOTIENT_ARGUMENT_SHAPES_AFTER_TWO_SCOPED_CLASS_PROOFS")
+    liftM (IO.println "V9_QUOTIENT_ARGUMENT_SHAPES_AFTER_TWO_SCOPED_CLASS_PROOFS")
 
 
 private def literalActualInverseMapsInOriginalJudgment (args : Array Lean.Expr) :
@@ -721,14 +705,14 @@ local elab "b638_v10c_original_inverse_values" : term => do
       unless originalValue.getAppFn.isConstOf ``Bundle.TotalSpace.mk' &&
           parentValue.getAppFn.isConstOf ``Bundle.TotalSpace.mk' do
         throwError "B638 inverse probe lost either original total-space value"
-      liftM (recordBoundary "V10C_EXACT_ORIGINAL_INVERSE_VALUES_ON_SHARED_POINT")
+      liftM (IO.println "V10C_EXACT_ORIGINAL_INVERSE_VALUES_ON_SHARED_POINT")
       let comparison ← nativeInversePointwiseHEq originalValue parentValue 64
       let proof ← Lean.Meta.mkEqOfHEq comparison (check := false)
       let proof ← Lean.instantiateMVars
         (← Lean.Meta.mkLambdaFVars ((args.extract 0 3).push point) proof)
       if proof.hasMVar || proof.hasSorry then
         throwError "B638 unresolved pointwise inverse proof"
-      liftM (recordBoundary "V10C_ORIGINAL_JUDGMENT_INVERSE_VALUES_EQUALITY_SUBMITTED")
+      liftM (IO.println "V10C_ORIGINAL_JUDGMENT_INVERSE_VALUES_EQUALITY_SUBMITTED")
       pure proof
 
 set_option linter.defProp false in
@@ -741,7 +725,7 @@ run_cmd do
     | throwError "B638 missing the exact inverse value proof"
   if declaration.isAxiom || declaration.type.hasSorry || value.hasSorry then
     throwError "B638 invalid exact inverse value proof"
-  liftM (recordBoundary "V10C_ORIGINAL_JUDGMENT_INVERSE_VALUES_EQUALITY_AVAILABLE")
+  liftM (IO.println "V10C_ORIGINAL_JUDGMENT_INVERSE_VALUES_EQUALITY_AVAILABLE")
 
 local elab "b638_v10c_original_inverse_continuity" : term => do
   liftM <| withOriginalNativePremises fun args _ => do
@@ -757,7 +741,7 @@ local elab "b638_v10c_original_inverse_continuity" : term => do
         (← Lean.Meta.mkLambdaFVars ((args.extract 0 3).push hInverse) result)
       if result.hasMVar || result.hasSorry then
         throwError "B638 unresolved original inverse continuity transport"
-      liftM (recordBoundary "V10C_ORIGINAL_JUDGMENT_INVERSE_CONTINUITY_SUBMITTED")
+      liftM (IO.println "V10C_ORIGINAL_JUDGMENT_INVERSE_CONTINUITY_SUBMITTED")
       pure result
 
 set_option linter.defProp false in
@@ -770,7 +754,7 @@ run_cmd do
     | throwError "B638 missing the exact inverse continuity transport proof"
   if declaration.isAxiom || declaration.type.hasSorry || value.hasSorry then
     throwError "B638 invalid exact inverse continuity transport proof"
-  liftM (recordBoundary "V10C_ORIGINAL_JUDGMENT_INVERSE_CONTINUITY_AVAILABLE")
+  liftM (IO.println "V10C_ORIGINAL_JUDGMENT_INVERSE_CONTINUITY_AVAILABLE")
 
 private def closeNativeB565Prefix (label : String)
     (originalArgs : Array Lean.Expr) (parent : Lean.Expr) : Lean.MetaM Lean.Expr := do
@@ -784,7 +768,7 @@ private def closeNativeB565Prefix (label : String)
   let proof ← Lean.instantiateMVars (← Lean.Meta.mkLambdaFVars originalArgs parent)
   if proof.hasMVar || proof.hasSorry then
     throwError ("B638 unresolved actual prefix at " ++ label)
-  liftM (recordBoundary ("V10_NATIVE_PREFIX_SUBMITTED:" ++ label))
+  liftM (IO.println ("V10_NATIVE_PREFIX_SUBMITTED:" ++ label))
   pure proof
 
 local elab "b638_v10_actual_parent_angle" : term => do
@@ -827,7 +811,7 @@ private def verifyActualB565PrefixDeclaration (label : String)
     | throwError ("B638 missing the accepted actual prefix " ++ label)
   if declaration.isAxiom || declaration.type.hasSorry || proof.hasSorry then
     throwError ("B638 invalid accepted actual prefix " ++ label)
-  liftM (recordBoundary ("V10_NATIVE_PREFIX_DECLARATION_AVAILABLE:" ++ label))
+  liftM (IO.println ("V10_NATIVE_PREFIX_DECLARATION_AVAILABLE:" ++ label))
 
 set_option linter.defProp false in
 private noncomputable def actualNativeB565AtOriginalAngle :=
@@ -864,7 +848,6 @@ private noncomputable def actualNativeB565AtOriginalBothMaps :=
   b638_v10_extend_actual_parent 7 actualNativeB565AtOriginalForward
 
 run_cmd Lean.Elab.Command.liftCoreM <| verifyActualB565PrefixDeclaration "hInverse" ``actualNativeB565AtOriginalBothMaps
-run_cmd recordBoundary "V10_PROGRESSIVE_ORIGINAL_PREFIX_PROBE_EOF"
 
 private def parentQuotientOperationDomain (args : Array Lean.Expr) (multiply : Bool) :
     Lean.MetaM Lean.Expr := do
@@ -886,10 +869,10 @@ private def proofOfExactRawAgreement (label : String) (carrier old new : Lean.Ex
   let exactType := Lean.mkAppN (Lean.mkConst ``Eq [level]) #[carrier, old, new]
   let refl := Lean.mkApp2 (Lean.mkConst ``Eq.refl [level]) carrier old
   let proof := Lean.mkApp (.lam `hRawAgreement exactType (.bvar 0) .default) refl
-  liftM (recordBoundary ("V10D_QUOTIENT_LEAF_KERNEL_BEGIN:" ++ label))
+  liftM (IO.println ("V10D_QUOTIENT_LEAF_KERNEL_BEGIN:" ++ label))
   match Lean.Kernel.check (← Lean.getEnv) (← Lean.getLCtx) proof with
   | .ok _ =>
-      liftM (recordBoundary ("V10D_QUOTIENT_LEAF_KERNEL_ACCEPTED:" ++ label))
+      liftM (IO.println ("V10D_QUOTIENT_LEAF_KERNEL_ACCEPTED:" ++ label))
       pure proof
   | .error exception =>
       let options ← Lean.getOptions
@@ -995,7 +978,7 @@ local elab "b638_v10d_original_raw_operation " count:num : term => do
       (← Lean.Meta.mkLambdaFVars ((args.extract 0 7).push original) proof)
     if proof.hasMVar || proof.hasSorry then
       throwError ("B638 unresolved exact operation transport " ++ label)
-    liftM (recordBoundary ("V10D_EXACT_QUOTIENT_OPERATION_TRANSPORT_SUBMITTED:" ++ label))
+    liftM (IO.println ("V10D_EXACT_QUOTIENT_OPERATION_TRANSPORT_SUBMITTED:" ++ label))
     pure proof
 
 set_option linter.defProp false in
@@ -1012,7 +995,6 @@ private noncomputable def actualB565OriginalQuotientScalarAction :=
 run_cmd Lean.Elab.Command.liftCoreM <|
   verifyActualB565PrefixDeclaration "hSmul-source-to-parent" ``actualB565OriginalQuotientScalarAction
 
-run_cmd recordBoundary "V10D_EXACT_QUOTIENT_OPERATION_TRANSPORT_PROBE_EOF"
 
 local elab "b638_v10f_apply_original_quotient_operation " count:num prior:ident : term => do
   let index := count.getNat
@@ -1047,7 +1029,6 @@ private noncomputable def actualNativeB565AtOriginalSmul :=
 
 run_cmd Lean.Elab.Command.liftCoreM <|
   verifyActualB565PrefixDeclaration "hSmul" ``actualNativeB565AtOriginalSmul
-run_cmd recordBoundary "V10F_EXACT_ORIGINAL_B565_PREFIX_THROUGH_SMUL_AVAILABLE_NORM_UNAPPLIED"
 
 private def actualNormDomainAtOriginalNativeOperations (args : Array Lean.Expr) :
     Lean.MetaM Lean.Expr := do
@@ -1100,7 +1081,7 @@ local elab "b638_exact_original_quotient_norm_law" : term => do
     let proof ← Lean.instantiateMVars (← Lean.Meta.mkLambdaFVars args transported)
     if proof.hasMVar || proof.hasSorry then
       throwError "B638 unresolved literal original norm law"
-    liftM (recordBoundary "V11_EXACT_NORM_TRANSPORT_SUBMITTED")
+    liftM (IO.println "V11_EXACT_NORM_TRANSPORT_SUBMITTED")
     pure proof
 
 set_option linter.defProp false in
@@ -1167,7 +1148,7 @@ private def preserveActualRawRepresentative (label : String)
         Lean.Meta.mkLambdaFVars #[target, parentRowProof] originalResult
     let keepRepresentative := Lean.mkAppN (Lean.mkConst ``Exists.elim [parentLevel])
       #[parentRaw, parentPredicate, originalExists, Lean.mkApp parentLaw source, next]
-    liftM (recordBoundary ("V11_RAW_REPRESENTATIVE_BOUND:" ++ label))
+    liftM (IO.println ("V11_RAW_REPRESENTATIVE_BOUND:" ++ label))
     Lean.Meta.mkLambdaFVars #[source] keepRepresentative
 
 private def originalExistsFromSameB565Witness
@@ -1192,7 +1173,7 @@ private def originalExistsFromSameB565Witness
       let laws := Lean.mkAppN (Lean.mkConst ``And.intro) #[right[0]!, right[1]!, forward, inverse]
       let result := Lean.mkAppN (Lean.mkConst ``Exists.intro [originalLevel])
         #[originalWitness, originalPredicate, witness, laws]
-      liftM (recordBoundary "V11_ORIGINAL_RESULT_BOUND_TO_SAME_B565_WITNESS")
+      liftM (IO.println "V11_ORIGINAL_RESULT_BOUND_TO_SAME_B565_WITNESS")
       Lean.Meta.mkLambdaFVars #[witness, signed] result
   pure <| Lean.mkAppN (Lean.mkConst ``Exists.elim [parentLevel])
     #[parentWitness, parentPredicate, originalResultType, actualResult, next]
@@ -1203,12 +1184,12 @@ local elab "b638_consume_actual_parent_result" : term => do
       (Lean.mkConst ``actualB565NativePlusResultGivenOriginalPremises [.param `u]) args
     let parentResultType ← Lean.instantiateMVars (← Lean.Meta.inferType producer)
     Lean.Meta.withLocalDeclD `hActualB565 parentResultType fun parent => do
-      liftM (recordBoundary "V11_CONSUMER_ACTUAL_B565_RESULT_ASSUMPTION_BOUND")
+      liftM (IO.println "V11_CONSUMER_ACTUAL_B565_RESULT_ASSUMPTION_BOUND")
       let result ← originalExistsFromSameB565Witness parentResultType originalResultType parent
       let proof ← Lean.instantiateMVars (← Lean.Meta.mkLambdaFVars (args.push parent) result)
       if proof.hasMVar || proof.hasSorry then
         throwError "B638 unresolved actual witness or raw representative in the result consumer"
-      liftM (recordBoundary "V11_TYPED_ORIGINAL_EXISTS_CONSUMER_SUBMITTED")
+      liftM (IO.println "V11_TYPED_ORIGINAL_EXISTS_CONSUMER_SUBMITTED")
       pure proof
 
 set_option linter.defProp false in
@@ -1221,7 +1202,7 @@ run_cmd do
     | throwError "B638 missing the kernel-checked original result consumer"
   if declaration.isAxiom || declaration.type.hasSorry || value.hasSorry then
     throwError "B638 invalid independent original result consumer"
-  liftM (recordBoundary "V11_TYPED_ORIGINAL_EXISTS_CONSUMER_AVAILABLE")
+  liftM (IO.println "V11_TYPED_ORIGINAL_EXISTS_CONSUMER_AVAILABLE")
 
 local elab "b638_close_exact_original_quotient_judgment" : term => do
   liftM <| withOriginalNativePremises fun args _ => do
@@ -1232,7 +1213,7 @@ local elab "b638_close_exact_original_quotient_judgment" : term => do
     let proof ← Lean.instantiateMVars (← Lean.Meta.mkLambdaFVars args preserves)
     if proof.hasMVar || proof.hasSorry then
       throwError "B638 unresolved public exact original judgment"
-    liftM (recordBoundary "V11C_EXACT_ORIGINAL_JUDGMENT_CLOSURE_SUBMITTED")
+    liftM (IO.println "V11C_EXACT_ORIGINAL_JUDGMENT_CLOSURE_SUBMITTED")
     pure proof
 
 private theorem provedExactOriginalNativePlusQuotientJudgment :
@@ -1252,8 +1233,6 @@ run_cmd do
     | throwError "B638 missing the public quotient result proof"
   if declaration.isAxiom || declaration.type.hasSorry || proof.hasSorry then
     throwError "B638 invalid public quotient result proof"
-  liftM (recordBoundary "V11_PUBLIC_ORIGINAL_QUOTIENT_RESULT_AVAILABLE")
-run_cmd recordBoundary "ORIGINAL_PARENT_QUOTIENT_ACTION"
-run_cmd recordBoundary "SOURCE_EOF"
+  liftM (IO.println "V11_PUBLIC_ORIGINAL_QUOTIENT_RESULT_AVAILABLE")
 
 end KnotHolonomy.ProofExecution20261113.S4NativePlusParentQuotientAction

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualGlobalMeridianMonodromy
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSmallRelativeComparison
 
 noncomputable section
 set_option autoImplicit false

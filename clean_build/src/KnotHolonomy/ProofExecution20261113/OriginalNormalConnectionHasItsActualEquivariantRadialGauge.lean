@@ -12,24 +12,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalConnectionHasItsActualEquivariantRadialGauge
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B864:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_57ff3649914e_B864_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B864" then
-    IO.FS.withFile "B864_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 theorem the_original_normal_connection_has_its_actual_equivariant_radial_gauge :
@@ -95,8 +77,6 @@ let start := BoundedContinuousFunction.const (↥time) (1 : K);
       ε hε hεlt A hA hLie U hODE hEnd
   exact ⟨V,c,U,hV,hcSmooth,hcRead,hUnit,hInverse,hODE,hEnd,hGauge⟩
 
-run_cmd recordBoundary "SAME_VOLTERRA_TRANSPORT_GIVES_ORIGINAL_RADIAL_GAUGE"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNormalConnectionHasItsActualEquivariantRadialGauge

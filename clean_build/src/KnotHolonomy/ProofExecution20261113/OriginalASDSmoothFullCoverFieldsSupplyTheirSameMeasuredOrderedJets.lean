@@ -12,18 +12,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDSmoothFullCoverFieldsSupplyTheirSameMeasuredOrderedJets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1452:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3f33541189d7_B1452_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev Word := List (Fin 4)
@@ -94,7 +82,6 @@ private theorem supported_IBP {F : Type*} [NormedAddCommGroup F]
   change (∫ x, inner ℝ (f x) (D i v x)) = -(∫ x, inner ℝ (D i f x) (v x)) at h
   simpa only [neg_neg] using (congrArg Neg.neg h).symm
 
-run_cmd recordBoundary "ACTUAL_COMPACT_TEST_INTEGRATION_BY_PARTS"
 
 private theorem wd_germ {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f g : E4 → F} {x : E4} (h : f =ᶠ[𝓝 x] g) (w : Word) :
@@ -162,7 +149,6 @@ private theorem smooth_plateau_on_closed_ball (U : Set E4) (x₀ : E4) (R : ℝ)
     (isCompact_closedBall x₀ (R+1)).of_isClosed_subset (isClosed_tsupport χ) (hSupp.trans hBound)
   exact ⟨χ, hχ, hc, hSupp.trans inter_subset_left, eventually_nhdsSet_iff_forall.mp hp₁⟩
 
-run_cmd recordBoundary "COMPACT_SMOOTH_CUTOFF_IS_ONE_NEAR_THE_ORIGINAL_CLOSED_BALL"
 
 theorem every_smooth_field_on_the_original_full_cover_ball_has_its_own_ordered_L2_weak_jets :
 ∀ d : ℕ,
@@ -225,7 +211,5 @@ theorem every_smooth_field_on_the_original_full_cover_ball_has_its_own_ordered_L
       exact hBound x hx
     simpa only [ENNReal.toReal_ofNat] using Lp.norm_le_of_ae_bound hM hAeBound
 
-run_cmd recordBoundary "EXACT_ORDERED_WEAK_JETS_AND_LITERAL_BALL_VOLUME_FACTOR"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSmoothFullCoverFieldsSupplyTheirSameMeasuredOrderedJets

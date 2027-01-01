@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualFullAxisInverseHasItsUniformHigherForcingStep
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularFrameRecoversEveryOrderedCoordinateJet
-import KnotHolonomy.ProofExecution20261113.OriginalASDAllOrderCompactCoverApproximationsReturnTheSameClosedScalarJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftPreservesEveryCompletedNativeScalarJetNorm
 
 noncomputable section
@@ -18,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeReferenceLaplacia
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1474:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f7cb0736705c_B1474_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS"
 
 section TensorSlotAlgebra
 
@@ -206,7 +193,6 @@ private theorem negative_trace_balance {W : Type*} [AddCommGroup W] {k : ℕ}
 
 end TensorSlotAlgebra
 
-run_cmd recordBoundary "TWO_SLOT_FRAME_ALGEBRA"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -573,7 +559,6 @@ theorem the_actual_unweighted_reference_laplacian_has_the_covariant_negative_tra
       exact congrArg (fun w => C (CovariantSobolev.jetAt ad g Dref.val a (j+2) q w) s.2)
         (evaluate_append (CovariantSobolev.metricFrame g q) s.1 (fun _ : Fin 2 => i)).symm
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_unweighted_reference_laplacian_has_the_covariant_negative_trace_at_every_order
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeReferenceLaplacianCommutesWithItsHigherTrace

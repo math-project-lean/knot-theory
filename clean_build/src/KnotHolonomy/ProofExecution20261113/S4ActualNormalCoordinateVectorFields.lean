@@ -12,17 +12,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4ActualNormalCoordinateVectorFields
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B708:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_eb08d9169e42_B708_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1400000
@@ -52,7 +41,6 @@ private theorem cutoff_times_smooth_on {C : Set S4} (hC : IsOpen C)
   have hqC : q ∈ C := hSupp (tsupport_smul_subset_left χ ψ hq)
   exact hχ.contMDiffAt.smul ((hψ q hqC).contMDiffAt (hC.mem_nhds hqC))
 
-run_cmd recordBoundary "CLOSED_CAP_CUTOFF_AND_GLOBAL_AMBIENT_EXTENSION"
 
 private theorem smooth_projected_input (F : S4 → E5)
     (hF : ContMDiff (𝓡 4) 𝓘(ℝ, E5) ∞ F) :
@@ -90,7 +78,6 @@ private theorem smooth_ambient_readout (W : S4NativeProjectedConnection.NativeVe
   exact (contMDiff_snd_tangentBundle_modelSpace E5 𝓘(ℝ, E5) (n := ∞)).comp
     ((hIncl.contMDiff_tangentMap (by simp)).comp hW)
 
-run_cmd recordBoundary "SMOOTH_NATIVE_PROJECTED_FIELD_AND_ACTUAL_AMBIENT_READOUT"
 
 theorem the_actual_normal_coordinate_fields_extend_smoothly_and_commute_on_the_same_smaller_cap :
   ∀ (p : S4),
@@ -168,7 +155,6 @@ theorem the_actual_normal_coordinate_fields_extend_smoothly_and_commute_on_the_s
     change S4NativeProjectedConnection.tangentProjection (N y) (χ (N y) • D (L (N y)) (b j)) =
       S4NativeProjectedConnection.tangentProjection (N y) (D y (b j))
     rw [hOne, one_smul, hInv y (hB₀B hy)]
-  run_tac do liftM (recordBoundary "MATCH_ON_THE_SAME_SMALLER_NORMAL_BALL")
   have hCov (y : E4) (hy : y ∈ B₀) (i j : Fin 4) :
       S4NativeProjectedConnection.projectedConnection (W j) (N y) (col i y) =
         ∑ k : Fin 4, Γ k i j y • col k y :=
@@ -196,8 +182,6 @@ theorem the_actual_normal_coordinate_fields_extend_smoothly_and_commute_on_the_s
   rw [hSum, sub_self] at hTorsion
   exact hTorsion.symm
 
-run_cmd recordBoundary "SAME_CHRISTOFFELS_AND_ACTUAL_ZERO_BRACKET"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualNormalCoordinateVectorFields

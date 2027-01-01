@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.TubeLongitudeCover
-import KnotHolonomy.Dots.Development.SphereIntegration.TubeSourceFrameRegularity
 import KnotHolonomy.Dots.Development.SphereIntegration.TubeJacobianBounds
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.ContDiff.Deriv

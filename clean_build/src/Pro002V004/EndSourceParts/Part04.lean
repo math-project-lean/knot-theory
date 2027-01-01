@@ -1,10 +1,6 @@
 import Pro002V004.EndSourceParts.Part01
 import Pro002V004.EndSourceParts.Part02
 import Pro002V004.EndSourceParts.Part03
-import Pro002V004.OriginalFixedStripNativeHessianAssembly
-import Pro002V004.OriginalGlobalAndEndReferenceFoundation
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherWeightOperators
-import KnotHolonomy.ProofExecution20261113.AdjointZeroJetFaithfulness
 
 section
 /- Original source unit: Pro002V004.OriginalEndNativeSourceNormReads -/

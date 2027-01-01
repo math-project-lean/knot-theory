@@ -14,24 +14,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitSphereBesovChartsHaveTheirActualMeasureAndDistance
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1047:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6b7c80870814_B1047_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1047" then
-    IO.FS.withFile "B1047_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric
@@ -201,7 +183,6 @@ private theorem join_measurePreserving :
     MeasurePreserving join ((volume : Measure Y).prod (volume : Measure ℝ)) (volume : Measure X) := by
   exact splitIso.measurePreserving.comp (WithLp.volume_preserving_toLp Y ℝ)
 
-run_cmd recordBoundary "EXACT_ORTHONORMAL_SPLIT_AND_HAAR_VOLUME"
 
 
 private theorem unit_norm (x : Sph) : ‖(x : X)‖ = 1 := mem_sphere_zero_iff_norm.mp x.property
@@ -331,7 +312,6 @@ private theorem rho_continuous (O : OMap) : Continuous (ρ O) := by
 private theorem rho_positive (O : OMap) (y : ↥Disk) : 0 < ρ O y :=
   Real.sqrt_pos.mpr (((collarFacts O).2.2.2.1 _ (point_in_collar y (by norm_num : (0:ℝ)<1))).2.2.2.1)
 
-run_cmd recordBoundary "SAME_HEMISPHERE_CHART_MEASURABLE_EMBEDDING_AND_POSITIVE_GRAM"
 
 
 private def tL : X →L[ℝ] ℝ := innerSL ℝ N
@@ -434,7 +414,6 @@ private theorem collar_determinant (O : OMap) (y : ↥Disk) (a : ℝ) (ha : a < 
   change |L₀.det| = ρ O y at hdet₀
   rw [← hdet,hd,abs_mul,abs_of_nonneg (pow_nonneg (sub_nonneg.mpr ha.le) _),hdet₀,mul_comm]
 
-run_cmd recordBoundary "EXACT_CUBIC_NORMAL_COLLAR_JACOBIAN"
 
 
 private abbrev σ : Measure Sph := (volume : Measure X).toSphere
@@ -640,7 +619,6 @@ private theorem chart_exact_measure (O : OMap) :
   apply (ENNReal.mul_left_inj radial_mass_bounds.1 radial_mass_bounds.2).mp
   rw [← collar_strip_volume O hXset,chart_annular_image,annular_volume _ (hXset.inter (H_open O).measurableSet)]
 
-run_cmd recordBoundary "ORIGINAL_SPHERE_MEASURE_FROM_THE_SAME_POSITIVE_RADIAL_FACTOR"
 
 
 private abbrev dS (x y : Sph) := Real.arccos (inner ℝ (x : X) (y : X))
@@ -781,7 +759,6 @@ private theorem compact_chart_bounds (O : OMap) (r : ℝ) (hr : 0 < r) (hr' : r 
     have hCM : M ≤ C := (le_max_right _ _).trans (le_max_left _ _)
     exact ⟨hlo,hup.trans (mul_le_mul_of_nonneg_right hCM (norm_nonneg _))⟩
 
-run_cmd recordBoundary "ACTUAL_ANGULAR_DISTANCE_AND_DENSITY_ON_CLOSED_SUBCHARTS"
 
 
 set_option linter.unusedTactic false in
@@ -834,6 +811,5 @@ let E4 := S4StereographicMetric.E4;
   exact collar_determinant O y a ha
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitSphereBesovChartsHaveTheirActualMeasureAndDistance

@@ -32,23 +32,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B234:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_492ae900d6d1_B234_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B234" then
-    IO.FS.withFile "B234_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 abbrev RoundL2Raw :
   ∀ (V : S4 → Type u) [∀ p, Norm (V p)]
@@ -92,7 +75,6 @@ theorem roundL2SectionSetoid_value :
   intro V _ _ s t
   rfl
 
-run_cmd recordBoundary "LITERAL_RAW_AND_AE_SETOID_END"
 
 
 private abbrev Coordinates (n : ℕ) := EuclideanSpace ℂ (Fin n)
@@ -143,7 +125,6 @@ private def reconstruct_raw (n : ℕ)
         congrArg (fun y : Coordinates n => ‖y‖ ^ 2) hp.symm
       _ = ‖J p (f p)‖ ^ 2 := by rw [(I p).norm_map]
 
-run_cmd recordBoundary "NATIVE_MEASURABLE_ANALYSIS_AND_SYNTHESIS_END"
 
 private theorem identify_quotient (n : ℕ)
     (I : (p : S4) → V p →ₗᵢ[ℂ] Coordinates n)
@@ -252,7 +233,6 @@ private theorem identify_quotient (n : ℕ)
 
 end ChiralQuotient
 
-run_cmd recordBoundary "QUOTIENT_RANGE_INNER_AND_NORM_END"
 
 theorem exists_native_roundL2_quotient :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -344,6 +324,5 @@ theorem exists_native_roundL2_quotient :
     eplus, eminus, hCp, hLeftPlus, hValuePlus, hIplus, hJplus, hFp, hIp, hInnp, hNp,
     hCm, hLeftMinus, hValueMinus, hIminus, hJminus, hFm, hIm, hInnm, hNm⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient

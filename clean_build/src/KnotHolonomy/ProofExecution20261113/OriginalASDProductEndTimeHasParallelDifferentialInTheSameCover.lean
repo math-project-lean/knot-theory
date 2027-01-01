@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -15,18 +15,6 @@ set_option maxHeartbeats 20000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDProductEndTimeHasParallelDifferentialInTheSameCover
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1201:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_354a0dcfe29d_B1201_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V := Model 4
 private abbrev W := Model 3
@@ -93,7 +81,6 @@ private theorem flatMetric_nonneg {n : ℕ} (g : SmoothMetric (n := n) (Model n)
   · simp [h]
   · exact (g.positive x _ h).le
 
-run_cmd recordBoundary "SAME_SOURCE_AND_ANGULAR_METRIC_BILINEAR_READS"
 
 private theorem fixedVector_bracket (u v x : V) :
     _root_.VectorField.mlieBracket (𝓡 4) (fixedVector u) (fixedVector v) x = 0 := by
@@ -138,7 +125,6 @@ private theorem flatMetric_koszul (g : SmoothMetric (n := 4) V) (x v w z : V) :
        fderiv ℝ (fun y => flatMetric g y v w) x z) / 2 at k
   linarith
 
-run_cmd recordBoundary "LITERAL_FIXED_CHART_CHRISTOFFEL_KOSZUL"
 
 private abbrev Snd : (W × ℝ) →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ W ℝ
 private abbrev Fst : (W × ℝ) →L[ℝ] W := ContinuousLinearMap.fst ℝ W ℝ
@@ -260,7 +246,6 @@ private theorem time_pullback
     rw [pow_two]
     exact le_add_of_nonneg_left (flatMetric_nonneg ga (coord x).1 (D x v).1)
 
-run_cmd recordBoundary "SAME_PRODUCT_METRIC_DERIVATIVE_AND_TIME_HESSIAN"
 
 theorem same_actual_product_end_time_has_zero_covariant_hessian_in_its_same_cover_metric :
 let V := Model 4;
@@ -287,6 +272,5 @@ let W := Model 3;
     ∀ x ∈ U, ∀ v : V, (fderiv ℝ time x v)^2 ≤ ambient x v v := by
   intro V W gc ga U coord hU hSmooth hBij split ambient hMetric time
   exact time_pullback gc ga U coord hU hSmooth hBij hMetric
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDProductEndTimeHasParallelDifferentialInTheSameCover

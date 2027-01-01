@@ -25,17 +25,6 @@ private abbrev sphere := Metric.sphere (0 : X) 1
 private abbrev annulus := {x : X | (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ < 2}
 private abbrev b := S4StereographicMetric.basis
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B824:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b8e0719394ea_B824_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev readQ (g : M₂) : X :=
   !₂[(g 0 0).re, (g 0 0).im, (g 0 1).re, (g 0 1).im]
@@ -175,7 +164,6 @@ private theorem rank_one_oriented_flux (v : Fin 4 → X) (x y : X) (hy : ‖y‖
   norm_num
   ring
 
-run_cmd recordBoundary "TANGENT_DETERMINANT_AND_SIGNED_RANK_ONE_COLUMNS"
 
 private theorem annulus_open : IsOpen annulus :=
   (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
@@ -252,7 +240,6 @@ private theorem sphere_total :
       norm_num
     _ = ENNReal.ofReal (2 * Real.pi ^ 2) := congrArg ENNReal.ofReal (by ring)
 
-run_cmd recordBoundary "ORIGINAL_SPHERE_SMOOTHNESS_AND_HAAR_MASS"
 
 private abbrev cubic (g h : X → M₂) (i j k : Fin 4) (x : X) : ℂ :=
   let θ := fun l : Fin 4 => h x * fderiv ℝ g x (b l)
@@ -319,14 +306,12 @@ private theorem actual_quaternion_flux (g h : X → M₂) (hg : ContDiffOn ℝ �
   push_cast
   ring
 
-run_cmd recordBoundary "ACTUAL_B791_CUBIC_EQUALS_SIGNED_JACOBIAN"
 
 
 
 
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -417,7 +402,6 @@ Integrable density μ →
   obtain ⟨sIn, sOut, hIn, hOut, hg, hh, hunit, hFlux, hChern⟩ :=
     OriginalNativeConnectionHasItsPhysicalClutchChernFormula.the_original_native_connection_has_its_physical_clutch_chern_formula
       E A hA hC form density hw hd hDensity
-  run_tac do liftM (recordBoundary "ACTUAL_B808_PHYSICAL_FRAMES_AND_CURVATURE_INTEGRAL")
   let g : X → M₂ := fun x => Matrix.of (fun i j : Fin 2 =>
     inner ℂ (sOut i (qIn x)) (sIn j (qIn x)))
   let h : X → M₂ := fun x => Matrix.of (fun i j : Fin 2 =>
@@ -455,7 +439,5 @@ Integrable density μ →
 
 
 
-run_cmd recordBoundary "ORIGINAL_NATIVE_CURVATURE_JACOBIAN_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeChernIntegralIsItsQuaternionJacobian

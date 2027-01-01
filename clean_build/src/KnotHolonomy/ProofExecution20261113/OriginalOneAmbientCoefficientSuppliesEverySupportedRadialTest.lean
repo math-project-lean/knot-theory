@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheAdaptedAmbientComponentsSupplyTheReferenceShellIntegral
-import KnotHolonomy.ProofExecution20261113.OriginalTheSameTubeRadiusReadsEveryPhysicalNormalVector
 
 noncomputable section
 set_option autoImplicit false

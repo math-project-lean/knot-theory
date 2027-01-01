@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverTensorJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2HasItsActualBoundedFullCoverOrdinaryJetRead
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedFullCoverReadIdentifiesItsActualPhysicalZeroJet
-import KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSameNativeVolumeAndAllCompactL2Values
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarHigherJetRestrictsToTheSameLowerPhysicalDomain
 
 noncomputable section
@@ -20,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompletedNativeTensorsH
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1426:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3d78de8b1cb7_B1426_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -115,7 +101,6 @@ private theorem jet_comp {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F
     rw [fderiv_comp x L.differentiableAt hd, L.fderiv]
     rfl
 
-run_cmd recordBoundary "ORDERED_CALCULUS_MAP_AND_GERM"
 
 private def wordDirs (w : List Dir) (j : ℕ) : E4 :=
   direction ((w.reverse[j]?).getD 0)
@@ -149,7 +134,6 @@ private theorem fixed_iterate_word (p : ℕ) (f : E4 → OriginalCoverTensorSpac
     rw [fixed_iterate_prefix p f _ _ w.length hA, ih, hB]
     rfl
 
-run_cmd recordBoundary "FIXED_DIRECTIONAL_ITERATE_IS_THE_LITERAL_REVERSED_LIST"
 
 private abbrev ChartValue (p : ℕ) :=
   EuclideanSpace ℝ (TensorHSReadout.Index 4 (Module.finrank ℝ ASDAdjoint.AdjointModel) p)
@@ -203,7 +187,6 @@ private theorem coverRead_bound (p : ℕ)
     _ = (Fintype.card I : ℝ) * ‖f‖ := by simp [nsmul_eq_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (ContinuousMultilinearMap.opNorm_nonneg f)
 
-run_cmd recordBoundary "SAME_EVALUATION_CFC_COORDINATE_CLM"
 
 private theorem finite_word_upper (k : ℕ) (b : List Dir → ℝ) :
     ∃ D > (0 : ℝ), ∀ w, w.length ≤ k → b w ≤ D := by
@@ -280,7 +263,6 @@ private theorem pair_continuous {F : Type*} [NormedAddCommGroup F] [InnerProduct
   simpa only [hE,id_eq] using (continuous_id.inner continuous_const :
     Continuous (fun a : Lp F 2 μ => inner ℝ a (hv.toLp v)))
 
-run_cmd recordBoundary "LITERAL_ORDERED_ITERATE_CFC_READ_AND_LOCAL_TEST_PAIRINGS"
 
 private theorem density_upper {W : Set E4} (hW : IsOpen W) (hCompact : IsCompact (closure W))
     (ρ : E4 → ℝ) (hρ : Continuous ρ) :
@@ -322,7 +304,6 @@ private theorem domOff_map {A W : Set E4} (hA : MeasurableSet A) (hW : Measurabl
     exact withDensity_absolutelyContinuous _ _
   exact ⟨hm,hm.quasiMeasurePreserving.mono_left hAC⟩
 
-run_cmd recordBoundary "FLAT_SUPPORT_SUBTYPE_AND_PHYSICAL_DENSITY_BOUNDS"
 
 section LinearRead
 
@@ -649,7 +630,6 @@ theorem the_same_completed_native_tensor_has_all_bounded_ordered_full_cover_weak
   have hNativeQMP : Measure.QuasiMeasurePreserving pc mZ μ :=
     (hPointMP.quasiMeasurePreserving.mono_left Measure.restrict_le_self.absolutelyContinuous).mono_right
       (Measure.restrict_le_self : μ.restrict ec.target ≤ μ).absolutelyContinuous
-  run_tac liftM (recordBoundary "ACTUAL_COVER_AND_NATIVE_RESTRICTED_MEASURES")
   let embed : Core → Jnative := ASDDomains.jetMap E J S.atlas g μ Aref Dref p k
   let T (a : Core) : Tensor := a.val.val
   let lifted (a : Core) (θ : V → Cf) : Prop :=
@@ -699,7 +679,6 @@ theorem the_same_completed_native_tensor_has_all_bounded_ordered_full_cover_weak
         mul_le_mul' le_rfl (hn a).2
       _ = cE * ENNReal.ofReal ‖embed a‖ := (mul_assoc _ _ _).symm
       _ ≤ _ := mul_le_mul' hCM le_rfl
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_CFC_NORMS_OF_ALL_ORIGINAL_JET_SLOTS")
   have hWord (w : List Dir) : ∃ B > (0 : ℝ), ∀ (a : Core) θ, lifted a θ →
       w.length ≤ k → ∀ z : Off, z.val ∈ Q →
         ‖jet w (coeffF θ) z.val‖ ≤ B * nativeSum a (pc z) := by
@@ -743,7 +722,6 @@ theorem the_same_completed_native_tensor_has_all_bounded_ordered_full_cover_weak
     rw [Function.comp_apply,Real.norm_of_nonneg hN]
     exact (hbnd word a θ hθ hw z (subset_closure hz)).trans
       (mul_le_mul_of_nonneg_right (hBnd word hw) hN)
-  run_tac liftM (recordBoundary "ACTUAL_ALL_FINITE_WORDS_BOUNDED_IN_THE_SAME_FLAT_MEASURE")
 
   let addCore : Core → Core → Core := nativeCoreAdd E J S.atlas g μ Aref Dref p k
   let smulCore : ℝ → Core → Core := nativeCoreSmul E J S.atlas g μ Aref Dref p k
@@ -848,7 +826,6 @@ theorem the_same_completed_native_tensor_has_all_bounded_ordered_full_cover_weak
       (hθ : lifted a θ) (w : List Dir) (hw : w.length ≤ k) :
       (fun z => read w x z) =ᵐ[flat] jet w (coeffF θ) := by
     simpa only [read,dite_eq_left hw] using hRead w hw a x hx θ hθ
-  run_tac liftM (recordBoundary "ARBITRARY_ORDER_LINEAR_EXTENSIONS_OF_ACTUAL_NATIVE_CORE")
   have hDense (x : X) :
       ∃ (a : ℕ → Core) (xs : ℕ → X), (∀ n, (xs n).val = embed (a n)) ∧ Tendsto xs atTop (𝓝 x) := by
     have hx : x.val ∈ closure (range embed) := by
@@ -888,7 +865,6 @@ theorem the_same_completed_native_tensor_has_all_bounded_ordered_full_cover_weak
       exact local_weak hU hWS (jet_smooth hU (hCoeffSmooth hθ.1) word) hv hc hs i
     exact tendsto_nhds_unique ((hL.tendsto x).comp hxs)
       (((hR.tendsto x).comp hxs).congr (fun n => (hh n).symm))
-  run_tac liftM (recordBoundary "ACTUAL_COMPACT_TEST_WEAK_IDENTITIES_ON_THE_CLOSED_GRAPH")
 
   let Z0 := CovariantSobolev.JetValue (n := 4) (r := ASDDomains.coefficientDimension) p 0
   let At (q : P) :=
@@ -985,7 +961,6 @@ theorem the_same_completed_native_tensor_has_all_bounded_ordered_full_cover_weak
       continuous_id (fun z => (Change z).continuous)
       (((read []).continuous.tendsto x).comp hxs) ((hNativeContinuous.tendsto x).comp hxs)
       (fun n => hCoreSame (a n) (xs n) (he n))
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_CFC_ZERO_SLOT_AND_COVER_REPRESENTATIVE_LIMIT")
   refine ⟨D,hD,read,hReadBound,?_,hWeak,?_,?_⟩
   · intro a x hx θ hs hv word hw
     have h := hCoreRead a x hx θ ⟨hs,hv⟩ word hw
@@ -1000,7 +975,5 @@ theorem the_same_completed_native_tensor_has_all_bounded_ordered_full_cover_weak
       ((Lp.memLp (read word x)).smul_measure hbρ).mono_measure hPhysLe
     exact ⟨hp.toLp _,hp.coeFn_toLp⟩
 
-run_cmd recordBoundary "SAME_FLAT_AND_PHYSICAL_ORDERED_L2_VALUES"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedNativeTensorsHaveTheirActualFiniteFullCoverWeakCoordinateJets

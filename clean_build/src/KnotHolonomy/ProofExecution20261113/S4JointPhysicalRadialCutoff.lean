@@ -12,21 +12,6 @@ set_option maxHeartbeats 1600000
 
 namespace KnotHolonomy.ProofExecution20261113.S4JointPhysicalRadialCutoff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B659:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if (cwd.parent.bind (fun p => p.fileName)) == some "jobs" then
-    IO.FS.withFile ".lake/build/log_8ce55cd793ba_B659_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B659" then
-    IO.FS.withFile "B659_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem radial_zero (β : ContDiffBump (0 : ℝ)) (s : ℝ) (hs : β.rOut ≤ s ^ 2) :
     β (s ^ 2) = 0 := by
@@ -128,7 +113,6 @@ private theorem construct_cutoff
     rw [hAngle]
     exact ⟨hInSq ▸ (sq_le_sq₀ (Real.sqrt_nonneg _) (norm_nonneg _)).mpr hdistIn,
       hOutSq ▸ (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).mpr hdistOut⟩
-  run_tac do liftM (recordBoundary "ACTUAL_INVERSE_DISTANCE_COMPACT_IMAGES_ANNULUS")
   classical
   let g : Z → ℝ := fun w => β ((d w) ^ 2) * ξ w.2
   let χ : Z → ℝ := V.indicator g
@@ -192,7 +176,6 @@ private theorem construct_cutoff
       exact ⟨Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hy).trans_lt (ξ.rIn_lt_rOut.trans hξ)),hInside⟩
     rw [hOn w hw, ξ.one_of_mem_closedBall hy, mul_one]
     exact radial_one β (d w) hAngle
-  run_tac do liftM (recordBoundary "ACTUAL_SMOOTH_ZERO_EXTENSION_AND_GLOBAL_PLATEAU")
   have hFlat (w : Z) (hw : w ∈ V)
       (hi : (Linv w).1 ∈ Metric.ball (0 : E4) (Real.sqrt β.rIn)) : χ w = ξ w.2 := by
     have hi' : ‖(Linv w).1‖ ≤ Real.sqrt β.rIn := by
@@ -272,7 +255,5 @@ theorem same_round_radial_cutoff_has_compact_physical_support_and_annular_germs 
   exact construct_cutoff O y₀ r R hr hR d
     (fun w => InnerProductGeometry.angle_nonneg (p w.2 : E5) (p w.1 : E5)) F Linv
 
-run_cmd recordBoundary "SAME_PHYSICAL_CUTOFF_AND_ANNULAR_GERMS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4JointPhysicalRadialCutoff

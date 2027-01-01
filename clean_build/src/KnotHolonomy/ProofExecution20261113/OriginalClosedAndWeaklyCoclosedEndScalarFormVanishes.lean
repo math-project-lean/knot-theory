@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEndClosedScalarOneFormHasItsActualGlobalPrimitive
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeOrthonormalFrame
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframe
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeEndSpatialTangent
 
 noncomputable section

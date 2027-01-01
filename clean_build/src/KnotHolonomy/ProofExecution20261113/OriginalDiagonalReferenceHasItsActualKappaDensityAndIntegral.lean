@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalDiagonalReferenceHasItsActualNormalEquationAndCurvature
-import KnotHolonomy.ProofExecution20261113.OriginalTrivialNormalResidueHasItsActualGlobalGenerator
 import Mathlib.LinearAlgebra.Matrix.Trace
 
 noncomputable section

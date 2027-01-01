@@ -1,5 +1,4 @@
 import KnotHolonomy.Geometry.StandardDiskAmbientSmooth
-import KnotHolonomy.Unknotting.DiagramEquivalence.CurveImmersion
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.Free
 

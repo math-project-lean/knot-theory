@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.SourceExistingFamilyTransport
-import KnotHolonomy.Family.DoubleTwistCanonicalPeripheral
-import KnotHolonomy.Dots.V2.RepresentationInput
 import KnotHolonomy.ProofExecution20261021.SourceCanonicalHolonomyReadback
-import KnotHolonomy.Handoff20261011.BirthAbelianHolonomy
 import KnotHolonomy.FullContracts20261013.FloerConstruction
 
 noncomputable section

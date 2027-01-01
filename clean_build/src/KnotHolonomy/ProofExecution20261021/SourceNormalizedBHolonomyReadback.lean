@@ -1,15 +1,11 @@
 import KnotHolonomy.ProofExecution20261021.SourceOriginalCollarGaugeNormalization
-import KnotHolonomy.ProofExecution20261021.SourceCanonicalHolonomyReadback
-import KnotHolonomy.Dots.Development.FlatCorrespondence.FrameGaugeTransport
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementFlatHolonomy
-import KnotHolonomy.Dots.Development.GaugeGeometry.GlobalCurvatureCovariance
 
 /-! Exact based holonomy of the auxiliary normalized B endpoints.
 The original SOURCE remains the literal fixed-W pullback A_F. -/
 noncomputable section
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 600000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -28,11 +24,6 @@ open SourceMarkedFamilyAlignment SourceNativePullbackNaturality SourceClockBetaP
 open SourceOriginalCollarGaugeNormalization
 namespace KnotHolonomy.ProofExecution20261021.SourceNormalizedBHolonomyReadback
 attribute [local instance] boundaryMatrixAddCommGroup boundaryMatrixModule boundaryMatrixTopology
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceNormalizedBHolonomyReadback.LAST.txt" "BH:01:GENERIC_BASED_CONNECTION_NOT_PASS")
-  Lean.logInfo "BH:01:GENERIC_BASED_CONNECTION_NOT_PASS"
 
 private theorem normalize_flat (m : ℕ) (hm : 2 ≤ m) (omega : ℝ)
     (beta : CircleForm) (hb : BetaSmooth beta)
@@ -97,10 +88,6 @@ private theorem residueAF_flat (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetRes
     SourceExistingFamilyTransport.sourceWeyl (HonestLift.retainedFull m hm lambda)
     (SourceCanonicalHolonomyReadback.retainedFull_flat m hm lambda)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNormalizedBHolonomyReadback.LAST.txt" "BH:02:ACTUAL_ENDPOINT_FLATNESS_NOT_PASS")
-  Lean.logInfo "BH:02:ACTUAL_ENDPOINT_FLATNESS_NOT_PASS"
-
 theorem referenceB_flat (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResidueInterval m) :
     ∀ p, complementCurvature (sourceRepresentative m) (referenceB m hm lambda.val).form p = 0 := by
   exact normalize_flat m hm lambda.val (targetReferenceBeta m hm lambda.val)
@@ -113,10 +100,6 @@ theorem residueB_flat (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResidueInter
     (targetFullNativeBeta m hm (ActualTargetBirthInputs.targetFullResidueParameter m hm lambda))
     (residueBetaSmooth m hm lambda) (SourceNFScalarReadbackV2.sourceResidueAF m hm lambda)
     (residueAF_flat m hm lambda)
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNormalizedBHolonomyReadback.LAST.txt" "BH:03:EXACT_BASED_HOLONOMY_NOT_PASS")
-  Lean.logInfo "BH:03:EXACT_BASED_HOLONOMY_NOT_PASS"
 
 theorem referenceB_based_holonomy (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResidueInterval m) :
     complementFlatHolonomy (sourceRepresentative m) (referenceB m hm lambda.val).form
@@ -148,10 +131,6 @@ theorem residueB_based_holonomy (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetRe
     SourceCanonicalHolonomyReadback.fixedFull_eq_framedPullback,
     SourceCanonicalHolonomyReadback.nativeSourceRepresentation] using he
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNormalizedBHolonomyReadback.LAST.txt" "BH:04:ORIGINAL_REPRESENTATION_READBACK_NOT_PASS")
-  Lean.logInfo "BH:04:ORIGINAL_REPRESENTATION_READBACK_NOT_PASS"
-
 theorem referenceB_original_model (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResidueInterval m) :
     complementFlatHolonomy (sourceRepresentative m) (referenceB m hm lambda.val).form
       (referenceB m hm lambda.val).mem_su2 (referenceB m hm lambda.val).smooth
@@ -175,7 +154,4 @@ theorem residueB_original_model (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetRe
   exact (residueB_based_holonomy m hm lambda).trans
     (SourceCanonicalHolonomyReadback.full_canonical_original_model m hm lambda)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNormalizedBHolonomyReadback.LAST.txt" "BH:05:SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "BH:05:SOURCE_EOF_NOT_PASS"
 end KnotHolonomy.ProofExecution20261021.SourceNormalizedBHolonomyReadback

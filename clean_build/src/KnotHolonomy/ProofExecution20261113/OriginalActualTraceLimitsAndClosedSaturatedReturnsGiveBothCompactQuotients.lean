@@ -1,6 +1,5 @@
 import Mathlib.Topology.Compactness.CountablyCompact
 import KnotHolonomy.ProofExecution20261113.OriginalFullZeroTraceGivesItsActualEscapingSequenceAndEnergyRows
-import KnotHolonomy.ProofExecution20261113.OriginalWeakGaugeOrbitsSeparateEveryActualRestrictedQuotient
 
 noncomputable section
 open Set Function Filter TopologicalSpace Topology

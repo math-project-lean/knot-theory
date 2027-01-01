@@ -6,7 +6,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalPositiveHalfFiniteMixedNor
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B997:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_THREE_PUBLISHED_MIXED_JET_PARENTS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -191,7 +185,6 @@ private theorem sum_jet {r : ℝ} {N : ℕ} {u v : Fin N → X → ℝ} {i : Fin
       Finset.sum_congr rfl (fun j _ => (h j).2.2 φ hφ hc hs)
     _ = _ := Finset.sum_neg_distrib _
 
-run_cmd recordBoundary "SAME_HALF_SMOOTH_TEST_AND_FINITE_EXPRESSION"
 
 private abbrev Table := ℕ → List Dir → X → ℝ
 
@@ -564,6 +557,5 @@ let E4 := S4StereographicMetric.E4;
     (fun i j => (hCoeffs i j).1) (fun i j => (hCoeffs i j).2)
     z₀ z₁ z₂ hRows hWords hRead
 
-run_cmd recordBoundary "SAME_TRIANGULAR_MIXED_TOWER"
 
 end KnotHolonomy.ProofExecution20261113.OriginalPositiveHalfFiniteMixedNormalTangentialTower

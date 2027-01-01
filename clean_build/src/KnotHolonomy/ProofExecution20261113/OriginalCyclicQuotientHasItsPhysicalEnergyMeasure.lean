@@ -14,7 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalCyclicQuotientHasItsPhysic
 private def recordBoundary (label : String) : IO Unit :=
   IO.eprintln ("B928:" ++ label ++ ":NOT_PASS")
 
-#eval recordBoundary "ORIGINAL_CYCLIC_MAP_AND_ROUND_MEASURE_BEGIN"
 
 theorem the_original_quotient_round_volume_integrates_its_same_exterior_energy :
 let E5 := S4StereographicMetric.E5;
@@ -115,9 +114,7 @@ let A := {p : S | z5 p = 0};
     hSameEnergy, hIntegral, ?_⟩
   rw [hIntegral, div_eq_iff hνr.ne', zero_mul]
 
-#eval recordBoundary "SAME_QUOTIENT_INTEGRAL_AND_VANISHING_END"
 
 end KnotHolonomy.ProofExecution20261113.OriginalCyclicQuotientHasItsPhysicalEnergyMeasure
 
-#eval IO.eprintln "B928:SOURCE_EOF:NOT_PASS"
 

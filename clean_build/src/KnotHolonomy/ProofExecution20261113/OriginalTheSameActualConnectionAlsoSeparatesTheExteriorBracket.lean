@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheActualGaugeTraceIsTheNegativeSumOfTheTwoNormalizedRows
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002RealizationDifferentialRows
 
 noncomputable section
 set_option autoImplicit false

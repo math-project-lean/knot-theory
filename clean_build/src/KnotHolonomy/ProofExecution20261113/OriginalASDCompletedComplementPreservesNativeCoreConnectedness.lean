@@ -19,12 +19,6 @@ universe u
 
 open _root_.Topology
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1086:{stage}:NOT_PASS"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem preconnected_ambient_attachment
     {X : Type*} [TopologicalSpace X] (A : Set X) [PreconnectedSpace X] :
@@ -184,7 +178,6 @@ private theorem adapted_chart_punctured_neighborhood
   exact mem_closure_image
     (c.continuousOn.continuousAt (c.open_source.mem_nhds (hS ⟨w,hw,rfl⟩))) hY
 
-run_cmd recordBoundary "ACTUAL_COMPLETION_AND_LOCAL_CHARTS_DONE"
 
 private theorem preconnected_open_axis_deletion
     {M : Type*} [TopologicalSpace M] [PreconnectedSpace M] (Z : Set M)
@@ -255,6 +248,5 @@ theorem same_native_completion_and_deleted_axis_are_preconnected_from_the_actual
     exact hDense
   · exact isPreconnected_iff_preconnectedSpace.mp hPre
 
-run_cmd recordBoundary "ORIGINAL_PRECONNECTED_COMPLEMENT_DONE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedComplementPreservesNativeCoreConnectedness

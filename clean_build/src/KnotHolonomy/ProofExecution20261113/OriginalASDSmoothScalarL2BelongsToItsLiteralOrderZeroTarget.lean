@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientNativeScalarSecondJet
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverGeometry
 import KnotHolonomy.ProofExecution20261113.OriginalASDTargetSmoothCompactExhaustionMultipliers
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompactScalarCutoffsPreserveNativeTargetTensors
 
@@ -8,7 +7,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -18,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSmoothScalarL2BelongsTo
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1001:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8d9e4a2b8ef7_B1001_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem representative_memLp {P E : Type*} [MeasurableSpace P]
     [NormedAddCommGroup E] {μ : Measure P} (u : Lp E 2 μ) (f : P → E)
@@ -52,7 +39,6 @@ private theorem singleJet_tendsto {β : Fin 1 → Type*} [∀ j, TopologicalSpac
     exact hf
   exact (PiLp.continuous_toLp 2 β).continuousAt.tendsto.comp h
 
-run_cmd recordBoundary "L2_AND_SINGLE_JET_DECLS_DONE"
 
 private theorem smooth_cutoff_tensor_has_full_axis_lift
     {K : Representative} {disk : ImmersedDisk K} {G : Completion.Geometry disk}
@@ -108,7 +94,6 @@ private theorem smooth_cutoff_tensor_has_full_axis_lift
         simp [originalActualOffAxisCoverTensor, hyOff]
     exact (contDiffAt_const.congr_of_eventuallyEq hFzero).contDiffWithinAt
 
-run_cmd recordBoundary "ACTUAL_FULL_AXIS_LIFT_DECL_DONE"
 
 theorem the_same_smooth_scalar_with_L2_coefficients_lies_in_the_actual_zero_jet_closure :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -246,7 +231,5 @@ theorem the_same_smooth_scalar_with_L2_coefficients_lies_in_the_actual_zero_jet_
   let result : W := ⟨v, hv⟩
   exact ⟨result, core, C, χ, rfl, hχ, hValue, hLimit⟩
 
-run_cmd recordBoundary "ORIGINAL_ORDER_ZERO_CLOSURE_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSmoothScalarL2BelongsToItsLiteralOrderZeroTarget

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSameSelectedOutgoingReferenceHasItsExactRealRotationPeriod
-import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarNativeDomain
 import Mathlib.Algebra.Ring.Periodic
 
 noncomputable section

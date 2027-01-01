@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherFullAxisSignedPrincipal
-import KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix
 
 noncomputable section
 

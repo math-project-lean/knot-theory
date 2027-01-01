@@ -16,21 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameSpectralDuhamelAndKernelUniq
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B670:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_338609d50926_B670_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B670" then
-    IO.FS.withFile "B670_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 theorem actual_spectral_multiplier_gives_the_exact_inhomogeneous_duhamel_formula :
     ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -128,7 +113,6 @@ theorem actual_spectral_multiplier_gives_the_exact_inhomogeneous_duhamel_formula
   rw [hcalc]
   abel
 
-run_cmd recordBoundary "SAME_SPECTRAL_DUHAMEL_READY"
 
 private theorem projectedContinuousKernelUnique
     {X F : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]
@@ -215,7 +199,6 @@ private theorem projectedContinuousKernelUnique
     ContinuousLinearMap.adjoint.injective (by simpa using hAdjZero)
   exact sub_eq_zero.mp hDiffZero
 
-run_cmd recordBoundary "PROJECTED_ADJOINT_TEST_READY"
 
 theorem same_projected_continuous_round_kernels_with_equal_l2_actions_are_pointwise_equal :
     letI : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace;
@@ -246,7 +229,5 @@ theorem same_projected_continuous_round_kernels_with_equal_l2_actions_are_pointw
     S4OutwardRoundVolumeMeasure.roundVolume_finite_open_positive.2
   exact projectedContinuousKernelUnique S4RoundVolume.roundVolume P K L hK hL hP hproj haction
 
-run_cmd recordBoundary "ACTUAL_ROUND_KERNEL_UNIQUENESS_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameSpectralDuhamelAndKernelUniqueness

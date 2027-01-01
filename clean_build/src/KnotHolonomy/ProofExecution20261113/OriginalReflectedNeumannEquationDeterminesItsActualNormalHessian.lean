@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import KnotHolonomy.ProofExecution20261113.OriginalReflectedCollarHasItsSmoothActualTangentialCoefficients
 import KnotHolonomy.ProofExecution20261113.OriginalReflectedNormalFactorsActOnTheActualWeakJet
-import KnotHolonomy.ProofExecution20261113.OriginalSphereCollarCoefficientsSeparateTheirNormalPowers
-import KnotHolonomy.ProofExecution20261113.OriginalUnitSphereNormalCollarHasActualMetricAndJacobian
 
 noncomputable section
 open Filter Set MeasureTheory
@@ -15,7 +13,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalReflectedNeumannEquationDeterminesItsActualNormalHessian
 
-#eval IO.eprintln "B985:START:NOT_PASS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -175,7 +172,6 @@ private theorem positive_normal (O : OMap) {z : X} (hz : fold z ∈ U) :
   rw [hC]
   exact mul_pos (pow_pos hA _) (Real.sqrt_pos.2 hDet)
 
-#eval IO.eprintln "B985:ACTUAL_FOLDED_DOMAIN_AND_POSITIVE_NORMAL_BLOCK:NOT_PASS"
 
 private theorem component_weak_product {r R : ℝ} (hr : 0 < r) (hrR : r < R) (hR : R < 1)
     (O : OMap) (g : Fin 4 → L r) (H : Fin 4 → Fin 4 → L r)
@@ -245,7 +241,6 @@ private theorem divergence_eq_forcing {r R : ℝ} (hr : 0 < r) (hrR : r < R) (hR
   filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet, hTest] with x hx hZero
   exact sub_eq_zero.mp (hZero hx)
 
-#eval IO.eprintln "B985:SUMMED_WEAK_PRODUCT_AND_AE_FORCING:NOT_PASS"
 
 private theorem tangent_entry {r : ℝ} (O : OMap) (g : Fin 4 → L r) (H : Fin 4 → Fin 4 → L r)
     (x : X) {i j : Fin 4} (hi : i ≠ n) :
@@ -379,7 +374,5 @@ let E4 := S4StereographicMetric.E4;
   rw [mul_comm (H n n x)]
   linarith only [hDiv]
 
-#eval IO.eprintln "B985:RECOVERED_ACTUAL_NORMAL_NORMAL_HESSIAN:NOT_PASS"
-#eval IO.eprintln "B985:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalReflectedNeumannEquationDeterminesItsActualNormalHessian

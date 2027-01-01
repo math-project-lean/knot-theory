@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSphereCollarCoefficientsSeparateTheirNormalPowers
-import KnotHolonomy.ProofExecution20261113.OriginalUnitSphereNormalCollarHasActualMetricAndJacobian
 import KnotHolonomy.ProofExecution20261113.OriginalHalfSpaceReflectionPreservesActualDivCurlAndNeumannJets
 import KnotHolonomy.ProofExecution20261113.OriginalUnitSphereCollarPullsBackTheSameWeakH1Jet
 import KnotHolonomy.ProofExecution20261113.OriginalReflectedCollarHasItsSmoothActualTangentialCoefficients
@@ -8,7 +7,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -17,12 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalReflectedNeumannForcingHas
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B984:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_FIVE_REFLECTED_FORCING_PARENTS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -178,7 +171,6 @@ private theorem forcing_even_ae (r : ℝ) (hr : 0 < r) (hK : K r ⊆ U) (O : OMa
     have hrt : 0 < t (Rf z) := by rw [reflect_t]; exact neg_pos.mpr (lt_of_not_ge htz)
     rw [fold_neg z (le_of_not_ge htz), hNeg ⟨hzr,hrt⟩]
 
-run_cmd recordBoundary "SAME_COLLAR_VOLUME_AND_AE_REFLECTION"
 
 private theorem fold_maps_ball (r : ℝ) : MapsTo fold (Q r) (Q r) := by
   intro z hz
@@ -336,6 +328,5 @@ let E4 := S4StereographicMetric.E4;
   exact ⟨forcing_even_ae r hr hKr O f h hEq,
     fun w _ => word_weak hr hrR hK (forcing_smooth O hh) w⟩
 
-run_cmd recordBoundary "SAME_ALL_TANGENTIAL_FORCING_JETS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalReflectedNeumannForcingHasItsActualTangentialWeakJets

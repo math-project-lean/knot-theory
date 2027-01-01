@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.ChartSmoothMetricFrame
-import KnotHolonomy.ProofExecution20261113.TensorHSReadout
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Source0702NormalizationProbe
 import KnotHolonomy.ProofExecution20261021.SourceExistingClassicalApplications
-import KnotHolonomy.ProofContracts20261013.GeometryOriginalInvariants
 
 noncomputable section
 set_option autoImplicit false

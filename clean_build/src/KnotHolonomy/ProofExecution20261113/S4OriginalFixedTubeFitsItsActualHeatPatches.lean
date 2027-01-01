@@ -12,24 +12,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4OriginalFixedTubeFitsItsActualHeatPatches
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B757:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d9be6f3462e8_B757_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B757" then
-    IO.FS.withFile "B757_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem smallForAll (k : ℕ) (r : Fin k → ℝ) (hr : ∀ i, 0 < r i) :
     ∃ ε : ℝ, 0 < ε ∧ ε < Real.pi / 4 ∧ ∀ i, 2 * ε < r i := by
@@ -104,7 +86,6 @@ private theorem native_stereo_rotation (c : Bool) (θ : ℝ) (v : S4Stereographi
   · simp only [sphereMap_infinity_original]
     exact (RoundS4CyclicGeometry.chartInfinity_equivariant θ v).symm
 
-run_cmd recordBoundary "UNIFORM_RADIUS_AND_LITERAL_STEREOGRAPHIC_ROTATION"
 
 set_option linter.unusedTactic false in
 theorem the_original_fixed_tube_uses_its_same_heat_patch_inverse :
@@ -184,7 +165,6 @@ let Z := E4 × E4;
     change (Tube (center,z) : E5) = Real.cos (radius z) • ((center : S4) : E5) +
       Real.sin (radius z) • (Real.cos φ • v₃ + Real.sin φ • v₄)
     rw [hTubeValue center z, hNormal, smul_smul, sincTimesRadius]
-  run_tac do liftM (recordBoundary "SAME_TUBE_VALUE_AND_POLAR_FORMULA")
   refine ⟨hPolarValue, ?_⟩
   intro θ x
   have hAngle : InnerProductGeometry.angle (y : E5) (x : E5) ≤ 2 * radius z := by
@@ -223,9 +203,7 @@ let Z := E4 × E4;
   have hf₀ : Fnormal i (0,b) = b := congrArg Prod.fst (hDiagonal i b hb)
   have hImage₀ : N i (0,b) = y :=
     (hChart i (0,b) hBase).2.2.symm.trans ((congrArg (p i) hf₀).trans hp)
-  run_tac do liftM (recordBoundary "ACTIVE_PATCH_SAME_COORD_LINV_AND_NATIVE_POINTS")
   exact ⟨b, hb, hp, hχ, hp₁, hw, hPoint, hCoord, hSecond, hImage, hImage₀⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalFixedTubeFitsItsActualHeatPatches

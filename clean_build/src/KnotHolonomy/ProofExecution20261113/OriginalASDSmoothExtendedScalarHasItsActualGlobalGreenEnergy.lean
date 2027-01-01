@@ -1,10 +1,8 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCartanEnergyVanishesFromItsActualSignedCutoffIdentities
-import KnotHolonomy.ProofExecution20261113.OriginalASDCartanGreenFluxVanishesAlongTheActualEndCutoffs
 import KnotHolonomy.ProofExecution20261113.OriginalAmbientCutoffTestHasActualDeletedAxisH1Approximants
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenPassesBothActualJetsToItsCutoff
 import KnotHolonomy.ProofExecution20261113.OriginalAmbientCutoffTestOfBoundedSmoothScalarHasActualCoreApproximants
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameMovingFullAxisCutoffSuppliesEveryActualGreenTest
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -21,21 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSmoothExtendedScalarHas
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1372:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1372_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_33d0c1f75995_B1372_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 
@@ -411,7 +394,6 @@ theorem the_same_smooth_extended_scalar_obeys_the_global_native_green_energy :
       · exact le_max_left _ _
       · exact le_max_right _ _
     linarith
-  run_tac liftM (recordBoundary "SAME_MOVING_CUTOFF_AND_SHELLS")
   let ambient : P → Completion.Ambient disk := Subtype.val
   let band (a b : ℝ) : Set P := {q | q ∈ region false ∧ time false q ∈ Icc a b}
   let base := KnotHolonomy.Dots.Development.SphereIntegration.patchedConeMeasure
@@ -607,7 +589,6 @@ theorem the_same_smooth_extended_scalar_obeys_the_global_native_green_energy :
       rw [hZero,real_inner_smul_right]
     refine ⟨hF,hE,?_⟩
     exact (congrArg (fun f : P → ℝ => ∫ p, f p ∂μ) (funext hPairValue)).symm.trans hEq
-  run_tac liftM (recordBoundary "SAME_BOTH_NATIVE_JET_LIMITS")
   have hFluxLim := (cartan1055% "shell_integrals_tend_to_zero") shell hShellMeas hOff (M + M)
     (ENNReal.add_ne_top.mpr ⟨hM.ne, hM.ne⟩) hShellBound
     (fun p => ‖grad T p‖) (fun p => ‖zero V p‖) hGrad₂.norm hV₂.norm
@@ -626,6 +607,5 @@ theorem the_same_smooth_extended_scalar_obeys_the_global_native_green_energy :
   have hSameLim := hRhsLim.congr (fun n => (hGreen n).2.2.symm)
   exact ⟨hGreen,hFluxLim,tendsto_nhds_unique hPairLim hSameLim⟩
 
-run_cmd recordBoundary "ACTUAL_GLOBAL_GREEN_ENERGY"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSmoothExtendedScalarHasItsActualGlobalGreenEnergy

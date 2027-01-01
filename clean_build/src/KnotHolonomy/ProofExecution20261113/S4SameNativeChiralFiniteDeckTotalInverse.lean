@@ -23,34 +23,17 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
 
 open scoped _root_.Topology
 
-private def b609Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B609:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bc8254c59bc2_B609_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B609" then
-    IO.FS.withFile "B609_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b609Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.S4SameNativeChiralFiniteDeckTotalInverse
 
 local elab "b609_checked " label:str body:term : term <= expected => do
   let boundary := label.getString
-  liftM (b609Boundary (boundary ++ "_ELAB_BEGIN"))
   let proof ← Lean.Elab.Term.elabTermEnsuringType body expected
   Lean.Elab.Term.synthesizeSyntheticMVarsNoPostponing
   let proof ← Lean.instantiateMVars proof
   if proof.hasMVar || proof.hasSorry then
     throwError "incomplete original geometric field at {boundary}"
-  liftM (b609Boundary (boundary ++ "_KERNEL_BEGIN"))
   let checked ← Lean.Meta.abstractProof proof
-  liftM (b609Boundary (boundary ++ "_KERNEL_DONE"))
   pure checked
 
 private theorem inverse_of_supplied_total_maps.{u, v, w}
@@ -72,9 +55,7 @@ private theorem inverse_of_supplied_total_maps.{u, v, w}
     inferInstance inferInstance R Rinv hR (fun p => (D p).toLinearEquiv)
     k hk hContinuous hPeriod
 
-run_cmd b609Boundary "B617_EXPLICIT_MAP_ADAPTER"
 
-run_cmd b609Boundary "EXACT_B570_B617_FIELD_CHECKS"
 
 -- The proof markers identify the established geometric interfaces.
 set_option linter.unusedTactic false in
@@ -125,8 +106,6 @@ let S4 := S4StereographicMetric.S4;
  := by
   let _ : InnerProductSpace ℂ S4NativeSpinBundles.H4 :=
     PiLp.innerProductSpace (fun _ : Fin 2 ⊕ Fin 2 => ℂ)
-  run_tac do
-    liftM (b609Boundary "MAIN_ENTERED")
   intro S4 E θ
   let _ := (plusRealPrebundle E).totalSpaceTopology
   let _ := (minusRealPrebundle E).totalSpaceTopology
@@ -137,11 +116,7 @@ let S4 := S4StereographicMetric.S4;
   let _ := S4TwistedComplexVectorBundle.plusComplexVectorBundle E
   let _ := S4TwistedComplexVectorBundle.minusComplexVectorBundle E
   intro R Rinv Fund VP VM d P M hd hP hM
-  run_tac do
-    liftM (b609Boundary "NATIVE_ACTION_BINDERS")
   intro hR TP TM forwardP forwardM inverseP inverseM ν hν hPeriodP hPeriodM
-  run_tac do
-    liftM (b609Boundary "FINITE_PERIOD_BINDERS")
   let dLinear (p : S4) := (d p).toLinearIsometry.toContinuousLinearMap
   let plusLinear (p : S4) := (P p).toLinearEquiv.toLinearMap
   let minusLinear (p : S4) := (M p).toLinearEquiv.toLinearMap
@@ -160,7 +135,6 @@ let S4 := S4StereographicMetric.S4;
   have hMLinear (p : S4) (z : NativeMinus p) (x : E.Fiber p) :
       minusLinear p (z ⊗ₜ[ℂ] x) = S4NativeSpinLift.liftMinus θ p z ⊗ₜ[ℂ] dLinear p x :=
     hM p z x
-  run_tac do liftM (b609Boundary "ORIGINAL_B570_INPUT_MAPS")
   let plusTotal (q : TP) : TP := Bundle.TotalSpace.mk' TensorModel (R q.proj) (plusLinear q.proj q.snd)
   let minusTotal (q : TM) : TM := Bundle.TotalSpace.mk' TensorModel (R q.proj) (minusLinear q.proj q.snd)
   have hPlusTotal : Continuous plusTotal := b609_checked "ACTUAL_B570_PLUS"
@@ -177,7 +151,6 @@ let S4 := S4StereographicMetric.S4;
     b609_checked "B570_TRANSFER_CONTINUITY_P" (hEqPlus ▸ hPlusTotal)
   have hForwardM : Continuous forwardM :=
     b609_checked "B570_TRANSFER_CONTINUITY_M" (hEqMinus ▸ hMinusTotal)
-  run_tac do liftM (b609Boundary "ACTUAL_TWO_FORWARD_TOTAL_MAPS")
   let semiP (p : S4) : SeminormedAddCommGroup (VP p) := inferInstance
   let semiM (p : S4) : SeminormedAddCommGroup (VM p) := inferInstance
   let modP (p : S4) : Module ℂ (VP p) := TensorProduct.instModule
@@ -218,7 +191,6 @@ let S4 := S4StereographicMetric.S4;
   exact b609_checked "EXACT_NATIVE_OUTPUT"
     ⟨hForwardP, hDeckP.2.2, hDeckP.1, hForwardM, hDeckM.2.2, hDeckM.1⟩
 
-run_cmd b609Boundary "NATIVE_TOTAL_MAPS_WITH_ABSTRACT_BASE_INVERSE"
 
 theorem finite_original_chiral_deck_lifts_have_continuous_literal_total_inverses.{u} :
 letI : InnerProductSpace ℂ S4NativeSpinBundles.H4 :=
@@ -272,8 +244,6 @@ let S4 := S4StereographicMetric.S4;
   exact native_deck_given_base_right_inverse E θ d P M hd hP hM hR ν hν hPeriodP hPeriodM
 
 
-run_cmd b609Boundary "DECLARATION_1"
 
-run_cmd b609Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeChiralFiniteDeckTotalInverse

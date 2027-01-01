@@ -55,7 +55,7 @@ def ExpectedActualMovingPlateauKeepsItsSamePositiveNativeMass : Prop :=
     (∫ x in PLim, ℓ x) = α ∧
     ¬ (∀ᵐ x ∂(volume : Measure E4).restrict PLim, ∀ i j, L x i j = 0)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩

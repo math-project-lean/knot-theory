@@ -5,7 +5,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -14,12 +14,6 @@ open KnotHolonomy.ProofContracts20261013.ModuliFourGeometry
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalAdjointCoulombTargetIsItsActualCompleteBesovGraph
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1095:{stage}:NOT_PASS"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 section Gap
 variable {S F : Type*} [MeasurableSpace S] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -182,7 +176,6 @@ private theorem max_le_pRoot_and_pRoot_le_two_mul_max {p a b : ℝ}
   rw [← Real.rpow_mul (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hm),hExp,Real.rpow_one] at hh
   exact ⟨hl,hh⟩
 
-run_cmd recordBoundary "ACTUAL_CLOSED_GRAPH_AND_MOMENTS_DONE"
 
 private def finiteLpIntegral {X F : Type*} [MeasurableSpace X] [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] (μ : Measure X) [IsFiniteMeasure μ] {p : ℝ}
@@ -368,6 +361,5 @@ let E4 := S4StereographicMetric.E4;
     change defect y = 0 ↔ _
     rw [hRead]
 
-run_cmd recordBoundary "EXACT_SIGNED_COMPLETE_TARGET_DONE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAdjointCoulombTargetIsItsActualCompleteBesovGraph

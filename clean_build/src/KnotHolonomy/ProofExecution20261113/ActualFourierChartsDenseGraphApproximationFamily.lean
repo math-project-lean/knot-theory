@@ -32,20 +32,6 @@ set_option linter.unusedTactic false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 8192
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B517:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1a4d593d5080_B517_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B517" then
-    IO.FS.withFile "B517_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem original_same_physical_chart_readout_family_gives_quartic_rank_approximations :
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩;
@@ -106,8 +92,6 @@ theorem original_same_physical_chart_readout_family_gives_quartic_rank_approxima
   obtain ⟨R, _, _, hApprox⟩ :=
     DenseActualGraphFourierReadoutExtension.original_finite_fourier_readouts_and_error_extend_from_same_dense_graph
       G H W S hS m j R₀ E hRecon
-  run_tac do
-    liftM (recordBoundary "SAME_DENSE_EXTENSION")
   have hPhysical :=
     FourTorusSamePhysicalChartFiniteFourierError.original_same_physical_chart_exact_finite_fourier_error
   dsimp only at hPhysical
@@ -139,8 +123,6 @@ theorem original_same_physical_chart_readout_family_gives_quartic_rank_approxima
           change _ = (Real.sqrt (c * M i) / (r : ℝ) * ‖z‖) ^ 2
           rw [mul_pow, div_pow, Real.sq_sqrt (mul_nonneg hc (hM i)), div_eq_mul_inv]
           ring
-    run_tac do
-      liftM (recordBoundary "ONE_ACTUAL_PROJECTION_AND_CORE_ERROR")
     obtain ⟨T, _, hTFinite, hTRank, hTError⟩ := hApprox P ε hε hCoreError
     have hScale : (∑ i : Fin m, ‖E i‖ * ε i) = C₀ / (r : ℝ) := by
       change (∑ i : Fin m, ‖E i‖ * (Real.sqrt (c * M i) / (r : ℝ))) =
@@ -149,8 +131,6 @@ theorem original_same_physical_chart_readout_family_gives_quartic_rank_approxima
     refine ⟨T, hTFinite, hTRank.trans (Nat.mul_le_mul_left m hPRank), ?_⟩
     intro z
     simpa only [hScale] using hTError z
-  run_tac do
-    liftM (recordBoundary "ORIGINAL_QUARTIC_RANK_AND_RECIPROCAL_ERROR")
   let A (r : ℕ) : G →L[ℂ] H :=
     if hr : 1 ≤ r then Classical.choose (hPositive r hr) else 0
   have hChosen (r : ℕ) (hr : 1 ≤ r) :
@@ -176,6 +156,5 @@ theorem original_same_physical_chart_readout_family_gives_quartic_rank_approxima
     have hEval : A r = 0 := dite_eq_right hr
     exact Eq.mpr (congrArg (fun T : G →L[ℂ] H => FiniteDimensional ℂ T.range) hEval) hZero
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.ActualFourierChartsDenseGraphApproximationFamily

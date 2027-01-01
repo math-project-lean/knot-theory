@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff InnerProductSpace ENNReal BigOperators
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 350000
@@ -23,12 +23,6 @@ set_option synthInstance.maxHeartbeats 100000
 open Function
 open scoped FourierTransform
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1197:{stage}:NOT_PASS {← IO.monoMsNow}"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev TimeL2 (V : Type*) [NormedAddCommGroup V] := Lp (α := ℝ) V 2 volume
 private abbrev STime := SchwartzMap ℝ ℂ
@@ -134,7 +128,6 @@ private theorem scalarSource_dense (w : ℝ) : DenseRange (fun s : STime => (sou
   rw [← SchwartzMap.toLp_fourier_eq]
   exact (F.symm_apply_apply _).symm
 
-run_cmd recordBoundary "SAME_SCALAR_SCHWARTZ_FOURIER"
 
 private theorem smooth_deriv {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {f : ℝ → V} (h : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (deriv f) :=
@@ -301,7 +294,6 @@ private theorem compactScalarSource_dense (w : ℝ) :
   refine mem_closure_of_tendsto (compactSource_limit w s) (Eventually.of_forall fun n => ?_)
   exact ⟨⟨truncateSchwartz s n, (timeCutoff_compact n).smul_right⟩,rfl⟩
 
-run_cmd recordBoundary "DENSE_ACTUAL_COMPACT_TIME_SOURCES"
 
 section FiniteModes
 
@@ -489,7 +481,6 @@ private theorem symbol_on_sources (b : HilbertBasis ℕ ℂ V) (freq : Bool → 
   · simp only [ite_eq_right hj,mul_zero]
 
 end FiniteModes
-run_cmd recordBoundary "TRUE_FINITE_MODAL_INPUTS_AND_THEIR_SIX_SLOTS"
 
 private theorem bounded_time_multiplier {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     (c : ℝ → ℝ) (hc : Continuous c) (C : ℝ) (hC : ∀ t, ‖c t‖ ≤ C) :
@@ -671,7 +662,6 @@ theorem same_normal_inverse_cutoff_is_approximated_in_all_six_actual_jets_by_smo
     refine symbol_on_sources b freq e Tww (fun a => (ang a : ℂ)^2 / (q a : ℂ)) hww _ _ _ ?_
     intro j t
     rw [hNormal,cancel_complex_weight _ _ (hWeight t j),fourier_schwartz_smul] <;> rfl
-  run_tac liftM (recordBoundary "ACTUAL_SIX_OPERATORS_ON_COMPACT_MODE_SOURCES")
   have hχD := smooth_deriv hχ
   have hχDD := smooth_deriv hχD
   obtain ⟨c₁,hc₁⟩ := hcχ.exists_bound_of_continuous hχD.continuous
@@ -807,6 +797,5 @@ theorem same_normal_inverse_cutoff_is_approximated_in_all_six_actual_jets_by_smo
   simp only [coefficient_of_finite_sum]
   split <;> simp_all
 
-run_cmd recordBoundary "ALL_SIX_ACTUAL_CUTOFF_GRAPH_LIMITS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseHasActualSmoothFiniteModeCutoffApproximants

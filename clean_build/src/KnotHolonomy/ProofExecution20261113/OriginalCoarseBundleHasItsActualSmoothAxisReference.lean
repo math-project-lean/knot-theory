@@ -17,24 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalCoarseBundleHasItsActualSm
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B899:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_88360041cb57_B899_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B899" then
-    IO.FS.withFile "B899_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev E4 := S4StereographicMetric.E4
@@ -115,7 +97,6 @@ private theorem projected_tangent {N : E4 → Sphere} {P : Sphere → Sphere} {x
   rw [hf] at hRight
   exact hLeft.symm.trans (hMiddle.trans hRight)
 
-run_cmd recordBoundary "SAME_OPEN_RETRACTION_AND_FLAT_DERIVATIVE"
 
 private theorem form_eval_smooth {U : Set Sphere} (hU : IsOpen U)
     (a : (p : Sphere) → Vec p →L[ℝ] ℂ)
@@ -136,7 +117,6 @@ private theorem form_eval_smooth {U : Set Sphere} (hU : IsOpen U)
   simp only [Bundle.Trivial.fiberBundle_trivializationAt'] at h
   exact h.contMDiffWithinAt
 
-run_cmd recordBoundary "LITERAL_SMOOTH_COTANGENT_FORMS_EVALUATE_ON_TANGENTS"
 
 
 set_option linter.unusedTactic false in
@@ -400,7 +380,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
       (fun i hi => ⟨(hU i).1,hVOpen i,(fun p hp => (hMapAxis i hi p hp).1),
         (hU i).2.2.2.1,(hU i).2.2.2.2.1,(fun p hp => (hMapAxis i hi p hp).2)⟩)
       (fun i hi j hj p hp => hDownEq i hi j hj p hp)
-  run_tac liftM (recordBoundary "SAME_B898_COARSE_ATLAS_AND_EXACT_B896_PULLED_AXIS_FORMS")
   obtain ⟨W,a₀,hWOpen,hWAxis,hA₀,hChanges,hNearAxis⟩ :=
     OriginalAxisConnectionFormsExtendAcrossTheSameCoarseAtlas.the_original_axis_connection_forms_extend_across_the_same_coarse_atlas
       Sphere V g0 hVOpen hAllCover hG0Smooth hG0SU hG0Id hG0Mul
@@ -430,7 +409,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
       (fun i a b => by rw [hBaseSets]; exact (hA₀ i).1 a b)
       (fun i j p hp => hChanges i j p ⟨(hMem i p).mp hp.1,(hMem j p).mp hp.2⟩)
       (fun i p hp => (hA₀ i).2 p ((hMem i p).mp hp))
-  run_tac liftM (recordBoundary "SAME_B894_COEFFICIENTS_AND_B892_ACTUAL_SMOOTH_REFERENCE_CONNECTION")
   have hLocalAxis (i : Sphere) (hi : i ∈ Axis) :
       ∃ (c : Bool) (y₀ : E2) (R₀ ρ : ℝ),
         i = N c (emb y₀) ∧ 0 < ρ ∧ ρ < R₀ ∧ R₀ < Real.pi / 2 ∧ ρ ≤ 1 ∧
@@ -503,7 +481,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     obtain ⟨hValue,h01,h10,_⟩ := hAxisFormula x hxFlat v
     exact ⟨hBeta, (congrArg (fun A : Mat => A 0 1) (hBeta.trans hValue.symm)).trans h01,
       (congrArg (fun A : Mat => A 1 0) (hBeta.trans hValue.symm)).trans h10⟩
-  run_tac liftM (recordBoundary "SAME_CENTERED_CHART_HAS_LITERAL_DIAGONAL_AXIS_READOUT")
   exact ⟨q,hT,retract,tube,axisChart,P,ε,U,s,hε,hεHalf,hD,hOpenQ,hSurj,hQVals,hQFix,hFiber,
     hProjSmooth,hProjVals,hProjQ,hTubeVals,hAxisChartVals,hCoordinates,hU,hAxisU,hOffAxis,
     hGSmooth,hGSU,hGId,hGMul,hGDeck,hPhase,hAxisUp,
@@ -513,8 +490,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     (fun i s₀ p hp => hB₀Read i s₀ p ((hMem i p).mpr hp)),hB₀Leibniz,hB₀Metric,
     hBetaSmooth,(fun i => (hA₀ i).2),hChanges,hBetaAxis,hLocalAxis⟩
 
-run_cmd recordBoundary "EXACT_ORIGINAL_AXIS_REFERENCE_CONTRACT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalCoarseBundleHasItsActualSmoothAxisReference

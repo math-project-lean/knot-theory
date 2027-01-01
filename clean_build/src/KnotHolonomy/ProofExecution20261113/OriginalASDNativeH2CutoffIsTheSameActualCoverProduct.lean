@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 450000
@@ -18,18 +18,6 @@ universe u
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisMeasuredJetClosureReturnsToItsActualH2Domain
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyFourierInverseReturnsToItsActualPhysicalH2
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1186:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2eb0276a9ea0_B1186_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -130,7 +118,6 @@ private def literalOriginalJudgment : Prop :=
               aχ.val.val = actualOriginalCoverTensorDescend S hGeom s 0 (crop χ θ) ∧
               (Cut x).val = ASDDomains.jetMap E J S.atlas g μ Aref Dref 0 2 aχ
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev V := Model 4
 private abbrev BaseLp (Q : Set V) (F : Type*) [NormedAddCommGroup F] :=
@@ -270,7 +257,6 @@ private theorem support_cutoff {F : Type*} [NormedAddCommGroup F] [NormedSpace �
   exact hx (show chi x • f x = 0 by change chi x = 0 at he; rw [he, zero_smul])
 
 
-run_cmd recordBoundary "BOUNDED_ACTUAL_PRODUCT_ON_THE_21_LP_SLOTS"
 
 
 private theorem cutoffSlots_formula {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -378,7 +364,6 @@ private theorem measured_jet_unique {F : Type*} [NormedAddCommGroup F] [NormedSp
     · funext i j
       exact Lp.ext ((hy.2.2 i j).trans (hy'.2.2 i j).symm)
 
-run_cmd recordBoundary "SAME_EXACT_VALUE_FIRST_AND_SECOND_CUTOFF_PRODUCT_RULES"
 
 
 
@@ -444,7 +429,6 @@ private theorem exact_core_dense {A : Type*} [NormedAddCommGroup A] [NormedSpace
   rintro _ ⟨a,rfl⟩
   exact ⟨entry a, Set.mem_range_self a, rfl⟩
 
-run_cmd recordBoundary "SMOOTH_ZERO_EXTENSION_AND_DENSE_EXACT_CORE"
 
 
 set_option linter.style.haveILetI false in
@@ -483,7 +467,6 @@ theorem same_native_H2_cutoff_has_the_literal_product_in_each_of_its_actual_slot
   dsimp only
 
   intro hGeom hAdj hTan s Q hQ hQU X hX read hRead chi hChi hChiQ hInvariant
-  run_tac liftM (recordBoundary "EXACT_NATIVE_H2_CARRIER_AND_GIVEN_READ")
   let E := S.bundle
   let J := S.adjoint
   let g := S.metricData.metric
@@ -521,7 +504,6 @@ theorem same_native_H2_cutoff_has_the_literal_product_in_each_of_its_actual_slot
     @the_same_measured_full_axis_jet_closure_has_a_bounded_original_H2_return.{u}
       K disk ν omega S hGeom hAdj hTan s Q hQ hQU
   obtain ⟨restore,hImage,hRestore⟩ := hNative
-  run_tac liftM (recordBoundary "B1164_SAME_NATIVE_CLOSURE_RETURN_TYPED")
   have hClosure : (X : Set N) = closure (Set.range embed) := hX
   obtain ⟨ofCore,hd,hEmbed⟩ := exact_core_dense X embed hClosure
   let Product : Local →L[ℝ] Local := cutoffSlots (F := Tensor) hQ chi hChi
@@ -553,7 +535,6 @@ theorem same_native_H2_cutoff_has_the_literal_product_in_each_of_its_actual_slot
     · exact hθ.1.continuousOn
     · exact fun _ hz => hz.1
     · exact actual_full_source_subset_closure_off_axis ν C.chart
-  run_tac liftM (recordBoundary "ACTUAL_OFF_AXIS_LIFT_UNIQUE_ON_WHOLE_SOURCE")
   have goodCrop (a : Core) : Good (carve (lift a)) := by
     have he : carve (lift a) = fun z => chi z • lift a z := cutBy_eq_product hChiU _
     refine ⟨cutBy_smooth hU hChi hChiU (hLift a).1, ?_, ?_⟩
@@ -575,7 +556,6 @@ theorem same_native_H2_cutoff_has_the_literal_product_in_each_of_its_actual_slot
     change measuredJets μQ (cutBy U chi (lift a)) (act (ofCore a))
     rw [cutBy_eq_product hChiU (lift a)]
     exact cutoffSlots_on_measured_jet hQ hQU hU hChi (hLift a).1 h0
-  run_tac liftM (recordBoundary "LITERAL_CROP_HAS_ALL_21_PRODUCT_SLOTS")
   have hCoreZ (a : Core) : act (ofCore a) ∈ Z :=
     Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨carve (lift a),goodCrop a,jetCrop a⟩)
   have hAllZ (x : X) : act x ∈ Z :=
@@ -590,7 +570,6 @@ theorem same_native_H2_cutoff_has_the_literal_product_in_each_of_its_actual_slot
   have hCutCore (a : Core) :
       ∃ aχ : Core, aχ.val.val = descend (carve (lift a)) ∧ (Cut (ofCore a)).val = embed aχ :=
     hRestore (forward (ofCore a)) (carve (lift a)) (goodCrop a) (jetCrop a)
-  run_tac liftM (recordBoundary "CODRESTRICTED_ACTUAL_CUT_ON_THE_SAME_NATIVE_H2")
   have hReadCutCore (a : Core) : read (Cut (ofCore a)) = act (ofCore a) := by
     obtain ⟨aχ,ht,hj⟩ := hCutCore a
     have hcpt : HasCompactSupport (carve (lift a)) :=
@@ -605,7 +584,6 @@ theorem same_native_H2_cutoff_has_the_literal_product_in_each_of_its_actual_slot
     have hReadCut : measuredJets μQ (carve (lift a)) (read (Cut (ofCore a))) :=
       hRead aχ (Cut (ofCore a)) hj (carve (lift a)) (goodCrop a).1.contDiffOn hOff
     exact measured_jet_unique hReadCut (jetCrop a)
-  run_tac liftM (recordBoundary "B1148_EXACT_DESCENT_READ_INTERTWINES_ON_SMOOTH_CORE")
   have hBoth (x : X) : read (Cut x) = act x :=
     hd.induction_on (p := fun y => read (Cut y) = act y) x
       (isClosed_eq (read.continuous.comp Cut.continuous) act.continuous) hReadCutCore
@@ -620,9 +598,7 @@ theorem same_native_H2_cutoff_has_the_literal_product_in_each_of_its_actual_slot
     obtain ⟨aχ,ht,hj⟩ := hCutCore a
     have hsame : carve (lift a) = carve theta := cutBy_congr (agrees a ⟨hs,htheta⟩)
     exact ⟨aχ,ht.trans (congrArg descend hsame),hj⟩
-  run_tac liftM (recordBoundary "SAME_21_READS_AND_EVERY_ORIGINAL_CUTOFF_CORE")
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms same_native_H2_cutoff_has_the_literal_product_in_each_of_its_actual_slots
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2CutoffIsTheSameActualCoverProduct

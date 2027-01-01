@@ -14,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalSU2ChartTransportPreserves
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B893:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a581f3687c57_B893_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B893" then
-    IO.FS.withFile "B893_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open Filter Function
 open scoped BigOperators
@@ -124,7 +106,6 @@ private theorem matrixDerivativeConstant (M : Mat) (p : Sphere) (v : Vec p) :
   rw [scalarDerivative,mfderiv_const,_root_.zero_apply]
   rfl
 
-run_cmd recordBoundary "ORIGINAL_REAL_MANIFOLD_MATRIX_DIFFERENTIAL"
 
 private theorem unitaryLeft {M : Mat} (h : M ∈ SU) : M.conjTranspose * M = 1 :=
   Matrix.mem_unitaryGroup_iff'.mp (Matrix.mem_specialUnitaryGroup_iff.mp h).1
@@ -184,7 +165,6 @@ private theorem suDifferential {f : Sphere → Mat} {p : Sphere}
     rw [hAdj,traceAdjugateCalculation]
     exact hDetZero
 
-run_cmd recordBoundary "UNITARY_AND_DETERMINANT_DIFFERENTIAL_IN_LIE_ALGEBRA"
 
 private theorem affineComposition {R : Type} [Ring R] (x y ix iy dx dy B : R)
     (h : iy * y = 1) :
@@ -286,8 +266,6 @@ let G := Matrix.specialUnitaryGroup (Fin 2) ℂ;
     · rw [hTransport,Matrix.conjTranspose_add,hSkew₁,hSkew₂,neg_add]
     · rw [hTransport,Matrix.trace_add,hTrace₁,hTrace₂,add_zero]
 
-run_cmd recordBoundary "ACTUAL_TRANSITION_SIGN_COMPOSITION_AND_SU2_PRESERVATION"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSU2ChartTransportPreservesTheConnectionLaws

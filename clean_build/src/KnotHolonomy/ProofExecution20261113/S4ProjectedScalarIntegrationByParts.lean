@@ -4,9 +4,6 @@ import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
 import KnotHolonomy.ProofExecution20261113.S4RoundWeightedDivergence
 import KnotHolonomy.ProofExecution20261113.S4ClosedRoundDivergenceIntegral
 import KnotHolonomy.ProofExecution20261113.S4RoundJetCoordinates
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
@@ -37,23 +34,6 @@ private abbrev c (j : Fin 5) (p : S4StereographicMetric.S4) : ℝ :=
 
 private abbrev μ := S4RoundVolume.roundVolume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B242:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_164600cd971d_B242_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B242" then
-    IO.FS.withFile "B242_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private theorem roundInner_smul (p : S4) (a : ℝ) (v w : TangentSpace (𝓡 4) p) :
@@ -86,7 +66,6 @@ private theorem projected_trace (p : S4) :
   rw [Finset.sum_sub_distrib, hc]
   norm_num [Finset.sum_const]
 
-run_cmd recordBoundary "PROJECTED_TRACE_END"
 
 theorem round_projected_divergence_and_product :
   ∀ (i : Fin 5) (p : S4StereographicMetric.S4),
@@ -146,7 +125,6 @@ theorem round_projected_divergence_and_product :
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, projected_trace, hLinear]
     ring
 
-run_cmd recordBoundary "REAL_PRODUCT_END"
 
 private theorem correction_continuous (i : Fin 5) : Continuous (fun p : S4 => 4 * c i p) := by
   have h : Continuous (c i) := continuous_subtype_val.inner continuous_const
@@ -175,7 +153,6 @@ private theorem real_integration_by_parts (i : Fin 5) (g : S4 → ℝ)
   change (∫ p, S4RoundWeightedDivergence.roundDivergence V p + w p ∂μ) = ∫ p, w p ∂μ
   rw [integral_add hDivI hWI, hDivZero, zero_add]
 
-run_cmd recordBoundary "REAL_INTEGRAL_END"
 
 private theorem complex_component_derivative (K : ℂ →L[ℝ] ℝ) (f : S4 → ℂ) (p : S4)
     (v : TangentSpace (𝓡 4) p) (hf : MDifferentiableAt (𝓡 4) 𝓘(ℝ, ℂ) f p) :
@@ -187,7 +164,6 @@ private theorem complex_component_derivative (K : ℂ →L[ℝ] ℝ) (f : S4 →
   rw [mvfderiv_eq_fderiv, ContinuousLinearMap.fderiv] at h
   exact h
 
-run_cmd recordBoundary "COMPLEX_COMPONENT_CHAIN_END"
 
 theorem round_projected_complex_integration_by_parts :
   ∀ (i : Fin 5) (f : S4StereographicMetric.S4 → ℂ),
@@ -251,7 +227,5 @@ theorem round_projected_complex_integration_by_parts :
       _ = ∫ p, (w p).im ∂μ := by rw [hImD, hImW]; exact hImIntegral
       _ = _ := integral_im hWInt
 
-run_cmd recordBoundary "FULL_COMPLEX_INTEGRAL_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ProjectedScalarIntegrationByParts

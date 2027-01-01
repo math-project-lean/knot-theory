@@ -1,5 +1,4 @@
 import Lean4.interpolate
-import Lean4.unit_interval_aux
 
 /- This file contains definitions for splitting a path `γ : Path x y` at some point `T : I`
   yielding two different paths:

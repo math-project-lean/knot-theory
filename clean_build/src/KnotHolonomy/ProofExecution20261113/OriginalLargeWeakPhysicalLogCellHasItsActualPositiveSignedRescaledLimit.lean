@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalWeakPhysicalLogNeckHasItsActualSignedMassDefectVariation
-import KnotHolonomy.ProofExecution20261113.OriginalPositiveSeparatorWindowsHaveTheirActualMeasureLimitsAndAtoms
-import KnotHolonomy.ProofExecution20261113.OriginalCapturedNativeOrbitLimitsHaveTheirActualAffineDensityIdentity.DensitySupport
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -24,7 +22,7 @@ open OriginalWeakPhysicalLogNeckHasItsActualSignedMassDefectVariation
 namespace KnotHolonomy.ProofExecution20261113.OriginalLargeWeakPhysicalLogCellHasItsActualPositiveSignedRescaledLimit
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option maxHeartbeats 3000000
 

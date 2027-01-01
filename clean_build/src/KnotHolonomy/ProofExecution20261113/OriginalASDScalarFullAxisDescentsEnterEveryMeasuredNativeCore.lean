@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameFullAxisScalarDescentsEnterTheMeasuredH2Core
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -16,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisDescentsE
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1432:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_48903bc628ec_B1432_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullCoverH2ControlsTheActualPhysicalJets
@@ -97,7 +83,6 @@ private theorem weighted_jets_zero_on_open
 
 end Locality
 
-run_cmd recordBoundary "ORIGINAL_NATIVE_JETS_ZERO_ON_OPEN_ZERO_GERM"
 
 private abbrev M4 := Model 4
 
@@ -212,7 +197,6 @@ private theorem original_volume_transfer_on_chart
     rw [hz, lintegral_zero_measure]
     exact zero_le
 
-run_cmd recordBoundary "ORIGINAL_GLOBAL_VOLUME_FROM_SAME_ADAPTED_CHART"
 
 
 private abbrev axis (i : Fin 4) : M4 := EuclideanSpace.single i (1 : ℝ)
@@ -254,7 +238,6 @@ private theorem orderedJet_sum_lp {F : Type*} [NormedAddCommGroup F] [NormedSpac
     _ ≤ _ := Finset.sum_le_sum (fun j _ =>
       lp_sum_norm_le (u j) (fun a => (hSmooth j a).aestronglyMeasurable))
 
-run_cmd recordBoundary "ALL_LITERAL_ORDERED_EUCLIDEAN_DERIVATIVES_IN_THE_SAME_FLAT_L2"
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
 set_option backward.isDefEq.respectTransparency false in
@@ -387,7 +370,6 @@ theorem the_actual_compact_full_axis_scalar_descents_enter_the_same_native_core_
   have hMtop : m ≠ ⊤ :=
     ENNReal.rpow_ne_top_of_nonneg (by norm_num) ENNReal.ofReal_ne_top
   refine ⟨m,hM,hMtop,?_⟩
-  run_tac liftM (recordBoundary "FIXED_POSITIVE_FINITE_FACTOR_FROM_THE_ACTUAL_NATIVE_VOLUME")
   intro k coord θ hθ hQθ hDeck T Jt h hOff D hD hInside Core
   let Spt := phi '' tsupport θ
   have hComp : HasCompactSupport θ := hQ.of_isClosed_subset (isClosed_tsupport θ) hQθ
@@ -404,7 +386,6 @@ theorem the_actual_compact_full_axis_scalar_descents_enter_the_same_native_core_
   have hTmeas :=
     the_same_smooth_native_tensor_has_borel_original_weighted_CFC_jets
       S hAdj hTan 0 T hTs (fun _ => 1) (measurable_const : Measurable (fun _ : P => (1 : ℝ)))
-  run_tac liftM (recordBoundary "SAME_DESCENT_MEASURABLE_AND_ALL_NATIVE_JETS_ZERO_OFF_IMAGE")
   have hOrd : ContDiff ℝ ∞ (coord ∘ θ) := coord.contDiff.comp hθ
   obtain ⟨hMem,hNorm⟩ := orderedJet_sum_lp k hQ hOrd
   have hNonneg (z : V) : 0 ≤ h z :=
@@ -450,7 +431,5 @@ theorem the_actual_compact_full_axis_scalar_descents_enter_the_same_native_core_
   · intro l
     exact (hJ l).2.trans (mul_le_mul' le_rfl hNorm)
 
-run_cmd recordBoundary "ORIGINAL_ALL_ORDER_ORBIFOLD_CORE_EXACT_READ_AND_PHYSICAL_L2"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisDescentsEnterEveryMeasuredNativeCore

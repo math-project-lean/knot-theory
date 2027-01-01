@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle
 import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordNamespaced
-import KnotHolonomy.ProofExecution20261113.S4TwistedTransitionSmoothness
-import KnotHolonomy.ProofExecution20261113.S4ProjectorFrames
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.Tangent

@@ -22,18 +22,6 @@ universe u
 open KnotHolonomy.ProofExecution20261113 Module
 open MeasureTheory
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1458:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4d2d235a9a0d_B1458_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev E4 := Model 4
 private abbrev Dir := Fin 4
@@ -296,7 +284,6 @@ private theorem norm_le_of_ae_slot_sum {A F : Type*} [NormedAddCommGroup F]
     ENNReal.toReal_ofReal (Finset.sum_nonneg fun _ _ => norm_nonneg _)] at hReal
   exact hReal
 
-run_cmd recordBoundary "BOUNDED_LOCAL_L2_RECOVERY_AND_COMPACT_TEST_HELPERS"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -428,7 +415,6 @@ theorem the_same_completed_regular_scalar_target_has_every_ordered_read_and_its_
       OriginalASDRegularCovariantJetsAreTheActualFiniteCoordinateOperators.the_same_original_regular_covariant_jets_are_finite_smooth_ordered_coordinate_jet_combinations
         S hGeom S.reference Dref a k
     exact hNative s.val.val s.val.property.1 z hz
-  run_tac liftM (recordBoundary "SAME_B1420_COVARIANT_SLOTS_AND_B1457_RECOVERY")
 
   obtain ⟨hPhys,hMap,lo,hi,hlo,_hhi,_hDensity,hLo,hHi,allReads⟩ :=
     OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension.the_actual_regular_chart_has_its_bounded_read_and_supported_zero_extension
@@ -498,7 +484,6 @@ theorem the_same_completed_regular_scalar_target_has_every_ordered_read_and_its_
       _ = ‖localSlot s j z‖ := by
         change ‖actual s j.val (c.symm z)‖ = ‖chartLp j ((embed s).ofLp j) z‖
         rw [hRead,hNative]
-  run_tac liftM (recordBoundary "SAME_COMPACT_CHART_L2_AND_ALL_NATIVE_CFC_SLOT_NORMS")
 
   have hCapExists (n : ℕ) := hRecoverBound n Q hQ hQU
   choose cap hCap hCapBound using hCapExists
@@ -542,7 +527,6 @@ theorem the_same_completed_regular_scalar_target_has_every_ordered_read_and_its_
       _ = (N * ∑ j : Fin (m+1), b j) * ‖embed s‖ := by rw [← Finset.sum_mul,mul_assoc]
       _ ≤ D * ‖embed s‖ := mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) hN.le) (norm_nonneg _)
-  run_tac liftM (recordBoundary "ORDINARY_ORDERED_CORE_JETS_HAVE_COMMON_L2_BOUND")
 
   let addCore : Core → Core → Core := nativeCoreAdd E J S.atlas g μ Aref Dref 0 m
   let smulCore : ℝ → Core → Core := nativeCoreSmul E J S.atlas g μ Aref Dref 0 m
@@ -621,7 +605,6 @@ theorem the_same_completed_regular_scalar_target_has_every_ordered_read_and_its_
   have hCoreRead (s : Core) (y : X) (hy : y.val = embed s) (w : List Dir) (hw : w.length ≤ m) :
       (fun z : V => jets w y z) =ᵐ[flat] jet w (coeff s) := by
     simpa only [jets,dite_eq_left hw] using hRead w hw s y hy
-  run_tac liftM (recordBoundary "SAME_CORE_JETS_EXTEND_TO_NATIVE_COMPLETION")
 
   have hDense (y : X) :
       ∃ (s : ℕ → Core) (ys : ℕ → X), (∀ n, (ys n).val = embed (s n)) ∧
@@ -664,7 +647,6 @@ theorem the_same_completed_regular_scalar_target_has_every_ordered_read_and_its_
       exact local_weak hU hOU (jet_smooth hU (hSmooth (s n)) word) hv hc hs i
     exact tendsto_nhds_unique ((hL.tendsto y).comp hYs)
       (((hR'.tendsto y).comp hYs).congr (fun n => (hh n).symm))
-  run_tac liftM (recordBoundary "COMPACT_ORDINARY_WEAK_PAIRINGS_PASS_TO_SAME_CLOSURE")
 
   obtain ⟨Change,hChange,_hSecondOrder⟩ :=
     OriginalASDCompletedRegularReadIdentifiesItsActualPhysicalZeroJet.the_same_regular_h2_read_identifies_the_exact_completed_physical_zero_jet
@@ -708,7 +690,6 @@ theorem the_same_completed_regular_scalar_target_has_every_ordered_read_and_its_
   rw [← hz]
   exact hChange z T (hOU hzO)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_completed_regular_scalar_target_has_every_ordered_read_and_its_actual_physical_zero
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedRegularHighTargetHasItsSameOrdinaryJets

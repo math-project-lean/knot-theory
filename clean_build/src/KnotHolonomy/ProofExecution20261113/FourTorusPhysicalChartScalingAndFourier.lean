@@ -19,20 +19,6 @@ open MeasureTheory Set Complex Function UnitAddTorus
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open scoped BigOperators ENNReal _root_.Topology InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B475:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7742a02fc219_B475_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B475" then
-    IO.FS.withFile "B475_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem scaled_pi_volume (w : ℝ) (hw : 0 < w) :
     Measure.map (fun y : Fin 4 → ℝ => w • y) volume =
@@ -69,7 +55,6 @@ private theorem physical_phase (y : Fin 4 → ℝ) (k : Fin 4 → ℤ) :
   push_cast
   ring
 
-run_cmd recordBoundary "EXACT_DILATION_VOLUME_BOX_AND_PHASE"
 
 theorem original_four_torus_physical_box_scaled_fourier_measure :
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩;
@@ -139,8 +124,6 @@ theorem original_four_torus_physical_box_scaled_fourier_measure :
     have hqMap : Measure.map q ν = (volume : Measure V).restrict C₀ := hqPreserve.map_eq
     change Measure.map (T ∘ q) ν = ENNReal.ofReal c • μ.restrict C
     rw [← Measure.map_map hT.measurable hqEmbed.measurable, hqMap, hRestrictMap]
-  run_tac do
-    liftM (recordBoundary "ACTUAL_SCALED_HAAR_MEASURE")
   have hDivideT (y : V) : divideCoordinates (T y) = y := by
     funext j
     change (w * y j) / w = y j
@@ -199,6 +182,5 @@ theorem original_four_torus_physical_box_scaled_fourier_measure :
       _ = c • ∫ x : E4 in C, φ x := by
         rw [hRestrictMap, integral_smul_measure, ENNReal.toReal_ofReal hc.le]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourTorusPhysicalChartScalingAndFourier

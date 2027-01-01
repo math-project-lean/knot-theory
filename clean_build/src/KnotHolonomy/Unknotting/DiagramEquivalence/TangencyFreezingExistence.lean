@@ -2,7 +2,6 @@ import KnotHolonomy.Unknotting.DiagramEquivalence.TangencyDiskIsolation
 import KnotHolonomy.Unknotting.DiagramEquivalence.TangencyFrozenAttachment
 import KnotHolonomy.Unknotting.DiagramEquivalence.TangencySupportedNodes
 import KnotHolonomy.Unknotting.DiagramEquivalence.RelativeStationaryFreezing
-import KnotHolonomy.Unknotting.DiagramEquivalence.ReidemeisterModelSeparation
 
 /-!
 # Actual RII freezing existence from supported nodes and disk capture

@@ -17,12 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallHasItsActualOutwar
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B947:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B215_AND_PINNED_POLAR_MEASURE"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev B := Metric.ball (0 : X) 1
@@ -622,7 +616,6 @@ private theorem flux_eq {U : Set X} (hU : IsOpen U) (hKU : K ⊆ U)
   have hSame := tendsto_nhds_unique (cutoff_div_limit hDiv) hLim
   simpa [radialFlux, flux] using hSame
 
-run_cmd recordBoundary "SAME_SPHERE_AND_RADIAL_TRACE"
 
 theorem the_actual_unit_ball_flux_and_L2_trace_use_the_same_sphere_measure :
 let E4 := S4StereographicMetric.E4;
@@ -650,6 +643,5 @@ let E4 := S4StereographicMetric.E4;
   intro U hU hKU
   exact ⟨flux_eq hU hKU, trace_bound hU hKU⟩
 
-run_cmd recordBoundary "SAME_OUTWARD_FLUX_AND_L2_TRACE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallHasItsActualOutwardFluxAndTraceBound

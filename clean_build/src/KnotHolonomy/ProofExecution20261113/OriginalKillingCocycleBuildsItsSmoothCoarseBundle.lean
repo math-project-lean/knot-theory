@@ -17,24 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalKillingCocycleBuildsItsSmo
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B854:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_534c2197f133_B854_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B854" then
-    IO.FS.withFile "B854_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev E5 := RoundS4CyclicGeometry.E5
@@ -134,7 +116,6 @@ private theorem killing_preserves_diagonal (ell : ℕ) (z : ℂ) (hUnit : killin
       exact (Matrix.commute_diagonal t (killEntries ell z)).eq
   rw [conjugate,mul_assoc,hC,← mul_assoc,su2_star_mul _ hUnit,one_mul]
 
-run_cmd recordBoundary "EXACT_KILLING_CONJUGATION_AND_ROTATION_ORBIT"
 
 private def normalCLM : E5 →L[ℝ] ℂ :=
   Complex.ofRealCLM.comp (EuclideanSpace.proj 3) + (EuclideanSpace.proj 4).smulRight Complex.I
@@ -223,7 +204,6 @@ private theorem extendAxis_smoothAt (T : TopologicalSpace.Opens Sphere) (axisPro
     funext (extendAxis_value T axisProj p)]
   exact h p
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_KILLING_ENTRIES_AND_OPEN_AXIS_CHART"
 
 set_option linter.unusedTactic false in
 theorem the_original_Killing_cocycle_builds_its_smooth_coarse_bundle :
@@ -357,7 +337,6 @@ let T : Set S := {p | basePart p ≠ 0};
     calc
       _ = g0 i j (q x) := congrArg (g0 i j) (hFix x hz).symm
       _ = _ := by rw [hDesc i j x hx,hz]; simp [conjugate,killing]
-  run_tac do liftM (recordBoundary "SAME_QUOTIENT_SATURATED_SU2_COCYCLE_DESCENDS")
   have hRegular := OriginalSphereAngularQuotientHasNativeRegularLocalInverses.the_original_sphere_angular_quotient_has_native_regular_local_inverses
     ν ell hPos hLt q hCoords
   have hSmooth0 (i j : ι) (a b : Fin 2) :
@@ -425,12 +404,10 @@ let T : Set S := {p | basePart p ≠ 0};
       have h := hDesc i j (r p) hp
       rw [hpq] at h
       exact congrArg (fun M : K => M a b) h
-  run_tac do liftM (recordBoundary "ACTUAL_REGULAR_LIFT_AND_AXIS_RETRACTION_GIVE_SMOOTH_DESCENT")
   obtain ⟨E,e,hCharts,hMetric,hTransition⟩ :=
     OriginalSmoothSU2TransitionsBuildTheirNativeSphereBundle.the_original_smooth_SU2_transitions_build_their_native_sphere_bundle
       ι V g0 hVOpen hVCover hSmooth0 hSU0 hSelf0 hComp0
   exact ⟨g0,E,e,hSmooth0,hDesc,hAxis,hCharts,hMetric,hTransition⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalKillingCocycleBuildsItsSmoothCoarseBundle

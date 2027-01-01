@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheUnshiftedPhysicalArrowNeedsOnlyTheSingleEndGaugeReading
-import KnotHolonomy.ProofExecution20261113.OriginalEachOrdinaryMatrixEquationGivesTheTranslatedFourResiduals
 
 noncomputable section
 set_option autoImplicit false

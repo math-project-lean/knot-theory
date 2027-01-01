@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedConnectionDifferenceHasAllItsActualWeakProductJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDSmoothMatrixCoefficientsMultiplyTheSameOrderedWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsRestrictUniquelyToTheSameSmallerChart
-import KnotHolonomy.ProofExecution20261113.OriginalASDZeroOrderConnectionProductsHaveTheirActualOrderedSobolevJets
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -13,18 +11,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedCartanCorrectionHasAllItsSameWeakJets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1449:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_aafd2df08e3f_B1449_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open OriginalASDWeightedConnectionDifferenceHasAllItsActualWeakProductJets
 open OriginalASDSmoothMatrixCoefficientsMultiplyTheSameOrderedWeakJets
@@ -263,7 +249,6 @@ private theorem smooth_multiplier_zero_slot (d : ℕ) (U : Set E4) (x₀ : E4) (
   have hh := hval ([] : Word) (Nat.zero_le m)
   simpa only [List.foldr_nil, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] using hh
 
-run_cmd recordBoundary "ORDERED_REAL_WEAK_TESTS_AND_SAME_MEASURE_MULTIPLIERS"
 
 private def traceNeg {A : Type*} [AddCommGroup A] [Module ℝ A]
     (g : Fin 4 → Fin 4 → ℝ) (f : Fin 4 → Fin 4 → A) : A :=
@@ -329,7 +314,6 @@ private theorem final_bound (C W D A : ℝ) (hD : 0 ≤ D)
     _ = ((1+W)*C + D)*(A+A^2) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith) hZ
 
-run_cmd recordBoundary "EXACT_TRACE_POLARIZATION_WITH_ORIGINAL_SIGNS"
 
 theorem the_weight_cancelled_cartan_correction_has_the_actual_ordered_weak_jets :
 ∀ d : ℕ,
@@ -489,7 +473,6 @@ theorem the_weight_cancelled_cartan_correction_has_the_actual_ordered_weak_jets 
   have hQuad : BoundedJet d innerBall m (quad a) K :=
     bounded_ae (bounded_half (bounded_add hPos hNeg))
       (Eventually.of_forall fun x => half_add_of_signs (lin a x) (quad a x))
-  run_tac liftM (recordBoundary "ACTUAL_SIGNED_PARENT_TOWERS_SPLIT_BY_POLARIZATION")
   have hWeighted : BoundedJet d innerBall m (fun x => w x • quad a x) (Wcount*K) := by
     obtain ⟨y, hy, hyv, hb⟩ := hQuad
     have hmass : Mass m y ≤ countWords m * K := wordMass_bound m K hK hb
@@ -521,7 +504,6 @@ theorem the_weight_cancelled_cartan_correction_has_the_actual_ordered_weak_jets 
       simp only [Cdrift, Finset.sum_mul]
     rw [hCeq] at hq
     exact bounded_ae hq (Eventually.of_forall fun x => by simp only [Finset.sum_apply, driftVal, af])
-  run_tac liftM (recordBoundary "SAME_SMOOTH_WEIGHT_AND_RESTRICTED_LOGARITHMIC_DRIFT_JETS")
   have hVal (x : E) : ((lin a + (fun x => w x • quad a x)) + driftVal) x = val x := by
     let g := fun i j => ginv i j x
     let l := linTerm H (fun i => a i [] x) (fun i j => a j [i] x) (u x)
@@ -556,7 +538,5 @@ theorem the_weight_cancelled_cartan_correction_has_the_actual_ordered_weak_jets 
   obtain ⟨out, hW, hzero, hBound⟩ := hFinal
   exact ⟨out, hW, hzero, fun k i hk => hBound (List.ofFn i) (by simpa only [List.length_ofFn] using hk)⟩
 
-run_cmd recordBoundary "SAME_NORMALIZED_CARTAN_ZERO_VALUE_AND_ALL_ORDERED_WEAK_SLOTS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedCartanCorrectionHasAllItsSameWeakJets

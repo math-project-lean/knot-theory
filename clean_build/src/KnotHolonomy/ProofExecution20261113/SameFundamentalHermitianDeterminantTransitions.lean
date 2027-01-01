@@ -17,23 +17,6 @@ open scoped Topology ContDiff Manifold Matrix.Norms.Operator InnerProductSpace B
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B540:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8071125b5064_B540_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B540" then
-    IO.FS.withFile "B540_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Fiber := EuclideanSpace ℂ (Fin 2)
 private abbrev RankTwoMatrix := Matrix (Fin 2) (Fin 2) ℂ
@@ -86,7 +69,6 @@ private theorem determinant_nonzero : determinant ≠ 0 := by
   have hv := congrArg (fun f : Fiber [⋀^Fin 2]→L[ℂ] ℂ => f ![v, w]) h
   simp [determinant_pair, v, w] at hv
 
-run_cmd recordBoundary "NORMALIZED_CONTINUOUS_DETERMINANT"
 
 private abbrev action (A : RankTwoMatrix) : Fiber →L[ℂ] Fiber :=
   (Matrix.toEuclideanLin A).toContinuousLinearMap
@@ -161,7 +143,5 @@ let M := Matrix (Fin 2) (Fin 2) ℂ;
   exact ⟨action_preserves_inner (h j i x) hSU.1 v w,
     action_preserves_determinant (h j i x) hSU.2 v w⟩
 
-run_cmd recordBoundary "SAME_HERMITIAN_DETERMINANT_TRANSITIONS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameFundamentalHermitianDeterminantTransitions

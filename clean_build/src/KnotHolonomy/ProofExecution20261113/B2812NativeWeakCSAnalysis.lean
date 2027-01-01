@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.B2812ActualWeakMixedSphereAlgebra
-import KnotHolonomy.ProofExecution20261113.OriginalNativeSphereKeepsItsActualSmallCoulombChernSimons
 
 noncomputable section
 open Set Filter Function MeasureTheory Matrix Metric Manifold

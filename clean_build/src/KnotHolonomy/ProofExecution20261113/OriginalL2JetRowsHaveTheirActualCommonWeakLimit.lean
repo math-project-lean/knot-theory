@@ -29,7 +29,7 @@ def ExpectedActualL2JetRowsHaveTheirCommonWeakLimit : Prop :=
       ∀ (R : ℕ → ℝ) (r : ℝ), Tendsto R l (nhds r) →
         (∀ᶠ n in l, ‖a n‖ + ‖b n‖ ≤ R n) → ‖a₀‖ + ‖b₀‖ ≤ r
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 

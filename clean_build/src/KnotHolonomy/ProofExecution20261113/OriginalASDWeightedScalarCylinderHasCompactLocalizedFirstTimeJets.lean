@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalModeTimeCutoffIsCompactByItsLiteralFourierKernel
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientFoundation
 
 noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -18,17 +17,6 @@ open Function _root_.Topology
 open scoped FourierTransform BigOperators ComplexConjugate
 open KnotHolonomy.ProofExecution20261113.OriginalASDNormalModeTimeCutoffIsCompactByItsLiteralFourierKernel
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1134:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2a6a79c6e692_B1134_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 universe v
 
@@ -164,7 +152,6 @@ private theorem ae_joint_of_slices {f g : ℝ × ℕ → ℂ} (hf : Measurable f
 
 end ModeCalculus
 
-run_cmd recordBoundary "ORIGINAL_MODAL_MULTIPLIER_AND_MODE_READS_CHECKED"
 
 private def normalizedValueWeight (freq : Bool → ℕ → ℝ) (e : Bool) (a : ℝ × ℕ) : ℂ :=
   (normalWeight freq e a : ℂ)⁻¹
@@ -322,7 +309,6 @@ private theorem same_modal_weak_derivative
 
 end WeakDerivative
 
-run_cmd recordBoundary "ORIGINAL_WEAK_FIRST_TIME_DERIVATIVE_AND_LITERAL_WEIGHTS_CHECKED"
 
 section CompactLocalization
 
@@ -488,7 +474,6 @@ private theorem localized_modal_multiplier_compact
 
 end CompactLocalization
 
-run_cmd recordBoundary "ACTUAL_FINITE_MODE_COMPACTNESS_AND_OPERATOR_NORM_LIMIT_CHECKED"
 
 theorem the_same_modal_normal_domain_has_compact_localized_order_zero_and_one_time_jets :
 ∀ (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V],
@@ -545,7 +530,5 @@ theorem the_same_modal_normal_domain_has_compact_localized_order_zero_and_one_ti
       (fun j => (hWeights j).2) (fun n a h => (normalized_weights_tail freq e a n h).2)
       T1 hF1 chi hChi hChiCompact M Mc hM hMc
 
-run_cmd recordBoundary "ACTUAL_COMPLETE_LOCALIZED_CYLINDER_JETS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightedScalarCylinderHasCompactLocalizedFirstTimeJets

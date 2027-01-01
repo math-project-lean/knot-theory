@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheSameMovingLiftTransfersBothProtectedBoundsOntoOnePhysicalBall
-import KnotHolonomy.ProofExecution20261113.OriginalOnePhysicalGaugeReadsBothScalesOnTheVerySameWindow
 
 noncomputable section
 

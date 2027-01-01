@@ -32,23 +32,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeWeightedRawSobolevPair
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B277:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b2285e2e5588_B277_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B277" then
-    IO.FS.withFile "B277_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Sphere4 := S4StereographicMetric.S4
 private abbrev T (p : Sphere4) := TangentSpace (𝓡 4) p
@@ -90,7 +73,6 @@ private theorem weighted_memLp {n : ℕ} (a : Sphere4 → ℝ) (ha : Continuous 
     ‖a p • f p‖ ≤ ‖a p‖ * ‖f p‖ := norm_smul_le _ _
     _ ≤ b * ‖f p‖ := mul_le_mul_of_nonneg_right (hb p (mem_univ p)) (norm_nonneg _)
 
-run_cmd recordBoundary "ACTUAL_PROJECTED_DIFFERENTIAL_AND_COMPACT_MULTIPLIERS_END"
 
 section BundleCoordinates
 
@@ -139,7 +121,6 @@ private theorem section_raw_from_coordinates {n : ℕ}
   · have hn := (memLp_two_iff_integrable_sq_norm hs.aestronglyMeasurable).1 hs
     simpa only [LinearIsometry.norm_map] using hn
 
-run_cmd recordBoundary "ACTUAL_ROUND_RAW_SECTION_VALUES_AND_ENERGY_END"
 
 private abbrev encode {n : ℕ} (I : (p : Sphere4) → V p →ₗᵢ[ℂ] Coord n)
     (p : Sphere4) (A : Jet V p) : Blocks n :=
@@ -211,7 +192,6 @@ private theorem blocks_memLp_of_coordinates {n : ℕ} (F : Sphere4 → Blocks n)
   exact integrable_finsetSum Finset.univ fun i _ =>
     (memLp_two_iff_integrable_sq_norm (hF i).aestronglyMeasurable).1 (hF i)
 
-run_cmd recordBoundary "ACTUAL_NATIVE_JET_BLOCKS_AND_RECONSTRUCTION_END"
 
 theorem exists_affine_weighted_native_raw_sobolev_pair :
   ∀ (V : S4 → Type u)
@@ -279,7 +259,6 @@ theorem exists_affine_weighted_native_raw_sobolev_pair :
   simp only [L, _root_.add_apply, _root_.smul_apply,
     ContinuousLinearMap.smulRight_apply]
 
-run_cmd recordBoundary "EXACT_AFFINE_NATIVE_SECTION_AND_DIFFERENTIAL_CORRECTION_END"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeWeightedRawSobolevPair
 

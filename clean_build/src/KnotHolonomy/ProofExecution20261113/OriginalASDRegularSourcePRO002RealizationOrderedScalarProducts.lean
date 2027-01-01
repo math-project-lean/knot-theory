@@ -3,7 +3,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDWeightHasGlobalNormalizedP
 import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import KnotHolonomy.ProofExecution20261113.OriginalASDRealAndAdjointTensorProductHasExactAllOrderOrderedLeibniz
-import KnotHolonomy.ProofExecution20261113.TrivialTensorChartSmoothness
 import Mathlib.Data.List.FinRange
 
 noncomputable section

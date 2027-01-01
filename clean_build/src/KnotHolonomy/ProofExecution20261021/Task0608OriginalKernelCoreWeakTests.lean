@@ -4,7 +4,6 @@ import KnotHolonomy.Dots.Development.GaugeGeometry.NativeOriginalFlatComplex
 import KnotHolonomy.Dots.Development.GaugeGeometry.NativeHilbertConnection
 import KnotHolonomy.ProofExecution20261021.Task0608OriginalScalarProjection
 import KnotHolonomy.Dots.Development.SphereIntegration.ConeHessianGreen
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeCoreLinear
 import Mathlib.Tactic.Linarith
 import KnotHolonomy.FullContracts20261013.IndexContracts
 

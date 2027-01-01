@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeAdjointJetsAreBou
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1497:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c692a9cda659_B1497_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.PhysicalTangentMetric
 open scoped InnerProductSpace
@@ -115,7 +103,6 @@ theorem the_actual_orbifold_adjoint_tensor_has_every_metric_unit_jet_bound_on_th
   have hUo : ASDAdjoint.OrbifoldSmoothTensor E S.atlas k U :=
     (OriginalASDNativeOrbifoldTensorsHaveAllTheirNestedCovariantJets.the_original_higher_covariant_tensor_is_orbifold_smooth_and_its_nested_jets_are_the_same_original_slots
       S hGeom p T hTs hTo j).1
-  run_tac liftM (recordBoundary "SAME_GENUINE_ORBIFOLD_JET")
   obtain ⟨t,Ks,V,hSets,hCover⟩ :=
     same_original_raw_compact_axis_has_finite_compact_source_cover S hGeom a
   have hLocal (s : Completion.Surface disk) : ∃ D > (0 : ℝ),
@@ -173,7 +160,6 @@ theorem the_actual_orbifold_adjoint_tensor_has_every_metric_unit_jet_bound_on_th
     rw [hPoint] at hAt
     exact hAt
   choose bound hBound using hLocal
-  run_tac liftM (recordBoundary "METRIC_UNIT_BOUND_ON_EACH_REAL_COMPACT_COVER_SOURCE")
   let βs := Fin k → Fin 4
   let H : P → ℝ := fun q =>
     ‖CFCMetricReadout.originalTensorReadout (V := ASDAdjoint.Fiber E) ad g q coeff (U q)‖
@@ -239,7 +225,6 @@ theorem the_actual_orbifold_adjoint_tensor_has_every_metric_unit_jet_bound_on_th
       _ ≤ (d+1)^2 * D^2 :=
         mul_le_mul_of_nonneg_right (by nlinarith [sq_nonneg d]) (sq_nonneg _)
       _ = ((d+1)*D)^2 := by ring
-  run_tac liftM (recordBoundary "ACTUAL_CFC_FRAME_FINITE_NORM_COMPARISONS")
   have hH : Continuous H := by
     rw [continuous_iff_continuousAt]
     intro q₀
@@ -276,7 +261,6 @@ theorem the_actual_orbifold_adjoint_tensor_has_every_metric_unit_jet_bound_on_th
   have hB : 0 < B := by dsimp [B]; linarith [le_max_right B₀ 0]
   have hReg (q : P) (hq : q ∈ R) : H q ≤ B :=
     (hB₀ ⟨q,hq,rfl⟩).trans ((le_max_left B₀ 0).trans (le_add_of_nonneg_right zero_le_one))
-  run_tac liftM (recordBoundary "ACTUAL_REGULAR_REMAINDER_COMPACT_NORM_BOUND")
   let A := ∑ s ∈ t, bound s
   have hA : 0 ≤ A := Finset.sum_nonneg (fun s _ => (hBound s).1.le)
   let C := (d+1)*B + A
@@ -302,7 +286,5 @@ theorem the_actual_orbifold_adjoint_tensor_has_every_metric_unit_jet_bound_on_th
     rw [← congrFun (AdjointHigherCovariantJets.smoothJetTensor_full_value E J g Aref Dref T hTs j q) v]
     exact (hBody q hq v hv).trans (le_mul_of_one_le_left hC.le (by linarith))
 
-run_cmd recordBoundary "ORIGINAL_WEIGHTED_READOUT_AND_METRIC_UNIT_JETS_BOUNDED_ON_THE_SAME_BODY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeAdjointJetsAreBoundedOnTheActualCompletedCompactBody

@@ -23,24 +23,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SpectralHeatOfSuppliedFiniteNati
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B696:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0e2fb5b64245_B696_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B696" then
-    IO.FS.withFile "B696_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem uniform_norm_from_basis_evaluations
     {X F ι : Type*} [TopologicalSpace X] [CompactSpace X]
@@ -101,7 +83,6 @@ private theorem normalize_weighted_polynomial {M : Type*} [AddCommMonoid M] [Mod
     fac * (ρ i * (fac⁻¹ * t^j)) = (fac * fac⁻¹) * (t^j * ρ i) := by ring
     _ = _ := by rw [mul_inv_cancel₀ hfac, one_mul]
 
-run_cmd recordBoundary "NATIVE_EVALUATION_BOUNDS_AND_POLYNOMIAL_REORDERING"
 
 private theorem unit_sphere_diagonal_gaussian
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -181,7 +162,6 @@ private theorem normalized_diagonal_cubic_remainder
     rw [hRem]
     exact (norm_add_le _ _).trans ((add_le_add hRescale hTail).trans_eq (add_mul _ _ _).symm)
 
-run_cmd recordBoundary "UNIFORM_CUBIC_DIAGONAL_ESTIMATE"
 
 set_option linter.style.haveILetI false in
 theorem the_original_spectral_heat_uses_the_fixed_finite_physical_coefficients :
@@ -417,13 +397,11 @@ theorem the_original_spectral_heat_uses_the_fixed_finite_physical_coefficients :
   intro n C F H IP IM JP JM Xi J P hJP hJM hBlock hIPSmooth hIMSmooth hJPSmooth hJMSmooth hJRaw
     TP TM D D₂ hGraph hSquare hCoreP hCoreM readP readM Dnat
     band M Ker joint projected angle gauss
-  run_tac do liftM (recordBoundary "SAME_NATIVE_QUOTIENT_AND_AMBIENT_TELESCOPES")
   intro PP PM cPP bPP cPM bPM hPP hPM QP QM eP eM LP LM hLP hLM hJ hP hTangent
     ι _ eig ev e T hEigRead hEigProj hDiag hNorm hMult Ccount Aeval porder
     hCount0 hEval0 hCount hEval Heat m hm k a ρ Uloc R C₀ C₁ jointPos hFamily
   obtain ⟨_, _, hC₀, hC₁, hρsm, hρb, _, hUloc, _, hLocalJoint, _, hUSmooth, hUdiag,
     hGlobalSmooth, hEvolution, hEstimates⟩ := hFamily
-  run_tac do liftM (recordBoundary "SAME_SUPPLIED_FINITE_COEFFICIENTS")
   let poly := fun (i : Fin k) (t : ℝ) (w : S4 × S4) =>
     ∑ j ∈ Finset.range (m+2+1), t^j • Uloc i j w
   let L : Fin k → Ker := fun i t w => gauss t w • poly i t w
@@ -460,7 +438,6 @@ theorem the_original_spectral_heat_uses_the_fixed_finite_physical_coefficients :
       (fun t ht y v => (hGlobalSmooth t ht v).2 y) hGraphEvolution C₀ C₁ hC₀ hC₁
       (fun t ht w v => ⟨(hEstimates t ht.1 ht.2 w v).1, (hEstimates t ht.1 ht.2 w v).2.1⟩)
       (fun t ht w v => (hEstimates t ht.1 ht.2 w v).2.2)
-  run_tac do liftM (recordBoundary "ACTUAL_B682_SAME_GIVEN_FAMILY_GRAPH_AND_SCHUR")
   let vol := max 1 (μ.real (univ : Set S4))
   let r := C₁ * ((4*Real.pi)^2)⁻¹
   have hr : 0 ≤ r := mul_nonneg hC₁ (inv_nonneg.mpr (sq_nonneg _))
@@ -468,7 +445,6 @@ theorem the_original_spectral_heat_uses_the_fixed_finite_physical_coefficients :
     S4SameOriginalSpectralHeatKernelReadout.the_same_actual_spectral_multiplier_has_the_literal_projected_heat_kernel_readout
       n H ι eig ev J e P T hEigRead hP hEigProj hNorm hMult
       Ccount Aeval porder hCount0 hEval0 hCount hEval
-  run_tac do liftM (recordBoundary "ACTUAL_B683_SAME_SPECTRAL_READOUT")
   have hRead : ∀ t ∈ band, ∀ f : H, ∃ g : ContinuousMap S4 F,
       (∀ x : S4, Integrable (fun y : S4 => Heat t (x,y) (J f y)) μ ∧
         g x = ∫ y : S4, Heat t (x,y) (J f y) ∂μ) ∧
@@ -494,7 +470,6 @@ theorem the_original_spectral_heat_uses_the_fixed_finite_physical_coefficients :
       (fun t ht x => (hSchur t ht x).2.2.1) (fun t ht y => (hSchur t ht y).2.2.2)
       hErrBound hTangent hUcont hUdiag (fun t ht w v => (hKCalc t ht w v).2)
       (fun t ht ht₁ x y v => (hKCalc t ⟨ht,ht₁.le⟩ (x,y) v).1) hCols hRead
-  run_tac do liftM (recordBoundary "ACTUAL_B681_SAME_CORRECTION_AND_W")
   let join := fun (K R : Ker) (t : ℝ) (w : S4 × S4) =>
     ∫ s, ∫ z : S4, (K (t-s) (w.1,z)).comp (R s (z,w.2)) ∂μ
       ∂((volume : Measure ℝ).restrict (Ioo (0 : ℝ) t))
@@ -527,7 +502,5 @@ theorem the_original_spectral_heat_uses_the_fixed_finite_physical_coefficients :
   exact ⟨Bschur, hBschur, W, hW0, hW, hWstep, hHeatCont, hHeatProj, hCorrected, hSupport, hUdiag,
     (fun t ht w v => (hKCalc t ht w v).2.2), hUdiag, hCubic⟩
 
-run_cmd recordBoundary "SAME_SUPPLIED_PATCH_AND_NATIVE_SPECTRAL_HEAT_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SpectralHeatOfSuppliedFiniteNativeCoefficients

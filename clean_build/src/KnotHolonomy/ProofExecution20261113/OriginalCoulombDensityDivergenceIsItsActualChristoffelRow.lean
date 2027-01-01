@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalMovedRescalingCombinesItsActualMetricAndForcing
-import KnotHolonomy.ProofExecution20261113.OriginalBallMetricChoicesShareTheirActualFirstRows
 import KnotHolonomy.ProofExecution20261113.OriginalBallMetricsShareTheSameNormalGraphsAndCriticalValues
 
 noncomputable section
@@ -55,7 +54,7 @@ def ExpectedActualWeakCoulombGraphHasTheSameChristoffelEquation : Prop :=
         metricDelta ρ G a =ᵐ[μ]
           actualChristoffelDivergence g (fun i x => (a i).1 x) (fun j i x => (a i).2 j x)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4600000
 set_option maxRecDepth 4096
 

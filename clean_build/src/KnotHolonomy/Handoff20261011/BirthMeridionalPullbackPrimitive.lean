@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.PullbackPrimitiveCorrection
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveGlobalExactness
 
 /-!
 # Gluing a primitive from an actual lift of the original correction covering

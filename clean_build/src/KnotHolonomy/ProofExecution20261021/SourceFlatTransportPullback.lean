@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceNativePullbackNaturality
-import KnotHolonomy.Dots.Development.FlatCorrespondence.FrameGaugeTransport
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementFlatHolonomy
 import Mathlib.Tactic
 
 /-! Actual mixed-base covering naturality of the unchanged native framed pullback.
@@ -30,11 +28,6 @@ variable {K L : Representative}
   (e : Complement K ≃ₘ⟮𝓡 3, 𝓡 3⟯ Complement L) (g : SU2)
   (A : ChernSimonsFunctional.SmoothForm L)
   (hflat : ∀ y, complementCurvature L A.form y = 0)
-
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/SourceFlatTransportPullback.LAST.txt" "SOURCE_FLAT_PULLBACK_START_NOT_PASS"
-  Lean.logInfo "SOURCE_FLAT_PULLBACK_START_NOT_PASS"
 
 /-- Canonical source data use the actual source flatness proved from target flatness. -/
 abbrev sourceCover : SimplyConnectedOpenCover (Complement K) (Complement K) :=
@@ -125,10 +118,6 @@ theorem pulledLocalFrame_mvfderiv (j : Complement L) (x : Complement K)
     ← mul_assoc ((g⁻¹ : SU2) : Matrix2) (g : Matrix2) (targetFrame A hflat j (e x) : Matrix2),
     hgu, one_mul, mul_assoc]
 
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/SourceFlatTransportPullback.LAST.txt" "SOURCE_FLAT_PULLBACK_R1_PDE_BOUNDARY_NOT_PASS"
-  Lean.logInfo "SOURCE_FLAT_PULLBACK_R1_PDE_BOUNDARY_NOT_PASS"
-
 /-- R2: real local PDEs supply a coefficient germ on the mixed-base open overlap. -/
 theorem mixedCoefficient_germ (i : Complement K) (j : Complement L) {x : Complement K}
     (hx : x ∈ (sourceCover e g A hflat).baseSet i ∩
@@ -213,10 +202,6 @@ theorem mixedCoverMap_continuous : Continuous (mixedCoverMap e g A hflat) := by
     rw [mixedCoverMap_localTriv e g A hflat i j,
       mixedCoverMap_localTriv e g A hflat i j, hw, hw']
 
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/SourceFlatTransportPullback.LAST.txt" "SOURCE_FLAT_PULLBACK_R2_DISCRETE_CONTINUITY_BOUNDARY_NOT_PASS"
-  Lean.logInfo "SOURCE_FLAT_PULLBACK_R2_DISCRETE_CONTINUITY_BOUNDARY_NOT_PASS"
-
 /-- R3: every actual continuous source lift maps to the target native lift.
 The initial distinguished coordinate is computed from the actual physical value. -/
 theorem mixedPathLift_covariance {b z : Complement K} (γ : Path b z) (v : SU2) :
@@ -232,10 +217,6 @@ theorem mixedPathLift_covariance {b z : Complement K} (γ : Path b z) (v : SU2) 
     exact congrArg e (discretePathLift_projection (sourceCore e g A hflat) γ v t)
   · rw [discretePathLift_zero]
     rfl
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/SourceFlatTransportPullback.LAST.txt" "SOURCE_FLAT_PULLBACK_R3_CONTINUOUS_LIFT_BOUNDARY_NOT_PASS"
-  Lean.logInfo "SOURCE_FLAT_PULLBACK_R3_CONTINUOUS_LIFT_BOUNDARY_NOT_PASS"
 
 /-- R4: the original continuous-path quotient monodromy, in exact distinguished
 coordinates. The two bases are genuinely different. -/
@@ -294,13 +275,6 @@ theorem complementFlatHolonomy_covariance (b : Complement K)
       g * complementFlatHolonomy L A.form A.mem_su2 A.smooth hflat (e b)
         (FundamentalGroup.map ⟨e, e.toHomeomorph.continuous⟩ b γ) * g⁻¹ := by
   exact complementFlatTransport_covariance e g A hflat γ
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/SourceFlatTransportPullback.LAST.txt" "SOURCE_FLAT_PULLBACK_R4_QUOTIENT_AND_HOLONOMY_BOUNDARY_NOT_PASS"
-  Lean.logInfo "SOURCE_FLAT_PULLBACK_R4_QUOTIENT_AND_HOLONOMY_BOUNDARY_NOT_PASS"
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/SourceFlatTransportPullback.LAST.txt" "SOURCE_EOF"
-  Lean.logInfo "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261021.SourceFlatTransportPullback
 

@@ -11,21 +11,6 @@ set_option maxHeartbeats 23000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalWeightedForcedCartanModeHasItsExactAffineSlope
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1357:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1357_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_ee7297671083_B1357_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 
@@ -366,7 +351,6 @@ theorem the_actual_forced_incoming_zero_mode_has_one_affine_part_and_decaying_fi
   refine ⟨fun t ht => ⟨(hfBound t ht).1, (hTailBound t ht).1, hRDeriv t ht,
     hTailDeriv t ht, hRBound t ht, (hfBound t ht).2⟩, hL, ?_, ?_⟩
   · exact weighted_tail_weak κ hf hTailDeriv hRDeriv
-  run_tac liftM (recordBoundary "SIGNED_TAIL_BOUNDS")
   have hPartWeak := weighted_tail_weak κ hf hTailDeriv hRDeriv
   let w : Lp ℂ 2 μ := u - hL.toLp vpart
   have hw : (fun t => w t) =ᵐ[μ] fun t => u t - vpart t := by
@@ -391,7 +375,6 @@ theorem the_actual_forced_incoming_zero_mode_has_one_affine_part_and_decaying_fi
       _ = 0 := by
         rw [integral_sub huInt hvInt]
         exact sub_eq_zero.mpr ((hWeak ψ hψ).trans (hPartWeak ψ hψ).symm)
-  run_tac liftM (recordBoundary "WEIGHTED_WEAK_FORCING")
   obtain ⟨k, hk, hUnique, _⟩ :=
     KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarWeakModeTails.weak_weighted_scalar_half_line_modes_have_the_exact_L2_branches
       0 κ le_rfl w (by
@@ -449,6 +432,5 @@ theorem the_actual_forced_incoming_zero_mode_has_one_affine_part_and_decaying_fi
     filter_upwards [eventually_gt_atTop (1 : ℝ)] with t ht
     exact (hVDeriv t ht).deriv.symm
 
-run_cmd recordBoundary "AFFINE_SLOPE_AND_LIMITS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalWeightedForcedCartanModeHasItsExactAffineSlope

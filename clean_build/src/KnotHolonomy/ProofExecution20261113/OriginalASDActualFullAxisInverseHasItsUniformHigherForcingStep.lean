@@ -2,7 +2,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedInverseSuppl
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameInverseRightHandSideHasItsActualHigherWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDHigherScalarTargetReadsTheSameLowForcingValue
 import KnotHolonomy.ProofExecution20261113.OriginalASDClosedLowSolutionReadMatchesItsSamePhysicalCoverValue
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -23,18 +22,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1465:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_28b4ccc490ed_B1465_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev E4 := Model 4
 
@@ -89,7 +76,6 @@ private theorem ae_of_conull_inclusion {A F : Type*} [MeasurableSpace A] {η : M
   apply (congrArg (fun m : Measure E4 => f =ᵐ[m] g) hMP.map_eq).mp
   exact hI.ae_map_iff.mpr hEq
 
-run_cmd recordBoundary "ACTUAL_CONULL_OFF_AXIS_MEASURE_AND_COMMON_CONE_DENSITY"
 
 private theorem finite_word_norm_bound {A : Type*} [SeminormedAddCommGroup A]
     (k : ℕ) (v : List (Fin 4) → A) :
@@ -122,7 +108,6 @@ private theorem norm_of_same_rhs {A : Type*} [NormedAddCommGroup A] [NormedSpace
     exact add_le_add (add_le_add (le_refl ‖target‖)
       (mul_le_mul_of_nonneg_left (norm_add_le cartRef cartDiff) (abs_nonneg c))) (le_refl ‖pert‖)
 
-run_cmd recordBoundary "FINITE_ORDERED_WORDS_AND_UNIFORM_RHS_NORM"
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
 set_option backward.isDefEq.respectTransparency false in
@@ -365,7 +350,6 @@ theorem the_same_original_full_axis_inverse_has_the_actual_base_and_one_higher_f
       (hConull outer hOuterOpen.measurableSet hOuterU) hOuterW ρ hRho.continuous hPos).2
   obtain ⟨hMPInner,hACInner⟩ := off_axis_read_measure hOff.measurableSet hInnerOpen.measurableSet
     (hConull inner hInnerOpen.measurableSet hInnerU) hInnerW ρ hRho.continuous hPos
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_OFF_AXIS_DENSITY_ON_BOTH_NESTED_BALLS")
 
   obtain ⟨RX,RY,hRXWeak,hRXCore,hRY,hFamily⟩ :=
     OriginalASDSameInverseRightHandSideHasItsActualHigherWeakJets.the_same_reference_right_hand_side_uses_the_original_cartan_and_closed_perturbation_jets
@@ -381,7 +365,6 @@ theorem the_same_original_full_axis_inverse_has_the_actual_base_and_one_higher_f
       S hν hGeom hWeightPos s w hw hwPos hwRead q₀ x₀ r₂ hr₂ hSmallU
       (fun z hz => hChart z (hSmall hz)) h Y Yh hY hYh toLow hTrunc encY readY hEncY hPhysY RY hRY
   obtain ⟨Kbase,hKbase,hBaseBound⟩ := finite_word_norm_bound 2 RX
-  run_tac liftM (recordBoundary "SAME_RX_RY_HIGH_TARGET_AND_ACTUAL_LOW_SOLUTION_ZERO")
 
   intro m hm
   have hmHigh : m ≤ h := by
@@ -431,7 +414,6 @@ theorem the_same_original_full_axis_inverse_has_the_actual_base_and_one_higher_f
       (w z.val)⁻¹ • C.fiberIsometry z (readY (Nref x) (pc z) 0) =
         (S.weight (pc z))⁻¹ • C.fiberIsometry z (readY (Nref x) (pc z) 0) := by rw [hwRead z]
       _ = _ := ((C.fiberIsometry z).map_smul _ _).symm.trans hF.symm
-  run_tac liftM (recordBoundary "SAME_AGY57_PHYSICAL_SOLUTION_AND_CORRECTED_FORCING_ZERO_SLOTS")
   refine ⟨src,hSrcWeak,hSrcRead,?_⟩
   intro word hw
   let budget : ℝ := ∑ j : Fin (m+2), ∑ a : Fin j.val → Fin 4, ‖current (List.ofFn a)‖
@@ -458,8 +440,6 @@ theorem the_same_original_full_axis_inverse_has_the_actual_base_and_one_higher_f
         (mul_le_mul_of_nonneg_right hPertD hBudget)
     _ = D * (‖y‖ + |c| + budget) := by simp only [mul_add]
 
-run_cmd recordBoundary "SAME_FULL_AXIS_INVERSE_HAS_ITS_ORDER_TWO_BASE_AND_UNIFORM_FORCING_STEP"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualFullAxisInverseHasItsUniformHigherForcingStep

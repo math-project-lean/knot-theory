@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.SourceTensorBorelReadout
-import KnotHolonomy.ProofExecution20261113.TensorHSBasisChange
 
 noncomputable section
 set_option autoImplicit false

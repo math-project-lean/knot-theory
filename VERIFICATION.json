@@ -1,30 +1,19 @@
 {
+  "actual_direct_parents_checked": true,
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
-  "bytes": 2755114243,
-  "checked_modules": 13720,
+  "check": "clean_build/src/KnotClean.lean",
   "clock": "time.monotonic_ns",
-  "clock_delta_ns": 2160,
   "command": [
     "lake",
     "--no-cache",
     "build"
   ],
-  "comparison": {
-    "all_new": 991,
-    "all_originals": 969,
-    "distinct_aux": 89,
-    "initial_literal_differences": 113,
-    "method": "Explicit name pairs, alpha-conversion of bound names while preserving BinderInfo, and exact TYPE/VALUE classes for generated proofs. See the complete first comparison and the subsequent matching table.",
-    "new_aux": 117,
-    "ordinary_pairs": 874,
-    "original_aux": 95,
-    "original_coverage": 333007
-  },
-  "declarations": 333029,
+  "compiled_modules": 26869,
+  "configuration_files": 3,
   "dependencies": {
     "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
     "LeanSearchClient": "29ff470276c725ae01505d55b17148c18fc7dfd3",
@@ -36,30 +25,169 @@
     "plausible": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
     "proofwidgets": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
   },
-  "direct": 333019,
-  "elapsed_ns": 21934563425466,
-  "elapsed_scope": "one complete lake invocation in a fresh tree",
-  "end_kst": "2026-12-31 22:19:40.064043944 KST",
-  "external_dependencies_built_from_source": true,
-  "initial_dependency_objects": 0,
-  "initial_project_objects": 0,
-  "local_evidence_sha256": "16b7af7fa85f7467e0ec4aa1439d9862c5aee5a407ee42713926746b06b3f41d",
-  "measured_hms": "06:05:34.563425466",
-  "measured_log_sha256": "09c0f267078deb4977704584b8b0b334486b99d892d53b2843599a014809bfcb",
-  "measured_seconds": "21934.563425466",
-  "named_terms": 95438,
-  "paper_sha256": {
-    "paper/paper.pdf": "a568f605544c12e74ee98bd24af71411d5f04c76a5f14af03620b6c36c43504d",
-    "paper/paper.tex": "5be4679c2202bc0ade446b23b97c19f73dd624d632185fef5af34bd8bd5a75af"
+  "diagnostics": {
+    "errors": 0,
+    "hint": 39862,
+    "unproved": 0,
+    "warning": 59408
   },
-  "prior_interrupted_attempt_included": false,
-  "project_lean": 9247,
-  "proof_values": 327593,
-  "source_sha256": "94c6b9c0f2ab750487095e71dbc462d4de1e2b0f86268a7af79e32533b9c74ab",
-  "start_kst": "2026-12-31 16:14:05.500616318 KST",
-  "structural": 10,
-  "suggestion_lines": 20450,
-  "target": "KnotHolonomy.ProofExecution20261113.ReplayedSectionComplete.all_six",
-  "toolchain": "leanprover/lean4:v4.35.0-rc3",
-  "warning_lines": 30675
+  "diagnostics_scope": "Final invocation including replayed messages",
+  "direct_type_value_closure": 332136,
+  "display_version": "v2.0.0",
+  "elapsed": "07:31:50.473514517",
+  "elapsed_ns": 27110473514517,
+  "entry": "KnotHolonomy.ProofExecution20261113.ReplayedSectionComplete.all_six",
+  "expected_conclusions": [
+    "classicalSeifertGenus.{u} (OrientedDoubleTwistEmbedding.actualKnot m) = (1 : ℕ∞)",
+    "classicalSliceGenus.{u} (OrientedDoubleTwistEmbedding.actualKnot m) = (1 : ℕ∞)",
+    "Nat.ceil ((m : ℝ) / 87) ≤ properPositiveClaspNumber (OrientedDoubleTwistEmbedding.actualKnot m)",
+    "properPositiveClaspNumber (OrientedDoubleTwistEmbedding.actualKnot m) ≤ properClaspNumber (OrientedDoubleTwistEmbedding.actualKnot m)",
+    "properClaspNumber (OrientedDoubleTwistEmbedding.actualKnot m) ≤ geometricUnknottingNumber (OrientedDoubleTwistEmbedding.actualKnot m)",
+    "geometricUnknottingNumber (OrientedDoubleTwistEmbedding.actualKnot m) ≤ m"
+  ],
+  "external_modules": 4654,
+  "final_exit_code": 0,
+  "final_invocation_elapsed": "01:04:01.652667992",
+  "final_invocation_elapsed_ns": 3841652667992,
+  "final_log_sha256": "00615dc2752a9bc02e79b9cf434eac748164f9cee7721123e3d7253c3919d92f",
+  "first_start_kst": "2027-01-01 20:31:39.853797562 KST",
+  "including_structural_dependencies": 332146,
+  "input_policy": "Every retained object belongs to one verified module invocation. Hash checks cover the source of each retained project module, dependency revisions, artifacts and parent order.",
+  "kernel_type_check": true,
+  "last_end_kst": "2027-01-02 04:30:59.695405768 KST",
+  "lean": "4.35.0-rc3",
+  "local_evidence_sha256": "1246b02b222d67c4b5be31404d0148d82e7ecb54c2ac2dae97ac2cedf335955b",
+  "mathlib_commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+  "native_meta_modules": 4,
+  "other_attempts": {
+    "guarded_no_module_start_ns": 12302970250,
+    "prior_memory_limit_failure_included": false
+  },
+  "platform": "Linux x86_64",
+  "project_file_roles": {
+    "entry_check": 1,
+    "import": 4756,
+    "type_or_value": 17458
+  },
+  "proof_files_sha256": "85d48ada14cec693074f01486a24817845f9dcb4ede85b3c072373a28f13feae",
+  "proof_graph_sha256": "960d85c5b98e77d801e2d5096d0cad103f70fcef376b38900feb995fc15cd01c",
+  "repairs": [
+    "Removed nine obsolete progress messages in two source modules.",
+    "Resolved automatically numbered auxiliary theorem references using the order of occurrence in two imported definitions."
+  ],
+  "scope": "Cumulative time of three Lake invocations in the final module lineage. The first two encountered errors. Only completed, unchanged dependencies were retained. The last invocation exited with code 0. Corrections, a blocked scheduler attempt, an earlier memory-limited attempt, the independent readback and publication are excluded.",
+  "single_clean_build_verified": false,
+  "source_bytes": 266166260,
+  "source_files": 22215,
+  "source_lines": 4879432,
+  "source_manifest_sha256": "e8c582d0f0f0ad3541057da0304ac042fb5b5397e2ae22e020a8eba3b8b5a0e5",
+  "source_only": true,
+  "source_rebuild": "No project objects, serialized proof-term restoration command or private data required.",
+  "trust_level": 0,
+  "universe_parameters": [
+    "u"
+  ],
+  "values_visited": 326712,
+  "verification_scheduling": {
+    "compiler_memory_mib": [
+      32768,
+      49152,
+      65536
+    ],
+    "cpu_threads": 32,
+    "elaboration_async_files_adjusted": 614,
+    "instruction": "The resource policy was used to measure these runs and is not needed to build the project.",
+    "max_threads_allowed": 32,
+    "multi_threaded_files": 5233,
+    "peak_workers": 32,
+    "per_file": "1 to 32 threads, selected by the build scheduler"
+  },
+  "verification_stages": [
+    {
+      "added": 22536,
+      "added_project": 17882,
+      "archive": "c9e695ae6795717dbbcbe83987df0082c94612a3ec0f46522d82b7a93fee145c",
+      "avg_worker_overlap": 24.6483,
+      "command": [
+        "lake",
+        "--no-cache",
+        "build"
+      ],
+      "cpu_worker_cores": 24.9895,
+      "elapsed": "03:29:27.734753562",
+      "elapsed_ns": 12567734753562,
+      "exit": 1,
+      "failed": {
+        "KnotHolonomy.ProofExecution20261113.OriginalASDArbitraryCenterAxisBodyPhysicalCoefficients": 1
+      },
+      "log": "b4e2890ae2bc376559d0208f3e3b9704a9fe639e1920589d789af0341817b886",
+      "not_admitted": 34,
+      "reused": 0,
+      "reused_packages": 0,
+      "reused_project": 0,
+      "run": "auth02",
+      "source": "97675f823799c02b8e96be6b071444a8206409298f6df508e7f94b5e7e91b75d",
+      "start": "2027-01-01 20:31:39.853797562 KST",
+      "start_ns": 1798803099853797562,
+      "stop": "2027-01-02 00:01:07.588552705 KST",
+      "stop_ns": 1798815667588552705
+    },
+    {
+      "added": 3959,
+      "added_project": 3959,
+      "archive": "ee5cf3ad49a69a343ab4abb04cef269b91d7f1a5aad4c5446a83f2cbeca7efbd",
+      "avg_worker_overlap": 19.5932,
+      "command": [
+        "lake",
+        "--no-cache",
+        "build"
+      ],
+      "cpu_worker_cores": 19.6055,
+      "elapsed": "02:58:21.086092963",
+      "elapsed_ns": 10701086092963,
+      "exit": 1,
+      "failed": {
+        "KnotHolonomy.ProofExecution20261113.OriginalObservedAtlasFglobalUsesItsActualPuncturedMass": 1
+      },
+      "log": "070dd1b21355a6d7e131eb621135d2a67b3acbead36c316aba05574f7e501c5e",
+      "not_admitted": 0,
+      "reused": 22536,
+      "reused_packages": 4654,
+      "reused_project": 17882,
+      "run": "auth04",
+      "source": "e96c527e41526889e962d6a4361a158fb314f504e32447dcb80da618dec51b59",
+      "start": "2027-01-02 00:16:28.910256387 KST",
+      "start_ns": 1798816588910256387,
+      "stop": "2027-01-02 03:14:49.996350910 KST",
+      "stop_ns": 1798827289996350910
+    },
+    {
+      "added": 374,
+      "added_project": 374,
+      "archive": "4519000aab5ee4df67c2e06130263de16745b43f9581c52bfcd37935a71ab799",
+      "avg_worker_overlap": 2.2519,
+      "command": [
+        "lake",
+        "--no-cache",
+        "build"
+      ],
+      "cpu_worker_cores": 2.3657,
+      "elapsed": "01:04:01.652667992",
+      "elapsed_ns": 3841652667992,
+      "exit": 0,
+      "failed": {},
+      "log": "00615dc2752a9bc02e79b9cf434eac748164f9cee7721123e3d7253c3919d92f",
+      "not_admitted": 0,
+      "reused": 26495,
+      "reused_packages": 4654,
+      "reused_project": 21841,
+      "run": "auth06",
+      "source": "e8c582d0f0f0ad3541057da0304ac042fb5b5397e2ae22e020a8eba3b8b5a0e5",
+      "start": "2027-01-02 03:26:58.042736310 KST",
+      "start_ns": 1798828018042736310,
+      "stop": "2027-01-02 04:30:59.695405768 KST",
+      "stop_ns": 1798831859695405768
+    }
+  ],
+  "wall_including_gaps_ns": 28759841608206
 }

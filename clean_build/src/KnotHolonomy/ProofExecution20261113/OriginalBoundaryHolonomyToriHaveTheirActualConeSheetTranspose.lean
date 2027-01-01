@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyToriHaveTheirActualSheetJacobians
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeVolumeCoordinates
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeDivergenceGeometry
 import Mathlib.Analysis.Calculus.Deriv.Abs
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 

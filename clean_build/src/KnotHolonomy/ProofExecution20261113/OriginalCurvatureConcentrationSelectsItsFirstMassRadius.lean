@@ -74,7 +74,6 @@ private theorem closed_mass_eq (μ : Measure X) {y : X} {r : ℝ}
     _ ≤ μ (Metric.ball y r) + μ (Metric.sphere y r) := measure_union_le _ _
     _ = _ := by rw [hSphere, add_zero]
 
-#eval recordBoundary "FINITE_CONTINUOUS_BALL_MASS"
 
 private def hatValue (x₀ : X) (r : ℝ) (x : X) : ℝ :=
   max 0 (1 - dist x x₀ / r)
@@ -177,7 +176,6 @@ private theorem minimize_radius (μ : Measure X) (hm : Continuous (ballMass μ))
   exact ⟨p.1, p.2, hpC, hpPos, hpR.2, le_antisymm (hLess _ hpC) hpMass, hLess,
     fun z hz t ht hmass => hMin (show (z,t) ∈ D from ⟨⟨hz,ht⟩, hmass⟩)⟩
 
-#eval recordBoundary "FIRST_MASS_RADIUS_COMPACT_MINIMUM"
 
 theorem the_original_curvature_measures_have_their_first_positive_mass_radius :
 ∀ (e : ℕ → S4StereographicMetric.E4 → ℝ),
@@ -264,9 +262,7 @@ theorem the_original_curvature_measures_have_their_first_positive_mass_radius :
     rw [← ENNReal.ofReal_toReal (measure_ne_top (μ (n+N)) (Metric.ball z (ρ n)))]
     exact ENNReal.ofReal_le_ofReal (hUpper n z hz)
 
-#eval recordBoundary "SAME_OPEN_CLOSED_DENSITY_MASS_AND_ZERO_LIMIT"
 
 end KnotHolonomy.ProofExecution20261113.OriginalCurvatureConcentrationSelectsItsFirstMassRadius
 
-#eval IO.eprintln "B933:SOURCE_EOF:NOT_PASS"
 

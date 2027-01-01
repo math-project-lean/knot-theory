@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEveryCompatibleEndCoefficientSeesThatSameStrongRamp
-import KnotHolonomy.ProofExecution20261113.OriginalTheSameCoreMapAndBothHighUnitRowsHaveOneFiberAction
 
 noncomputable section
 set_option autoImplicit false

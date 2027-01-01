@@ -16,13 +16,7 @@ import Mathlib.Topology.Connected.PathConnected
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import KnotHolonomy.Handoff20261011.BirthMeridionalDeRham
-import KnotHolonomy.Dots.Development.ReferenceConnection.RadialComplement
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementMeridionalBoundary
 import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementBasedGauge
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrincipalReconstruction
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveMonodromyCohomology
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveAffineMonodromy
-import KnotHolonomy.Dots.Development.FlatCorrespondence.DiscreteBundleTransport
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Topology.Algebra.Module.FiniteDimension
@@ -47,7 +41,6 @@ import Mathlib.Topology.Instances.Rat
 import Mathlib.Data.Set.Countable
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import KnotHolonomy.Dots.Development.GaugeGeometry.TangentFormRegularity
 import KnotHolonomy.Dots.Development.SphereIntegration.ConeSmoothSectionOperations
 import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeIntrinsicCotangent
 import KnotHolonomy.Dots.Development.SphereIntegration.ConeOneFormPairing
@@ -103,9 +96,6 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
-import KnotHolonomy.Family.KnotBoundaryTorus
-import KnotHolonomy.Dots.Development.SphereIntegration.ComplementChart
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeSource
 import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -114,9 +104,6 @@ import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 import Mathlib.Analysis.Convolution
 import KnotHolonomy.ProofExecution20261021.Task0608KernelClassesR1
 import KnotHolonomy.ProofExecution20261021.Task0608KernelMeasure
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeCometric
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeSourcePullback
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeReferenceCoefficients
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
@@ -151,7 +138,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.FDeriv.Const
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import KnotHolonomy.Dots.Development.SphereIntegration.TubeSourceFrameRegularity
 import Mathlib.Analysis.InnerProductSpace.PiL2
 set_option linter.unreachableTactic false
 set_option linter.unusedTactic false
@@ -740,10 +726,6 @@ theorem weighted_radial_anchor_bound :
       nlinarith [hpBound]
 
 end WeightedRadialConstruction
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_WeightedRadialConstruction\n")
-
 section ResidueEnergyAlgebra
 set_option Elab.async false
 
@@ -810,10 +792,6 @@ private theorem krLogarithmicEnergy_forces_zero
   linarith
 
 end ResidueEnergyAlgebra
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ResidueEnergyAlgebra\n")
-
 section ActualCollarMetric
 set_option Elab.async false
 
@@ -960,10 +938,6 @@ theorem kmActual_radial_angular_energy_bounds
       ‖a (nativeTubeConeFrame K nu x i)‖) (Finset.mem_univ (2 : Fin 3))
 
 end ActualCollarMetric
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualCollarMetric\n")
-
 section ActualMeridianTwist
 set_option Elab.async false
 
@@ -1381,10 +1355,6 @@ private theorem krLift_longitude_coefficient
         nativeTubeConeFrame K nu (kmLiftSource K r theta s) 0) = _
   rw [map_smul, h, smul_smul, ← mul_assoc, mul_inv_cancel₀ hs, one_mul]
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krLift_longitude_coefficient\n")
-
 #n6kr_no_info in
 private theorem krCollarGauge_s_actual_parallel
     (K : Representative)
@@ -1406,10 +1376,6 @@ private theorem krCollarGauge_s_actual_parallel
 
 
 end ActualMeridianTwist
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualMeridianTwist\n")
-
 section ActualLiftEnergy
 set_option Elab.async false
 
@@ -1451,10 +1417,6 @@ private theorem krLiftFlat_radial_angular_energy
         (a (nativeTubeParam K (kmLiftSource K r theta s)))
         (a (nativeTubeParam K (kmLiftSource K r theta s)))
   exact h
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krLiftFlat_radial_angular_energy\n")
 
 #n6kr_no_info in
 /-- On an actually good angular slice, the original residue forces the
@@ -1512,15 +1474,7 @@ private theorem krActualResidue_angular_energy_lower_bound
       _ ≤ ∫ theta in Set.Ioo 0 T, E theta := hIntegral
   simpa only [c, T, E, div_div, mul_comm] using hResult
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krActualResidue_angular_energy_lower_bound\n")
-
 end ActualLiftEnergy
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualLiftEnergy\n")
-
 section PositiveAffineCyclicAlgebra
 set_option Elab.async false
 
@@ -1588,10 +1542,6 @@ private theorem krToActual_cyclic_range
   exact congrArg toActual hw
 
 end PositiveAffineCyclicAlgebra
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_PositiveAffineCyclicAlgebra\n")
-
 section OneDimensionalWeakPrimitive
 set_option Elab.async false
 
@@ -2050,10 +2000,6 @@ private theorem wrWeakInterval_primitive
   simpa only [P] using (sub_eq_iff_eq_add.mp hpoint)
 
 end OneDimensionalWeakPrimitive
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_OneDimensionalWeakPrimitive\n")
-
 section ActualNativeWeakMollification
 set_option Elab.async false
 
@@ -2211,10 +2157,6 @@ private theorem wr3_native_weak_mollifier_component
   exact sub_eq_zero.mp hDifference
 
 end ActualNativeWeakMollification
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualNativeWeakMollification\n")
-
 section ActualCoefficientLocalL2
 set_option Elab.async false
 
@@ -2242,19 +2184,11 @@ private theorem al2_kphiNativeCenteredCoordinates_memDomain
     kphiNativeCenteredCoordinates K z0 p0 p ∈ kphiNativeCenteredDomain K z0 p0 := by
   exact @kphiNativeCenteredCoordinates_memDomain K z0 p0 p
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativeCenteredCoordinates_memDomain\n")
-
 #n6kr_no_info in
 private theorem al2_kphiNativePsi_centeredCoordinates
     (K : Representative) (z0 : Circle) (p0 p : Complement K) :
     kphiNativePsi K z0 p0 (kphiNativeCenteredCoordinates K z0 p0 p) = p := by
   exact @kphiNativePsi_centeredCoordinates K z0 p0 p
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativePsi_centeredCoordinates\n")
 
 #n6kr_no_info in
 private theorem al2_kphiNativeCenteredCoordinates_psi
@@ -2262,10 +2196,6 @@ private theorem al2_kphiNativeCenteredCoordinates_psi
     (x : NativeWL1R3) (hx : x ∈ kphiNativeCenteredDomain K z0 p0) :
     kphiNativeCenteredCoordinates K z0 p0 (kphiNativePsi K z0 p0 x) = x := by
   exact @kphiNativeCenteredCoordinates_psi K z0 p0 x hx
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativeCenteredCoordinates_psi\n")
 
 #n6kr_no_info in
 private theorem al2_kphiNativeBoundaryRegularity
@@ -2276,19 +2206,11 @@ private theorem al2_kphiNativeBoundaryRegularity
       (fun z : TangentBundle (𝓡 3) (Complement K) => A z.proj z.2) := by
   exact @kphiNativeBoundaryRegularity K A hreg
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativeBoundaryRegularity\n")
-
 #n6kr_no_info in
 private theorem al2_kphiNativeSU2_matrix_unitary (g : SU2) :
     Matrix.conjTranspose (g : Matrix2) * (g : Matrix2) = 1 ∧
       (g : Matrix2) * Matrix.conjTranspose (g : Matrix2) = 1 := by
   exact @kphiNativeSU2_matrix_unitary g
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativeSU2_matrix_unitary\n")
 
 #n6kr_no_info in
 private theorem al2_kphiNativeLocalGaugeMatrix_contMDiffAt
@@ -2304,20 +2226,12 @@ private theorem al2_kphiNativeLocalGaugeMatrix_contMDiffAt
       (kphiNativeLocalGaugeMatrix K A hA hreg hflat b p0) p := by
   exact @kphiNativeLocalGaugeMatrix_contMDiffAt K A hA hreg hflat b p0 p hp
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativeLocalGaugeMatrix_contMDiffAt\n")
-
 #n6kr_no_info in
 private theorem al2_kphiNativeCenteredCoordinates_contMDiff
     (K : Representative) (z0 : Circle) (p0 : Complement K) :
     ContMDiff (𝓡 3) 𝓘(ℝ, NativeWL1R3) ∞
       (kphiNativeCenteredCoordinates K z0 p0) := by
   exact @kphiNativeCenteredCoordinates_contMDiff K z0 p0
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativeCenteredCoordinates_contMDiff\n")
 
 #n6kr_no_info in
 private theorem al2_kphiNativePsi_contMDiffAt
@@ -2326,10 +2240,6 @@ private theorem al2_kphiNativePsi_contMDiffAt
     ContMDiffAt 𝓘(ℝ, NativeWL1R3) (𝓡 3) ∞
       (kphiNativePsi K z0 p0) x := by
   exact @kphiNativePsi_contMDiffAt K z0 p0 x hx
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativePsi_contMDiffAt\n")
 
 #n6kr_no_info in
 private theorem al2_kphiNativeCoordinateDerivative_inverse_pair
@@ -2346,10 +2256,6 @@ private theorem al2_kphiNativeCoordinateDerivative_inverse_pair
       ContinuousLinearMap.id ℝ (TangentSpace (𝓡 3) p) := by
   exact @kphiNativeCoordinateDerivative_inverse_pair K z0 p0 p
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativeCoordinateDerivative_inverse_pair\n")
-
 #n6kr_no_info in
 private theorem al2_kphiNativeCenteredCoordinates_isInvertible_mfderiv
     (K : Representative) (z0 : Circle) (p0 p : Complement K) :
@@ -2357,17 +2263,9 @@ private theorem al2_kphiNativeCenteredCoordinates_isInvertible_mfderiv
       (kphiNativeCenteredCoordinates K z0 p0) p).IsInvertible := by
   exact @kphiNativeCenteredCoordinates_isInvertible_mfderiv K z0 p0 p
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativeCenteredCoordinates_isInvertible_mfderiv\n")
-
 #n6kr_no_info in
 private def al2_kphiNativeMatrixDecoder : Matrix2 →L[ℝ] NativeWL1HSU2 :=
   (toMatrix.toLinearMap.leftInverse).toContinuousLinearMap
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_kphiNativeMatrixDecoder\n")
 
 #n6kr_no_info in
 private theorem al2_cp127_patchedMeasure_map_centered_nativeDensity
@@ -2381,19 +2279,11 @@ private theorem al2_cp127_patchedMeasure_map_centered_nativeDensity
         (kphiNativeCenteredDomain K z0 p0) := by
   exact @cp127_patchedMeasure_map_centered_nativeDensity K nu z0 p0
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_cp127_patchedMeasure_map_centered_nativeDensity\n")
-
 #n6kr_no_info in
 private theorem al2_cp127_centeredCoordinates_measurableEmbedding
     (K : Representative) (z0 : Circle) (p0 : Complement K) :
     MeasurableEmbedding (kphiNativeCenteredCoordinates K z0 p0) := by
   exact @cp127_centeredCoordinates_measurableEmbedding K z0 p0
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_cp127_centeredCoordinates_measurableEmbedding\n")
 
 #n6kr_no_info in
 private theorem al2_toMatrix_injective : Function.Injective toMatrix := by
@@ -2449,10 +2339,6 @@ private theorem al2_gauge_symm_eq_decode (g : Matrix2)
   exact (al2_kphiNativeMatrixDecoder_toMatrix
     ((kphiNativeGaugeAction g).symm v)).symm.trans hd
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_gauge_symm_eq_decode\n")
-
 #n6kr_no_info in
 private theorem al2_decodedInverseConjugation_continuous :
     Continuous (fun z : Matrix2 × NativeWL1HSU2 =>
@@ -2462,10 +2348,6 @@ private theorem al2_decodedInverseConjugation_continuous :
     ((continuous_fst.matrix_conjTranspose).mul
       (toMatrix.continuous.comp continuous_snd)).mul continuous_fst
   exact al2_kphiNativeMatrixDecoder.continuous.comp hMatrix
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_decodedInverseConjugation_continuous\n")
 
 #n6kr_no_info in
 private theorem al2_cp127_actualCoefficients_localL2
@@ -2483,10 +2365,6 @@ private theorem al2_cp127_actualCoefficients_localL2
       Integrable (fun x => ‖kphiNativeCoefficients K z0 A hA hreg hflat b p0 Nq i x‖ ^ 2)
         (volume.restrict (Metric.ball (0 : NativeWL1R3) R)) := by
   exact @cp127_actualCoefficients_localL2 K nu hnu z0 A hA hreg hflat b p0 Nq hNq R hR hpatch
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_al2_cp127_actualCoefficients_localL2\n")
 
 #n6kr_no_info in
 private theorem kr_actualCoefficients_memLp_ball
@@ -2506,15 +2384,7 @@ private theorem kr_actualCoefficients_memLp_ball
     hflat b p0 N hN R hR hpatch i
   exact (memLp_two_iff_integrable_sq_norm hAE).2 hInt
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_kr_actualCoefficients_memLp_ball\n")
-
 end ActualCoefficientLocalL2
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualCoefficientLocalL2\n")
-
 section ExactClassesLocalInputs
 
 #n6kr_no_info in
@@ -2894,10 +2764,6 @@ private theorem krWeakPrimitive_vector_test_assembly
     _ = -(∫ x, ∑ k : Fin 3, inner ℝ (a k x) (w k x) ∂μ) := by rw [hRightFun]
 
 end ExactClassesLocalInputs
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ExactClassesLocalInputs\n")
-
 section ActualL2MollifierRepresentative
 
 private abbrev lpR_E3 :=
@@ -3193,10 +3059,6 @@ private theorem lpR_raw_mollifier_strongL2
     hEq, hzero] using hT
 
 end ActualL2MollifierRepresentative
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualL2MollifierRepresentative\n")
-
 section ActualPolarMap
 
 #n6kr_no_info in
@@ -3459,10 +3321,6 @@ private theorem krNativePolarToCentered_injOn_box
 
 
 end ActualPolarMap
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPolarMap\n")
-
 section ActualPolarDerivative
 
 #n6kr_no_info in
@@ -4042,10 +3900,6 @@ private theorem krNativePolarToCentered_isInvertible_fderiv
 
 
 end ActualPolarDerivative
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPolarDerivative\n")
-
 section ActualPolarFlatBinding
 
 #n6kr_no_info in
@@ -4744,10 +4598,6 @@ private theorem pfActualBox_constant_flat_binding
 
 
 end ActualPolarFlatBinding
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPolarFlatBinding\n")
-
 section ActualPolarInverseJacobian
 
 #n6kr_no_info in
@@ -5123,10 +4973,6 @@ private theorem krNativePolar_actualBox_lintegral_image
 
 
 end ActualPolarInverseJacobian
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPolarInverseJacobian\n")
-
 section ActualCountablePolarBoxes
 
 private abbrev cbCorners :=
@@ -5525,10 +5371,6 @@ private theorem cbActual_countable_collar_box_cover
 
 
 end ActualCountablePolarBoxes
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualCountablePolarBoxes\n")
-
 section SmoothCoordinatePullback
 
 #n6kr_no_info in
@@ -5725,10 +5567,6 @@ private theorem ps_compact_test_changeVars
 
 
 end SmoothCoordinatePullback
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_SmoothCoordinatePullback\n")
-
 section ActualPolarL2Pullback
 
 private abbrev plE3 := NativeWL1R3
@@ -6222,10 +6060,6 @@ private theorem plScalar_pairing_tendsto
   simpa only [hPair] using h
 
 end ActualPolarL2Pullback
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPolarL2Pullback\n")
-
 section ActualPolarWeakPrimitive
 
 #n6kr_no_info in
@@ -6873,10 +6707,6 @@ private theorem pw_actual_polar_weak_primitive
         pw_setIntegral_mul_test V (fun y => inner ℝ (G j y) v) phi hsupport]
 
 end ActualPolarWeakPrimitive
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPolarWeakPrimitive\n")
-
 section ActualPotentialCompactL2
 
 variable (K : Representative) (nu : ℝ) (z0 : Circle)
@@ -7019,11 +6849,6 @@ private theorem krLocalPotential_exterior_norm_sq_integrable
     (kmRadius_lt_tube K hrA).le
 
 end ActualPotentialCompactL2
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPotentialCompactL2\n")
-
-
 section TensorCommonGoodSlices
 
 private abbrev wrT_E2 := EuclideanSpace ℝ (Fin 2)
@@ -7338,10 +7163,6 @@ private theorem wrT_tensor_good_slice_primitive
 
 
 end TensorCommonGoodSlices
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_TensorCommonGoodSlices\n")
-
 section ActualPolarTensorCoordinates
 
 private abbrev tcE2 := EuclideanSpace ℝ (Fin 2)
@@ -7886,10 +7707,6 @@ private theorem tc_global_weak_to_tensor
 
 
 end ActualPolarTensorCoordinates
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPolarTensorCoordinates\n")
-
 section SameNativeOneFormL2
 
 #n6kr_no_info in
@@ -7923,10 +7740,6 @@ private theorem krNative_oneForm_memL2
   exact krOneFormCoordinateProjection.comp_memLp' hN
 
 end SameNativeOneFormL2
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_SameNativeOneFormL2\n")
-
 section ActualFinitePhysicalPartition
 
 #n6kr_no_info in
@@ -8140,10 +7953,6 @@ private theorem krActual_finite_smooth_cutoffs
     (krFiniteCutoffs_differential_sum_zero K S T chi hchi O hO hSum p (hCO hp))
 
 end ActualFinitePhysicalPartition
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualFinitePhysicalPartition\n")
-
 section ExactPackedPhysicalPairing
 
 open private cp140_step23_rawDualTest
@@ -8738,10 +8547,6 @@ private theorem tdWeight_eq_sealed_inverseGram
   simp only [map_sum, map_smul]
 
 end ActualTestWeight
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualTestWeight\n")
-
 /-
 The next block records exact binding to the existing hgeometry and β support.
 This is THE SAME physical β, not an independently chosen coordinate test.
@@ -8916,10 +8721,6 @@ private theorem tdRawDualTest_reconstruct
   simpa only [ContinuousLinearMap.sum_apply, hRow] using hExpansion.symm
 
 end ActualPhysicalTestBinding
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPhysicalTestBinding\n")
-
 #n6kr_no_info in
 private theorem tdBeta_raised_contMDiff
     (K : Representative) {nu : ℝ} (hnu : nu ≠ 0)
@@ -9084,10 +8885,6 @@ private theorem tdWeight_contDiff
     exact hConst.congr_of_eventuallyEq hZero
 
 end ActualPhysicalTestWeightSmooth
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPhysicalTestWeightSmooth\n")
-
 open private km_physical_pairings_integrable
   from KnotHolonomy.ProofExecution20261021.Task0608KernelMeasure
 
@@ -9278,10 +9075,6 @@ private theorem paFinite_sum
       _ = -(∫ p, coloredCometric K nu z0 p (N p).2 ((∑ i ∈ t, β i) p) ∂μ) := by rw [hR]
 
 end PhysicalPairingFiniteLinearity
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_PhysicalPairingFiniteLinearity\n")
-
 section ActualPatchPairingFromConstructedTests
 
 variable (K : Representative) {nu : ℝ} (hnu : 0 < nu) (z0 : Circle)
@@ -9383,10 +9176,6 @@ private theorem paPatch_pairing
   exact hAllParts
 
 end ActualPatchPairingFromConstructedTests
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPatchPairingFromConstructedTests\n")
-
 #n6kr_no_info in
 /-- Endpoint HALF of the original KM4 construction. hfL2 is supplied by the
 SAME-potential radial estimate internally; it is not added to original KM4.
@@ -9487,10 +9276,6 @@ private theorem krLocalPotential_actual_physical_weak_gradient
   exact hFinal.2.2
 
 end ExactPackedPhysicalPairing
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ExactPackedPhysicalPairing\n")
-
 section ProjectedPeriodConstruction
 set_option Elab.async false
 
@@ -10459,10 +10244,6 @@ private theorem kpFinitePeriodConclusion_rectangle_constant
     (kpPeriod B) h.1 h.2.1 h.2.2
 
 end ProjectedPeriodConstruction
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ProjectedPeriodConstruction\n")
-
 section ProjectedPeriodTensorBinding
 set_option Elab.async false
 
@@ -11046,10 +10827,6 @@ private theorem kbActualResidue_constant_of_localL2_weakcurl
   exact hBinding.symm.trans hp'
 
 end ProjectedPeriodTensorBinding
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ProjectedPeriodTensorBinding\n")
-
 section ActualFiniteLogEnergy
 set_option Elab.async false
 
@@ -11547,17 +11324,8 @@ private theorem krActualCoordinateAngularCost_forces_zero
   rwa [hCoefficient] at hLowerMass
 
 end ActualFiniteLogEnergy
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualFiniteLogEnergy\n")
-
 section ActualPhysicalAEPolarTransfer
 set_option Elab.async false
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_BEFORE_ActualPhysicalAEPolarTransfer\n")
-
 
 #n6kr_no_info in
 /-- Positive actual HaarPolar density transports arbitrary physical AE
@@ -11709,10 +11477,6 @@ private theorem krActual_haarPolar_ae_of_ae
   rw [Set.indicator_of_mem hMem] at hz
   exact one_ne_zero hz
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krActual_haarPolar_ae_of_ae\n")
-
 #n6kr_no_info in
 /-- Restricted-chart AE data are transported as a conditional property.
 Actual cover sets are open, hence supply hU without another model premise. -/
@@ -11729,10 +11493,6 @@ private theorem krActual_haarPolar_ae_of_restrict_ae
           tubePolarPoint K s r z ∈ U → P (tubePolarPoint K s r z) := by
   exact krActual_haarPolar_ae_of_ae K hnu R hR
     (fun p => p ∈ U → P p) ((ae_restrict_iff' hU).mp hP)
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krActual_haarPolar_ae_of_restrict_ae\n")
 
 universe uAE
 
@@ -11752,10 +11512,6 @@ private theorem krActual_haarPolar_ae_countable
   exact krActual_haarPolar_ae_of_ae K hnu R hR (fun p => ∀ i : ι, P i p)
     (ae_all_iff.mpr hP)
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krActual_haarPolar_ae_countable\n")
-
 #n6kr_no_info in
 private theorem krActual_haarPolar_ae_countable_restrict
     (K : Representative) {nu : ℝ} (hnu : 0 < nu)
@@ -11771,10 +11527,6 @@ private theorem krActual_haarPolar_ae_countable_restrict
   apply krActual_haarPolar_ae_countable K hnu R hR (fun i p => p ∈ U i → P i p)
   intro i
   exact (ae_restrict_iff' (hU i)).mp (hP i)
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krActual_haarPolar_ae_countable_restrict\n")
 
 #n6kr_no_info in
 /-- Haar AE implies length-AE on the positive angular fundamental interval.
@@ -11801,26 +11553,14 @@ private theorem krHaar_ae_realIoo
   exact ae_mono
     (Measure.restrict_mono_set (volume : Measure ℝ) Set.Ioo_subset_Ioc_self) hIoc
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krHaar_ae_realIoo\n")
-
 #n6kr_no_info in
 private def krAEAngleRealRep (s : TubeAngle) : ℝ :=
   (AddCircle.equivIoc (2 * Real.pi) 0 s).val
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAEAngleRealRep\n")
 
 #n6kr_no_info in
 private theorem krAEAngleRealRep_coe (s : TubeAngle) :
     ((krAEAngleRealRep s : ℝ) : TubeAngle) = s :=
   AddCircle.coe_equivIoc
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAEAngleRealRep_coe\n")
 
 #n6kr_no_info in
 private theorem krAEAngleRealRep_exp (s : TubeAngle) :
@@ -11828,10 +11568,6 @@ private theorem krAEAngleRealRep_exp (s : TubeAngle) :
   have h := tubeAngle_homeomorphCircle_mk (krAEAngleRealRep s)
   rw [krAEAngleRealRep_coe] at h
   exact h.symm
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAEAngleRealRep_exp\n")
 
 #n6kr_no_info in
 private theorem krAE_liftPoint_rep_eq
@@ -11843,10 +11579,6 @@ private theorem krAE_liftPoint_rep_eq
   change tubeMap K (Circle.exp (krAEAngleRealRep s),
       (r : ℝ) • circleCoordinates (Circle.exp theta)) = _
   simp only [krAEAngleRealRep_exp, tubeAngle_homeomorphCircle_mk]
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAE_liftPoint_rep_eq\n")
 
 #n6kr_no_info in
 /-- Actual angular length-AE lifted slices with an explicit canonical real
@@ -11866,10 +11598,6 @@ private theorem krActual_realAngular_ae_of_ae
   have hTheta := krHaar_ae_realIoo (fun z => P (tubePolarPoint K s r z)) hr
   filter_upwards [hTheta] with theta htheta
   simpa only [krAE_liftPoint_rep_eq] using htheta
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krActual_realAngular_ae_of_ae\n")
 
 #n6kr_no_info in
 /-- Direct common real-angular version for the countable qhat/overlap
@@ -11893,10 +11621,6 @@ private theorem krActual_realAngular_ae_countable_restrict
   intro i
   exact (ae_restrict_iff' (hU i)).mp (hP i)
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krActual_realAngular_ae_countable_restrict\n")
-
 #n6kr_no_info in
 /-- Direct SAME native raw-coordinate = measurable-mk equality on actual
 common angular length slices. The arbitrary raw field is never claimed
@@ -11917,15 +11641,7 @@ private theorem krActual_nativeCoordinates_realAngular_ae
     (kmMeasurableCoordinates_ae K nu z0 N hN)
 
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krActual_nativeCoordinates_realAngular_ae\n")
-
 end ActualPhysicalAEPolarTransfer
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPhysicalAEPolarTransfer\n")
-
 section ActualCommonAnchorChoice
 
 #n6kr_no_info in
@@ -11957,17 +11673,8 @@ private theorem krCommonGoodAnchor
   refine ⟨⟨r, hr0, hr.2.trans hRTube⟩, hr.1, hr.2, hp⟩
 
 end ActualCommonAnchorChoice
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualCommonAnchorChoice\n")
-
 section ActualPotentialCommonAnchor
 set_option Elab.async false
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_BEFORE_ActualPotentialCommonAnchor\n")
-
 
 #n6kr_no_info in
 private def krAnchorAngularMass
@@ -11975,10 +11682,6 @@ private def krAnchorAngularMass
     (sr : TubeAngle × TubeRadial K) : ℝ≥0∞ :=
   ∫⁻ z : TubeAngle, ENNReal.ofReal (e (tubePolarPoint K sr.1 sr.2 z))
     ∂AddCircle.haarAddCircle
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAnchorAngularMass\n")
 
 #n6kr_no_info in
 private theorem krAnchorAngularMass_measurable
@@ -12024,10 +11727,6 @@ private theorem krAnchorAngularMass_measurable
   rw [hBinding]
   exact hAngular
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAnchorAngularMass_measurable\n")
-
 #n6kr_no_info in
 private def krAnchorWeightedMass
     (K : Representative) (nu : ℝ) (e : Complement K → ℝ)
@@ -12035,10 +11734,6 @@ private def krAnchorWeightedMass
   ENNReal.ofReal (sr.2 : ℝ) * ENNReal.ofReal
     (tubeLongitudinalSpeed K (AddCircle.homeomorphCircle' sr.1) / nu) *
       krAnchorAngularMass K e sr
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAnchorWeightedMass\n")
 
 #n6kr_no_info in
 private theorem krAnchorWeightedMass_measurable
@@ -12084,10 +11779,6 @@ private theorem krAnchorWeightedMass_measurable
   rw [hBinding]
   exact hWeighted
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAnchorWeightedMass_measurable\n")
-
 #n6kr_no_info in
 /-- Generic scalar step is always applied below to the ACTUAL compact-exterior
 indicator of norm² of the ACTUAL measurable mk scalar. It does not require
@@ -12124,10 +11815,6 @@ private theorem krAnchorWeightedMass_ne_top
   intro hTop
   rw [hTop, ENNReal.mul_top hT0] at hScaled
   exact lt_irrefl _ hScaled
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAnchorWeightedMass_ne_top\n")
 
 #n6kr_no_info in
 /-- Radial-outer, torus-inner transport for an ARBITRARY physical AE property.
@@ -12235,10 +11922,6 @@ private theorem krActual_radialTorus_ae_of_ae
     (tubePolarPoint K sz.1 r sz.2)) = 0 at hsz
   rw [Set.indicator_of_mem hMem, ENNReal.ofReal_one] at hsz
   exact one_ne_zero hsz
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krActual_radialTorus_ae_of_ae\n")
 
 section ActualPotentialAnchorSupply
 
@@ -12528,15 +12211,7 @@ private theorem krLocalPotential_annular_torus_memLp_ae
     (memLp_two_iff_integrable_sq_norm hMkMeas).2 hMkNormInt
   exact hMkLp.ae_eq hEq.symm
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krLocalPotential_annular_torus_memLp_ae\n")
-
 end ActualPotentialAnchorSupply
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPotentialAnchorSupply\n")
-
 #n6kr_no_info in
 private def krAnchorFlatTrace
     (K : Representative) (omega : ℝ)
@@ -12546,10 +12221,6 @@ private def krAnchorFlatTrace
   kphiNativeGaugeAction
     ((kmCollarGauge omega beta (krAEAngleRealRep sz.2) (krAEAngleRealRep sz.1) : Matrix2)⁻¹)
     (f (tubePolarPoint K sz.1 r sz.2))
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAnchorFlatTrace\n")
 
 #n6kr_no_info in
 private theorem krAnchorFlatTrace_eq_lift
@@ -12564,10 +12235,6 @@ private theorem krAnchorFlatTrace_eq_lift
   unfold krAnchorFlatTrace
   rw [krAE_liftPoint_rep_eq, krAEAngleRealRep_coe]
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAnchorFlatTrace_eq_lift\n")
-
 #n6kr_no_info in
 private theorem krAnchorFlatTrace_norm
     (K : Representative) (omega : ℝ)
@@ -12577,10 +12244,6 @@ private theorem krAnchorFlatTrace_norm
     ‖krAnchorFlatTrace K omega beta f r sz‖ = ‖f (tubePolarPoint K sz.1 r sz.2)‖ :=
   (kphiNativeGaugeAction
     ((kmCollarGauge omega beta (krAEAngleRealRep sz.2) (krAEAngleRealRep sz.1) : Matrix2)⁻¹)).norm_map _
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAnchorFlatTrace_norm\n")
 
 #n6kr_no_info in
 /-- The gauge is defined on canonical real representatives, never asserted
@@ -12697,10 +12360,6 @@ private theorem krAnchorFlatTrace_memLp
       (krAnchorFlatTrace_norm K omega beta f r sz).le)
   exact hRaw.norm.mono' hFlatMeas hNormAE
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krAnchorFlatTrace_memLp\n")
-
 section ActualPotentialCommonAnchor
 
 variable (K : Representative) (nu : ℝ) (z0 : Circle)
@@ -12788,27 +12447,9 @@ private theorem krLocalPotential_actual_common_anchor
   refine ⟨r0, hr0.1, hr0.2, hTrace0, ?_, hAll0⟩
   exact krAnchorFlatTrace_memLp K omega beta hbeta f r0 hTrace0
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_krLocalPotential_actual_common_anchor\n")
-
 end ActualPotentialCommonAnchor
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPotentialCommonAnchor\n")
-
-
 end ActualPotentialCommonAnchor
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPotentialCommonAnchor\n")
-
 section ActualCorrectionPathBinding
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_BEFORE_ActualCorrectionPathBinding_context\n")
-
 
 variable {X F ι : Type*} [TopologicalSpace X]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -12819,10 +12460,6 @@ variable {X F ι : Type*} [TopologicalSpace X]
   (hshift : ∀ i j, IsLocallyConstant
     (fun x : ↥(Z.baseSet i ∩ Z.baseSet j) => primitiveShift Z q i j x.val))
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_BEFORE_mbCorrectionCurve\n")
-
 #n6kr_no_info in
 /-- The distinguished correction coordinate is an ACTUAL total-space point.
 The later caller constructs corr from genuine AC representatives; it does not
@@ -12832,28 +12469,12 @@ private def mbCorrectionCurve {a z : X} (gamma : Path a z)
     (primitiveTorsorCore Z q hlinear hshift).TotalSpace :=
   ⟨gamma t, ⟨corr (Z.indexAt (gamma t)) t⟩⟩
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_mbCorrectionCurve\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_BEFORE_mbCorrectionCurve_constructor\n")
-
 #n6kr_no_info in
 private theorem mbCorrectionCurve_constructor {a z : X} (gamma : Path a z)
     (corr : ι → unitInterval → F) (t : unitInterval) :
     mbCorrectionCurve Z hlinear q hshift gamma corr t =
       (discreteFiberPoint (primitiveTorsorCore Z q hlinear hshift)
         (gamma t) (corr (Z.indexAt (gamma t)) t)).val := rfl
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_mbCorrectionCurve_constructor\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_BEFORE_mbCorrectionCurve_chart\n")
 
 #n6kr_no_info in
 private theorem mbCorrectionCurve_chart {a z : X} (gamma : Path a z)
@@ -12868,14 +12489,6 @@ private theorem mbCorrectionCurve_chart {a z : X} (gamma : Path a z)
       (corr (Z.indexAt (gamma t)) t) -
       primitiveShift Z q (Z.indexAt (gamma t)) i (gamma t) = corr i t
   exact (hCompat (Z.indexAt (gamma t)) i t ⟨Z.mem_baseSet_at (gamma t), ht⟩).symm
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_mbCorrectionCurve_chart\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_BEFORE_mbCorrectionCurve_continuous\n")
 
 #n6kr_no_info in
 /-- Chart-compatible locally constant corrections are precisely a continuous
@@ -12912,14 +12525,6 @@ private theorem mbCorrectionCurve_continuous {a z : X} (gamma : Path a z)
         (mbCorrectionCurve_chart Z hlinear q hshift gamma corr hCompat i t ht).symm
   exact continuous_discreteCurve_of_local_germs C curve hbase hlocal
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_mbCorrectionCurve_continuous\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_BEFORE_mbContinuousLift_monodromyValue\n")
-
 #n6kr_no_info in
 private theorem mbContinuousLift_monodromyValue
     {X₀ F₀ ι₀ : Type*} [TopologicalSpace X₀]
@@ -12937,14 +12542,6 @@ private theorem mbContinuousLift_monodromyValue
     (congrArg
       (fun f : unitInterval → C.TotalSpace => discreteBundleValue C (f 1))
       hEq.symm)
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_mbContinuousLift_monodromyValue\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_BEFORE_mbCorrectionCurve_monodromy_value\n")
 
 #n6kr_no_info in
 /-- Native covering uniqueness, rather than a declared bridge, identifies the
@@ -13001,15 +12598,7 @@ private theorem mbCorrectionCurve_monodromy_value {a z : X} (gamma : Path a z)
     mbContinuousLift_monodromyValue C gamma v curve hcontinuous hproj hPoint0
   exact hEnd.trans hValue1
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_mbCorrectionCurve_monodromy_value\n")
-
 end ActualCorrectionPathBinding
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualCorrectionPathBinding\n")
-
 section ExactMonodromyContinuityContext
 
 private def mbMatrixContinuousMul : ContinuousMul Matrix2 := by
@@ -13124,10 +12713,6 @@ private theorem mbActualCocycle_stem_translation
     (mbPrimitive_stem_translation C₀ p₀ rho₀ q₀ hshift₀ eta ell)
 
 end ExactPrimitiveStem
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ExactPrimitiveStem\n")
-
 section ExplicitGaugeOriginPhase
 
 #n6kr_no_info in
@@ -13172,16 +12757,7 @@ private theorem mbActualGaugeOrigin_commutes
   rw [← krGaugeAction_mul, ← krGaugeAction_mul, hGroup]
 
 end ExplicitGaugeOriginPhase
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ExplicitGaugeOriginPhase\n")
-
 section ExactOriginalBaseFrame
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_BEFORE_ExactOriginalBaseFrame\n")
-
 
 #n6kr_no_info in
 /-- This is exactly the common transported frame R in ClassesR1.fixedFrames,
@@ -13203,10 +12779,6 @@ private def mbActualCommonFrame
     (complementParallelFrame_mdifferentiableAt K A hA hAr hflat)
     (complementParallelFrame_mvfderiv K A hA hAr hflat) D p (D.indexAt x) x
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_mbActualCommonFrame\n")
-
 #n6kr_no_info in
 private theorem mbActualCommonFrame_base_eq
     (K : Representative)
@@ -13226,10 +12798,6 @@ private theorem mbActualCommonFrame_base_eq
   let ell : FundamentalGroup (Complement K) b := bundlePathFrame D p b
   change mbActualCommonFrame K A hA hAr hflat b D p b = rho ell
   rfl
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_mbActualCommonFrame_base_eq\n")
 
 #n6kr_no_info in
 /-- The actual b-frame and the representation's explicit base frame cancel
@@ -13262,16 +12830,8 @@ private theorem mbActualCommonFrame_base_cancel
         congrArg₂ (fun g h : SU2 => g * h) hFrame hRep
     _ = 1 := mul_inv_cancel (rho ell)
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_mbActualCommonFrame_base_cancel\n")
-
 end ExactOriginalBaseFrame
 end ExactMonodromyContinuityContext
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ExactOriginalBaseFrame\n")
-
 section ExactFamilyNativeCyclicDictionary
 
 #n6kr_no_info in
@@ -13330,11 +12890,6 @@ private theorem mbFamilyClass_restriction_zero_iff
       (mem_meridionalCocycles rho mu tau)
 
 end ExactFamilyNativeCyclicDictionary
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ExactFamilyNativeCyclicDictionary\n")
-
-
 section AngularAttachmentElementary
 
 open AbsolutelyContinuousOnInterval
@@ -13441,10 +12996,6 @@ private theorem acDifference_constant
   exact hAC.const_of_ae_hasDerivAt_zero hz
 
 end AngularAttachmentElementary
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_AngularAttachmentElementary\n")
-
 section AngularTraceInterfaceAndGluing
 
 variable {ι : Type*}
@@ -13601,10 +13152,6 @@ private theorem acTrace_periodic
   · exact Q.continuousOn i
 
 end AngularTraceInterfaceAndGluing
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_AngularTraceInterfaceAndGluing\n")
-
 /-!
 ACTUAL SPECIALIZATION DATA, FULL FUNCTIONS (not extra original assumptions).
 The following exact local symbols are to be defined in the owning actual context:
@@ -13615,9 +13162,6 @@ already supplied by al2_kphiNativeBoundaryRegularity.
 -/
 
 section ActualAngularTraceData
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_01_SECTION_VARIABLES\n")
 
 variable (K : Representative) (nu : ℝ) (z0 : Circle)
   (A : TangentMatrixForm (𝓡 3) (M := Complement K)) (hA : ∀ p v, A p v ∈ su2)
@@ -13631,20 +13175,8 @@ variable (K : Representative) (nu : ℝ) (z0 : Circle)
   (beta : (s : Circle) → TangentSpace (𝓡 1) s →L[ℝ] ℝ)
   (r : TubeRadial K) (s : ℝ)
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_01_SECTION_VARIABLES\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_02_acAnglePoint\n")
-
 #n6kr_no_info in
 private def acAnglePoint (theta : ℝ) : Complement K := kmLiftPoint K r theta s
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_02_acAnglePoint\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_03_acAngleY\n")
 
 #n6kr_no_info in
 private def acAngleY (theta : ℝ) : NativeWL1R3 :=
@@ -13652,22 +13184,10 @@ private def acAngleY (theta : ℝ) : NativeWL1R3 :=
     (r : ℝ) • (EuclideanSpace.basisFun (𝕜 := ℝ) (ι := Fin 3)) 1 +
       theta • (EuclideanSpace.basisFun (𝕜 := ℝ) (ι := Fin 3)) 2
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_03_acAngleY\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_04_acAngleY_coord\n")
-
 #n6kr_no_info in
 private theorem acAngleY_coord (theta : ℝ) (j : Fin 3) :
     acAngleY K r s theta j = (![s, (r : ℝ), theta] : Fin 3 → ℝ) j := by
   fin_cases j <;> simp [acAngleY, EuclideanSpace.basisFun_apply]
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_04_acAngleY_coord\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_05_acAngleY_hasDerivAt\n")
 
 #n6kr_no_info in
 private theorem acAngleY_hasDerivAt (theta : ℝ) :
@@ -13688,12 +13208,6 @@ private theorem acAngleY_hasDerivAt (theta : ℝ) :
   rw [sub_smul]
   abel
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_05_acAngleY_hasDerivAt\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_06_acAnglePoint_eq_polar\n")
-
 #n6kr_no_info in
 private theorem acAnglePoint_eq_polar (i : Complement K) (theta : ℝ) :
     acAnglePoint K r s theta = krNativePolarPoint K i (acAngleY K r s theta) := by
@@ -13710,12 +13224,6 @@ private theorem acAnglePoint_eq_polar (i : Complement K) (theta : ℝ) :
   simpa only [acAngleY_coord, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.cons_val_zero, Matrix.tail_cons, Matrix.head_cons, acAnglePoint] using
       krNativePolarPoint_eq_kmLiftPoint K i (acAngleY K r s theta) hy
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_06_acAnglePoint_eq_polar\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_07_acAnglePoint_continuous\n")
 
 #n6kr_no_info in
 private theorem acAnglePoint_continuous : Continuous (acAnglePoint K r s) := by
@@ -13741,31 +13249,13 @@ private theorem acAnglePoint_continuous : Continuous (acAnglePoint K r s) := by
     funext (acAnglePoint_eq_polar K r s p0)
   simpa only [← hEq] using hComp
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_07_acAnglePoint_continuous\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_08_acAngleDomain\n")
-
 #n6kr_no_info in
 private def acAngleDomain (i : S) : Set ℝ :=
   acAnglePoint K r s ⁻¹' D.baseSet i
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_08_acAngleDomain\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_09_acAngleDomain_isOpen\n")
-
 #n6kr_no_info in
 private theorem acAngleDomain_isOpen (i : S) : IsOpen (acAngleDomain K S D r s i) :=
   (D.isOpen_baseSet i).preimage (acAnglePoint_continuous K r s)
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_09_acAngleDomain_isOpen\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_10_acCoverFrame\n")
 
 #n6kr_no_info in
 private def acCoverFrame (i : S) (p : Complement K) : SU2 := by
@@ -13778,32 +13268,14 @@ private def acCoverFrame (i : S) (p : Complement K) : SU2 := by
     (complementParallelFrame_mvfderiv K A hA hAr hflat)
     D (actualComplementReferencePaths K b) i p
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_10_acCoverFrame\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_11_acAngleH\n")
-
 #n6kr_no_info in
 private def acAngleH (i : S) (theta : ℝ) : SU2 :=
   (acCoverFrame K A hA hreg hflat b S D i (acAnglePoint K r s theta))⁻¹ *
     kmCollarGauge omega beta theta s
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_11_acAngleH\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_12_acSameAngularCoefficient\n")
-
 #n6kr_no_info in
 private def acSameAngularCoefficient (theta : ℝ) : HilbertSU2 :=
   kmLiftFlatCoefficient K nu omega beta (fun p => (N p).2) r theta s 2
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_12_acSameAngularCoefficient\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_13_acActualGoodAngularTrace\n")
 
 #n6kr_no_info in
 /-- Public exact actual interface consumed by this attachment, with all raw
@@ -13814,12 +13286,6 @@ private def acActualGoodAngularTrace : Type :=
     (fun i theta => F.2.val i (acAnglePoint K r s theta))
     (acAngleH K A hA hreg hflat b S D omega beta r s)
     (acSameAngularCoefficient K nu N omega beta r s)
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_13_acActualGoodAngularTrace\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_14_acActual_finite_chart_cover\n")
 
 #n6kr_no_info in
 /-- Actual compactness supplies a finite collection of chart arcs. This
@@ -13834,12 +13300,6 @@ private theorem acActual_finite_chart_cover :
   exact Set.mem_iUnion.mpr
     ⟨D.indexAt (acAnglePoint K r s theta),
       D.mem_baseSet_at (acAnglePoint K r s theta)⟩
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_14_acActual_finite_chart_cover\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_15_acActual_finite_angular_arcs\n")
 
 #n6kr_no_info in
 /-- A finite collection of genuine OPEN ANGULAR INTERVALS, including
@@ -13892,23 +13352,11 @@ private theorem acActual_finite_angular_arcs :
     change acAnglePoint K r s T = acAnglePoint K r s 0
     simpa only [acAnglePoint, T, zero_add] using krLiftPoint_meridian_periodic K r 0 s
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_15_acActual_finite_angular_arcs\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_16_acActual_raw_periodic\n")
-
 #n6kr_no_info in
 private theorem acActual_raw_periodic (i : S) (theta : ℝ) :
     F.2.val i (acAnglePoint K r s (theta + 2 * Real.pi)) =
       F.2.val i (acAnglePoint K r s theta) := by
   simp only [acAnglePoint, krLiftPoint_meridian_periodic]
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_16_acActual_raw_periodic\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_17_acActual_domain_periodic\n")
 
 #n6kr_no_info in
 private theorem acActual_domain_periodic (i : S) (theta : ℝ) :
@@ -13916,12 +13364,6 @@ private theorem acActual_domain_periodic (i : S) (theta : ℝ) :
       theta ∈ acAngleDomain K S D r s i := by
   simp only [acAngleDomain, Set.mem_preimage, acAnglePoint,
     krLiftPoint_meridian_periodic]
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_17_acActual_domain_periodic\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_18_acActual_trace_periodic\n")
 
 #n6kr_no_info in
 private theorem acActual_trace_periodic
@@ -13932,12 +13374,6 @@ private theorem acActual_trace_periodic
   exact acTrace_periodic Q (acAngleDomain_isOpen K S D r s) (2 * Real.pi)
     (acActual_domain_periodic K S D r s)
     (acActual_raw_periodic K nu z0 A hA hreg hflat b Rgeom S D Bframe N F r s) i
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_18_acActual_trace_periodic\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_19_acActual_relative_frame_germ\n")
 
 #n6kr_no_info in
 /-- The native relative frame's zero derivative, already supplied by the
@@ -14007,12 +13443,6 @@ private theorem acActual_relative_frame_germ
   filter_upwards [Ioo_mem_nhds htu.1 htu.2] with theta hθ
   rw [hCommon theta (hsub hθ), hCommon t ht, hRel theta hθ]
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_19_acActual_relative_frame_germ\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_20_acActual_correction_local_germ\n")
-
 #n6kr_no_info in
 private theorem acActual_correction_local_germ
     (hframes : fixedFrames K A hA hreg hflat b S D Bframe)
@@ -14031,12 +13461,6 @@ private theorem acActual_correction_local_germ
       omega beta r s hframes hnu hbeta rA hcollar hr j theta htheta
   · exact ht
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_20_acActual_correction_local_germ\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_21_acLC_pullback_continuousOn\n")
-
 #n6kr_no_info in
 /-- Composing an existing LC actual overlap function with the actual continuous
 angle map gives exactly the required continuousOn overlap function. -/
@@ -14048,12 +13472,6 @@ private theorem acLC_pullback_continuousOn
   apply continuousOn_iff_continuous_restrict.mpr
   exact hf.continuous.comp
     ((hp.comp continuous_subtype_val).subtype_mk (fun t => t.property))
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_21_acLC_pullback_continuousOn\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_22_acActual_correction_compatible\n")
 
 #n6kr_no_info in
 /-- Every actual affine compatibility identity is now an OUTPUT of the SAME
@@ -14118,12 +13536,6 @@ private theorem acActual_correction_compatible
   exact acCorrection_compatible Q q0 (acAngleDomain_isOpen K S D r s)
     T shift hT hShift hRaw hFrame i j theta htheta
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_22_acActual_correction_compatible\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_23_acToActual_gauge\n")
-
 #n6kr_no_info in
 /-- Actual Hilbert gauge action intertwines the LINEAR toActual map with
 literal su2 conjugation. No toActual isometry is asserted. -/
@@ -14135,12 +13547,6 @@ private theorem acToActual_gauge (g : SU2) (v : HilbertSU2) :
   rw [krGaugeAction_matrix_of_SU2]
   rfl
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_23_acToActual_gauge\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_24_acAngle_base_eq\n")
-
 #n6kr_no_info in
 private theorem acAngle_base_eq :
     acAnglePoint K r s 0 =
@@ -14149,12 +13555,6 @@ private theorem acAngle_base_eq :
   change tubeMap K (Circle.exp s, (r : ℝ) • circleCoordinates (Circle.exp 0)) =
     tubeMap K (Circle.exp s, (r : ℝ) • circleCoordinates 1)
   simp
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_24_acAngle_base_eq\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_25_acAngleLoop\n")
 
 #n6kr_no_info in
 /-- Positive theta=T*t; this path is built without choosing any trace at a
@@ -14166,12 +13566,6 @@ private def acAngleLoop : Path (acAnglePoint K r s 0) (acAnglePoint K r s 0) := 
   · simp
   · simpa only [Set.Icc.coe_one, mul_one, zero_add, acAnglePoint] using
       krLiftPoint_meridian_periodic K r 0 s
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_25_acAngleLoop\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_26_acAngleLoop_is_actual_positive\n")
 
 #n6kr_no_info in
 /-- Exact native positive meridian path, including its actual endpoint cast. -/
@@ -14190,12 +13584,6 @@ private theorem acAngleLoop_is_actual_positive :
       (Circle.exp s) (positiveLoop t) : S3)
   rw [radialMeridianCircleMap_positiveLoop]
   rfl
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_26_acAngleLoop_is_actual_positive\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_BEFORE_LAST.txt" "KR_ANGULAR_BEFORE_27_acActual_local_monodromy_physical_translation\n")
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
@@ -14229,9 +13617,6 @@ private theorem acActual_local_monodromy_physical_translation
       (adjointLinear (acCoverFrame K A hA hreg hflat b S D i0 x) v) =
       kphiNativeGaugeAction (kmCollarGauge omega beta 0 s : Matrix2)
         ((kmMeridianMonodromy omega q0 - q0) + kmMeridianMonodromy omega angularIntegral) := by
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_MONODROMY_STEP_LAST.txt" "KR_MONODROMY_STEP_01_ENTRY\n"))
   let hAr := al2_kphiNativeBoundaryRegularity K A hreg
   letI : LocallyPathConnectedSpace (Complement K) := complement_locallyPathConnected K
   let P0 := actualComplementReferencePaths K b
@@ -14250,18 +13635,12 @@ private theorem acActual_local_monodromy_physical_translation
     fun i t => acCorrection Q q0 i (2 * Real.pi * (t : ℝ))
   let v := primitiveMonodromy D P0 rho F.2.val hshift
     (Path.Homotopic.Quotient.mk gamma) 0
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_MONODROMY_STEP_LAST.txt" "KR_MONODROMY_STEP_02_BEFORE_HCOMPAT\n"))
   have hCompat : ∀ i j t, gamma t ∈ Z.baseSet i ∩ Z.baseSet j →
       corr j t = Z.coordChange i j (gamma t) (corr i t) -
         primitiveShift Z F.2.val i j (gamma t) := by
     intro i j t ht
     exact acActual_correction_compatible K nu z0 A hA hreg hflat b Rgeom S D Bframe
       N F omega beta r s hframes Q q0 i j (2 * Real.pi * (t : ℝ)) ht
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_MONODROMY_STEP_LAST.txt" "KR_MONODROMY_STEP_03_BEFORE_HLOCAL\n"))
   have hLocal : ∀ t i, gamma t ∈ Z.baseSet i →
       ∀ᶠ u in 𝓝 t, corr i u = corr i t := by
     intro t i ht
@@ -14269,9 +13648,6 @@ private theorem acActual_local_monodromy_physical_translation
       N F omega beta r s hframes hnu hbeta rA hcollar hr Q q0 i
       (2 * Real.pi * (t : ℝ)) ht
     exact ((continuous_const.mul continuous_subtype_val).tendsto t).eventually hc
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_MONODROMY_STEP_LAST.txt" "KR_MONODROMY_STEP_04_BEFORE_HSTART\n"))
   have hStart : corr (Z.indexAt x) 0 = 0 := by
     change corr i0 (0 : unitInterval) = 0
     simp only [corr,
@@ -14279,9 +13655,6 @@ private theorem acActual_local_monodromy_physical_translation
       mul_zero, acCorrection, intervalIntegral.integral_same,
       add_zero, q0, H0, i0, Z, toActual.apply_symm_apply,
       adjointLinear_apply_inv_cancel, sub_self]
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_MONODROMY_STEP_LAST.txt" "KR_MONODROMY_STEP_05_BEFORE_HMON\n"))
   have hMon : v = acCorrection Q q0 i0 (2 * Real.pi) := by
     have hh : v = corr (Z.indexAt x) (1 : unitInterval) :=
       mbCorrectionCurve_monodromy_value Z hlinear F.2.val hshift
@@ -14301,9 +13674,6 @@ private theorem acActual_local_monodromy_physical_translation
       acActual_trace_periodic K nu z0 A hA hreg hflat b
         Rgeom S D Bframe N F omega beta r s Q i0 ht0
   let U : SU2 := KnotHolonomy.Family.SU2Characters.meridian (omega * (2 * Real.pi))
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_MONODROMY_STEP_LAST.txt" "KR_MONODROMY_STEP_06_BEFORE_HHSHIFT\n"))
   have hHShift : acAngleH K A hA hreg hflat b S D omega beta r s i0 (2 * Real.pi) =
       H0 * U := by
     change (acCoverFrame K A hA hreg hflat b S D i0
@@ -14317,9 +13687,6 @@ private theorem acActual_local_monodromy_physical_translation
     rw [hpT, hGT]
     dsimp only [H0, acAngleH, x]
     exact (mul_assoc _ _ _).symm
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_MONODROMY_STEP_LAST.txt" "KR_MONODROMY_STEP_07_BEFORE_HFLAT\n"))
   have hFlat : adjointLinear H0⁻¹ v =
       toActual ((kmMeridianMonodromy omega q0 - q0) + kmMeridianMonodromy omega angularIntegral) := by
     rw [hMon, acCorrection, hHShift, map_sub, hTraceT]
@@ -14335,9 +13702,6 @@ private theorem acActual_local_monodromy_physical_translation
     rw [← map_sub, map_add]
     congr 1
     abel
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_MONODROMY_STEP_LAST.txt" "KR_MONODROMY_STEP_08_BEFORE_FINAL\n"))
   change toActual.symm
       (adjointLinear (acCoverFrame K A hA hreg hflat b S D i0 x) v) = _
   apply toActual.injective
@@ -14347,15 +13711,7 @@ private theorem acActual_local_monodromy_physical_translation
   dsimp only [H0, acAngleH, x]
   group
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_ANGULAR_AFTER_LAST.txt" "KR_ANGULAR_AFTER_27_acActual_local_monodromy_physical_translation\n")
-
 end ActualAngularTraceData
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualAngularTraceData\n")
-
-
 section ActualPositiveMeridianHomotopy
 
 #n6kr_no_info in
@@ -14616,10 +13972,6 @@ private theorem mhOriginalNativeRestriction_all_radii
 
 
 end ActualPositiveMeridianHomotopy
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPositiveMeridianHomotopy\n")
-
 section ActualScalarL2Admission
 
 #n6kr_no_info in
@@ -14655,12 +14007,6 @@ private theorem krScalar_nativeMemL2_of_inner_exterior
   simpa only [Set.union_compl_self, integrableOn_univ] using hUnion
 
 end ActualScalarL2Admission
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualScalarL2Admission\n")
-
-
-
 /-! Connected fixed-contract candidate: ActualPolarCoverAssembly. UNELABORATED. -/
 section ActualPolarCoverAssembly
 
@@ -15551,11 +14897,6 @@ private theorem caFixedTag_countable_cover
     exact ⟨hyW, hyBase⟩
 
 end ActualPolarCoverAssembly
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPolarCoverAssembly\n")
-
-
 /-! Connected fixed-contract candidate: ActualCanonicalRadialRepresentative. UNELABORATED. -/
 section ActualCanonicalRadialRepresentative
 
@@ -16222,11 +15563,6 @@ private theorem wrR_actual_common_radial_representative
   exact ⟨ht, he⟩
 
 end ActualCanonicalRadialRepresentative
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualCanonicalRadialRepresentative\n")
-
-
 /-! Connected fixed-contract candidate: ActualAngleRepresentativeProduct. UNELABORATED. -/
 section ActualAngleRepresentativeProduct
 
@@ -16671,11 +16007,6 @@ private theorem krActualRadialAngleRep_joint_countable_ae
     (ae_all_iff.mpr hP)
 
 end ActualAngleRepresentativeProduct
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualAngleRepresentativeProduct\n")
-
-
 /-! Connected fixed-contract candidate: ActualWeightedRadialGlobalL2. UNELABORATED. -/
 section ActualWeightedRadialGlobalL2
 
@@ -17265,11 +16596,6 @@ private theorem rwLocalPotential_nativeMemL2_of_radial_data
   exact krScalar_nativeMemL2_of_inner_exterior K nu z0 (r0 : ℝ) f hf.1 hInner hExterior
 
 end ActualWeightedRadialGlobalL2
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualWeightedRadialGlobalL2\n")
-
-
 /-! Connected fixed-contract candidate: ActualNativeRadialEnergy. UNELABORATED. -/
 section ActualNativeRadialEnergy
 
@@ -17659,9 +16985,6 @@ private def nrRealFullEnergy
     (r0 : TubeRadial K) (q : ℝ × rwTorus) : ℝ :=
   q.1 * ‖kmMeasurableCoordinates K nu z0 N hN (rwPoint K r0 q)‖ ^ 2 * rwDensity K nu q.2
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_01_nrRealFullEnergy_integrable_bound\n")
-
 #n6kr_no_info in
 /-- Real dr, normalized Haar_s and normalized Haar_theta, SAME physical norm. -/
 private theorem nrRealFullEnergy_integrable_bound
@@ -17708,55 +17031,19 @@ private theorem nrRealFullEnergy_integrable_bound
 /- Finite actual radial reconstruction: all coefficients are literal patched
 coframe evaluations on the actual native radial tangent, never abstract model
 components. This closes raw coefficient measurability from SAME N/hN. -/
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_01_nrRealFullEnergy_integrable_bound\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_02_mrQ\n")
-
 private abbrev mrQ (K : Representative) := nrTriple K
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_02_mrQ\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_03_mrPoint\n")
-
 #n6kr_no_info in
 private def mrPoint (K : Representative) (q : mrQ K) : Complement K := nrTriplePoint K q
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_03_mrPoint\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_04_mrPoint_continuous\n")
-
 #n6kr_no_info in
 private theorem mrPoint_continuous (K : Representative) : Continuous (mrPoint K) :=
   nrTriplePoint_continuous K
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_04_mrPoint_continuous\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_05_mrPoint_mem_tube\n")
-
 #n6kr_no_info in
 private theorem mrPoint_mem_tube (K : Representative) (q : mrQ K) :
     mrPoint K q ∈ puncturedTube K := tubePolarPoint_mem_tube K q.1 q.2.1 q.2.2
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_05_mrPoint_mem_tube\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_06_mrNativeRadial\n")
-
 #n6kr_no_info in
 private def mrNativeRadial (K : Representative) (nu : ℝ) (p : Complement K) :
     TangentSpace (𝓡 3) p := nativeTubeConeVectorField K nu 1 p
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_06_mrNativeRadial\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_07_mrNativeRadial_param\n")
 
 #n6kr_no_info in
 private theorem mrNativeRadial_param (K : Representative) (nu : ℝ)
@@ -17766,22 +17053,10 @@ private theorem mrNativeRadial_param (K : Representative) (nu : ℝ)
   rw [nativeTubeConeVectorField_param]
   rfl
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_07_mrNativeRadial_param\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_08_mrRadialCoframe\n")
-
 #n6kr_no_info in
 private def mrRadialCoframe (K : Representative) (nu : ℝ)
     (z0 : Circle) (j : Fin 3) (p : Complement K) : ℝ :=
   patchedConeCoframe K nu z0 p j (mrNativeRadial K nu p)
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_08_mrRadialCoframe\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_09_mrRadialCoframe_point_continuous\n")
 
 #n6kr_no_info in
 private theorem mrRadialCoframe_point_continuous
@@ -17795,23 +17070,11 @@ private theorem mrRadialCoframe_point_continuous
     (patchedConeCoframe_contMDiff K hnu.ne' z0 j).contMDiffAt.comp _ hv
   exact hc.continuousAt.comp (mrPoint_continuous K).continuousAt
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_09_mrRadialCoframe_point_continuous\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_10_mrMkRadialVector\n")
-
 #n6kr_no_info in
 private def mrMkRadialVector (K : Representative) (nu : ℝ) (z0 : Circle)
     (N : NativeField K) (hN : NativeMemL2 K nu z0 N) (q : mrQ K) : HilbertSU2 :=
   ∑ j : Fin 3, mrRadialCoframe K nu z0 j (mrPoint K q) •
     kmMeasurableCoordinates K nu z0 N hN (mrPoint K q) j.succ
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_10_mrMkRadialVector\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_11_mrMkRadialVector_eq_reconstruct\n")
 
 #n6kr_no_info in
 private theorem mrMkRadialVector_eq_reconstruct
@@ -17822,12 +17085,6 @@ private theorem mrMkRadialVector_eq_reconstruct
         (kmMeasurableCoordinates K nu z0 N hN (mrPoint K q))).2
           (mrNativeRadial K nu (mrPoint K q)) := by
   simp [mrMkRadialVector, mrRadialCoframe, fiberReconstruct]
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_11_mrMkRadialVector_eq_reconstruct\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_12_mrMkRadialVector_stronglyMeasurable\n")
 
 #n6kr_no_info in
 private theorem mrMkRadialVector_stronglyMeasurable
@@ -17847,22 +17104,10 @@ private theorem mrMkRadialVector_stronglyMeasurable
     exact hA.smul hV
   exact Finset.stronglyMeasurable_fun_sum Finset.univ (fun j _ => hTerm j)
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_12_mrMkRadialVector_stronglyMeasurable\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_13_mrMkRadialEnergy\n")
-
 #n6kr_no_info in
 private def mrMkRadialEnergy (K : Representative) (nu : ℝ) (z0 : Circle)
     (N : NativeField K) (hN : NativeMemL2 K nu z0 N) (q : mrQ K) : ℝ :=
   ‖mrMkRadialVector K nu z0 N hN q‖ ^ 2
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_13_mrMkRadialEnergy\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_14_mrMkRadialEnergy_stronglyMeasurable\n")
 
 #n6kr_no_info in
 private theorem mrMkRadialEnergy_stronglyMeasurable
@@ -17874,21 +17119,9 @@ private theorem mrMkRadialEnergy_stronglyMeasurable
     (fun q : mrQ K => ‖mrMkRadialVector K nu z0 N hN q‖ ^ 2)
   exact hh.norm.pow 2
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_14_mrMkRadialEnergy_stronglyMeasurable\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_15_mrRealRep_measurable\n")
-
 #n6kr_no_info in
 private theorem mrRealRep_measurable : Measurable krAEAngleRealRep := by
   exact measurable_subtype_coe.comp (AddCircle.measurableEquivIoc (2 * Real.pi) 0).measurable
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_15_mrRealRep_measurable\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_16_mrRealRep_point\n")
 
 #n6kr_no_info in
 private theorem mrRealRep_point (K : Representative) (r : TubeRadial K) (s theta : TubeAngle) :
@@ -17896,22 +17129,10 @@ private theorem mrRealRep_point (K : Representative) (r : TubeRadial K) (s theta
       tubePolarPoint K s r theta := by
   rw [krAE_liftPoint_rep_eq, krAEAngleRealRep_coe]
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_16_mrRealRep_point\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_17_mrGaugeMatrix\n")
-
 #n6kr_no_info in
 private def mrGaugeMatrix (K : Representative) (omega : ℝ)
     (beta : (s : Circle) → TangentSpace (𝓡 1) s →L[ℝ] ℝ) (q : mrQ K) : Matrix2 :=
   (kmCollarGauge omega beta (krAEAngleRealRep q.2.2) (krAEAngleRealRep q.1) : Matrix2)
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_17_mrGaugeMatrix\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_18_mrGaugeMatrix_measurable\n")
 
 #n6kr_no_info in
 private theorem mrGaugeMatrix_measurable
@@ -17935,24 +17156,12 @@ private theorem mrGaugeMatrix_measurable
       (hB.measurable.comp (mrRealRep_measurable.comp measurable_fst))
   exact meridianMatrix_contDiff.continuous.measurable.comp hAlpha
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_18_mrGaugeMatrix_measurable\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_19_mrMkFlatRadial\n")
-
 #n6kr_no_info in
 private def mrMkFlatRadial (K : Representative) (nu : ℝ) (z0 : Circle) (omega : ℝ)
     (beta : (s : Circle) → TangentSpace (𝓡 1) s →L[ℝ] ℝ)
     (N : NativeField K) (hN : NativeMemL2 K nu z0 N) (q : mrQ K) : HilbertSU2 :=
   al2_kphiNativeMatrixDecoder (Matrix.conjTranspose (mrGaugeMatrix K omega beta q) *
     toMatrix (mrMkRadialVector K nu z0 N hN q) * mrGaugeMatrix K omega beta q)
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_19_mrMkFlatRadial\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_20_mrMkFlatRadial_stronglyMeasurable\n")
 
 #n6kr_no_info in
 private theorem mrMkFlatRadial_stronglyMeasurable
@@ -17964,39 +17173,21 @@ private theorem mrMkFlatRadial_stronglyMeasurable
     StronglyMeasurable (mrMkFlatRadial K nu z0 omega beta N hN) := by
   letI : MeasurableSpace Matrix2 := borel Matrix2
   letI : BorelSpace Matrix2 := ⟨rfl⟩
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_FLATRADIAL_STEP_LAST.txt" "KR_FLATRADIAL_STEP_01_DICTIONARIES\n"))
   have hGm : Measurable (mrGaugeMatrix K omega beta) :=
     mrGaugeMatrix_measurable K omega beta hbeta
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_FLATRADIAL_STEP_LAST.txt" "KR_FLATRADIAL_STEP_02_GAUGE_MEASURABLE\n"))
   have hG : StronglyMeasurable (mrGaugeMatrix K omega beta) :=
     Measurable.stronglyMeasurable hGm
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_FLATRADIAL_STEP_LAST.txt" "KR_FLATRADIAL_STEP_03_GAUGE_STRONGLY_MEASURABLE\n"))
   have hW : StronglyMeasurable (mrMkRadialVector K nu z0 N hN) :=
     mrMkRadialVector_stronglyMeasurable K hnu z0 N hN
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_FLATRADIAL_STEP_LAST.txt" "KR_FLATRADIAL_STEP_04_RADIAL_STRONGLY_MEASURABLE\n"))
   let decodeInv : Matrix2 × HilbertSU2 → HilbertSU2 :=
     fun z => al2_kphiNativeMatrixDecoder
       (Matrix.conjTranspose z.1 * toMatrix z.2 * z.1)
   have hDecode : Continuous decodeInv :=
     al2_decodedInverseConjugation_continuous
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_FLATRADIAL_STEP_LAST.txt" "KR_FLATRADIAL_STEP_05_CONTINUOUS_DECODE\n"))
   have hPair : StronglyMeasurable
       (fun q : mrQ K =>
         (mrGaugeMatrix K omega beta q, mrMkRadialVector K nu z0 N hN q)) :=
     StronglyMeasurable.prodMk hG hW
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_FLATRADIAL_STEP_LAST.txt" "KR_FLATRADIAL_STEP_06_PAIR\n"))
   have hOut : StronglyMeasurable
       (fun q : mrQ K => decodeInv
         (mrGaugeMatrix K omega beta q, mrMkRadialVector K nu z0 N hN q)) :=
@@ -18005,27 +17196,15 @@ private theorem mrMkFlatRadial_stronglyMeasurable
       (f := fun q : mrQ K =>
         (mrGaugeMatrix K omega beta q, mrMkRadialVector K nu z0 N hN q))
       hDecode hPair
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_FLATRADIAL_STEP_LAST.txt" "KR_FLATRADIAL_STEP_07_COMPOSITION\n"))
   have hBind :
       (fun q : mrQ K => decodeInv
         (mrGaugeMatrix K omega beta q, mrMkRadialVector K nu z0 N hN q)) =
         mrMkFlatRadial K nu z0 omega beta N hN := by
     funext q
     rfl
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_FLATRADIAL_STEP_LAST.txt" "KR_FLATRADIAL_STEP_08_WHOLEFUNCTION_BINDING\n"))
   exact hBind ▸ hOut
 
 
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_20_mrMkFlatRadial_stronglyMeasurable\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_21_mrGaugeInverse_decode\n")
 
 #n6kr_no_info in
 private theorem mrGaugeInverse_decode (g : SU2) (v : HilbertSU2) :
@@ -18036,24 +17215,12 @@ private theorem mrGaugeInverse_decode (g : SU2) (v : HilbertSU2) :
   have hg := al2_kphiNativeSU2_matrix_unitary g
   exact al2_gauge_symm_eq_decode (g : Matrix2) hg.1 hg.2 v
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_21_mrGaugeInverse_decode\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_22_mrRawFlatRadial\n")
-
 #n6kr_no_info in
 private def mrRawFlatRadial (K : Representative) (nu omega : ℝ)
     (beta : (s : Circle) → TangentSpace (𝓡 1) s →L[ℝ] ℝ)
     (N : NativeField K) (q : mrQ K) : HilbertSU2 :=
   kmLiftFlatCoefficient K nu omega beta (fun p => (N p).2) q.2.1
     (krAEAngleRealRep q.2.2) (krAEAngleRealRep q.1) 1
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_22_mrRawFlatRadial\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_23_mrRawFlatRadial_eq_gauge_mk\n")
 
 #n6kr_no_info in
 private theorem mrRawFlatRadial_eq_gauge_mk
@@ -18080,12 +17247,6 @@ private theorem mrRawFlatRadial_eq_gauge_mk
     ((N p).2 (mrNativeRadial K nu p)) = _
   exact congrArg (kphiNativeGaugeAction ((mrGaugeMatrix K omega beta q)⁻¹)) hEval
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_23_mrRawFlatRadial_eq_gauge_mk\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_24_mrRawFlatRadial_eq_mk\n")
-
 #n6kr_no_info in
 private theorem mrRawFlatRadial_eq_mk
     (K : Representative) {nu : ℝ} (hnu : 0 < nu) (z0 : Circle) (omega : ℝ)
@@ -18099,12 +17260,6 @@ private theorem mrRawFlatRadial_eq_mk
     (kmCollarGauge omega beta (krAEAngleRealRep q.2.2) (krAEAngleRealRep q.1))
     (mrMkRadialVector K nu z0 N hN q)
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_24_mrRawFlatRadial_eq_mk\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_25_mrRawFlatRadial_norm_sq_eq_mk\n")
-
 #n6kr_no_info in
 private theorem mrRawFlatRadial_norm_sq_eq_mk
     (K : Representative) {nu : ℝ} (hnu : 0 < nu) (z0 : Circle) (omega : ℝ)
@@ -18117,12 +17272,6 @@ private theorem mrRawFlatRadial_norm_sq_eq_mk
   exact congrArg (fun x : ℝ => x ^ 2)
     ((kphiNativeGaugeAction ((mrGaugeMatrix K omega beta q)⁻¹)).norm_map
       (mrMkRadialVector K nu z0 N hN q))
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_25_mrRawFlatRadial_norm_sq_eq_mk\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_26_mrRawFlatRadial_aestronglyMeasurable_of_coordAE\n")
 
 #n6kr_no_info in
 /-- INTERNAL AE input is immediately supplied from physical hN below. -/
@@ -18143,12 +17292,6 @@ private theorem mrRawFlatRadial_aestronglyMeasurable_of_coordAE
     mrMkFlatRadial_stronglyMeasurable K hnu z0 omega beta hbeta N hN
   exact hSM.aestronglyMeasurable.congr hEq.symm
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_26_mrRawFlatRadial_aestronglyMeasurable_of_coordAE\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_27_mrRawFlatRadial_energy_aestronglyMeasurable_of_coordAE\n")
-
 #n6kr_no_info in
 private theorem mrRawFlatRadial_energy_aestronglyMeasurable_of_coordAE
     (K : Representative) {nu : ℝ} (hnu : 0 < nu) (z0 : Circle) (omega : ℝ)
@@ -18164,24 +17307,12 @@ private theorem mrRawFlatRadial_energy_aestronglyMeasurable_of_coordAE
   have hSM := mrMkRadialEnergy_stronglyMeasurable K hnu z0 N hN
   exact hSM.aestronglyMeasurable.congr hEq.symm
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_27_mrRawFlatRadial_energy_aestronglyMeasurable_of_coordAE\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_28_nrRealTripleMap\n")
-
 #n6kr_no_info in
 /-- Exact real-dr product -> native s/(r,theta) map. All reorderings are literal
 measure-preserving product associativity/swap maps; no Haar factor is changed. -/
 private def nrRealTripleMap (K : Representative) (r0 : TubeRadial K)
     (q : ℝ × rwTorus) : nrTriple K :=
   (q.2.1, (rwRealRadius K r0 q.1, q.2.2))
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_28_nrRealTripleMap\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_29_nrRealTriple_measurePreserving\n")
 
 #n6kr_no_info in
 private theorem nrRealTriple_measurePreserving
@@ -18201,12 +17332,6 @@ private theorem nrRealTriple_measurePreserving
   have hAssoc := measurePreserving_prodAssoc ha μr ha
   exact hAssoc.comp (hOrder.comp hRadius)
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_29_nrRealTriple_measurePreserving\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_30_nrActual_coordinates_real_ae\n")
-
 #n6kr_no_info in
 private theorem nrActual_coordinates_real_ae
     (K : Representative) {nu : ℝ} (hnu : 0 < nu) (z0 : Circle)
@@ -18220,12 +17345,6 @@ private theorem nrActual_coordinates_real_ae
   have hPull := (nrRealTriple_measurePreserving K r0 R hRt).quasiMeasurePreserving.ae
     (nrActual_coordinates_triple_ae K hnu z0 N hN R hR)
   simpa only [nrRealTripleMap, nrTriplePoint, rwPoint] using hPull
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_30_nrActual_coordinates_real_ae\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_31_nrActualNative_radial_aestronglyMeasurable\n")
 
 #n6kr_no_info in
 /-- Full actual ar AESM: no hAasm provider. Its finite reconstructed gauge
@@ -18252,12 +17371,6 @@ private theorem nrActualNative_radial_aestronglyMeasurable
   simpa only [Function.comp_def, mrRawFlatRadial, nrRealTripleMap, rwFlatRadial]
     using hPull
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_31_nrActualNative_radial_aestronglyMeasurable\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_32_nrActualNative_radial_sq_aestronglyMeasurable\n")
-
 #n6kr_no_info in
 /-- The actual squared radial energy AESM needs no beta regularity: the actual
 kphiNativeGaugeAction norm identity removes its G factor exactly. -/
@@ -18276,12 +17389,6 @@ private theorem nrActualNative_radial_sq_aestronglyMeasurable
   have hPull := hNative.comp_quasiMeasurePreserving
     (nrRealTriple_measurePreserving K r0 R hRt).quasiMeasurePreserving
   simpa only [Function.comp_def, mrRawFlatRadial, nrRealTripleMap, rwFlatRadial] using hPull
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_32_nrActualNative_radial_sq_aestronglyMeasurable\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_33_nrActualNative_radial_energy_bound\n")
 
 #n6kr_no_info in
 /-- Final SAME physical N energy bound, with no new globalL2/weak/AESM input.
@@ -18334,12 +17441,6 @@ private theorem nrActualNative_radial_energy_bound
     integral_mono_ae hInt hFullInt hDom
   exact ⟨hInt, (mul_le_mul_of_nonneg_left hIntegralDom (sq_nonneg (2 * Real.pi))).trans hFullBound⟩
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_33_nrActualNative_radial_energy_bound\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_34_nrActualNative_radial_energy\n")
-
 #n6kr_no_info in
 /-- Exact consumer endpoint; the physical global L2 is precisely the original hN. -/
 private theorem nrActualNative_radial_energy
@@ -18351,12 +17452,6 @@ private theorem nrActualNative_radial_energy
       q.1 * ‖rwFlatRadial K nu omega beta N r0 q‖ ^ 2 * rwDensity K nu q.2)
       ((volume.restrict (Set.Ioo (0 : ℝ) R)).prod rwTorusMeasure) :=
   (nrActualNative_radial_energy_bound K hnu z0 omega beta N hN r0 R hRpos hR).1
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_34_nrActualNative_radial_energy\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_BEFORE_LAST.txt" "KR_RADIAL_BEFORE_35_nrActualNative_radial_energy_Rmin\n")
 
 #n6kr_no_info in
 /-- Literal Rmin=kmRadius(K,rA) substitution, with the original actual radius. -/
@@ -18371,15 +17466,7 @@ private theorem nrActualNative_radial_energy_Rmin
   nrActualNative_radial_energy K hnu z0 omega beta N hN r0 (kmRadius K rA)
     (kmRadius_pos K hrA) (kmRadius_lt_inner K hrA).le
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_RADIAL_AFTER_LAST.txt" "KR_RADIAL_AFTER_35_nrActualNative_radial_energy_Rmin\n")
-
 end ActualNativeRadialEnergy
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualNativeRadialEnergy\n")
-
-
 /-! Connected fixed-contract candidate: ActualResidueZeroAssembly. UNELABORATED. -/
 section ActualResidueZeroAssembly
 
@@ -18949,11 +18036,6 @@ private theorem kzActualResidue_zero_of_local_full_flatL2_weakcurl
   · simpa only [hZero] using hGood
 
 end ActualResidueZeroAssembly
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualResidueZeroAssembly\n")
-
-
 /-! Connected fixed-contract candidate: ActualPolarCurlTensorCoordinates. UNELABORATED. -/
 section ActualPolarCurlTensorCoordinates
 
@@ -19444,11 +18526,6 @@ private theorem cuIntegrand_whole_rfl : @cuIntegrand =
         fun z => inner ℝ (q z) v * phi z.1.1 * eta z.1.2 * deriv chi z.2]) := rfl
 
 end ActualPolarCurlTensorCoordinates
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPolarCurlTensorCoordinates\n")
-
-
 /-! Connected fixed-contract candidate: ActualPositiveMeridianLinearTransport. UNELABORATED. -/
 section ActualPositiveMeridianLinearTransport
 
@@ -19609,10 +18686,6 @@ private theorem mlActualConnection_clock
     hAlpha)
 
 end ActualMeridianRealClock
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualMeridianRealClock\n")
-
 section ActualMeridianNormalizedSolution
 
 #n6kr_no_info in
@@ -19809,10 +18882,6 @@ private theorem mlActualPositiveMeridian_full_transport
     (hEndpoint.trans hEndpointOne)
 
 end ActualMeridianNormalizedSolution
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualMeridianNormalizedSolution\n")
-
 section ActualBasedMeridianLinearDictionary
 
 #n6kr_no_info in
@@ -19939,16 +19008,7 @@ private theorem mlActualBasedMeridian_adjoint_intertwines_M
   exact (acToActual_gauge (complementFlatHolonomy K A hA hAr hflat b mu) v).symm
 
 end ActualBasedMeridianLinearDictionary
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualBasedMeridianLinearDictionary\n")
-
 end ActualPositiveMeridianLinearTransport
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualPositiveMeridianLinearTransport\n")
-
-
 /-! Connected fixed-contract candidate: ActualBasedCocycleRange. UNELABORATED. -/
 section ActualBasedCocycleRange
 
@@ -20002,10 +19062,6 @@ private theorem bcActual_frame_carry
     P0, rho, complementFlatHolonomy, complementFlatTransport, mul_one] using h
 
 end ActualBasedRangeFrameCarry
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualBasedRangeFrameCarry\n")
-
 section ActualBasedCocycleRange
 
 #n6kr_no_info in
@@ -20213,21 +19269,9 @@ private theorem bcActual_based_cocycle_range
   rwa [hJtb] at hNative
 
 end ActualBasedCocycleRange
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualBasedCocycleRange\n")
-
 end ActualBasedCocycleRange
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualBasedCocycleRange\n")
-
-
 /-! Connected fixed-contract candidate: ActualGoodAngularTraceConstructor. UNELABORATED. -/
 section ActualGoodAngularTraceConstructor
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_01_gaFlatTrace\n")
 
 private structure gaFlatTrace (U : Set ℝ) (raw : ℝ → HilbertSU2)
     (g : ℝ → HilbertSU2) where
@@ -20238,24 +19282,12 @@ private structure gaFlatTrace (U : Set ℝ) (raw : ℝ → HilbertSU2)
   localDeriv : ∀ a b, Set.uIcc a b ⊆ U →
     ∀ᵐ t, t ∈ Set.uIcc a b → HasDerivAt val (g t) t
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_01_gaFlatTrace\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_02_gaIntervalIntegrable_of_locallyIntegrable\n")
-
 #n6kr_no_info in
 private theorem gaIntervalIntegrable_of_locallyIntegrable
     (g : ℝ → HilbertSU2) (hg : LocallyIntegrable g volume) (a b : ℝ) :
     IntervalIntegrable g volume a b :=
   intervalIntegrable_iff.mpr
     ((hg.integrableOn_isCompact isCompact_uIcc).mono_set Set.uIoc_subset_uIcc)
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_02_gaIntervalIntegrable_of_locallyIntegrable\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_03_gaLocallyIntegrable_of_interval_cover\n")
 
 #n6kr_no_info in
 /-- The SAME g is locally integrable once genuine good angular intervals
@@ -20268,12 +19300,6 @@ private theorem gaLocallyIntegrable_of_interval_cover
   intro t
   obtain ⟨i, hi⟩ := hCover t
   exact ⟨Set.Ioo (a i) (b i), Ioo_mem_nhds hi.1 hi.2, hg i⟩
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_03_gaLocallyIntegrable_of_interval_cover\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_04_gaGlueFlatTraces\n")
 
 #n6kr_no_info in
 /-- Countably many genuine local primitive representatives are glued using
@@ -20390,12 +19416,6 @@ private theorem gaGlueFlatTraces
     exact hD.congr_of_eventuallyEq (hGerm i t hi)
   exact ⟨⟨Z, hZcont, hZraw, hZAC, hZDeriv⟩⟩
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_04_gaGlueFlatTraces\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_05_gaActualTrace_of_flat\n")
-
 #n6kr_no_info in
 /-- Convert glued Hilbert flat traces to EXACT acTraceData. The frame germ is
 already a theorem of the actual collar PDE in the caller, not a record input
@@ -20436,12 +19456,6 @@ private theorem gaActualTrace_of_flat
     simpa only [hUndo] using (Q i).localAC a b hab
   · intro i a b hab
     simpa only [hUndo] using (Q i).localDeriv a b hab
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_05_gaActualTrace_of_flat\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_06_gaPeriodic_ae_all_real\n")
 
 #n6kr_no_info in
 /-- An arbitrary positive-period predicate holding length-AE on one
@@ -20488,12 +19502,6 @@ private theorem gaPeriodic_ae_all_real
   have hP' : P (w + (n : ℝ) * T) := by rw [hpN]; exact hw
   simpa only [hEq] using hP'
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_06_gaPeriodic_ae_all_real\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_07_gaPairLinearEquiv\n")
-
 private def gaPairLinearEquiv : tcE2 ≃ₗ[ℝ] (ℝ × ℝ) where
   toFun z := (z 0, z 1)
   invFun z := WithLp.toLp 2 (![z.1,z.2] : Fin 2 → ℝ)
@@ -20502,30 +19510,12 @@ private def gaPairLinearEquiv : tcE2 ≃ₗ[ℝ] (ℝ × ℝ) where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_07_gaPairLinearEquiv\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_08_gaPairCLE\n")
-
 #n6kr_no_info in
 private noncomputable def gaPairCLE : tcE2 ≃L[ℝ] (ℝ × ℝ) :=
   gaPairLinearEquiv.toContinuousLinearEquiv
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_08_gaPairCLE\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_09_gaPairCLE_apply\n")
-
 #n6kr_no_info in
 private theorem gaPairCLE_apply (z : tcE2) : gaPairCLE z = (z 0,z 1) := rfl
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_09_gaPairCLE_apply\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_10_gaPairCLE_haar\n")
 
 #n6kr_no_info in
 /-- The transverse Hilbert-plane to ordinary real-product coordinate map
@@ -20542,12 +19532,6 @@ private theorem gaPairCLE_haar :
     Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure mu nu,
     Measure.isAddLeftInvariant_eq_smul mu nu⟩
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_10_gaPairCLE_haar\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_11_gaTransverse_AE_to_actual\n")
-
 #n6kr_no_info in
 /-- Convert one actual common transverse Lebesgue conull set to the exact
 nested normalized longitude-Haar/radial-comap carriers used by KM3. -/
@@ -20558,13 +19542,7 @@ private theorem gaTransverse_AE_to_actual
       ∀ᵐ r : TubeRadial K ∂(tubeRadialMeasure K).restrict
           {r : TubeRadial K | (r : ℝ) < R},
         P (r : ℝ) (krAEAngleRealRep s) := by
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_GATRANSVERSE_STEP_LAST.txt" "KR_GATRANSVERSE_STEP_01_ENTER\n"))
   obtain ⟨c, hc, hmap⟩ := gaPairCLE_haar
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_GATRANSVERSE_STEP_LAST.txt" "KR_GATRANSVERSE_STEP_02_HAAR_OBTAINED\n"))
   have hMap : ∀ᵐ z : ℝ × ℝ ∂Measure.map gaPairCLE (volume : Measure tcE2),
       P z.1 z.2 := by
     have hEmb : MeasurableEmbedding (gaPairCLE : tcE2 → ℝ × ℝ) := by
@@ -20572,9 +19550,6 @@ private theorem gaTransverse_AE_to_actual
         gaPairCLE.toHomeomorph.measurableEmbedding
     apply hEmb.ae_map_iff.mpr
     simpa only [gaPairCLE_apply] using hP
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_GATRANSVERSE_STEP_LAST.txt" "KR_GATRANSVERSE_STEP_03_MAP_AE_DONE\n"))
   rw [hmap] at hMap
   have hSameScale :
       c • ((volume : Measure ℝ).prod (volume : Measure ℝ)) =
@@ -20593,17 +19568,11 @@ private theorem gaTransverse_AE_to_actual
       (c := (c : ℝ≥0∞))
       (p := fun z : ℝ × ℝ => P z.1 z.2)
       (ENNReal.coe_ne_zero.mpr hc.ne')).mp hMapENN
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_GATRANSVERSE_STEP_LAST.txt" "KR_GATRANSVERSE_STEP_04_POS_SCALE_DONE\n"))
   have hSwap : ∀ᵐ z : ℝ × ℝ ∂(volume : Measure ℝ).prod volume, P z.2 z.1 :=
     ((MeasureTheory.Measure.measurePreserving_swap
       (μ := (volume : Measure ℝ)) (ν := (volume : Measure ℝ))).quasiMeasurePreserving).ae hProd
   have hReal : ∀ᵐ s : ℝ ∂volume, ∀ᵐ r : ℝ ∂volume, P r s :=
     MeasureTheory.Measure.ae_ae_of_ae_prod hSwap
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_GATRANSVERSE_STEP_LAST.txt" "KR_GATRANSVERSE_STEP_05_FUBINI_DONE\n"))
   have hRepFun : krAEAngleRealRep =
       (fun s : TubeAngle => (AddCircle.equivIoc (2 * Real.pi) 0 s).val) := by
     funext s
@@ -20614,9 +19583,6 @@ private theorem gaTransverse_AE_to_actual
     simpa only [zero_add, Function.comp_def] using
       (measurePreserving_subtype_coe measurableSet_Ioc).comp
         (AddCircle.measurePreserving_equivIoc (2 * Real.pi) (a := (0 : ℝ)))
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_GATRANSVERSE_STEP_LAST.txt" "KR_GATRANSVERSE_STEP_06_CIRCLE_MP_DONE\n"))
   let realPred : ℝ → Prop :=
     fun s => ∀ᵐ r : ℝ ∂(volume : Measure ℝ), P r s
   let circlePred : TubeAngle → Prop :=
@@ -20647,9 +19613,6 @@ private theorem gaTransverse_AE_to_actual
       (p := circlePred)
       (show ENNReal.ofReal (2 * Real.pi) ≠ 0 from
         (ENNReal.ofReal_pos.mpr (by positivity : 0 < 2 * Real.pi)).ne')).mp hScaled
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_GATRANSVERSE_STEP_LAST.txt" "KR_GATRANSVERSE_STEP_07_CIRCLE_AE_DONE\n"))
   have hRad : MeasureTheory.Measure.QuasiMeasurePreserving (fun r : TubeRadial K => (r : ℝ))
       (tubeRadialMeasure K) (volume : Measure ℝ) := by
     refine ⟨(tubeRadial_measurableEmbedding K).measurable, ?_⟩
@@ -20657,17 +19620,8 @@ private theorem gaTransverse_AE_to_actual
       (Measure.comap (fun r : TubeRadial K => (r : ℝ)) volume) ≪ volume
     rw [map_comap_subtype_coe measurableSet_Ioo volume]
     exact Measure.absolutelyContinuous_of_le Measure.restrict_le_self
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_GATRANSVERSE_STEP_LAST.txt" "KR_GATRANSVERSE_STEP_08_RADIAL_QMP_DONE\n"))
   filter_upwards [hHaar] with s hs
-  run_tac
-    (show Lean.Elab.Tactic.TacticM Unit from
-      liftM (IO.FS.writeFile "temp/Task0608KR_GATRANSVERSE_STEP_LAST.txt" "KR_GATRANSVERSE_STEP_09_FILTER_READY\n"))
   exact ae_restrict_of_ae (hRad.ae hs)
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_11_gaTransverse_AE_to_actual\n")
 
 section ActualFamilyRawAngularEquality
 
@@ -20680,21 +19634,12 @@ variable (K : Representative) (nu : ℝ) (z0 : Circle)
   (N : NativeField K)
   (F : WeakFamily K nu z0 A hA hreg hflat b Rgeom S D Bframe N)
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_12_gaFamilyRawIdentity\n")
-
 #n6kr_no_info in
 private def gaFamilyRawIdentity (r : TubeRadial K) (s theta : ℝ) : Prop :=
   ∀ i : S, kmLiftPoint K r theta s ∈ D.baseSet i →
     F.2.val i (kmLiftPoint K r theta s) =
       toActual (kphiNativeGaugeAction (Bframe i : Matrix2)
         (F.1 i (kphiNativeCenteredCoordinates K z0 i.val (kmLiftPoint K r theta s))))
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_12_gaFamilyRawIdentity\n")
-
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_BEFORE_13_gaFamilyRawIdentity_actual_ae\n")
 
 #n6kr_no_info in
 /-- The SAME F.qhat AE identity holds simultaneously for every actual patch
@@ -20727,14 +19672,7 @@ private theorem gaFamilyRawIdentity_actual_ae
     simp only [gaFamilyRawIdentity, krLiftPoint_meridian_periodic]
   · exact hr
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_BOUNDED_COMMAND_LAST.txt" "KR_BOUNDED_COMMAND_AFTER_13_gaFamilyRawIdentity_actual_ae\n")
-
 end ActualFamilyRawAngularEquality
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualFamilyRawAngularEquality\n")
-
 #n6kr_no_info in
 private def gaTransversePoint (r s : ℝ) : tcE2 :=
   WithLp.toLp 2 (![r,s] : Fin 2 → ℝ)
@@ -21132,11 +20070,6 @@ private theorem gaActualTrace_of_common_slices
     (acAngleH K A hA hreg hflat b S D omega beta r s) g hg hH Q
 
 end ActualAngularBoxPrimitive
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualAngularBoxPrimitive\n")
-
-
 #n6kr_no_info in
 /-- Actual original-input GOOD TRACE constructor. The countable common
 slice set contains every patch's angular primitive and SAME raw qhat equality.
@@ -21208,11 +20141,6 @@ private theorem gaActual_good_angular_trace_ae
     hrSlice hrRaw
 
 end ActualGoodAngularTraceConstructor
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualGoodAngularTraceConstructor\n")
-
-
 /-! Connected fixed-contract candidate: ActualFinalSamePotential. UNELABORATED. -/
 section ActualFinalSamePotential
 
@@ -21713,11 +20641,6 @@ private theorem km4BoxHi_whole_rfl : @km4BoxHi =
     (fun q : ℝ => (![2 * Real.pi, q, 2 * Real.pi] : Fin 3 → ℝ)) := rfl
 
 end ActualFinalSamePotential
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualFinalSamePotential\n")
-
-
 /-! Connected fixed-contract candidate: ActualFinalMeridianRestriction. UNELABORATED. -/
 section ActualFinalMeridianRestriction
 
@@ -21857,14 +20780,8 @@ theorem actual_weak_family_class_has_zero_native_meridian_restriction :
     (Circle.exp (krAEAngleRealRep s)) hInner
 
 end ActualFinalMeridianRestriction
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/Task0608KR_PROGRESS_LAST.txt" "KR_PROGRESS_AFTER_ActualFinalMeridianRestriction\n")
-
 end KnotHolonomy.ProofExecution20261021.Task0608KernelResidueAndPrimitive
 
 set_option linter.unreachableTactic true
 set_option linter.unusedTactic true
 
-run_cmd Lean.Elab.Command.liftIO (do
-  IO.FS.writeFile "temp/Task0608KR_SOURCE_EOF.txt" "KR_SOURCE_EOF\n")

@@ -6,7 +6,6 @@ Authors: ClassificationOfSurfaces contributors
 import ClassificationOfSurfaces.Moise.Brouwer
 import ClassificationOfSurfaces.Moise.LocallyFiniteTriangulation
 import ClassificationOfSurfaces.Surface
-import ClassificationOfSurfaces.Topology.InvarianceOfDomain
 
 set_option backward.isDefEq.respectTransparency false
 

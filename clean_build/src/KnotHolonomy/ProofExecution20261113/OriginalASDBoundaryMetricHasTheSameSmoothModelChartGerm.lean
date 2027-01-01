@@ -1,12 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDProductEndTimeHasParallelDifferentialInTheSameCover
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -16,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryMetricHasTheSam
 
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1208:{stage}:NOT_PASS {← IO.monoMsNow}"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev W3 := Model 3
 private abbrev Pairing3 := W3 →L[ℝ] W3 →L[ℝ] ℝ
@@ -90,7 +82,6 @@ private def modelMetric (H : W3 → Pairing3)
     rw [model_chartFrame,model_chartFrame,modelTensor_apply,extChartAt_model_space_eq_id]
     rfl
 
-run_cmd recordBoundary "SAME_MODEL_CHART_FRAMES"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -180,7 +171,6 @@ theorem the_literal_boundary_cone_metric_has_its_same_smooth_spatial_model_germ 
       rw [hHEval]
       change χ z = 0 at hz'
       rw [hz',zero_mul,sub_zero,one_mul,zero_add]
-  run_tac liftM (recordBoundary "ACTUAL_SMOOTH_POSITIVE_PATCH")
   let O : Set W := Metric.ball y (R/4)
   have hO : O ⊆ c.target :=
     (Metric.ball_subset_ball (show R/4 ≤ R by linarith)).trans hball
@@ -197,6 +187,5 @@ theorem the_literal_boundary_cone_metric_has_its_same_smooth_spatial_model_germ 
   rw [modelTensor_apply,hRead]
   exact BoundaryConeMetric.metric_tensor_apply K ν hν.ne' (c.symm x) (D x u) (D x v)
 
-run_cmd recordBoundary "SAME_ACTUAL_MODEL_METRIC_GERM"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryMetricHasTheSameSmoothModelChartGerm

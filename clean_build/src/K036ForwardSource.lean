@@ -1,0 +1,4 @@
+import K036ForwardCompactProjection
+import K036ForwardOutgoingProjection
+
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.P043RotationWholeSource.R

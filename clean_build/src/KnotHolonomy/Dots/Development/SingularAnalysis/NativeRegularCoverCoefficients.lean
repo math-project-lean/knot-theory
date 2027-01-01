@@ -3,7 +3,6 @@ import KnotHolonomy.Dots.Development.SingularAnalysis.CompatibleCoverColorDescen
 import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeSmoothCore
 import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeCartesianPhysicalNorm
 import KnotHolonomy.Dots.Development.SphereIntegration.ConeHessianGreen
-import KnotHolonomy.Dots.Development.SphereIntegration.ComplementTubeBall
 
 /-! Literal full 0+1 coefficients on the genuine regular cover, followed by the
 actual integer killing gauge. All norms are the existing physical Hilbert norms. -/

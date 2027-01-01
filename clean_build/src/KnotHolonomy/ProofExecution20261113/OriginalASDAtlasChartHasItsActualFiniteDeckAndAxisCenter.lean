@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 import KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSameNativeVolumeAndAllCompactL2Values
 
 noncomputable section
@@ -7,7 +6,7 @@ open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContr
 open scoped ContDiff Manifold _root_.Topology BigOperators Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 480000
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualF
 universe u
 
 open _root_.Topology
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1204:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c7823b1928cd_B1204_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -59,7 +46,6 @@ private def literalOriginalJudgment : Prop :=
             ((volume : Measure V).restrict Q) ((volume : Measure V).restrict Q)
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 open KnotHolonomy.Dots.Development.SingularAnalysis.CompatibleCover
 
@@ -178,7 +164,6 @@ private theorem deckCircle_one_multiple (ν : ℕ) (hν : 0 < ν) {j : ℤ}
       _ = (2 * Real.pi) * ((k : ℝ) * (ν : ℝ)) := by ring
   exact ⟨k, by exact_mod_cast he⟩
 
-run_cmd recordBoundary "COORDINATE_ISOMETRIES_AND_PHASE"
 
 private theorem integer_range_finite {H : Type*} [Group H]
     (ν : ℕ) (hν : 0 < ν) (φ : Multiplicative ℤ →* H)
@@ -230,7 +215,6 @@ private theorem motion_closed_ball_and_volume (e : Model 4 ≃ₗᵢ[ℝ] Model 
   rw [hpre] at hpQ
   exact ⟨hf, hpQ⟩
 
-run_cmd recordBoundary "FINITE_IMAGE_AND_ACTUAL_BALL_VOLUME"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -358,7 +342,6 @@ theorem same_original_axis_chart_has_its_actual_finite_free_punctured_deck : lit
     exact ⟨isCompact_closedBall x₀ r, fun h =>
       motion_closed_ball_and_volume h.val.1 x₀ (hMoves h).1 r⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms same_original_axis_chart_has_its_actual_finite_free_punctured_deck
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter

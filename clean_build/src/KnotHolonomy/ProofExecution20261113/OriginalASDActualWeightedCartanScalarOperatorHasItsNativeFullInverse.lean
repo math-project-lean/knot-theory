@@ -1,9 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDClosedRangeInverseHasTheSameActualIndexedReferenceExtension
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameActualReferenceExtensionHasZeroOrthogonalCokernel
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceIndexZeroSuppliesTheSameFullWeightedScalarInverse
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeReferenceOperatorsHaveTheSamePointwisePhysicalCoreAndClosedDomains
-import KnotHolonomy.ProofExecution20261113.OriginalASDIncomingEndHasItsLiteralUnitParallelCartanSection
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -21,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedCartanSca
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1405:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_91c44abaac03_B1405_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 @[instance_reducible]
 private def liftedTargetInner {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] :
@@ -293,7 +278,6 @@ theorem the_same_original_weighted_cartan_extended_scalar_operator_has_an_actual
     rw [hEncY y] at h
     simpa only [CovariantWeakSobolev.weightedTensor,
       CFCMetricReadout.originalTensorReadout_full_value,one_mul] using h
-  run_tac liftM (recordBoundary "LITERAL_NATIVE_ZERO_JET_TARGET_AND_ACTUAL_WEIGHT")
 
   -- B1403 and B1395 use one universe for the two Hilbert carriers. The
   -- concrete target is lifted through its canonical linear isometry only.
@@ -340,7 +324,6 @@ theorem the_same_original_weighted_cartan_extended_scalar_operator_has_an_actual
       S hGeom hFlat hWeight hFrames hFullLift region r hOpen hDisj hRegion hTime hTimeMeas
       A aRef aH hAReal hAWeighted Aactual hAc DA model X YU encX encYU readX readYU
       hPhysX hPhysYU hLinearX hLinearYU hCore NrefU QrefU hNrefU hQxU hQyU ζ hζ hPar hUnit
-  run_tac liftM (recordBoundary "SAME_CLOSED_RANGE_INVERSE_AND_CARTAN_INDEXED_OPERATOR")
 
   let L₀ : X →L[ℝ] Y := down.comp L₀U
   let gR : ℝ →L[ℝ] Y := down.comp gRU
@@ -379,7 +362,6 @@ theorem the_same_original_weighted_cartan_extended_scalar_operator_has_an_actual
     change inner ℝ (e (LrefExtU x)) (e y) = 0
     rw [e.inner_map_map]
     exact (Submodule.mem_orthogonal LrefExtU.range y).mp hy _ ⟨x,rfl⟩
-  run_tac liftM (recordBoundary "ACTUAL_REFERENCE_COKERNEL_VANISHES_ON_THE_CONCRETE_TARGET")
 
   obtain ⟨hRefTopU,_hRefIndexU,_hLIndexU,_hOrthU,hTopU,RfullU,hFullU,hSameU,hRightU,_hRightMapU,
     hLeftMapU,_hFullBoundU⟩ :=
@@ -437,11 +419,9 @@ theorem the_same_original_weighted_cartan_extended_scalar_operator_has_an_actual
   have hFullBound (y : Y) : ‖Rfull.symm y‖ ≤ M * ‖y‖ := by
     let yRange : L.range := ⟨y,by rw [hTop]; exact Submodule.mem_top⟩
     exact (congrArg norm (hSame yRange)).le.trans (hBound yRange)
-  run_tac liftM (recordBoundary "SAME_RANGE_AND_FULL_INVERSE_TRANSPORT_BACK_TO_THE_LITERAL_TARGET")
   exact ⟨L₀,gR,gRef,L,LrefExt,hSmooth,hReadCore,hReadCartan,hReadRefCartan,hSplit,hRefSplit,hCompact,
     hFred,hFredRef,hCokernel,hTop,hRefTop,hIndex,hRefIndex,R,Rfull,hRValue,hFull,hSame,
     hRightMap,hLeftMap,M,hM,hBound,hFullBound⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedCartanScalarOperatorHasItsNativeFullInverse

@@ -1,0 +1,3 @@
+import GP031054ActualOrientationGate
+#print KnotHolonomy.ContractRevision20261110.SourceActualIncomingBallNative001.incomingNativeBallMap
+#print KnotHolonomy.ContractRevision20261110.SourceActualIncomingBallNative001.incomingNativeBallMap_divisor_iff

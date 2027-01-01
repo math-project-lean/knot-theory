@@ -1,14 +1,12 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBodyAndEndSlotsAssembleTheSameNativeParametrix
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarHasItsActualCompactGreenPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualPhysicalEndHasItsSpectralGreenIdentity
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarOperatorIsTheSameLiteralLocalJetEvaluation
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -20,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarOperator
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1321:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2e97486c352b_B1321_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open _root_.Topology
@@ -178,7 +164,6 @@ private theorem native_scalar_delta_agrees_on_smooth_tensor_germs
   intro j _
   exact congrArg ((CovariantSobolev.metricGram g q)⁻¹ i j • ·) (hSecond _)
 
-run_cmd recordBoundary "METRIC_VOLUME_AND_DELTA_LOCALITY"
 
 private theorem smooth_cutoff_near_compact
     {P : Type u} [TopologicalSpace P] [ChartedSpace (Model 4) P]
@@ -256,7 +241,6 @@ private theorem scaled_memLp
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (hη p).1]
   exact mul_le_of_le_one_left (norm_nonneg _) (hη p).2
 
-run_cmd recordBoundary "COMPACT_CUTOFF_AND_HILBERT_PAIRING"
 
 
 theorem the_actual_completed_scalar_operator_agrees_with_its_physical_weak_form_on_each_open_set :
@@ -540,7 +524,6 @@ theorem the_actual_completed_scalar_operator_agrees_with_its_physical_weak_form_
         by_cases hp : p ∈ C
         · rw [(hEq p hp).self_of_nhds]
         · simp [hDeltaSupport W hW' hC.isClosed hz p hp]
-  run_tac do liftM (recordBoundary "CORE_GREEN_READY")
   have scalar_mul_zero_tensor (p : P) (a : ℝ) :
       a • (0 : ContinuousMultilinearMap ℝ (fun _ : Fin 0 => Tan p) (Adj p)) = 0 := by
     apply ContinuousMultilinearMap.ext
@@ -612,7 +595,6 @@ theorem the_actual_completed_scalar_operator_agrees_with_its_physical_weak_form_
         change inner ℝ (φ p • a.val.val p 0) (Δ W p 0) =
           inner ℝ (a.val.val p 0) (φ p • Δ W p 0)
         rw [real_inner_smul_left,real_inner_smul_right]
-  run_tac do liftM (recordBoundary "DENSE_CORE_GREEN")
   refine ⟨green,?_⟩
   intro U hU x y hWeak
   let z : Lp Z 2 μ := zeroY (N0 x - y)
@@ -698,6 +680,5 @@ theorem the_actual_completed_scalar_operator_agrees_with_its_physical_weak_form_
   have hz := ha ⟨i,hi⟩ hpi
   exact sub_eq_zero.mp (hs.symm.trans hz)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarOperatorIsDeterminedByTheSamePhysicalGreenTests

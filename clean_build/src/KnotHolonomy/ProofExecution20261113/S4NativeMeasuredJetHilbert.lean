@@ -1,11 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetQuotient
 import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Hilbert
 import KnotHolonomy.ProofExecution20261113.S4RoundMeasuredJetEvaluation
-import KnotHolonomy.ProofExecution20261113.S4RoundL2Projection
-import KnotHolonomy.ProofExecution20261113.S4ProjectedCoordinateCovariantDerivative
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 
 noncomputable section
 
@@ -26,23 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetHilbert
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B245:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4cfb33faeb63_B245_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B245" then
-    IO.FS.withFile "B245_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev T (p : S4) := TangentSpace (𝓡 4) p
@@ -120,7 +98,6 @@ private theorem pointwise_smul_of_blocks {n : ℕ}
   intro i _
   simp only [RCLike.real_smul_eq_coe_smul (K := ℂ), smul_smul, mul_comm]
 
-run_cmd recordBoundary "NATIVE_ALL_TANGENT_VECTOR_OPERATIONS_END"
 
 variable {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
 variable [TopologicalSpace (Bundle.TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
@@ -254,7 +231,6 @@ private theorem transport_jet_hilbert (n : ℕ)
 
 end JetAlgebra
 
-run_cmd recordBoundary "HILBERT_AND_SECTION_RANGE_EVALUATIONS_END"
 
 theorem exists_native_measured_jet_hilbert :
   ∀ (V : S4StereographicMetric.S4 → Type u) (F : Type v)
@@ -368,6 +344,5 @@ theorem exists_native_measured_jet_hilbert :
   exact transport_jet_hilbert (V := V) (F := F) n I e R Rsection E hClosed
     hForward hRepresent hInner hNorm evalRange hEval hEvalNorm hEvalInner hEvalEnergy
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetHilbert

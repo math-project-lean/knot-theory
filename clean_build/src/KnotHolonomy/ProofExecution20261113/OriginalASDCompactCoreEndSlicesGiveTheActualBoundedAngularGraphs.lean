@@ -9,7 +9,7 @@ open KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Developme
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -19,12 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactCoreEndSlicesGiv
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1246:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.PhysicalTangentMetric
 open KnotHolonomy.ProofExecution20261113.PhysicalTangentMetric.PhysicalTangent
@@ -300,7 +294,6 @@ theorem the_same_compact_physical_end_core_has_bounded_angular_hessian_graphs :
     OriginalASDCoreJetsAreBoundedOnTheSameCompactPhysicalSlab.the_same_original_core_jets_are_uniformly_bounded_on_actual_compact_subsets
       S hGeom hνNat Q hQ core
   refine ⟨5*N,by positivity,?_⟩
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_SLAB")
   intro tm htm
   have ht : 1 < tm.val := ha.trans_le htm.1
   obtain ⟨hp,sl,hSl,hReadback⟩ :=
@@ -316,7 +309,6 @@ theorem the_same_compact_physical_end_core_has_bounded_angular_hessian_graphs :
   refine ⟨hp,sl,?_⟩
   intro read q temporalCoeff Δb q0 q1 q2 field coord
   refine ⟨fun y => ⟨hSl y,hReadback y⟩,?_⟩
-  run_tac liftM (recordBoundary "SAME_ACTUAL_SCALAR_SPLITS")
   have hBounds (y : B) :
       ‖coord (field q0) y‖ ≤ 5*N ∧ ‖coord (field q1) y‖ ≤ 5*N ∧
       ‖coord (field q2) y‖ ≤ 5*N ∧ ‖deriv (temporalCoeff y) tm.val‖ ≤ 5*N ∧
@@ -456,12 +448,10 @@ theorem the_same_compact_physical_end_core_has_bounded_angular_hessian_graphs :
     exact ⟨hQ0.trans (by linarith),hQ1.trans (by linarith),hQ2,
       hTime1.trans (by linarith),hTime2.trans (by linarith)⟩
   refine ⟨hBounds,?_⟩
-  run_tac liftM (recordBoundary "SAME_NATIVE_CFC_BOUNDS")
   exact
     OriginalASDBoundedEndSlicesEnterTheActualTwoMinimalHessianGraphs.the_same_bounded_end_slices_have_their_actual_two_angular_graphs
       S hFlat e hν z₀ ι hι sl (5*N) (by positivity) (fun p =>
         ⟨(hBounds p).1,(hBounds p).2.1,(hBounds p).2.2.1⟩)
 
-run_cmd recordBoundary "SAME_ACTUAL_BOUNDED_ANGULAR_GRAPHS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactCoreEndSlicesGiveTheActualBoundedAngularGraphs

@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeSpinLift
 import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordNamespaced
-import KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts
-import KnotHolonomy.ProofExecution20261113.RoundS4CyclicGeometry
-import KnotHolonomy.FullContracts20261013.ASDSectors
 import Mathlib.Analysis.InnerProductSpace.TensorProduct
 
 noncomputable section
@@ -30,20 +27,6 @@ open scoped TensorProduct
 open scoped InnerProductSpace
 open scoped Bundle
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B563:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b9740a09a1bd_B563_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B563" then
-    IO.FS.withFile "B563_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem same_original_spin_and_fundamental_action_isometric_and_clifford :
     letI : InnerProductSpace ℂ S4NativeSpinBundles.H4 :=
@@ -102,8 +85,6 @@ theorem same_original_spin_and_fundamental_action_isometric_and_clifford :
       norm_map' := (S4NativeSpinLift.fiber_norm θ p).2 }
   let plusEquiv := LinearIsometryEquiv.ofSurjective plusLift plusSurj
   let minusEquiv := LinearIsometryEquiv.ofSurjective minusLift minusSurj
-  run_tac do
-    liftM (recordBoundary "ORIGINAL_SPIN_FIBER_ISOMETRIES")
   let P : S4LocalTwistedCharts.TwistedPlus E p ≃ₗᵢ[ℂ] S4LocalTwistedCharts.TwistedPlus E q :=
     TensorProduct.congrIsometry plusEquiv D
   let M : S4LocalTwistedCharts.TwistedMinus E p ≃ₗᵢ[ℂ] S4LocalTwistedCharts.TwistedMinus E q :=
@@ -131,7 +112,7 @@ theorem same_original_spin_and_fundamental_action_isometric_and_clifford :
         (S4NativeSpinLift.clifford_intertwining.1 θ p v z)
     exact DFunLike.congr_fun intertwines s
   · run_tac do
-      liftM (recordBoundary "ACTUAL_PLUS_CLIFFORD_INTERTWINES")
+      pure ()
     intro v s
     let left : S4LocalTwistedCharts.TwistedMinus E p →ₗ[ℂ] S4LocalTwistedCharts.TwistedPlus E q :=
       P.toLinearEquiv.toLinearMap.comp (S4TwistedClifford.twistedCliffordMinus E p v).toLinearMap
@@ -148,7 +129,6 @@ theorem same_original_spin_and_fundamental_action_isometric_and_clifford :
         (S4NativeSpinLift.clifford_intertwining.2 θ p v z)
     exact DFunLike.congr_fun intertwines s
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ExactTwistedDeckFiberIsometry
 

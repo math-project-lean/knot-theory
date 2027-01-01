@@ -19,18 +19,6 @@ universe u
 
 open _root_.Topology
 open scoped InnerProductSpace
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1461:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_81d1bfe12e17_B1461_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev E4 := Model 4
 
@@ -93,7 +81,6 @@ private theorem dense_original_core {A B : Type*} [TopologicalSpace B]
   rw [hRange,← hS]
   exact x.property
 
-run_cmd recordBoundary "ACTUAL_RANK_ZERO_ISOMETRY_DENSE_CORE_AND_MEASURE_HELPERS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedVariables false in
@@ -262,7 +249,6 @@ theorem the_same_native_two_order_solution_has_its_actual_normalized_zero_slot_o
     dense_original_core coreIn (ASDDomains.jetMap E J S.atlas g μ Aref Dref 0 2) hCoreVal hX
   have hEqual : (RX : X → Lp F 2 flat) = completed :=
     hDense.equalizer RX.continuous completed.continuous (funext hOnCore)
-  run_tac liftM (recordBoundary "ARBITRARY_RX_EQUALS_THE_ACTUAL_COMPLETED_ZERO_READ_ON_THE_SAME_DENSE_CORE")
 
   let inc : Off → V := Subtype.val
   have hOff : IsOpen Off := C.offAxis_open
@@ -287,7 +273,6 @@ theorem the_same_native_two_order_solution_has_its_actual_normalized_zero_slot_o
   have hMap : MeasurePreserving inc flatOff flat := hFlatOff ▸ hMapRaw
   have hAC : flatOff ≪ physOff := hFlatOff ▸ hACRaw
   refine ⟨hMap,?_⟩
-  run_tac liftM (recordBoundary "THE_ACTUAL_OFF_AXIS_SUBTYPE_PRESERVES_RESTRICTED_HAAR_MEASURE")
 
   intro x physical
   let T0 : Tensor := fun q => (S.weight q)⁻¹ • readX x q
@@ -342,8 +327,6 @@ theorem the_same_native_two_order_solution_has_its_actual_normalized_zero_slot_o
     (fun y : V => RX x y) =ᵐ[m] (e ∘ u)) hMap.map_eq).mp
   exact hInc.ae_map_iff.mpr (hSame.trans ((hμu.ae_eq hu).mono fun _ hz => congrArg e hz.symm))
 
-run_cmd recordBoundary "SAME_NATIVE_H2_SOLUTION_AND_EVERY_PHYSICAL_NORMALIZED_ZERO_READ"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDClosedLowSolutionReadMatchesItsSamePhysicalCoverValue

@@ -17,20 +17,6 @@ set_option maxHeartbeats 1700000
 
 set_option linter.style.haveILetI false
 
-private def b635Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B635:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_45c743f82b41_B635_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B635" then
-    IO.FS.withFile "B635_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b635Boundary "BEGIN"
 
 
 
@@ -111,7 +97,6 @@ private theorem radial_sinc_smooth {V : Type*} [NormedAddCommGroup V]
   exact (show (fun v : V => evenExtension 1 (‖v‖ ^ 2)) = fun v => Real.sinc ‖v‖ from
     funext fun v => evenExtension_sinc ‖v‖) ▸ h
 
-run_cmd b635Boundary "ACTUAL_RADIAL_SINC_AND_COS_SMOOTH_AT_CENTER"
 
 private abbrev NormalTangent635 (p : S4) := (ℝ ∙ (p : E5))ᗮ
 
@@ -214,7 +199,6 @@ private theorem sphereLog_exp (p : S4) (v : NormalTangent635 p) (hv : ‖v‖ < 
     abel
   rw [sphereExp_angle p v hv, hPart, smul_smul, inv_mul_cancel₀ hS.ne', one_smul]
 
-run_cmd b635Boundary "EXACT_ROUND_SPHERE_AND_TWO_ANGULAR_INVERSES"
 
 private def normalRad (p : S4) (v w : NormalTangent635 p) : NormalTangent635 p :=
   (inner ℝ v w / ‖v‖ ^ 2) • v
@@ -349,7 +333,6 @@ private theorem normal_geodesic (p : S4) (v : NormalTangent635 p) (s : ℝ) :
       field_simp [hr]
     rw [hcos, hsin]
 
-run_cmd b635Boundary "TRUE_RADIAL_DERIVATIVE_AND_GREAT_CIRCLE_ACCELERATION"
 
 private theorem normalAng_orth (p : S4) (v w : NormalTangent635 p) (hr : 0 < ‖v‖) :
     inner ℝ v (normalAng p v w) = 0 := by
@@ -505,7 +488,6 @@ private theorem normalAmbient_jacobian (p : S4) (v : NormalTangent635 p)
     exact Real.sqrt_sq (by positivity)
   exact ⟨hDet, hEq ▸ pow_pos hs 3, hEq⟩
 
-run_cmd b635Boundary "ACTUAL_ORTHONORMAL_GRAM_DET_AND_VOLUME"
 
 theorem round_sphere_normal_exponential_has_exact_radial_metric_and_jacobian :
 ∀ p : S4,
@@ -556,6 +538,5 @@ theorem round_sphere_normal_exponential_has_exact_radial_metric_and_jacobian :
     exact ⟨normalAmbient_fderiv_zero p, normalAmbient_fderiv p, normalAmbient_metric p,
       normalAmbient_jacobian p⟩
 
-run_cmd b635Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeNormalExponentialAndRadialJacobian

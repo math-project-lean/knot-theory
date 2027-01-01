@@ -32,12 +32,6 @@ open KnotHolonomy.Handoff20261011.TargetCanonicalMeridian
 open KnotHolonomy.Handoff20261011.TargetCanonicalMeridian.Annular
 open KnotHolonomy.Family.KnotExteriorPeripheralLoops
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_peripheral_remaining"
-  IO.FS.writeFile "_tmp_boundary_peripheral_remaining/stage_00.txt" "ELAB_STAGE_REMAINING_00_IMPORTS_AND_OPTIONS\n"
-  IO.println "ELAB_STAGE_REMAINING_00_IMPORTS_AND_OPTIONS"
-  (← IO.getStdout).flush
-
 private def tubeBasedTorusLoop (L : KnotType.Representative)
     (small : C(Circle, ↥(tubePart L)))
     (βtube : Path (small 1) (canonicalTubePoint L)) : Path ((1 : Circle), (1 : Circle)) (1, 1) :=
@@ -45,22 +39,10 @@ private def tubeBasedTorusLoop (L : KnotType.Representative)
     (tubeTorusMap L).continuous).cast
       (tubeTorusMap_canonical L).symm (tubeTorusMap_canonical L).symm
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_peripheral_remaining"
-  IO.FS.writeFile "_tmp_boundary_peripheral_remaining/stage_01.txt" "ELAB_STAGE_REMAINING_01_TUBE_BASED_TORUS_LOOP\n"
-  IO.println "ELAB_STAGE_REMAINING_01_TUBE_BASED_TORUS_LOOP"
-  (← IO.getStdout).flush
-
 def tubeBasedClass (L : KnotType.Representative)
     (small : C(Circle, ↥(tubePart L)))
     (βtube : Path (small 1) (canonicalTubePoint L)) : TorusGroup :=
   FundamentalGroup.fromPath ⟦tubeBasedTorusLoop L small βtube⟧
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_peripheral_remaining"
-  IO.FS.writeFile "_tmp_boundary_peripheral_remaining/stage_02.txt" "ELAB_STAGE_REMAINING_02_TUBE_BASED_CLASS\n"
-  IO.println "ELAB_STAGE_REMAINING_02_TUBE_BASED_CLASS"
-  (← IO.getStdout).flush
 
 /-- An abstract based tube loop deforms to its pointwise torus projection.
 The caller supplies the literal projected loop equality, not a transport conclusion. -/
@@ -136,12 +118,6 @@ theorem tube_based_boundary (L : KnotType.Representative)
     (h.symm.trans (Path.Homotopic.trans_assoc β.symm
       (ℓ.map (continuous_subtype_val : Continuous
         (Subtype.val : ↥(tubePart L) → KnotComplement.Complement L))) β))
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_peripheral_remaining"
-  IO.FS.writeFile "_tmp_boundary_peripheral_remaining/stage_03.txt" "ELAB_STAGE_REMAINING_03_TUBE_BASED_BOUNDARY\n"
-  IO.println "ELAB_STAGE_REMAINING_03_TUBE_BASED_BOUNDARY"
-  (← IO.getStdout).flush
 
 /-- Positive core action of the original movie is supplied by its actual wrapper;
 no core-degree conclusion is assumed. -/
@@ -320,12 +296,6 @@ theorem tube_based_core_one
   rw [hcoreclass, positive_generator_normalization]
   rfl
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_peripheral_remaining"
-  IO.FS.writeFile "_tmp_boundary_peripheral_remaining/stage_04.txt" "ELAB_STAGE_REMAINING_04_TUBE_BASED_CORE_ONE\n"
-  IO.println "ELAB_STAGE_REMAINING_04_TUBE_BASED_CORE_ONE"
-  (← IO.getStdout).flush
-
 theorem transport_concatenation
     {X : Type*} [TopologicalSpace X] {x y z : X}
     (α : Path x y) (β : Path y z) (γ : Path x z)
@@ -351,12 +321,6 @@ theorem transport_concatenation
       (Path.Homotopic.Quotient.mk α)) = Path.Homotopic.Quotient.mk ℓsmall at hsmall
   rw [← hγq, ← hγqs, ← hsmall]
   simp only [Path.Homotopic.Quotient.trans_assoc]
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_peripheral_remaining"
-  IO.FS.writeFile "_tmp_boundary_peripheral_remaining/stage_05.txt" "ELAB_STAGE_REMAINING_05_TRANSPORT_CONCATENATION\n"
-  IO.println "ELAB_STAGE_REMAINING_05_TRANSPORT_CONCATENATION"
-  (← IO.getStdout).flush
 
 #check tubeBasedClass
 #check tube_based_boundary

@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalRFNegativeAnnulus
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSameFactoryOutwardBoundary
-import KnotHolonomy.ProofExecution20261021.Task0304OriginalPacketSphereContact
 import Batteries.Tactic.OpenPrivate
 
 /-! One actual M619 choice retains the full original annulus and its actual

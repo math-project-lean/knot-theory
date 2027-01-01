@@ -18,23 +18,6 @@ open Set
 open scoped ContDiff
 open scoped InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B300:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_eef8ee122f9b_B300_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B300" then
-    IO.FS.withFile "B300_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev denominator (ε : ℝ) (x : E4) : ℝ := ‖x‖ ^ 2 + ε ^ 2
 
@@ -96,7 +79,6 @@ private theorem hessian_of_coordinate_gradient (ε : ℝ) (hε : 0 < ε)
   dsimp only [divisor, a]
   field_simp [hq, Real.pi_ne_zero] <;> ring
 
-run_cmd recordBoundary "TRUE_MIXED_HESSIAN_END"
 
 theorem original_newton_regularized_hessian_decomposition :
     ∀ ε : ℝ, 0 < ε →
@@ -129,7 +111,5 @@ theorem original_newton_regularized_hessian_decomposition :
   · simp only [hij, if_false, zero_div, zero_mul, add_zero, zero_sub]
     ring
 
-run_cmd recordBoundary "ACTUAL_DIAGONAL_DENSITY_FRACTION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonRegularizedHessian

@@ -20,23 +20,6 @@ open KnotHolonomy.ProofExecution20261113.FourCoordinateDualMomentTesting
 open MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B349:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_25a39222a68e_B349_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B349" then
-    IO.FS.withFile "B349_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -107,7 +90,6 @@ private theorem real_holder_pairing {p q : ℝ} (hpq : p.HolderConjugate q)
     simpa only [ENNReal.toReal_ofReal hIntegralNonneg, ENNReal.toReal_mul, ← ENNReal.toReal_rpow]
       using hReal)
 
-run_cmd recordBoundary "ACTUAL_REAL_HOLDER_PAIRING_AND_FINITE_MOMENTS_END"
 
 private abbrev geometricConstant : ℝ :=
   ((36 / (2 * Real.pi ^ 2)) * (32 : ℝ)) * (2 * μ.real (Metric.ball (0 : E4) 1))
@@ -209,7 +191,5 @@ theorem original_newton_hessian_strong_above_two :
   have hX : X ≠ (⊤ : ℝ≥0∞) := moment_finite hpq.pos hf
   exact ⟨hDual.1, hDual.2.trans_eq (dual_power_bound hpq.pos hD hX)⟩
 
-run_cmd recordBoundary "ACTUAL_SAME_HESSIAN_LP_ABOVE_TWO_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonStrongAboveTwo

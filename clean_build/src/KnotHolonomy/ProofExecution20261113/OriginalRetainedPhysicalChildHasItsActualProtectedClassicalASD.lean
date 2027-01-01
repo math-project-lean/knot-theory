@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalRetainedPhysicalThresholdAtomHasItsActualShrinkingGoodChildPlateau
-import KnotHolonomy.ProofExecution20261113.OriginalGoodCoulombWindowsAdvanceOnTheirActualTail
-import KnotHolonomy.ProofExecution20261113.OriginalMovingConcentrationUsesItsActualDeckOrbit
 import KnotHolonomy.ProofExecution20261113.B2888NativeFixedProtectedCoulombRecord
 import KnotHolonomy.ProofExecution20261113.B2888NativeSameProtectedBallClassicalASD
 
@@ -9,7 +7,7 @@ open Set Filter MeasureTheory Matrix
 open scoped _root_.Topology ENNReal ContDiff BigOperators InnerProductSpace Matrix Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalRetainedPhysicalChildHasItsActualProtectedClassicalASD
 

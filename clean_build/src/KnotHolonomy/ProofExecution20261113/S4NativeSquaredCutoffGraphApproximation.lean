@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4NativeSmoothMeasuredCovariantJet
 import KnotHolonomy.ProofExecution20261113.S4TwistedStereographicCovariantDerivatives
@@ -45,23 +44,6 @@ open KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
 open KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetQuotient
 open scoped BigOperators Manifold ContDiff TensorProduct InnerProductSpace MeasureTheory ENNReal Bundle
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B279:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_743cab266c41_B279_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B279" then
-    IO.FS.withFile "B279_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev Column := Fin 2 × Fin 2
@@ -126,7 +108,6 @@ private theorem squared_lp_error_tendsto (f : ℝ → ChartL2) (z : ChartL2)
   simpa only [Function.comp_apply, sub_self, norm_zero, zero_pow (by decide : (2 : ℕ) ≠ 0)] using
     ((h.comp epsilon_tendsto).sub (tendsto_const_nhds (x := z))).norm.pow 2
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_SUPPORT_AND_DERIVATIVE_END"
 
 section NativePatch
 
@@ -381,7 +362,6 @@ private theorem patch_approximation
 
 end NativePatch
 
-run_cmd recordBoundary "ACTUAL_NATIVE_PATCH_ENERGY_CONVERGENCE_END"
 
 private def coordinateLinear {V : S4 → Type u}
     [∀ p, NormedAddCommGroup (V p)] [∀ p, InnerProductSpace ℂ (V p)]
@@ -534,7 +514,6 @@ theorem twistedPlus_native_squared_cutoff_graph_approximation :
   exact bridgedPatch ψ hψ hψSupport hCompact hPullbackSupport
 
 
-run_cmd recordBoundary "EXACT_NATIVE_PLUS_GRAPH_APPROXIMATION_END"
 
 theorem twistedMinus_native_squared_cutoff_graph_approximation :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -680,10 +659,8 @@ theorem twistedMinus_native_squared_cutoff_graph_approximation :
   exact bridgedPatch ψ hψ hψSupport hCompact hPullbackSupport
 
 
-run_cmd recordBoundary "EXACT_NATIVE_MINUS_GRAPH_APPROXIMATION_END"
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSquaredCutoffGraphApproximation
 

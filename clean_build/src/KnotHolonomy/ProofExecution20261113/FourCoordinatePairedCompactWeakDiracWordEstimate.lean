@@ -27,20 +27,6 @@ private abbrev WordTable := Word → Field
 private abbrev Term := (E4 → Operator) × Word
 private abbrev volume4 : Measure E4 := volume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B584:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4a0ce58a0ea3_B584_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B584" then
-    IO.FS.withFile "B584_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev direction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 4) (f : E4 → F) (x : E4) : F := fderiv ℝ f x (basis i)
@@ -142,7 +128,6 @@ private theorem weak_add (i : Fin 4) {u v g h : Field}
   refine ⟨hgu.add hgv, huu.add huv, ?_⟩
   rw [integral_add hgu hgv, integral_add huu huv, heqU, heqV, neg_add]
 
-run_cmd recordBoundary "WEAK_EDGE_AND_L2_OPERATIONS"
 
 private abbrev evaluate (V : WordTable) (terms : List Term) : Field :=
   fun x => (terms.map fun t => t.1 x (V t.2 x)).sum
@@ -226,7 +211,6 @@ private theorem evaluate_correction (i : Fin 4) (A : Fin 4 → E4 → Operator)
     List.sum_ofFn, Function.comp_apply, Pi.neg_apply, neg_apply, Finset.sum_neg_distrib]
   abel
 
-run_cmd recordBoundary "FINITE_SOURCE_CERTIFICATES_READY"
 
 private abbrev PairedTable := Bool → WordTable
 
@@ -394,7 +378,6 @@ private theorem allCost_ge (r : ℕ) (A : Bool → Fin 4 → E4 → Operator)
       (fun t _ => Finset.sum_nonneg fun z _ => listCost_nonneg (equationTerms (A t) (B t) z))
       (Finset.mem_univ s)
 
-run_cmd recordBoundary "UNIFORM_FIXED_COEFFICIENT_BUDGET_READY"
 
 
 private abbrev pairedSource (lam : ℝ) (V Fword : PairedTable) (s : Bool) (w : Word)
@@ -527,7 +510,6 @@ private theorem gain_one {K U : Set E4} {A : Fin 4 → E4 → Operator} {B : E4 
     _ ≤ ‖hfM.toLp f‖ + M * ‖huM.toLp u‖ := hEstimate
     _ ≤ G + M * R := add_le_add hfN (mul_le_mul_of_nonneg_left huN hM)
 
-run_cmd recordBoundary "SAME_RANK_FOUR_COUPLED_SOURCE_AND_GAIN_READY"
 
 private theorem extend_pair {K : Set E4} {A : Bool → Fin 4 → E4 → Operator}
     {B : Bool → E4 → Operator} {lam D R Q : ℝ} {n : ℕ} {V Fword : PairedTable}
@@ -590,7 +572,6 @@ private theorem extend_pair {K : Set E4} {A : Bool → Fin 4 → E4 → Operator
       rw [hkeep s (i :: w) hs]
       exact hEdges s w i (by omega)
 
-run_cmd recordBoundary "SIMULTANEOUS_SUPPORTED_WORD_EXTENSION_READY"
 
 
 private theorem paired_table_estimate {K : Set E4} {A : Bool → Fin 4 → E4 → Operator}
@@ -718,7 +699,6 @@ private theorem paired_table_estimate {K : Set E4} {A : Bool → Fin 4 → E4 �
   intro s w hw
   simpa only [R, q, mul_pow] using hV' s w hw
 
-run_cmd recordBoundary "UNIFORM_SIMULTANEOUS_ORDER_INDUCTION_READY"
 
 theorem original_paired_compact_weak_dirac_words_have_uniform_spectral_bounds :
 let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -779,7 +759,5 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
     gain_one hK hKU hU (hA s) (hB s).1 (hB s).2 hEll hM (hSymbol s) (hClose s) (hBnorm s)
   exact paired_table_estimate hτ hM hA hB hGain r
 
-run_cmd recordBoundary "ORIGINAL_PAIRED_WORD_BOUND"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePairedCompactWeakDiracWordEstimate

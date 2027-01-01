@@ -1,8 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDInhomogeneousFullAxisEquationHasItsSameNormalizedHigherJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredCoverCokernelHasItsPhysicalSmoothLocalLift
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalChartNormalizesItsActualGramAndDeck
-import KnotHolonomy.ProofExecution20261113.OriginalASDAffineNormalizationTransportsItsActualPhysicalWeakTests
-import KnotHolonomy.ProofExecution20261113.OriginalASDLocalInhomogeneousEquationReturnsTheSameUnweightedScalarJet
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm MeasureTheory Function KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -22,21 +18,6 @@ open scoped ENNReal
 open InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1444:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let path ← IO.getEnv "B1423_AUTHOR_BOUNDARIES"
-  let cwd ← IO.Process.getCurrentDir
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_b45a618abea4_B1423_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev X := EuclideanSpace ℝ (Fin 4)
 private abbrev Matrix4 := Matrix (Fin 4) (Fin 4) ℝ
@@ -131,7 +112,6 @@ private theorem restrict_integral_of_zero_off {μ : Measure X} {U : Set X}
   · exact indicator_of_mem h _
   · rw [indicator_of_notMem h,hf x h]
 
-run_cmd recordBoundary "SHARED_AFFINE_TEST_HELPERS_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -292,7 +272,6 @@ let E := Model 4;
   have hRR₀ : R < R₀ := half_lt_self hR₀
   have hRO : Metric.closedBall (0 : E) R ⊆ O :=
     (Metric.closedBall_subset_closedBall hRR₀.le).trans hR₀O
-  run_tac liftM (recordBoundary "SAME_NORMALIZED_GRAM_COLOR_OPERATOR_AND_FIXED_OUTER_RADIUS")
   refine ⟨L,hUhat,hOrigin,hGramOne,hGram,hGramPos,hbC,hcC,hρHat,hρPosHat,hJac,hVol,hPoint,
     R,hR,hRO,?_⟩
   intro rad hRad hRadLe outer innerBall outerFlat innerFlat outerPhys
@@ -343,7 +322,6 @@ let E := Model 4;
       _ = factor.toReal * ‖v‖ := by rw [hIso,hScaleNorm,ENNReal.toReal_mul,Lp.norm_def]
       _ ≤ D * ‖v‖ := mul_le_mul_of_nonneg_right
         (le_add_of_nonneg_left zero_le_one) (norm_nonneg v)
-  run_tac liftM (recordBoundary "SAME_MEASURE_SCALING_BOUNDS_BOTH_PHYSICAL_VALUES")
   refine ⟨D,hD,?_⟩
   intro k
   obtain ⟨C,hC,hSolve⟩ := hHigher rad hRad (hRadLe.trans_lt hRR₀) k
@@ -412,7 +390,6 @@ let E := Model 4;
           rw [show vA x = 0 from image_eq_zero_of_notMem_tsupport (fun h => hx (hvA.2.2 h)),
             inner_zero_right]
     exact hLeft.trans ((hWeakHat vA ⟨hvA.1,hvA.2.1,hvA.2.2.trans hOuter⟩).trans hRight.symm)
-  run_tac liftM (recordBoundary "BOTH_AFFINE_WEAK_PAIRINGS_AND_BOTH_RESTRICTED_REPRESENTATIVES")
   refine ⟨uB,fB,hURead,hFRead,hNorm u,hNorm f,hWeakB,?_⟩
   intro source hSource0 hSourceD
   obtain ⟨jets,hRead0,hJetD,hJetBound⟩ := hSolve uB fB hWeakB source hSource0 hSourceD
@@ -431,7 +408,6 @@ let E := Model 4;
     _ ≤ C * (D * (‖u‖ + ‖f‖ + S)) := mul_le_mul_of_nonneg_left hData hC.le
     _ = (C * D) * (‖u‖ + ‖f‖ + S) := (mul_assoc _ _ _).symm
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_normalized_full_axis_weak_pair_gains_two_jet_orders_at_every_smaller_radius
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedFullAxisEquationGainsTwoJetsOnEverySmallerBall

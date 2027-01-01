@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalActualInverseNormalHasItsSignedRealAngularPeriod
-import KnotHolonomy.Topology.CircleFundamentalGroup
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv

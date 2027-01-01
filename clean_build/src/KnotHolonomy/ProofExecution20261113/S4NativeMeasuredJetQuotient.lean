@@ -1,9 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeJetContinuousCoordinates
 import KnotHolonomy.ProofExecution20261113.S4RoundMeasuredJetProjector
-import KnotHolonomy.ProofExecution20261113.S4RoundL2Projection
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.MeasureTheory.Function.L2Space
 
 noncomputable section
@@ -24,23 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetQuotient
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B241:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_eb27f63aef46_B241_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B241" then
-    IO.FS.withFile "B241_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev T (p : S4) := TangentSpace (𝓡 4) p
@@ -113,7 +92,6 @@ theorem roundJetSetoid_value :
   intro V F _ _ _ _ _ _ _ s t
   rfl
 
-run_cmd recordBoundary "LITERAL_NATIVE_RAW_AND_AE_SETOID_END"
 
 section NativeJet
 
@@ -211,7 +189,6 @@ private theorem encode_inner {n : ℕ} (I : (p : S4) → V p →ₗᵢ[ℂ] C n)
   intro i _
   exact (I p).inner_map_map _ _
 
-run_cmd recordBoundary "NATIVE_JET_POINTWISE_COORDINATES_END"
 
 variable {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
 variable [TopologicalSpace (Bundle.TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
@@ -253,7 +230,6 @@ private def decoded_raw (n : ℕ)
         congrArg (fun z : W n => ‖z‖ ^ 2) hp.symm
       _ = _ := encode_norm_square I e p (decode J e D p (f p))
 
-run_cmd recordBoundary "JET_L2_MEASURABLE_FORWARD_AND_RAW_REP_END"
 
 private theorem identify_jet_quotient (n : ℕ)
     (I : (p : S4) → V p →ₗᵢ[ℂ] C n) (J : (p : S4) → C n →ₗ[ℂ] V p)
@@ -361,7 +337,6 @@ private theorem identify_jet_quotient (n : ℕ)
 
 end NativeJet
 
-run_cmd recordBoundary "ORIGINAL_JET_QUOTIENT_INNER_NORM_END"
 
 theorem exists_native_measured_jet_quotient :
   ∀ (V : S4StereographicMetric.S4 → Type u) (F : Type v)
@@ -444,6 +419,5 @@ theorem exists_native_measured_jet_quotient :
   exact identify_jet_quotient (V := V) (F := F) n I J P e D R
     hRange' hEnc (by exact hDec) hLeft hImage hRight
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetQuotient

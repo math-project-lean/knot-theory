@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeDependentPacket
-import KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceLiteralUnionInteriorCover
-import KnotHolonomy.ProofExecution20261021.Task0304OriginalRetainedSurfaceImagesDisjoint
 import Batteries.Tactic.OpenPrivate
 
 /-! Three actual strict interiors and two literal endpoint circles on ONE packet.

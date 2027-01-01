@@ -16,23 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateActualContinuousWeak
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter Function
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal Pointwise BigOperators BoundedContinuousFunction InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B495:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4302f1c299ab_B495_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B495" then
-    IO.FS.withFile "B495_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev E4Dual := E4 →L[ℝ] ℝ
@@ -89,7 +72,6 @@ private theorem norm_coordinatesToDerivative_sub (a b : Fin 4 → ℝ) (B : Fin 
         _ = (B i * ‖innerSL ℝ (basis i)‖) * r := mul_right_comm _ _ _
     _ = _ := (Finset.sum_mul _ _ _).symm
 
-run_cmd recordBoundary "ORIGINAL_BASIS_READOUT_AND_OPERATOR_NORM_READY"
 
 theorem original_actual_continuous_weak_gradient_is_classical_c1 :
   let μ : Measure E4 := volume;
@@ -176,7 +158,5 @@ theorem original_actual_continuous_weak_gradient_is_classical_c1 :
     rw [hFderiv]
     exact coordinatesToDerivative_apply_basis (fun j => g j x) i
 
-run_cmd recordBoundary "ACTUAL_UNIFORM_DERIVATIVE_AND_CLASSICAL_C1_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateActualContinuousWeakGradientClassicalC1

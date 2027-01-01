@@ -15,24 +15,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisNormalTubeAndGaussianPhase
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B727:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_59ba4d42a2a6_B727_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B727" then
-    IO.FS.withFile "B727_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Ambient5 := RoundS4CyclicGeometry.E5
 private abbrev UnitSphere := RoundS4CyclicGeometry.S4
@@ -213,7 +195,6 @@ private theorem actual_phase
     ring
   exact ⟨ha.trans (congrArg (fun x => 2 * Real.arcsin x) hread), ha⟩
 
-run_cmd recordBoundary "SAME_COORDINATE_SPLIT_SINC_AND_AGY04_CHORD_PHASE"
 
 private def normalDisk (ε : ℝ) : Set (FixedAxis × (ℝ × ℝ)) := {q | radius q.2 < ε}
 
@@ -365,7 +346,6 @@ private def tubeHomeomorph {ε : ℝ} (hε : 0 < ε) (hπ : ε < Real.pi / 2) :
   continuous_toFun := (continuous_tubeMap.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := ((continuous_inverseAxis hε hπ).prodMk (continuous_inverseNormal hε hπ)).subtype_mk _
 
-run_cmd recordBoundary "TUBE_HOMEOMORPH_BOTH_EXACT_INVERSES"
 
 private theorem tube_and_phase
     (R : ℝ → UnitSphere → UnitSphere)
@@ -440,7 +420,6 @@ let angle := fun (θ : ℝ) (p : S4) =>
           (Real.arcsin_le_arcsin (mul_le_mul_of_nonneg_left hle (abs_nonneg _))) (by norm_num)
       _ = _ := (phase θ p).1.symm
 
-run_cmd recordBoundary "TUBE_AND_COMPLEMENT_PHASE_BOUNDS"
 
 theorem the_original_fixed_axis_has_its_actual_normal_tube_and_phase :
 let E5 := RoundS4CyclicGeometry.E5;
@@ -487,6 +466,5 @@ let angle := fun (θ : ℝ) (p : S4) =>
   tube_and_phase RoundS4CyclicGeometry.sphereRotate
     S4FixedSurfaceNormalHeatLocalization.round_inverse_rotation_chord
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisNormalTubeAndGaussianPhase

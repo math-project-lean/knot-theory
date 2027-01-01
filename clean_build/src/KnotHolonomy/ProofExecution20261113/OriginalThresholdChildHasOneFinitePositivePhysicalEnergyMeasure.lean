@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalThresholdChildHasItsActualCovariantCurvatureOverlap
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import KnotHolonomy.ProofExecution20261113.OriginalAffineCoulombChartsHaveTheirCommonPullbackOverlap
 import Mathlib.MeasureTheory.Measure.Sum
 import Mathlib.Order.Disjointed
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
@@ -10,7 +9,7 @@ noncomputable section
 open Set Filter MeasureTheory Matrix
 open scoped _root_.Topology ENNReal ContDiff BigOperators Matrix Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

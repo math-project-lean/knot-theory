@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalFinitePhysicalChartsHaveTheSameWeakAndUniformGaugeComparisons
-import KnotHolonomy.ProofExecution20261113.OriginalCompactChartFamiliesShareFinitelyManyGenuineBufferedLifts
 
 noncomputable section
 set_option autoImplicit false

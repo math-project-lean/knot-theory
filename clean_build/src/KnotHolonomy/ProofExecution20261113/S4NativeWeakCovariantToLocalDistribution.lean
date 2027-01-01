@@ -74,23 +74,6 @@ private abbrev roundMeasure := S4RoundVolume.roundVolume
 private abbrev lebesgue : Measure E4 := volume
 private abbrev density (x : E4) : ℝ := conformalFactor x ^ 4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B263:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7205eefccbbb_B263_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B263" then
-    IO.FS.withFile "B263_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem density_positive (x : E4) : 0 < density x :=
   pow_pos (conformalFactor_positive x) 4
@@ -210,7 +193,6 @@ private theorem integrable_supported_inner {K : Set E4} {f g : E4 → Coordinate
   filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with x hx hy
   rw [hx, hy]
 
-run_cmd recordBoundary "DENSITY_L2_AND_SKEW_END"
 
 section NativeCoordinates
 
@@ -464,7 +446,6 @@ private theorem native_local_test
 
 end NativeCoordinates
 
-run_cmd recordBoundary "NATIVE_TEST_TO_EUCLIDEAN_INTEGRAL_END"
 
 theorem native_weak_covariantPlus_implies_local_coordinate_distribution :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -594,7 +575,6 @@ theorem native_weak_covariantPlus_implies_local_coordinate_distribution :
   exact (hCov.2.2 τ hτ.contMDiffOn).2 i x hx
 
 
-run_cmd recordBoundary "PLUS_NATIVE_TO_LOCAL_END"
 
 theorem native_weak_covariantMinus_implies_local_coordinate_distribution :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -724,7 +704,5 @@ theorem native_weak_covariantMinus_implies_local_coordinate_distribution :
   exact (hCov.2.2 τ hτ.contMDiffOn).2 i x hx
 
 
-run_cmd recordBoundary "MINUS_NATIVE_TO_LOCAL_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeWeakCovariantToLocalDistribution

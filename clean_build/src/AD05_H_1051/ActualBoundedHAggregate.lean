@@ -1,0 +1,104 @@
+import AD05_H_1051.ActualAD03HorizontalReceiverV3
+noncomputable section
+set_option autoImplicit false
+set_option debug.skipKernelTC false
+open Set CategoryTheory CategoryTheory.Limits
+open scoped Simplicial BigOperators
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051
+open SC20Actual AD02Reentry1015 AD03Reentry1023
+/-- Bounded H only, on the genuinely finite ordered index set.
+No extra well-order SOURCE binder and no total-complex assertion. -/
+theorem actual_finite_horizontal_packet {Y : Type} [TopologicalSpace Y]
+ (K : (Singular (Y:=Y)).Subcomplex) {m : ℕ} (U : Fin m → Set Y) :
+ (∀ q, actualHorizontalHomotopy K U 0 q ≫ actualHorizontalBoundary K U 0 q = 𝟙 _) ∧
+ (∀ n q, actualHorizontalHomotopy K U (n+1) q ≫ actualHorizontalBoundary K U (n+1) q +
+   actualHorizontalBoundary K U n q ≫ actualHorizontalHomotopy K U n q = 𝟙 _) ∧
+ (∀ B n q, actualOrderedSupportForget K U B n q ≫ actualHorizontalHomotopy K U n q =
+   actualOrderedSupportHomotopy K U B n q ≫ actualOrderedSupportForget K U B (n+1) q) :=
+ ⟨actual_augmented_row_contraction K U,actual_all_horizontal_contraction K U,actual_all_support_square K U⟩
+end KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualDeleteLabel
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualEmptyLabel
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualEmptyRowMap
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualFaceInclusion
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualFaceSimplex
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualHorizontalAugmentation
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualHorizontalBoundary
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualHorizontalHomotopy
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualHorizontalSection
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualHorizontalSectionSupported
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualInsertLabel
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualInsertedSimplex
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualIntersectionMin
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualIntersectionSpecies
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualIntersectionToSmall
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualLabelIntersection
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualLeastIndex
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualLeastIndex_le
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualLeastIndex_mem
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualLeastPieceSimplex
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualLeastPiece_original
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualLeastPiece_support
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualOrderedLabels
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualOrderedRow
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualOrderedSupportForget
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualOrderedSupportGenerator
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualOrderedSupportHomotopy
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualOrderedSupportRow
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualPieceToSmall
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualPrependLabel
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualRowAugmentationReadback
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualRowGenerator
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualSmallOfIntersection
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualSmallToEmpty
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualSupportInsertedSimplex
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualSupportOriginalSimplex
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualZeroRow
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualZeroRowSupportForget
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actualZeroRowSupported
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_absent_face_absent
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_absent_generator_contraction
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_ad03_generator_input
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_ad03_horizontal_receiver
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_all_horizontal_contraction
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_all_support_range
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_all_support_square
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_all_support_sum
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_all_support_value
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_alternating_head
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_augmentation_section
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_augmented_row_contraction
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_augmented_row_generator
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_augmented_support_square
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_augmented_support_sum
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_augmented_support_value
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_boundary_then_homotopy
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_delete_prepend_succ
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_delete_prepend_zero
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_empty_map_generator
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_empty_map_readback
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_empty_readback_generator
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_empty_readback_map
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_face_min
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_inserted_face_succ
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_inserted_face_zero
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_intersection_min_le
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_intersection_positive
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_intersection_to_small_original
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_least_containing_exists
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_native_horizontal_support_sum
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_prepend_succ
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_prepend_zero
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_present_face_succ_zero
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_present_face_zero_absent
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_present_face_zero_returns
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_present_generator_contraction
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_present_min_first
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_row_generator_boundary
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_row_generator_congr
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_row_generator_homotopy
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_row_hom_ext
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_small_simplex_label
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_support_generator_forget
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_support_generator_homotopy
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.AD05H1051.actual_finite_horizontal_packet

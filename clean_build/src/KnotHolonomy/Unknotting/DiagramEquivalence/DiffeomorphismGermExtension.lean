@@ -1,6 +1,5 @@
 import KnotHolonomy.Unknotting.DiagramEquivalence.LocalMotionExtension
 import KnotHolonomy.Unknotting.DiagramEquivalence.CurveImmersion
-import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!

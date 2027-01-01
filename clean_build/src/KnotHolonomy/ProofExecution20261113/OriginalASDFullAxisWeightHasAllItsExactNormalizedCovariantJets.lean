@@ -19,18 +19,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1483:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a5c7f5597f78_B1483_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private def scalarJet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (Γ : V → V → V → V) (f : V → ℝ) : (k : ℕ) → V → (Fin k → V) → ℝ :=
@@ -60,7 +48,6 @@ private theorem scalarJet_eqOn {V : Type*} [NormedAddCommGroup V] [NormedSpace �
     exact congrArg (fun s : ℝ => fderiv ℝ (fun y => scalarJet Γ g k y tail) x (v 0) - s)
       (Finset.sum_congr rfl (fun i _ => ih x hx (Function.update tail i (Γ x (v 0) (tail i)))))
 
-run_cmd recordBoundary "EXACT_COVARIANT_RECURSION_AGREES_ON_OPEN_GERMS"
 
 private theorem exponentialProfile_smooth (a : ℝ) : ContDiff ℝ ∞ (fun t : ℝ => Real.exp (a*t)) := by
   fun_prop
@@ -79,7 +66,6 @@ private theorem normalized_product_bound {V : Type*} [NormedAddCommGroup V] [Nor
   intro i _
   exact Real.abs_le_sqrt (hm (v i))
 
-run_cmd recordBoundary "EXPONENTIAL_ORDINARY_JETS_AND_THE_NORMALIZED_METRIC_PRODUCT"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -200,7 +186,6 @@ theorem the_same_positive_full_axis_weight_and_reciprocal_have_exact_normalized_
   obtain ⟨gc,hMetric,_,_,_,hParallel,hProfile⟩ :=
     OriginalASDFullAxisTimeProfilesHaveTheirLiteralHigherCovariantDerivatives.the_same_original_parallel_time_has_its_literal_all_order_profile_jets_on_the_full_axis
       S hGeom s e
-  run_tac liftM (recordBoundary "SAME_POSITIVE_WEIGHT_RECIPROCAL_AND_ACTUAL_FULL_AXIS_METRIC")
   refine ⟨hOpenO,hTimeSmooth,hOnWeight,hOnInverse,gc,?_⟩
   intro g m
   refine ⟨hMetric,?_⟩
@@ -230,7 +215,6 @@ theorem the_same_positive_full_axis_weight_and_reciprocal_have_exact_normalized_
     _ = w x * ((-κ)^k * (w x)⁻¹ * t) := congrArg (fun r : ℝ => w x * r) hRawInverse
     _ = (-κ)^k * (w x * (w x)⁻¹) * t := by ring
     _ = _ := by rw [mul_inv_cancel₀ hxPos.ne',mul_one]
-  run_tac liftM (recordBoundary "SAME_EXPONENTIAL_FACTORS_CANCEL_WITH_THEIR_LITERAL_POSITIVE_LIFT")
   have hUnit (r : V) : (fderiv ℝ time x r)^2 ≤ m x r r :=
     (hParallel x hx 0 r).2
   refine ⟨hNormWeight,hNormInverse,?_,?_⟩
@@ -239,8 +223,6 @@ theorem the_same_positive_full_axis_weight_and_reciprocal_have_exact_normalized_
   · rw [hNormInverse]
     simpa only [abs_neg] using normalized_product_bound (fderiv ℝ time x) (m x) hUnit (-κ) k v
 
-run_cmd recordBoundary "ORIGINAL_POSITIVE_WEIGHT_AND_RECIPROCAL_HAVE_ALL_SIGNED_NORMALIZED_JETS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisWeightHasAllItsExactNormalizedCovariantJets

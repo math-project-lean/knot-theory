@@ -5,7 +5,6 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import KnotHolonomy.Geometry.PositiveSurfaceSphereBridge
 import KnotHolonomy.Family.DoubleTwistSeifertPositivePortMotion
-import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.LinearAlgebra.CrossProduct

@@ -16,19 +16,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateProjectedSpectralChartTransport
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B626:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_265d0a580672_B626_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-  else if (cwd.parent.bind (fun path => path.fileName)) == some "B626" then
-    IO.FS.withFile "B626_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev C := EuclideanSpace ℂ (Fin 2 × Fin 2)
@@ -174,7 +161,6 @@ private theorem bilinear_word_bound {X Y Z : Type*}
       _ = _ := by simp only [List.length_append, List.length_cons, List.length_nil,
             Nat.zero_add, pow_succ]; ring
 
-run_cmd recordBoundary "ORDERED_LEIBNIZ_GROWTH"
 
 private theorem compact_word_bound {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {U K : Set E4} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U) (k : ℕ) :
@@ -274,7 +260,6 @@ private theorem complex_eval_norm (n : ℕ)
   change ‖T p‖ ≤ _
   exact T.le_opNorm p
 
-run_cmd recordBoundary "FIXED_COMPACT_WORD_BOUNDS_AND_NATIVE_PAIR"
 
 set_option linter.unusedTactic false in
 theorem original_chiral_chart_operator_and_spatial_bounds_pass_to_the_same_projected_eigenfields :
@@ -383,7 +368,6 @@ let Pair := WithLp 2 (C × C);
       Dp (e j) x = G x (D (fun y => H y (e j y)) x) := rfl
       _ = G x ((ev j : ℂ) • vpair j x) := congrArg (G x) (hD j x hx)
       _ = (ev j : ℂ) • e j x := (G x).map_smul (ev j : ℂ) (vpair j x)
-  run_tac do liftM (recordBoundary "SAME_NATIVE_PROJECTOR_AND_FIRST_DIRAC")
   have hProjectionsSecond (j : I) (s : Bool) :
       EqOn (fun y => projection s (H y (Dp (e j) y)))
         (fun y => (ev j : ℂ) • v j s y) U := by
@@ -415,7 +399,6 @@ let Pair := WithLp 2 (C × C);
       _ = G x ((ev j : ℂ) • ((ev j : ℂ) • vpair j x)) := congrArg (G x) (hDSecond j x hx)
       _ = (ev j : ℂ) • ((ev j : ℂ) • e j x) := by simp only [map_smul]; rfl
       _ = _ := by simp only [smul_smul, pow_two, Complex.ofReal_mul]
-  run_tac do liftM (recordBoundary "SAME_NATIVE_ORDERED_SQUARE")
   refine ⟨hE, (fun j _ hx => hProject j (hVU hx)),
     (fun j x hx => ⟨hFirst j (hVU hx), hSquare j x (hVU hx)⟩), ?_⟩
   intro k
@@ -447,7 +430,5 @@ let Pair := WithLp 2 (C × C);
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hPow hP) (by positivity)
     _ = _ := by ring
 
-run_cmd recordBoundary "SAME_PROJECTED_ALL_ORDER_BOUNDS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateProjectedSpectralChartTransport

@@ -15,23 +15,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open MeasureTheory Set
 open scoped BigOperators ContDiff InnerProductSpace MeasureTheory
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B313:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d31f1f29b9af_B313_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B313" then
-    IO.FS.withFile "B313_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def directional (f : E4 → ℝ) (i : Fin 4) (x : E4) : ℝ :=
   fderiv ℝ f x (basis i)
@@ -90,7 +73,6 @@ private theorem first_directional_green (g φ : E4 → ℝ)
   rw [integral_add hLeft hRight] at hZero
   linarith
 
-run_cmd recordBoundary "ACTUAL_B215_FIRST_DIRECTIONAL_GREEN_END"
 
 private theorem directional_second_symmetric (f : E4 → ℝ) (hf : ContDiff ℝ ∞ f)
     (i j : Fin 4) (x : E4) :
@@ -128,7 +110,6 @@ private theorem cross_integrals (v : Fin 4 → E4 → ℝ)
         (directional_smooth (hv j) j) (hv i) (hc i) i).symm
     _ = _ := by simp only [mul_comm]
 
-run_cmd recordBoundary "MIXED_SECOND_DERIVATIVE_AND_CROSS_INTEGRALS_END"
 
 private theorem square_integrable {f : E4 → ℝ} (hf : Continuous f) (hc : HasCompactSupport f) :
     Integrable (fun x => f x ^ 2) volume := by
@@ -177,7 +158,6 @@ private theorem finite_curl_square_identity (A : Fin 4 → Fin 4 → ℝ) :
   rw [hExpand, hSwap]
   ring
 
-run_cmd recordBoundary "FINITE_ENERGY_ALGEBRA_END"
 
 theorem original_compact_vector_div_curl_energy :
     ∀ v : Fin 4 → E4 → ℝ,
@@ -230,6 +210,5 @@ theorem original_compact_vector_div_curl_energy :
     _ = _ := by
       rw [integral_add hX (hK.const_mul _), integral_const_mul, hXH]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactDivCurlEnergy

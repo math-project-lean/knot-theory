@@ -13,12 +13,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.CommonThreeDimensionalInverseSheetsGiveSignedIntegral
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B807:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "EXACT_HAAR_AND_JACOBIAN_IMPORTS"
 
 
 
@@ -69,7 +63,6 @@ let μ := (volume : Measure X);
       have hε : ε i = -1 := ite_eq_right hc.not_gt
       change J x = (ε i : ℝ) * |J x|
       simp [hε, abs_of_neg hx']
-  run_tac do liftM (recordBoundary "ORIGINAL_JACOBIAN_SIGN_ON_EACH_SOURCE")
   refine ⟨hSign,?_⟩
   intro a ha
   have hSheet (i : Fin n) :
@@ -107,13 +100,11 @@ let μ := (volume : Measure X);
         setIntegral_congr_fun hMeas hEq
       _ = (ε i : ℝ) * (∫ x in (e i).source, weighted x ∂μ) := integral_const_mul _ _
       _ = (ε i : ℝ) * (∫ y in W, a y ∂μ) := congrArg ((ε i : ℝ) * ·) hIntegral
-  run_tac do liftM (recordBoundary "ACTUAL_INTEGRABILITY_AND_HAAR_CHANGE_OF_VARIABLES")
   refine ⟨fun i => (hSheet i).1,?_⟩
   calc
     _ = ∑ i : Fin n, (ε i : ℝ) * (∫ y in W, a y ∂μ) :=
       Finset.sum_congr rfl fun i _ => (hSheet i).2
     _ = _ := by rw [← Finset.sum_mul, Int.cast_sum]
 
-run_cmd recordBoundary "SIGNED_INTEGER_SUM_SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.CommonThreeDimensionalInverseSheetsGiveSignedIntegral

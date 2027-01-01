@@ -119,7 +119,7 @@ def ExpectedActualIntegerDeckConnectionHasItsCommonEnergyCoulombGauge : Prop :=
                       actualAd (U x) (F i j x)))
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 

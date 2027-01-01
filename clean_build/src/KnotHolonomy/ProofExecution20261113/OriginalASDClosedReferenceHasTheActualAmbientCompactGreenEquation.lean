@@ -1,10 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOneNativeReferenceOperatorHasTheActualGlobalParametrix
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedInverseHasTheReferenceWeakEquationWithItsExactConnectionForcing
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualOpenEndsSupplyTheSameGlobalTimeAndProductCylinder
-import KnotHolonomy.ProofExecution20261113.OriginalASDSameMovingFullAxisCutoffSuppliesEveryActualGreenTest
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceScalarWeightHasItsActualReciprocalGreenAdjoint
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarHigherJetRestrictsToTheSameLowerPhysicalDomain
 
 noncomputable section
@@ -27,13 +22,6 @@ universe u
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenExtendsAcrossItsActualAxisAndTimeCutoff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"AGY55:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -336,7 +324,6 @@ theorem the_same_closed_native_reference_satisfies_green_for_every_ambient_compa
     rw [hReciprocal]
     exact hScaleCo _ (hDeltaMem a)
   refine ⟨hξMem, hAdjMem, ?_⟩
-  run_tac liftM (recordBoundary "TEST_AND_ADJOINT_GLOBAL_L2")
   let H := OriginalASDLinearizationToNativeFredholm.actualCompletedHeight disk
   have hH : Continuous H :=
     OriginalASDLinearizationToNativeFredholm.actualCompletedHeight_continuous disk
@@ -436,7 +423,6 @@ theorem the_same_closed_native_reference_satisfies_green_for_every_ambient_compa
     intro p hp
     have hz : χ p = 0 := image_eq_zero_of_notMem_tsupport (f := χA) hp
     rw [hz, zero_smul]
-  run_tac liftM (recordBoundary "AMBIENT_COMPACT_CUTOFF_AND_ORBIFOLD_CORE")
   let Core1 := ASDDomains.OrbifoldCore S.bundle S.adjoint S.atlas g μ Aref Dref 0 1
   let lower (b : Core2) : Core1 :=
     ⟨⟨b.val.val, b.val.property.1,
@@ -595,7 +581,6 @@ theorem the_same_closed_native_reference_satisfies_green_for_every_ambient_compa
         apply integral_congr_ae
         filter_upwards [hNormCore b] with p hp
         exact (congrArg (fun z : Z => inner ℝ z (co ξ p)) hp).symm
-  run_tac liftM (recordBoundary "GREEN_ON_ACTUAL_SMOOTH_CORE")
   have hcX : Continuous zeroX :=
     (PiLp.continuous_apply 2 _ (0 : Fin 3)).comp (continuous_subtype_val.comp encX.continuous)
   have hcY : Continuous zeroY :=
@@ -617,6 +602,5 @@ theorem the_same_closed_native_reference_satisfies_green_for_every_ambient_compa
     rw [integral_inner_toLp _ hAdjMem, integral_inner_toLp _ hξMem]
     exact hCoreGreen b
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDClosedReferenceHasTheActualAmbientCompactGreenEquation

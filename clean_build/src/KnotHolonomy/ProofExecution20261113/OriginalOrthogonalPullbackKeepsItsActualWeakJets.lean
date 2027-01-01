@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCompactGaugeLimitKeepsItsActualDeckAction
 import KnotHolonomy.ProofExecution20261113.OriginalFirstWeakGraphHasItsActualMixedGaugeMultiplications
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallWeakJetsKeepTheirActualLinearReads
 
 noncomputable section
 open Set Filter MeasureTheory
@@ -57,7 +56,7 @@ open Function
 open private test_derivative_smooth l3_integrable from
   KnotHolonomy.ProofExecution20261113.OriginalUnitBallSecondWeakJetsHaveTheirActualSymmetry
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 private abbrev Orthogonal := E4 ≃ₗᵢ[ℝ] E4

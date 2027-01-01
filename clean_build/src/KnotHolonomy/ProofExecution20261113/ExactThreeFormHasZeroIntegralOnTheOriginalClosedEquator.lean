@@ -12,18 +12,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.ExactThreeFormHasZeroIntegralOnTheOriginalClosedEquator
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B794:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6866b8cb4183_B794_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev Equator := Metric.sphere (0 : E) 1
@@ -129,7 +117,6 @@ private theorem extend_from_equator {O : Set E} {T : Coefficients}
       change cutoff δ x • T i j x = T i j x
       rw [hx, one_smul]
 
-run_cmd recordBoundary "ACTUAL_EQUATOR_GERM_EXTENSION_CHECKED"
 private def directional (i : Fin 4) (f : E → ℂ) (x : E) : ℂ :=
   fderiv ℝ f x (b i)
 
@@ -202,7 +189,6 @@ private theorem signed_trace_zero {T : Coefficients}
     mixed_directional_commute (hT 0 2) 1 3 x, mixed_directional_commute (hT 0 1) 2 3 x]
   ring
 
-run_cmd recordBoundary "EXACT_SECOND_DERIVATIVES_CANCEL"
 
 private def fluxVector (L : ℂ →L[ℝ] ℝ) (T : Coefficients) (x : E) : E :=
   WithLp.toLp 2 (fun i => L (signedComponents T x i))
@@ -290,7 +276,6 @@ private theorem flux_integral_zero {T : Coefficients}
   · simpa using hRead Complex.reCLM
   · simpa using hRead Complex.imCLM
 
-run_cmd recordBoundary "ACTUAL_B788_POSITIVE_FLUX_APPLICATION_CHECKED"
 
 private theorem flux_original_formula (T : Coefficients) (u : S) :
     fluxRead T u =
@@ -308,7 +293,6 @@ private theorem exterior_germ_agreement {W T : Coefficients}
     (hGerm i j u).fderiv_eq]
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -329,7 +313,6 @@ let b := S4StereographicMetric.basis;
       ((u : E4) 2 : ℂ) * dT 0 1 3 u - ((u : E4) 3 : ℂ) * dT 0 1 2 u;
   Integrable flux σ ∧ (∫ u : S, flux u ∂σ) = 0
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro E4 eq S area basis O T hO hEq hT dc dT flux
   obtain ⟨W, hW, hGerm⟩ := extend_from_equator hO hEq hT
   have hRead : fluxRead W = flux := by
@@ -342,7 +325,5 @@ let b := S4StereographicMetric.basis;
   exact ⟨flux_integrable hW, flux_integral_zero hW⟩
 
 
-run_cmd recordBoundary "ORIGINAL_EXACT_FORM_ZERO_FLUX_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.ExactThreeFormHasZeroIntegralOnTheOriginalClosedEquator

@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter Matrix
 open scoped _root_.Topology ContDiff BigOperators Matrix Matrix.Norms.L2Operator
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 950000
 

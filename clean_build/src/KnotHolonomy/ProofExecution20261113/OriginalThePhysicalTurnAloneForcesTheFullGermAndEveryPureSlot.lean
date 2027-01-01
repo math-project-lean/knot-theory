@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheVerySameTurnReadsTheFourPhysicalPairsAndTheWholeEquivariantGerm
-import KnotHolonomy.ProofExecution20261113.OriginalTheActualAdjointQuarterTurnFixesPreciselyTheHalfTurnKernel
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

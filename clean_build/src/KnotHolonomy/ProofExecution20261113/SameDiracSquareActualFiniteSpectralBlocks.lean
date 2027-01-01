@@ -24,20 +24,6 @@ open scoped InnerProductSpace
 open scoped NNReal
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B534:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2f0ab4b70302_B534_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B534" then
-    IO.FS.withFile "B534_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem original_same_square_spectral_blocks_are_exactly_finite_basis_bands :
   ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -92,8 +78,6 @@ theorem original_same_square_spectral_blocks_are_exactly_finite_basis_bands :
         rw [b.repr_self i, lp.single_apply]
         simp [hk]
       rw [hZero, mul_zero, mul_zero]
-  run_tac do
-    liftM (recordBoundary "EXACT_BASIS_AND_OFF_BAND_COORDINATES")
   have hSpan : W = Submodule.span ℂ (b '' J) := by
     apply le_antisymm
     · intro x hx
@@ -123,6 +107,5 @@ theorem original_same_square_spectral_blocks_are_exactly_finite_basis_bands :
     exact FiniteDimensional.span_of_finite ℂ (hJ.image b)
   · rw [hSpan, ← hRange, finrank_span_eq_card hIndependent, Set.fintypeCard_eq_ncard]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameDiracSquareActualFiniteSpectralBlocks

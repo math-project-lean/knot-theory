@@ -22,24 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameNormalPotentialInItsActualMo
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B754:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_52da6281f10b_B754_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B754" then
-    IO.FS.withFile "B754_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem columns_span
     {ι V : Type*} [Fintype ι] [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -115,7 +97,6 @@ private theorem read_conjugated_potential {ι Y : Type*}
     (EuclideanSpace.basisFun ι ℂ).toBasis (Matrix.toEuclideanLin V) = V
   rw [Matrix.toEuclideanLin_eq_toLin_orthonormal, LinearMap.toMatrix_toLin]
 
-run_cmd recordBoundary "FINITE_UNITARY_BLOCK_AND_MATRIX_READBACK_ALGEBRA"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -250,7 +231,6 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
       rT (TensorProduct.map (Matrix.toEuclideanLin S) (Matrix.toEuclideanLin M) v) =
         Matrix.toEuclideanLin (Matrix.kronecker S M) (rT v) :=
     hKroneckerRaw S M v
-  run_tac do liftM (recordBoundary "SAME_CHIRAL_COLUMN_RECOVERY_AND_AMBIENT_TENSOR_MAP")
 
   let Q (i k j l : Fin 4) : W := Matrix.kronecker (Cmat i * Cmat j) (F k l)
   let weight (i k j l : Fin 4) : ℝ := gi i k w₀ * gi j l w₀
@@ -286,7 +266,6 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
       Matrix.toEuclideanLin (Q i k j l) (rT (eM x (unM x w)))
     rw [hReadM, hMinus]
     exact hKronecker (Cmat i * Cmat j) (F k l) (eM x (unM x w))
-  run_tac do liftM (recordBoundary "SAME_TWO_CLIFFORD_AND_GAUGE_MATRIX_ACTIONS")
 
   have hPotPair (z w : C) :
       J (Vpot (Xi (WithLp.toLp 2 (z,w)))) =
@@ -301,9 +280,7 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
     obtain ⟨u, rfl⟩ := Xi.surjective v
     exact hPotPair (WithLp.ofLp u).1 (WithLp.ofLp u).2
   have hRead : readM J Vpot = potMatrix := read_conjugated_potential J Vpot potMatrix hPot
-  run_tac do liftM (recordBoundary "SAME_NORMAL_SLICE_ACTION_AND_MATRIX")
   exact ⟨hPot, hRead⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNormalPotentialInItsActualMovingMatrixFrame

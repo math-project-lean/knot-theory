@@ -21,23 +21,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B408:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3f4d3063d9b3_B408_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B408" then
-    IO.FS.withFile "B408_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev μ₀ : Measure E4 := volume
@@ -137,7 +120,6 @@ private theorem compact_memLp_of_le {K : Set E4} (hK : IsCompact K) {f : E4 → 
     _ = eLpNorm f p (μ₀.restrict K) := eLpNorm_indicator_eq_eLpNorm_restrict hKmeas
     _ < ⊤ := hKp.eLpNorm_lt_top
 
-run_cmd recordBoundary "ACTUAL_COMPACT_SOURCE_TRANSFER_AND_AE_PRODUCTS_END"
 
 private abbrev Graph (p p' r r' : ENNReal)
     [Fact (1 ≤ p)] [Fact (1 ≤ p')] [Fact (1 ≤ r)] [Fact (1 ≤ r')]
@@ -192,7 +174,6 @@ private theorem original_graph_coulomb_injective (p p' r r' : ENNReal)
     (FourCoordinateWeakSobolevCoulombInjectivity.original_weak_sobolev_coulomb_green_and_injective
       p p' s r' hs).2 u v h
 
-run_cmd recordBoundary "ACTUAL_THREE_SIX_GRADIENT_SOLVERS_AND_INJECTIVITY_END"
 
 private theorem graph_norm_from_perturbation {U V : Type}
     [NormedAddCommGroup U] [NormedAddCommGroup V] [NormedSpace ℝ U] [NormedSpace ℝ V]
@@ -289,7 +270,6 @@ private theorem compact_gradient_fixed_point_bound {m : ℕ}
     graph_norm_from_perturbation G₆ P₆ C cap hG₆Norm hC hP₆Norm hHalf f₆ w₆ hFixSix.symm
   exact ⟨w₆, hSame ▸ hAgree₃₆, hBound⟩
 
-run_cmd recordBoundary "SAME_COMPACT_GRADIENT_AND_HALF_BOUND_END"
 
 set_option linter.unusedVariables false in
 theorem original_weak_coulomb_same_p6_gradient_uniform_bound :
@@ -402,9 +382,7 @@ theorem original_weak_coulomb_same_p6_gradient_uniform_bound :
     C₆ cap hG₆Norm hC₆.le hP₆Norm hHalf hForcing hForcingSupp
     hP₆Supported hPAgree hGradientCommon w₃ hFixed₃
 
-run_cmd recordBoundary "EXACT_ORIGINAL_SAME_P6_GRADIENT_AND_BOUND_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakCoulombQuantitativeP6
 

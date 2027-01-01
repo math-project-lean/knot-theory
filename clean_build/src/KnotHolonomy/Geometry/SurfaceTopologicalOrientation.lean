@@ -14,9 +14,7 @@ import KnotHolonomy.Geometry.PuncturedTorusCharts
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.LinearAlgebra.Determinant
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalDerivativeComparison
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCompactHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalBallHomology
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Analysis.Normed.Module.FiniteDimension

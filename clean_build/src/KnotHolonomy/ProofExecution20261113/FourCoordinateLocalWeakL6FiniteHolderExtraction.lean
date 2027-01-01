@@ -13,23 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateLocalWeakL6FiniteHol
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter
 open scoped MeasureTheory Topology ContDiff ENNReal NNReal Pointwise BigOperators BoundedContinuousFunction InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B434:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cad5a0dc7281_B434_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B434" then
-    IO.FS.withFile "B434_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev holderControl {K : Set E4} (H : ℝ) (f : K →ᵇ ℝ) : Prop :=
   ∀ x y : K, ‖f x - f y‖ ≤ H * (dist x y) ^ (1 / 3 : ℝ)
@@ -96,7 +79,6 @@ private theorem finite_family_subsequence {K : Set E4} (hK : IsCompact K)
         · simpa only [s, l, Function.comp_apply, Fin.cons_zero] using hnHead
         · simpa only [l, Fin.cons_succ] using hnTail k
 
-run_cmd recordBoundary "ACTUAL_FINITE_COMMON_SUBSEQUENCE_AND_ALL_EVENTUAL_BOUNDS_READY"
 
 theorem original_local_w16_finite_collection_common_holder_subsequence :
 let μ : Measure E4 := volume;
@@ -162,6 +144,5 @@ let μ : Measure E4 := volume;
     finite_family_subsequence hK hCM hCM m v hvBound hvHolder
   exact ⟨v, s, l, hs, hAE, hvBound, hvHolder, hLimit, hlBound, hlHolder, hDiff⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateLocalWeakL6FiniteHolderExtraction

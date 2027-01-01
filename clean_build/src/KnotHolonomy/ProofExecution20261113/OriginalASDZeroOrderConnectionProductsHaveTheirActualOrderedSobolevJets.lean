@@ -1,8 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompactLocalWeakJetsHaveOneSmoothPhysicalCore
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientLocalH1L4
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientLocalSobolev
-import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredOrderedJetsMultiplyByTheActualSmoothScalar
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarLaplacianPerturbationInActualCFCJets
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -16,18 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDZeroOrderConnectionProd
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 
-private def phase (stage : String) : IO Unit := do
-  let msg := s!"B1429:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d179e9cbe62f_B1429_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd phase "ACTUAL_IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev Color (r : ℕ) := EuclideanSpace ℝ (Fin r)
@@ -164,7 +148,6 @@ private theorem jetLp_sub {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   exact h0.trans ((congrFun (wd_sub hf hg w) x).trans (h3.trans
     (congrArg₂ (· - ·) h1 h2)).symm)
 
-run_cmd phase "ORDERED_JET_READS_AND_SPLIT_MULTIPLICITIES"
 
 private inductive Slot where
   | l2
@@ -199,7 +182,6 @@ private theorem norm_operator_four {F : Type*} [NormedAddCommGroup F] [NormedSpa
     rw [norm_smul,mul_comm]
     exact mul_le_mul_of_nonneg_left (PiLp.norm_apply_le v i) (norm_nonneg _))
 
-run_cmd phase "LITERAL_COORDINATE_OPERATOR_NORM"
 
 set_option linter.unusedTactic false in
 set_option maxHeartbeats 900000 in
@@ -231,12 +213,10 @@ private theorem compact_l4_bound {F : Type*} [NormedAddCommGroup F] [NormedSpace
     norm_operator_four (fderiv ℝ f x)
   have hDeriv : eLpNorm (fderiv ℝ f) 2 ν ≤ ∑ i : Fin 4, eLpNorm (D i f) 2 ν :=
     (eLpNorm_mono_ae_real (p := 2) hmD (Eventually.of_forall hPt)).trans hSum
-  run_tac liftM (phase "COMPACT_H1_OPERATOR_L2_FROM_COORDINATES")
   have hRestr (i : Fin 4) : eLpNorm (D i f) 2 ν = eLpNorm (D i f) 2 μ := by
     have hSupp : Function.support (D i f) ⊆ B := fun x hx =>
       hB ((wd_support f [i]) (subset_closure hx))
     exact (eLpNorm_restrict_eq_of_support_subset (p := 2) (hPart i) hSupp).symm
-  run_tac liftM (phase "COMPACT_H1_EACH_COORDINATE_RESTRICTS_TO_ITS_SUPPORT")
   have hFirst : eLpNorm f 4 μ ≤ eLpNorm f 4 ν :=
     eLpNorm_mono_measure f Measure.restrict_le_self
   have hSecond : eLpNorm f 4 ν ≤ C * eLpNorm (fderiv ℝ f) 2 ν := hFour f hf hc
@@ -244,7 +224,6 @@ private theorem compact_l4_bound {F : Type*} [NormedAddCommGroup F] [NormedSpace
     hDeriv.trans_eq (Finset.sum_congr rfl fun i _ => hRestr i)
   have hNorm : eLpNorm f 4 μ ≤ C * ∑ i : Fin 4, eLpNorm (D i f) 2 μ :=
     hFirst.trans (hSecond.trans (mul_le_mul_of_nonneg_left hThird (zero_le : (0 : ℝ≥0∞) ≤ C)))
-  run_tac liftM (phase "COMPACT_H1_RESTRICTED_ENNREAL_INEQUALITY")
   have hPartFin (i : Fin 4) : eLpNorm (D i f) 2 μ ≠ ⊤ :=
     by
       have hSlot : MemLp (D i f) 2 μ :=
@@ -263,7 +242,6 @@ private theorem compact_l4_bound {F : Type*} [NormedAddCommGroup F] [NormedSpace
     _ ≤ (C * ∑ i : Fin 4, eLpNorm (D i f) 2 μ).toReal := ENNReal.toReal_mono hFin hNorm
     _ = _ := (ENNReal.toReal_mul).trans (congrArg (fun x => C.toReal * x) hSumReal)
 
-run_cmd phase "ACTUAL_COMPACT_H1_ESTIMATE"
 
 private abbrev ftcWord : Word := [3,2,1,0]
 
@@ -288,7 +266,6 @@ private theorem grid_eq {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   simp only [originalFixedDirectionalIterate,h0,h1,h2,h3]
   rfl
 
-run_cmd phase "LITERAL_FOUR_DIRECTION_WORD"
 
 set_option maxHeartbeats 900000 in
 private theorem compact_linf_bound {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -316,7 +293,6 @@ private theorem compact_linf_bound {F : Type*} [NormedAddCommGroup F] [NormedSpa
   rw [ENNReal.toReal_mul,mul_comm] at h
   simpa only [c,N,jetLp,smoothLp_norm] using h
 
-run_cmd phase "ACTUAL_COMPACT_FTC_ESTIMATE"
 
 set_option maxHeartbeats 900000 in
 private theorem smooth_slot_estimate {F : Type*}
@@ -368,7 +344,6 @@ private theorem smooth_slot_estimate {F : Type*}
     exact h₁.trans ((mul_le_mul_of_nonneg_left he ENNReal.toReal_nonneg).trans
       (mul_le_mul_of_nonneg_right hCinf hmass))
 
-run_cmd phase "ACTUAL_H1_L4_AND_FOUR_DIRECTION_POINT_BOUNDS"
 
 private theorem upgrade_slot {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] {B : Set E4} {n : ℕ}
@@ -456,7 +431,6 @@ private theorem wordMass_bound (n : ℕ) {f : Word → ℝ} (M : ℝ) (hM : 0 �
   rw [he] at hs
   exact hs.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) hM)
 
-run_cmd phase "STRONG_SAME_SLOT_LIMITS_AND_ACTUAL_L2_RESTRICTION"
 
 private inductive Allocation where
   | linftyL2
@@ -611,7 +585,6 @@ private theorem norm_sumList_bound {I F : Type*} [SeminormedAddCommGroup F]
     have h₂ := ih fun p hp => h p (List.mem_cons_of_mem _ hp)
     exact (norm_add_le _ _).trans (by linarith)
 
-run_cmd phase "EXACT_BILINEAR_LEIBNIZ_AND_TWO_SLOT_ALLOCATIONS"
 
 private abbrev SlotLimits {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (μ ν : Measure E4) (N : ℕ) (v : ℕ → E4 → F) (a : Word → E4 → F) (M : ℝ) :=
@@ -626,7 +599,6 @@ private theorem supported_pair_integrable {F : Type*} [NormedAddCommGroup F]
   (hf.norm.integrable_mul hv.norm).mono' (hf.aestronglyMeasurable.inner hv.aestronglyMeasurable)
     (Eventually.of_forall fun x => norm_inner_le_norm (f x) (v x))
 
-run_cmd phase "PAIRING_INTEGRABILITY_FOR_SMOOTH_COMPACT_FIELDS"
 
 set_option maxHeartbeats 750000 in
 private theorem supported_IBP {F : Type*} [NormedAddCommGroup F]
@@ -663,7 +635,6 @@ private theorem supported_IBP {F : Type*} [NormedAddCommGroup F]
   change (∫ x, inner ℝ (f x) (D i v x)) = -(∫ x, inner ℝ (D i f x) (v x)) at h
   simpa only [neg_neg] using (congrArg Neg.neg h).symm
 
-run_cmd phase "ACTUAL_COMPACT_SMOOTH_GREEN_IDENTITY"
 
 set_option maxHeartbeats 750000 in
 private theorem pair_limit {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -679,7 +650,6 @@ private theorem pair_limit {F : Type*} [NormedAddCommGroup F] [InnerProductSpace
   change Tendsto ((fun b : Lp F 2 ν => ∫ x, inner ℝ (b x) (v x) ∂ν) ∘ seq) atTop _
   simpa only [key] using (hPairCont.tendsto a).comp h
 
-run_cmd phase "LP_PAIRING_LIMIT_CONTINUITY"
 
 section Assemble
 
@@ -725,7 +695,6 @@ private theorem restricted_product_limit {μ ν : Measure E4} (hμ : ν ≤ μ)
     exact mul_le_mul (mul_le_mul_of_nonneg_left haBound (norm_nonneg T)) huBound
       (norm_nonneg u₀) (mul_nonneg (norm_nonneg T) hMa)
 
-run_cmd phase "LP_HOLDER_LIMITS_OF_THE_ACTUAL_RESTRICTED_FACTORS"
 
 set_option linter.unusedTactic false in
 set_option maxHeartbeats 1800000 in
@@ -780,7 +749,6 @@ private theorem construct_pair_tower
       exact T.norm_holder_apply_apply_le (r := 2) b c
     exact restricted_product_limit hμ kind.left.exponent kind.right.exponent T M hRead hNorm
       Res hRes hResNorm a₀ u₀ an un _ _ _ _ ha₀ hu₀ han hun hAt hUt Ma Mu hMa hAb hUb
-  run_tac liftM (phase "ONE_ALLOCATED_PRODUCT_LIMIT_AND_ITS_NORM")
   have hPiece (w : Word) (hw : w.length ≤ m) :
       ∃ value : Lp C 2 ν,
         ((fun x => value x) =ᵐ[ν] fun x =>
@@ -809,7 +777,6 @@ private theorem construct_pair_tower
       rw [split_count,Nat.cast_pow,Nat.cast_ofNat] at hs
       exact hs.trans (mul_le_mul_of_nonneg_right
         (pow_le_pow_right₀ (by norm_num) hw) (mul_nonneg (mul_nonneg (norm_nonneg T) hMa) hMu))
-  run_tac liftM (phase "LITERAL_FINITE_ORDERED_SUM_AND_ITS_NORM")
   choose val hVal hConv hNorm using hPiece
   let out (w : Word) : Lp C 2 ν := if h : w.length ≤ m then val w h else 0
   refine ⟨z,hz,hzc,fun _ _ => rfl,out,
@@ -852,7 +819,6 @@ private theorem weak_from_smooth
       hv.1 hv.2.1 hv.2.2 i
   exact tendsto_nhds_unique hL (hR.congr fun k => (hE k).symm)
 
-run_cmd phase "EXACT_SPLIT_SUMS_AND_STRONG_LIMIT_OF_THE_SAME_SMOOTH_TESTS"
 
 set_option maxHeartbeats 1700000 in
 private theorem make_slot_limits {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -891,7 +857,6 @@ private theorem make_slot_limits {F : Type*} [NormedAddCommGroup F] [NormedSpace
   have hSum := wordMass_bound n _ hM hBound
   exact hZb.trans ((mul_le_mul_of_nonneg_left hSum hC).trans_eq (by ring))
 
-run_cmd phase "THE_ACTUAL_COMPACT_CORE_APPROXIMANTS_CONTROL_ALL_ALLOCATED_SLOTS"
 
 private theorem wd_germ {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f g : E4 → F} {x : E4} (h : f =ᶠ[𝓝 x] g) (w : Word) :
@@ -989,7 +954,6 @@ private theorem evaluate_on_L2 {F : Type*} [NormedAddCommGroup F] [NormedSpace �
     rw [hSame]
     exact T.norm_holder_apply_apply_le (r := 2) c u
 
-run_cmd phase "SMOOTH_COMPACT_COEFFICIENTS_AND_THEIR_ACTUAL_MULTIPLIER"
 
 set_option maxHeartbeats 2000000 in
 private theorem multiply_approximants
@@ -1065,7 +1029,6 @@ private theorem multiply_approximants
     have hLeibniz : WD w (g n) x = _ := smooth_leibniz T hMs (hz n) w x
     exact h1.trans (hLeibniz.symm.trans h2.symm)
 
-run_cmd phase "EXACT_WEIGHTED_SMOOTH_JETS_AND_THEIR_STRONG_L2_LIMITS"
 
 private theorem make_weighted_slots {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] {B : Set E4} {ν : Measure E4} (hν : ν ≤ volume.restrict B)
@@ -1089,7 +1052,6 @@ private theorem make_weighted_slots {F : Type*} [NormedAddCommGroup F] [NormedSp
     fun n => smoothLp_read _ _ _ _ _, hValLim,
     hValBound.trans ((mul_le_mul_of_nonneg_left (wordMass_bound m _ hL hBase) hC).trans_eq (by ring))⟩
 
-run_cmd phase "INPUT_MULTIPLICATION_PRESERVES_THE_SAME_COMPACT_APPROXIMANTS"
 set_option linter.unusedTactic false in
 theorem the_same_smoothly_weighted_zero_order_bilinear_products_have_all_their_ordered_weak_jets :
 ∀ (rA rB rC : ℕ),
@@ -1195,7 +1157,6 @@ theorem the_same_smoothly_weighted_zero_order_bilinear_products_have_all_their_o
       (add_pos_of_pos_of_nonneg zero_lt_one (wordMass_nonneg _ fun _ => zero_le_one))) (mul_pos hKI hCU)
   let Cbound := KO * (2 : ℝ)^m * SA * SU
   refine ⟨Cbound,by dsimp [Cbound]; positivity,?_⟩
-  run_tac liftM (phase "SAME_CUTOFF_FOOTPRINT_AND_POSITIVE_CONSTANT_BEFORE_INPUTS")
   intro T a u ha hu uIn prod val
   obtain ⟨localA,vA,appA,hvA,hReadA,hBoundA⟩ := hAppA a ha
   obtain ⟨localU,vU,appU,hvU,hReadU,hBoundU⟩ := hAppU u hu
@@ -1253,7 +1214,6 @@ theorem the_same_smoothly_weighted_zero_order_bilinear_products_have_all_their_o
       dsimp only [MU,SU,LU]
       ring
     rwa [hSame] at hSlots
-  run_tac liftM (phase "EXACT_INPUT_WEIGHTED_JETS_AND_SOBLEV_LIMITS")
   obtain ⟨z,hzs,hzc,hz,product,hProductRead,hProductBound,hProductLim⟩ :=
     construct_pair_tower (U := innerBall) hμsmall s m m T
       vA vWeighted (fun n => (hvA n).1) hWeightedS (fun n => (hvA n).2.1) _ _
@@ -1281,7 +1241,6 @@ theorem the_same_smoothly_weighted_zero_order_bilinear_products_have_all_their_o
     dsimp only [LP,Cbound,MA,MU]
     ring
 
-run_cmd phase "SOURCE_EOF"
 #print axioms the_same_smoothly_weighted_zero_order_bilinear_products_have_all_their_ordered_weak_jets
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDZeroOrderConnectionProductsHaveTheirActualOrderedSobolevJets

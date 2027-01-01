@@ -159,7 +159,7 @@ def ExpectedActualAmbientDeckIntertwinesTheSameAffineTransitions : Prop :=
     (∀ i j h (S : Set E4), T i j '' (D i h '' S) = D j h '' (T i j '' S))
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 600000
 

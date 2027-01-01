@@ -11,18 +11,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4OriginalFixedAxisAreaInItsTwoOrientedDisks
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B777:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f52cda30bf73_B777_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
 private abbrev Space := S4StereographicMetric.E4
@@ -150,7 +138,6 @@ private theorem transition_is_actual (u : Plane) (hu : u ≠ 0) :
       2 * (0 : ℝ) / (1 + ‖planeEmbed u‖ ^ 2)
     simp
 
-run_cmd recordBoundary "ORIGINAL_REFLECTED_COORDINATE_TRANSITION_CHECKED"
 
 private def transitionDerivative (u : Plane) : Plane →L[ℝ] Plane :=
   (‖u‖ ^ 2)⁻¹ • reflectCLM +
@@ -203,7 +190,6 @@ private theorem transition_det (u : Plane) (hu : u ≠ 0) :
   rw [show ‖u‖ ^ 4 = (‖u‖ ^ 2)^2 by ring, hsum]
   field_simp; ring
 
-run_cmd recordBoundary "REFLECTED_INVERSION_JACOBIAN_CHECKED"
 
 private def outer : Set Plane := {u | 1 < ‖u‖}
 private def innerDisk : Set Plane := {u | ‖u‖ < 1 ∧ u ≠ 0}
@@ -330,9 +316,7 @@ private theorem inner_and_closed_restrict :
   rw [Metric.mem_closedBall, dist_zero_right]
   exact ⟨fun h => h.1.le, fun h => ⟨lt_of_le_of_ne h hs, hne⟩⟩
 
-run_cmd recordBoundary "ACTUAL_WEIGHTED_OUTSIDE_TRANSPORT_CHECKED"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -363,7 +347,6 @@ let diskMeasure := ((volume : Measure E2).restrict disk).withDensity density;
     area {x : Axis | ((x : S4) : E5) 0 = 0} = 0 ∧
     area = Measure.map axChart diskMeasure + Measure.map axInfinity diskMeasure
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro E2 E4 E5 S4 Axis
   letI : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace
   letI : BorelSpace S4 := S4RoundVolume.borelSpace
@@ -394,7 +377,6 @@ let diskMeasure := ((volume : Measure E2).restrict disk).withDensity density;
     change S4StereographicMetric.sphereMap true (planeEmbed (transition u)) = (axChart u : S4)
     rw [hChart]
     exact transition_is_actual u hne
-  run_tac do liftM (recordBoundary "ORIGINAL_ORIENTED_CHARTS_AND_EQUATOR_LINKED")
   let equator : Set Axis := {p | ((p : S4) : E5) 0 = 0}
   have hCoord : Continuous (fun p : Axis => ((p : S4) : E5) 0) :=
     (PiLp.proj 2 (fun _ : Fin 5 => ℝ) 0 : Ambient →L[ℝ] ℝ).continuous.comp
@@ -438,7 +420,5 @@ let diskMeasure := ((volume : Measure E2).restrict disk).withDensity density;
   rw [hSplit, chart_outer_transport axChart axInfinity hMeas hInfinity hCoordEq,
     inner_and_closed_restrict, hDiskMeasure]
 
-run_cmd recordBoundary "ACTUAL_TWO_DISK_AREA_THEOREM_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalFixedAxisAreaInItsTwoOrientedDisks

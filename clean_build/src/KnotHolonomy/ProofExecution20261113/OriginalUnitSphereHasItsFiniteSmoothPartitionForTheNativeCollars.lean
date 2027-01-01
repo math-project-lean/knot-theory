@@ -12,7 +12,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitSphereHasItsFiniteSmoothPartitionForTheNativeCollars
 
-#eval IO.eprintln "B1052:BEGIN:NOT_PASS"
 
 
 open Metric
@@ -131,7 +130,6 @@ private theorem weight_sum (x : X) (hx : x ∈ S) : ∑ j : I, weight j x = 1 :=
   rw [← Finset.sum_div, show (∑ j : I, bump j x) = total x from rfl, hD]
   exact div_self (zero_lt_one.trans_le hT).ne'
 
-#eval IO.eprintln "B1052:SIGNED_POLES_AND_LITERAL_PARTITION:NOT_PASS"
 
 private def signedRotation (j : I) : OMap :=
   let shift := B4.equiv B4 (Equiv.swap n j.2)
@@ -191,7 +189,6 @@ private theorem same_chart_smooth (inc : Y →ₗᵢ[ℝ] X)
   have hComp := O.toContinuousLinearEquiv.contDiff.comp_contDiffOn hArg
   exact hComp.congr fun y _ => same_chart_formula inc hInc O y
 
-#eval IO.eprintln "B1052:SAME_ORTHOGONAL_CHARTS:NOT_PASS"
 
 
 
@@ -262,7 +259,6 @@ private theorem chartCutoff_support (inc : Y →ₗᵢ[ℝ] X)
   intro y hy
   by_contra h; exact hy (chartCutoff_zero inc hInc j y h)
 
-#eval IO.eprintln "B1052:SAME_COMPACT_EUCLIDEAN_CHART_CUTOFFS:NOT_PASS"
 
 
 
@@ -325,6 +321,5 @@ let E4 := S4StereographicMetric.E4;
       exact ⟨le_rfl,zero_le_one⟩
 
 
-#eval IO.eprintln "B1052:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitSphereHasItsFiniteSmoothPartitionForTheNativeCollars

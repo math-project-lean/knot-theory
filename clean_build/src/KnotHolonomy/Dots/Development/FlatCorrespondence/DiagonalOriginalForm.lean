@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.DiagonalPeriodRealization
-import KnotHolonomy.Dots.Development.GaugeGeometry.GlobalCurvatureLinearization
 
 /-! Actual flatness of a native closed diagonal one-form, using the already
 existing canonical matrix inclusion and exact global curvature expansion. -/

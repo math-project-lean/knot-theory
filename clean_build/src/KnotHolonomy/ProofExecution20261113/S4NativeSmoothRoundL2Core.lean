@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
 import KnotHolonomy.ProofExecution20261113.S4SmoothCoordinateL2Density
-import KnotHolonomy.ProofExecution20261113.S4RoundL2Projection
-import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
 
 noncomputable section
 
@@ -35,23 +33,6 @@ private abbrev Coordinates (n : ℕ) := EuclideanSpace ℂ (Fin n)
 private abbrev roundMeasure := S4RoundVolume.roundVolume
 private abbrev AmbientL2 (n : ℕ) := Lp (Coordinates n) 2 roundMeasure
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B236:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ac148c132c9a_B236_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B236" then
-    IO.FS.withFile "B236_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem dense_smooth_raw_image
     {V : S4 → Type u}
@@ -134,7 +115,6 @@ private theorem dense_smooth_raw_image
     _ = P p (T f p) := congrArg (P p) ht.symm
     _ = Q (T f) p := hq.symm
 
-run_cmd recordBoundary "SMOOTH_RAW_RECONSTRUCTION_AND_PROJECTED_DENSITY_END"
 
 theorem exists_native_smooth_roundL2_core :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -232,7 +212,5 @@ theorem exists_native_smooth_roundL2_core :
     eplus, eminus, hCp, hLeftPlus, hValuePlus, hIplus, hJplus, hFp, hIp, hInnp, hNp,
     hCm, hLeftMinus, hValueMinus, hIminus, hJminus, hFm, hIm, hInnm, hNm, hPlus, hMinus⟩
 
-run_cmd recordBoundary "NATIVE_CHIRAL_CORES_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSmoothRoundL2Core

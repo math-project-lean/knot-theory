@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
 import Mathlib.MeasureTheory.Function.L2Space
@@ -37,20 +36,6 @@ set_option linter.unusedTactic false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 8192
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B519:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c0aca8274b7c_B519_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B519" then
-    IO.FS.withFile "B519_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem original_same_chosen_native_hilbert_encoding_has_exact_raw_arithmetic :
   ∀ (V : S4 → Type u) [∀ p, NormedAddCommGroup (V p)] [∀ p, InnerProductSpace ℂ (V p)]
@@ -94,8 +79,6 @@ theorem original_same_chosen_native_hilbert_encoding_has_exact_raw_arithmetic :
     filter_upwards [hEncoding s, hEncoding t] with p hp hq
     rw [hp, hq]
     exact (I p).inner_map_map _ _
-  run_tac do
-    liftM (recordBoundary "SAME_CHOSEN_ENCODING_PRESERVES_INNER")
   have hAdd (x y : Q) : enc (x + y) = enc x + enc y := by
     apply sub_eq_zero.mp
     apply (inner_self_eq_zero (𝕜 := ℂ)).mp
@@ -111,8 +94,6 @@ theorem original_same_chosen_native_hilbert_encoding_has_exact_raw_arithmetic :
       map_add' := hAdd
       map_smul' := hSmul }
   let L : Q →ₗᵢ[ℂ] H := T.isometryOfInner hInner
-  run_tac do
-    liftM (recordBoundary "ORIGINAL_COMPLEX_LINEAR_ISOMETRY")
   refine ⟨L, (fun _ => rfl), ?_, ?_, ?_⟩
   · obtain ⟨s, hs⟩ := hRep 0
     refine ⟨s, hs, ?_⟩
@@ -157,7 +138,5 @@ theorem original_same_chosen_native_hilbert_encoding_has_exact_raw_arithmetic :
       _ = a • I p (s.1 p) := congrArg (fun z : F => a • z) hs
       _ = I p (a • s.1 p) := ((I p).map_smul a _).symm
 
-run_cmd recordBoundary "EXACT_NATIVE_RAW_QUOTIENT_ARITHMETIC"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualChosenL2EncodingAndRawArithmetic

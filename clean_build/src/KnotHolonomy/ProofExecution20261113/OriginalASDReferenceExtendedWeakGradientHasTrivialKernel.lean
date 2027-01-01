@@ -1,9 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDClosedExtendedScalarLaplacianHasTrivialActualKernel
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeakParallelGraphHasItsActualLocalNormLimits
-import KnotHolonomy.ProofExecution20261113.OriginalCompactNativeBlowupIsConnectedOverItsActualPuncturedShell
-import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedComplementPreservesNativeCoreConnectedness
-import KnotHolonomy.ProofExecution20261113.OriginalFourBallL1GradientLimitIsTheActualConstantMean
-import KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarVanishesFromItsActualLocalConstantNorms
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanExtensionPreservesTheReferenceScalarIndex
 
 noncomputable section
@@ -24,18 +19,6 @@ set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 250000
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1373:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_61e181b968f2_B1373_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -154,7 +137,6 @@ private def literalOriginalJudgment : Prop :=
         Function.Injective dRefExt
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem actual_scalar_first_jet_coordinates
     {K : Representative} {disk : ImmersedDisk K} {G : Completion.Geometry disk}
@@ -338,7 +320,6 @@ private theorem chart_norm_limit {A F G : Type*} [MeasurableSpace A]
       simpa using tendsto_const_nhds.mul ((ha.add (b := b) tendsto_const_nhds).mul hc)
     exact squeeze_zero (fun n => integral_nonneg_of_ae ((hDer n).mono fun _ h => h.1)) hbnd ht
 
-run_cmd recordBoundary "LOCAL_HAAR_L2_TO_L1_ESTIMATES"
 
 open PhysicalTangentMetric PhysicalTangentMetric.PhysicalTangent
 
@@ -405,7 +386,6 @@ private theorem scalarCoordinate_chain :
 
 end FixedNativeChart
 
-run_cmd recordBoundary "ACTUAL_CHART_AND_ORTHONORMAL_COLUMN_ESTIMATES"
 
 /-- Transfer an almost-everywhere chart identity on the actual coordinate
 ball to its physical open inverse image, with the original metric volume. -/
@@ -661,7 +641,6 @@ theorem the_same_original_reference_extended_covariant_gradient_is_injective : l
       let args := fun j : Fin 0 => chartFrame p z (idx j)
       let e := (trivializationAt Adj AdjV p).continuousLinearEquivAt ℝ q hz.2
       exact map_add e (coreT (tN n) q args) ((c • cR) q args)
-    run_tac liftM (recordBoundary "ACTUAL_CORE_APPROXIMATION_FIXED_CARTAN_CANCELLED")
 
     intro a e center
     let ρ := AdjointCoordinateDensity.density S.completion g a
@@ -750,7 +729,6 @@ theorem the_same_original_reference_extended_covariant_gradient_is_injective : l
       exact tendsto_of_tendsto_of_tendsto_of_le_of_le
         (tendsto_const_nhds (x := (0 : ℝ≥0∞))) hBnd (fun _ => bot_le)
         (fun n => (hRH GradF (hGradM n)).2)
-    run_tac liftM (recordBoundary "SAME_PHYSICAL_SCALAR_AND_GRADIENT_LOCAL_HAAR_L2")
 
     let sN := fun n (q : P) => (TN n) q 0
     let F := fun n (q : P) => ‖sN n q‖ ^ 2
@@ -871,7 +849,6 @@ theorem the_same_original_reference_extended_covariant_gradient_is_injective : l
     refine ⟨?_,hSmooth,?_,hLimit.2.2⟩
     · simpa only [f,Function.comp_apply,hZeroNorm,v] using hLimit.1
     · simpa only [f,fN,Function.comp_apply,hZeroNorm,v,vN] using hLimit.2.1
-  run_tac liftM (recordBoundary "SAME_REFERENCE_GRADIENT_ZERO_GIVES_ALL_LOCAL_NORM_LIMITS")
   have hBlowup : PreconnectedSpace (GlobalBlowup disk) :=
     (OriginalCompactNativeBlowupIsConnectedOverItsActualPuncturedShell.same_actual_global_blowup_is_connected_over_the_same_shell disk).2.2.2.2
   have hConn : PreconnectedSpace P :=
@@ -904,7 +881,6 @@ theorem the_same_original_reference_extended_covariant_gradient_is_injective : l
       obtain ⟨U,hU,ha,hq⟩ := pull_ball_ae_const_to_actual_volume S.completion g μ hGeom.volume f a radius
         (Real.sqrt avg) hr (Metric.ball_subset_closedBall.trans hC) hNorm
       exact ⟨U,Real.sqrt avg,hU,ha,hq⟩
-    run_tac liftM (recordBoundary "SAME_CHART_L1_MEAN_IN_ORIGINAL_PHYSICAL_MEASURE")
     have hZero :=
       OriginalASDExtendedScalarVanishesFromItsActualLocalConstantNorms.same_original_locally_constant_ae_fiber_norm_forces_both_coordinates_to_vanish
         S hConn hGeom hW region r hOpen hRegion hTime hTimeMeas hDisj 2
@@ -918,7 +894,6 @@ theorem the_same_original_reference_extended_covariant_gradient_is_injective : l
   apply hKernel
   rw [map_sub,hxy,sub_self]
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_reference_extended_covariant_gradient_is_injective
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceExtendedWeakGradientHasTrivialKernel

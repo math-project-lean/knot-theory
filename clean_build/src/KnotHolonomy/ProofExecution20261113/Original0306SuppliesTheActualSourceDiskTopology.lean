@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.Original0306Assumption
 import KnotHolonomy.ProofExecution20261113.SourceAnnulusBoundary
-import KnotHolonomy.Handoff20261011.IntegralHurewiczCircle
-import KnotHolonomy.Handoff20261011.IntegralHurewiczTorusCover
 
 noncomputable section
 

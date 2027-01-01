@@ -27,17 +27,6 @@ private abbrev physicalRead (z : Torus) : Physical :=
   WithLp.toLp 2 ((2 * Real.pi) •
     (UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 4 => -(1/2 : ℝ)) z).val)
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1173:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0ab91a4219df_B1173_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 -- These typed references reuse the exact frozen B1163 pointwise L² constructor and read.
 private def exactCutoffLemma (suffix : Lean.Name) : Lean.Elab.Tactic.TacticM Unit := do
@@ -92,7 +81,6 @@ private theorem bounded_physical_scalar_multiplier (r : ℕ) (a : Physical → �
     exact mul_le_mul_of_nonneg_right (hb x) (norm_nonneg _)
   exact bounded_physical_multiplier F hF K hK hBound
 
-run_cmd recordBoundary "ACTUAL_B1163_HAAR_MULTIPLIER_AND_SHARP_BOUND_CHECKED"
 
 private theorem diagonal_subtraction {A : Type*} [AddCommGroup A] [Module ℝ A]
     (g : Fin 4 → Fin 4 → ℝ) (v : Fin 4 → Fin 4 → A) :
@@ -107,7 +95,6 @@ private theorem diagonal_subtraction {A : Type*} [AddCommGroup A] [Module ℝ A]
   simp only [sub_smul,Finset.sum_sub_distrib,hId]
   abel
 
-run_cmd recordBoundary "ACTUAL_DIAGONAL_IDENTITY_SUBTRACTION_CHECKED"
 
 theorem actual_normalized_chart_supplies_the_same_periodic_primal_and_adjoint_multipliers :
 ∀ r : ℕ,
@@ -216,7 +203,5 @@ theorem actual_normalized_chart_supplies_the_same_periodic_primal_and_adjoint_mu
     exact ⟨Au,Bu,Bs,Cu,Cs,hAuBound,fun f i j => hAuRead i j f,
       fun f i => hBuRead i f,fun f i => hBsRead i f,hCuRead,hCsRead⟩
 
-run_cmd recordBoundary "ACTUAL_NORMALIZED_PERIODIC_PRIMAL_AND_ADJOINT_MAPS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedScalarChartSuppliesItsActualFivePeriodicMultipliers

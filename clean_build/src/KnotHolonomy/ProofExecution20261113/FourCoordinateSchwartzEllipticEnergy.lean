@@ -18,23 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSchwartzEllipticEner
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B287:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_be478d6b620f_B287_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B287" then
-    IO.FS.withFile "B287_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev fourierConstant : ℂ := 2 * (Real.pi : ℂ) * Complex.I
 
@@ -60,7 +43,6 @@ private theorem fourier_derivative_coordinate {H : Type u} [NormedAddCommGroup H
   rw [SchwartzMap.smulLeftCLM_apply_apply hTemperate, hCoord]
   exact smul_comm _ _ _
 
-run_cmd recordBoundary "TRUE_FOURIER_DERIVATIVE_AND_CONSTANT_COMPLEX_COEFFICIENT_END"
 
 private theorem norm_sq_real_smul {H : Type u} [NormedAddCommGroup H] [NormedSpace ℂ H]
     (a : ℝ) (z : H) : ‖a • z‖ ^ 2 = a ^ 2 * ‖z‖ ^ 2 := by
@@ -118,7 +100,6 @@ private theorem schwartz_symbol_estimate {H J : Type u}
   rw [hIntegralSum, SchwartzMap.integral_norm_sq_fourier P] at hBound
   simpa only [SchwartzMap.integral_norm_sq_fourier, hPhysical, d] using hBound
 
-run_cmd recordBoundary "PLANCHEREL_TRUE_LEBESGUE_INTEGRAL_AND_SYMBOL_ESTIMATE_END"
 
 theorem constant_symbol_integrated_elliptic_energy :
   ∀ (H J : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -136,7 +117,6 @@ theorem constant_symbol_integrated_elliptic_energy :
     SchwartzMap.lineDerivOp_apply_eq_fderiv (basis i) F x
   simpa only [hLine] using schwartz_symbol_estimate B ellipticity hSymbol F
 
-run_cmd recordBoundary "ACTUAL_COMPACT_SMOOTH_FRECHET_DERIVATIVE_ENERGY_END"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSchwartzEllipticEnergy
 

@@ -57,7 +57,7 @@ def ExpectedActualFiniteSmallCoreCoverDetectsTheSamePositivePlateau : Prop :=
       Tendsto (fun n => ∫ x in core c, eAxis (t n) x) atTop (𝓝 β)
 
 
-set_option Elab.async false
+set_option Elab.async true
 
 open OriginalPositivePlateauFitsTheActualInnerGoodBall
   (the_actual_affine_quartic_mass_uses_its_own_image)

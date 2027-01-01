@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.GaugeGeometry.NativeRegularity
 import KnotHolonomy.Dots.Development.SmoothTorusDescent.GaugedSmoothness
-import KnotHolonomy.Family.KnotComplement
 import KnotHolonomy.Dots.Development.ReferenceConnection.GlobalForm
 
 /-!

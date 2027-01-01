@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4RoundL2Projection
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
@@ -25,23 +23,6 @@ private abbrev Coordinates (n : ℕ) := EuclideanSpace ℂ (Fin n)
 private abbrev Blocks (n : ℕ) := PiLp 2 (fun _ : Fin 5 => Coordinates n)
 private abbrev RoundL2 (n : ℕ) := Lp (Coordinates n) 2 S4RoundVolume.roundVolume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B243:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e2291f934847_B243_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B243" then
-    IO.FS.withFile "B243_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def directionalProjection (n : ℕ) (e : Blocks n ≃ₗᵢ[ℂ] Coordinates (5 * n))
     (i : Fin 5) : Coordinates (5 * n) →L[ℂ] Coordinates n :=
@@ -59,7 +40,6 @@ private theorem directionalProjection_norm (n : ℕ)
     _ ≤ ‖e.symm y‖ := PiLp.norm_apply_le (e.symm y) i
     _ = ‖y‖ := e.symm.norm_map y
 
-run_cmd recordBoundary "DIRECTIONAL_LINEAR_PROJECTION_END"
 
 private theorem pairing_sum_of_coordinates (n : ℕ)
     (e : Blocks n ≃ₗᵢ[ℂ] Coordinates (5 * n))
@@ -91,7 +71,6 @@ private theorem pairing_sum_of_coordinates (n : ℕ)
       integral_finsetSum Finset.univ (fun i _ => L2.integrable_inner (𝕜 := ℂ) (a i) (b i))
     _ = _ := Finset.sum_congr rfl (fun i _ => (L2.inner_def (𝕜 := ℂ) (a i) (b i)).symm)
 
-run_cmd recordBoundary "MEASURED_PAIRING_SUM_END"
 
 
 theorem round_measured_jet_evaluations :
@@ -173,8 +152,6 @@ theorem round_measured_jet_evaluations :
     _ = _ := Finset.sum_congr rfl (fun i _ =>
       (norm_sq_eq_re_inner (𝕜 := ℂ) (eval i f).1).symm)
 
-run_cmd recordBoundary "ORIGINAL_MEASURED_EVALUATION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4RoundMeasuredJetEvaluation
 

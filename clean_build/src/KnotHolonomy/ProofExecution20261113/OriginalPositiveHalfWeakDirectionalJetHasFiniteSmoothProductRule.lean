@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalPositiveHalfWeakDirectiona
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B996:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_TWO_PUBLISHED_POSITIVE_HALF_PARENTS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -86,7 +80,6 @@ private theorem extend_smooth_coefficient {r R : ℝ} (hr : 0 < r) (hR : r < R)
     change η y * c y = c y
     rw [η.one_of_mem_closedBall (Metric.ball_subset_closedBall hy),one_mul]
 
-run_cmd recordBoundary "SAME_POSITIVE_HALF_AND_SMOOTH_CUTOFF"
 
 private theorem one_product {r R : ℝ} (hr : 0 < r) (hR : r < R)
     {c u v : X → ℝ} {i : Fin 4} (hc : ContDiffOn ℝ ∞ c (B R))
@@ -191,6 +184,5 @@ let E4 := S4StereographicMetric.E4;
   intro E4 b₀ normal₀ t₀ d₀ r R hr hR P₀ μ₀ WD₀ N M U V i hM hU
   exact finite_product hr hR N M U V i hM hU
 
-run_cmd recordBoundary "SAME_ALL_DIRECTION_FINITE_LEIBNIZ"
 
 end KnotHolonomy.ProofExecution20261113.OriginalPositiveHalfWeakDirectionalJetHasFiniteSmoothProductRule

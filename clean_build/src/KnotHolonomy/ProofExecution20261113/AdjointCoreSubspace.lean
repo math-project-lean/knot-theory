@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.AdjointHigherCovariantJets
-import KnotHolonomy.FullContracts20261013.ASDDomains
 import KnotHolonomy.FullContracts20261013.CovariantSobolevZero
 import Mathlib.Topology.Algebra.Module.Basic
 

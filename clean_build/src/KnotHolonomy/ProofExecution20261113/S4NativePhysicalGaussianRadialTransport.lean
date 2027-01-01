@@ -2,8 +2,6 @@ import KnotHolonomy.ProofExecution20261113.S4TwistedStereographicDiracOperator
 import KnotHolonomy.ProofExecution20261113.S4NativeCompactStereographicJetExtension
 import KnotHolonomy.ProofExecution20261113.S4NativeDiracRadialCliffordAnticommutator
 import KnotHolonomy.ProofExecution20261113.S4NativeHeatPhaseGradientAndDivergence
-import KnotHolonomy.ProofExecution20261113.S4NativeNormalToProjectedDiracPhase
-import KnotHolonomy.ProofExecution20261113.S4NativeStereographicVectorCoordinates
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
 
 noncomputable section
@@ -40,19 +38,6 @@ private abbrev basis₄ := S4StereographicMetric.basis
 private abbrev chartDirection (c : Bool) (i : Fin 4) (y : E4) :=
   nativeTangent c y (basis₄ i)
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B654:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_99965a3b4ab7_B654_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B654" then
-    IO.FS.withFile "B654_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem basis_expansion (v : E4) : (∑ i : Fin 4, v i • basis₄ i) = v := by
   simpa only [EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply, basis₄,
@@ -193,7 +178,6 @@ private theorem phase_geometry (p₀ : Sphere) (e₀ : E4 ≃ₗᵢ[ℝ] (ℝ �
   exact ⟨N, hN, hV, hF, hImage, hCoord, hCap, hW, hHessian, hφ, hGrad, hRadial,
     fun x hx => (hVelocity x hx).2⟩
 
-run_cmd recordBoundary "SAME_B643_B645_NORMAL_MAP_RADIAL_VELOCITY_AND_DIVERGENCE"
 
 
 private def componentPlus : Pair₄ →L[ℝ] Coordinates :=
@@ -294,7 +278,6 @@ private theorem heat_cross_sign (ψ radial cross : Pair₄) (j : ℝ)
   rw [h, add_smul]
   abel
 
-run_cmd recordBoundary "COMPACT_CHART_GERM_AND_FINITE_COORDINATE_LINEARITY"
 
 
 private theorem covariant_radial_read {T A : Type*} [AddCommGroup T] [Module ℝ T]
@@ -505,7 +488,6 @@ theorem native_gaussian_clifford_cross_term_is_the_exact_physical_radial_transpo
         (fun z : Sphere => Bundle.TotalSpace.mk' TensorModel (E := TwistedMinus E) z (s z))) :
       coordP (p y) (diracM s (p y)) = act true (fun z => coordM (p z) (s (p z))) y := by
     simpa only [act, hAM, hBM] using (hRawM s hs.contMDiffOn).2 y hyO
-  run_tac do liftM (recordBoundary "ORIGINAL_B305_PRINCIPAL_AND_CONNECTION_VALUES_ARE_UNIQUE")
   let cliffPlus (s : (z : Sphere) → TwistedPlus E z) (z : Sphere) :=
     twistedCliffordPlus E z (W z) (s z)
   let cliffMinus (s : (z : Sphere) → TwistedMinus E z) (z : Sphere) :=
@@ -550,7 +532,6 @@ theorem native_gaussian_clifford_cross_term_is_the_exact_physical_radial_transpo
     S4NativeCompactStereographicJetExtension.twistedMinus_global_compact_stereographic_jet_extension
       E A hA hComplex hMetric a b c gM hgM hcM
       (fun _ hz => (hVO (hSuppM hz)).2)
-  run_tac do liftM (recordBoundary "ACTUAL_B274_COMPACT_JETS_FOR_BOTH_ORIGINAL_CHIRAL_FIELDS")
   let tP := cliffMinus sM
   let tM := cliffPlus sP
   let tPTotal := fun z : Sphere => Bundle.TotalSpace.mk' TensorModel (E := TwistedPlus E) z (tP z)
@@ -593,7 +574,6 @@ theorem native_gaussian_clifford_cross_term_is_the_exact_physical_radial_transpo
         change Bundle.TotalSpace.mk' TensorModel w (twistedCliffordPlus E w (W w) (sP w)) = _
         rw [(hZeroP w hw).1, map_zero]
       exact (Bundle.contMDiff_zeroSection ℝ (TwistedMinus E)).contMDiffAt.congr_of_eventuallyEq hGerm
-  run_tac do liftM (recordBoundary "ACTUAL_CLIFFORD_COMPACT_SECTIONS_ARE_SMOOTH_IN_SAME_CHART")
 
   have hReadGermP : (fun z => coordP (p z) (sP (p z))) =ᶠ[𝓝 y] ψP := by
     filter_upwards [hGermP] with z hz
@@ -633,7 +613,6 @@ theorem native_gaussian_clifford_cross_term_is_the_exact_physical_radial_transpo
   have hSecondM : componentMinus (Dloc (fun z => M z (ψ z)) y) =
       coordM (p y) (diracP tP (p y)) :=
     ((hNativeActP tP htP).trans (hActGerm false _ _ hCliffGermP)).symm
-  run_tac do liftM (recordBoundary "BOTH_TERMS_ARE_THE_SAME_NATIVE_DIRAC_CLIFFORD_ACTIONS")
   have hψDiff := (hψ.contDiffAt (hOpen.mem_nhds hy)).differentiableAt (by simp)
   have hFDiff := (hF.contDiffAt (Metric.isOpen_ball.mem_nhds hx)).differentiableAt (by simp)
   have hChain : fderiv ℝ (ψ ∘ F) x x = fderiv ℝ ψ y k :=
@@ -707,7 +686,5 @@ theorem native_gaussian_clifford_cross_term_is_the_exact_physical_radial_transpo
   rw [hδ] at hCross
   exact heat_cross_sign (ψ y) radial cross _ hCross
 
-run_cmd recordBoundary "ORIGINAL_CROSS_EQUALS_SIGNED_RADIAL_AND_ROUND_DIVERGENCE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativePhysicalGaussianRadialTransport

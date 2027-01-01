@@ -1,14 +1,13 @@
 import KnotHolonomy.ProofExecution20261113.FourCoordinateQuantitativeSmoothFourierRepresentative
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameReciprocalCoverOperatorIsItsDensityFormalAdjoint
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameLocalizedWeakSourceEntersThePeriodicStrongGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm MeasureTheory Function KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped ContDiff Manifold _root_.Topology BigOperators Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 480000
@@ -17,21 +16,6 @@ open scoped InnerProductSpace
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDAllLocalWeakWordsRecoverTheSameSmoothPhysicalColor
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1380:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1380_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_2d75d7400969_B1380_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 private abbrev X := Model 4
@@ -254,7 +238,6 @@ private theorem eval_step {U K : Set X} {r n : ℕ} (hn : n < r)
       rw [hL,hR,hwHead,hwOld]
       ring
 
-run_cmd recordBoundary "SAME_CUTOFF_WORD_TABLES"
 
 private abbrev CF := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private def firstColor : CF := EuclideanSpace.single (0,0) (1 : ℂ)
@@ -391,7 +374,6 @@ private theorem smooth_scalar_from_local_words {U : Set X} (hU : MeasurableSet U
     rw [hx]
     exact project_embed (fun0 x)
 
-run_cmd recordBoundary "COMPLEX_WORDS_AND_FIRST_COORDINATE"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -486,6 +468,5 @@ let E := Model 4;
   change χ x = 1 at h1
   exact hx.trans (by rw [h1,one_smul])
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_PHYSICAL_REPRESENTATIVE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAllLocalWeakWordsRecoverTheSameSmoothPhysicalColor

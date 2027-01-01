@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalThePhysicalTraceSolutionGainsItsLocalJetsInTheChosenReflectedChart
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherFixedReadWeakJets
 
 noncomputable section
 

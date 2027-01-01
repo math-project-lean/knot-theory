@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOneHighReferenceAndItsActualCoreKeepExactlyTheLowRows
-import KnotHolonomy.ProofExecution20261113.AdjointZeroJetFaithfulness
 
 noncomputable section
 set_option autoImplicit false

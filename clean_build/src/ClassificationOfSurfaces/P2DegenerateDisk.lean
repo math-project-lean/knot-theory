@@ -5,7 +5,6 @@ Authors: ClassificationOfSurfaces contributors
 -/
 import ClassificationOfSurfaces.DiskSquare
 import ClassificationOfSurfaces.SphereCarrierGeometry
-import ClassificationOfSurfaces.WeightedCircle
 
 set_option backward.isDefEq.respectTransparency false
 

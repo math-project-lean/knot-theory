@@ -19,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalSphereChargeIsItsChernDegr
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B920:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9645b56d6ba5_B920_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem multiply_angular_weight (ν ell : ℕ) (m : ℤ) (hν : ν ≠ 0) :
     (ν : ℂ) * ((2 * ((ell : ℝ) / (ν : ℝ)) * (m : ℝ) : ℝ) : ℂ) =
@@ -572,58 +560,45 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
                                 Integrable (fun p : Axis => (lineCurvature p).im) area ∧
                                 -(∫ p : Axis, (lineCurvature p).im ∂area) / (2 * Real.pi) = -(k : ℝ) ∧ m = -k)
 
-run_cmd recordBoundary "EXACT_CHARGE_TYPE"
 
 set_option linter.unusedTactic false in
 private theorem proveCharge : chargeClaim.{u} := by
-  run_tac liftM (recordBoundary "ORIGINAL_PROOF_BEGIN")
   intro E A hA S F E4 K Vec Sect Smooth hC hHerm hDet ν ell hPos hLt θ R rotate
     lift hLiftDet hTransport Γ push E2 Axis tauNative emb radial scale d hSpec E5
     eigFirst eigOther Adapted hAdapted hLiftSmooth proj readProj axisBivector lineCurvature
     hBiv hCurv hContinuous upCurv upWedge upDensity hUpWedge hUpDensity
     normalRead radius normal basePart T z5 z4 power Q base Sector one next L hLDet hLSmooth hLOne hLStep
-  run_tac liftM (recordBoundary "NATIVE_INPUTS_OPEN")
   have originalModel :=
     OriginalAngularModelHasTheActualTubeChargeCorrection.the_original_angular_model_has_the_actual_tube_charge_correction.{u} E A hA hC hHerm hDet ν ell hPos hLt lift hLiftDet hTransport hSpec
       L hLDet hLSmooth hLOne hLStep
-  run_tac liftM (recordBoundary "B916_EXACT_MODEL_APPLICATION")
   obtain ⟨q,hT,axisProj,tube,axisChart,P,ε,U,s,modelTail1⟩ := originalModel
-  run_tac liftM (recordBoundary "NATIVE_MODEL_VALUES_OPEN")
   refine ⟨q,hT,axisProj,tube,axisChart,P,ε,U,s,?_⟩
-  run_tac liftM (recordBoundary "NATIVE_MODEL_VALUES")
   obtain ⟨hε,hεHalf,hD,hOpenQ,hSurj,hQVals,hQFix,hFiber,
     hProjSmooth,hProjVals,hProjQ,hTubeVals,hAxisChartVals,hCoordinates,hU,hAxisU,hOffAxis,
     hGSmooth,hGSU,hGId,hGMul,hGDeck,hPhase,hAxisUp,modelTail2⟩ := modelTail1
   refine ⟨hε,hεHalf,hD,hOpenQ,hSurj,hQVals,hQFix,hFiber,
     hProjSmooth,hProjVals,hProjQ,hTubeVals,hAxisChartVals,hCoordinates,hU,hAxisU,hOffAxis,
     hGSmooth,hGSU,hGId,hGMul,hGDeck,hPhase,hAxisUp,?_⟩
-  run_tac liftM (recordBoundary "NATIVE_MODEL_LAWS")
   obtain ⟨g0,E₀,e,hG0Smooth,hG0Formula,hG0Axis,hTriv,hUnitDet,hRead,hG0Id,hG0Mul,hG0SU,hAxisV,hAxisDown,modelTail3⟩ := modelTail2
   refine ⟨g0,E₀,e,hG0Smooth,hG0Formula,hG0Axis,hTriv,hUnitDet,hRead,hG0Id,hG0Mul,hG0SU,hAxisV,hAxisDown,?_⟩
-  run_tac liftM (recordBoundary "COARSE_BUNDLE")
   obtain ⟨B,hBSmooth,hBLie,hBPull,hBInverse,hBOverlap,modelTail4⟩ := modelTail3
   refine ⟨B,hBSmooth,hBLie,hBPull,hBInverse,hBOverlap,?_⟩
-  run_tac liftM (recordBoundary "COARSE_CONNECTION")
   obtain ⟨W,B₀,a₀,hWOpen,hWAxis,hB₀Smooth,hB₀Read,hB₀Leibniz,hB₀Metric,
     hBetaSmooth,hBetaLie,hBetaOverlap,hBetaAxis,hLocalAxis,modelTail5⟩ := modelTail4
   refine ⟨W,B₀,a₀,hWOpen,hWAxis,hB₀Smooth,hB₀Read,hB₀Leibniz,hB₀Metric,
     hBetaSmooth,hBetaLie,hBetaOverlap,hBetaAxis,hLocalAxis,?_⟩
-  run_tac liftM (recordBoundary "REFERENCE_CONNECTION")
   obtain ⟨axisLabels,ε₀,χ,η,D₀,hI,hε₀,hε₀₁,hεLe,hCoverSmall,hχ,hχBound,hχOne,hχSupport,hη,hηZero,
     hPreferred,hFar,hMSmooth,hMLie,hMOverlap,modelTail6⟩ := modelTail5
   refine ⟨axisLabels,ε₀,χ,η,D₀,hI,hε₀,hε₀₁,hεLe,hCoverSmall,hχ,hχBound,hχOne,hχSupport,hη,hηZero,
     hPreferred,hFar,hMSmooth,hMLie,hMOverlap,?_⟩
-  run_tac liftM (recordBoundary "ANGULAR_MODEL")
   obtain ⟨Tg,fB,fM,hZeroT,hZeroDensity,hFSmoothB,hFSmoothM,hSignedSmooth,hBound,hTransition,hDivergence,hStereo,hPhysical,modelTail7⟩ := modelTail6
   refine ⟨Tg,fB,fM,hZeroT,hZeroDensity,hFSmoothB,hFSmoothM,hSignedSmooth,hBound,hTransition,hDivergence,hStereo,hPhysical,?_⟩
-  run_tac liftM (recordBoundary "TRANSGRESSION_DENSITIES")
   obtain ⟨hA₀,hC₀,referenceWedge,fRef,aCut,cCut,cut,hReferenceWedge,hReferenceVolume,
     hReferenceSmooth,hReferenceInt,hMMeasurable,haCut,hCutOrder,hCutε,hCutSmooth,hCutOne,hCutZero,
     hCutInner,hOffTube,hTransfer⟩ := modelTail7
   refine ⟨hA₀,hC₀,referenceWedge,fRef,aCut,cCut,cut,hReferenceWedge,hReferenceVolume,
     hReferenceSmooth,hReferenceInt,hMMeasurable,haCut,hCutOrder,hCutε,hCutSmooth,hCutOne,hCutZero,
     hCutInner,hOffTube,?_⟩
-  run_tac liftM (recordBoundary "SAME_B916_NATIVE_MODEL_AND_CUTOFF")
 
   let _ : MeasurableSpace S := S4RoundVolume.borelMeasurableSpace
   let _ : BorelSpace S := S4RoundVolume.borelSpace
@@ -685,7 +660,6 @@ private theorem proveCharge : chargeClaim.{u} := by
       hAxisEquator,hAxisZSmooth,hAxisPeriod,hLineInt,phase,kAxis,loop,hPhaseCont,hPhaseExp,
       hPhaseChange,hLoopRead,hWind,hComplexMass,hImaginaryInt,hRealMass⟩ :=
     hAxisPackage (axisChart false) (hAxisChartVals false) hAxisMeas
-  run_tac liftM (recordBoundary "SAME_B919_LOCAL_LINE_AND_B918_ACTUAL_WINDING")
 
   obtain ⟨hPoint,hMInt,hModelCorrection⟩ :=
     hTransfer (fun p : Axis => (lineCurvature p).im) hImaginaryInt hLine
@@ -704,7 +678,6 @@ private theorem proveCharge : chargeClaim.{u} := by
   have hDownIntegral : (∫ p, fB p ∂μ) = (∫ p, fM p ∂μ) := by
     rw [integral_sub hBInt hMInt] at hStokes
     exact sub_eq_zero.mp hStokes
-  run_tac liftM (recordBoundary "SAME_B911_COVER_AND_B846_TRANSGRESSION")
 
   obtain ⟨sIn,sOut,hIn,hOut,hGs,hHs,hSU,hFlux,hFluxEq,hOpenO,hEqO,hFMaps,hFSmooth,
       fDegree,hfDegree,hDegreeVals,hFluxDet,hDetInt,hSphereVol,hDetEq,k,hk,_⟩ :=
@@ -734,7 +707,6 @@ private theorem proveCharge : chargeClaim.{u} := by
         rw [hModelMass, mul_add]
         exact congrArg (fun z : ℂ => (ν : ℂ) * (k : ℂ) + z)
           (multiply_angular_weight ν ell m (by omega))
-  run_tac liftM (recordBoundary "SAME_SIGNED_CHERN_DEGREE_AND_UPPER_CHARGE")
   refine ⟨hTransfer,hAxisMeas,hUpInt,hBInt,hMInt,hLine,hDownIntegral,hCoverIntegral,
     k,m,hChernMass,hComplexM,hRealM,hCorrection,hFinal,?_,?_⟩
   · exact ⟨sIn,sOut,hIn,hOut,hGs,hHs,hSU,hFlux,hFluxEq,hOpenO,hEqO,hFMaps,hFSmooth,
@@ -743,10 +715,8 @@ private theorem proveCharge : chargeClaim.{u} := by
       hAxisEquator,hAxisZSmooth,hAxisPeriod,hLineInt,phase,kAxis,loop,hPhaseCont,hPhaseExp,
       hPhaseChange,hLoopRead,hWind,hComplexMass,hImaginaryInt,hRealMass,rfl⟩
 
-run_cmd recordBoundary "CHARGE_KERNEL_PROOF"
 
 theorem the_original_sphere_charge_is_its_chern_degree_and_signed_axis_winding : chargeClaim.{u} := proveCharge.{u}
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereChargeIsItsChernDegreeAndSignedAxisWinding

@@ -1,13 +1,12 @@
 import KnotHolonomy.ProofExecution20261021.SourceNormalizedBHolonomyReadback
 import KnotHolonomy.ProofExecution20261021.SourceNativeCollarGaugeTransport
-import KnotHolonomy.Dots.Development.FlatCorrespondence.OriginalDeRhamEquivalence
 
 /- Source-only P7: actual baseline, same P0, original closed/exact quotient.
    No Native/registration/intake has been performed for this new wrapper. -/
 noncomputable section
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 
@@ -30,11 +29,6 @@ namespace KnotHolonomy.ProofExecution20261021.SourceActualBaselineCompactGaugeR2
 
 local instance complementLPC (K : Representative) : LocallyPathConnectedSpace (Complement K) :=
   complement_locallyPathConnected K
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceActualBaselineCompactGauge.LAST.txt" "P7:01:CASTS_NOT_PASS")
-  Lean.logInfo "P7:01:CASTS_NOT_PASS"
 
 abbrev sourceK (m : ℕ) : Representative := SourceMarkedFamilyAlignment.sourceRepresentative m
 
@@ -245,10 +239,6 @@ private theorem closedTransportCore_class (K : Representative) (A B : ChernSimon
       (hFA a).symm.trans (congrArg (fun C =>
         fA ((complementOriginalExactOneForms K A.form A.mem_su2 A.smooth).mkQ C)) ha)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualBaselineCompactGauge.LAST.txt" "P7:02:ACTUAL_TRANSPORT_NOT_PASS")
-  Lean.logInfo "P7:02:ACTUAL_TRANSPORT_NOT_PASS"
-
 set_option maxHeartbeats 150000 in
 -- Specialize the reconstruction equations while K/A/B are still generic.
 -- Actual SOURCE proofs then substitute only K/A/B/hflat, avoiding repeated
@@ -370,10 +360,6 @@ private theorem baseline_frame_gauge (m : ℕ) (hm : 2 ≤ m)
   exact frame_gauge K A B (baselineSource_flat m hm) (baselineNormalized_flat m hm)
     b p G hAB hb x
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualBaselineCompactGauge.LAST.txt" "P7:02A:FRAME_GAUGE_END_NOT_PASS")
-  Lean.logInfo "P7:02A:FRAME_GAUGE_END_NOT_PASS"
-
 def baselineGaugeClosed (m : ℕ) (hm : 2 ≤ m)
     (BS : complementOriginalClosedOneForms (sourceK m)
       (baselineSource m hm).form (baselineSource m hm).mem_su2) :
@@ -398,10 +384,6 @@ def baselineGaugeClosed (m : ℕ) (hm : 2 ≤ m)
           (actualComplementReferencePaths (sourceK m) (SourceCanonicalHolonomyReadback.sourceBasepoint m)))
         (baselineRho_eq m hm)) BS
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualBaselineCompactGauge.LAST.txt" "P7:02B:DATA_DEFINED_NOT_PASS")
-  Lean.logInfo "P7:02B:DATA_DEFINED_NOT_PASS"
-
 set_option maxHeartbeats 150000 in
 private theorem baselineGaugeClosed_function :
     ∀ (m : ℕ) (hm : 2 ≤ m),
@@ -425,10 +407,6 @@ private theorem baselineGaugeClosed_function :
     (actualComplementReferencePaths (sourceK m) (SourceCanonicalHolonomyReadback.sourceBasepoint m))
     (baselineRho_eq m hm)) BS
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualBaselineCompactGauge.LAST.txt" "P7:02C:DATA_FUNCTION_RFL_END_NOT_PASS")
-  Lean.logInfo "P7:02C:DATA_FUNCTION_RFL_END_NOT_PASS"
-
 set_option backward.isDefEq.respectTransparency true in
 set_option backward.isDefEq.respectTransparency.types true in
 set_option maxHeartbeats 150000 in
@@ -451,10 +429,6 @@ private theorem baselineGaugeClosed_apply (m : ℕ) (hm : 2 ≤ m)
     (referenceGauge m hm (HonestLift.birthResidue m hm).val).val
     (baseline_frame_gauge m hm) BS x v
   exact hv.trans h
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualBaselineCompactGauge.LAST.txt" "P7:02D:POINTWISE_END_NOT_PASS")
-  Lean.logInfo "P7:02D:POINTWISE_END_NOT_PASS"
 
 set_option backward.isDefEq.respectTransparency true in
 set_option backward.isDefEq.respectTransparency.types true in
@@ -492,10 +466,6 @@ private theorem baselineGaugeClosed_class (m : ℕ) (hm : 2 ≤ m)
     (complementOriginalDeRhamToGroupH1 K B.form B.mem_su2 B.smooth hB b p)
     (reconstructedH1_mk K A hA b p) (reconstructedH1_mk K B hB b p) BS
   exact h
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualBaselineCompactGauge.LAST.txt" "P7:03:ORIGINAL_CLASS_NOT_PASS")
-  Lean.logInfo "P7:03:ORIGINAL_CLASS_NOT_PASS"
 
 theorem actual_baseline_compact_gauge :
     ∀ (m : ℕ) (hm : 2 ≤ m)
@@ -542,9 +512,5 @@ theorem actual_baseline_compact_gauge :
     (baselineSource m hm).mem_su2 →
   complementOriginalClosedOneForms (sourceK m) (baselineNormalized m hm).form
     (baselineNormalized m hm).mem_su2)
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualBaselineCompactGauge.LAST.txt" "SOURCE_EOF")
-  Lean.logInfo "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261021.SourceActualBaselineCompactGaugeR2

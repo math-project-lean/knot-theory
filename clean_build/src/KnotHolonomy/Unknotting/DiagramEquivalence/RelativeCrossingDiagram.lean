@@ -4,10 +4,8 @@ import KnotHolonomy.Unknotting.DiagramEquivalence.ParametricSard
 import KnotHolonomy.Unknotting.DiagramEquivalence.ProjectionDiagram
 import KnotHolonomy.Unknotting.DiagramEquivalence.RelativeCrossingStability
 import KnotHolonomy.Unknotting.DiagramEquivalence.ProtectedCrossingArcs
-import KnotHolonomy.Unknotting.DiagramEquivalence.IsotopyExtension
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import KnotHolonomy.Unknotting.DiagramEquivalence.LocalMotionExtension
-import KnotHolonomy.Unknotting.DiagramEquivalence.ChartDiffeotopy
 
 /-!
 # Relative perturbations preserving a crossing germ

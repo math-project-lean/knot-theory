@@ -21,12 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSelectedJetFramesGiveTh
 universe u
 open scoped MatrixOrder Matrix.Norms.L2Operator
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1045:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_FROZEN_PREDECESSORS"
 
 local instance fourMatrixMeasurableSpace : MeasurableSpace (Matrix (Fin 4) (Fin 4) ℝ) :=
   inferInstanceAs (MeasurableSpace (Fin 4 → Fin 4 → ℝ))
@@ -304,7 +298,6 @@ theorem same_original_smooth_covariant_jet_is_measurable_in_the_actual_selected_
     hWeight.mul ((EuclideanSpace.proj ix.2).continuous.measurable.comp (hCFC ix.1))
   exact hMul.symm ▸ hMeasure
 
-run_cmd recordBoundary "ACTUAL_SAME_SELECTED_CFC_JETS_MEASURABLE"
 
 theorem same_original_high_target_has_dense_range_in_its_literal_low_target :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -465,6 +458,5 @@ theorem same_original_high_target_has_dense_range_in_its_literal_low_target :
   rw [hCore, ← hTY₁]
   exact y.property
 
-run_cmd recordBoundary "ACTUAL_COMPACT_TARGET_LIFT_AND_LITERAL_RESTRICTION"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSelectedJetFramesGiveTheActualDenseTargetInclusion

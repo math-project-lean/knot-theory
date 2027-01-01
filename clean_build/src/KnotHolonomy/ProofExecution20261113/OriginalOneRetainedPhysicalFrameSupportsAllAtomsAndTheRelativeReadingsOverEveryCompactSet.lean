@@ -5,7 +5,7 @@ import KnotHolonomy.ProofExecution20261113.OriginalTheSameRetainedPhysicalCoulom
 
 noncomputable section
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 2000000
 open Set Filter Function MeasureTheory Manifold Bundle Module Matrix

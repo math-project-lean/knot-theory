@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularNativeScalarOper
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1250:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5e17fd8991b9_B1250_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -94,7 +82,6 @@ private theorem ae_lp_sum {ι F : Type*} [Fintype ι] [NormedAddCommGroup F] {μ
   filter_upwards [Lp.coeFn_fun_finsetSum Finset.univ f, ae_all_iff.mpr h] with x hx hax
   simpa only [hax] using hx
 
-run_cmd recordBoundary "EXACT_COMPACT_HAAR_MULTIPLIER_AND_FINITE_SUM_HELPERS_CHECKED"
 
 private theorem bounded_regular_evaluation {A : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -149,7 +136,6 @@ private theorem bounded_regular_evaluation {A : Type*}
     show (-second + first) z = (-second) z + first z from hInner,
     show (-second) z = -(second z) from hNeg, hz₂, hz₁, hz₀]
 
-run_cmd recordBoundary "LITERAL_BOUNDED_EVALUATION_ON_ALL_21_RESTRICTED_HAAR_SLOTS_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -279,7 +265,6 @@ theorem the_same_regular_native_scalar_operator_is_literal_compact_jet_evaluatio
   letI : BorelSpace P := ⟨rfl⟩
   intro E J g Aref Dref ad hGeom hWeight hWeightPos a V I W c U locWeight d bF read0 op tr N C Kmat
     μ Core Native Jet coreJet lower zero hLower hZero hFormula Q hQ hQU muHaar L Z
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_ORDINARY_CHART_AND_COEFFICIENTS_OPENED")
   have hBody :=
     @OriginalASDOrdinaryBodyChartHasItsActualWeightedScalarCoefficients.the_same_actual_ordinary_chart_reads_its_weighted_scalar_core_and_elliptic_coefficients.{u}
       K disk ν omega S hGeom hWeight hWeightPos a
@@ -294,7 +279,6 @@ theorem the_same_regular_native_scalar_operator_is_literal_compact_jet_evaluatio
   obtain ⟨Eval,hEval⟩ := bounded_regular_evaluation hQ Kmat lower zero hEntry
     (fun i => (hLower i).continuousOn.mono hQU) (hZero.continuousOn.mono hQU)
   refine ⟨Eval,hEval,?_⟩
-  run_tac liftM (recordBoundary "SAME_COMPACT_EVALUATION_CONSTRUCTED_FROM_LITERAL_FIELDS")
   intro X Y hX hY readX readY N0 hXRead hYRead hN0
   let embed (t : Core 2) : X := ⟨coreJet 2 t, by
     change coreJet 2 t ∈ (X : Set (Jet 2))
@@ -359,11 +343,8 @@ theorem the_same_regular_native_scalar_operator_is_literal_compact_jet_evaluatio
           (∑ i : Fin 4, lower i z (fderiv ℝ f0 z (d i))) + zero z (f0 z) :=
         hFormula f0 hSmooth z hzU
       _ = Eval (readX x) z := by simpa only [hValuez,hFirstz,hSecondz] using hEvalz.symm
-  run_tac liftM (recordBoundary "SAME_NORMALIZED_NATIVE_AND_CHART_EVALUATION_AGREE_ON_ACTUAL_CORE")
   apply ContinuousLinearMap.ext
   exact congrFun (hDense.equalizer (readY.comp N0).continuous (Eval.comp readX).continuous hOnCore)
 
-run_cmd recordBoundary "ACTUAL_REGULAR_L2_EVALUATION_AND_NATIVE_INTERTWINING_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularNativeScalarOperatorIsItsActualChartJetEvaluation

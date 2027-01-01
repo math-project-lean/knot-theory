@@ -13,24 +13,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalRadiusPreservingAngularMapHasPositiveCoverJacobian
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B838:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_96821dc998be_B838_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B838" then
-    IO.FS.withFile "B838_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := S4StereographicMetric.E4
 
@@ -141,7 +123,6 @@ private theorem normalMap_fderiv (n : ℕ) (hn : 0 < n) {z : ℂ} (hz : z ≠ 0)
     _ = ((k + 1 : ℕ) : ℂ) * u ^ k * (r * du) + u ^ k * u * (a.re : ℂ) := by ring
     _ = _ := by rw [hdu]; ring
 
-run_cmd recordBoundary "ACTUAL_COMPLEX_NORMAL_SMOOTH_AND_DERIVATIVE"
 
 
 private def normalInput (x : E4) : ℂ :=
@@ -232,7 +213,6 @@ private theorem coverMap_fderiv (n : ℕ) (hn : 0 < n) (x : E4) (hx : normalInpu
     change fderiv ℝ (fun y => (normalMap n (normalInput y)).im) x v = _
     rw [hd, normalInputCLM_coe, normalMap_fderiv n hn hx]
 
-run_cmd recordBoundary "ACTUAL_ORDERED_COORDINATE_DIFFERENTIAL_AND_RADIUS"
 
 private def normalMatrix (n : ℕ) (u : ℂ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![(normalVariation n u 1).re, (normalVariation n u Complex.I).re;
@@ -289,7 +269,6 @@ private theorem determinant_in_original_basis (L : E4 →L[ℝ] E4) :
   rw [← LinearMap.det_toMatrix B]
   congr 1
 
-run_cmd recordBoundary "ACTUAL_POSITIVE_BLOCK_DETERMINANT"
 
 
 
@@ -340,6 +319,5 @@ let regular := {x : E4 | z4 x ≠ 0};
   rw [hL, hJ, hDensity, mul_comm]
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRadiusPreservingAngularMapHasPositiveCoverJacobian

@@ -17,23 +17,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open Set Filter MeasureTheory
 open scoped _root_.Topology MeasureTheory
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B293:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_82992104a7fc_B293_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B293" then
-    IO.FS.withFile "B293_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def radialPotential (r : ℝ) : ℝ := -(1 / (4 * Real.pi ^ 2)) * (r ^ 2)⁻¹
 
@@ -61,7 +44,6 @@ private theorem potential_local_integrability (R : ℝ) :
   rw [smul_eq_mul]
   field_simp [hr0] <;> ring
 
-run_cmd recordBoundary "NATIVE_BALL_LOCAL_INTEGRABILITY_END"
 
 private theorem potential_measurable : Measurable potential :=
   measurable_const.mul (continuous_norm.pow 2).measurable.inv
@@ -100,7 +82,6 @@ private theorem regularized_potential_mul_test_integrable (φ : E4 → ℝ) (hφ
   ((regularized_potential_continuous ε hε).mul hφ).integrable_of_hasCompactSupport
     hφcompact.mul_left
 
-run_cmd recordBoundary "ORIGINAL_AND_REGULARIZED_TEST_PRODUCTS_END"
 
 private theorem regularized_potential_norm_le (ε : ℝ) {x : E4} (hx : x ≠ 0) :
     ‖regularizedPotential ε x‖ ≤ ‖potential x‖ := by
@@ -144,7 +125,6 @@ private theorem potential_test_limit (φ : E4 → ℝ) (hφ : Continuous φ)
   · filter_upwards [(volume : Measure E4).ae_ne 0] with x hx
     exact ((regularized_potential_tendsto hx).mono_left nhdsWithin_le_nhds).mul tendsto_const_nhds
 
-run_cmd recordBoundary "TEST_INTEGRAL_DOMINATED_CONVERGENCE_END"
 
 theorem newton_potential_local_integrability_and_test_limit :
     let Φ := fun x : E4 => -(1 / (4 * Real.pi ^ 2)) * (‖x‖ ^ 2)⁻¹;
@@ -161,6 +141,5 @@ theorem newton_potential_local_integrability_and_test_limit :
     regularized_potential_mul_test_integrable φ hφ hφcompact,
     potential_test_limit φ hφ hφcompact⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonPotentialLimit

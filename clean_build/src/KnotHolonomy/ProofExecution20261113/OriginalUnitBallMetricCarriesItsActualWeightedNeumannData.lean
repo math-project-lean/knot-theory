@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter Function MeasureTheory
 open scoped _root_.Topology ContDiff ENNReal NNReal InnerProductSpace
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false

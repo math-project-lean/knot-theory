@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularFrameRecoversEve
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1457:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_80c8ca0e9c2b_B1457_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open scoped Matrix InnerProductSpace
@@ -186,7 +174,6 @@ private theorem recover_actual_first_derivative (r k : ℕ)
   simp only [hRow]
   exact inverse_frame_row_sum (A z) (B z) hInv i (fun j => fderiv ℝ f z (dir j) q)
 
-run_cmd recordBoundary "FIXED_RANK_MATRIX_RECOVERY"
 
 section OrderedRecovery
 
@@ -347,7 +334,6 @@ private theorem orderedRecovery_bound {U : Set V4}
 
 end OrderedRecovery
 
-run_cmd recordBoundary "ORDERED_SLOT_DERIVATION_AND_COMPACT_BOUND"
 
 set_option linter.style.haveILetI false in
 theorem the_same_original_regular_frame_recovers_all_ordered_reads_from_its_covariant_slots :
@@ -486,7 +472,6 @@ theorem the_same_original_regular_frame_recovers_all_ordered_reads_from_its_cova
         exact Finset.sum_congr rfl fun j _ =>
           congrArg (fun M => WithLp.toLp 2 (M.mulVec (fderiv ℝ f z (dir j)).ofLp)) (hLeading j)
       _ = _ := by simpa only [EuclideanSpace.basisFun_apply, dir] using hEq.symm
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_INVERSE_OPERATOR_ALL_RANKS")
   have hOp (k : ℕ) (f : V → Wd k) (hf : ContDiffOn ℝ ∞ f U) :
       ContDiffOn ℝ ∞ (op k f) U := by
     let B (i : Fin 4) (z : V) : Matrix (Ix r (k+1)) (Ix r k) ℝ :=
@@ -510,7 +495,5 @@ theorem the_same_original_regular_frame_recovers_all_ordered_reads_from_its_cova
   · intro n i f hf z hz
     exact orderedRecovery_value Wd D op hU hL hFirst hOp hf n i z hz
 
-run_cmd recordBoundary "SAME_PHYSICAL_REGULAR_CHART_ALL_ORDERS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularFrameRecoversEveryOrderedCoordinateJet

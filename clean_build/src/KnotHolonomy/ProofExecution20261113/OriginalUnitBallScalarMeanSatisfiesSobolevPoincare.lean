@@ -17,7 +17,6 @@ set_option maxHeartbeats 10000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallScalarMeanSatisfiesSobolevPoincare
 
 
-#eval IO.eprintln "B945:START:NOT_PASS"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev B : Set E := Metric.ball 0 1
@@ -181,7 +180,6 @@ private theorem segment_difference {U : Set E} {f : E → ℝ}
     _ ≤ ∫ t, (p t)^2 ∂τ := hCauchy
     _ ≤ _ := hMono
 
-#eval IO.eprintln "B945:SEGMENT_FTC_AND_CAUCHY:NOT_PASS"
 
 private theorem affine_volume_map (z : E) (r : ℝ) (hr : 0 < r) :
     Measure.map (fun x : E => z + r • x) volume =
@@ -287,7 +285,6 @@ private theorem double_average_bound {G : E → ℝ} (hG : Integrable G μ) (hGC
     (mem_interval_ae.mono fun _ ht => double_slice_bound hG hGC hNonneg ht)
   simpa only [integral_const, measureReal_def, smul_eq_mul, interval_mass, one_mul] using h
 
-#eval IO.eprintln "B945:AFFINE_HAAR_AND_FUBINI:NOT_PASS"
 
 private theorem poincare_on_ball (U : Set E) (hU : IsOpen U) (hKU : K ⊆ U)
     (f : E → ℝ) (hf : ContDiffOn ℝ 1 f U) :
@@ -373,7 +370,6 @@ let E4 := S4StereographicMetric.E4;
 := by
   exact ⟨mass_positive, mass_finite, poincare_on_ball⟩
 
-#eval IO.eprintln "B945:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallScalarMeanSatisfiesSobolevPoincare
 

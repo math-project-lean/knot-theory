@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCartanGreenFluxVanishes
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1055:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8d9ef510aff7_B1055_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 private theorem shell_integrals_tend_to_zero
@@ -133,7 +121,6 @@ private theorem shell_integrals_tend_to_zero
   apply squeeze_zero (fun _ => norm_nonneg _) hUpper
   simpa only [zero_mul, mul_zero] using (hRoot.mul_const (Real.sqrt bBound)).const_mul C
 
-run_cmd recordBoundary "SHELL_CAUCHY_SCHWARZ_READY"
 
 private theorem energy_integrals_recover_full_energy
     {P : Type*} [MeasurableSpace P] {μ : Measure P}
@@ -159,7 +146,6 @@ private theorem energy_integrals_recover_full_energy
     filter_upwards [hEv p] with n hn
     rw [hn, one_pow, one_mul]
 
-run_cmd recordBoundary "ENERGY_DCT_READY"
 
 set_option linter.style.haveILetI false in
 private theorem actual_scalar_zero_coordinates
@@ -202,7 +188,6 @@ private theorem actual_scalar_zero_coordinates
     exact congrArg (T q) (Subsingleton.elim _ _)
   exact congrArg (fun x => R x i.2) hv
 
-run_cmd recordBoundary "NATIVE_ZEROTH_READOUT_READY"
 
 set_option linter.style.haveILetI false in
 theorem the_same_original_cartan_asymptotic_cutoff_flux_vanishes_and_harmonic_energy_is_zero :
@@ -531,7 +516,5 @@ theorem the_same_original_cartan_asymptotic_cutoff_flux_vanishes_and_harmonic_en
   filter_upwards [hz] with p hp
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp hp)
 
-run_cmd recordBoundary "NATIVE_GREEN_AND_CARTAN_ENERGY_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCartanGreenFluxVanishesAlongTheActualEndCutoffs

@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4RoundJetCoordinates
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4OutwardNativeOrientation
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -39,23 +36,6 @@ private abbrev ModelJet (F : Type v) [NormedAddCommGroup F] [NormedSpace ℝ F] 
 private abbrev projectedDirection (p : Sphere4) (i : Fin 5) :=
   S4NativeProjectedConnection.tangentProjection p (EuclideanSpace.single i (1 : ℝ))
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B240:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9b463823ad8a_B240_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B240" then
-    IO.FS.withFile "B240_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem ambientColumn_continuous :
     Continuous (fun t : Bundle.TotalSpace Model4 NativeTangent =>
@@ -137,7 +117,6 @@ private theorem continuousAt_of_model_columns {α : Type*} [TopologicalSpace α]
     _ = (∑ k : Fin 4, rank k (A y (b k))) w := by
       simp only [_root_.sum_apply, rank, ContinuousLinearMap.smulRightL_apply_apply] <;> rfl
 
-run_cmd recordBoundary "ACTUAL_TANGENT_AND_FINITE_OPERATOR_COORDINATES_END"
 
 section LocalBundle
 
@@ -170,7 +149,6 @@ private theorem encoded_jet_continuous [∀ p, InnerProductSpace ℂ (V p)]
     hId.clm_bundle_apply hDirection
   exact hI.comp hApplied
 
-run_cmd recordBoundary "GENUINE_HOM_ENCODER_END"
 
 private theorem local_value_coordinate_continuousAt
     {α : Type*} [TopologicalSpace α] (p : α → Sphere4) (s : (y : α) → V (p y)) (y₀ : α)
@@ -242,7 +220,6 @@ private theorem decoded_jet_continuous [∀ p, NormedSpace ℂ (V p)]
 
 end LocalBundle
 
-run_cmd recordBoundary "GENUINE_HOM_DECODER_END"
 
 theorem exists_native_jet_continuous_coordinates :
     ∀ (V : S4StereographicMetric.S4 → Type u) (F : Type v)
@@ -301,7 +278,5 @@ theorem exists_native_jet_continuous_coordinates :
   simp only [PiLp.toLp_apply, LinearIsometry.norm_map]
   exact (hSpec p).2.2.2.2 L b hb
 
-run_cmd recordBoundary "INTRINSIC_NATIVE_NORM_AND_EXACT_COORDINATES_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeJetContinuousCoordinates

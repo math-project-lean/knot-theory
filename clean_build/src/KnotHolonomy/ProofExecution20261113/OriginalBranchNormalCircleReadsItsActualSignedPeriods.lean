@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBranchNormalBlowdownReadsItsActualOrderedCoordinates
 import KnotHolonomy.ProofExecution20261113.OriginalProperSourceRimReadsItsAnchoredNormalRotation
-import KnotHolonomy.Topology.CircleFundamentalGroup
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 noncomputable section

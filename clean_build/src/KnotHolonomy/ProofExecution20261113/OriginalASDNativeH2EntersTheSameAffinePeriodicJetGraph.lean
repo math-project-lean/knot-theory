@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise InnerProductSpace
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 340000
@@ -24,18 +24,6 @@ open KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalCellTestsMatchTheAct
 open KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyPeriodicInversePreservesActualRealCoefficientJets
 open KnotHolonomy.ProofExecution20261113.OriginalASDSameLocalizedWeakSourceEntersThePeriodicStrongGraph
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1189:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2c2d4ee0687e_B1189_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -147,7 +135,6 @@ private def literalOriginalJudgment : Prop :=
               ∀ i j, (fun z : Tor => T i j (In x) z) =ᵐ[muT]
                 V.indicator (fun z => u2 x (chart z) (Laff (dir i)) (Laff (dir j)))
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev V := Model 4
 private abbrev BaseLp (Q : Set V) (F : Type*) [NormedAddCommGroup F] :=
@@ -513,7 +500,6 @@ private theorem exact_core_dense {A : Type*} [NormedAddCommGroup A] [NormedSpace
   exact ⟨entry a, Set.mem_range_self a, rfl⟩
 
 
-run_cmd recordBoundary "BOUNDED_CUTOFF_AND_LOCAL_LEIBNIZ_JETS"
 
 
 private def reframe {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -656,7 +642,6 @@ private theorem derivatives_zero_off_support {F : Type*} [NormedAddCommGroup F] 
   intro w z
   simpa only [hz w] using derivative_congr_on hk.isOpen_compl (h1 z) w
 
-run_cmd recordBoundary "ACTUAL_AFFINE_DIRECTIONS_AND_RESTRICTED_HAAR_READ"
 
 
 
@@ -798,7 +783,6 @@ private theorem periodic_cut_jet_in_same_graph {r : ℕ}
     intro k m
     rw [hT f k i j m,hEq,jetSecond]
 
-run_cmd recordBoundary "ACTUAL_PERIODIC_FOURIER_FIRST_AND_SECOND_JETS_IDENTIFY_THE_SAME_RESOLVENT"
 
 
 
@@ -835,7 +819,6 @@ private theorem dense_continuous_eq {A B C : Type*} [TopologicalSpace B] [Topolo
     (h : ∀ a, f (e a) = g (e a)) (x : B) : f x = g x :=
   hd.induction_on (p := fun y => f y = g y) x (isClosed_eq hf hg) h
 
-run_cmd recordBoundary "CONTINUOUS_SLOT_TRANSPORT_AND_CLOSED_DENSE_EQUALITY"
 
 
 
@@ -883,7 +866,6 @@ private theorem rank_zero_reconstruct_second (f : Fin 4 → Fin 4 → Tensor) (u
   rw [rank_zero_reconstruct_first]
   simp only [rank_zero_reconstruct_first, Finset.smul_sum, smul_smul]
 
-run_cmd recordBoundary "B1171_SAME_PERIODIZATION_WITH_ALL_READ_GERMS"
 
 
 set_option linter.style.haveILetI false in
@@ -923,7 +905,6 @@ theorem the_actual_native_H2_enters_the_identical_affine_periodic_value_and_two_
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
   dsimp only
   intro hGeom s Q hQ hQU X hX read hRead r ads x0 Laff hjac hvol hbox chi hChi hChiQ J0 D T hJ hD hT
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_CHART_AND_SUPPLIED_NATIVE_CORE_READ")
   let E := S.bundle
   let J := S.adjoint
   let g := S.metricData.metric
@@ -981,7 +962,6 @@ theorem the_actual_native_H2_enters_the_identical_affine_periodic_value_and_two_
   have inValue (x : X) : In x = (vals x).1 - ∑ i : Fin 4, (vals x).2.2 i i := by
     simp only [In, _root_.sub_apply, _root_.sum_apply]
     rfl
-  run_tac liftM (recordBoundary "ACTUAL_B1174_HAAR_RETURN_AND_AFFINE_21_MAPS_TYPED")
   have hU : IsOpen U := C.uniformizing_open
   have hChiU : tsupport chi ⊆ U := hChiQ.trans hQU
   let coeHomeo : V ≃ₜ V := Laff.toHomeomorph.trans (Homeomorph.addLeft x0)
@@ -1062,7 +1042,6 @@ theorem the_actual_native_H2_enters_the_identical_affine_periodic_value_and_two_
           (fun z hzout => hz.2.2 (direction i) (direction j) (show physicalRead z ∈ cellSupportᶜ from hzout))
       rw [← h2 i j,full]
       exact Filter.Eventually.of_forall fun z => (hρ2 i j z).symm
-  run_tac liftM (recordBoundary "SAME_SMOOTH_CORE_HAS_ITS_ONE_PERIODIC_VALUE_AND_TWO_DERIVATIVES")
   have graphCore (a : Core) :
       J0 (In (entry a)) = (vals (entry a)).1 ∧
       (∀ i, D i (In (entry a)) = (vals (entry a)).2.1 i) ∧
@@ -1079,7 +1058,6 @@ theorem the_actual_native_H2_enters_the_identical_affine_periodic_value_and_two_
   have graph2 (i j : Fin 4) (x : X) : T i j (In x) = v2 i j x :=
     dense_continuous_eq _ _ ((T i j).continuous.comp In.continuous) (v2 i j).continuous entry hd
       (fun a => (graphCore a).2.2 i j) x
-  run_tac liftM (recordBoundary "ACTUAL_PERIODIC_GRAPH_EQUALITIES_ON_THE_SAME_NATIVE_COMPLETION")
   refine ⟨In,?_⟩
   intro x
   let raw0 : V → Tensor := fun z => (read x).1 z
@@ -1129,10 +1107,8 @@ theorem the_actual_native_H2_enters_the_identical_affine_periodic_value_and_two_
     rw [valueSecond]
     simp only [raw0, raw1, rank_zero_reconstruct_first]
     rfl
-  run_tac liftM (recordBoundary "LITERAL_AFFINE_PERIODIC_VALUE_GRADIENT_AND_HESSIAN")
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_native_H2_enters_the_identical_affine_periodic_value_and_two_jet_graph
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2EntersTheSameAffinePeriodicJetGraph

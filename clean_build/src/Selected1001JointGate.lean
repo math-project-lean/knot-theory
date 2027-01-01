@@ -1,0 +1,9 @@
+import GG06Original809Tuple
+import Incoming1000RegisteredPair
+set_option autoImplicit false
+open KnotHolonomy.ContractRevision20261117.SourceForward0306
+#check GG06Data.chart
+#check gg06_original809_same_full_tuple
+#check Geometry.GG02.Reentry1000.incoming1000_registered_axis_pair
+#print axioms Geometry.GG02.Reentry1000.incoming1000_registered_axis_pair
+#print axioms gg06_original809_same_full_tuple

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualChartCompactPointDetection
-import KnotHolonomy.ProofExecution20261021.Task0304ActualClosedSupportMVH4H3
 
 /-! Source-only actual finite chart-ball support gluing.
 ONE normalized restriction family is selected before all local classes.

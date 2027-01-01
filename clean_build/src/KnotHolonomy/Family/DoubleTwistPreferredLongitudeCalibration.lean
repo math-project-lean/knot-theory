@@ -1,5 +1,4 @@
 import KnotHolonomy.Family.DoubleTwistSpatialLongitudeWord
-import KnotHolonomy.ConcreteLongitude
 
 noncomputable section
 set_option autoImplicit false

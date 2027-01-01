@@ -2,8 +2,6 @@ import KnotHolonomy.Dots.Development.FixedConeBridge.NativeL2Descent
 import KnotHolonomy.Dots.Development.SingularAnalysis.NativeTensorCompactTest
 import KnotHolonomy.Dots.Development.SingularAnalysis.NativeCartesianTestRegularity
 import KnotHolonomy.Dots.Development.SingularAnalysis.RegularCoverNativeWeakTest
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeCoreLinear
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeMinimalHessian
 
 /-!
 # Actual native compact-core descent of tensor-equivariant graph sequences

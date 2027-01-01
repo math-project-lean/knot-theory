@@ -1,9 +1,5 @@
 import KnotHolonomy.FullContracts20261013.FloerGeometricContracts
-import KnotHolonomy.FullContracts20261013.HonestLift
 import KnotHolonomy.ProofExecution20261113.OriginalBoundarySobolevHasItsActualBanachModel
-import KnotHolonomy.Dots.Development.ManifoldConnections.ComplementRegularity
-import KnotHolonomy.Dots.Development.ManifoldConnections.CurvatureTensor
-import KnotHolonomy.Dots.Development.ChernSimonsFunctional.OrientedIntegral
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Algebra.Module.Rat
 import Mathlib.Topology.Algebra.Order.Archimedean

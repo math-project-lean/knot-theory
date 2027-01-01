@@ -16,17 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTruncationC
 
 universe u
 
-private def recordBoundary (phase : String) : IO Unit := do
-  let stderr ← IO.getStderr
-  stderr.putStrLn s!"B1451:{phase}:TIMING_ONLY {← IO.monoMsNow}"
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a5ac6ce59f96_B1451_BOUNDARIES.log" .append fun out => do
-      out.putStrLn s!"B1451:{phase}:TIMING_ONLY {← IO.monoMsNow}"
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false in
 theorem the_actual_scalar_order_truncation_commutes_with_the_same_end_and_body_cutoff_squares :
@@ -228,7 +217,6 @@ theorem the_actual_scalar_order_truncation_commutes_with_the_same_end_and_body_c
       exact hSlot x 0
     dsimp only [Rep, ASDDomains.PhysicalRealization, ASDDomains.zeroJet]
     rw [hZero]
-  run_tac liftM (recordBoundary "SAME_DEPENDENT_NATIVE_JET_RESTRICTION")
   let inc (a : Core l) : Xl := ⟨coreJet l a,by
     change coreJet l a ∈ (Xl : Set (Jet l))
     rw [hl]
@@ -293,7 +281,6 @@ theorem the_actual_scalar_order_truncation_commutes_with_the_same_end_and_body_c
     intro a
     change T (H (H a)) = L (L (T a))
     rw [hpoint (H a),hpoint a]
-  run_tac liftM (recordBoundary "SAME_THREE_FIRST_CUTOFFS_AND_SQUARES")
   refine ⟨T,endLow,bodyLow,endHigh,bodyHigh,hTnorm,hSlot,hRep,?_,?_⟩
   · intro a x hx
     refine ⟨down a,rfl,?_⟩
@@ -302,7 +289,6 @@ theorem the_actual_scalar_order_truncation_commutes_with_the_same_end_and_body_c
   · exact ⟨fun e => ⟨hEndLow e,hEndHigh e⟩, hBodyLow,hBodyHigh,hEndComm,hBodyComm,
       fun e => square_commute _ _ (hEndComm e),square_commute _ _ hBodyComm,hSqLow,hSqHigh⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_scalar_order_truncation_commutes_with_the_same_end_and_body_cutoff_squares
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTruncationCommutesWithTheSameThreePhysicalCutoffs

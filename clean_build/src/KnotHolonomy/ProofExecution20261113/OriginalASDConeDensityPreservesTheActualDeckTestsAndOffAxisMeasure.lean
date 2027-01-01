@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesThe
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1281:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1d44569ccb16_B1281_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -55,7 +43,6 @@ private def literalOriginalJudgment : Prop :=
         let pull := ((volume : Measure E).comap inc).withDensity (r ∘ inc);
         MeasurePreserving inc (pull.restrict (inc ⁻¹' W)) phys
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 private abbrev E4 := Model 4
@@ -88,7 +75,6 @@ private theorem deck_density_unchanged (ν : ℕ) (b : SmoothMetric (n := 2) (Mo
   congrArg (fun z : Model 2 => (ν : ℝ)⁻¹ * Real.sqrt (originalSurfaceMetricGram b z).det)
     (deck_base_unchanged ν k x)
 
-run_cmd recordBoundary "ACTUAL_CONE_DENSITY_SMOOTH_AND_DECK_BASE_FIXED"
 
 private theorem map_pulled_density {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     {μ : Measure X} {η : Measure Y} {f : X → Y} (hf : MeasurePreserving f μ η)
@@ -147,7 +133,6 @@ private theorem ambient_to_offAxis_and_back {W O AX : Set E4}
   rw [restrict_withDensity (he.measurable hW)]
   exact map_pulled_density hμ hr
 
-run_cmd recordBoundary "SAME_WEIGHTED_MEASURE_MAP_AND_NULL_AXIS_INCLUSION"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -205,7 +190,6 @@ theorem the_same_original_cone_density_controls_full_cover_and_punctured_tests :
   · intro O hO hSub
     exact ambient_to_offAxis_and_back hW.measurableSet hO hSub hAxis hr
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_cone_density_controls_full_cover_and_punctured_tests
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure

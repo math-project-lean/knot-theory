@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4NativeSobolevGraphHilbert
 import KnotHolonomy.ProofExecution20261113.S4NativeRegularityBallSquaredPartition
@@ -45,20 +44,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open MeasureTheory S4NativeRoundL2Quotient S4NativeMeasuredJetQuotient
 open scoped BigOperators _root_.Topology Manifold ContDiff TensorProduct InnerProductSpace Matrix Matrix.Norms.Elementwise ComplexConjugate MeasureTheory ENNReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B402:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0c1096bd2ded_B402_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B402" then
-    IO.FS.withFile "B402_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev E4 := S4StereographicMetric.E4
@@ -151,7 +136,6 @@ private theorem raw_difference_norm_sq
 
 end SectionAlgebra
 
-run_cmd recordBoundary "ORIGINAL_PARTITION_BALLS_AND_QUOTIENT_ALGEBRA_READY"
 
 section Patches
 
@@ -233,7 +217,6 @@ private def makePatch (D : CovariantDerivative (𝓡 4) TensorModel V)
           exact henergy)
   chart := hChart
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_AND_LOCAL_CHART_PATCH_INTERFACE_READY"
 
 variable [∀ p, NormedSpace ℂ (V p)]
 variable [gS : NormedAddCommGroup (NativeSec V)] [NormedSpace ℂ (NativeSec V)]
@@ -331,7 +314,6 @@ private theorem rellich_from_native_patches {H : Type v} [NormedAddCommGroup H] 
 
 end Patches
 
-run_cmd recordBoundary "EXACT_NATIVE_FINITE_ASSEMBLY_READY"
 
 private theorem actual_plus_patch_family :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -412,7 +394,6 @@ private theorem actual_plus_patch_family :
     simpa only [hCutoff] using hUnity p
   exact ⟨m, patch, hPartition⟩
 
-run_cmd recordBoundary "PLUS_ACTUAL_PATCH_FAMILY_READY"
 
 private theorem actual_minus_patch_family :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -493,7 +474,6 @@ private theorem actual_minus_patch_family :
     simpa only [hCutoff] using hUnity p
   exact ⟨m, patch, hPartition⟩
 
-run_cmd recordBoundary "MINUS_ACTUAL_PATCH_FAMILY_READY"
 
 theorem plus_actual_native_round_graph_rellich :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -591,7 +571,6 @@ theorem plus_actual_native_round_graph_rellich :
   obtain ⟨m, patch, hPartition⟩ := actual_plus_patch_family E A hA hC hHermitian
   exact rellich_from_native_patches D hZero hAdd hSmul hSecNorm core hDense incl hCoreData patch hPartition
 
-run_cmd recordBoundary "PLUS_EXACT_ROUND_GRAPH_RELLICH_READY"
 
 theorem minus_actual_native_round_graph_rellich :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -689,9 +668,7 @@ theorem minus_actual_native_round_graph_rellich :
   obtain ⟨m, patch, hPartition⟩ := actual_minus_patch_family E A hA hC hHermitian
   exact rellich_from_native_patches D hZero hAdd hSmul hSecNorm core hDense incl hCoreData patch hPartition
 
-run_cmd recordBoundary "MINUS_EXACT_ROUND_GRAPH_RELLICH_READY"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeRoundGraphRellich
 

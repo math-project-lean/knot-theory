@@ -24,12 +24,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameCyclicHeatPowersReadTheActua
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B752:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_FIBRE_COMPOSITIONS_BEGIN"
 
 private def orbit {B : Type*} (R : B → B) (p : B) : ℕ → B
   | 0 => p
@@ -189,7 +183,6 @@ private theorem additive_action_iterate {T : Type*} (L : ℝ → T → T)
     exact (congrFun (hGroup θ ((n : ℝ) * θ)) z).trans
       (congrArg (fun a => L a z) hAngle)
 
-run_cmd recordBoundary "TOTAL_AND_FIBRE_POWERS"
 
 private theorem coordinate_powers_at_orbit
     {B C A : Type*} {P M : B → Type*} (R Rinv : B → B) (hInv : LeftInverse Rinv R)
@@ -235,7 +228,6 @@ private theorem coordinate_powers_at_orbit
     | zero => exact (Nat.lt_irrefl 0 hr).elim
     | succ r => exact hPositive r
 
-run_cmd recordBoundary "IMAGE_AND_POSITIVE_AMBIENT_COORDINATE_POWERS"
 
 theorem the_same_original_cyclic_heat_action_has_its_actual_fibre_powers :
 letI : InnerProductSpace ℂ S4NativeSpinBundles.H4 :=
@@ -387,6 +379,5 @@ let S4 := S4StereographicMetric.S4;
     rw [readPlus p (XP p v), readMinus p (XM p w), ← atEndpoint p]
     exact hCoordinates.2 r hr p v w
 
-run_cmd recordBoundary "SAME_ANGLE_AND_ACTUAL_NATIVE_READOUTS"
 
 end KnotHolonomy.ProofExecution20261113.S4SameCyclicHeatPowersReadTheActualSpinAndGauge

@@ -11,12 +11,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalAxisFrameChangePreservesTheDeckConnectionLaw
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B869:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B866"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev K := Matrix (Fin 2) (Fin 2) ℂ
@@ -192,7 +186,6 @@ private theorem deck_smooth {O : Set E4} (θ : ℝ) (hRot : MapsTo (rotate θ) O
     adjointCLM.contDiff.comp_contDiffOn hComp
   exact matrix_mul_smooth (matrix_mul_smooth hAdj hδ) hH
 
-run_cmd recordBoundary "ACTUAL_SU2_MAURER_CARTAN_AND_FRAME_COEFFICIENTS"
 
 private theorem differentiate_frame
     {O : Set E4} (hO : IsOpen O) (θ : ℝ) (hRot : MapsTo (rotate θ) O O)
@@ -241,7 +234,6 @@ private theorem frame_law_algebra (H Hr Δ J B Br D Dr dΔ dJ : K)
     _ = J * (H.conjTranspose * (B * H + D)) := by
       rw [← mul_assoc Hr.conjTranspose Δ, ← hAdj, mul_assoc]
 
-run_cmd recordBoundary "EXACT_VARIABLE_DECK_DIFFERENTIAL_AND_FRAME_IDENTITY"
 
 theorem the_original_axis_frame_change_preserves_the_deck_connection_law :
 let E4 := S4StereographicMetric.E4;
@@ -318,7 +310,6 @@ let read := fun (A : OneForm) (x v : E4) => ∑ i : Fin 4, v i • A i x;
       (fderiv ℝ H x v) (fderiv ℝ H (rotate θ x) (rotate θ v)) (fderiv ℝ δ x v) (fderiv ℝ J x v)
       (right_unitary (hHG x hx)) (left_unitary (hHG _ (hRot hx))) rfl (he x hx) hDer (hConn x hx v)
 
-run_cmd recordBoundary "SAME_ADAPTED_FRAME_AND_ORIGINAL_CONNECTION_LAW"
 end KnotHolonomy.ProofExecution20261113.OriginalAxisFrameChangePreservesTheDeckConnectionLaw
 
 run_cmd do

@@ -15,23 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCompactWeakDerivativ
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal BigOperators InnerProductSpace BoundedContinuousFunction NNReal Pointwise FourierTransform
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B416:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_62bf63515b40_B416_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B416" then
-    IO.FS.withFile "B416_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -67,7 +50,6 @@ private theorem bump_covering_compact {K : Set E4} (hK : IsCompact K) :
     ⟨r, r + 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), lt_add_of_pos_right _ zero_lt_one⟩
   exact ⟨χ, hR.trans (Metric.ball_subset_ball (le_max_left _ _))⟩
 
-run_cmd recordBoundary "ACTUAL_COMPACT_L1_AND_TEST_CUTOFF_END"
 
 private def phaseLinear (ξ : E4) : E4 →L[ℝ] ℂ :=
   Complex.I • (Complex.ofRealCLM.comp ((2 * Real.pi) • innerSL ℝ ξ))
@@ -136,7 +118,6 @@ private theorem cutoffTest_derivative_at_ball (χ : ContDiffBump (0 : E4))
   change (positivePhase ξ x * phaseLinear ξ (basis i)) • e = _
   rw [phaseLinear_basis]
 
-run_cmd recordBoundary "ACTUAL_POSITIVE_PHASE_AND_REAL_DERIVATIVE_END"
 
 private theorem phase_integrable (ξ : E4) {f : E4 → Fiber} (hf : Integrable f μ₀) :
     Integrable (fun x => negativePhase ξ x • f x) μ₀ := by
@@ -200,7 +181,6 @@ private theorem weak_test_fourier_coordinate {K : Set E4}
         rw [integral_smul, integral_inner (phase_integrable ξ huI) e, fourier_phase_integral, smul_eq_mul]
   rw [← hLeft, hWeak, hRight, inner_smul_right, neg_mul, neg_neg]
 
-run_cmd recordBoundary "HERMITIAN_TEST_AND_POSITIVE_FOURIER_MULTIPLIER_END"
 
 set_option linter.unusedVariables false in
 theorem original_compact_weak_direction_fourier :
@@ -233,9 +213,7 @@ theorem original_compact_weak_direction_fourier :
   have h := weak_test_fourier_coordinate χ hBall ξ e i hu hg huI hgI hTest
   simpa only [e, EuclideanSpace.inner_single_left, map_one, one_mul] using h
 
-run_cmd recordBoundary "EXACT_ORIGINAL_FOURIER_WEAK_DERIVATIVE_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactWeakDerivativeFourier
 

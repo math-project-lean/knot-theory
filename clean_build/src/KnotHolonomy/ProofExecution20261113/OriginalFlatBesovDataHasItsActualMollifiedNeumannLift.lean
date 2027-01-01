@@ -5,31 +5,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFlatBesovDataHasItsActualMollifiedNeumannLift
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1042:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9ea2cd40ef89_B1042_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1042" then
-    IO.FS.withFile "B1042_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Function Metric
@@ -186,7 +168,6 @@ private theorem derivative_atom {k h : E3 → ℝ} (hk : Good k) (hh : ContDiff 
       (Eventually.of_forall hCalc)
     _ = _ := (integral_mul_restrict hk.2 _).symm
 
-run_cmd recordBoundary "FIXED_COMPACT_KERNEL_SMOOTH_ALL_PARAMETER_ORDERS"
 
 
 
@@ -348,7 +329,6 @@ private theorem scaled_derivative_atom {k h : E3 → ℝ} (hk : Good k) (hh : Co
       ring
     exact he.trans (by rw [ibp_fixed_kernel hk hg j,neg_neg]; rfl)
 
-run_cmd recordBoundary "EXACT_EUCLIDEAN_SCALED_DERIVATIVES_AND_MEAN_ZERO"
 
 
 
@@ -534,7 +514,6 @@ private theorem regular_moment_bound (p : ℝ) (hp : 1 < p)
       exact mul_le_mul' (power_bound hp0 (hB t ht)) (slice_point_bound p hp hk hh.continuous hM t)
     _ = _ := by rw [lintegral_const,hμ,mul_one]
 
-run_cmd recordBoundary "ACTUAL_COMPACT_KERNEL_MOMENTS_UNIFORMLY_IN_H"
 
 
 
@@ -733,7 +712,6 @@ private theorem singular_moment_bound (p : ℝ) (hp : 1 < p)
       exact scale_time_integral_bound p hp G hG hG0
     _ = _ := by simp only [C,mul_assoc]
 
-run_cmd recordBoundary "SIGNED_HAAR_DILATION_GIVES_THE_LITERAL_P_PLUS_TWO_KERNEL"
 
 
 
@@ -913,7 +891,6 @@ private theorem lift_compact (χ : ContDiffBump (0:ℝ)) (hOut : χ.rOut=1/2)
   apply ha
   simp [lift,he]
 
-run_cmd recordBoundary "SAME_SMOOTH_LIFT_WITH_EXACT_SIGNED_HESSIAN_AND_SUPPORT"
 
 
 
@@ -1030,7 +1007,6 @@ private theorem m0_sum_const {ι : Type*} [Fintype ι] [Nonempty ι]
   rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at h
   exact mul_le_mul' le_rfl h
 
-run_cmd recordBoundary "BOUNDARY_FINITE_BY_ACTUAL_B1039_AND_UNIFORM_COEFFICIENT_BOUNDS"
 
 
 set_option linter.unusedTactic false in
@@ -1153,7 +1129,6 @@ let E3 := EuclideanSpace ℝ (Fin 3);
     obtain ⟨h0,h1,h2⟩ := plateau_value_and_derivatives χ rfl a.2 ht hsmall i
     simp only [h0,h1,h2,one_mul,mul_zero,zero_mul,add_zero]
     rw [atom_cancel_kernel_mean (hK i j) (hK0 i j) hh.continuous]
-  run_tac liftM (recordBoundary "EXACT_OUTWARD_TRACE_AND_POSITIVE_TIME_HESSIAN_KERNEL")
   let H := baseMoment p h + diffMoment p h
   let P := C0 * H
   have hreg (k : E3 → ℝ) (hk : Good k) (hM : ∀ z, |k z| ≤ M)
@@ -1251,6 +1226,5 @@ let E3 := EuclideanSpace ℝ (Fin 3);
     _ = _ := by dsimp [P,C]; ring
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFlatBesovDataHasItsActualMollifiedNeumannLift

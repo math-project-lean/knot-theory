@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallCapHasItsActualPaddedReturn
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3SphereCapsHaveTheirActualAreaAndVolume
 
 noncomputable section
 
@@ -30,7 +29,7 @@ open OriginalNormalZeroBallJetsHaveTheirActualFlatCapRows (flatCollar)
 open OriginalUnitBallHasItsActualInteriorAndCapPartition (signed radial)
 open OriginalUnitBallCapHasItsActualPaddedReturn (ExpectedActualInverseCollar)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2500000
 set_option synthInstance.maxHeartbeats 100000

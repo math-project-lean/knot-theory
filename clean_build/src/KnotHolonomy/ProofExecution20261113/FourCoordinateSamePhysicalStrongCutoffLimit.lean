@@ -7,7 +7,7 @@ import KnotHolonomy.ProofExecution20261113.FourCoordinateOriginalRescaledCoeffic
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 open scoped Matrix.Norms.Elementwise
@@ -24,23 +24,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric KnotHolonomy.Full
 open MeasureTheory Set Filter
 open scoped _root_.Topology ContDiff ENNReal BigOperators Matrix Matrix.Norms.Elementwise BoundedContinuousFunction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B466:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_65f2f3a960f4_B466_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B466" then
-    IO.FS.withFile "B466_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev volume4 : Measure E4 := volume
 private abbrev Gram := Matrix (Fin 4) (Fin 4) ℝ
@@ -118,7 +101,6 @@ private theorem cutoff_field_converges {K : Set E4} (hK : MeasurableSet K)
     simpa only [Function.comp_apply, zero_mul] using ENNReal.Tendsto.mul_const hOfReal (Or.inr hTop)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hRate (fun _ => bot_le) hBound
 
-run_cmd recordBoundary "ORIGINAL_COMPACT_REPRESENTATIVE_AND_STRONG_L6_CUTOFF_READY"
 
 private abbrev positivePair (r : Fin 3) : Fin 6 := Fin.castLE (by decide : 3 ≤ 6) r
 
@@ -226,7 +208,6 @@ private theorem cutoff_contraction_of_row {m : ℕ} {O : Set E4} (hO : Measurabl
   · have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport (fun hm => h (hχO hm))
     simp only [hχx, zero_mul]
 
-run_cmd recordBoundary "LITERAL_SIGNED_NORMALIZED_COULOMB_AND_CUTOFF_ROWS_READY"
 
 theorem original_rescaled_same_physical_field_has_strong_w16_cutoff_limit :
   let μ : Measure E4 := volume;
@@ -453,8 +434,6 @@ theorem original_rescaled_same_physical_field_has_strong_w16_cutoff_limit :
   exact (FourCoordinateFlatCutoffStrongDerivativeLimit.original_flat_coulomb_cutoff_same_strong_weak_derivative_limit
     m K O hK hO hOK χ hχ hχC hχO optU optJ hOptU hOptJ hForceOriginal).2.2
 
-run_cmd recordBoundary "ACTUAL_SINGLE_PHYSICAL_LIMIT_ALL_EXACT_L6_CUTOFFS_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSamePhysicalStrongCutoffLimit

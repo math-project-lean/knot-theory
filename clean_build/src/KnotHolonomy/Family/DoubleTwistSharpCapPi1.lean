@@ -1,7 +1,6 @@
 import KnotHolonomy.Topology.DisconnectedVanKampen
 import KnotHolonomy.Topology.FiniteGeneratorUniversal
 import KnotHolonomy.Family.DoubleTwistSharpCapOpenCover
-import KnotHolonomy.Topology.FourPuncturedPlane
 
 /-! Actual whole sharp-cap fundamental groups from the frozen actual3D cover.
 All generic cover fields below are supplied by frozen actualgeometry proofs.

@@ -7,31 +7,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannHasItsActualReflectedTangentTower
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B993:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d04f43d2fd45_B993_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B993" then
-    IO.FS.withFile "B993_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -143,7 +125,6 @@ private theorem map_dirs_tangent (w : List Dir) : ∀ i ∈ w.map Subtype.val, i
   obtain ⟨ℓ, _, rfl⟩ := List.mem_map.mp hi
   exact ℓ.property
 
-run_cmd recordBoundary "ORIGINAL_COLLAR_FOLD_AND_THE_SAME_ORDERED_FORCING_WORDS"
 
 set_option linter.unusedTactic false in
 theorem the_original_ball_neumann_solution_has_its_reflected_all_tangential_weak_jets :
@@ -274,7 +255,6 @@ let E4 := S4StereographicMetric.E4;
   have hEllW (z : E4) (hz : z ∈ Q r) (ξ : Fin 4 → ℝ) :
       (1/2 : ℝ) * (∑ i, (ξ i)^2) ≤ ∑ i, ∑ j, ξ i * Aword [] i j z * ξ j := by
     simpa only [← hARead z hz] using hEll z hz ξ
-  run_tac liftM (recordBoundary "SAME_B970_SOLUTION_AND_B982_COEFFICIENTS")
   obtain ⟨hFeRaw, hForceRaw⟩ :=
     OriginalReflectedNeumannForcingHasItsActualTangentialWeakJets.the_original_even_reflected_forcing_has_all_actual_tangential_weak_derivatives
       r wide hr hrWide hClosedWide O f₀ fSmooth hSmooth hForcingAE
@@ -311,7 +291,6 @@ let E4 := S4StereographicMetric.E4;
     weak_direction_ae (hFR w).symm (hFR (w ++ [ℓ])).symm (hFTest w ℓ)
   have hEqTower : WeakEquation r (Aword []) (fun i z => gR i z) (FR []) :=
     weak_equation_congr hARead (fun i => (hgR i).symm) (hFe.trans (hFR []).symm) hEq
-  run_tac liftM (recordBoundary "SAME_B984_FORCING_WORD_TESTS_AND_ACTUAL_BASE_LP")
   intro N ρ
   obtain ⟨u, g, H, hU0, hG0, hSolved, hLinks⟩ :=
     OriginalReflectedNeumannHasItsFiniteTangentialWeakJetTower.the_same_reflected_neumann_equation_has_its_actual_finite_tangent_tower
@@ -336,6 +315,5 @@ let E4 := S4StereographicMetric.E4;
   exact weak_equation_congr (fun x hx i j => (hARead x (Metric.ball_subset_ball hρ hx) i j).symm)
     (fun _ => Filter.EventuallyEq.rfl) hForceRead he
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannHasItsActualReflectedTangentTower

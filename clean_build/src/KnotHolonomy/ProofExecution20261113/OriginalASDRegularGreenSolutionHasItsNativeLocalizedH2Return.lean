@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSamePhysicalGreenAndFirstJetsNormalizeToThePeriodicCell
 import KnotHolonomy.ProofExecution20261113.OriginalASDAffineH2InputUsesTheSameBoundedSixSlotTransfer
-import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedPhysicalWeakBodyHasItsActualLocalizedPeriodicH2Solution
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicH2ReturnsByItsSamePhysicalCutoff
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularCompactJetReturnPreservesItsExactReadAndOperatorSupport
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicEntranceAndReturnGiveItsActualPhysicalCutoffSquare
@@ -21,21 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularGreenSolutionHas
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1322:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1322_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_bb8f57d3039f_B1322_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev V4 := Model 4
 
@@ -75,7 +59,6 @@ private theorem inverse_read_ae {A B : Type} [MeasurableSpace A] [MeasurableSpac
   have hBack := (hEmb.ae_map_iff (p := fun y => p (g y))).mpr hpW
   rwa [hMap.map_eq, Measure.ae_ennreal_smul_measure_eq hc] at hBack
 
-run_cmd recordBoundary "ACTUAL_AFFINE_AND_INVERSE_MEASURE_HELPERS"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -279,7 +262,6 @@ theorem same_regular_physical_green_solution_returns_to_the_actual_localized_h2_
   obtain ⟨_,_,hBackPres,_,_,Transfer,_,_,_,_,_,_,hInput⟩ :=
     OriginalASDAffineH2InputUsesTheSameBoundedSixSlotTransfer.the_literal_affine_restriction_is_linear_on_the_same_six_actual_L2_inputs
       W0 Color iso x₀ L hJac hVol W Q hW.measurableSet hQMeas hQW
-  run_tac liftM (recordBoundary "SAME_AFFINE_AND_PERIODIC_SOLVER")
   have hQU : Q ⊆ U := hQW.trans hWU
   let S₁ : ASDSetup.Raw.{u} disk ν omega := { S with weight := fun _ => 1 }
   have hGeom₁ : S₁.GeometryConditions :=
@@ -307,7 +289,6 @@ theorem same_regular_physical_green_solution_returns_to_the_actual_localized_h2_
       rfl
     rw [hVal]
     exact hNativeSupport f k
-  run_tac liftM (recordBoundary "EXACT_ORDINARY_NATIVE_RETURN")
   intro u y du hWeak hJet
   let tile := Transfer (u,y,du)
   let f := Solve tile
@@ -415,6 +396,5 @@ theorem same_regular_physical_green_solution_returns_to_the_actual_localized_h2_
   rw [hReadValue]
   exact (hJet0 f).trans hVal
 
-run_cmd recordBoundary "SAME_NATIVE_REGULAR_H2_RETURN_AND_GLOBAL_SUPPORT"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularGreenSolutionHasItsNativeLocalizedH2Return

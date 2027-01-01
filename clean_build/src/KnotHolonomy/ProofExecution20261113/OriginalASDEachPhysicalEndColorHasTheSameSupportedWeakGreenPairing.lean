@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualPhysicalEndHasItsSpectralGreenIdentity
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarOperatorPreservesTheActualPhysicalSupport
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalSquarePartitionAssemblesTheSameNativeParametrix
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -19,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEachPhysicalEndColorHas
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1279:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c5b1b61c5cb9_B1279_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem real_integral_of_complex {A : Type*} [MeasurableSpace A]
     (μ : Measure A) (p q : A → ℂ) (x y : A → ℝ)
@@ -71,7 +57,6 @@ private theorem paired_real_part {A : Type*} [NormedAddCommGroup A] [InnerProduc
         inner ℝ x₀ y₀ + inner ℝ x₁ y₁ := by
   simp [Complex.mul_re]
 
-run_cmd recordBoundary "REAL_PART_AND_SAME_RESTRICTED_MEASURE"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -278,7 +263,6 @@ theorem the_same_original_physical_end_green_law_holds_for_each_supported_real_t
   refine ⟨Full, Local, hNorm, hFull, hLocal, ?_⟩
   intro read u ustar
   refine ⟨hGreen,?_⟩
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_PHYSICAL_CHART_AND_COMPLEX_GREEN")
   let S' : ASDSetup.Raw.{u} disk ν omega := { S with weight := fun p => (S.weight p)⁻¹ }
   have hRecSupport (Kphys : Set P) (hK : IsClosed Kphys) (s : Core)
       (hs : ∀ p : P, p ∉ Kphys → s.val.val p = 0) (p : P) (hp : p ∉ Kphys) :
@@ -318,7 +302,6 @@ theorem the_same_original_physical_end_green_law_holds_for_each_supported_real_t
       rw [h1,hRead0]
   have hZero (q : region e) : u sZ q = 0 ∧ ustar sZ q = 0 :=
     hSupport ∅ isClosed_empty sZ (fun p _ => hzTensor p) q (notMem_empty _)
-  run_tac liftM (recordBoundary "SAME_RECIPROCAL_NATIVE_SUPPORT_AND_ZERO_CORE")
   intro Kphys hK a b ha hab s hs hBand
   have hzBand (q : region e) : sZ.val.val q.val 0 = 0 := by rw [hzTensor, zero_apply]
   have hFirst :=
@@ -363,7 +346,5 @@ theorem the_same_original_physical_end_green_law_holds_for_each_supported_real_t
   exact (integral_restrict_eq_of_zero_outside (physVol e) D hD left hZeroL).trans
     (hInt.trans (integral_restrict_eq_of_zero_outside (physVol e) D hD right hZeroR).symm)
 
-run_cmd recordBoundary "BOTH_SAME_REAL_COLOR_WEAK_TESTS_ON_LITERAL_RESTRICTION"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEachPhysicalEndColorHasTheSameSupportedWeakGreenPairing

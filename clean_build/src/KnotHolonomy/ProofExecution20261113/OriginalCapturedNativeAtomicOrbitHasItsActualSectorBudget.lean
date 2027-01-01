@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCapturedNativeOrbitLimitsHaveTheirActualFiniteAtomicDefects
 import KnotHolonomy.ProofExecution20261113.OriginalCapturedNativeAtomicOrbitHasItsActualSectorBudget.FibreSupport
 import KnotHolonomy.ProofExecution20261113.OriginalCapturedNativeAtomicOrbitHasItsActualSectorBudget.AtomSupport
-import KnotHolonomy.ProofExecution20261113.OriginalSelectedWindowDeckOrbitsHaveTheirActualPhysicalSectorMass
-import KnotHolonomy.ProofExecution20261113.OriginalMaximalNativeCyclicAtlasHasItsActualFullLiftEnergy.TransportSupport
 
 noncomputable section
 open Set Filter MeasureTheory Manifold Bundle KnotHolonomy.FullContracts20261013
@@ -10,7 +8,7 @@ open KnotHolonomy.ProofExecution20261113
 open scoped _root_.Topology Classical BigOperators ENNReal NNReal Manifold ContDiff
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 14000000

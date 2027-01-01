@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPerturbedCoreHasItsActualEndRestrictions
-import KnotHolonomy.ProofExecution20261113.AdjointModelIdentification
-import KnotHolonomy.ProofExecution20261113.AdjointUnitaryConjugation
 import KnotHolonomy.ProofExecution20261113.OriginalNativeCompactInteriorHolonomyEnergy
 
 noncomputable section

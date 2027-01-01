@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
 import ClassificationOfSurfaces.Moise.ChartExtraction
-import ClassificationOfSurfaces.Moise.ElementaryMove
 
 set_option backward.isDefEq.respectTransparency false
 

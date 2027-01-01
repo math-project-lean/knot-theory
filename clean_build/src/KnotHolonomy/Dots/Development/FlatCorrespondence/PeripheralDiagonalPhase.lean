@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.AbelianStabilizer
 import KnotHolonomy.Dots.Development.SingularAnalysis.CompatibleCoverPhase
-import KnotHolonomy.Dots.Development.SmoothTorusDescent.LocalLift
 
 /-! The actual full-SU2 centralizer of a prescribed noncentral diagonal
 meridian, retaining the literal circle phase. This is the algebraic boundary

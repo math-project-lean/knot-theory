@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEndClosedScalarOneFormHasItsActualGlobalPrimitive
 import KnotHolonomy.ProofExecution20261113.OriginalScalarNativeGraphCutoffEnergyUsesItsActualTrace
-import KnotHolonomy.FullContracts20261013.BoundaryConeMetric
 
 noncomputable section
 

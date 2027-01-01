@@ -17,21 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLinearRankZeroPhysicalR
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1332:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1332_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_13ddb17c0949_B1332_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev ZeroIndex := TensorHSReadout.Index 4 ASDDomains.coefficientDimension 0
 
@@ -79,7 +64,6 @@ private theorem linear_representatives {P Z : Type*} [MeasurableSpace P]
   exact ⟨(lr f).property, ((lr f).property.coeFn_toLp).symm.trans
     (EventuallyEq.of_eq (congrArg (fun h : Lp Z 2 μ => (fun p => h p)) hValue))⟩
 
-run_cmd recordBoundary "LINEAR_REPRESENTATIVE_SPLITS_ACTUAL_LP"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -196,7 +180,6 @@ theorem the_actual_weighted_scalar_completions_have_one_linear_physical_represen
       rw [zeroCoordinates_apply,one_mul]
       rfl
     exact hRead.trans hF
-  run_tac liftM (recordBoundary "EXACT_RANK_ZERO_FIBRE_INVERSE")
   refine ⟨Rep,Phys,hRep,?_,hPoint,?_⟩
   · intro f h r
     funext p
@@ -209,6 +192,5 @@ theorem the_actual_weighted_scalar_completions_have_one_linear_physical_represen
     change (fun p : P => read (Phys (z0 k a)) p) =ᵐ[μ] fun p => S.weight p • (z0 k a) p
     exact ((hRep (z0 k a)).2).mono fun p hp => (hPoint (z0 k a) p).trans (congrArg (S.weight p • ·) hp)
 
-run_cmd recordBoundary "EXACT_LINEAR_PHYSICAL_REALIZATION_OF_ALL_ORDERS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLinearRankZeroPhysicalRepresentativesFeedItsSameEndGraph

@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalDiskGaussDegreeHasItsFixedOutwardInteger
-import KnotHolonomy.Family.DoubleTwistComplementInfinity
-import KnotHolonomy.Family.KnotComplementPathConnected
 
 noncomputable section
 set_option autoImplicit false

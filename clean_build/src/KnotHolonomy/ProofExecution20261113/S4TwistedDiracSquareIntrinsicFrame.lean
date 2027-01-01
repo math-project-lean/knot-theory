@@ -45,23 +45,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B204:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5d79fd09b84d_B204_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B204" then
-    IO.FS.withFile "B204_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def projectedDirection (i : Fin 5) (q : S4) : TangentSpace (𝓡 4) q :=
   S4NativeProjectedConnection.tangentProjection q (EuclideanSpace.single i (1 : ℝ))
@@ -72,7 +55,6 @@ private theorem projectedDirection_differentiableAt (i : Fin 5) (p : S4) :
   (S4TwistedDiracSmooth.projected_constant_field_smooth
     (EuclideanSpace.single i (1 : ℝ))).contMDiffAt.mdifferentiableAt (by simp)
 
-run_cmd recordBoundary "PLUS_BEGIN"
 
 theorem twistedDiracSquarePlus_intrinsic_frame :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -222,9 +204,7 @@ theorem twistedDiracSquarePlus_intrinsic_frame :
   rw [hProjected, hTrace]
   simp only [hEach, hGauge]
 
-run_cmd recordBoundary "PLUS_END"
 
-run_cmd recordBoundary "MINUS_BEGIN"
 
 theorem twistedDiracSquareMinus_intrinsic_frame :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -374,8 +354,6 @@ theorem twistedDiracSquareMinus_intrinsic_frame :
   rw [hProjected, hTrace]
   simp only [hEach, hGauge]
 
-run_cmd recordBoundary "MINUS_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedDiracSquareIntrinsicFrame

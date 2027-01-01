@@ -17,20 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeRadialHeatTransportMoment
 universe u
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B639:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_413137efb805_B639_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B639" then
-    IO.FS.withFile "B639_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev ChartPair := E4 × E4
 
@@ -117,7 +103,6 @@ private theorem interval_parameter_fderiv {A : Type u}
     have hAt := hG.differentiableOn (by norm_num) (x, t) (hKU ⟨hx, hu ht⟩)
     exact (hAt.differentiableAt (hU.mem_nhds (hKU ⟨hx, hu ht⟩))).hasFDerivAt.comp x hPair
 
-run_cmd recordBoundary "DOMINATED_JOINT_PARAMETER_DERIVATIVE"
 
 private theorem interval_parameter_smooth (n : ℕ)
     {A : Type u} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
@@ -162,7 +147,6 @@ private theorem moment_smooth {A : Type u}
       (hF.comp hScale.contDiffOn (fun _ hp => hp))
   exact ((contDiffOn_infty.mpr fun n => interval_parameter_smooth n hΩ hU hG hRect)).neg
 
-run_cmd recordBoundary "ORIGINAL_MOMENT_JOINT_SMOOTHNESS_IN_BOTH_COORDINATES"
 
 private theorem radialPoint_continuous (z : ChartPair) : Continuous (radialPoint z) := by
   exact (continuous_id.smul continuous_const).prodMk continuous_const
@@ -242,7 +226,6 @@ private theorem moment_transport {A : Type u}
   rw [hValues] at hLeft
   exact hLeft.unique hRight
 
-run_cmd recordBoundary "LITERAL_RADIAL_SUBSTITUTION_AND_EULER_EQUATION"
 
 private theorem equation_determines_ray {A : Type u}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
@@ -294,7 +277,6 @@ private theorem equation_determines_ray {A : Type u}
   rw [hZero, hOne, sub_zero, intervalIntegral.integral_neg] at hFTC
   exact hFTC.symm
 
-run_cmd recordBoundary "SAME_RAY_UNIQUENESS_AND_DIAGONAL"
 
 theorem original_radial_heat_transport_moment_is_smooth_and_unique :
     ∀ (A : Type u) [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A],
@@ -333,7 +315,5 @@ theorem original_radial_heat_transport_moment_is_smooth_and_unique :
   · intro W hW hEq
     exact equation_determines_ray hj hY hF.continuousOn hW hEq
 
-run_cmd recordBoundary "ORIGINAL_WHOLE_TRANSPORT_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeRadialHeatTransportMoment

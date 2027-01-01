@@ -16,18 +16,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4PhysicalGaussianParametrixInitialIdentity
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B668:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_32887a249c08_B668_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B668" then
-    IO.FS.withFile "B668_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 local instance : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace
 local instance : BorelSpace S4 := S4RoundVolume.borelSpace
@@ -153,7 +141,6 @@ private theorem gaussian_far_pointwise {t : ℝ} (ht : 0 < t) {p q : S4}
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hExp (by norm_num))
     (gaussian_nonnegative _ _ _)
 
-run_cmd recordBoundary "ACTUAL_ROUND_MASS_AND_GAUSSIAN_TAIL"
 
 private def cutoff (s : ℝ) : ℝ := max 0 (min 1 (2 - 2*(s/cutRadius)))
 
@@ -243,7 +230,6 @@ private theorem continuous_eval {X : Type*} [TopologicalSpace X] {m : ℕ}
   rw [hEq]
   exact continuous_finsetSum _ (fun i _ => ((PiLp.continuous_apply _ _ i).comp hf).smul (hK (b i)))
 
-run_cmd recordBoundary "ACTUAL_CONTINUOUS_VARYING_COLUMNS"
 
 section CutoffInitial
 
@@ -342,7 +328,6 @@ private theorem cutoff_tail (p : S4) (v : ContinuousMap S4 F)
 
 end CutoffInitial
 
-run_cmd recordBoundary "ACTUAL_B637_CUTOFF_MASS_AND_CONTINUOUS_BOUNDARY_TAIL"
 
 private theorem tendsto_ennreal_power_at_zero {a : ℝ} (ha : 0 < a)
     {g : ℝ → ℝ≥0∞} (hg : Tendsto g rightZero (𝓝 (0 : ℝ≥0∞))) :
@@ -415,7 +400,6 @@ private theorem strong_L2_initial
   change Tendsto (fun t => edist (intoL2 (Ft t)) (intoL2 f)) rightZero (𝓝 (0 : ℝ≥0∞))
   exact hRoot.congr (fun t => (hDist t).symm)
 
-run_cmd recordBoundary "NATIVE_L2_DOMINATED_CONVERGENCE"
 
 section Assemble
 
@@ -477,7 +461,6 @@ private theorem parametrix_initial_forward
       _ ≤ (C*‖f‖)*M := integral_norm_le_mass (round_integrable (hCol t ht h1 p))
         hp.1 (by positivity) hp.2 hNorm
       _ = _ := by ring
-  run_tac do liftM (recordBoundary "LITERAL_BOCHNER_OPERATOR_AND_UNIFORM_NORM")
   have hPoint (p : S4) : Tendsto (fun t : ℝ => Ft t p) rightZero (𝓝 (f p)) := by
     obtain ⟨e⟩ := hExp p
     let u : ContinuousMap S4 (Fiber n) :=
@@ -521,13 +504,11 @@ private theorem parametrix_initial_forward
     convert hSum using 1
     funext t
     abel
-  run_tac do liftM (recordBoundary "ACTUAL_POINTWISE_NATIVE_INITIAL_IDENTITY")
   exact ⟨Ft, (fun t ht h1 p => ⟨round_integrable (hCol t ht h1 p), hValue t ht h1 p⟩),
     ⟨C*M, mul_nonneg hC hM.le, hB⟩, hPoint, strong_L2_initial Ft f hB hPoint⟩
 
 end Assemble
 
-run_cmd recordBoundary "CONTINUOUS_NORMALIZED_PARAMETRIX_AND_STRONG_INITIAL_VALUE"
 
 private def exactParametrixInitialClaim : Prop :=
     letI : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace
@@ -574,6 +555,5 @@ theorem original_finite_physical_gaussian_parametrix_converges_in_native_l2 :
       (hApprox t ht h1 (p,q) v)
   exact parametrix_initial_forward n P K U hExp hU hDiag hK C hC hForward f hP
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4PhysicalGaussianParametrixInitialIdentity

@@ -17,24 +17,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisTubeStereographicJacobian
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B728:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_87bfc5134d88_B728_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B728" then
-    IO.FS.withFile "B728_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
@@ -232,7 +214,6 @@ private theorem radial_inner_2 {V : Type*} [NormedAddCommGroup V] [InnerProductS
   field_simp
   ring
 
-run_cmd recordBoundary "ORIGINAL_COORDINATE_SPLIT_AND_MATRIX_DETERMINANTS"
 
 private structure NormalData (p : S4) where
   exp : Perp p → E5
@@ -421,7 +402,6 @@ private theorem sinc_positive {s : ℝ} (h0 : 0 ≤ s) (hπ : s < Real.pi / 2) :
     have hp : 0 < s := lt_of_le_of_ne h0 (Ne.symm hs)
     exact div_pos (Real.sin_pos_of_pos_of_lt_pi hp (by linarith [Real.pi_pos])) hp
 
-run_cmd recordBoundary "NORMAL_EXPONENTIAL_GRAM_AND_STEREOGRAPHIC_CHAIN_RULE"
 
 private def nativeNormalData (p : S4) : NormalData p :=
   Classical.choice (show Nonempty (NormalData p) from by
@@ -657,7 +637,6 @@ private theorem chart_smooth_on {U : Set E4} (G : E4 → S4)
   rw [hEq]
   exact hc.comp hg.contDiffOn hMaps
 
-run_cmd recordBoundary "ACTUAL_B635_B727_STEREOGRAPHIC_ADAPTERS"
 
 theorem actual_fixed_tube_chart_has_the_round_cos_squared_sinc_jacobian :
 let E2 := EuclideanSpace ℝ (Fin 2);
@@ -724,7 +703,6 @@ let hole := {p : S4 | (p : E5) 1 = 0 ∧ (p : E5) 2 = 0 ∧ (p : E5) 0 ≤ 0};
     have hh := hMain.2 x i j
     rw [flat_value x] at hh
     exact hh
-  run_tac do liftM (recordBoundary "EXACT_TANGENTIAL_NORMAL_AND_ZERO_MIXED_GRAM_BLOCKS")
   refine ⟨hMain.1, hGram, ?_⟩
   intro ε hε hπ U tube
   have hrCont : Continuous r := by
@@ -752,7 +730,6 @@ let hole := {p : S4 | (p : E5) 1 = 0 ∧ (p : E5) 2 = 0 ∧ (p : E5) 0 ≤ 0};
       have hpre : σ p ∈ G '' U := hImage.symm ▸ hp
       obtain ⟨x, hx, hg⟩ := hpre
       exact ⟨x, hx, (congrArg (fun q : S4 => τ₀ q) hg).trans (stereo_right p)⟩
-  run_tac do liftM (recordBoundary "SAME_TUBE_IMAGE_AND_THE_ORIGINAL_STEREOGRAPHIC_INVERSE")
   refine ⟨hU, hChart, hCI, hLeft, hImage, hCImage, ?_⟩
   intro x hx
   have hDet : Matrix.det (gram x) = (tangential x)^2 * (Real.sinc (r' x))^2 :=
@@ -774,6 +751,5 @@ let hole := {p : S4 | (p : E5) 1 = 0 ∧ (p : E5) 2 = 0 ∧ (p : E5) 0 ≤ 0};
       sigma_smooth sigma_metric (fun x => (S4StereographicMetric.conformalFactor_positive x).le) hDiff hEv
   exact ⟨hDet, hSqrt, hJac.symm.trans hSqrt⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisTubeStereographicJacobian

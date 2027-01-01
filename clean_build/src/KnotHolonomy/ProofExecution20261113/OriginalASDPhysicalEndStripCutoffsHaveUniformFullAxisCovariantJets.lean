@@ -20,18 +20,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1481:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_eb9418871dc7_B1481_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private def scalarJet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (Γ : V → V → V → V) (f : V → ℝ) : (k : ℕ) → V → (Fin k → V) → ℝ :=
@@ -77,7 +65,6 @@ private theorem scalarJet_zero {V : Type*} [NormedAddCommGroup V] [NormedSpace �
     rw [hSection, fderiv_const_apply]
     simp only [_root_.zero_apply, ih, Finset.sum_const_zero, sub_zero]
 
-run_cmd recordBoundary "RECURSIVE_COVARIANT_JETS_AGREE_ON_OPEN_GERMS_AND_VANISH_FOR_ZERO"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -167,7 +154,6 @@ theorem the_same_original_end_strip_cutoffs_have_supported_uniform_full_axis_cov
   obtain ⟨_,hProfileSmooth,_,_,_,_,hOrdinary,_,_⟩ :=
     OriginalASDEndStripProfilesHaveEveryUniformOrdinaryDerivative.the_actual_end_strip_and_plateau_profiles_have_uniform_supported_derivatives_at_every_finite_order
   choose D hD hDerivBound using hOrdinary
-  run_tac liftM (recordBoundary "ACTUAL_SIMULTANEOUS_CUTOFFS_AND_ORDER_ONLY_PROFILE_BOUNDS")
   refine ⟨hBand,endWeight,bodyWeight,localCut,hEndSmooth,hBodySmooth,hBodyCompact,hAtEnd,hOutside,
     hLocal,hSum,hSquares,D,hD,?_⟩
   intro s e C V U F O time
@@ -198,7 +184,6 @@ theorem the_same_original_end_strip_cutoffs_have_supported_uniform_full_axis_cov
   have hZero (k : ℕ) (x : V) (hx : x ∈ U) (v : Fin k → V) (hOut : F x ∉ Am e a) :
       J k x v = 0 :=
     (scalarJet_eqOn Γ hW hGermZero k x ⟨hx,hOut⟩ v).trans (scalarJet_zero Γ k x v)
-  run_tac liftM (recordBoundary "SAME_CUTOFF_PROFILE_ON_ACTUAL_END_AND_ZERO_GERM_OUTSIDE_ITS_COMPACT_STRIP")
   have hLocalJet (k : ℕ) (x : V) (hx : x ∈ O) (v : Fin k → V) :
       J k x v = iteratedDeriv k (c p a) (time x) * ∏ i, fderiv ℝ time x (v i) ∧
       |J k x v| ≤ |iteratedDeriv k (c p a) (time x)| * ∏ i, Real.sqrt (m x (v i) (v i)) := by
@@ -215,8 +200,6 @@ theorem the_same_original_end_strip_cutoffs_have_supported_uniform_full_axis_cov
   · rw [hZero k x hx v (fun hIn => hxo (hCutoffInsideEnd x hx hIn)), abs_zero]
     exact mul_nonneg (hD k).le hProdNonneg
 
-run_cmd recordBoundary "SAME_ORIGINAL_STRIP_CUTOFFS_HAVE_SUPPORTED_UNIFORM_ALL_ORDER_JETS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndStripCutoffsHaveUniformFullAxisCovariantJets

@@ -22,18 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4LiteralNativeHeatFamilyGraphAndS
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B689:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a04b408169f0_B689_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B689" then
-    IO.FS.withFile "B689_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private def exactLiteralNativeHeatGraphClaim : Prop :=
     let S4 := S4StereographicMetric.S4
@@ -210,7 +198,6 @@ theorem the_same_literal_native_heat_family_has_the_exact_squared_graph_and_schu
   obtain ⟨k, a, ρ, Uloc, R, C₀, C₁, ha, haHalf, hC₀, hC₁, hρSmooth, hρBounds, hWeights,
     hUlocSmooth, hUlocDiagonal, hLocalJoint, hPatchSupport, hUSmooth, hUDiagonal,
     hGlobalSmooth, hEvolution, hEstimates⟩ := hFamily
-  run_tac do liftM (recordBoundary "B688_SINGLE_LITERAL_NATIVE_HEAT_FAMILY")
 
   let poly := fun (i : Fin k) (t : ℝ) (w : S4 × S4) =>
     ∑ j ∈ Finset.range (m + 2 + 1), t ^ j • Uloc i j w
@@ -246,10 +233,8 @@ theorem the_same_literal_native_heat_family_has_the_exact_squared_graph_and_schu
     hUSmooth hUDiagonal (fun t ht y v => (hGlobalSmooth t ht v).2 y) hGraphEvolution C₀ C₁ hC₀ hC₁
     (fun t ht w v => ⟨(hEstimates t ht.1 ht.2 w v).1, (hEstimates t ht.1 ht.2 w v).2.1⟩)
     (fun t ht w v => (hEstimates t ht.1 ht.2 w v).2.2)
-  run_tac do liftM (recordBoundary "B682_SAME_COEFFICIENTS_EXACT_DIRAC_SQUARE_AND_SCHUR")
   exact ⟨k, a, ρ, Uloc, R, C₀, C₁, ha, haHalf, hC₀, hC₁, hρSmooth, hρBounds, hWeights,
     hUlocSmooth, hUlocDiagonal, hPatches, hPatchSupport, hSumSupport, hOutput⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4LiteralNativeHeatFamilyGraphAndSchurReadout

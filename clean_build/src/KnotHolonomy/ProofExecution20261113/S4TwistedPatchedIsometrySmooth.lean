@@ -1,10 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4FundamentalUnitaryColumns
 import KnotHolonomy.ProofExecution20261113.S4TwistedPatchedFiberIsometries
 import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryCoordinateSmooth
-import KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts
-import KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle
-import KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory
-import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordSmooth
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
@@ -35,23 +31,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4TwistedPatchedIsometrySmooth
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B232:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9174fce168ce_B232_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B232" then
-    IO.FS.withFile "B232_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev BlockIndex := Fin 2 × Fin 2
 private abbrev BlockModel := EuclideanSpace ℂ BlockIndex
@@ -85,7 +64,6 @@ private theorem weighted_block_smooth (n : ℕ) (i : Fin n) (r : S4 → ℝ)
   exact contMDiff_fst.prodMk ((hr.comp contMDiff_fst).smul
     ((blockProjection n i).contDiff.contMDiff.comp contMDiff_snd))
 
-run_cmd recordBoundary "REAL_BLOCK_MAP_END"
 
 section BundleProofs
 
@@ -142,7 +120,6 @@ private theorem patched_forward_smooth (n : ℕ) (ρ : Fin n → S4 → ℝ) (U 
   rw [heq]
   exact e.toContinuousLinearMap.contDiff.contMDiff.comp hF
 
-run_cmd recordBoundary "WEIGHTED_FORWARD_END"
 
 variable [∀ p, NormedSpace ℝ (V p)] [VectorBundle ℝ TensorModel V]
 
@@ -220,7 +197,6 @@ private theorem patched_inverse_smooth (n : ℕ) (ρ : Fin n → S4 → ℝ) (U 
 
 end BundleProofs
 
-run_cmd recordBoundary "WEIGHTED_INVERSE_AND_SUM_END"
 
 theorem exists_twisted_patched_isometry_smooth :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -316,6 +292,5 @@ theorem exists_twisted_patched_isometry_smooth :
   · exact patched_inverse_smooth (V := TwistedMinus E) n ρ Uminus hρ hMsupp hMopen cm
       (fun i => (hM i).2) (fun p y => Jminus p y) hJminus
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedPatchedIsometrySmooth

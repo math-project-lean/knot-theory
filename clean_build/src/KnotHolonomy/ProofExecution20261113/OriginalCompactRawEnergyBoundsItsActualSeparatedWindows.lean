@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSeparatedRawWindowsUseTheirActualCommonSubsequence
-import KnotHolonomy.ProofExecution20261113.OriginalNativeCurvatureObservationsFeedTheirActualInnerPlateau
 
 noncomputable section
 

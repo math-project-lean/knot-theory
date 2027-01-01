@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.GaugeGeometry.NativeCoordinateCurvature
-import KnotHolonomy.Dots.Development.ReferenceConnection.Pullback
 
 /-! Exact native pullback identities for genuinely differentiable sections.
 These use only the existing canonical tangent form and actual manifold derivative. -/

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeGaugeActionEndJetLimits
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualGaugeGroupFromItsPositiveEndJets
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 noncomputable section
 open Set Filter MeasureTheory

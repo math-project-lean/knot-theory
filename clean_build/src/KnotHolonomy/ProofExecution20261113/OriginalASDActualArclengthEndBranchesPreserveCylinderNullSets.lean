@@ -17,21 +17,6 @@ open scoped SchwartzMap LineDeriv
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualArclengthEndBranchesPreserveCylinderNullSets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1311:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1311_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_eda05a018ae2_B1311_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -123,7 +108,6 @@ theorem the_literal_time_first_cover_transfers_both_joint_cylinder_representativ
   refine ⟨hΩ,hO,?_,hp,hSpace,?_⟩
   · intro y hy hyNative
     exact (hOn y hy).trans (regularCoveredParam_apply K n b ⟨arc.symm y,hyNative⟩)
-  run_tac liftM (recordBoundary "SAME_ARCLENGTH_DOMAIN_AND_ACTUAL_SPATIAL_DEGREE_MEASURE")
   let T : Set ℝ := Ioi 1
   let ι : Time → ℝ := Subtype.val
   have hT : MeasurableSet T := isOpen_Ioi.measurableSet
@@ -159,7 +143,6 @@ theorem the_literal_time_first_cover_transfers_both_joint_cylinder_representativ
       ((Measure.absolutelyContinuous_of_le Measure.restrict_le_self).smul_left (n : ℝ≥0∞))
   have hXY : Measurable xy := (hp.comp hsp.measurable).prodMk (hPos.comp hts.measurable)
   have hFull : Measurable full := (hp.comp hsp.measurable).prodMk hts.measurable
-  run_tac liftM (recordBoundary "SAME_POSITIVE_TIME_COMAP_AND_TOTALIZED_READ")
   intro E coord hCoord hE
   have hPre : coord ⁻¹' O = T ×ˢ Ω := by
     ext z
@@ -197,7 +180,6 @@ theorem the_literal_time_first_cover_transfers_both_joint_cylinder_representativ
   have hQFull : Measure.QuasiMeasurePreserving full (dv.restrict O) (baseVol.prod dt) :=
     ⟨hFull,by rw [hMapFull]; exact hμ.prod (Measure.absolutelyContinuous_of_le Measure.restrict_le_self)⟩
   refine ⟨hQXY,hQFull,hMapXY,hMapFull,?_⟩
-  run_tac liftM (recordBoundary "SAME_JOINT_POSITIVE_AND_FULL_CYLINDER_MEASURE_MAPS")
   intro e U hU hUcompact hSource he heInv hImage A
   let Jac : V → ℝ := fun x => |LinearMap.det (fderiv ℝ (fun z : V => e z) x).toLinearMap|
   let ρ : V → ℝ≥0∞ := fun x => ENNReal.ofReal (Jac x)
@@ -220,6 +202,5 @@ theorem the_literal_time_first_cover_transfers_both_joint_cylinder_representativ
     hJacMap.quasiMeasurePreserving.mono hSourceAC hTargetAC
   exact ⟨hBranch,hQXY.comp hBranch,hQFull.comp hBranch⟩
 
-run_cmd recordBoundary "SAME_ACTUAL_PHYSICAL_BRANCH_TRANSFERS_BOTH_CYLINDER_NULL_SETS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualArclengthEndBranchesPreserveCylinderNullSets

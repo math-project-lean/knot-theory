@@ -1,13 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframeRegularity
 import KnotHolonomy.Dots.Development.SphereIntegration.ConeHessianSupport
-import KnotHolonomy.Dots.Development.SphereIntegration.CoordinateFrame
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoordinateGram
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeDivergenceGeometry
-import KnotHolonomy.Dots.Development.GaugeGeometry.ManifoldMatrixCalculus
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeConcrete
 import KnotHolonomy.Dots.Development.GaugeGeometry.NativeHilbertGauge
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeExterior
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
@@ -21,7 +15,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeVolumeCoordinates
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
@@ -29,13 +22,6 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import Mathlib.MeasureTheory.Measure.WithDensity
 import KnotHolonomy.ProofExecution20261021.Task0608OriginalKernelCoreWeakTests
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementBasedGauge
-import KnotHolonomy.Dots.Development.SphereIntegration.ComplementChart
-import KnotHolonomy.Geometry.OrientedSphereChart
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeFibers
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeSmoothDifferential
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeHodgeRegularity
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeSmoothDivergence
 import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.Normed.Operator.LinearIsometry

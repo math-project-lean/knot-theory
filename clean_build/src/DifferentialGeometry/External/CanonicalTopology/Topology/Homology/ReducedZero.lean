@@ -1,5 +1,4 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroAugmentation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
 import Mathlib.Algebra.Module.Submodule.Equiv
 
 /-! # Reduced H0 as the kernel of the actual normalized augmentation -/

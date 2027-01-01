@@ -45,11 +45,6 @@ namespace KnotHolonomy.ProofExecution20261021.SourceOriginalPhiConstructorAPI
 open private actual_phi_of_compact_harmonic from
   KnotHolonomy.ProofExecution20261021.Task0608KernelPhiR1
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPhiConstructorAPI.LAST.txt"
-    "PHI_CONSTRUCTOR:01:RESOLVED_PRIVATE_NOT_PASS")
-  Lean.logInfo "PHI_CONSTRUCTOR:01:RESOLVED_PRIVATE_NOT_PASS"
 
 /-- The exact existing original Phi constructor, with unchanged original K/H/A/metric. -/
 theorem actualPhi_of_compact_harmonic :
@@ -95,9 +90,5 @@ theorem actualPhi_of_compact_harmonic :
       (groupCohomology.H0 (adjointRep rho) × meridionalH1Image rho mu)) :=
   @actual_phi_of_compact_harmonic
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPhiConstructorAPI.LAST.txt"
-    "PHI_CONSTRUCTOR:02:SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "PHI_CONSTRUCTOR:02:SOURCE_EOF_NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261021.SourceOriginalPhiConstructorAPI

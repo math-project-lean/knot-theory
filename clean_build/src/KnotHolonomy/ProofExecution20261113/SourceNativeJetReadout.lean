@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.NativeTensorComponents
-import KnotHolonomy.ProofExecution20261113.SourceFirstJetReadout
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 
 noncomputable section

@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTargetChernSimonsHasItsActualBanachQuadratic
-import KnotHolonomy.ProofExecution20261113.OriginalTargetCoreHasItsActualIntegrableChernSimonsStrip
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeBochner
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Topology.Algebra.Module.Multilinear.Basic

@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeParametrixStrongZeroAndRes
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B679:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f279f447beb9_B679_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B679" then
-    IO.FS.withFile "B679_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev band : Set ℝ := Ioc 0 1
 private abbrev rightZero : Filter ℝ := 𝓝[Ioi (0 : ℝ)] 0
@@ -120,7 +108,6 @@ private theorem extend_at_zero
     have hPos := ((hCont t ⟨hpos, ht.2⟩).mono_left hFine).congr' hEq
     simpa only [g, ite_eq_left hpos] using hPos
 
-run_cmd recordBoundary "UNIFORM_STRONG_LIMIT_AND_TIME_EXTENSION"
 section ProjectedTests
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
@@ -158,7 +145,6 @@ private theorem projected_tests_dense
 
 end ProjectedTests
 
-run_cmd recordBoundary "PROJECTED_CONTINUOUS_TEST_DENSITY"
 section TestLimit
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [CompactSpace X]
@@ -201,7 +187,6 @@ private theorem test_limit_of_integral_readouts
 
 end TestLimit
 
-run_cmd recordBoundary "EXACT_TEST_STRONG_LIMIT_FROM_INTEGRAL_READOUT"
 
 local instance : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace
 local instance : BorelSpace S4 := S4RoundVolume.borelSpace
@@ -290,7 +275,5 @@ theorem original_parametrix_and_residual_have_the_same_native_strong_values_at_z
     by_cases ht : 0 < t <;> simp [ht]
   simpa only [hValue] using hExt
 
-run_cmd recordBoundary "B228_B668_NATIVE_STRONG_ZERO_AND_RESIDUAL_EXTENSION"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeParametrixStrongZeroAndResidualExtension

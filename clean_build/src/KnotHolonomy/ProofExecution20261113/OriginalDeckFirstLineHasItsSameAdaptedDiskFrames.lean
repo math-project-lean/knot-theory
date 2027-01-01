@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4ActualDeckGeneratorHasItsIntrinsicFirstLineCurvature
 import KnotHolonomy.ProofExecution20261113.S4OriginalFirstLineIsParallelOnItsPhysicalDisks
 import KnotHolonomy.ProofExecution20261113.OriginalNativeSU2HasTheSameFramesOnPhysicalFourBalls
-import KnotHolonomy.ProofExecution20261113.OriginalProjectedTwoPlaneHasSmoothAdaptedFrames
 
 noncomputable section
 open Set Filter Function Bundle Manifold KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofExecution20261113 Module
@@ -25,17 +24,6 @@ private abbrev Disk := EuclideanSpace ℝ (Fin 2)
 private abbrev Model := ASDSectors.SU2Model
 private abbrev Ambient (n : ℕ) := EuclideanSpace ℂ (Fin n)
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B809:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a54ca274980a_B809_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def diskEmbedding : Disk →L[ℝ] E4 :=
   (show Disk →ₗ[ℝ] E4 from
@@ -119,7 +107,6 @@ private theorem same_projection_rank_two (E : ASDSectors.NativeSU2Bundle.{u} Sph
     _ = Module.finrank ℂ Model := (t.linearEquivAt ℂ p hp).finrank_eq
     _ = 2 := finrank_euclideanSpace_fin
 
-run_cmd recordBoundary "SAME_TWO_FIXED_DISKS_AND_FINITE_PROJECTOR"
 
 private theorem chart_field_along_disk {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {q : Disk → Sphere} (hq : ContMDiff 𝓘(ℝ, Disk) (𝓡 4) ∞ q)
@@ -207,7 +194,6 @@ private theorem operator_smooth_from_columns {n : ℕ}
   rw [hValue]
   exact hs
 
-run_cmd recordBoundary "ACTUAL_TOTAL_SPACE_LIFT_AND_FINITE_COLUMN_SMOOTHNESS"
 
 private theorem spectral_projection_hermitian {G : Type u} [NormedAddCommGroup G]
     [InnerProductSpace ℂ G] (D : G ≃ₗᵢ[ℂ] G) (b : Basis (Fin 2) ℂ G)
@@ -319,7 +305,6 @@ private theorem ambient_line_laws {G : Type u} [NormedAddCommGroup G]
     change L (J (R v)) = L v
     simp only [hL,hLeft]
 
-run_cmd recordBoundary "NATIVE_UNITARY_EIGENLINE_AND_SAME_AMBIENT_LINE_PROJECTOR"
 
 set_option linter.unusedVariables false in
 set_option linter.unusedTactic false in
@@ -414,7 +399,6 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
       inner ℂ (proj p v) w = inner ℂ v (proj p w) := by
     obtain ⟨b,hFirst,hSecond⟩ := hEigen p
     exact spectral_projection_hermitian (d p) b eigFirst eigOther hDistinct hFirst hSecond
-  run_tac do liftM (recordBoundary "SAME_B774_NATIVE_PROJECTOR")
   intro c X emb q U
   have hq : ContMDiff 𝓘(ℝ, X) (𝓡 4) ∞ q :=
     (S4StereographicMetric.sphereMap_smooth c ∞).comp diskEmbedding.contDiff.contMDiff
@@ -446,7 +430,6 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
         J (q x) ((eigFirst-eigOther)⁻¹ • d (qAxis x) (R (q x) w) -
           ((eigFirst-eigOther)⁻¹ * eigOther) • R (q x) w)
     rw [map_sub,map_smul,map_smul,smul_sub,smul_smul]
-  run_tac do liftM (recordBoundary "THE_LITERAL_D_IS_SMOOTH_AFTER_THE_SAME_J_R")
   have hPIdem (x : X) : (P x).comp (P x) = P x := by
     apply ContinuousLinearMap.ext
     intro w
@@ -510,6 +493,5 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
         change J (q x) (R (q x) (J (q x) v)) = J (q x) v
         rw [hLeft]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalDeckFirstLineHasItsSameAdaptedDiskFrames

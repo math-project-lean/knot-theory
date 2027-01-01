@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261021.Task0304CircleDiffeomorphAngularSign
 import KnotHolonomy.ProofExecution20261021.Task0304BoundaryReparametrizationTangent
 import KnotHolonomy.Geometry.SurfaceNativeDiskRecognition
-import KnotHolonomy.Geometry.SurfaceOuterCollarField
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.Instances.Sphere

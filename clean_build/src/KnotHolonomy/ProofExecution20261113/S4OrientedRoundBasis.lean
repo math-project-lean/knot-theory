@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
-import KnotHolonomy.ProofExecution20261113.S4OutwardNativeOrientation
 import Mathlib.LinearAlgebra.Orientation
 
 noncomputable section
@@ -15,23 +14,6 @@ set_option maxHeartbeats 2000000
 
 namespace KnotHolonomy.ProofExecution20261113.S4OrientedRoundBasis
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B206:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9c2c8e902898_B206_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B206" then
-    IO.FS.withFile "B206_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem roundInner_neg_first (p : S4StereographicMetric.S4)
     (v w : TangentSpace (𝓡 4) p) :
@@ -43,7 +25,6 @@ private theorem roundInner_neg_second (p : S4StereographicMetric.S4)
     S4StereographicMetric.roundInner p v (-w) = -(S4StereographicMetric.roundInner p v w) := by
   simp only [S4StereographicMetric.roundInner, map_neg, inner_neg_right]
 
-run_cmd recordBoundary "ROUND_SIGN_LAWS_END"
 
 theorem oriented_round_orthonormal_basis_exists :
   ∀ p : S4StereographicMetric.S4,
@@ -71,7 +52,5 @@ theorem oriented_round_orthonormal_basis_exists :
     rcases hsign i with hi | hi <;> rcases hsign j with hj | hj <;>
       simp only [hi, hj, roundInner_neg_first, roundInner_neg_second, hzero, neg_zero]
 
-run_cmd recordBoundary "ORIENTED_ROUND_BASIS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OrientedRoundBasis

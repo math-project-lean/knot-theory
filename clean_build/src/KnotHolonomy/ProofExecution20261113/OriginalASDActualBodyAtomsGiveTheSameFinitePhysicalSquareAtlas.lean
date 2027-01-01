@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDAxisBodyPatchesHaveTheirSameActualNormalizedAtoms
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndSquareCutoffsHaveTheirSameFullAxisFirstAndSecondJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularBodyBumpsHaveTheirActualAmbientAndFullAxisReads
-import KnotHolonomy.ProofExecution20261113.OriginalASDLocalBodyPlateausGiveTheActualFiniteNativeSquarePartition
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyAtomsGiveTheS
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1220:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bb43694270b8_B1220_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V4 := Model 4
 
@@ -267,7 +254,6 @@ private theorem square_support (f : V4 → ℝ) :
   have hz : f x = 0 := image_eq_zero_of_notMem_tsupport h
   exact hx (by simp [hz])
 
-run_cmd recordBoundary "LITERAL_AXIS_AND_REGULAR_ATOM_PAYLOADS"
 
 set_option linter.style.haveILetI false in
 private def literalOriginalJudgment : Prop :=
@@ -611,7 +597,6 @@ theorem the_actual_body_residual_has_its_same_finite_regular_and_axis_cover :
     refine ⟨bodyWeight ∘ F t,⟨hs, ?_,fun _ => rfl⟩,hz⟩
     intro k x hx
     exact (hd k).1 hx
-  run_tac liftM (recordBoundary "SAME_B1217_COMPACT_BODY_AND_FULL_AXIS_END_JETS")
   let Good (x : M) (d : BodyAtom M (Completion.Surface disk)) : Prop :=
     x ∈ d.plate ∧ (IsOpen d.plate ∧ ∀ y ∈ d.plate, d.bump y = 1) ∧
     (Continuous d.bump ∧ (∀ y, 0 ≤ d.bump y) ∧ ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ (d.bump ∘ inc)) ∧
@@ -696,7 +681,6 @@ theorem the_actual_body_residual_has_its_same_finite_regular_and_axis_cover :
         refine ⟨p,rfl,rfl,Q,χ₁,η,Ψ,hQ,hQRegion,hQAmbient,hχ₁,hη,hRange,hηPlat,hSuppη,hSuppχ,
           hχCompl,hηCompl,hΦSm,hΨSm,hRangeBoth,hΦSupp,hΨSupp,hCoord,rfl,rfl,rfl,
           hOpen,hpPlate,hPlateA,hPlateau,hAllLift⟩
-  run_tac liftM (recordBoundary "SAME_ACTUAL_AXIS_AND_REGULAR_ATOMS_AT_EACH_COMPACT_CENTER")
   choose atom hAtom using hAll
   let plates (i : I) := (atom i).plate
   let bumps (i : I) := (atom i).bump
@@ -725,11 +709,9 @@ theorem the_actual_body_residual_has_its_same_finite_regular_and_axis_cover :
       S A hBodyCompact β ew (hBodySmooth.comp hInc) (fun p => (hBodyRange p.val).1)
       (fun p hp => image_eq_zero_of_notMem_tsupport (f := bodyWeight) hp) (fun p => hSquares p.val)
       hβ I plates bumps wides hPlate hCover hBump hWides hLiftOn sites smallQs seeds hSeed
-  run_tac liftM (recordBoundary "SINGLE_B1213_FINITE_SUBCOVER_AND_EXACT_SQUARE_NORMALIZATION")
   refine ⟨n,fun i => (idx i).down.val,plates ∘ idx,bumps ∘ idx,wides ∘ idx,sites ∘ idx,
     smallQs ∘ idx,seeds ∘ idx,hFinite,?_,hNorm⟩
   intro i
   exact ⟨(idx i).down.property,(hAtom (idx i)).1,(hAtom (idx i)).2.2.2.2.2.2⟩
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyAtomsGiveTheSameFinitePhysicalSquareAtlas

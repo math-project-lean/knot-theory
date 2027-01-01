@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameEndWeakGreenMovesToItsActualDensityChart
 import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -23,21 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameDensityEndGreenHold
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1282:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1282_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_167916c5ca78_B1282_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem weighted_band_embedding {X Y : Type*}
     [MeasurableSpace X] [MeasurableSpace Y] (i : X → Y) (hi : MeasurableEmbedding i)
@@ -201,7 +184,6 @@ private theorem operator_scaled_sum {I : Type*} [Fintype I]
     _ = c • ∑ h, read (fields h) := by rw [map_smul,map_sum]
     _ = _ := by simp only [hEval,fields]
 
-run_cmd recordBoundary "EXACT_DECK_LIFTS_AND_FINITE_DIFFERENTIAL_LINEARITY"
 
 private theorem inner_integrable_from_two_l2 (μ : Measure X4) {f g : X4 → Ad}
     (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
@@ -240,7 +222,6 @@ private theorem integral_deck_average {Gamma : Subgroup Deck} [Fintype Gamma]
   simp_rw [hPoint,integral_const_mul,integral_finsetSum _ (fun h _ => hInt h),hSame]
   rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,← mul_assoc,inv_mul_cancel₀ hc,one_mul]
 
-run_cmd recordBoundary "EXACT_NORMALIZED_AVERAGE_PAIRING_REMOVAL"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -551,7 +532,6 @@ theorem the_same_density_weighted_end_green_law_accepts_every_smooth_compact_tes
   intro Pcover
   refine ⟨hPrimal,?_⟩
   intro Qstar
-  run_tac liftM (recordBoundary "SAME_B1280_COLORS_COVER_AND_RECIPROCAL_GREEN")
   have hNat : 0 < ν := by exact_mod_cast hν
   obtain ⟨_hDensity,_hDensityPos,_hDeckDensity,hMeasure⟩ :=
     OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure.the_same_original_cone_density_controls_full_cover_and_punctured_tests
@@ -605,7 +585,6 @@ theorem the_same_density_weighted_end_green_law_accepts_every_smooth_compact_tes
   have hBand : MeasurePreserving pos m μW :=
     weighted_band_embedding pos hPos volume Wband hW.measurableSet ρ
       (Measure.restrict_eq_self_of_ae_mem hRangeAE)
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_WEIGHTED_MEASURE_AND_INVERSE_DECK_MEASURE")
   have hU : IsOpen U := Cb.uniformizing_open
   have hInvU (h : Gamma) : MapsTo (h.val.1.symm : V4 → V4) U U := (hMaps h⁻¹).1
   have hBase (h : Gamma) (x : V4) (hx : x ∈ U) : Fcover (h.val.1 x) = Fcover x := by
@@ -659,7 +638,6 @@ theorem the_same_density_weighted_end_green_law_accepts_every_smooth_compact_tes
     exact hOff.of_subset_closure
       (hw.continuousOn.comp h.val.1.symm.continuous.continuousOn (hInvU h))
       hw.continuousOn (fun _ hx => hx.1) (actual_full_source_subset_closure_off_axis ν Cb.chart)
-  run_tac liftM (recordBoundary "SAME_POINTWISE_READ_AND_WEIGHT_INVERSE_DECK_LAW")
   have hOperator :=
     OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck.the_actual_weighted_scalar_local_operator_is_deck_equivariant_at_every_point_of_the_cover
       S hGeom s Gamma (fun h => (hMaps h).1) hFromDeck hToDeck hFree
@@ -669,7 +647,6 @@ theorem the_same_density_weighted_end_green_law_accepts_every_smooth_compact_tes
   have hRecCoef : ContDiffOn ℝ ∞ (fun x => ((w x)⁻¹)^2) U :=
     (hw.inv (fun x hx => (hwPos x hx).ne')).pow 2
   have hSubU : Wband ⊆ U := subset_closure.trans hWU
-  run_tac liftM (recordBoundary "SAME_ACTUAL_PRIMAL_DECK_OPERATOR")
   intro f j
   obtain ⟨uG,yG,huG,hyG,hOld⟩ := hAvgGreen f j
   refine ⟨uG,yG,huG,hyG,hOld,?_⟩
@@ -734,7 +711,6 @@ theorem the_same_density_weighted_end_green_law_accepts_every_smooth_compact_tes
       _ = avg (Qstar v) x :=
         congrArg (fun a : ad => c • a)
           (Finset.sum_congr rfl (fun h _ => hQdeck h x (hSubU hx)))
-  run_tac liftM (recordBoundary "SAME_RECIPROCAL_OPERATOR_COVARIANCE_SUPPORT_AND_FINITE_SUM")
   have hQcompact : HasCompactSupport (Qstar v) :=
     hvC.of_isClosed_subset (isClosed_tsupport (Qstar v)) hQsupp
   have hQglobal : Continuous (Qstar v) :=
@@ -755,6 +731,5 @@ theorem the_same_density_weighted_end_green_law_accepts_every_smooth_compact_tes
     _ = ∫ x : V4, inner ℝ (yG x) (avg v x) ∂μW := hTestEq
     _ = _ := integral_deck_average μW hSymmMap yG v (Lp.memLp _) hVlp hYInv
 
-run_cmd recordBoundary "EVERY_ACTUAL_SMOOTH_COMPACT_COVER_TEST"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameDensityEndGreenHoldsForEveryActualCoverTest

@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeReadLoadAndTimeJetFeedTheSameEndEntrance
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetReadsAndExtendsItsActualEndColors
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualPhysicalEndHasItsSpectralGreenIdentity
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndEntranceHasItsExactBufferedNormalGraph
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -21,21 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndSpectralColorAndNati
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1341:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1341_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_bd63dbc723ca_B1341_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem restrict_l2 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     (s : Set ℝ) :
@@ -140,7 +123,6 @@ private theorem measurable_real_multiplier {V : Type*} [NormedAddCommGroup V] [I
   have h := AEMeasurable.iUnion hLoc
   rwa [hCover,Measure.restrict_univ] at h
 
-run_cmd recordBoundary "EXACT_TAIL_RESTRICTION_AND_MEASURE_HELPERS"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -366,7 +348,6 @@ theorem the_same_end_entrance_colors_and_zero_extension_intertwine_actual_time_m
     · apply Lp.ext
       exact fromCyl (ae_eq_from_time_slices (hCylAE x.snd) (hCylAE (Local 1 f))
         (hRows.mono fun _ h => h.mono fun _ h' => h'.2))
-  run_tac liftM (recordBoundary "SAME_TWO_LOCAL_COLORS_ON_ORIGINAL_END")
   have pull {p : P → Prop} (hp : ∀ᵐ q ∂μ, p q) : ∀ᵐ q : region e ∂physVol e, p q.val :=
     (ae_restrict_iff_subtype hReg).mp (ae_restrict_of_ae hp)
   have glue {p : P → Prop} (hp : ∀ᵐ q : region e ∂physVol e, p q.val) (hz : ∀ q ∉ region e, p q) :
@@ -475,6 +456,5 @@ theorem the_same_end_entrance_colors_and_zero_extension_intertwine_actual_time_m
   · rw [Set.indicator_of_mem hm,Set.indicator_of_mem hm]
   · rw [Set.indicator_of_notMem hm,Set.indicator_of_notMem hm,smul_zero]
 
-run_cmd recordBoundary "SAME_GLOBAL_NATIVE_END_READ_CUTOFF_AND_ZERO_EXTENSION"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndSpectralColorAndNativeEntranceAreTheSameRead

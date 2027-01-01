@@ -4,7 +4,7 @@ noncomputable section
 open Set Filter
 open scoped InnerProductSpace BigOperators
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 16000000
@@ -13,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNormalAngularFrequencie
 
 universe u v w
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1147:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_23fc255758dd_B1147_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open scoped _root_.Topology
@@ -105,7 +93,6 @@ private theorem distinct_complex_modes_real_inner
   change (inner ℂ (a • b i) (d • b j)).re = 0
   rw [h,Complex.zero_re]
 
-run_cmd recordBoundary "TWO_COLOR_GRAPH_SYMMETRY_AND_CLOSED_SUMS"
 
 private theorem normalized_modes_have_bounded_fourier_synthesis
     {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
@@ -193,7 +180,6 @@ private theorem normalized_modes_have_bounded_fourier_synthesis
       (WithLp.fstL 2 ℝ W V).hasSum (hFromSum x)
     exact (funext (fun j => hFirst j (b.repr x j))) ▸ hf
 
-run_cmd recordBoundary "NORMALIZED_ORTHOGONAL_MODE_SYNTHESIS"
 
 
 set_option linter.unusedTactic false in
@@ -224,7 +210,6 @@ private theorem actual_color_mode_images
     change (m j,embedding ((↑((freq j)^2) : ℂ) • b j)) ∈ G
     rw [Complex.ofReal_pow]
     exact hm
-  run_tac liftM (recordBoundary "ACTUAL_ORIGINAL_MODE_PAIR")
   have hFirstRot (j : ℕ) : (embedding (Complex.I • b j),rotateColors (m j)) ∈ G := by
     rw [hIncRotation]
     exact twoColorGraph_rotate T (hFirst j)
@@ -232,7 +217,6 @@ private theorem actual_color_mode_images
       (rotateColors (m j),embedding ((freq j)^2 • (Complex.I • b j))) ∈ G := by
     rw [smul_comm ((freq j)^2) Complex.I, hIncRotation]
     exact twoColorGraph_rotate T (hSecond j)
-  run_tac liftM (recordBoundary "EXACT_FIRST_AND_SECOND_ROTATED_MODE")
   let image (j : ℕ) : ℂ →ₗ[ℝ] W :=
     Complex.reCLM.toLinearMap.smulRight (m j) +
       Complex.imCLM.toLinearMap.smulRight (rotateColors (m j))
@@ -244,7 +228,6 @@ private theorem actual_color_mode_images
           (congrArg₂ (· + ·) (embedding.map_smul a.re _) (embedding.map_smul a.im _)))
     rw [hEmb]
     exact G.add_mem (G.smul_mem a.re (hFirst j)) (G.smul_mem a.im (hFirstRot j))
-  run_tac liftM (recordBoundary "EXACT_FIRST_GRAPH_FOR_COMPLEX_COEFFICIENT")
   have hSecondImage (j : ℕ) (a : ℂ) :
       (image j a, embedding ((freq j)^2 • (a • b j))) ∈ G := by
     have hExpand : (freq j)^2 • (a • b j) =
@@ -259,7 +242,6 @@ private theorem actual_color_mode_images
           (congrArg₂ (· + ·) (embedding.map_smul a.re _) (embedding.map_smul a.im _)))
     rw [hEmb]
     exact G.add_mem (G.smul_mem a.re (hSecond j)) (G.smul_mem a.im (hSecondRot j))
-  run_tac liftM (recordBoundary "EXACT_SECOND_GRAPH_FOR_COMPLEX_COEFFICIENT")
   have hInner (i j : ℕ) (a d : ℂ) : inner ℝ (image i a) (image j d) =
       inner ℝ (a • b i) ((freq j)^2 • (d • b j)) :=
     (twoColorGraph_inner T hSym (hFirstImage i a) (hSecondImage j d)).trans
@@ -278,7 +260,6 @@ private theorem actual_color_mode_images
     rw [hInner i j a d,real_inner_smul_right,distinct_complex_modes_real_inner b hij a d,mul_zero]
   exact ⟨image,hNorm,hOrth,hFirstImage,hSecondImage⟩
 
-run_cmd recordBoundary "ACTUAL_PHYSICAL_ANGULAR_MODE_IMAGES"
 
 
 set_option linter.unusedTactic false in
@@ -324,12 +305,10 @@ theorem the_actual_angular_first_graph_is_read_by_the_same_frequency_factor :
       _ = _ := by
         apply WithLp.ofLp_injective 2
         exact Prod.ext (map_neg ι _) rfl
-  run_tac liftM (recordBoundary "SAME_REAL_ISOMETRIC_COLOR_INCLUSION")
   obtain ⟨image,hNorm,hOrth,hFirstImage,hSecondImage⟩ :=
     actual_color_mode_images T b freq hNonneg hSym embedding hIncRotation hMode
   obtain ⟨Q,hQ,hIsometry,hQSum⟩ :=
     normalized_modes_have_bounded_fourier_synthesis b freq hNonneg image hNorm hOrth
-  run_tac liftM (recordBoundary "ACTUAL_NORMALIZED_MODE_IMAGES")
   have hIncluded (x : V) : HasSum (fun j => embedding (b.repr x j • b j)) (embedding x) :=
     embedding.toContinuousLinearMap.hasSum (b.hasSum_repr x)
   have hImageSum (x w : V) (hw : ∀ j, b.repr w j = (freq j : ℂ) * b.repr x j) :
@@ -356,7 +335,5 @@ theorem the_actual_angular_first_graph_is_read_by_the_same_frequency_factor :
       exact hSecondImage j (b.repr x j)
     exact twoColorGraph_hasSum T hG (hImageSum x w hw) (hIncluded z) hFinite
 
-run_cmd recordBoundary "SAME_FIRST_AND_SQUARE_GRAPH_LIMITS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalAngularFrequenciesReadTheActualFirstHessianGraph

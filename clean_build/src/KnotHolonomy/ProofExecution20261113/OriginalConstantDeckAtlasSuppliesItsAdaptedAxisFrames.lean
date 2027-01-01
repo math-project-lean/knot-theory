@@ -21,17 +21,6 @@ private abbrev Coord2 := EuclideanSpace ℝ (Fin 2)
 private abbrev Coord4 := S4StereographicMetric.E4
 private abbrev Mat := Matrix (Fin 2) (Fin 2) ℂ
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B919:{label}:NOT_PASS {← IO.monoMsNow}"
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e0f0245439b9_B919_BOUNDARIES.log" .append fun log => do
-      log.putStrLn message
-      log.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev axisEmbed (y : Coord2) : Coord4 := !₂[y 0, y 1, 0, 0]
 
@@ -73,7 +62,6 @@ private theorem native_axis_tangent (c : Bool) (y w : Coord2) :
   exact (mfderiv_comp_apply y hSphere hAxis w).trans
     (congrArg (fun z => mfderiv 𝓘(ℝ,Coord4) (𝓡 4) (S4StereographicMetric.sphereMap c) (axisEmbed y) z) hVector)
 
-run_cmd recordBoundary "ACTUAL_STEREOGRAPHIC_ROTATION_AND_AXIS_TANGENT_CHAIN"
 
 private theorem fixed_deck_entry
     (E : ASDSectors.NativeSU2Bundle.{u} Sphere) (s : Fin 2 → (p : Sphere) → E.Fiber p)
@@ -115,9 +103,7 @@ private theorem diagonal_deck_action {V : Type u} [NormedAddCommGroup V] [InnerP
         rw [Matrix.diagonal_apply_ne _ hne, zero_smul]
       · simp
 
-run_cmd recordBoundary "ORDERED_PHASES_AND_SAME_FIXED_FIBER_DECK_ACTION"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
@@ -208,7 +194,6 @@ let b₂ := fun i : Fin 2 => (EuclideanSpace.single i (1 : ℝ) : E2);
     ConstantNativeDeckFramesReadTheActualAxisConnection.constant_native_deck_frames_read_the_actual_axis_connection
       E A hA hLeib hHerm hDet ν ell hPos hLt lift hDetLift hTransport U s hU hs hFrame
       N O hN hO hNMap hRotate hEq (fun x hx => hDeck (N x) (hNMap hx))
-  run_tac liftM (recordBoundary "B891_ON_THE_ENTIRE_PREIMAGE_IN_THE_ACTUAL_CHART")
   have hζ : ζ = Complex.exp (Complex.I * (θ : ℂ)) := by
     change Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (ν : ℂ)) =
       Complex.exp (Complex.I * (θ : ℂ))
@@ -258,7 +243,6 @@ let b₂ := fun i : Fin 2 => (EuclideanSpace.single i (1 : ℝ) : E2);
     · change (eigFirst - eigOther)⁻¹ • d (ax y) (s 1 (ax y : S)) -
         ((eigFirst - eigOther)⁻¹ * eigOther) • s 1 (ax y : S) = 0
       rw [h₁, smul_smul, sub_self]
-  run_tac liftM (recordBoundary "THE_ACTUAL_PROJECTOR_FIXES_AND_KILLS_ITS_ORDERED_COLUMNS")
   refine ⟨hB891.1, fun _ hy => hy, hProject, ?_⟩
   intro y hy j v
   have hRay := hB891.2.2.1 y hy (b₂ j)
@@ -271,7 +255,5 @@ let b₂ := fun i : Fin 2 => (EuclideanSpace.single i (1 : ℝ) : E2);
     (congrArg (fun M : K => M 1 0) hRead).symm.trans h10⟩
 
 
-run_cmd recordBoundary "ORIGINAL_PROJECTOR_AND_AXIS_CONNECTION_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalConstantDeckAtlasSuppliesItsAdaptedAxisFrames

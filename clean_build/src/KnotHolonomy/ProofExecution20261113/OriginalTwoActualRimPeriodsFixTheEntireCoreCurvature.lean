@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTwoActualRimFunctionsComputeCoreCurvature
-import KnotHolonomy.Family.DoubleTwistCanonicalPeripheral
 
 noncomputable section
 set_option autoImplicit false

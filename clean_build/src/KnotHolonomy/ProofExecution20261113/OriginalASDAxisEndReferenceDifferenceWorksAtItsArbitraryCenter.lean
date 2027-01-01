@@ -6,17 +6,8 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDSameTranslatedConnectionSu
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameLowScalarInverseGivesItsExactTransportedReferenceForcing
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameTransportedReferenceForcingHasTheCombinedWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocalHighEndReturnEnergiesSumAgainstTheActualInputJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftReadsHigherForcingAndConnectionOnItsAxisCover
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientTensorTimeTransport
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarHessianDifferenceIsTheExactFourBracketTensors
-import KnotHolonomy.ProofExecution20261113.OriginalASDHigherExtendedScalarActionHasTheSameLiteralLowOperator
-import KnotHolonomy.ProofExecution20261113.OriginalASDSameTranslatedNormalizedConnectionGivesItsWeightedWeakArrays
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedConnectionDifferenceHasAllItsActualWeakProductJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsAgreeWithTheSameSmoothOffAxisDerivatives
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameHigherCartanDifferenceSuppliesTheTranslatedStripForcing
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEquationReturnsTheSameOrderedJetsOnShrunkenPhysicalBalls
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocalizedEquivariantHighSolutionReturnsItsActualNativePatch
-import KnotHolonomy.ProofExecution20261113.OriginalASDAffineChartTransportsAllItsActualOrderedWeakJets
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -316,14 +307,6 @@ private theorem recentered_hessian_product
     simpa only [ac, uc, hNorm, mass] using hb
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"AXIS_ARBITRARY_CENTER:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -471,7 +454,6 @@ private theorem smooth_physical_hessian_difference_trace :
     exact ((hLeft b).symm.trans he).trans (congrArg₂ (· + ·)
       (congrArg (fun t => Br q t (u q 0)) (hLeft a))
       (congrArg (Br q (a q ![y])) hRight))
-  run_tac liftM (recordBoundary "EXACT_FOUR_BRACKET_TENSORS_AND_FIRST_BRACKET_JET")
   let τ : Fin 2 ≃ Fin 2 := Equiv.swap 0 1
   let Vswap : Tensor 2 := fun q => (V q).domDomCongr τ
   have hVswap (q : P) (x y : Tan q) : Vswap q ![x,y] = V q ![y,x] :=
@@ -546,7 +528,6 @@ private theorem smooth_physical_hessian_difference_trace :
         rw [← hx, hbStep, hbJet, hx]
         simp only [H, add_apply, hVswap]
         abel
-  run_tac liftM (recordBoundary "NATIVE_HESSIAN_DIFFERENCE_WITH_SAME_LEVI_CIVITA_CORRECTION")
   have hForm (q : P) (x y : Tan q) : H q ![x,y] =
       Br q (CovariantSobolev.jetAt ad g Dref.val a 1 q ![x,y]) (u q 0) +
       Br q (a q ![x]) (CovariantSobolev.jetAt ad g Dref.val u 1 q ![y]) +
@@ -844,7 +825,6 @@ private theorem smooth_physical_hessian_difference_transport :
   rw [hEq₀,hEq₁]
   simpa only [coef,original_actual_adjoint_end_coefficient_linear_full_value] using hDel
 
-run_cmd recordBoundary "SMOOTH_TRANSPORT_READY"
 
 
 
@@ -949,7 +929,6 @@ private theorem localized_smooth_time_pullback :
     change χ r • originalActualAdjointTensorPullback E J e f v r = _
     rw [hr,one_smul]
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_TIME_GERM_READY"
 
 
 section FirstJet
@@ -1284,7 +1263,6 @@ private theorem dense_core_ae_identity {J E' : Type*}
 
 end BoundedDifference
 
-run_cmd recordBoundary "BOUNDED_DIFFERENCE_EXTENSION_READY"
 
 
 
@@ -1632,7 +1610,6 @@ theorem the_same_actual_axis_end_hessian_difference_has_its_ordered_weak_jets_at
   have hMaps : MapsTo f (region e) (region e) := fun q hq => (hEnd q hq).1
   have hRatio : ∀ q ∈ region e, S.weight (f q) = factor * S.weight q :=
     fun q hq => (hEnd q hq).2.2.1
-  run_tac liftM (recordBoundary "NATIVE_OPERATOR_ACTUAL_MEASURES_AND_END_WEIGHT")
   let Ox : X →L[ℝ] Lp Z 2 μ :=
     (PiLp.proj (𝕜 := ℝ) 2 (fun j : Fin 3 => Lp (CovariantSobolev.JetValue (n := 4)
       (r := ASDDomains.coefficientDimension) 0 j.val) 2 μ) 0).comp X.subtypeL
@@ -1734,7 +1711,6 @@ theorem the_same_actual_axis_end_hessian_difference_has_its_ordered_weak_jets_at
       exact x.property
     obtain ⟨z,⟨v,rfl⟩,hz⟩ := Metric.mem_closure_iff.mp hx ε hε
     exact ⟨incCore v,mem_range_self _,hz⟩
-  run_tac liftM (recordBoundary "BOUNDED_FIRST_READ_ON_THE_ORIGINAL_DENSE_NATIVE_CORE")
   let Tensor := ASDAdjoint.CovariantTensor E
   let Pull (p : ℕ) (T : Tensor p) : Tensor p := originalActualAdjointTensorPullback E J e f T
   let coverEval (p : ℕ) (T : Tensor p) (v : Fin p → V) (z : V) : F :=
@@ -1979,7 +1955,6 @@ theorem the_same_actual_axis_end_hessian_difference_has_its_ordered_weak_jets_at
         simpa only [hSlotZero, hForwardU, hAlphaAt, hAlphaD, Pi.smul_apply] using hLiteralPoint
       rw [hNval,hNAt,map_smul,map_smul,hCompPoint,map_smul, smul_smul,
         inv_mul_cancel₀ hFactor.ne',one_smul]
-  run_tac liftM (recordBoundary "SMOOTH_CORE_IS_THE_ACTUAL_TRANSPORTED_SEVEN_TERMS")
   obtain ⟨Dzero,hDzero,hProductZero⟩ :=
     recentered_hessian_product rank U x₀ R r₁ r₂ hU hr₂ hr₂₁ hr₁R hClosed hBox
       ginv BF Γ hg hBF hΓ H k 0 hk (by omega)
@@ -2033,7 +2008,6 @@ theorem the_same_actual_axis_end_hessian_difference_has_its_ordered_weak_jets_at
         fun z => literal z.val (fun i => reads i (incCore v) z.val) :=
       hIncSmallQ.ae (hPzero (incCore v)).1
     exact (hCoreValue v).trans hp.symm
-  run_tac liftM (recordBoundary "SAME_CLOSED_NATIVE_DIFFERENCE_AT_ALL_H2_INPUTS")
   intro x u hu hUZero af uf terms val
   obtain ⟨out,hWeak,hValues,hNorm⟩ := hProduct actual u
     (fun i word j hLen test ht => hActualWeak i word j hLen test ht.1 ht.2.1 ht.2.2)
@@ -2064,7 +2038,6 @@ theorem the_same_actual_axis_end_hessian_difference_has_its_ordered_weak_jets_at
   exact ho.trans (hp.symm.trans (hCompare x).symm)
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAxisEndReferenceDifferenceWorksAtItsArbitraryCenter

@@ -18,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualCartanColumnHasIt
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1459:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_91302f006e58_B1459_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 
@@ -196,7 +184,6 @@ theorem the_actual_normalized_cartan_column_is_smooth_and_has_all_its_same_regul
     funext q
     change S.weight q • (S.weight q)⁻¹ • cR q = cR q
     rw [smul_smul, mul_inv_cancel₀ (hWeightPos q).ne', one_smul]
-  run_tac liftM (recordBoundary "SAME_INCOMING_CARTAN_AND_RECIPROCAL_WEIGHT")
   refine ⟨hCR, ?_⟩
   intro A DA ΔA force a V I Wd c U d bF read0
   obtain ⟨hU, _, _, _, hK, _, hNative, lower, zero, hLower, hZero, hExpansion⟩ :=
@@ -205,7 +192,6 @@ theorem the_actual_normalized_cartan_column_is_smooth_and_has_all_its_same_regul
   let fT : V → Wd 0 := read0 T
   have hFT : ContDiffOn ℝ ∞ fT U :=
     AdjointTensorChartReadout.localReadout_smooth E J g a bF T hTSmooth
-  run_tac liftM (recordBoundary "ACTUAL_REGULAR_OPERATOR_AND_SMOOTH_COEFFICIENTS")
   let Kmat (x : V) : Matrix (Fin 4) (Fin 4) ℝ :=
     fun i j => ∑ l : Fin 4, (ChartSmoothMetricFrame.frameCoeff g a x l).ofLp i *
       (ChartSmoothMetricFrame.frameCoeff g a x l).ofLp j
@@ -227,7 +213,6 @@ theorem the_actual_normalized_cartan_column_is_smooth_and_has_all_its_same_regul
     have hLowerTerm : ContDiffOn ℝ ∞ (fun x => ∑ i : Fin 4, lower i x (first i x)) U :=
       ContDiffOn.sum fun i _ => (hLower i).clm_apply (hFirst i)
     exact (hPrincipal.neg.add hLowerTerm).add (hZero.clm_apply hFT)
-  run_tac liftM (recordBoundary "SIGNED_NORMAL_FORM_SMOOTH")
   have hReadValue (z : V) :
       read0 force z = (S.weight (c.symm z))⁻¹ • read0 (ΔA cR) z := by
     let κ := (S.weight (c.symm z))⁻¹
@@ -238,7 +223,6 @@ theorem the_actual_normalized_cartan_column_is_smooth_and_has_all_its_same_regul
       have hConstant := congrFun (congrFun hRead Fz) z
       exact hForce.trans hConstant.symm
     exact hHere.trans (congrFun (read0.map_smul κ (ΔA cR)) z)
-  run_tac liftM (recordBoundary "ORIGINAL_RANK_ZERO_READ_POINTWISE_SCALAR")
   have hReadSmooth : ContDiffOn ℝ ∞ (read0 force) U := by
     refine hNormal.congr ?_
     intro z hz
@@ -247,7 +231,6 @@ theorem the_actual_normalized_cartan_column_is_smooth_and_has_all_its_same_regul
     have hW := congrArg (fun Q : ASDAdjoint.CovariantTensor E 0 =>
       (S.weight (c.symm z))⁻¹ • read0 (ΔA Q) z) hRecover
     exact (hReadValue z).trans ((hN.trans hW).symm.trans (hExpansion fT hFT z hz))
-  run_tac liftM (recordBoundary "SAME_NORMALIZED_CARTAN_COLUMN_REGULAR_SMOOTH")
   refine ⟨hU, hReadSmooth, ?_⟩
   intro F L R Uhat coord hOpenUhat hMaps f
   have hCoord : ContDiff ℝ ∞ coord :=
@@ -260,7 +243,5 @@ theorem the_actual_normalized_cartan_column_is_smooth_and_has_all_its_same_regul
   exact OriginalASDSmoothFullCoverFieldsSupplyTheirSameMeasuredOrderedJets.every_smooth_field_on_the_original_full_cover_ball_has_its_own_ordered_L2_weak_jets
     (Fintype.card (I 0)) Uhat x₀ r hOpenUhat hr hBall f hF
 
-run_cmd recordBoundary "SAME_AFFINE_READ_ORDERED_WEAK_JETS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualCartanColumnHasItsSameOrdinaryWeakJets

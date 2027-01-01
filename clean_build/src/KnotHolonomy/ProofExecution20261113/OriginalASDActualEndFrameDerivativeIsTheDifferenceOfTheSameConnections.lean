@@ -22,18 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualEndFrameDerivativ
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1301:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d93b1c0b8003_B1301_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.Family.KnotComplement
 open KnotHolonomy.Dots.Development.GaugeGeometry
@@ -165,7 +153,6 @@ private theorem exact_branch_tangents {K : Representative} {disk : ImmersedDisk 
   rw [← hL,ContinuousLinearMap.inverse_equiv]
   exact L.symm_apply_apply _
 
-run_cmd recordBoundary "LITERAL_BRANCH_BASE_AND_BOTH_NATIVE_TANGENTS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -285,7 +272,6 @@ theorem the_true_arclength_and_physical_frames_intertwine_the_same_reference_der
       S hGeom s pb side Rphys hOpenPhys hEndPhys
   obtain ⟨Aphys,hAphys,hIsoPhys,hReadPhys⟩ := hPhys Γ hΓmaps hΓhas hΓall hΓfree
   refine ⟨Aphys,hAphys,hIsoPhys,hReadPhys,?_⟩
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_COVER_CONNECTION_AND_FRAME")
   intro ell q hEll β hβ S₀ hCollar base c z₀ R hR hRS Ω arc p
   have hν : ν ≠ 0 := Nat.ne_of_gt hGeom.metric.1
   let hD := (S.boundary side).property.1
@@ -348,7 +334,6 @@ theorem the_true_arclength_and_physical_frames_intertwine_the_same_reference_der
     have hzz : z' = z := Subtype.ext hz'
     have hzP : pc z ∈ Rphys := by rwa [hzz] at hz'b
     exact (hFrame z.val hz _).trans (hReadPhys z hzP a)
-  run_tac liftM (recordBoundary "LITERAL_GAUGED_FRAME_SMOOTH_CONTRACTIVE_AND_READS_SAME_FIBER")
   intro x hx v
   obtain ⟨zOld,hzx,hzR⟩ := hIn hx
   have hxZ : x ∈ Z := hzx ▸ zOld.property
@@ -396,7 +381,6 @@ theorem the_true_arclength_and_physical_frames_intertwine_the_same_reference_der
     rfl
   have hSpatial : (show W from ASDGeometry.endSpatialVector G side (ep x) hp₀ w) =
       (show W from dp) := hv.trans hdBase
-  run_tac liftM (recordBoundary "EXACT_SAME_END_AND_COVER_TANGENT_ON_THE_OVERLAP")
   apply ContinuousLinearMap.ext
   intro a
   simp only [sub_apply,ContinuousLinearMap.comp_apply]
@@ -479,7 +463,6 @@ theorem the_true_arclength_and_physical_frames_intertwine_the_same_reference_der
           (S.nativeAdjoint.val T z₀' d))) hw.symm
       _ = _ := hOld.trans (congrArg₂ (fun (r : Base) (d : W) =>
         SU2HilbertTrace.adjoint (tangentFormToSU2 (𝓡 3) D hD r d) a₀) hy hSpatial)
-  run_tac liftM (recordBoundary "CONSTANT_COLOR_GERM_IN_A_GLOBAL_SMOOTH_NATIVE_SECTION")
   have hSpatialConstD : mvfderiv (𝓡 3) (fun _ : Base => a₀) (p y₀) = 0 := mvfderiv_const a₀
   have hSpatialZero : mvfderiv (𝓡 3) (fun _ : Base => a₀) (p y₀) dp = 0 :=
     congrArg (fun L : W →L[ℝ] Color => L dp) hSpatialConstD
@@ -492,7 +475,6 @@ theorem the_true_arclength_and_physical_frames_intertwine_the_same_reference_der
     hArcEq (fun _ : Base => a₀) contMDiff_const y₀ hy₀ dx
   have hArc : fderiv ℝ (fun y : W => Garc y a₀) y₀ dx + C y₀ dx (Garc y₀ a₀) =
       Garc y₀ act := hArcOriginal.trans (congrArg (Garc y₀) hArcConnection)
-  run_tac liftM (recordBoundary "SAME_ARCLENGTH_CONNECTION_ON_THE_CONSTANT_COLOR")
   let L := ASDAdjoint.localLift E Cl T
   have hNormOff : ASDGeometry.normalProjection x ≠ 0 :=
     ((Set.ext_iff.mp (original_off_axis_source_eq ν Cl.chart) x).mp hxZ).2
@@ -501,7 +483,6 @@ theorem the_true_arclength_and_physical_frames_intertwine_the_same_reference_der
   have hCoverTendsto : Tendsto (lift V F) (𝓝 x) (𝓝 z₀') := by
     simpa only [hLiftCover] using (liftAt V F x hFSmooth.continuousAt zx.property.2).tendsto
   have hECover := hTgerm.comp_tendsto hCoverTendsto
-  run_tac liftM (recordBoundary "SHARED_CONSTANT_COLOR_GERM_PULLED_BACK_TO_THE_COVER")
   have hLiftEq : L =ᶠ[𝓝 x] fun r => A r (Garc (g r) a₀) := by
     filter_upwards [hECover,hn] with r hCoeff hr
     obtain ⟨rz,hrz,hrP⟩ := hIn hr
@@ -511,20 +492,17 @@ theorem the_true_arclength_and_physical_frames_intertwine_the_same_reference_der
     have hrPhys : pc zr ∈ Rphys := Eq.mpr (congrArg (fun z : Z => pc z ∈ Rphys) hrSub) hrP
     have hrOff : F r ∉ Set.range (Completion.surfaceMap disk) := hrZ.2
     have hrC : lift V F r = pc zr := dite_eq_left hrOff
-    run_tac liftM (recordBoundary "SAME_LOCAL_LIFT_COVER_BASEPOINT")
     let coef : P → ad := fun q => originalActualAdjointEndCoefficient E side q (T q)
     have hCoeffAt : coef (lift V F r) = I.symm a₀ := hCoeff
     have hAt : coef (pc zr) = I.symm a₀ := (congrArg coef hrC).symm.trans hCoeffAt
     have hColorAt : I (coef (pc zr)) = a₀ :=
       (congrArg (fun d : ad => I d) hAt).trans (I.apply_symm_apply a₀)
-    run_tac liftM (recordBoundary "SAME_CONSTANT_COLOR_AT_COVER_BASEPOINT")
     have hNativeRead : L r = Cl.fiberIsometry zr (T (pc zr)) := dite_eq_left hrZ
     calc
       L r = Cl.fiberIsometry zr (T (pc zr)) := hNativeRead
       _ = Aphys r (I (coef (pc zr))) := (hReadPhys zr hrPhys (T (pc zr))).symm
       _ = Aphys r a₀ := congrArg (Aphys r) hColorAt
       _ = A r (Garc (g r) a₀) := (hFrame r hr a₀).symm
-  run_tac liftM (recordBoundary "ACTUAL_LOCAL_LIFT_EQUALS_THE_MOVING_FRAME_READ")
   have hCover := hB.2.2 T hT zx v
   have hFD : fderivWithin ℝ L Z x = fderiv ℝ L x := by
     rw [fderivWithin_of_isOpen (original_off_axis_source_isOpen G ν Cl.chart) hxZ]
@@ -540,7 +518,6 @@ theorem the_true_arclength_and_physical_frames_intertwine_the_same_reference_der
     (hReadPhys zx hxR _).symm.trans ((congrArg (Aphys x) hNative).trans (hFrame x hx act).symm)
   have hCov : fderiv ℝ read x v + B x v (read x) = A x (Garc y₀ act) :=
     (congrArg₂ (· + ·) hEvalDiff.symm (congrArg (B x v) hEval.symm)).trans (hCover.trans hCoverRead)
-  run_tac liftM (recordBoundary "THE_ORIGINAL_COVER_CONNECTION_ON_THE_SAME_TEST_SECTION")
   have hADiff := ((hAsmooth.contDiffAt hn).differentiableAt (by simp)).hasFDerivAt
   have hGcolor : ContDiffAt ℝ ∞ (fun y : W => Garc y a₀) y₀ :=
     (hGarc.contDiffAt (hΩ.mem_nhds hy₀)).clm_apply contDiffAt_const
@@ -557,7 +534,6 @@ theorem the_true_arclength_and_physical_frames_intertwine_the_same_reference_der
       _ = fderiv ℝ read x v + B x v (read x) := congrArg (fun a => a + B x v (read x)) hProdV.symm
       _ = _ := hCov
       _ = _ := (congrArg (A x) hArc.symm).trans (map_add _ _ _)
-  run_tac liftM (recordBoundary "SAME_FRAMED_PRODUCT_RULE_AND_GAUGE_DERIVATIVE_CANCELLATION")
   apply eq_sub_of_add_eq
   apply add_right_cancel (b := A x (fderiv ℝ (fun y : W => Garc y a₀) y₀ dx))
   calc
@@ -565,7 +541,5 @@ theorem the_true_arclength_and_physical_frames_intertwine_the_same_reference_der
         B x v (A x (Garc y₀ a₀)) := add_right_comm _ _ _
     _ = _ := hLeftExact.trans (add_comm _ _)
 
-run_cmd recordBoundary "SAME_DERIVATIVE_CONNECTION_DIFFERENCE_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualEndFrameDerivativeIsTheDifferenceOfTheSameConnections

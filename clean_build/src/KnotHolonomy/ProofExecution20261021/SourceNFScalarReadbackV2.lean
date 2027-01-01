@@ -1,9 +1,6 @@
 import KnotHolonomy.ProofExecution20261021.SourceNativeNormalAngle
 import KnotHolonomy.ProofExecution20261021.SourceClockBetaPrimitive
-import KnotHolonomy.ProofExecution20261021.SourceMarkedFamilyAlignment
 import KnotHolonomy.ProofExecution20261021.SourceNativePullbackNaturality
-import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarNativeDomain
-import KnotHolonomy.Dots.Development.SingularAnalysis.NativeRegularCollarResidual
 import Mathlib.Topology.ContinuousOn
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
@@ -33,12 +30,6 @@ open scoped Manifold ContDiff Matrix Matrix.Norms.Elementwise InnerProductSpace
 
 namespace KnotHolonomy.ProofExecution20261021.SourceNFScalarReadbackV2
 noncomputable section
-
-run_cmd do
-  IO.FS.createDirAll "temp"
-  IO.FS.writeFile "temp/SourceNFScalarReadback.LAST.txt" "NF:01:ACTUAL_RADIUS"
-  Lean.logInfo "SOURCE_NF_SCALAR:NF:01:ACTUAL_RADIUS"
-
 
 def targetRadius (m : ℕ) (hm : 2 ≤ m) : ℝ :=
   min (targetFullNativeRadius m hm) (collarExtensionInnerRadius (targetRepresentative m))
@@ -178,10 +169,6 @@ def familyBeta (m : ℕ) (hm : 2 ≤ m) (lambda : birthTargetResidueInterval m) 
   targetReferenceBeta m hm lambda.val + (1-chi tau) •
     (targetFullNativeBeta m hm (targetFullResidueParameter m hm lambda) - targetReferenceBeta m hm lambda.val)
 
-run_cmd do
-  IO.FS.writeFile "temp/SourceNFScalarReadback.LAST.txt" "NF:02:ACTUAL_LIFTS"
-  Lean.logInfo "SOURCE_NF_SCALAR:NF:02:ACTUAL_LIFTS"
-
 private theorem smallDerivativeEquiv_apply (m : ℕ) (hm : 2 ≤ m) (x : smallSourceOpen m hm)
     (w : TangentSpace sourceModel x) :
     smallDerivativeEquiv m hm x w =
@@ -318,10 +305,6 @@ private theorem collarClockDerivative (m : ℕ) (hm : 2 ≤ m)
       (fun y : collarSourceOpen (innerRadius (targetRepresentative m)) => (y : Source))
       (targetCollarLift m hm x) (mfderiv sourceModel sourceModel (targetCollarLift m hm) x w)).1 at h
   exact h
-
-run_cmd do
-  IO.FS.writeFile "temp/SourceNFScalarReadback.LAST.txt" "NF:03:ALL_TANGENT_COMMUTE"
-  Lean.logInfo "SOURCE_NF_SCALAR:NF:03:ALL_TANGENT_COMMUTE"
 
 theorem reference_target_scalar :
 ∀ (m : ℕ) (hm : 2 ≤ m) (omega : ℝ)
@@ -479,10 +462,6 @@ private theorem correctionDerivative (m : ℕ) (hm : 2 ≤ m) (omega : ℝ)
       mvfderiv sourceModel (betaClockPrimitive m hm beta) (x : Source)
         (nativeTubeSourceDerivativeEquiv (sourceRepresentative m) x u) at hpair
   exact hpair
-
-run_cmd do
-  IO.FS.writeFile "temp/SourceNFScalarReadback.LAST.txt" "NF:04:ACTUAL_NF_AND_SCALAR"
-  Lean.logInfo "SOURCE_NF_SCALAR:NF:04:ACTUAL_NF_AND_SCALAR"
 
 /- The receiver below is PRIVATE. Public endpoints supply its original target
    coefficient and beta hypotheses from the actual reference/full/retained parents. -/
@@ -755,6 +734,3 @@ theorem familyBeta_readback :
 end
 end KnotHolonomy.ProofExecution20261021.SourceNFScalarReadbackV2
 
-run_cmd do
-  IO.FS.writeFile "temp/SourceNFScalarReadback.LAST.txt" "NF:05:SOURCE_EOF_NOT_PASS"
-  Lean.logInfo "SOURCE_NF_SCALAR:NF:05:SOURCE_EOF_NOT_PASS"

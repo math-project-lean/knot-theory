@@ -23,7 +23,7 @@ abbrev V := KnotHolonomy.FullContracts20261013.ASDAdjoint.AdjointModel
 def flatRead (x : E4) : E :=
   (x 0, WithLp.toLp 2 (fun j : Fin 3 => x j.succ))
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 200000

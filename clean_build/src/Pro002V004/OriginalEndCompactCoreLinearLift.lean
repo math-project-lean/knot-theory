@@ -1,7 +1,5 @@
 import Pro002V004.OriginalEndMeasuredInverseAssembly
 import Pro002V004.OriginalEndCompactCoreLiftAssembly
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmNativeCoreTransport
-import KnotHolonomy.ProofExecution20261113.OriginalASDHighNativeDomainHasItsPhysicalChartAndAffineConfiguration
 
 noncomputable section
 open Set Function Bundle Manifold MeasureTheory

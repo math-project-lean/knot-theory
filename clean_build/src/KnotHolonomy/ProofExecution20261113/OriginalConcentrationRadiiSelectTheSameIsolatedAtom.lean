@@ -13,12 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalConcentrationRadiiSelectTh
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B939:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B933_PARENT"
 
 private abbrev X := S4StereographicMetric.E4
 
@@ -196,7 +190,6 @@ private theorem atom_at_limit (μ : ℕ → Measure X) (hμ : ∀ n, IsFiniteMea
     ENNReal.ofReal α ≤ ν {z} :=
   atom_of_closed_balls ν z (fun _ hδ => closed_ball_mass_at_limit μ hμ ν hWeak hα hy hρ hMass hδ)
 
-run_cmd recordBoundary "FINITE_LARGE_ATOMS_AND_LIMIT_OF_CENTERS"
 
 theorem the_original_first_positive_mass_radii_converge_to_the_same_concentration_atom :
 let E4 := S4StereographicMetric.E4;
@@ -269,6 +262,5 @@ let E4 := S4StereographicMetric.E4;
     exact hDist.trans (by ring_nf; exact le_rfl)
   exact ⟨hCenter, hPos, hCap, hBallInside, hBall, hClosed, hOpenInt, hClosedInt, hUpper⟩
 
-run_cmd recordBoundary "SAME_EXACT_MASS_AND_ISOLATED_ATOM"
 
 end KnotHolonomy.ProofExecution20261113.OriginalConcentrationRadiiSelectTheSameIsolatedAtom

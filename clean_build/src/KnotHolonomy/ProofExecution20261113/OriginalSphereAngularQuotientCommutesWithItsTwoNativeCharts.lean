@@ -13,12 +13,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalSphereAngularQuotientCommutesWithItsTwoNativeCharts
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B837:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B836_AND_TWO_NATIVE_CHART_MODULES"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E5 := S4StereographicMetric.E5
@@ -165,7 +159,6 @@ private theorem restricted_fibre {E : Type} {s : Set E} (Q : E → E) (q : s →
   · intro h
     exact Subtype.ext ((hq x).trans (h.trans (hq y).symm))
 
-run_cmd recordBoundary "LITERAL_COORDINATES_AND_SATURATED_SPHERE_RESTRICTION"
 
 private theorem eq4_of_coordinates {x y : E4}
     (h0 : x 0 = y 0) (h1 : x 1 = y 1) (hn : normal4 x = normal4 y) : x = y :=
@@ -274,7 +267,6 @@ private theorem original_power_angle (ν r : ℕ) :
   push_cast
   ring
 
-run_cmd recordBoundary "NATIVE_STEREOGRAPHIC_READS_AND_COMPLEX_ROTATION"
 
 theorem the_original_sphere_angular_quotient_commutes_with_its_two_native_charts :
 let E4 := S4StereographicMetric.E4;
@@ -389,6 +381,5 @@ let normal := fun (n : ℕ) (z : ℂ) => (‖z‖ : ℂ) * (z / (‖z‖ : ℂ))
     · rintro ⟨r,hr,rfl⟩
       exact ⟨rfl,r,hr,hRot r⟩
 
-run_cmd recordBoundary "SAME_SPHERE_MAPS_CHARTS_AXIS_AND_ORBIT_FIBRES"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereAngularQuotientCommutesWithItsTwoNativeCharts

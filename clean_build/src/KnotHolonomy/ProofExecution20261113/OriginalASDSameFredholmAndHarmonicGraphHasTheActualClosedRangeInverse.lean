@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceParametrixSuppliesTheActualScalarFredholmWithItsCartanColumn
 import KnotHolonomy.ProofExecution20261113.OriginalASDClosedExtendedScalarLaplacianHasTrivialActualKernel
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeReferenceOperatorsHaveTheSamePointwisePhysicalCoreAndClosedDomains
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -15,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameFredholmAndHarmonic
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1358:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b068f1fcb482_B1358_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem closed_range_inverse {D Y : Type*}
     [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D]
@@ -65,7 +52,6 @@ private theorem closed_range_inverse {D Y : Type*}
     intro y
     exact hInjective ((hFullInv y.val).trans (hInverse y).symm)
 
-run_cmd recordBoundary "BOUNDED_INVERSE_ON_THE_ACTUAL_CLOSED_RANGE"
 
 set_option linter.style.haveILetI false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -340,7 +326,6 @@ theorem the_same_original_extended_scalar_laplacian_is_injective_fredholm_with_i
   intro cR readD
   obtain ⟨L₀,Lref,Pert,gR,L,hcR,hLap,hDecomp,hReadOp,hL,hgR,hReadD,hDefects⟩ := hFred
   obtain ⟨Lh₀,Lhref,Perth,gRh,Lh,_,_,_,hHRead,hHL,hHg,_,hReadNative,hGrad⟩ := hHarm
-  run_tac liftM (recordBoundary "SAME_ACTUAL_FREDHOLM_AND_HARMONIC_CUTOFF")
   let Z := CovariantSobolev.JetValue (n := 4) (r := ASDDomains.coefficientDimension) 0 0
   let zeroJet (y : Y) : Lp Z 2 μ :=
     ASDDomains.zeroJet S.bundle S.adjoint S.atlas g μ Aref Dref 0 0 (encY y)
@@ -413,7 +398,6 @@ theorem the_same_original_extended_scalar_laplacian_is_injective_fredholm_with_i
     ext1 x
     rw [hHL x,hL x,hLzero,hColumn]
   subst Lh
-  run_tac liftM (recordBoundary "SAME_ACTUAL_OPERATOR_ON_THE_DENSE_CORE_AND_EXTENSION")
   refine ⟨L₀,Lref,Pert,gR,L,hcR,hLap,hDecomp,hReadOp,hL,hgR,hReadD,?_⟩
   intro Kpert Qx Qy split PX PC IX IC Qext
   obtain ⟨hPertEq,hPertCmp,hDX,hDY,hDL,hDLY,hCmpX,hCmpY,hFredBase,hFredExt⟩ := hDefects
@@ -427,6 +411,5 @@ theorem the_same_original_extended_scalar_laplacian_is_injective_fredholm_with_i
   refine ⟨ZY,hZYcont,hZY,hGreen,hZero,hInjective,hKer,?_⟩
   exact closed_range_inverse L hInjective hFredExt.isClosed_range
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameFredholmAndHarmonicGraphHasTheActualClosedRangeInverse

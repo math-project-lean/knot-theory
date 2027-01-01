@@ -28,18 +28,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeRadialHeatFamilyWithPhysic
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B693:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_961fc8115521_B693_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B693" then
-    IO.FS.withFile "B693_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev Coord := E4 × E4
@@ -234,7 +222,6 @@ private theorem physicalAngle_diagonal (q : Sphere) : physicalAngle (q,q) = 0 :=
     simp [h] at hq
   exact InnerProductGeometry.angle_self hne
 
-run_cmd recordBoundary "EXACT_ARBITRARY_CUTOFF_AND_LITERAL_PATCH_OUTPUTS"
 
 private def exactNativeHeatFamilyWithPhysicalJets : Prop :=
     let S4 := S4StereographicMetric.S4
@@ -699,11 +686,9 @@ theorem the_same_finite_heat_family_retains_its_actual_normal_frames_and_radial_
           intro j w hw
           change ¬ (w.1 ∈ Set.range (sphereMap c) ∧ w.2 ∈ Set.range (sphereMap c)) at hw
           exact if_neg hw)
-  run_tac do liftM (recordBoundary "B686_B685_B687_SAME_POINT_CENTERED_NORMAL_DATA_AND_ARBITRARY_FINISH")
   obtain ⟨k, c, y₀, O, r, R₀, F, Linv, hGeom, a, β, ξ, ρ, χ, ha, haπ, hRadius, _, _,
     hXiRadii, hRhoSmooth, hRhoSupport, hRhoRange, hPartition, _, hCutoffs, _, _, hβZero, _, _⟩ :=
       hFinite
-  run_tac do liftM (recordBoundary "B662_ONE_COMMON_PHYSICAL_RADIUS_AND_SAME_RIGHT_PARTITION")
   have hPatch (i : Fin k) :
       ∃ (U : ℕ → Sphere × Sphere → KernelMap n) (R : TimeKernel n) (Ci : ℝ),
         LocalPatchProperties Dnat P (ρ i) a (m+2) U R Ci ∧
@@ -770,7 +755,6 @@ theorem the_same_finite_heat_family_retains_its_actual_normal_frames_and_radial_
   choose Uloc R Cpart hSelected using hPatch
   let hLocal (i : Fin k) := (hSelected i).1
   let hJets (i : Fin k) := (hSelected i).2
-  run_tac do liftM (recordBoundary "EXACT_SAME_NORMAL_JETS_AND_CUTOFF_READBACK_FOR_CHOSEN_ULOC")
   let L (i : Fin k) := patchHeat (m+2) (Uloc i)
   let LD (i : Fin k) := patchHeatDerivative (m+2) (Uloc i)
   let C₀ := ∑ i : Fin k, Cpart i
@@ -793,7 +777,6 @@ theorem the_same_finite_heat_family_retains_its_actual_normal_frames_and_radial_
     have hab := scale (t * physicalGaussian t w) (mul_nonneg ht.le hg)
     rw [← mul_assoc (Cpart i), ← mul_assoc C₀] at hab
     exact hApprox.trans hab
-  run_tac do liftM (recordBoundary "B685_LITERAL_POLYNOMIALS_AT_M_PLUS_TWO_WITH_SAME_CUTOFFS")
   let q := sphereMap false (0 : E4)
   obtain ⟨_, Ac, Bc, hAcSmooth, hBcSmooth, hAc, hBc,
       G, H, hG, hH, hHG, hGH, hGValues, hHValues, _⟩ := hAtlas q q false
@@ -808,7 +791,6 @@ theorem the_same_finite_heat_family_retains_its_actual_normal_frames_and_radial_
       (fun i => (hLocal i).project)
       (fun i t ht w hw => ⟨((hLocal i).outside t w ht hw).1, ((hLocal i).outside t w ht hw).2.2⟩)
       (fun i => (hLocal i).residual) C₀ hC₀ hLocalBounds
-  run_tac do liftM (recordBoundary "B666_SAME_FINITE_K_KD_ERR_U_AND_GLOBAL_BOUNDS")
   refine ⟨k, a, ρ, Uloc, R, C₀, C₁, ha, haπ, hC₀, hC₁, hRhoSmooth, hRhoRange, hPartition,
     (fun i => (hLocal i).coefficientSmooth), (fun i => (hLocal i).diagonal),
     hJets, (fun i => (hLocal i).joint), (fun i => (hLocal i).outside), hUSmooth, hUDiag, hKSmooth,
@@ -816,6 +798,5 @@ theorem the_same_finite_heat_family_retains_its_actual_normal_frames_and_radial_
   intro t ht ht₁ w v
   exact ⟨(hMainBound t ht ht₁ w v).1, (hMainBound t ht ht₁ w v).2, hErrBound t ht ht₁ w v⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeRadialHeatFamilyWithPhysicalJets

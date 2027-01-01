@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeWeightedFullInverseHasTheSameInhomogeneousPhysicalWeakEquation
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeWeightedInverseSuppliesItsSameRegularChartSolutionAndSource
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualRegularWeakSolutionGainsTwoOrdersOnItsSameChart
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -19,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeWeightedInverseGa
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1421:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_617e0eadfd9b_B1421_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open scoped InnerProductSpace
@@ -66,7 +53,6 @@ private theorem restricted_pairing_eq_of_first_ae {P F : Type*} [MeasurableSpace
   filter_upwards [h.filter_mono (ae_mono Measure.restrict_le_self)] with p hp
   exact congrArg (fun v => inner ℝ v (g p)) hp
 
-run_cmd recordBoundary "ACTUAL_CONNECTION_TRANSPORT_AND_RESTRICTED_PAIRING"
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in
@@ -347,7 +333,6 @@ private def literalOriginalJudgment : Prop :=
                       ∑ j : Fin (k + 1), ∑ a : Fin j.val → Fin 4, ‖source (List.ofFn a)‖))
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in
@@ -396,7 +381,6 @@ theorem the_original_inverse_and_its_same_cartan_corrected_source_give_quantitat
         hCore Nref Qref hNref hQx hQy ζ hζ hPar hUnit hζValue
         hν z₀ b freq readScalar ι TB hRot hι hNativeGraph hDiag
         γ hγ hδ hGap hFreqZero hFreqGap hc hfInv hb
-  run_tac liftM (recordBoundary "EXACT_ORIGINAL_WEIGHTED_INVERSE_AND_CARTAN_SOURCE")
   refine ⟨L₀,gR,gRef,L,LrefExt,hCartanSmooth,hL₀Core,hgRCore,hgRefCore,hL,hLref,hCompact,
     hFred,hRefFred,hRefCoker,hRange,hRefRange,hIndex,hRefIndex,
     R,Rfull,hR,hRfull,hInverse,hRight,hLeft,bound,hBound,hBoundRange,hBoundFull,?_⟩
@@ -427,14 +411,12 @@ theorem the_original_inverse_and_its_same_cartan_corrected_source_give_quantitat
     have hScalar : val (fun q => (S.weight q)⁻¹ • T q) p = (S.weight p)⁻¹ • val T p :=
       (CFCMetricReadout.originalTensorReadout (V := AdjV) (p := 0) ad g p coeff).map_smul _ _
     exact hScalar.trans (by rw [hp, smul_smul, inv_mul_cancel₀ (hPos p).ne', one_smul])
-  run_tac liftM (recordBoundary "SAME_WEIGHTED_PHYSICAL_REALIZATION_AND_NORMALIZED_ZERO_SLOTS")
   intro a Vc Mat I0 W0 r0 A0 chart U read0 dir box
   obtain ⟨Lc,Rc,Uhat,hUhat,h0,hCompactChart,hInside,hρSmooth,hρPos,hφSmooth,hφPos,
       hMap,gram,lower,zero,hGramSmooth,hGramPos,hGram0,hLower,hZero,hOp,hΩ,
       radius,hRadius,hClosedBall,hHigher⟩ :=
     OriginalASDActualRegularWeakSolutionGainsTwoOrdersOnItsSameChart.the_same_original_solution_and_source_give_the_actual_regular_chart_higher_weak_jets
       S hGeom hWeight hPos (fun p => (hFrames p).1) (fun p => (hFrames p).2.2.2) Aactual DAactual a
-  run_tac liftM (recordBoundary "ONE_AGY53_CHART_AFFINE_DENSITY_AND_FIXED_RADIUS")
   let coord (x : Vc) := chart a + Lc x
   let phat (x : Vc) := S.weight (chart.symm (coord x))
   let Ω := chart.source ∩ chart ⁻¹' (coord '' Uhat)
@@ -470,10 +452,8 @@ theorem the_original_inverse_and_its_same_cartan_corrected_source_give_quantitat
       refine ⟨hvMem,hAdjMem,?_⟩
       exact (restricted_pairing_eq_of_first_ae Ω (val (testAdj v)) hu).trans
         ((hIntegral y).trans (restricted_pairing_eq_of_first_ae Ω (val v) hf).symm)
-    run_tac liftM (recordBoundary "IDENTICAL_ORIGINAL_WEAK_DATA_AND_THE_AGY53_HIGHER_JET_BOUND")
     exact hChartSolution uval fval huMem hfMem hNativeWeak
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_original_inverse_and_its_same_cartan_corrected_source_give_quantitative_regular_higher_jets
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeWeightedInverseGainsTwoOrdersInItsSameRegularChart

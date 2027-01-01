@@ -1,5 +1,4 @@
 import ActualMirrorSignedDisk12.NeatCosts
-import KnotHolonomy.Family.DoubleTwistUpperDisk
 
 /-! Actual family consumers. The intended Tran positive/negative convention is
 the fixed mirror of the current native actualKnot; no original equality is assumed. -/

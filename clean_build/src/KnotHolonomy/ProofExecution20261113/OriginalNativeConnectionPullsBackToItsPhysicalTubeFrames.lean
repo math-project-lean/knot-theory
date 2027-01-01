@@ -14,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNativeConnectionPullsBackT
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B871:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_898b3469e5fb_B871_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B871" then
-    IO.FS.withFile "B871_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev S := S4StereographicMetric.S4
 private abbrev E4 := S4StereographicMetric.E4
@@ -121,7 +103,6 @@ private theorem read_pull {E : ASDSectors.NativeSU2Bundle.{u} S} (A : Connection
   simp only [read, Matrix.sum_apply, Matrix.smul_apply]
   exact hL
 
-run_cmd recordBoundary "ACTUAL_BASIS_TANGENT_LIFT_AND_NATIVE_CONNECTION_READOUT"
 
 open Filter
 open scoped _root_.Topology
@@ -190,7 +171,6 @@ private theorem reverse_frame_law (g s t d : K) (hInv : g.conjTranspose * g = 1)
     _ = _ := by rw [hInv, mul_one]
   rw [hOld, mul_sub, sub_mul, hFirst, hSecond, sub_add_cancel]
 
-run_cmd recordBoundary "SAME_CHART_GERM_TANGENT_CHAIN_AND_POSITIVE_GAUGE_SIGN"
 
 private theorem charts_pullback (E : ASDSectors.NativeSU2Bundle.{u} S) (A : Connection E)
     (hA : CovariantDerivative.ContMDiffCovariantDerivative A ∞)
@@ -285,7 +265,6 @@ private theorem charts_pullback (E : ASDSectors.NativeSU2Bundle.{u} S) (A : Conn
       (congrArg (fun p : TangentBundle (𝓡 4) S => gamma A t p.proj p.snd) hLift).symm
     _ = _ := by rw [read_pull A s N₀]; exact hD ▸ hPos
 
-run_cmd recordBoundary "ACTUAL_B804_REVERSED_FRAME_LAW_ON_BOTH_PHYSICAL_TUBES"
 
 
 theorem the_original_native_connection_pulls_back_to_its_physical_tube_frames :
@@ -345,8 +324,6 @@ let read := fun (P : Fin 4 → E4 → K) (x v : E4) => ∑ i : Fin 4, v i • P 
     at hs ht hus hut ⊢
   exact charts_pullback E A hA hC U₀ U₁ s t hU₀ hU₁ hs ht hus hut N₀ N₁ hN₀ hN₁ O₀ O₁ hO₀ hMap₀ hMap₁
 
-run_cmd recordBoundary "EXACT_ORIGINAL_PHYSICAL_TUBE_CONTRACT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeConnectionPullsBackToItsPhysicalTubeFrames

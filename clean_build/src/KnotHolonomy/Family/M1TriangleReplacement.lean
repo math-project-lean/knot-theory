@@ -1,6 +1,4 @@
 import KnotHolonomy.Family.M1TrianglePlaneChart
-import KnotHolonomy.Unknotting.DiagramEquivalence.helperArcGluing
-import KnotHolonomy.Geometry.RegularArcClock
 import KnotHolonomy.Unknotting.DiagramEquivalence.PlaneDiagramAction
 
 /-!

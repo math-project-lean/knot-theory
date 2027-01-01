@@ -7,7 +7,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 260000
@@ -19,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndReadsItsSame
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1257:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9b2d19151077_B1257_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private def restrictMeasureL2 {X A : Type*} [MeasurableSpace X]
@@ -100,7 +88,6 @@ private theorem physicalColorProjection_norm_le {V E : Type*}
   · exact WithLp.norm_fst_le E (C v)
   · exact WithLp.norm_snd_le E (C v)
 
-run_cmd recordBoundary "BOUNDED_L2_RESTRICTION_AND_COLOR_PROJECTIONS_CHECKED"
 
 private theorem real_pairing_on_the_same_measured_subset
     {X Y A : Type*} [MeasurableSpace X] [MeasurableSpace Y]
@@ -128,7 +115,6 @@ private theorem real_pairing_on_the_same_measured_subset
       rw [hMap]
       exact setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx => by rw [hZero x hx, inner_zero_right]
 
-run_cmd recordBoundary "EXACT_REAL_PAIRING_THROUGH_THE_MEASURED_SUBSET_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -249,7 +235,6 @@ theorem the_actual_physical_end_reads_both_spectral_colors_with_the_same_pairing
     OriginalASDScalarEndL2HasItsLiteralBoundaryColors.actual_end_scalar_color_space_transports_isometrically_with_exact_values
       S hS region readTime hOpen hRegion hTime
   refine ⟨cyl,hPoint,hReadTime,hVol,U,hForward,hBackward,hNative,?_⟩
-  run_tac liftM (recordBoundary "SAME_NATIVE_END_CYLINDER_AND_ACTUAL_CORE_READ")
   intro dt V HL e hν EndR prodVol emb
   let Kb := ASDGeometry.endKnot (K := K) e
   letI : IsFiniteMeasure (baseVol e) :=
@@ -275,7 +260,6 @@ theorem the_actual_physical_end_reads_both_spectral_colors_with_the_same_pairing
       (MeasurableEmbedding.subtype_coe hTimeSet)
   have hPres : MeasurePreserving emb (cylVol e) tailVol := ⟨hEmb.measurable, hTailMap⟩
   refine ⟨hMap,?_⟩
-  run_tac liftM (recordBoundary "LITERAL_CYLINDER_TAIL_EMBEDDING_PRESERVES_PRODUCT_MEASURE")
   intro Cread pr
   obtain ⟨Ufull,_Utail,_hSlice,hJoin,_hTailSlice,_hTailJoin⟩ :=
     OriginalASDBoundaryColorL2HasItsActualTimeSlices.actual_boundary_color_product_L2_is_the_same_space_of_time_slices
@@ -299,7 +283,6 @@ theorem the_actual_physical_end_reads_both_spectral_colors_with_the_same_pairing
       ‖(proj j).compLp f‖ ≤ ‖proj j‖ * ‖f‖ := (proj j).norm_compLp_le f
       _ ≤ 1 * ‖f‖ := mul_le_mul_of_nonneg_right (physicalColorProjection_norm_le Cread j) (norm_nonneg f)
       _ = ‖f‖ := one_mul _
-  run_tac liftM (recordBoundary "ACTUAL_FULL_SPECTRAL_COLOR_READ_AND_CONTRACTION")
 
   have hSmall : tailVol ≤ prodVol := Measure.restrict_le_self
   let Restr := restrictMeasureL2 (A := Color) hSmall
@@ -320,7 +303,6 @@ theorem the_actual_physical_end_reads_both_spectral_colors_with_the_same_pairing
     change ‖(U e).symm (Pull (Restr (Full j f)))‖ ≤ ‖Full j f‖
     rw [(U e).symm.norm_map, Pull.norm_map]
     exact restrictMeasureL2_norm hSmall (Full j f)
-  run_tac liftM (recordBoundary "ACTUAL_PHYSICAL_COLOR_READ_AND_CONTRACTION")
   refine ⟨Full,Local,hFull,hLocal,fun j f => ⟨hLocalNorm j f,hFullNorm j f⟩,?_⟩
   intro j f h v hv hvZero hh
   have hZero : ∀ x, x ∉ tailSet → v x = 0 := by
@@ -338,7 +320,5 @@ theorem the_actual_physical_end_reads_both_spectral_colors_with_the_same_pairing
     _ = ∫ z, inner ℝ (U e (Local j f) z) (U e h z) ∂(cylVol e) := L2.inner_def _ _
     _ = ∫ p, inner ℝ (Full j f p) (v p) ∂prodVol := hPair
 
-run_cmd recordBoundary "ORIGINAL_PHYSICAL_END_COLOR_PAIRING_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndReadsItsSameSpectralColorsAndPairings

@@ -23,18 +23,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1495:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_101cf806822a_B1495_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 open KnotHolonomy.Dots.Development.GaugeGeometry
 open private OrderedSplit OrderedSplit.left OrderedSplit.right OrderedSplit.order
@@ -154,7 +142,6 @@ private theorem clm_list_sum_apply {V F : Type*} [NormedAddCommGroup V] [NormedS
   induction l with
   | nil => rfl
   | cons a l ih => simp only [List.map_cons, List.sum_cons, add_apply, ih]
-run_cmd recordBoundary "ORDERED_JET_CASTS_AND_MEASURED_STOCK_SLOTS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -307,7 +294,6 @@ theorem the_same_original_weight_conjugated_reference_laplacian_extends_to_every
     obtain ⟨M₁,M₂,_,_,hM⟩ := (hC (orderedSlots d)).2.2.2 0 n
     exact ⟨M₁,M₂,hM⟩
   choose Mplus Mminus hM using hMeasured
-  run_tac liftM (recordBoundary "SAME_POSITIVE_LIFTS_AND_NORMALIZED_L2_MULTIPLIERS")
   have hOrdinaryProduct (a : P → ℝ) (ha : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ a)
       (T : Tensor 0) (hT : CovariantSobolev.SmoothTensor ad T) :
       CovariantSobolev.SmoothTensor ad (fun q => a q • T q) ∧
@@ -359,7 +345,6 @@ theorem the_same_original_weight_conjugated_reference_laplacian_extends_to_every
       (hL.trans ((hReal _ _).symm.trans
         (congrArg (realJet a ha (OrderedSplit.left s) q) (orderedSlots_pack _ _))))
       (hR.trans (congrArg (Jet T (OrderedSplit.right s) q) (orderedSlots_pack _ _)))
-  run_tac liftM (recordBoundary "ACTUAL_ORDERED_LEIBNIZ_FOR_BOTH_SCALAR_WEIGHTS")
   have hDeltaJet (T : Tensor 0) (hT : CovariantSobolev.SmoothTensor ad T)
       (j : ℕ) (q : P) (d : Fin j → Tan q) :
       Jet (Δ T) j q (orderedSlots d) =
@@ -391,7 +376,6 @@ theorem the_same_original_weight_conjugated_reference_laplacian_extends_to_every
         apply congrArg (Jet T (j+2) q)
         exact traceOrderedSlots d (frame q i) (binary_rank j)
           ((congrArg (Rank 0) (Nat.add_comm 2 j).symm).trans h')
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_TRACE_IN_THE_SAME_LAST_TWO_DIRECTIONS")
   have hMulSum (a : ℝ) {A : Type} (xs : List A) (f : A → ℝ) :
       a * (xs.map f).sum = (xs.map (fun b => a * f b)).sum := by
     induction xs with
@@ -481,7 +465,6 @@ theorem the_same_original_weight_conjugated_reference_laplacian_extends_to_every
         intro t _
         exact hCancel q (A s) (B s i t) (v s i t)
       _ = _ := hNegSum _ _
-  run_tac liftM (recordBoundary "ORIGINAL_WEIGHT_FACTORS_CANCEL_AT_EACH_CORE_DIRECTION")
   let sourceSlot {j : ℕ} (k : ℕ) (hj : j ≤ k) (s : OrderedSplit j)
       (t : OrderedSplit (OrderedSplit.right s+2)) : Fin (k+2+1) :=
     ⟨OrderedSplit.right t, by
@@ -577,7 +560,6 @@ theorem the_same_original_weight_conjugated_reference_laplacian_extends_to_every
       change B b q a = 0
       rw [hBq b, insertCoord_apply, ite_eq_right hb]
     · simp
-  run_tac liftM (recordBoundary "FIVE_FINITE_SUM_OPERATIONS_ON_THE_ACTUAL_MEASURED_JET_SLOTS")
   have hCoreRead (k : ℕ) (a : Core k) (j : Fin (k+1)) :
       (fun q : P => (jet k a).ofLp j q) =ᵐ[μ] eval a.val.val j.val :=
     (a.val.property.2 j).coeFn_toLp
@@ -633,7 +615,6 @@ theorem the_same_original_weight_conjugated_reference_laplacian_extends_to_every
     refine ⟨b,hb,?_⟩
     change ambient k x.val = jet k b
     rw [hx,hJet]
-  run_tac liftM (recordBoundary "EXACT_CONJUGATED_ORBIFOLD_CORE_AND_CLOSED_NATIVE_RANGE")
   let D (k : ℕ) := ‖N k‖ + 1
   refine ⟨D,N,fun k => ⟨by dsimp [D]; positivity, by dsimp [D]; linarith⟩,hAction,?_⟩
   intro k loDom loTarget hDom hTarget
@@ -685,8 +666,6 @@ theorem the_same_original_weight_conjugated_reference_laplacian_extends_to_every
   rintro _ ⟨a,rfl⟩
   exact hOnCore a
 
-run_cmd recordBoundary "SAME_LOWER_REFERENCE_ACTION_ON_THE_ORIGINAL_DENSE_CORE"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightConjugatedReferenceLaplacianHasItsActualHigherClosedAction

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSmoothCirclePhaseGivesTheActualOrbifoldTransition
-import KnotHolonomy.Dots.Development.SingularAnalysis.CompatibleCoverPhase
 
 noncomputable section
 set_option autoImplicit false

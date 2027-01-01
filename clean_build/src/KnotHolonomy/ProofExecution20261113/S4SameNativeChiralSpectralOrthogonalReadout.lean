@@ -26,20 +26,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
 namespace KnotHolonomy.ProofExecution20261113.S4SameNativeChiralSpectralOrthogonalReadout
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B603:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a7339641d1db_B603_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B603" then
-    IO.FS.withFile "B603_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem contractive_idempotent_symmetric
     {C : Type*} [NormedAddCommGroup C] [InnerProductSpace ℂ C]
@@ -102,7 +88,6 @@ private theorem exists_paired_coordinates
   refine ⟨(WithLp.ofLp (Xi.symm y)).1, (WithLp.ofLp (Xi.symm y)).2, ?_⟩
   exact Xi.apply_symm_apply y
 
-run_cmd recordBoundary "POINTWISE_ORTHOGONAL_BLOCK_LEMMAS_READY"
 
 set_option linter.unusedTactic false in
 theorem same_native_chiral_quotients_have_orthogonal_pointwise_spectral_readout :
@@ -215,8 +200,6 @@ let μ := S4RoundVolume.roundVolume;
     hAddP, hSmulP, hAddM, hSmulM⟩ :=
     S4SameMeasuredChiralPairCoordinateReadout.same_native_chiral_pair_has_exact_measured_coordinate_readout
       E gSP gSM iSP iSM n IP IM encP encM hReadP hReadM hInnerP hInnerM
-  run_tac do
-    liftM (recordBoundary "SAME_NATIVE_B234_B580_WITNESSES_READY")
   have hFixP (p : S4) (z : VP p) : PP p (IP p z) = IP p z := by
     rw [hValueP p, hLeftP p]
   have hFixM (p : S4) (z : VM p) : PM p (IM p z) = IM p z := by
@@ -250,7 +233,5 @@ let μ := S4RoundVolume.roundVolume;
     hReadP, hReadM, hApply, hSymmetric, hIdempotent, hFixed,
     hLP, hLM, hFirst, hSecond, hJ, hJRaw, hAddP, hSmulP, hAddM, hSmulM⟩
 
-run_cmd recordBoundary "SAME_ORTHOGONAL_POINTWISE_AND_QUOTIENT_READOUT_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeChiralSpectralOrthogonalReadout

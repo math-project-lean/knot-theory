@@ -13,12 +13,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalRadialOverlapPhaseSuppliesItsCoarseAxisGerm
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B879:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B854_B865_B870_PARENTS"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
@@ -46,7 +40,6 @@ private theorem basePoint_embedAxis (y : E2) : basePoint (embedAxis y) = y := by
   funext i
   fin_cases i <;> rfl
 
-run_cmd recordBoundary "EXACT_FIRST_TWO_COORDINATES_SMOOTH"
 
 theorem the_original_radial_overlap_phase_supplies_its_coarse_axis_germ :
 let S := S4StereographicMetric.S4;
@@ -133,6 +126,5 @@ let Q := fun (ν : ℕ) (x : E4) =>
   rw [hProjectionAt,hLeft _ (hOD (hPhase x hx).1)]
   exact congrArg (phase i) (basePoint_embedAxis (base x)).symm
 
-run_cmd recordBoundary "ACTUAL_OPEN_TUBE_AND_COARSE_AXIS_PHASE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRadialOverlapPhaseSuppliesItsCoarseAxisGerm

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheSameHighReadIsTheNormalizedShiftedClockRamp
-import KnotHolonomy.ProofExecution20261113.OriginalEveryActualShiftUsesTheSameFourClockDifferentials
 
 noncomputable section
 set_option autoImplicit false

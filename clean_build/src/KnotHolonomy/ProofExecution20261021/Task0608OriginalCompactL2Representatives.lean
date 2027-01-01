@@ -1,10 +1,7 @@
 import KnotHolonomy.Handoff20261011.ActualTargetBirthCompactRepresentative
 import KnotHolonomy.Handoff20261011.ActualTargetBirthFullCohomology
-import KnotHolonomy.Handoff20261011.ActualTargetBirthAbelianChamber
-import KnotHolonomy.Handoff20261011.BirthMeridionalDeRham
 import KnotHolonomy.Handoff20261011.BirthOriginalCompactPhysicalCore
 import KnotHolonomy.Handoff20261011.BirthOriginalPhysicalClosedness
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeSmoothCore
 import KnotHolonomy.ProofExecution20261021.Task0608OriginalScalarGraph
 
 /-! Actual compact same-class representatives in the unchanged native model.

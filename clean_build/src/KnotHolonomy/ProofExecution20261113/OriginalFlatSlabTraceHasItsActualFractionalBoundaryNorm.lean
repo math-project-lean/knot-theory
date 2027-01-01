@@ -12,24 +12,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFlatSlabTraceHasItsActualFractionalBoundaryNorm
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1039:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2edf6235e438_B1039_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1039" then
-    IO.FS.withFile "B1039_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -222,7 +204,6 @@ private theorem weighted_ftc_power (p : ℝ) (hp : 1 < p)
   rw [hR,mul_comm]
   rfl
 
-run_cmd recordBoundary "EXACT_VERTICAL_WEIGHTED_HOLDER_AND_REAL_FTC"
 
 
 
@@ -410,7 +391,6 @@ private theorem kernel_far (p : ℝ) (hp : 1 < p) :
     volume_pow_tail (-p) 1 (by linarith) zero_lt_one]
   rw [Real.one_rpow, show (-p+1 : ℝ) = -(p-1) from by ring, div_neg, neg_div, neg_neg]
 
-run_cmd recordBoundary "ACTUAL_E3_RADIAL_MEASURE_AND_WEIGHTED_HARDY_EXCHANGE"
 
 
 
@@ -580,7 +560,6 @@ private theorem horizontal_integral_bound (p : ℝ) (hp : 1 < p)
       simp_rw [hSlice]
       simp [Real.volume_Ioo]
 
-run_cmd recordBoundary "ACTUAL_VERTICAL_AND_HORIZONTAL_SLICE_ESTIMATES"
 
 
 
@@ -831,7 +810,6 @@ private theorem trace_difference_integral_bound (p : ℝ) (hp : 1 < p) {v : X �
   rw [lintegral_add_left (f := near.indicator (fun z => k z * U z)) ((hk.mul hU).indicator hnear)]
   exact add_le_add hNear hFar
 
-run_cmd recordBoundary "LITERAL_BESOV_DENOMINATOR_NEAR_AND_FAR_SHIFT_BOUNDS"
 
 
 set_option linter.unusedTactic false in
@@ -909,6 +887,5 @@ let E3 := EuclideanSpace ℝ (Fin 3);
       exact le_add_of_nonneg_right (zero_le)
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFlatSlabTraceHasItsActualFractionalBoundaryNorm

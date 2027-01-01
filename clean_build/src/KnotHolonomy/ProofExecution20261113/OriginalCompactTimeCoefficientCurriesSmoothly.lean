@@ -19,24 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalCompactTimeCoefficientCurr
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B857:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_719e7c949bea_B857_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B857" then
-    IO.FS.withFile "B857_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev timeSet := Set.Icc (0 : ℝ) 1
 private abbrev Time := ↥timeSet
@@ -114,7 +96,6 @@ private theorem flipEvaluation_bound {F : Type u} [NormedAddCommGroup F] [Normed
     ‖flipEvaluation a v‖ ≤ M * ‖v‖ :=
   evaluatePath_bound a v M hM h
 
-run_cmd recordBoundary "LITERAL_BOUNDED_PATH_EVALUATION_WITH_SUP_NORM_BOUND"
 
 omit [NormedSpace ℝ X] in
 private def curryTime {F : Type u} [NormedAddCommGroup F]
@@ -146,7 +127,6 @@ private theorem uniformTube {Y : Type} [MetricSpace Y] [ProperSpace Y]
 
 variable [ProperSpace X]
 
-run_cmd recordBoundary "UNIFORM_TUBE_WITH_COMPACT_DOMAIN"
 
 omit [NormedSpace ℝ X] in
 private theorem curryTime_continuous {F : Type u} [NormedAddCommGroup F]
@@ -165,7 +145,6 @@ private theorem curryTime_continuous {F : Type u} [NormedAddCommGroup F]
   rw [BoundedContinuousFunction.sub_apply,curryTime_apply,curryTime_apply]
   exact le_of_lt (by simpa only [dist_eq_norm] using hsmall y (Metric.mem_ball.mpr hy) t)
 
-run_cmd recordBoundary "UNIFORM_COMPACT_TIME_TUBE_IN_ACTUAL_NORM"
 
 private theorem curryTime_hasFDerivAt {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : ℝ × X → F) (D : ℝ × X → X →L[ℝ] F) (hA : Continuous A) (hD : Continuous D)
@@ -220,7 +199,6 @@ private theorem slice_hasFDerivAt {F : Type u} [NormedAddCommGroup F] [NormedSpa
     HasFDerivAt (fun y => A (t.val,y)) (partialDerivative A (t.val,x)) x :=
   (hA (t.val,x)).hasFDerivAt.comp x (hasFDerivAt_prodMk_right (𝕜 := ℝ) t.val x)
 
-run_cmd recordBoundary "UNIFORM_FRECHET_DERIVATIVE_AND_LITERAL_PARAMETER_RESTRICTION"
 
 private theorem curryTime_smooth_nat :
     ∀ (k : ℕ) (F : Type u) [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F],
@@ -259,7 +237,6 @@ private theorem curryTime_smooth {F : Type u} [NormedAddCommGroup F] [NormedSpac
 
 end ParameterSpace
 
-run_cmd recordBoundary "PARAMETER_SMOOTHNESS_FOR_ALL_FINITE_ORDERS"
 
 set_option linter.style.haveILetI false in
 theorem original_compact_time_coefficient_curries_smoothly :
@@ -292,6 +269,5 @@ letI : CompactSpace T := isCompact_iff_compactSpace.mp (isCompact_Icc : IsCompac
   · exact curryTime_hasFDerivAt A (partialDerivative A) hA.continuous hD.continuous
       (slice_hasFDerivAt (hA.differentiable (by simp)))
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalCompactTimeCoefficientCurriesSmoothly

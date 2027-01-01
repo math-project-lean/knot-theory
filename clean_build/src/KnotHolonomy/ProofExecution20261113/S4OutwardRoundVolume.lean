@@ -10,7 +10,7 @@ open KnotHolonomy.ProofExecution20261113
 open scoped Manifold Matrix InnerProductSpace
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
@@ -22,23 +22,6 @@ private abbrev S4 := S4StereographicMetric.S4
 private abbrev E5 := S4StereographicMetric.E5
 private abbrev Tangent (p : S4) := TangentSpace (𝓡 4) p
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B207:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ea2572f61ccf_B207_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B207" then
-    IO.FS.withFile "B207_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def tangentAmbient (p : S4) : Tangent p →L[ℝ] E5 :=
   (NormedSpace.fromTangentSpace (𝕜 := ℝ) (p : E5)).toContinuousLinearMap ∘L
@@ -80,7 +63,6 @@ def outwardRoundVolume :
   simp_rw [volumeAlternating_apply]
   exact (outwardMatrix_continuous p).matrix_det
 
-run_cmd recordBoundary "CONTINUOUS_VOLUME_END"
 
 private def outwardFrame (p : S4) (b : Basis (Fin 4) ℝ (Tangent p)) : Fin 5 → E5 :=
   Fin.cases (p : E5) (fun i => S4OutwardNativeOrientation.ambientColumn p (b i))
@@ -123,7 +105,6 @@ private theorem outward_det_eq_one (p : S4) (b : Basis (Fin 4) ℝ (Tangent p))
   change Matrix.det X = 1
   nlinarith
 
-run_cmd recordBoundary "ORTHONORMAL_DETERMINANT_END"
 
 theorem outwardRoundVolume_exact :
   ∀ p : S4StereographicMetric.S4,
@@ -141,6 +122,5 @@ theorem outwardRoundVolume_exact :
     have heval : f b = 1 := (volumeAlternating_apply p b).trans (outward_det_eq_one p b ho hb)
     simpa only [heval, one_smul] using f.eq_smul_basis_det b
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolume

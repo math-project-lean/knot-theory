@@ -1,6 +1,5 @@
 import KnotHolonomy.Handoff20261011.TargetConvention
 import KnotHolonomy.Handoff20261011.ProperEmbeddingPersistence
-import KnotHolonomy.Geometry.IntrinsicNeatClaspNumber
 import KnotHolonomy.Unknotting.DiagramEquivalence.DiagramUnknottingEquivalence
 
 /-!

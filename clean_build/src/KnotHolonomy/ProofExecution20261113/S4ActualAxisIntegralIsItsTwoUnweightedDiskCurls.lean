@@ -11,18 +11,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4ActualAxisIntegralIsItsTwoUnweightedDiskCurls
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B785:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6ac528b7b981_B785_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
 private abbrev XY := ℝ × ℝ
@@ -64,7 +52,6 @@ private theorem actual_weight_measurable :
   have hDen (u : Plane) : (1 + ‖u‖ ^ 2 : ℝ) ≠ 0 := by positivity
   exact ((continuous_const.div (continuous_const.add (continuous_norm.pow 2)) hDen).pow 2).measurable
 
-run_cmd recordBoundary "GEOMETRIC_XY_DISK_AND_MEASURE_CHECKED"
 
 private theorem weighted_chart_integral {Axis : Type} [MeasurableSpace Axis]
     {m : Measure Plane} {n : Measure XY} {xy : Plane → XY}
@@ -102,10 +89,8 @@ private theorem weighted_chart_integral {Axis : Type} [MeasurableSpace Axis]
       exact (integral_map hxy.measurable.aemeasurable
         (hxy.map_eq.symm ▸ hc.aestronglyMeasurable)).symm
 
-run_cmd recordBoundary "WEIGHTED_BOCHNER_TRANSFER_CHECKED"
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -139,7 +124,6 @@ let full := (volume : Measure E2).withDensity (fun u => ENNReal.ofReal (weight u
       (∫ x in disk, curlZero x ∂(volume : Measure X)) +
       (∫ x in disk, curlInfty x ∂(volume : Measure X))
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro E2 E4 S4 Axis
   letI : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace
   letI : BorelSpace S4 := S4RoundVolume.borelSpace
@@ -156,7 +140,6 @@ let full := (volume : Measure E2).withDensity (fun u => ENNReal.ofReal (weight u
   let n := (volume : Measure X).restrict disk
   let diskMeasure := m.withDensity (fun u => ENNReal.ofReal (weight u))
   have hArea : area = Measure.map axZero diskMeasure + Measure.map axInfty diskMeasure := hSplit
-  run_tac do liftM (recordBoundary "ACTUAL_B777_CHART_SPLIT_LINKED")
   have hXY : MeasurePreserving xy m n := xy_preserves_disk_volume
   have hw : Measurable weight := actual_weight_measurable
   have hw0 (u : E2) : 0 ≤ weight u := sq_nonneg _
@@ -166,7 +149,6 @@ let full := (volume : Measure E2).withDensity (fun u => ENNReal.ofReal (weight u
     curlZero hCurlZeroIntegrable (hMem.mono hCurlZero)
   have hInftyResult := weighted_chart_integral hXY axInfty hActualInftyMeas f hf weight hw hw0
     curlInfty hCurlInftyIntegrable (hMem.mono hCurlInfty)
-  run_tac do liftM (recordBoundary "ACTUAL_TWO_WEIGHTED_CURLS_TRANSFERRED")
   rw [hArea]
   refine ⟨hZeroResult.1.add_measure hInftyResult.1, ?_⟩
   change (∫ y, f y ∂(Measure.map axZero diskMeasure + Measure.map axInfty diskMeasure)) =
@@ -174,7 +156,5 @@ let full := (volume : Measure E2).withDensity (fun u => ENNReal.ofReal (weight u
   rw [integral_add_measure hZeroResult.1 hInftyResult.1, hZeroResult.2, hInftyResult.2]
 
 
-run_cmd recordBoundary "ORIGINAL_AXIS_INTEGRAL_THEOREM_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualAxisIntegralIsItsTwoUnweightedDiskCurls

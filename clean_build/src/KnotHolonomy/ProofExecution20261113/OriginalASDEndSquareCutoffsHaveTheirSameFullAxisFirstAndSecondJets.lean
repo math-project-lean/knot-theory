@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndSquareWeightsHaveTheSameExactTimeProfiles
 import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSameParallelPhysicalDifferential
-import KnotHolonomy.ProofExecution20261113.OriginalASDParallelTimeFunctionIsSmoothAcrossTheActualFullAxis
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndSquareCutoffsHaveThe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1217:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2885923690d1_B1217_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V4 := Model 4
 
@@ -81,7 +68,6 @@ private theorem same_scalar_profile_jets {O : Set V4} (hO : IsOpen O)
   rw [hdv, hT u v, hv (Γ x u v)]
   ring
 
-run_cmd recordBoundary "EXACT_FIRST_AND_COVARIANT_SECOND_SCALAR_COMPOSITION_RULE"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -199,7 +185,6 @@ theorem the_same_original_end_and_body_cutoffs_have_actual_full_axis_covariant_j
       rw [← hp, htt]
       exact ⟨hE.1,hE.2.2⟩
     exact ⟨fun _ hx => (h _ hx).1,fun _ hx => (h _ hx).2⟩
-  run_tac liftM (recordBoundary "EXACT_PHYSICAL_END_AND_BODY_PROFILES_ON_THE_SAME_FULL_COVERS")
   have hEndLift (e : Bool) : ContDiffOn ℝ ∞ (endLift e) U := by
     intro x hx
     apply ContDiffAt.contDiffWithinAt
@@ -235,7 +220,6 @@ theorem the_same_original_end_and_body_cutoffs_have_actual_full_axis_covariant_j
       exact congrArg bodyWeight (C.deck_base k x hx)
     · intro e x hx
       exact congrArg (endWeight e) (C.deck_base k x hx)
-  run_tac liftM (recordBoundary "TRUE_ZERO_AND_ONE_GERMS_GIVE_FULL_AXIS_SMOOTH_LIFTS")
   refine ⟨hBodyLift,hEndLift,hLiftDeck,fun x _ hx => image_eq_zero_of_notMem_tsupport (f := bodyWeight) hx,?_⟩
   intro e
   refine ⟨gc e,?_⟩
@@ -249,6 +233,5 @@ theorem the_same_original_end_and_body_cutoffs_have_actual_full_axis_covariant_j
   have he := same_scalar_profile_jets (hOpen e) hχ (hTime e) (hEqOn e).1 Γ hx hParallel u v
   have hb := same_scalar_profile_jets (hOpen e) hζ (hTime e) (hEqOn e).2 Γ hx hParallel u v
   exact ⟨(hJets e x hx u v).2,he.1,hb.1,he.2,hb.2⟩
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndSquareCutoffsHaveTheirSameFullAxisFirstAndSecondJets

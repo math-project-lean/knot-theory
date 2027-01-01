@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalIntegralSingularMapIsTheSu
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B825:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B820_AND_LOCAL_CHARTS"
 
 open CategoryTheory.Limits
 
@@ -151,7 +145,6 @@ theorem the_original_integral_singular_map_is_the_sum_of_its_finite_local_maps :
     · intro i _ hij
       exact LinearMap.congr_fun (hOff hij) (restrictPoint i z)
     · exact fun h => False.elim (h (Finset.mem_univ j))
-  run_tac do liftM (recordBoundary "EXACT_POINT_INSERTIONS_AND_FINITE_IDENTITY")
   have hpair : MapsTo f A ({q}ᶜ : Set Y) := by
     intro x hx hq
     exact hx ((hFiber x).mp hq)
@@ -176,7 +169,6 @@ theorem the_original_integral_singular_map_is_the_sum_of_its_finite_local_maps :
         rw [LinearMap.sum_apply]
         exact Finset.sum_congr rfl fun i _ => LinearMap.congr_fun (hFInsert i) (restrictPoint i z)
   refine ⟨hpair,hRelative,?_⟩
-  run_tac do liftM (recordBoundary "SAME_LOCAL_CHART_MAPS_ON_THE_ACTUAL_FIBER")
   have hPointAbsolute (i : Fin k) :
       (restrictPoint i).comp (integralAbsoluteToRelative n A) =
         integralAbsoluteToRelative n ({p i}ᶜ : Set X) := by
@@ -193,6 +185,5 @@ theorem the_original_integral_singular_map_is_the_sum_of_its_finite_local_maps :
   intro i _
   exact congrArg (localMap i) (LinearMap.congr_fun (hPointAbsolute i) z)
 
-run_cmd recordBoundary "ORIGINAL_RELATIVE_AND_ABSOLUTE_FINITE_SUMS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalIntegralSingularMapIsTheSumOfItsFiniteLocalMaps

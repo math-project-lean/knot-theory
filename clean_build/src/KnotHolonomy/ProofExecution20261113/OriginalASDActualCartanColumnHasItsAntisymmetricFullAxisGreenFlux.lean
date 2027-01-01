@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualCartanColumnHasIt
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1359:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_447f73a89751_B1359_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 elab "green1359% " key:str : term => do
   let root := Lean.Name.num
@@ -57,7 +45,6 @@ private theorem compact_weighted_inner
   exact ((green1359% "integrable_and_integral_of_zero_outside") μ s hs _
     (fun p hp => by rw [hz p hp,zero_mul]) hLocal).1
 
-run_cmd recordBoundary "SAME_COMPACTLY_WEIGHTED_L2_PAIRING_HELPERS"
 
 set_option linter.style.haveILetI false in
 theorem the_same_cutoff_actual_cartan_pairing_is_the_signed_full_axis_green_flux :
@@ -211,7 +198,6 @@ theorem the_same_cutoff_actual_cartan_pairing_is_the_signed_full_axis_green_flux
     OriginalASDScalarGreenExtendsAcrossItsActualAxisAndTimeCutoff.the_same_original_compact_orbifold_test_has_green_pairing_and_the_exact_cutoff_flux
       S hTan hGeom A DA v Wc hv hWcComp
       (hvK.2.2.mono_measure hWcMeas) (hvK.2.1.mono_measure hWcMeas)
-  run_tac liftM (recordBoundary "SAME_TWO_ACTUAL_COMPACT_CUTOFF_TESTS_AND_FULL_AXIS_GREEN_IDENTITIES")
   have hInclusion : ContMDiff (𝓡 4) (𝓡 4) ∞ ambient :=
     contMDiff_subtype_val (I := 𝓡 4) (U := G.complementOpen)
   have hχ : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ χ := hχA.comp hInclusion
@@ -257,7 +243,6 @@ theorem the_same_cutoff_actual_cartan_pairing_is_the_signed_full_axis_green_flux
       simp only [map_smul,map_add,PiLp.add_apply,PiLp.smul_apply,smul_eq_mul] at hP ⊢
       exact hP.trans (by ring)
     exact (congrArg iso hProduct).trans (by rw [map_add,map_smul,map_smul])
-  run_tac liftM (recordBoundary "LITERAL_CUTOFF_PRODUCT_FOR_BOTH_ACTUAL_CFC_GRADIENTS")
   obtain ⟨B,_hBpos,hB⟩ := hB
   have hCutK (T : Tensor) (hZ : MemLp (zero T) 2 μK) : MemLp (cut T) 2 μK := by
     let I := CovariantSobolev.JetIndex (n := 4) (r := r) 0 1
@@ -331,7 +316,5 @@ theorem the_same_cutoff_actual_cartan_pairing_is_the_signed_full_axis_green_flux
   refine ⟨hIntPair,hFP,hFD,?_⟩
   linarith [hFinalC,hFinalV]
 
-run_cmd recordBoundary "SAME_PAIRING_AND_ANTISYMMETRIC_SIGNED_FLUX"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualCartanColumnHasItsAntisymmetricFullAxisGreenFlux

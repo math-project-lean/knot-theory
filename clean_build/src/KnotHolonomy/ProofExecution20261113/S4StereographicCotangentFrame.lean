@@ -13,23 +13,6 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace KnotHolonomy.ProofExecution20261113.S4StereographicCotangentFrame
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B288:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_88185386b836_B288_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B288" then
-    IO.FS.withFile "B288_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def stereographicDifferential (c : Bool) (x : E4) :
     E4 →L[ℝ] TangentSpace (𝓡 4) (sphereMap c x) :=
@@ -57,7 +40,6 @@ private theorem stereographicDifferential_surjective (c : Bool) (x : E4) :
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (f := (stereographicDifferential c x).toLinearMap) hDim).mp hInjective
 
-run_cmd recordBoundary "ACTUAL_STEREOGRAPHIC_DIFFERENTIAL_END"
 
 private theorem coordinate_inner (v : E4) (i : Fin 4) : inner ℝ (basis i) v = v i := by
   simpa only [basis, EuclideanSpace.basisFun_apply] using
@@ -115,7 +97,5 @@ theorem actual_stereographic_tangent_reconstruction_and_cotangent_energy :
         _ = q * ∑ i : Fin 4, (ξ i) ^ 2 := by
           rw [hRight, one_mul, EuclideanSpace.real_norm_sq_eq]
 
-run_cmd recordBoundary "EXACT_NATIVE_TANGENT_RECONSTRUCTION_AND_DUAL_ENERGY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4StereographicCotangentFrame

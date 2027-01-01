@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 1000000
 
@@ -18,23 +18,6 @@ open Set
 open scoped ContDiff
 open scoped InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B298:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_537390623fa6_B298_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B298" then
-    IO.FS.withFile "B298_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev normSquare (x : E4) : ℝ := ‖x‖ ^ 2
 private abbrev normalizer : ℝ := 2 * Real.pi ^ 2
@@ -119,7 +102,6 @@ private theorem kernel_size (i j : Fin 4) (x : E4) (hx : x ≠ 0) :
       dsimp only [normalizer, normSquare]
       field_simp [Real.pi_ne_zero, hR.ne'] <;> ring
 
-run_cmd recordBoundary "ACTUAL_HESSIAN_SMOOTHNESS_AND_SIZE_END"
 
 private abbrev normSquareDerivative (x : E4) : E4 →L[ℝ] ℝ :=
   (2 : ℝ) • innerSL ℝ x
@@ -163,7 +145,6 @@ private theorem kernel_derivative (i j : Fin 4) (x v : E4) (hx : x ≠ 0) :
     innerSL_apply_apply, Pi.mul_apply, smul_eq_mul, Nat.reduceSub, pow_one, two_nsmul]
   field_simp [hQ, Real.pi_ne_zero] <;> ring
 
-run_cmd recordBoundary "ACTUAL_DIRECTIONAL_DERIVATIVE_FORMULA_END"
 
 private theorem kernel_directional_bound (i j : Fin 4) (x v : E4) (hx : x ≠ 0) :
     |fderiv ℝ (kernel i j) x v| ≤ (36 / normalizer) * ‖v‖ / ‖x‖ ^ 5 := by
@@ -224,7 +205,6 @@ private theorem kernel_directional_bound (i j : Fin 4) (x v : E4) (hx : x ≠ 0)
       dsimp only [normalizer, normSquare]
       field_simp [Real.pi_ne_zero, hR.ne'] <;> ring
 
-run_cmd recordBoundary "ACTUAL_DIRECTIONAL_DERIVATIVE_BOUND_END"
 
 theorem newton_hessian_kernel_size_and_derivative_bounds :
     let K := fun (i j : Fin 4) (x : E4) =>
@@ -241,6 +221,5 @@ theorem newton_hessian_kernel_size_and_derivative_bounds :
   intro x hx
   exact ⟨kernel_size i j x hx, fun v => kernel_directional_bound i j x v hx⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonHessianKernelBounds

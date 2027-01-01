@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalChernSimonsGaugeTransitionTransgression
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeMeasure
 
 noncomputable section
 open Set Filter Function MeasureTheory Matrix

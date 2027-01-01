@@ -19,23 +19,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinatePowerTailMoments
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B343:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6d3af2b3a7fc_B343_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B343" then
-    IO.FS.withFile "B343_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev volume4 : Measure E4 := volume
 private abbrev halfLine : Measure ℝ := (volume : Measure ℝ).restrict (Ioi 0)
@@ -66,7 +49,6 @@ private theorem tonelli_positive_weight (r : ℝ) (F : ℝ → E4 → ℝ≥0∞
     _ = _ := lintegral_congr (fun x =>
       lintegral_congr_ae (hAgree.symm.mono (fun t ht => congrArg (fun y => y * F t x) ht)))
 
-run_cmd recordBoundary "TONELLI_ACTUAL_POSITIVE_HALF_LINE_END"
 
 private theorem upper_tail_section (p a : ℝ) (hp : 1 < p) (ha : 0 ≤ a) :
     (∫⁻ t : ℝ, ENNReal.ofReal (t ^ (p - 2)) *
@@ -120,7 +102,6 @@ private theorem upper_tail_section (p a : ℝ) (hp : 1 < p) (ha : 0 ≤ a) :
       rw [show (a ^ (p - 1) / (p - 1)) * a =
         (1 / (p - 1)) * (a ^ (p - 1) * a) by ring, hPower, ENNReal.ofReal_mul hCoef]
 
-run_cmd recordBoundary "HIGH_TAIL_EXACT_ZERO_TO_HEIGHT_POWER_END"
 
 private theorem lower_tail_section (p a : ℝ) (hp : 1 < p) (hp2 : p < 2) (ha : 0 ≤ a) :
     (∫⁻ t : ℝ, ENNReal.ofReal (t ^ (p - 3)) *
@@ -172,7 +153,6 @@ private theorem lower_tail_section (p a : ℝ) (hp : 1 < p) (hp2 : p < 2) (ha : 
       rw [show (a ^ (p - 2) / (2 - p)) * a ^ (2 : ℕ) =
         (1 / (2 - p)) * (a ^ (p - 2) * a ^ (2 : ℕ)) by ring, hPower, ENNReal.ofReal_mul hCoef]
 
-run_cmd recordBoundary "LOW_TAIL_EXACT_HEIGHT_TO_INFINITY_POWER_END"
 
 theorem original_newton_interpolation_power_tail_moments :
   let μ : Measure E4 := volume;
@@ -212,8 +192,6 @@ theorem original_newton_interpolation_power_tail_moments :
         lintegral_congr (fun x => lower_tail_section p |f x| hp hp2 (abs_nonneg _))
       _ = _ := lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
 
-run_cmd recordBoundary "ORIGINAL_EXTENDED_POWER_TAIL_MOMENTS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePowerTailMoments
 

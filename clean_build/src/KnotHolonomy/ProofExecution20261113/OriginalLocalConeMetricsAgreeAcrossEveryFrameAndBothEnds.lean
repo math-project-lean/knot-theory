@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalPlaneConeTensorsReadTheSameBaseDerivative
 import KnotHolonomy.ProofExecution20261113.OriginalWeightedSurfaceMetricAgreesWithBothEnds
-import KnotHolonomy.ProofExecution20261113.OriginalAngularFormAgreesAcrossFramesAndEnds
 
 noncomputable section
 set_option autoImplicit false

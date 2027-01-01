@@ -1,7 +1,6 @@
 import KnotHolonomy.Family.DoubleTwistCutBoundaryAction
 import KnotHolonomy.Family.DoubleTwistComplementInfinity
 import KnotHolonomy.Family.DoubleTwistCutMeridianComparison
-import KnotHolonomy.Topology.BasedVanKampen
 import Mathlib.GroupTheory.PresentedGroup
 
 /-! Actual whole spatial-complement group pushout and actual geometric

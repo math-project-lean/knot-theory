@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalApproximateHolonomyReturnsItsSameWeakCoulombJets
-import KnotHolonomy.ProofExecution20261113.OriginalCoulombForcingHasItsActualTwoWeakDerivatives
 
 noncomputable section
 open Set Filter MeasureTheory

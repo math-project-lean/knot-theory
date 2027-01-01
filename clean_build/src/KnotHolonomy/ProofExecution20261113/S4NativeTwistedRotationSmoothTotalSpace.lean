@@ -47,20 +47,6 @@ open scoped Matrix.Norms.Elementwise
 open scoped ComplexConjugate
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B567:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_eb155f10f7e4_B567_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B567" then
-    IO.FS.withFile "B567_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem smooth_weighted_sum_at
     {H : Type*} [TopologicalSpace H]
@@ -109,8 +95,6 @@ private theorem smooth_total_from_finite_coordinates
     ContMDiff ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ∞
       (fun q : Bundle.TotalSpace TensorModel V =>
         Bundle.TotalSpace.mk' TensorModel (R q.proj) (L q.proj q.snd)) := by
-  run_tac do
-    liftM (recordBoundary "HELPER_ENTER")
   classical
   let B := S4StereographicMetric.S4
   let Model := EuclideanSpace ℂ (Fin n)
@@ -120,8 +104,6 @@ private theorem smooth_total_from_finite_coordinates
   have hσ (j : Fin n) : ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ∞
       (fun p => Bundle.TotalSpace.mk' TensorModel p (σ j p)) :=
     hJ.comp (contMDiff_id.prodMk (contMDiff_const (c := basis j)))
-  run_tac do
-    liftM (recordBoundary "BASIS_SECTIONS")
   let coord (j : Fin n) (y : Total) : ℂ := I y.proj y.snd j
   have hCoord (j : Fin n) : ContMDiff ((𝓡 4).prod 𝓘(ℝ, TensorModel)) 𝓘(ℝ, ℂ) ∞ (coord j) := by
     let read : Model →L[ℝ] ℂ := PiLp.proj 2 (𝕜 := ℝ) (fun _ : Fin n => ℂ) j
@@ -138,8 +120,6 @@ private theorem smooth_total_from_finite_coordinates
     calc
       _ = L y.proj (∑ j : Fin n, coord j y • σ j y.proj) := congrArg (L y.proj) (hExpand y).symm
       _ = _ := by simp only [map_sum, map_smul]
-  run_tac do
-    liftM (recordBoundary "COORDINATE_EXPANSION")
   have hProjection : ContMDiff ((𝓡 4).prod 𝓘(ℝ, TensorModel)) (𝓡 4) ∞
       (fun y : Total => y.proj) := Bundle.contMDiff_proj V
   have hBase : ContMDiff ((𝓡 4).prod 𝓘(ℝ, TensorModel)) (𝓡 4) ∞
@@ -149,20 +129,14 @@ private theorem smooth_total_from_finite_coordinates
   have hPushed (j : Fin n) :
       ContMDiff ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ∞ (pushed j) :=
     (hSections (σ j) (hσ j)).comp hProjection
-  run_tac do
-    liftM (recordBoundary "PUSHED_SECTIONS")
   let column (j : Fin n) (y : Total) : Model := I (R y.proj) (L y.proj (σ j y.proj))
   have hColumn (j : Fin n) :
       ContMDiff ((𝓡 4).prod 𝓘(ℝ, TensorModel)) 𝓘(ℝ, Model) ∞ (column j) :=
     hI.comp (hPushed j)
-  run_tac do
-    liftM (recordBoundary "TARGET_COORDINATES")
   let out (y : Total) : Model := ∑ j : Fin n, coord j y • column j y
   have hOut : ContMDiff ((𝓡 4).prod 𝓘(ℝ, TensorModel)) 𝓘(ℝ, Model) ∞ out :=
     fun q => smooth_weighted_sum_at ((𝓡 4).prod 𝓘(ℝ, TensorModel)) coord column
       (fun j => hCoord j q) (fun j => hColumn j q)
-  run_tac do
-    liftM (recordBoundary "FINITE_SUM_FIELDS")
   have hPair : ContMDiff ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ((𝓡 4).prod 𝓘(ℝ, Model)) ∞
       (fun y : Total => (R y.proj, out y)) := hBase.prodMk hOut
   have hEncoded (y : Total) : I (R y.proj) (L y.proj y.snd) = out y := by
@@ -181,7 +155,6 @@ private theorem smooth_total_from_finite_coordinates
   rw [hFun] at hResult
   exact hResult
 
-run_cmd recordBoundary "FINITE_COORDINATE_RECONSTRUCTION"
 
 theorem same_smooth_plus_rotation_sections_give_smooth_total_action :
     let S4 := S4StereographicMetric.S4;
@@ -220,7 +193,6 @@ theorem same_smooth_plus_rotation_sections_give_smooth_total_action :
     (RoundS4CyclicGeometry.sphereRotate_smooth θ) L hSections n
     embedding insertion hLeft hI hJ
 
-run_cmd recordBoundary "SAME_PLUS_TOTAL_ACTION"
 
 theorem same_smooth_minus_rotation_sections_give_smooth_total_action :
     let S4 := S4StereographicMetric.S4;
@@ -259,7 +231,6 @@ theorem same_smooth_minus_rotation_sections_give_smooth_total_action :
     (RoundS4CyclicGeometry.sphereRotate_smooth θ) L hSections n
     embedding insertion hLeft hI hJ
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeTwistedRotationSmoothTotalSpace
 

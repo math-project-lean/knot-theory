@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3SecondJetsHaveTheirActualForwardGreenTrace
-import KnotHolonomy.ProofExecution20261113.OriginalCompactAdjointSobolevCoulombProduct
 import KnotHolonomy.ProofExecution20261113.OriginalFourBallL1GradientLimitIsTheActualConstantMean
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
@@ -9,7 +8,7 @@ open Set Filter Function MeasureTheory
 open scoped Topology ContDiff ENNReal NNReal BigOperators InnerProductSpace
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2000000

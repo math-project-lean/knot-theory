@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOneFixedRegularChartReadsThePhysicalCyclicJetAtEveryPoint
-import KnotHolonomy.ProofExecution20261113.OriginalScalarSelfDualGraphHasItsActualClosedExteriorRows
 
 noncomputable section
 

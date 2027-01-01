@@ -9,7 +9,7 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 local instance : Fact (1 ≤ (3 : ENNReal)) := ⟨by norm_num⟩
@@ -24,23 +24,6 @@ open MeasureTheory Set
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B369:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_06da48deda50_B369_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B369" then
-    IO.FS.withFile "B369_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev EVolume : Measure E4 := volume
 private abbrev Field := Fin 4 → E4 → ℝ
@@ -95,7 +78,6 @@ private theorem representative_eq {p : ℝ≥0∞} (u : smoothCore p) (g : Field
   exact Measure.eq_of_ae_eq (((representative_spec u).2 a).symm.trans (hRepr a))
     (((representative_spec u).1.1 a).continuous) ((hg.1 a).continuous)
 
-run_cmd recordBoundary "COMPACT_SMOOTH_CORE_AND_POINTWISE_REPRESENTATIVES_END"
 
 private abbrev kernel (x : E4) : ℝ := -(1 / (4 * Real.pi ^ 2)) * (‖x‖ ^ 2)⁻¹
 
@@ -163,7 +145,6 @@ private theorem potential_smul (A : Coefficients) (c : ℝ) (g : Field)
   intro a _
   ring
 
-run_cmd recordBoundary "ACTUAL_NEWTON_POTENTIAL_LINEAR_ON_SMOOTH_COMPACT_CORE_END"
 
 private abbrev Estimate (A : Coefficients) (p q : ℝ≥0∞) (C : NNReal) : Prop :=
   ∀ g : Field, CompactSmooth g → ∀ i : Fin 4,
@@ -211,7 +192,6 @@ private def coreLinear {A : Coefficients} {p q : ℝ≥0∞} {C : NNReal}
     filter_upwards [coreValue_ae hEst u i] with x hx
     exact congrArg (fun t : ℝ => c • t) hx
 
-run_cmd recordBoundary "ACTUAL_WELL_DEFINED_CORE_LINEAR_OPERATOR_END"
 
 section NormedExtension
 
@@ -297,7 +277,6 @@ private theorem extend_potential {A : Coefficients} {C : NNReal}
 
 end NormedExtension
 
-run_cmd recordBoundary "ACTUAL_DENSE_EXTENSION_AND_OPERATOR_NORM_END"
 
 theorem original_coulomb_newton_potential_whole_l2_and_l3 :
   let μ : Measure E4 := volume;
@@ -341,8 +320,6 @@ theorem original_coulomb_newton_potential_whole_l2_and_l3 :
   intro g hSmooth hCompact
   exact ⟨hAction₂ g ⟨hSmooth, hCompact⟩, hAction₃ g ⟨hSmooth, hCompact⟩⟩
 
-run_cmd recordBoundary "EXACT_TWO_ORIGINAL_COULOMB_POTENTIAL_OPERATORS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombPotentialExtension
 

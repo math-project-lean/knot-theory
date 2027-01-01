@@ -1,5 +1,4 @@
 import Pro002V004.OriginalGlobalAndEndReferenceFoundation
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftPreservesEveryCompletedNativeScalarJetNorm
 import Lean
 
 /- Uncompiled EndTime split candidate; canonical source SHA cc0ddebea1a8eb09c2c57bbd113f91508bdb5865497fb62d546e33cb498ba9d4.

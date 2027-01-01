@@ -7,7 +7,7 @@ open KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.Ori
 open Set Function Filter Topology Manifold MeasureTheory Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence
 open scoped Manifold ContDiff InnerProductSpace Matrix Matrix.Norms.Elementwise BigOperators Topology ENNReal
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 open KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry
@@ -16,18 +16,6 @@ open scoped SchwartzMap LineDeriv
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualAngularGraphHasBoundedArclengthH1TimeProfiles
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1263:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e763c246e74c_B1263_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem bounded_value_lift
     {X Y V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -69,7 +57,6 @@ private theorem cutoffCLM_apply (L : 𝓢(Spatial, ℂ)) (u : SpatialL2) :
   simp only [cutoffCLM, cutoffCommutator, sum_apply, ContinuousLinearMap.comp_apply]
   rfl
 
-run_cmd recordBoundary "EXACT_LINEAR_SELECTION_AND_CUTOFF"
 
 private theorem closed_graph_time_representative {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -99,7 +86,6 @@ private theorem closed_graph_time_representative {X : Type*}
       eLpNorm_add_le (by norm_num)
     _ = eLpNorm u 2 dt + eLpNorm g 2 dt := by rw [eLpNorm_norm _ hu.aestronglyMeasurable, eLpNorm_norm _ hg.aestronglyMeasurable]
 
-run_cmd recordBoundary "EXACT_CLOSED_GRAPH_MEASURABLE_SELECTION"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -177,7 +163,6 @@ theorem the_actual_angular_graph_has_its_joint_measured_arclength_H1_lift :
     rw [hv,ho]
     exact native_maximal_arclength_local_H1 K hn ell z₀ b c hR0 hR hRS
       A hA hreg q hcompat beta hbeta hcollar p.val.1 p.val.2 p.property chi hc hs
-  run_tac liftM (recordBoundary "SAME_NATIVE_ARCLENGTH_VALUES_AND_OUTPUTS")
   obtain ⟨C,Z,hC,hZ,hVal⟩ := bounded_value_lift read hRead spatialH1Operator valueMap outputMap
     ((2 * Real.pi)⁻¹) (by positivity) hLocal
   have hOriginal (p : Graph) : EuclideanDerivatives.value (Z p) =
@@ -204,6 +189,5 @@ theorem the_actual_angular_graph_has_its_joint_measured_arclength_H1_lift :
   rw [ht] at H
   exact H
 
-run_cmd recordBoundary "SAME_H1_AND_AE_TIME_PROFILE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualAngularGraphHasBoundedArclengthH1TimeProfiles

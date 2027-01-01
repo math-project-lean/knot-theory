@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2HasItsActualBoundedFullCoverOrdinaryJetRead
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyFourierInverseReturnsToItsActualPhysicalH2
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisDeckAveragingPreservesAllThreeMeasuredJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalChartNormalizesItsActualGramAndDeck
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedScalarChartSuppliesItsActualFivePeriodicMultipliers
@@ -19,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeOperatorOfTheSame
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1190:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_314bd01223aa_B1190_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V := Model 4
 private abbrev Color := EuclideanSpace ℝ (Fin ASDDomains.coefficientDimension)
@@ -103,7 +90,6 @@ private theorem cutSecond_apply {F G : Type*} [NormedAddCommGroup F] [NormedSpac
     ContinuousLinearMap.smulRightL_apply_apply, ContinuousLinearMap.flip_apply]
   rw [(slot1190% "along_twice") hχ w z x]
 
-run_cmd recordBoundary "LITERAL_DIRECTIONAL_AFFINE_AND_CUTOFF_FIELDS"
 
 set_option maxHeartbeats 7000000 in
 private theorem rough_cutoff_slots {H F G : Type*}
@@ -171,7 +157,6 @@ private theorem rough_cutoff_slots {H F G : Type*}
     refine hh.trans (Filter.Eventually.of_forall fun x => ?_)
     simp only [cutSecond_apply out hχ, map_add, map_smul, add_assoc, Function.comp_apply]
 
-run_cmd recordBoundary "ALL_ROUGH_AFFINE_CUTOFF_SLOTS_CHECKED"
 
 private theorem mem_of_coe_ae {F : Type*} [NormedAddCommGroup F] {μ : Measure V}
     {a : Lp F 2 μ} {f : V → F} (hf : (fun x => a x) =ᵐ[μ] f) : MemLp f 2 μ :=
@@ -198,7 +183,6 @@ private theorem unique_measured_limit {F : Type*} [NormedAddCommGroup F] {μ : M
   rw [tendsto_nhds_unique h h']
   exact MemLp.coeFn_toLp hg
 
-run_cmd recordBoundary "NATIVE_LP_LIMIT_UNIQUENESS_CHECKED"
 
 private abbrev Ad := ASDAdjoint.AdjointModel
 private abbrev Mat := Matrix (Fin 4) (Fin 4) ℝ
@@ -346,7 +330,6 @@ private theorem evalMeasured_coverBody {μ : Measure V}
       evalZero (along (along θ (d j)) (d i) x) := congrFun (h2 i j) x
   simp only [coverBody, hx0, hx1, hx2, h1x, h2x, Function.comp_apply]
 
-run_cmd recordBoundary "EXACT_SMOOTH_PHYSICAL_EVALUATION_AND_DECK_COVARIANCE"
 
 private abbrev Torus := UnitAddTorus (Fin 4)
 
@@ -464,7 +447,6 @@ private theorem normalizedGraph_read {μ : Measure Torus} (xp : Torus → V)
   rw [evalGraphMap_apply]
   exact lpAdd (lpAdd (lpAdd hd (lpSum _ _ (fun i => lpSum _ _ (ha i)))) (lpSum _ _ hb)) hc
 
-run_cmd recordBoundary "EXACT_PERIODIC_CUTOFF_AND_OPERATOR_GRAPH_JETS"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -654,7 +636,6 @@ private def literalOriginalJudgment : Prop :=
               (fun x : V => readY (N0 (Rnative f)) x) =ᵐ[muQ]
                 fullCoverTensorDeckAverage 0 Gamma (fun x : V => enc (Pper (Scut f) (tau x)))
 
-run_cmd recordBoundary "ORIGINAL_LITERAL_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -716,7 +697,6 @@ theorem same_native_operator_after_the_literal_periodic_return_is_its_deck_avera
     OriginalASDScalarBodyFourierInverseReturnsToItsActualPhysicalH2.the_same_physical_Haar_inverse_has_a_literal_bounded_original_full_axis_H2_return
       S hGeom hAdj hTan s Q hQ hQU ads x0 L hjac hvol hBox Gamma hDeck hDeckExact χ hχ hχQ J0 D T hJ hD hT
   obtain ⟨vseq,V0,V1,V2,core,hv,h0,h1,h2,t0,t1,t2,hCoreValue,hCoreTendsto⟩ := hRAp f
-  run_tac liftM (recordBoundary "ACTUAL_B1168_SAME_PERIODIC_APPROXIMANTS_SELECTED")
   obtain ⟨hEmb, hMP, hLeft, hRight, readColor0, _, hRead, _, _, _, _, _⟩ :=
     OriginalASDScalarSameAffineHaarChartReadsAndReturnsItsPhysicalL2.the_same_affine_physical_Haar_chart_has_its_exact_measured_read_and_return
       Color x0 L hjac hvol Q hQ hBox
@@ -752,7 +732,6 @@ theorem same_native_operator_after_the_literal_periodic_return_is_its_deck_avera
       filter_upwards [ae_restrict_mem (μ := (volume : Measure V)) hQ.isClosed.measurableSet] with x hQx
       exact congrArg w (hBack x hQx)
     exact (slot1190% "mapMeasured_ae") μQ out readColor a hz
-  run_tac liftM (recordBoundary "ACTUAL_HAAR_READ_OF_SAME_VALUES_AND_EXACT_BACK_POINT")
   let prep : Slots H →L[ℝ] Local :=
     ((slot1190% "cutoffSlots") hQ χ hχ).comp ((slot1190% "composeSlots") readTensor L)
   let cut (w : V → Color) : V → Tensor := fun x => χ x • out (w (back x))
@@ -804,7 +783,6 @@ theorem same_native_operator_after_the_literal_periodic_return_is_its_deck_avera
     exact ⟨hSmoothCut n, hSuppCut n, mem_of_coe_ae (hPre n).1,
       fun i => mem_of_coe_ae ((hPre n).2.1 i),
       fun i j => mem_of_coe_ae ((hPre n).2.2 i j)⟩
-  run_tac liftM (recordBoundary "SAME_PRE_AVERAGE_21_MEASURED_JETS_CONVERGE")
   have hAvg :=
     OriginalASDScalarFullAxisDeckAveragingPreservesAllThreeMeasuredJets.the_same_finite_full_axis_average_preserves_value_and_both_derivative_limits
       Gamma μQ (fun g => (hDeck g).2) Q hQ (fun g => (hDeck g).1)
@@ -844,7 +822,6 @@ theorem same_native_operator_after_the_literal_periodic_return_is_its_deck_avera
         refine Filter.EventuallyEq.trans ?_ ((hRread f).2.2 i j).symm
         simpa only [axis_eq, fB, cutSecond_apply out hχ, readD_apply, readT_apply, encEq,
           a, A, B, d, along, tau, back, Function.comp_apply] using hEq2 i j
-  run_tac liftM (recordBoundary "SAME_B1181_NATIVE_READ_IDENTIFIED_IN_ALL_21_SLOTS")
   let graph := (evalGraphMap Au Bu Cu).comp (cutGraphMap M M1 M2)
   let Pper : H →L[ℝ] H := -(∑ i : Fin 4, T i i) +
     (∑ i : Fin 4, ∑ j : Fin 4, (Au i j).comp (T i j)) +
@@ -868,7 +845,6 @@ theorem same_native_operator_after_the_literal_periodic_return_is_its_deck_avera
     have hc := cutoffGraph_read xPhys χper hχper (hv n).1 M M1 M2 hM hM1 hM2 (y n) hj
     exact normalizedGraph_read xPhys aCoef bCoef cCoef Au Bu Cu hAu hBu hCu
       (cutGraphMap M M1 M2 (y n)) (fun x => χper x • vseq n x) hc
-  run_tac liftM (recordBoundary "EXACT_B1177_SAME_CUT_PERIODIC_GRAPH_AND_SMOOTH_OUTPUT")
   have hCoordBack (x : V) : coord (back x) = x := by
     change x0 + L (L.symm (x-x0)) = x
     rw [L.apply_symm_apply, add_comm, sub_add_cancel]
@@ -897,7 +873,6 @@ theorem same_native_operator_after_the_literal_periodic_return_is_its_deck_avera
     rw [hNormInput n, hCoordBack x] at h
     rw [hOutEval]
     exact (congrArg ads (normalizedBody_germ aCoef bCoef cCoef hg)).trans h
-  run_tac liftM (recordBoundary "EXACT_AFFINE_COEFFICIENT_AND_SQUARE_CUTOFF_GERM")
   let avgValue : Lp Tensor 2 μQ →L[ℝ] Lp Tensor 2 μQ :=
     (slot1190% "deckSum") (fun h : Gamma => (slot1190% "deckRead") μQ h.val (hDeck h).2)
   have hAvgValue (v : Lp Tensor 2 μQ) (w : V → Tensor)
@@ -926,7 +901,6 @@ theorem same_native_operator_after_the_literal_periodic_return_is_its_deck_avera
     apply congrArg h.val.2
     have hh : h.val.1.symm x ∈ Q := (hDeck h⁻¹).1 hx
     exact (hPhysicalNorm n (h.val.1.symm x) hh).symm
-  run_tac liftM (recordBoundary "SAME_SMOOTH_PHYSICAL_OPERATOR_EQUALS_ACTUAL_PERIODIC_DECK_OUTPUT")
   have hLeft := (Eval.continuous.tendsto avLim).comp havt
   have hRight := (rightMap.continuous.tendsto zf).comp ht
   have hlim : Eval avLim = rightMap zf :=
@@ -938,6 +912,5 @@ theorem same_native_operator_after_the_literal_periodic_return_is_its_deck_avera
   change (fun x => avgValue (readTensor (graph zf)) x) =ᵐ[μQ] _
   rw [hGraph]
   exact hAvgValue _ _ (hTensorRaw _)
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeOperatorOfTheSamePeriodicReturnIsItsDeckAveragedValue

@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightConjugatedConnectionDifferenceHasItsSameHigherClosedAction
 import KnotHolonomy.ProofExecution20261113.OriginalASDBoundedCartanArgumentHasItsActualHigherConnectionColumn
-import KnotHolonomy.ProofExecution20261113.OriginalASDChosenBoundariesGiveTheClosedNativeWeightedScalarInverse
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedInverseHasTheReferenceWeakEquationWithItsExactConnectionForcing
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightConjugatedReferenceLaplacianHasItsActualHigherClosedAction
 import KnotHolonomy.ProofExecution20261113.OriginalASDCartanCutoffAndReferenceShellHaveTheirActualAllOrderSupport
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedReferenceCartanShellEntersEveryActualHighNativeDomain
@@ -26,18 +24,6 @@ universe u
 
 open KnotHolonomy.Dots.Development.GaugeGeometry
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1505:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7d713f95e832_B1505_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS"
 
 private theorem eq_of_dense_agreement {U V : Type*}
     [TopologicalSpace U] [TopologicalSpace V] [T2Space V]
@@ -251,7 +237,6 @@ theorem the_original_higher_extended_action_has_the_same_low_operator_and_physic
       scalarNativeDeltaCore E J g (ASDAdjoint.addToConnection E Aref (α aNorm)) DNorm f =
         ΔA f :=
     hRetarget _ Ac hConnNorm DA f
-  run_tac liftM (recordBoundary "SAME_NORMALIZED_PHYSICAL_CONNECTION_AND_NATIVE_DERIVATIVE")
   let coeffP (p : ℕ) (T : Tensor p) (j : ℕ) :=
     CovariantSobolev.weightedJet ad g Dref.val b (fun _ => 1) T j
   let zRead (p : ℕ) (q : P) :=
@@ -338,7 +323,6 @@ theorem the_original_higher_extended_action_has_the_same_low_operator_and_physic
       zRead 0 q (invW q • (T q - U q))
     simp only [map_smul,map_sub]
     exact (smul_sub (invW q) (zRead 0 q (T q)) (zRead 0 q (U q))).symm
-  run_tac liftM (recordBoundary "ORIGINAL_TWO_ACTUAL_CONNECTION_SLOTS_AND_LOW_PHYSICAL_READ")
 
   let red : Bool → Prop := fun e => e = false
   have hRestr := OriginalASDScalarHigherJetRestrictsToTheSameLowerPhysicalDomain.the_same_original_completed_scalar_jet_has_a_bounded_faithful_order_restriction
@@ -386,7 +370,6 @@ theorem the_original_higher_extended_action_has_the_same_low_operator_and_physic
   obtain ⟨_A,_shell,Cref,hCartan,_,_,hCrefDown⟩ := crefParent
   let RefCol := Cref h
   have hRefCol : loY.comp RefCol = gRef := hCrefDown h loY hLoY
-  run_tac liftM (recordBoundary "SAME_REFERENCE_BLOCK_CARTAN_AND_EXACT_LOWER_CORE")
   let Good : Set (X k) :=
     {x | ∃ (u : Core 0 k) (H : ℝ),
       x.val = jet 0 k u ∧
@@ -422,7 +405,6 @@ theorem the_original_higher_extended_action_has_the_same_low_operator_and_physic
     original_smooth_scalar_mul_tensor E J S.weight hw 1 a ha
   have same_core_tensor (a b : Core 0 h) (hVal : a.val.val = b.val.val) : a = b :=
     Subtype.ext (Subtype.ext hVal)
-  run_tac liftM (recordBoundary "SAME_HIGH_CONJUGATED_PERTURBATION_AND_TWO_DENSE_CARRIERS")
   have pert_on_good (x : X k) (hx : x ∈ Good) :
       loY (Pert x) = L₀ (loX x) - Nref (loX x) := by
     obtain ⟨u,_H,hu,_,huSmooth,huOrb,huInf⟩ := hx
@@ -489,7 +471,6 @@ theorem the_original_higher_extended_action_has_the_same_low_operator_and_physic
     eq_of_dense_agreement hGood _ _ (loY.continuous.comp Pert.continuous)
       ((L₀.continuous.comp loX.continuous).sub (Nref.continuous.comp loX.continuous))
       pert_on_good x
-  run_tac liftM (recordBoundary "ACTUAL_HIGH_PERTURBATION_HAS_SAME_LOW_ORDINARY_ACTION")
 
   have cDiffParent :=
     OriginalASDBoundedCartanArgumentHasItsActualHigherConnectionColumn.the_literal_bounded_cartan_argument_gives_the_higher_native_connection_difference_column
@@ -532,7 +513,6 @@ theorem the_original_higher_extended_action_has_the_same_low_operator_and_physic
     change loY (RefCol c + Cdiff c) = gR c
     rw [map_add,h1,h2]
     abel
-  run_tac liftM (recordBoundary "SAME_CARTAN_COLUMN_AT_ONE_AND_EVERY_REAL_COEFFICIENT")
   let ordinary : X k →L[ℝ] X h := Nhigh + Pert
   have hOrdinary (x : X k) : loY (ordinary x) = L₀ (loX x) := by
     have hr : loY (Nhigh x) = Nref (loX x) := DFunLike.congr_fun hNhigh x
@@ -571,7 +551,6 @@ theorem the_original_higher_extended_action_has_the_same_low_operator_and_physic
   rw [hZ]
   exact low_phys_read _ _ hLow
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 #print axioms the_original_higher_extended_action_has_the_same_low_operator_and_physical_core_value
 

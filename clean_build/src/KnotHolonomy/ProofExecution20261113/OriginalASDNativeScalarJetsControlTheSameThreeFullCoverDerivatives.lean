@@ -4,7 +4,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 340000
@@ -21,12 +21,6 @@ attribute [local instance] originalCoverAdjointNormedGroup originalCoverAdjointN
   originalCoverTensorLowerNormedGroup originalCoverTensorLowerNormedSpace
   originalCoverTensorFiniteDimensional
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1178:{stage}:NOT_PASS {← IO.monoMsNow}"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private def oneCut (_ : Model 4) : ℝ := 1
 
@@ -68,7 +62,6 @@ private theorem iterate_two (θ : Model 4 → OriginalCoverTensorSpace 0) (x d e
   rw [oneCut_value]
   rfl
 
-run_cmd recordBoundary "EXACT_ORIGINAL_ORDERED_DIRECTIONAL_ITERATES"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -175,7 +168,6 @@ theorem actual_native_three_scalar_jets_bound_the_same_full_cover_derivatives :
   have hsum2 : 0 ≤ ∑ i : Fin 4, ∑ k : Fin 4, A2 i k :=
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun k _ => (hA2 i k).le
   have hA : 0 < A := add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg hA0 hsum1) hsum2
-  run_tac liftM (recordBoundary "SAME_COMPACT_AND_UNIFORM_NATIVE_DIRECTION_BOUNDS")
   refine ⟨A, hA, ?_⟩
   intro T θ hT hθ hread z hz
   let q := ASDAdjoint.coverPoint ν C.chart z
@@ -231,6 +223,5 @@ theorem actual_native_three_scalar_jets_bound_the_same_full_cover_derivatives :
         (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun k _ => hd2 i k)
     _ = A * R := by simp only [A, add_mul, Finset.sum_mul]
 
-run_cmd recordBoundary "SAME_NATIVE_WEIGHT_ONE_THREE_FULL_COVER_DERIVATIVES"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarJetsControlTheSameThreeFullCoverDerivatives

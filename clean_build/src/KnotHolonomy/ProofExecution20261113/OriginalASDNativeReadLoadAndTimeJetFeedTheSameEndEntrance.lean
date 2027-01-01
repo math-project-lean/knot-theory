@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedReferenceEndHasTheSamePhysicalFourierCutoffGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarReadHasItsActualFirstWeakTimeJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetReadsAndExtendsItsActualEndColors
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndEntranceHasItsExactBufferedNormalGraph
 import KnotHolonomy.ProofExecution20261113.OriginalASDLinearRankZeroPhysicalRepresentativesFeedItsSameEndGraph
@@ -22,18 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeReadLoadAndTimeJe
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1335:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6073625f1ee8_B1335_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -182,7 +169,6 @@ private theorem padded_modal_integral (b : HilbertBasis ℕ ℂ V)
 
 end ModalTime
 
-run_cmd recordBoundary "UNIQUE_LINEAR_WEAK_TIME_JET"
 
 
 set_option linter.style.haveILetI false in
@@ -491,7 +477,6 @@ theorem the_same_completed_native_scalar_has_its_three_bounded_physical_end_read
       (ae_mono Measure.restrict_le_self (hRep f).2)
     filter_upwards [hReadAe e f, hLocal] with p hp he
     rw [hp, ← he, ← hNormalized, hFrameRead]
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_CORE_UNIQUENESS_AND_EXACT_COLOR_READ")
   let := NormedSpace.restrictScalars ℝ ℂ V
   intro Tail e κ Test rhs
   intro hν z₀ fallback hFallback Kb A hA hreg EndH H hSelf ι hι squared TB hReduction hBasis
@@ -583,11 +568,9 @@ theorem the_same_completed_native_scalar_has_its_three_bounded_physical_end_read
       rw [padded_modal_integral eb zeroExtend hZero (U e a.2) j (fun t => (ψ t : ℂ)),
         padded_modal_integral eb zeroExtend hZero (U e a.1) j (rhs j ψ), hOut, hIn] at hp
       exact hp
-  run_tac liftM (recordBoundary "SAME_COLOR_PAIR_WEAK_TIME_BOUND_AND_PADDED_LOAD")
   obtain ⟨D, hDNorm, hD⟩ := bounded_weak_time_derivative eb R JetBound hn (fun x => by
     obtain ⟨d, hd, hWeak, _⟩ := hActual x
     exact ⟨d, hd, hWeak⟩)
   exact ⟨R, D, L, hR, hL, hDNorm, hD, fun x => (hActual x).choose_spec.2.2⟩
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeReadLoadAndTimeJetFeedTheSameEndEntrance

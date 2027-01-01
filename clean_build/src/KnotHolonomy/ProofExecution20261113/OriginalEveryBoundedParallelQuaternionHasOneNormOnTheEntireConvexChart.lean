@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheOneCenterQuaternionLimitIsClassicallyParallelOnTheWindow
-import KnotHolonomy.ProofExecution20261113.OriginalOneCenterControlsEveryAlmostParallelQuaternionOnTheSameConvexWindow
 
 noncomputable section
 

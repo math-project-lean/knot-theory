@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalWeakPhysicalChartBelowOneBubbleHasAnAtomFreeLimit
-import KnotHolonomy.ProofExecution20261113.OriginalRetainedPhysicalChildHasItsActualProtectedClassicalASD
 
 noncomputable section
 set_option autoImplicit false

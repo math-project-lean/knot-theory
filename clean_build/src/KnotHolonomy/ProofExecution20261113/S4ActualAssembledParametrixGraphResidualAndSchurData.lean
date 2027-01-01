@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeSmoothProjectedColumnGraphSquare
 import KnotHolonomy.ProofExecution20261113.S4FinitePhysicalHeatPatchAssembly
-import KnotHolonomy.ProofExecution20261113.S4NativeRoundGaussianConvolution
 import Mathlib.Analysis.Calculus.Deriv.Comp
 
 noncomputable section
@@ -27,18 +26,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualAssembledParametrixGraphRe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B682:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3737da579230_B682_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B682" then
-    IO.FS.withFile "B682_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem projectedDerivative {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (Q : V →L[ℝ] V) {f : ℝ → V} {t : ℝ} {v : V} (ht : 0 < t)
@@ -91,7 +78,6 @@ private theorem gaussianMassGivesUniformIntegral {X : Type*} [MeasurableSpace X]
             C₀ * (((4 * Real.pi * t) ^ 2)⁻¹ * t ^ 2) * (16 * Cg) := by ring
         _ = _ := by rw [hc]
 
-run_cmd recordBoundary "TIME_DIFFERENTIATION_AND_UNIFORM_GAUSSIAN_MASS_HELPERS"
 
 private def exactAssembledGraphResidualAndSchurClaim : Prop :=
     let S4 := S4StereographicMetric.S4
@@ -264,7 +250,6 @@ theorem the_actual_finite_round_parametrix_supplies_the_exact_graph_residual_and
     S4NativeSmoothProjectedColumnGraphSquare.original_smooth_projected_columns_are_in_the_same_native_dirac_square_with_exact_reads
       E A hA hC hMetric gSP gSM iSP iSM n IP IM JP JM Xi J P hJP hJM hP
       hIPSm hIMSm hJPSm hJMSm hJ TP TM D D₂ hD hD₂ hPlusGraph hMinusGraph
-  run_tac do liftM (recordBoundary "B676_SAME_NATIVE_DIRAC_SQUARE_AND_EXACT_COLUMN_READS")
   intro band M Ker joint projected angle gauss k m hm ρ L LD R U₀ hPatches K KD Err U
     hUSmooth hUDiagonal hKSmooth hEvolution C₀ C₁ hC₀ hC₁ hInitial hErr
   have hJointSum (pieces : Fin k → Ker) (hPieces : ∀ i, joint (pieces i)) :
@@ -306,7 +291,6 @@ theorem the_actual_finite_round_parametrix_supplies_the_exact_graph_residual_and
     · apply ContinuousLinearMap.ext
       intro v
       exact hKDRight t ht.1 (x,y) v
-  run_tac do liftM (recordBoundary "FINITE_JOINT_CONTINUITY_AND_BOTH_TIME_DERIVATIVE_PROJECTIONS")
   have hColumn (t : ℝ) (ht : 0 < t) (y : S4) (v : Famb) :=
     columnGraph (fun p : S4 => K t (p,y) v) (hKSmooth t ht y v)
       (fun p => (hEvolution t ht (p,y) v).1)
@@ -363,7 +347,7 @@ theorem the_actual_finite_round_parametrix_supplies_the_exact_graph_residual_and
           _ ≤ C₁ * (((4 * Real.pi) ^ 2)⁻¹ * t ^ m) * 1 * ‖v‖ :=
             mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left he (by positivity)) (norm_nonneg _)
           _ = _ := by ring
-  · run_tac do liftM (recordBoundary "B666_SAME_FINITE_RESIDUAL_AND_NATIVE_COLUMN_GRAPH")
+  ·
     obtain ⟨hAngle, _, _, Cg, hCg, hMass, _⟩ :=
       S4NativeRoundGaussianConvolution.original_round_volume_has_uniform_gaussian_mass_and_convolution
     let B := C₀ * ((4 * Real.pi) ^ 2)⁻¹ * (16 * Cg)
@@ -401,7 +385,5 @@ theorem the_actual_finite_round_parametrix_supplies_the_exact_graph_residual_and
           Real.exp (-(InnerProductGeometry.angle (x : E5) (y : E5) ^ 2) / (4*t))) at h
         simpa only [G, mul_assoc] using h)
 
-run_cmd recordBoundary "B634_BOTH_EXACT_ORIGINAL_ROUND_SCHUR_ORIENTATIONS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualAssembledParametrixGraphResidualAndSchurData

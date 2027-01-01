@@ -16,23 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSameRescaledCoulombD
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter
 open scoped _root_.Topology ContDiff ENNReal BigOperators Matrix BoundedContinuousFunction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B450:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5512c5777889_B450_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B450" then
-    IO.FS.withFile "B450_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev dualExp : ℝ≥0∞ := 6 / 5
 
@@ -78,7 +61,6 @@ private theorem integral_double_sum_le {ν : Measure E4} {a : Fin 4 → Fin 4 �
       simp [nsmul_eq_mul]
       ring
 
-run_cmd recordBoundary "TRUE_SIX_DUAL_HOLDER_AND_FINITE_INTEGRAL_SUM_READY"
 
 private abbrev Matrix4 := Matrix (Fin 4) (Fin 4) ℝ
 
@@ -161,7 +143,6 @@ private theorem weighted_trace_pointwise_bound (A D : Matrix4)
       simp [nsmul_eq_mul]
       ring
 
-run_cmd recordBoundary "NEGATIVE_ORIGINAL_COULOMB_ROW_POINTWISE_TRACE_ESTIMATE_READY"
 
 private theorem tested_trace_tends_to_zero {ν : Measure E4} {φ : E4 → ℝ}
     (hφq : MemLp φ dualExp ν) (hφ₁ : Integrable φ ν)
@@ -211,7 +192,6 @@ private theorem tested_trace_tends_to_zero {ν : Measure E4} {φ : E4 → ℝ}
       (add_le_add (integral_double_sum_le haInt haBound) le_rfl) hδ.le
     _ < ε := hδC
 
-run_cmd recordBoundary "TESTED_INVERSE_GRAM_AND_CONNECTION_ERRORS_VANISH"
 
 private def compactValue (K : Set E4) (w : K →ᵇ ℝ) (x : E4) : ℝ :=
   @dite ℝ (x ∈ K) (Classical.propDecidable (x ∈ K)) (fun hx => w ⟨x, hx⟩) (fun _ => 0)
@@ -253,7 +233,6 @@ private theorem integral_trace_test_sum {ν : Measure E4} {D : Fin 4 → E4 → 
   simp only [Finset.sum_mul]
   exact integral_finsetSum _ (fun i _ => hD i)
 
-run_cmd recordBoundary "ORIGINAL_RAW_FIELDS_AND_LIMIT_WEAK_TEST_TRANSPORT_READY"
 
 theorem original_same_rescaled_limit_retains_euclidean_coulomb_divergence :
 let μ : Measure E4 := volume;
@@ -362,6 +341,5 @@ let μ : Measure E4 := volume;
     (ae_restrict_iff' hO.measurableSet).2 hTraceAE
   simpa only [μK, Measure.restrict_restrict_of_subset hOK] using hRestrict
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSameRescaledCoulombDivergenceLimit

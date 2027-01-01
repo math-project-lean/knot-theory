@@ -1,0 +1,6 @@
+import Original1053SameC0V4
+import Selected1061SeamNullV2
+open KnotHolonomy.ContractRevision20261117.SourceForward0306.Geometry.GG02
+#check exactR013Outgoing727_sigma_axis
+#check exactR013Outgoing727_nu_axis
+#check exactR013Outgoing727_projection_axis_preimage

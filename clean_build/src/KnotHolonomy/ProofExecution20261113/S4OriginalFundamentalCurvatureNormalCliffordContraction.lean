@@ -16,16 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4OriginalFundamentalCurvatureNorm
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B707:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_856762db0364_B707_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev Tangent (p : S4) := TangentSpace (𝓡 4) p
@@ -111,7 +101,6 @@ private def tensorActionReal : SpinMatrix →ₗ[ℝ] GaugeMatrix →ₗ[ℝ] Te
     (fun s g h => (tensorAction s).map_add g h)
     (fun r s g => ((tensorAction s).restrictScalars ℝ).map_smul r g)
 
-run_cmd recordBoundary "FUNDAMENTAL_FRAME_AND_TENSOR_ACTION_INTERFACES"
 
 set_option linter.unusedTactic false in
 theorem the_original_fundamental_curvature_and_its_clifford_contraction_use_the_same_normal_columns :
@@ -175,7 +164,6 @@ theorem the_original_fundamental_curvature_and_its_clifford_contraction_use_the_
   have hColumn (j : Fin 2) : chart.continuousLinearMapAt ℂ p (σ j p) = b₂ j := by
     change chart.continuousLinearMapAt ℂ p (χ p • chart.symmL ℂ p (b₂ j)) = b₂ j
     rw [χ.eq_one, one_smul, chart.continuousLinearMapAt_symmL hp]
-  run_tac do liftM (recordBoundary "ACTUAL_GLOBAL_CUTOFF_FUNDAMENTAL_COLUMNS_AT_P")
   have hH (j : Fin 2) :=
     S4ActualCovariantHessianTensor.the_same_covariant_hessian_is_a_native_bilinear_tensor_with_its_curvature_skew_part
       Fundamental E.Fiber A hA (σ j) (hσ j) p
@@ -225,7 +213,6 @@ theorem the_original_fundamental_curvature_and_its_clifford_contraction_use_the_
   have hSelf (v : Tangent p) : F v v = 0 := by
     refine Matrix.ext (fun i j => ?_)
     simp only [hF, sub_self, map_zero, PiLp.zero_apply, Matrix.zero_apply]
-  run_tac do liftM (recordBoundary "B699_AND_B195_SAME_ACTUAL_SKEW_FUNDAMENTAL_CURVATURE")
   refine ⟨F, hCurvature, hSkew, hSelf, ?_⟩
   intro center V e N hN r hr hrπ x hx hpoint
   cases hpoint
@@ -261,10 +248,8 @@ theorem the_original_fundamental_curvature_and_its_clifford_contraction_use_the_
     simp only [Finset.smul_sum, smul_smul]
   have hApply (v₁ v₂ w₁ w₂ : Tangent (N x)) :
       tensorActionReal (S v₁ w₁) (F v₂ w₂) z = action v₁ v₂ w₁ w₂ z := rfl
-  run_tac do liftM (recordBoundary "B698_TRACE_TWICE_ON_THE_SAME_FOUR_TANGENT_SLOTS")
   simpa only [LinearMap.sum_apply, LinearMap.smul_apply, hApply] using
     congrArg (fun Q : TensorEnd => Q z) hOperator
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalFundamentalCurvatureNormalCliffordContraction

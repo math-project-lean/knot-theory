@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOneFixedSmoothSamplePaysExactlyTheMovingProjectionError
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeEndSpatialTangent
 
 noncomputable section
 set_option autoImplicit false

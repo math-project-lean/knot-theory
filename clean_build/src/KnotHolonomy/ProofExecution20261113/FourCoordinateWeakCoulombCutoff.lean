@@ -19,23 +19,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B389:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d7a179da1d76_B389_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B389" then
-    IO.FS.withFile "B389_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev chartVolume : Measure E4 := volume
 
@@ -85,7 +68,6 @@ private theorem memLp_compact_multiplier {O : Set E4} {p r : ENNReal} (hpr : p �
   rw [← hInd]
   exact (memLp_indicator_iff_restrict hKmeas).mpr hProduct
 
-run_cmd recordBoundary "TRUE_COMPACT_MULTIPLIER_AND_DIRECTIONAL_PRODUCT_END"
 
 private theorem holder_integrable {p p' : ENNReal} [ENNReal.HolderConjugate p p']
     {u v : E4 → ℝ} (hu : MemLp u p chartVolume) (hv : MemLp v p' chartVolume) :
@@ -157,7 +139,6 @@ private theorem cutoff_weak_scalar_test {p p' r r' : ENNReal}
   rw [hNewLeftForm, integral_add hL hC]
   linarith only [hEq]
 
-run_cmd recordBoundary "ORIGINAL_LOCAL_TEST_TO_GLOBAL_WEAK_LEIBNIZ_END"
 
 theorem original_weak_coulomb_cutoff_graph_and_commutator :
     let μ : Measure E4 := volume;
@@ -249,9 +230,7 @@ theorem original_weak_coulomb_cutoff_graph_and_commutator :
       simp only [hx, mul_add, Finset.sum_add_distrib, mul_assoc]
     _ = _ := by rw [hFactor]
 
-run_cmd recordBoundary "EXACT_ORIGINAL_GLOBAL_GRAPH_AND_COULOMB_CUTOFF_COMMUTATOR_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakCoulombCutoff
 

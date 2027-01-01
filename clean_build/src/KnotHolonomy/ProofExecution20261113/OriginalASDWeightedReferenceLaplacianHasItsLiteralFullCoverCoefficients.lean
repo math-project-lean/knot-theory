@@ -1,11 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverTensorJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -24,12 +23,6 @@ private abbrev Mat4 := Matrix (Fin 4) (Fin 4) ℝ
 
 private def axis (i : Fin 4) : X4 := EuclideanSpace.single i 1
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1156:{stage}:NOT_PASS {← IO.monoMsNow}"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem coordinate_sum (v : X4) : (∑ i, v.ofLp i • axis i) = v := by
   simpa only [axis, EuclideanSpace.basisFun_apply, EuclideanSpace.basisFun_repr] using
@@ -115,7 +108,6 @@ private theorem collect_cover_terms
     Finset.sum_add_distrib, Finset.sum_sub_distrib]
   abel
 
-run_cmd recordBoundary "FINITE_COEFFICIENT_CONTRACTION_DONE"
 
 /-- In the vector-space chart, the native tangent frame is the literal coordinate basis. -/
 private theorem model_tangent_frame (x : X4) (i : Fin 4) :
@@ -241,7 +233,6 @@ private theorem trace_through_cover
       actual_metric_frame_trace gc x Tc.toMultilinearMap
     _ = _ := by simp only [h3]
 
-run_cmd recordBoundary "ACTUAL_COVER_METRIC_TRACE_READY"
 
 private def zeroCover (f : X4 → Ad) : X4 → OriginalCoverTensorSpace 0 :=
   fun x => (continuousMultilinearCurryFin0 ℝ X4 Ad).symm (f x)
@@ -386,7 +377,6 @@ private theorem weighted_cover_second
   simp only [add_apply, sub_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, map_add, A]
   abel
 
-run_cmd recordBoundary "EXACT_WEIGHTED_COVER_SECOND_JET_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -557,7 +547,6 @@ theorem the_actual_normalized_reference_scalar_laplacian_has_its_same_full_cover
       (((((hBφ j).fderiv_of_isOpen hU (by simp)).clm_apply contDiffOn_const).add
         ((hBφ i).clm_comp (hBφ j))).sub hsum)
   refine ⟨hGramSmooth, fun x _ => hPos x, hLower, hZero, ?_⟩
-  run_tac liftM (recordBoundary "ACTUAL_COEFFICIENTS_SMOOTH_ON_FULL_AXIS")
   intro T θ hT hθ hθread z
   let x := z.val
   have hx : x ∈ U := z.property.1
@@ -630,7 +619,6 @@ theorem the_actual_normalized_reference_scalar_laplacian_has_its_same_full_cover
     intro j _
     rw [hJet i j]
     exact smul_comm _ _ _
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_TRACE_TRANSPORTED_WITH_SAME_FIBRE")
   let Q (i j : Fin 4) : EndA :=
     fderiv ℝ (Bφ j) x (dir i) + (Bφ i x).comp (Bφ j x) -
       ∑ k : Fin 4, (Γ i j k x) • Bφ k x
@@ -659,6 +647,5 @@ theorem the_actual_normalized_reference_scalar_laplacian_has_its_same_full_cover
   exact collect_cover_terms (gramInv x) (fun i j k => Γ i j k x) (fun i => Bφ i x) Q
     (fun i => fderiv ℝ θ x (dir i)) (fun i j => fderiv ℝ (fun y => fderiv ℝ θ y (dir j)) x (dir i)) (θ x)
 
-run_cmd recordBoundary "SAME_LITERAL_FULL_COVER_COEFFICIENTS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients

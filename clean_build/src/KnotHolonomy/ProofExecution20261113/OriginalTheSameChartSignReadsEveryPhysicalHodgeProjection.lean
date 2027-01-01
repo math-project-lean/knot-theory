@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalMetricFrameAndTheChartHaveOneActualSignedDensity
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalHodgePreservesItsNativeSmoothTwoForms
 
 noncomputable section
 

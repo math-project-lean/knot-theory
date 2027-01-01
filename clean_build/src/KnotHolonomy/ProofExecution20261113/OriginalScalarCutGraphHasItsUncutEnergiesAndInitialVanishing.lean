@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalScalarGraphEnergiesOnOneActualUncutEnd
-import KnotHolonomy.Dots.Development.FlatCorrespondence.BundleConnection
 
 noncomputable section
 set_option autoImplicit false

@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarOperatorIsDeterminedByTheSamePhysicalGreenTests
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarHasItsActualCompactGreenPairing
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeReferenceOperatorsHaveTheSamePointwisePhysicalCoreAndClosedDomains
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -25,18 +23,6 @@ set_option backward.isDefEq.respectTransparency false
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1410:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7ff0d92db952_B1410_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -139,7 +125,6 @@ private def literalOriginalJudgment : Prop :=
             ∫ p : P, inner ℝ (zY (y - gR c) p) (val v p) ∂(Measure.restrict μ U)
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 private theorem actual_metric_volume_locally_finite
@@ -281,7 +266,6 @@ private theorem native_scalar_delta_agrees_on_smooth_tensor_germs
   intro j _
   exact congrArg ((CovariantSobolev.metricGram g q)⁻¹ i j • ·) (hSecond _)
 
-run_cmd recordBoundary "METRIC_VOLUME_AND_DELTA_LOCALITY"
 
 private theorem smooth_cutoff_near_compact
     {P : Type u} [TopologicalSpace P] [ChartedSpace (Model 4) P]
@@ -346,7 +330,6 @@ private theorem dense_closure_inclusion {A H : Type*} [TopologicalSpace H] (core
   rw [← range_comp]
   exact p.property
 
-run_cmd recordBoundary "COMPACT_CUTOFF_AND_HILBERT_PAIRING"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -530,7 +513,6 @@ theorem the_same_original_extended_scalar_solution_has_the_actual_normalized_inh
         by_cases hp : p ∈ C
         · rw [(hEq p hp).self_of_nhds]
         · simp [hDeltaSupport W hW' hC.isClosed hz p hp]
-  run_tac do liftM (recordBoundary "CORE_GREEN_READY")
   have scalar_mul_zero_tensor (p : P) (a : ℝ) :
       a • (0 : ContinuousMultilinearMap ℝ (fun _ : Fin 0 => Tan p) (Adj p)) = 0 := by
     apply ContinuousMultilinearMap.ext
@@ -561,7 +543,6 @@ theorem the_same_original_extended_scalar_solution_has_the_actual_normalized_inh
     exact scalar_mul_zero_tensor p (φ p)
   have hmV := hCompactVal v hvSmooth hC hvZero
   have hmA := hCompactVal (adjTest v) hAdj hC hAdjZero
-  run_tac liftM (recordBoundary "SAME_RECIPROCAL_TEST_IS_SMOOTH_COMPACT_AND_L2")
   have hWhole (x : X) :
       (∫ p : P, inner ℝ (zeroX x p) (val (adjTest v) p) ∂μ) =
         ∫ p : P, inner ℝ (zeroY (L₀ x) p) (val v p) ∂μ := by
@@ -606,7 +587,6 @@ theorem the_same_original_extended_scalar_solution_has_the_actual_normalized_inh
         apply integral_congr_ae
         filter_upwards [hout] with p hp
         exact (congrArg (fun z : Z => inner ℝ z (val v p)) hp).symm
-  run_tac liftM (recordBoundary "ACTUAL_CORE_GREEN_EXTENDS_TO_SAME_COMPLETED_DOMAIN")
   have hRestrict (T : Tensor) (hTZ : ∀ p ∉ C, T p = 0) (a : Lp Z 2 μ) :
       (∫ p : P, inner ℝ (a p) (val T p) ∂(μ.restrict U)) =
         ∫ p : P, inner ℝ (a p) (val T p) ∂μ := by
@@ -627,7 +607,6 @@ theorem the_same_original_extended_scalar_solution_has_the_actual_normalized_inh
   exact hSource ▸ hLocal x
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_extended_scalar_solution_has_the_actual_normalized_inhomogeneous_weak_form
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualExtendedScalarSolutionSatisfiesItsInhomogeneousRegularWeakForm

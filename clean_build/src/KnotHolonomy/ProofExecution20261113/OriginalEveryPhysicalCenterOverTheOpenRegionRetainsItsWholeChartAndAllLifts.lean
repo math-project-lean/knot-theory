@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalLocalCurvatureChoosesOnePhysicalFamilyOverEveryOpenRegion
-import KnotHolonomy.ProofExecution20261113.OriginalAxisCenteredWindowsKeepTheirActualPhysicalCoverMeasure
 
 noncomputable section
 set_option autoImplicit false

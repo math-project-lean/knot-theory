@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4OriginalSpinRotationCovariant
 import KnotHolonomy.ProofExecution20261113.S4NativeTwistedRotationSmoothSections
-import KnotHolonomy.ProofExecution20261113.S4TwistedSmoothTensorFrameGerm
-import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivative
 
 noncomputable section
 set_option autoImplicit false
@@ -27,23 +25,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4OriginalTwistedConnectionRotatio
 
 universe u
 
-private def recordBoundary (stage : String) : Lean.Elab.Command.CommandElabM Unit := do
-  let message := s!"B572:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_711cf43c218e_B572_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B572" then
-    IO.FS.withFile "B572_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-  Lean.logInfo m!"{message}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev rotate := RoundS4CyclicGeometry.sphereRotate
@@ -64,7 +45,6 @@ private theorem totalSpace_mk_cast {V : Sphere → Type u}
   cases h
   rfl
 
-run_cmd recordBoundary "INVERSE_CAST_READY"
 
 private theorem rebase_total {V : Sphere → Type u}
     [∀ p, TopologicalSpace (V p)]
@@ -83,7 +63,6 @@ private theorem rebase_total {V : Sphere → Type u}
   rw [funext hσ]
   exact hg
 
-run_cmd recordBoundary "GENERIC_REBASE"
 
 private theorem rebase_over_inverse {V : Sphere → Type u}
     [∀ p, TopologicalSpace (V p)]
@@ -109,7 +88,6 @@ private theorem rebase_over_inverse {V : Sphere → Type u}
     (hσ (R p)).trans (congrArg g' (hL p))
   exact Bundle.TotalSpace.mk_injective (R p) htotal
 
-run_cmd recordBoundary "INVERSE_REBASE_READY"
 
 private theorem rotated_coefficient_derivative
     (θ : ℝ) (f : Sphere → ℂ) (hf : ContMDiff (𝓡 4) 𝓘(ℝ, ℂ) ∞ f)
@@ -128,7 +106,6 @@ private theorem rotated_coefficient_derivative
   rw [hfun] at h
   exact h.symm
 
-run_cmd recordBoundary "INVERSE_SECTION_AND_COEFFICIENT"
 
 private theorem transport_germ
     (R Q : Sphere → Sphere) (hInv : Function.RightInverse Q R)
@@ -139,7 +116,6 @@ private theorem transport_germ
   filter_upwards [hQ.eventually hP] with q hq
   exact (congrArg P' (hInv q)).mp (hTransfer (Q q) hq)
 
-run_cmd recordBoundary "TRANSPORT_GERM"
 
 private theorem covariant_germ_sum {V : Sphere → Type u}
     [∀ p, NormedAddCommGroup (V p)] [∀ p, NormedSpace ℝ (V p)]
@@ -177,7 +153,6 @@ private theorem covariant_germ_sum {V : Sphere → Type u}
   rw [hG, hSum Finset.univ]
   simp only [sum_apply]
 
-run_cmd recordBoundary "COVARIANT_GERM_SUM"
 
 private theorem model_tensor_smooth :
     ContDiff ℝ ∞ (fun z : H2 × F => (z.1 ⊗ₜ[ℂ] z.2 : TensorModel)) := by
@@ -208,7 +183,6 @@ private theorem model_weighted_tensor_smooth
       (fun q => (f q, s q ⊗ₜ[ℂ] t q)) p := hf.prodMk_space hTensor
   simpa only [Function.comp_def] using model_complex_smul_smooth.contMDiff.contMDiffAt.comp p hScalePair
 
-run_cmd recordBoundary "MODEL_WEIGHTED_TENSOR"
 
 private theorem plus_weighted_tensor_smooth (E : ASDSectors.NativeSU2Bundle.{u} Sphere) :
     letI := (plusRealPrebundle E).totalSpaceTopology
@@ -266,7 +240,6 @@ private theorem plus_weighted_tensor_smooth (E : ASDSectors.NativeSU2Bundle.{u} 
   rw [dite_eq_left hq] at hValue
   rw [hValue, map_smul, plus_equiv_tmul]
 
-run_cmd recordBoundary "PLUS_WEIGHTED_TENSOR"
 
 private theorem minus_weighted_tensor_smooth (E : ASDSectors.NativeSU2Bundle.{u} Sphere) :
     letI := (plusRealPrebundle E).totalSpaceTopology
@@ -324,9 +297,7 @@ private theorem minus_weighted_tensor_smooth (E : ASDSectors.NativeSU2Bundle.{u}
   rw [dite_eq_left hq] at hValue
   rw [hValue, map_smul, minus_equiv_tmul]
 
-run_cmd recordBoundary "MINUS_WEIGHTED_TENSOR"
 
-run_cmd recordBoundary "PLUS_BEGIN"
 
 set_option maxHeartbeats 700000 in
 theorem original_plus_twisted_rotation_preserves_same_tensor_connection :
@@ -497,9 +468,7 @@ theorem original_plus_twisted_rotation_preserves_same_tensor_connection :
     _ = L p (∑ ij : FrameIndex, C (g ij) p v) := (map_sum (L p) _ _).symm
     _ = L p (C σ p v) := congrArg (L p) (covariant_germ_sum C σ g p v hσ hg hgerm).symm
 
-run_cmd recordBoundary "PLUS_DONE"
 
-run_cmd recordBoundary "MINUS_BEGIN"
 
 set_option maxHeartbeats 700000 in
 theorem original_minus_twisted_rotation_preserves_same_tensor_connection :
@@ -670,8 +639,6 @@ theorem original_minus_twisted_rotation_preserves_same_tensor_connection :
     _ = L p (∑ ij : FrameIndex, C (g ij) p v) := (map_sum (L p) _ _).symm
     _ = L p (C σ p v) := congrArg (L p) (covariant_germ_sum C σ g p v hσ hg hgerm).symm
 
-run_cmd recordBoundary "MINUS_DONE"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalTwistedConnectionRotationCovariance

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.LocalMetricFrame
-import KnotHolonomy.ProofExecution20261113.LeviCivitaKoszul
 
 noncomputable section
 open Set Filter Function Manifold

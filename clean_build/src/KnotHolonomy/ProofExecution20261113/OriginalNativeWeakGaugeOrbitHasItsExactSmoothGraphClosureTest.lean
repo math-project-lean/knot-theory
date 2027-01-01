@@ -4,9 +4,6 @@ the exact two-endpoint covariant first-jet identity on *all* fibers;
 it does not mean convergence of the two endpoints separately mod gauge.
 -/
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredRawHasItsActualDomainGaugeAdmission
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeGaugeActsOnOriginalConnections
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeGaugeActionEndJetLimits
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualGaugeActionGivesItsLocalQuotientTopology
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient

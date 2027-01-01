@@ -27,20 +27,6 @@ private abbrev Field := E4 → Coordinates
 private abbrev Word := List (Fin 4)
 private abbrev volume4 : Measure E4 := volume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B587:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c41d56cf0dbe_B587_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B587" then
-    IO.FS.withFile "B587_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev cutoff (u : Field) (chi : E4 → ℝ) : Field :=
   fun x => chi x • u x
@@ -84,7 +70,6 @@ private theorem actual_cutoff_norm {U : Set E4} (hU : MeasurableSet U)
     have hC₀ : 0 ≤ C₀ := (norm_nonneg (chi 0)).trans (hChiNorm 0)
     exact hvNorm.trans (mul_le_mul_of_nonneg_left huL hC₀)
 
-run_cmd recordBoundary "RESTRICTED_NORM_AND_BASE_CUTOFF_READY"
 
 private theorem larger_cutoff {c : E4} {R : ℝ} (hR : 0 < R) {K : Set E4}
     (hK : IsCompact K) (hKU : K ⊆ Metric.ball c R) :
@@ -115,7 +100,6 @@ private theorem larger_cutoff {c : E4} {R : ℝ} (hR : 0 < R) {K : Set E4}
     have hxq : dist x c ≤ dist q c := isMaxOn_iff.mp hmax x (Set.mem_insert_of_mem c hx)
     exact Metric.mem_closedBall.mpr (hxq.trans hqf.le)
 
-run_cmd recordBoundary "LARGER_SAME_BALL_PLATEAU_READY"
 
 set_option linter.unusedTactic false in
 theorem original_local_paired_spectral_cutoff_has_all_words_and_polynomial_l2_bound :
@@ -193,8 +177,6 @@ theorem original_local_paired_spectral_cutoff_has_all_words_and_polynomial_l2_bo
     have hK : IsCompact K := hChiC
     obtain ⟨eta, hEta, hEtaC, hEtaU, hEtaOne⟩ := larger_cutoff hR hK hChiU
     obtain ⟨m, C, hC, hAtOrder⟩ := ih eta hEta hEtaC hEtaU
-    run_tac do
-      liftM (recordBoundary "INDUCTION_ON_LARGER_CUTOFF_READY")
     obtain ⟨Ccut, hCcut, hForcing⟩ :=
       FourCoordinatePairedSpectralCutoffForcing.original_paired_weak_spectral_cutoff_has_quantitative_commutator_words
         U A B (fun s i => (hA s i).1) (fun s => (hB s).1)
@@ -223,13 +205,9 @@ theorem original_local_paired_spectral_cutoff_has_all_words_and_polynomial_l2_bo
       exact ⟨h, hBound⟩
     obtain ⟨Fword, _hFzero, hVbound, hFbound, hFdiff, hVEq⟩ :=
       hForcing lam oldBound u W hOld hLocal hEq hWzero hOldWords hWdiff
-    run_tac do
-      liftM (recordBoundary "ACTUAL_B585_FORCING_AND_EQUATIONS_READY")
     let v : Bool → Field := fun s => cutoff (u s) chi
     obtain ⟨Vword, hVzero, hVwordBound, hVwordDiff⟩ :=
       hUpgrade lam forcingBound v Fword hForcingBound hVbound hFbound hFdiff hVEq
-    run_tac do
-      liftM (recordBoundary "ACTUAL_B584_NEXT_ORDER_READY")
     have hScale : (Cell * (1 + |lam|) ^ (r + 1)) * forcingBound =
         (C₀ * (1 + |lam|) ^ (m + (r + 1))) * L := by
       dsimp only [forcingBound, oldBound, C₀]
@@ -242,6 +220,5 @@ theorem original_local_paired_spectral_cutoff_has_all_words_and_polynomial_l2_bo
     · intro s w i hw
       exact hVwordDiff s w i (Nat.le_of_lt_succ hw)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePairedSpectralInteriorWordRegularity

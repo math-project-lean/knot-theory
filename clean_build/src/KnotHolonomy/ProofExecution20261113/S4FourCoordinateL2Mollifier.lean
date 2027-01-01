@@ -13,7 +13,7 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open scoped ContDiff _root_.Topology MeasureTheory ENNReal
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
@@ -21,23 +21,6 @@ set_option maxRecDepth 4096
 
 namespace KnotHolonomy.ProofExecution20261113.S4FourCoordinateL2Mollifier
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B265:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2cdcba068658_B265_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B265" then
-    IO.FS.withFile "B265_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev μ : Measure E4 := volume
@@ -62,7 +45,6 @@ private theorem kernel_nonneg (z : E4) : 0 ≤ kernel z := unitBump.nonneg_norme
 
 private theorem kernel_integral : (∫ z : E4, kernel z ∂μ) = 1 := unitBump.integral_normed
 
-run_cmd recordBoundary "ACTUAL_NORMALIZED_UNIT_BALL_KERNEL_END"
 
 private theorem translation_preserves (z : E4) :
     MeasurePreserving (fun x : E4 => x + -z) μ μ :=
@@ -90,7 +72,6 @@ private theorem translation_zero (u : H) : translation 0 u = u := by
   apply Lp.ext
   simpa only [sub_zero] using translation_ae 0 u
 
-run_cmd recordBoundary "ACTUAL_L2_TRANSLATION_VALUE_ISOMETRY_CONTINUITY_END"
 
 private abbrev integrand (u : H) (ε : ℝ) (z : E4) : H :=
   kernel z • translation (ε • z) u
@@ -118,7 +99,6 @@ private theorem average_contractive (u : H) (ε : ℝ) :
     integral_congr_ae (Filter.Eventually.of_forall (integrand_norm u ε))
   _ = ‖u‖ := by rw [integral_mul_const, kernel_integral, one_mul]
 
-run_cmd recordBoundary "BOCHNER_NORMALIZED_CONTRACTIVE_AVERAGE_END"
 
 private theorem average_tendsto (u : H) :
     Tendsto (fun ε : ℝ => ∫ z : E4, integrand u ε z ∂μ) (𝓝 (0 : ℝ)) (𝓝 u) := by
@@ -138,7 +118,6 @@ private theorem average_tendsto (u : H) :
         hz.continuousAt.tendsto (x := (0 : ℝ))
   simpa only [integral_smul_const, kernel_integral, one_smul] using h
 
-run_cmd recordBoundary "ACTUAL_L2_STRONG_CONVERGENCE_END"
 
 theorem exists_actual_four_coordinate_l2_mollification :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -162,7 +141,6 @@ theorem exists_actual_four_coordinate_l2_mollification :
     fun z => ⟨kernel_nonneg z, unitBump.normed_neg z⟩, kernel_integral,
     translation_ae, translation_continuous, integrand_integrable, average_contractive, average_tendsto⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4FourCoordinateL2Mollifier
 

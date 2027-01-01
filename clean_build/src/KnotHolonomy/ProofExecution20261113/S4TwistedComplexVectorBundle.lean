@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory
-import KnotHolonomy.ProofExecution20261113.S4TwistedTransitionSmoothness
 import Mathlib.Topology.VectorBundle.Basic
 
 noncomputable section

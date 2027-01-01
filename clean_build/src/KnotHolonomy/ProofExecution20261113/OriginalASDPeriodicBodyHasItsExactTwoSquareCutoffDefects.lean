@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyHasItsExactTwoPeriodicParametrixDefects
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyCutoffHasItsActualJetProductAndCompactCommutators
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedScalarChartSuppliesItsActualFivePeriodicMultipliers
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalWeakCutoffHasItsActualFirstJetCommutator
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -28,17 +27,6 @@ private abbrev physicalRead (z : Torus) : Physical :=
   WithLp.toLp 2 ((2 * Real.pi) •
     (UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 4 => -(1/2 : ℝ)) z).val)
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1177:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0aa256486303_B1177_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 -- These typed references reuse the exact frozen B1163 pointwise L² constructor and read.
 private def exactCutoffLemma (suffix : Lean.Name) : Lean.Elab.Tactic.TacticM Unit := do
@@ -85,7 +73,6 @@ private theorem smooth_direction (a : Physical → ℝ) (ha : ContDiff ℝ ∞ a
     ContDiff ℝ ∞ (fun x => fderiv ℝ a x v) :=
   (ha.fderiv_right (by simp)).clm_apply contDiff_const
 
-run_cmd recordBoundary "ACTUAL_PHYSICAL_CUTOFF_MULTIPLIERS_CHECKED"
 
 private theorem two_square_cutoff_defects {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H]
     (P S M R W : H →L[ℝ] H) (hPS : P.comp S = M.comp P + W) (hW : IsCompactOperator W) :
@@ -119,7 +106,6 @@ private theorem two_square_cutoff_defects {H : Type} [NormedAddCommGroup H] [Nor
   · rw [hRight]
     exact ((hKR.comp_clm M).clm_comp M).sub (hW.comp_clm (R.comp M))
 
-run_cmd recordBoundary "EXACT_TWO_SQUARE_ALGEBRA_AND_COMPACTNESS_CHECKED"
 
 theorem same_periodic_body_has_two_compact_defects_against_its_actual_square_cutoff :
 ∀ r : ℕ,
@@ -205,7 +191,5 @@ theorem same_periodic_body_has_two_compact_defects_against_its_actual_square_cut
   refine ⟨hCut.1,hCut.2.1,R,hRBound,hKL,hKR,?_⟩
   exact two_square_cutoff_defects P _ M R W hCut.1 hCut.2.1 hKL hKR
 
-run_cmd recordBoundary "ACTUAL_PERIODIC_SQUARE_CUTOFF_DEFECTS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPeriodicBodyHasItsExactTwoSquareCutoffDefects

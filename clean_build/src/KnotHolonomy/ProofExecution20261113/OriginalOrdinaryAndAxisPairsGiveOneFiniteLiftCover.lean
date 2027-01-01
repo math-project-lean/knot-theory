@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalScaledCoordinatesGiveActualLiftedSheets
-import KnotHolonomy.Dots.Development.SphereIntegration.ArclengthSpatialCoordinates
 
 noncomputable section
 set_option autoImplicit false

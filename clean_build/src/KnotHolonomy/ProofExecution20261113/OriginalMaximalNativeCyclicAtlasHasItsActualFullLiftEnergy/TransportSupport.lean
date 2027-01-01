@@ -1,6 +1,5 @@
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import KnotHolonomy.ProofExecution20261113.OriginalSelectedWindowDeckOrbitsHaveTheirActualPhysicalSectorMass
-import KnotHolonomy.ProofExecution20261113.OriginalNativeDeckEquivarianceCarriesItsActualOrbitMass
 
 noncomputable section
 open Set Filter MeasureTheory

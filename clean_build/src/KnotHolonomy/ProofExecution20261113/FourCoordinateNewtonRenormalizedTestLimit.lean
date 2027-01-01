@@ -18,23 +18,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open MeasureTheory Filter Set
 open scoped ContDiff MeasureTheory _root_.Topology
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B303:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8baa73895622_B303_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B303" then
-    IO.FS.withFile "B303_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev centeredBall (R : ℝ) : Set E4 := Metric.ball (0 : E4) R
 
@@ -122,7 +105,6 @@ private theorem testProduct_integrableOn (R : ℝ) (hR : 0 < R) (φ : E4 → ℝ
       unfold C
       field_simp [hNorm, Real.pi_ne_zero]
 
-run_cmd recordBoundary "B298_MEAN_VALUE_RADIAL_DOMINATION_END"
 
 private def damping (ε : ℝ) (x : E4) : ℝ :=
   (‖x‖ ^ 2 / (‖x‖ ^ 2 + ε ^ 2)) ^ 3
@@ -209,7 +191,6 @@ private theorem regularized_test_integrals (R : ℝ) (φ : E4 → ℝ) (hφ : Co
     (Eventually.of_forall (fun ε => Eventually.of_forall (regularized_test_norm_le φ i j ε)))
     hTest.norm (Eventually.of_forall (regularized_test_tendsto φ i j))
 
-run_cmd recordBoundary "REGULARIZED_TEST_INTEGRAL_LIMIT_END"
 
 private def outsideRadius (ε : ℝ) : Set E4 := {x : E4 | ε < ‖x‖}
 
@@ -246,7 +227,6 @@ private theorem annulus_test_limit (R : ℝ) (φ : E4 → ℝ) (i j : Fin 4)
     filter_upwards [hSmall] with ε hε
     exact (indicator_of_mem (show x ∈ outsideRadius ε from hε) (testProduct φ i j)).symm
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_TEST_LIMIT_END"
 
 theorem original_hessian_renormalized_test_limits :
     ∀ (R : ℝ), 0 < R → ∀ φ : E4 → ℝ, ContDiff ℝ ∞ φ →
@@ -273,6 +253,5 @@ theorem original_hessian_renormalized_test_limits :
   obtain ⟨hRegularized, hRegularizedLimit⟩ := regularized_test_integrals R φ hφ.continuous i j hTest
   exact ⟨hTest, hRegularized, hRegularizedLimit, annulus_test_limit R φ i j hTest⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonRenormalizedTestLimit

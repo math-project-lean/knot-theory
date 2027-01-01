@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
 import KnotHolonomy.ProofExecution20261113.S4TwistedDirac
@@ -63,20 +62,6 @@ open scoped Topology
 open scoped Bundle
 open scoped KnotHolonomy.ProofExecution20261113.S4RoundVolume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B523:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_772d7023f20b_B523_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B523" then
-    IO.FS.withFile "B523_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem exists_same_original_native_dirac_with_actual_quartic_count_and_summable_heat_weights :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -363,8 +348,6 @@ theorem exists_same_original_native_dirac_with_actual_quartic_count_and_summable
           ∀ (t : ℝ), 0 < t → ∀ r : ℕ,
             Summable (fun i : I => (1 + |ev i|) ^ r * Real.exp (-t * (ev i) ^ 2))))
                 ) := by
-  run_tac do
-    liftM (recordBoundary "PROOF_ENTERED")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -394,8 +377,6 @@ theorem exists_same_original_native_dirac_with_actual_quartic_count_and_summable
   letI : InnerProductSpace ℂ SM := iSM
   letI : InnerProductSpace ℂ JP := iJP
   letI : InnerProductSpace ℂ JM := iJM
-  run_tac do
-    liftM (recordBoundary "SAME_NATIVE_HILBERT_WITNESSES")
   obtain ⟨IP, IM, encP, encM, evP, evM, hMeasurements⟩ := hNative
   refine ⟨IP, IM, encP, encM, evP, evM, ?_⟩
   obtain ⟨hEncP, hInnerP, hNormP, hJetInnerP, hJetNormP, hEvalP, hGClosedP, hHCompleteP, hHNormP,
@@ -437,8 +418,6 @@ theorem exists_same_original_native_dirac_with_actual_quartic_count_and_summable
     hInnerK, hNormK, hGraphK, ?_⟩
   obtain ⟨hCountable, hFinitePositive, b, ev, hEigen⟩ := hSpectral
   refine ⟨hCountable, hFinitePositive, b, ev, hEigen, ?_⟩
-  run_tac do
-    liftM (recordBoundary "SAME_DIRAC_AND_EIGENBASIS")
   let HP := S4NativeSobolevGraphHilbert.roundWeakCovariantHilbertGraph VP DP evP
   let HM := S4NativeSobolevGraphHilbert.roundWeakCovariantHilbertGraph VM DM evM
   let H := WithLp 2 (SP × SM)
@@ -480,8 +459,6 @@ theorem exists_same_original_native_dirac_with_actual_quartic_count_and_summable
   obtain ⟨S, hSDense, hSMem⟩ :=
     S4ActualNativeDenseSmoothComplexGraphCore.original_same_native_dirac_graph_has_exact_dense_smooth_complex_submodule
       E A hA hComplex gSP gSM hZeroP hZeroM hAddP hAddM hSmulP hSmulM D core hSmoothCore hCoreReadout
-  run_tac do
-    liftM (recordBoundary "SAME_DENSE_COMPLEX_GRAPH_CORE")
   have heFirst (v : V) : (e v : H × H).1 = i v := congrArg Prod.fst (hEquiv v)
   have hiFirst (v : V) : WithLp.ofLp (i v) =
       ((WithLp.ofLp (WithLp.ofLp v).1.1).1, (WithLp.ofLp (WithLp.ofLp v).2.1).1) :=
@@ -496,8 +473,6 @@ theorem exists_same_original_native_dirac_with_actual_quartic_count_and_summable
       D S hSDense M hMPos (fun z => by
         obtain ⟨s, t, hs, ht, hReadout⟩ := (hSMem (z : D.graph)).1 z.property
         exact ⟨s, t, hReadout, hs, ht, hEnergy (z : D.graph) s t hReadout hs ht⟩)
-  run_tac do
-    liftM (recordBoundary "ACTUAL_SAME_GRAPH_FOURIER_APPROXIMATIONS")
   classical
   let Ccount : ℝ := ((8 * nAtlas : ℕ) : ℝ) * (4 * C₀ + 5) ^ 4
   have hCcount : 0 ≤ Ccount := mul_nonneg (Nat.cast_nonneg _) (pow_nonneg (by positivity) 4)
@@ -513,6 +488,5 @@ theorem exists_same_original_native_dirac_with_actual_quartic_count_and_summable
     intro N
     simpa only [add_comm (1 : ℝ) (N : ℝ)] using hBand (N : ℝ) (Nat.cast_nonneg N)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeDiracActualQuarticCountAndHeatWeights

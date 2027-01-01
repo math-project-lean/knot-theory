@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatReadsItsIntrinsicFirstAxisCoefficient
 import KnotHolonomy.ProofExecution20261113.S4SameAmbientTwistedHeatInActualFixedTube
 import KnotHolonomy.ProofExecution20261113.S4SamePhysicalFixedTubeSuppliesItsCyclicCharacter
-import KnotHolonomy.ProofExecution20261113.S4SameCyclicSpectralDiagonalCharacter
 
 noncomputable section
 open Set Function Filter Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.FullContracts20261013.ASDSectors KnotHolonomy.ProofExecution20261113 KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle KnotHolonomy.ProofExecution20261113.S4TwistedClifford KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory
@@ -25,12 +24,6 @@ namespace KnotHolonomy.ProofExecution20261113.SameOriginalSpectralHeatGivesItsNo
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B810:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B796_B731_B759_B589_IMPORTS"
 
 local elab "same_original " h:ident : tactic =>
   Lean.Elab.Tactic.closeMainGoalUsing `sameOriginalField fun expected _ => do
@@ -781,7 +774,6 @@ theorem the_same_original_spectral_heat_gives_its_nonidentity_character :
                 (Module.finrank ℂ Vminus : ℂ) = (∫ x : S4, density x ∂μ) / (8 * (Real.pi : ℂ)^2) ∧
                 ∀ t : ℝ, 0 < t → heatIntegral t = -(Module.finrank ℂ Vminus : ℂ) := by
   conv => whnf
-  run_tac do liftM (recordBoundary "ORIGINAL_INPUT_HEAD_READY")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -813,7 +805,6 @@ theorem the_same_original_spectral_heat_gives_its_nonidentity_character :
     hCount0 hEval0 hCount hEval Heat m hm Camb XiAmb jointPos
     ν ell hEll hEllν θgen Rg Rginv lift liftP liftM hLiftP hLiftM Tdeck Tpow hDeck hPowZero hPowRec
     hPowCont AxisGeom fixedDeck eigFirst eigOther hEigen hDet hDetLeibniz
-  run_tac do liftM (recordBoundary "ORIGINAL_HEAT_AND_ORDERED_DECK_INPUTS")
   have hSupply :=
     S4SameOriginalSpectralHeatReadsItsIntrinsicFirstAxisCoefficient.the_same_original_spectral_heat_reads_its_intrinsic_first_axis_coefficient.{u,v}
       E A hA hLeib hHerm gSP gSM iSP iSM completeSP completeSM n
@@ -824,7 +815,6 @@ theorem the_same_original_spectral_heat_gives_its_nonidentity_character :
       Ccount Aeval porder hCount0 hEval0 hCount hEval m hm
       ν ell hEll hEllν lift liftP liftM hLiftP hLiftM Tdeck Tpow hDeck hPowZero hPowRec
       hPowCont hEigen hDet hDetLeibniz
-  run_tac do liftM (recordBoundary "SAME_B796_HEAT_WITNESS_APPLIED")
   refine Exists.elim hSupply ?_
   intro k hChosen1
   refine Exists.elim hChosen1 ?_
@@ -858,7 +848,6 @@ theorem the_same_original_spectral_heat_gives_its_nonidentity_character :
   · exact hIdentity
   obtain ⟨axisBivector,lineCurvature,hAxisBivector,hLineChart,hCurvatureCont,hFirstAxis⟩ := hLineData
   refine ⟨axisBivector,lineCurvature,hAxisBivector,hLineChart,hCurvatureCont,hFirstAxis,?_⟩
-  run_tac do liftM (recordBoundary "UNCHANGED_NATIVE_PATCHES_LINE_CURVATURE_AND_IDENTITY")
   intro E2 axisEmb
   obtain ⟨_,Faxis,_,hFaxis,_,_,_⟩ :=
     S4ActualFixedAxisNormalTubeAndGaussianPhase.the_original_fixed_axis_has_its_actual_normal_tube_and_phase
@@ -879,7 +868,6 @@ theorem the_same_original_spectral_heat_gives_its_nonidentity_character :
     hCurvatureCont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   refine ⟨hFinite,hCurvatureInt,?_⟩
   intro lineMass Udeck Vminus _ rep _hKernel hTdeckCont hUdeck hHilbertTrace
-  run_tac do liftM (recordBoundary "SAME_INTRINSIC_CURVATURE_IN_ACTUAL_FIXED_AXIS_AREA")
   have hν : 0 < ν := hEll.trans hEllν
   have hHeatEigen (t : ℝ≥0) (_ht : 0 < t) (i : ι) :
       T t (eig i) = (Real.exp (-(t : ℝ) * (ev i)^2) : ℂ) • eig i := by
@@ -922,7 +910,6 @@ theorem the_same_original_spectral_heat_gives_its_nonidentity_character :
         ContinuousLinearMap.toLinearMap_comp, LinearMap.comp_assoc] using hSpec.1
     · simpa only [heatRead, tr, Heat, Rginv, θgen, μ, F, hτReal, kernelTrace,
         ContinuousLinearMap.toLinearMap_comp, LinearMap.comp_assoc] using hSpec.2.1
-  run_tac do liftM (recordBoundary "SAME_B589_POWERS_AND_POINTWISE_HEAT_TRACE")
   obtain ⟨ε,hε,hεπ,hLeading⟩ := hLeadingZero
   have hHalf : ε < Real.pi / 2 := by linarith [Real.pi_pos]
   let vol := max 1 (μ.real (Set.univ : Set S4StereographicMetric.S4))
@@ -975,7 +962,6 @@ theorem the_same_original_spectral_heat_gives_its_nonidentity_character :
       physicalTrace t = remainder t +
         ∑ j ∈ Finset.Icc 0 (m+2), coeff t j * weighted t (coeffField j) :=
     hExp t ht
-  run_tac do liftM (recordBoundary "SAME_B731_TUBE_ERROR_AND_ZERO_CHART")
   have hZero (q : Axis × Wnormal) : coeffField 0 q = 0 := by
     change (if radius q.2 < ε then (jac q.2 : ℂ) * aLocal 0 (Fnormal q) else 0) = 0
     split
@@ -1020,7 +1006,6 @@ theorem the_same_original_spectral_heat_gives_its_nonidentity_character :
     rw [hAxisIntegral]
     exact normalize_first_coefficient θ ell (∫ y : Axis, lineCurvature y ∂area) hs
   rw [hNormalized] at hSum
-  run_tac do liftM (recordBoundary "ORIGINAL_FIRST_COEFFICIENT_COMPLEX_CURVATURE_INTEGRAL")
   have hBand : ∀ᶠ t : ℝ in 𝓝[Set.Ioi 0] 0, t ∈ Set.Ioc (0 : ℝ) 1 :=
     Ioc_mem_nhdsGT zero_lt_one
   have hPhysical : Tendsto physicalTrace (𝓝[Set.Ioi 0] 0) (𝓝 (-lineMass * ratio)) := by
@@ -1036,6 +1021,5 @@ theorem the_same_original_spectral_heat_gives_its_nonidentity_character :
   apply neg_injective
   simpa only [neg_mul] using tendsto_nhds_unique hConstant hPhysical
 
-run_cmd recordBoundary "ORIGINAL_NONIDENTITY_CHARACTER_AND_IDENTITY"
 
 end KnotHolonomy.ProofExecution20261113.SameOriginalSpectralHeatGivesItsNonidentityCharacter

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalRegularRimNormalHasItsNativeComplexValue
 import KnotHolonomy.ProofExecution20261113.OriginalSeamNativeColumnReadsItsActualRimConnection
-import KnotHolonomy.ProofExecution20261113.OriginalProperSourceCurrentReferenceStokes
 
 noncomputable section
 set_option autoImplicit false

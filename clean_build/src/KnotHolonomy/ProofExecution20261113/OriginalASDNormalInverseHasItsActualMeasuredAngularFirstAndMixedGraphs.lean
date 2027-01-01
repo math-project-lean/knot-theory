@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped ContDiff InnerProductSpace ENNReal BigOperators
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 350000
@@ -18,17 +18,6 @@ universe u v w
 open KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseReadsItsActualAngularSquareAndMixedJets
 open KnotHolonomy.ProofExecution20261113.OriginalASDNormalAngularFrequenciesReadTheActualFirstHessianGraph
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1153:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_94e7266402a0_B1153_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev timeVolume := (volume : Measure ℝ)
 private abbrev TimeLp (E : Type*) [NormedAddCommGroup E] := Lp E 2 timeVolume
@@ -70,7 +59,6 @@ private theorem same_vector_weak_identity {V : Type*} [NormedAddCommGroup V]
   rw [map_neg,modalEvaluation_integral b j g' φ hφ,modalEvaluation_integral b j g ψ hψ]
   exact h j
 
-run_cmd recordBoundary "SAME_MODAL_WEAK_IDENTITY_LIFTED_TO_BOCHNER_PAIRING"
 
 private def measuredAngular {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -109,7 +97,6 @@ private theorem measuredAngular_integral {V W : Type*} [NormedAddCommGroup V] [N
       rw [ht,map_smul]
     _ = _ := Q.integral_comp_comm (integrable_time_test (P f) φ hφ)
 
-run_cmd recordBoundary "SAME_BOUNDED_ANGULAR_MAP_ON_ACTUAL_TIME_L2"
 
 
 -- Preserve the timing markers after the parent applications.
@@ -184,11 +171,9 @@ theorem the_same_normal_source_gives_the_actual_angular_Hessian_and_its_weak_tim
     hTt,hTtt,hTw,hTtw,hTww,hGraphs,hWeak,hSymbol⟩ :=
     the_same_normal_inverse_source_has_exact_angular_square_and_mixed_time_jets
       V b freq e TB hTB hNonneg T₀ hT₀
-  run_tac liftM (recordBoundary "ORIGINAL_FIVE_NORMAL_JETS_AND_SQUARE_GRAPH")
   obtain ⟨Q,hQ,_,hFirst,hSecond⟩ :=
     the_actual_angular_first_graph_is_read_by_the_same_frequency_factor
       V S H b (freq e) C ι T hNonneg hI hClosed hSym hMode
-  run_tac liftM (recordBoundary "ORIGINAL_ANGULAR_FIRST_GRAPH_PRODUCER")
   let A : L →L[ℝ] LW := measuredAngular Q Tw
   let At : L →L[ℝ] LW := measuredAngular Q Ttw
   refine ⟨Tt,Ttt,Tw,Ttw,Tww,hTtNorm,hTttNorm,hTwNorm,hTtwNorm,hTwwNorm,
@@ -219,7 +204,5 @@ theorem the_same_normal_source_gives_the_actual_angular_Hessian_and_its_weak_tim
     rw [measuredAngular_integral Q Ttw f φ hφLp,measuredAngular_integral Q Tw f (deriv φ) hDerivLp,
       hVector,map_neg]
 
-run_cmd recordBoundary "SAME_MEASURED_ANGULAR_AND_WEAK_TIME_GRAPHS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseHasItsActualMeasuredAngularFirstAndMixedGraphs

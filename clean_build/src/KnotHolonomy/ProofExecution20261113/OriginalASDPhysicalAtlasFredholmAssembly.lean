@@ -13,7 +13,7 @@ noncomputable section
 open Set Function Filter ContinuousLinearMap MeasureTheory
 open scoped BigOperators InnerProductSpace Topology MeasureTheory
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1200000
 set_option debug.skipKernelTC false
 
@@ -133,18 +133,7 @@ def assembled_native_body_and_two_end_slots_have_the_exact_global_fredholm_defec
       IsCompactOperator ((ContinuousLinearMap.id ℝ Xw - Aw.comp Qw : Xw →L[ℝ] Xw) : Xw → Xw) ∧
       IsCompactOperator ((ContinuousLinearMap.id ℝ Yw - Qw.comp Bw : Yw →L[ℝ] Yw) : Yw → Yw)
 
-def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"AGY23:{stage}:NOT_PASS {stamp}"
-  IO.FS.withFile "AGY23_BOUNDARIES.log" .append fun out => do
-    out.putStrLn message
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-run_cmd recordBoundary "BEGIN"
 
-run_cmd recordBoundary "L2_BEGIN"
 
 private theorem operator_multiplier {E : Type*} [MeasurableSpace E] (μ : Measure E)
     {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -361,7 +350,6 @@ theorem actual_body_or_end_coordinate_cutoffs_are_bounded_and_compose_to_their_s
       congrArg (fun v => (χ (e x) * χ (e x)) • v) hBC'
 
 
-run_cmd recordBoundary "GRAPH_BEGIN"
 
 theorem actual_cutoff_chain_rule_lifts_coordinate_maps_on_closed_weak_graphs :
     actual_cutoff_chain_rule_lifts_coordinate_maps_on_closed_weak_graphsExpected.{u,v,w,z} := by
@@ -396,7 +384,6 @@ theorem actual_cutoff_chain_rule_lifts_coordinate_maps_on_closed_weak_graphs :
     exact hinj ((hval x).trans (hS x).symm)
 
 
-run_cmd recordBoundary "GLOBAL_BEGIN"
 
 theorem assembled_native_body_and_two_end_slots_have_the_exact_global_fredholm_defects :
     assembled_native_body_and_two_end_slots_have_the_exact_global_fredholm_defectsExpected.{u,v,w,z,s,t} := by
@@ -439,6 +426,5 @@ theorem assembled_native_body_and_two_end_slots_have_the_exact_global_fredholm_d
       X Y Xw Yw Q Ag Bg SX TY hK hL⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalAtlasFredholmAssembly

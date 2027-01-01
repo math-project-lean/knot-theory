@@ -1,5 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.ReplayedSectionDisk
-import KnotHolonomy.ProofExecution20261113.ReplayedSectionSectorPairing
+import KnotHolonomy.ContractRevision20261027.NativeActualArbitraryPoincarePairingBundle
 import KnotHolonomy.ProofExecution20261018.Task0302ActualGaussFourValue
 import KnotHolonomy.ProofExecution20261020.Task0303FinalPairing
 

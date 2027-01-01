@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyEntranceAndRe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1212:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3c8c4ff14d57_B1212_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -241,13 +229,11 @@ theorem same_original_body_sources_enter_and_return_with_the_exact_physical_squa
   intro E J g Aref Dref b ad μ hGeom Adj Tan AdjMap TanMap hAdj hTan s C U dir Core
     basePoint Q hQ hQU V Ctor Tor muT H HC F coeff q period lattice physRead box
     Jnative Xnative Cf muQ LQ Z X hX
-  run_tac liftM (recordBoundary "ORIGINAL_NATIVE_SOURCE_TELESCOPE_OPENED")
   have hReadGeometry :=
     @OriginalASDSameNativeReadAndHaarRestoreAgreeInAllTwentyOneSlots.the_same_native_return_and_forward_read_agree_in_all_literal_chart_jet_slots.{u}
       K disk ν omega S hGeom hAdj hTan s basePoint Q hQ hQU
   obtain ⟨read, hRead, hReturn⟩ := hReadGeometry X hX
   refine ⟨read, hRead, ?_⟩
-  run_tac liftM (recordBoundary "PUBLISHED_READ_IN_ALL_TWENTY_ONE_SLOTS_ATTACHED")
   intro ads x0 L coord back jac hjac hvol hBox Gamma instGamma hGamma hRealize hActual
     chi hChi hChiQ hChiDeck J0 D T hJ hD hT tor tau enc fd fdd val0 val1 val2 avg1 avg2
   have hBoxIoc : Q ⊆ coord '' {x : V | ∀ i : Fin 4, x.ofLp i ∈ Ioc (-Real.pi) Real.pi} := by
@@ -258,7 +244,6 @@ theorem same_original_body_sources_enter_and_return_with_the_exact_physical_squa
   have hReturnDeck := @hReturnAffine Gamma instGamma hGamma hRealize
   obtain ⟨R, hR⟩ := hReturnDeck chi hChi hChiQ J0 D T hJ hD hT
   refine ⟨R, hR, ?_⟩
-  run_tac liftM (recordBoundary "PUBLISHED_RETURN_HAS_ITS_SAME_SLOTS_AND_SUPPORTED_CORE_APPROXIMANTS")
   intro chart region v0 v1 v2 dchi ddchi u0 u1 u2
   have hEntranceGeometry :=
     @OriginalASDNativeH2EntersTheSameAffinePeriodicJetGraph.the_actual_native_H2_enters_the_identical_affine_periodic_value_and_two_jet_graph.{u}
@@ -267,7 +252,6 @@ theorem same_original_body_sources_enter_and_return_with_the_exact_physical_squa
   have hEntranceAffine := hEntranceRead ads x0 L hjac hvol hBox
   obtain ⟨In, hIn⟩ := hEntranceAffine chi hChi hChiQ J0 D T hJ hD hT
   refine ⟨In, hIn, ?_⟩
-  run_tac liftM (recordBoundary "PUBLISHED_ENTRANCE_USES_THE_SAME_READ_AND_PERIODIC_GRAPH")
   have hSquareGeometry :=
     @OriginalASDSameNativeLeftReturnIsItsActualPhysicalCutoffSquare.same_native_return_after_the_same_periodic_entrance_is_the_actual_cutoff_square.{u}
       K disk ν omega S hGeom hAdj hTan s basePoint Q hQ hQU
@@ -277,7 +261,5 @@ theorem same_original_body_sources_enter_and_return_with_the_exact_physical_squa
   have hSquareGraph := hSquareDeck chi hChi hChiQ hChiDeck J0 D T hJ hD hT
   exact hSquareGraph R hR In hIn
 
-run_cmd recordBoundary "SAME_ACTUAL_ENTRANCE_AND_RETURN_GIVE_THE_NATIVE_SQUARE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyEntranceAndReturnGiveTheSameNativeSquare

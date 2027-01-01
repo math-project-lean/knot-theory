@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndProductAndBorelJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalGaugeWeightedCore
-import KnotHolonomy.ProofExecution20261113.EndTensorBorelReadout
 
 noncomputable section
 

@@ -12,12 +12,6 @@ set_option maxHeartbeats 10000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFourBallL1GradientLimitIsTheActualConstantMean
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1088:{stage}:NOT_PASS"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev B (a : E) (r : ℝ) : Set E := Metric.ball a r
@@ -315,7 +309,6 @@ private theorem mean_controls_l1 (a : E) {r : ℝ} (hr : 0 < r) (f : E → ℝ)
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (by linarith)
         (integral_nonneg hGpos)) hV.le
 
-run_cmd recordBoundary "ACTUAL_WITHIN_DERIVATIVE_SEGMENT_AND_MEAN_DONE"
 
 theorem same_ball_L1_limit_with_vanishing_gradient_is_its_constant_mean :
 let E4 := S4StereographicMetric.E4;
@@ -403,6 +396,5 @@ let E4 := S4StereographicMetric.E4;
   filter_upwards [hAE] with x hx
   exact sub_eq_zero.mp (abs_eq_zero.mp hx)
 
-run_cmd recordBoundary "SAME_L1_LIMIT_AND_CONSTANT_MEAN_DONE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFourBallL1GradientLimitIsTheActualConstantMean

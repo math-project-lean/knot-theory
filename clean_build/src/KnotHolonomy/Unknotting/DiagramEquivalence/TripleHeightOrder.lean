@@ -1,5 +1,4 @@
 import KnotHolonomy.Unknotting.DiagramEquivalence.TripleNormalizedMotion
-import KnotHolonomy.Unknotting.DiagramEquivalence.CriticalHeightOrder
 
 /-!
 # Actual height ranks on complete normalized RIII branches

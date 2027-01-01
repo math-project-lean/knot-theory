@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.ArclengthFullGraphApproximation
-import KnotHolonomy.Dots.Development.SingularAnalysis.RegularSourceCutoffGraphLimit
-import KnotHolonomy.Dots.Development.SingularAnalysis.RegularSourceCutoffTest
 import Mathlib.Topology.Sequences
 
 /-! Actual graph approximation through the removed source axis.  The supplied

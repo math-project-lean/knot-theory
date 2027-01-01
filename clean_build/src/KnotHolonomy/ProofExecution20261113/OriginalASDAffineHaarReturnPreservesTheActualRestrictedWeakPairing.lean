@@ -12,18 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreserv
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1174:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_05abffd8101d_B1174_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 
@@ -109,7 +97,6 @@ theorem actual_affine_return_and_read_preserve_the_same_restricted_weak_test_pai
         hMap.integral_comp hEmb (fun x => inner ℝ (f x) (psi x))
       _ = _ := by
         rw [integral_smul_measure, ENNReal.toReal_ofReal hMass.le, smul_eq_mul]
-  run_tac liftM (recordBoundary "MATCHED_RESTRICTED_HAAR_INNER_INTEGRALS")
   have hMatchRead (g : H) : (fun z : A => g z) =ᵐ[mu.restrict U]
       (fun z => read g (chart z)) := by
     have hn : ENNReal.ofReal mass ≠ 0 := (ENNReal.ofReal_pos.mpr hMass).ne'
@@ -136,6 +123,5 @@ theorem actual_affine_return_and_read_preserve_the_same_restricted_weak_test_pai
   exact ⟨hEmb, hMap, hLeft, hRight, read, ret, hRead, hRet, hRetNorm, hReadNorm, hComp,
     hRestore, hAdj, hPair, hWeak⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing

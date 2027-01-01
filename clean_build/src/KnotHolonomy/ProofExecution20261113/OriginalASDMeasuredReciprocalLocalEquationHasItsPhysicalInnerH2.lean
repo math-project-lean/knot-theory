@@ -1,9 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDTwoNestedPeriodicCutoffsRegularizeTheSameReciprocalDistribution
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedScalarChartSuppliesItsActualFivePeriodicMultipliers
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedPhysicalWeakBodyHasItsActualLocalizedPeriodicH2Solution
-import KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalCellTestsMatchTheActualPeriodicWeakTests
-import KnotHolonomy.ProofExecution20261113.OriginalASDSamePeriodicRealScalarJetsHaveSmoothPhysicalFourierCores
 import KnotHolonomy.ProofExecution20261113.OriginalASDAffineNormalizationTransportsItsActualPhysicalWeakTests
 
 noncomputable section
@@ -16,18 +13,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredReciprocalLocalEquationHasItsPhysicalInnerH2
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1381:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5d61c023775b_B1381_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 
@@ -148,7 +133,6 @@ private theorem two_periodic_cutoffs (x : E4) (s t : ℝ) (hs : 0 < s) (hst : s 
     have hyBox : y ∈ closedBox := fun i => ⟨(hmb hx' i).1.le,(hmb hx' i).2.le⟩
     exact (hηGerm (hBBox hyBox)).trans (hηone _ (Metric.ball_subset_closedBall hy))
 
-run_cmd recordBoundary "EXACT_NESTED_PHYSICAL_AND_PERIODIC_PLATEAUS"
 
 private theorem density_conversion {r : ℕ} (Q U : Set E4)
     (hQ : IsCompact Q) (hne : Q.Nonempty) (hU : IsOpen U) (hUQ : U ⊆ Q)
@@ -264,7 +248,6 @@ private theorem pullback_ae {Q : Set E4} {p : E4 → Prop}
   have h := he.ae_map_iff (μ := haar.restrict (physRead ⁻¹' Q)) (p := p)
   rwa [hMap.map_eq,Measure.ae_ennreal_smul_measure_eq (ENNReal.ofReal_pos.mpr mass_pos).ne'] at h
 
-run_cmd recordBoundary "SAME_PHYSICAL_DENSITY_AND_HAAR_PUSHFORWARD"
 
 private theorem extend_cell_value {r : ℕ} {Q U : Set E4} (hU : MeasurableSet U) (hUQ : U ⊆ Q)
     (w : E4 → Color r) (hw : MemLp w 2 (vol.restrict U)) :
@@ -405,7 +388,6 @@ private theorem weak_jet_readback {r : ℕ} {Q U : Set E4}
     ← mul_neg] at h
   exact mul_left_cancel₀ mass_pos.ne' h
 
-run_cmd recordBoundary "RECIPROCAL_WEAK_TEST_AND_SIGNED_PHYSICAL_JET_READBACK"
 
 private theorem limit_integration_by_parts {r : ℕ}
     (v : ℕ → E4 → Color r)
@@ -456,7 +438,6 @@ private theorem physical_pair_congr {r : ℕ} {U : Set E4}
       ∫ x, inner ℝ (g x) (p x) ∂(vol.restrict U) :=
   integral_congr_ae (h.mono fun x hx => congrArg (fun y => inner ℝ y (p x)) hx)
 
-run_cmd recordBoundary "ACTUAL_FOURIER_GRAPH_LIMITS_GIVE_BOTH_SIGNED_JETS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -536,7 +517,6 @@ theorem the_same_normalized_local_reciprocal_equation_supplies_actual_measured_i
   obtain ⟨J,D,T,_,_,_,hJ,hD,hT,_,hFlat,_,_⟩ :=
     OriginalASDScalarBodyPeriodicInversePreservesActualRealCoefficientJets.periodic_scalar_H2_inverse_and_jets_act_on_the_same_real_coefficient_L2 r
   refine ⟨R,hR,hQU,?_⟩
-  run_tac liftM (recordBoundary "ONE_FIXED_PHYSICAL_BALL_AND_THE_SAME_PERIODIC_MULTIPLIERS")
   intro Rin Rout hRin hRout hRmax outer innerBall phys flat u g hWeak w rhs
   have hOQ : outer ⊆ Q := Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall hRmax.le)
   have hIO : innerBall ⊆ outer := Metric.ball_subset_ball hRout.le
@@ -599,7 +579,6 @@ theorem the_same_normalized_local_reciprocal_equation_supplies_actual_measured_i
   have hCut : (fun z => J f z) =ᵐ[haar] fun z => η (physRead z) • ret uQ z := by
     rw [hJf]
     exact hUη
-  run_tac liftM (recordBoundary "SAME_GIVEN_WEIGHTED_VALUES_ENTER_THE_OWNED_INNER_GRAPH")
   have hSameInner : (fun x => read (J f) x) =ᵐ[vol.restrict innerBall] (fun x => uQ x) :=
     return_agrees_on_plateau hQ.measurableSet hInner.measurableSet hIQ hEmb hMap
       uQ (read (J f)) (J f) (ret uQ) (ret (read (J f))) η hηone (hRet uQ) (hRet _) (hRound _) hCut
@@ -630,6 +609,5 @@ theorem the_same_normalized_local_reciprocal_equation_supplies_actual_measured_i
     rw [physical_pair_congr (hDDw i j) p,physical_pair_congr (hDw j) (part i p)]
     exact he
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredReciprocalLocalEquationHasItsPhysicalInnerH2

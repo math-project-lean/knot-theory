@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCutEndProfilesHaveTheirActualFourDimensionalWeakJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualAngularGraphHasBoundedArclengthH1TimeProfiles
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -15,18 +14,6 @@ open scoped SchwartzMap LineDeriv
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCutReadsTheActualPhysicalZeroForm
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1290:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_872938cb87bb_B1290_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 attribute [local instance] tubeLongitudeBorel tubeLongitudeBorelSpace
 attribute [local instance] nativeTubeSourceBorel nativeTubeSourceBorelSpace
@@ -72,7 +59,6 @@ theorem the_native_arclength_cut_reads_the_original_zero_form_in_the_actual_cove
       ((innerRadius_lt_outerRadius K).trans (outerRadius_lt_tubeRadius K)).le), hyPuncture⟩
   refine ⟨hDomain, ?_⟩
   intro f
-  run_tac liftM (recordBoundary "ORIGINAL_PUNCTURED_CHART_DOMAIN")
   let U := wholeRegularCoverL2Map K hn ell z₀ b hR (ι f)
   let Frame := fun x : nativeTubeSourceOpen K =>
     regularCoverFiberMap K n ell z₀ x (FixedCone.zeroFormInclusion (f (nativeTubeCoveredParam K n x)))
@@ -92,7 +78,6 @@ theorem the_native_arclength_cut_reads_the_original_zero_form_in_the_actual_cove
     rw [hSubtype, hxInv, hxLift]
     change regularCoverFiberMap K n ell z₀ x (ι f (nativeTubeCoveredParam K n x)) = Frame x
     rw [hxZero]
-  run_tac liftM (recordBoundary "SAME_ZERO_FORM_LIFT_ON_WHOLE_REGULAR_SOURCE_AE")
   let Reg := tubeArclengthSpatialRegion K c R
   let dy : Measure Spatial := volume
   have hRegRestriction : dy.restrict Ω ≤ dy.restrict Reg :=
@@ -118,7 +103,5 @@ theorem the_native_arclength_cut_reads_the_original_zero_form_in_the_actual_cove
   rw [hyCut, realSchwartz_apply, hyComplex, hyReal, regularArclengthFunction,
     Set.indicator_of_mem hyReg, hyP hy]
 
-run_cmd recordBoundary "EXACT_ARCLENGTH_AND_COMPLEX_CUTOFF_READ"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCutReadsTheActualPhysicalZeroForm

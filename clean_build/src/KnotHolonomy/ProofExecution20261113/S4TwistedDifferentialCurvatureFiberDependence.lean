@@ -33,23 +33,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B191:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7587e3fa8cab_B191_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B191" then
-    IO.FS.withFile "B191_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "TENSOR_CHARTS_BEGIN"
 
 -- The native-to-model charts are the actual chosen spin and fundamental
 -- charts used by the B160 tensor-bundle smoothness proof.
@@ -244,7 +227,6 @@ private theorem minus_tensor_section_smooth_at (E : ASDSectors.NativeSU2Bundle.{
   simpa [e, VectorPrebundle.trivializationOfMemPretrivializationAtlas,
     FiberPrebundle.trivializationOfMemPretrivializationAtlas] using hq
 
-run_cmd recordBoundary "COMPLEX_SMUL_BEGIN"
 
 set_option backward.isDefEq.respectTransparency true in
 private theorem smooth_complex_smul_section
@@ -278,7 +260,6 @@ private theorem smooth_complex_smul_section
   exact (Bundle.contMDiffAt_section (IB := 𝓡 4) (F := TensorModel) (s := f • s) q).mpr
     (hProduct.congr_of_eventuallyEq hEq)
 
-run_cmd recordBoundary "PLUS_INPUT_BEGIN"
 
 theorem twistedPlusDifferentialCurvature_eq_of_section_value :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -428,7 +409,6 @@ R σ = R τ := by
     ((hSums Finset.univ).trans
       (hGerm τ (sumSection gTerm Finset.univ) hτ (hSumSmooth gTerm hgTerm Finset.univ) hgGerm).symm)
 
-run_cmd recordBoundary "MINUS_INPUT_BEGIN"
 
 theorem twistedMinusDifferentialCurvature_eq_of_section_value :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -578,7 +558,6 @@ R σ = R τ := by
     ((hSums Finset.univ).trans
       (hGerm τ (sumSection gTerm Finset.univ) hτ (hSumSmooth gTerm hgTerm Finset.univ) hgGerm).symm)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedDifferentialCurvatureFiberDependence
 

@@ -60,23 +60,6 @@ private abbrev E4 := S4StereographicMetric.E4
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B274:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_87bee70dfea2_B274_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B274" then
-    IO.FS.withFile "B274_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 section NativeJet
 
@@ -176,7 +159,6 @@ private theorem smooth_compact_chart_jet
 
 end NativeJet
 
-run_cmd recordBoundary "CLOSED_SUPPORT_AND_READOUT_END"
 
 theorem twistedPlus_global_compact_stereographic_jet_extension :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -260,7 +242,6 @@ theorem twistedPlus_global_compact_stereographic_jet_extension :
   exact (hChart.2.2 τ hτ.contMDiffOn).2 i x hx
 
 
-run_cmd recordBoundary "PLUS_NATIVE_JET_END"
 
 theorem twistedMinus_global_compact_stereographic_jet_extension :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -344,7 +325,5 @@ theorem twistedMinus_global_compact_stereographic_jet_extension :
   exact (hChart.2.2 τ hτ.contMDiffOn).2 i x hx
 
 
-run_cmd recordBoundary "MINUS_NATIVE_JET_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeCompactStereographicJetExtension

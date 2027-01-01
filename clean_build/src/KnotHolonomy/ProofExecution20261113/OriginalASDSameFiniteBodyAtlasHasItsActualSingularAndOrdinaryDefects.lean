@@ -2,15 +2,12 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDSelectedSingularCoresHaveT
 import KnotHolonomy.ProofExecution20261113.OriginalASDSingularBodyCellHasItsTwoActualCutsAndPeriodicDefects
 import KnotHolonomy.ProofExecution20261113.OriginalASDSelectedSingularCoefficientsHaveTheirExactReadAndDeckLaw
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyEntranceAndReturnHaveTheSameLeftDefect
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeOperatorOfTheSamePeriodicReturnIsItsDeckAveragedValue
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeBodyDefectsUseTheActualScalarTargetReadAndReturn
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetHasItsActualLocalInvariantCoverRead
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -20,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameFiniteBodyAtlasHasI
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1275:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a3b8d59718c6_B1275_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem equal_reads_on_jet_closure {A E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -297,7 +282,6 @@ private theorem singular_patch_defects :
     Ghat bhat chat jac box hGhat hGhatPos hBhat hChat hJac hMap hNormalized
     Vsmall hVOpen hVSubset hEstimate Q hQ hQU hBack hQDeck
     cut η χ hCut hCutQ hCutDeck hη hηQ hNear Cf hCrop
-  run_tac liftM (recordBoundary "FIXED_SINGULAR_LOCAL_INPUTS")
   let boxIoc : Set V := {x | ∀ j : Fin 4, x.ofLp j ∈ Ioc (-Real.pi) Real.pi}
   let Khat := back '' Q
   let ads : CoefficientSpace ≃ₗᵢ[ℝ] ad := (stdOrthonormalBasis ℝ ad).repr.symm
@@ -307,7 +291,6 @@ private theorem singular_patch_defects :
   let etaN := η ∘ coord
   letI : Fintype Gamma := hFinGamma
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-  run_tac liftM (recordBoundary "SAME_SINGULAR_AFFINE_DEFINITIONS")
   have hCoordBack (y : V) : coord (back y) = y := by simp [coord, back]
   have hBackCoord (y : V) : back (coord y) = y := by simp [coord, back, add_comm]
   have hKhat : IsCompact Khat :=
@@ -332,12 +315,10 @@ private theorem singular_patch_defects :
     rw [hKhatEq]
     exact closure_minimal (fun z hz => hf (subset_closure hz))
       (hQ.isClosed.preimage hCoordSmooth.continuous)
-  run_tac liftM (recordBoundary "SAME_AFFINE_COMPACT_CELL_AND_CUTOFF_SUPPORT")
   have hBNorm j : ContDiffOn ℝ ∞ (bnorm j) Vsmall :=
     (coefficientConjugation ads).contDiff.comp_contDiffOn ((hBhat j).mono hSmallU)
   have hCNorm : ContDiffOn ℝ ∞ cnorm Vsmall :=
     (coefficientConjugation ads).contDiff.comp_contDiffOn (hChat.mono hSmallU)
-  run_tac liftM (recordBoundary "SAME_SINGULAR_AFFINE_COORDINATE_AND_COMPACT_CELL")
   have hPeriodic :=
     OriginalASDSingularBodyCellHasItsTwoActualCutsAndPeriodicDefects.the_same_normalized_body_cell_has_one_inverse_and_two_exact_periodic_cuts
       ASDDomains.coefficientDimension Vsmall hVOpen hSmallBox Ghat bnorm cnorm
@@ -368,7 +349,6 @@ private theorem singular_patch_defects :
       exact coefficient_conjugation_apply ads (bhat i y) v
     · rw [hc, hp, one_smul]
       exact coefficient_conjugation_apply ads (chat y) v
-  run_tac liftM (recordBoundary "SAME_B1270_PERIODIC_FOURIER_JETS_AND_ONE_INVERSE")
 
   have hDeckU (h : Gamma) : MapsTo (h.val.1 : V → V) U U := by
     obtain ⟨j, hj, _⟩ := hFromDeck h
@@ -404,7 +384,6 @@ private theorem singular_patch_defects :
   have hLeftDeck := @hLeftAffine Gamma hFinGamma hQDeck hToDeck hFromDeck
   obtain ⟨Rnat, hRnat, In, _, CutX, hCutX, hCutXCore, hLeft⟩ :=
     hLeftDeck cut hCut hCutQ hCutDeck J0 D T hJ hD hT
-  run_tac liftM (recordBoundary "SAME_B1216_READ_RETURN_AND_B1272_LITERAL_NATIVE_EVAL")
   obtain ⟨_, _, hLeftComparison⟩ :=
     hLeft Y hY readY N0 Eval hInter gram lower zero (fun z hz => hGramPos z (hQU hz))
       hEval η hη hEtaSub hNear hJCompact hDCompact
@@ -469,7 +448,6 @@ private theorem singular_patch_defects :
         map_add, map_neg, map_sum, map_smul, ads.apply_symm_apply, hRead₀]
     exact (congrArg (fun v : CoefficientSpace => ads v) hSamePeriodic).trans
       (hReadNormalized.trans (hNormalized θ hθ x (hQU hx)))
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_AFFINE_AND_PERIODIC_OPERATOR_IN_COEFFICIENT_BASIS")
   have hRightGeometry :=
     OriginalASDNativeOperatorOfTheSamePeriodicReturnIsItsDeckAveragedValue.same_native_operator_after_the_literal_periodic_return_is_its_deck_averaged_cut_value
       S hGeom hAdj hTan s q₀ Q hQ hQU
@@ -482,7 +460,6 @@ private theorem singular_patch_defects :
   have hRightPeriodic := hRightNative a b c hNorm Au Bu Cu hAu hBu hCu
   have hRightOperator := hRightPeriodic per hPer hPerPeriodic hGermQ Mcut M1 M2 Scut
     hMper hM1per hM2per hS0 hS1 hS2
-  run_tac liftM (recordBoundary "SAME_B1190_RIGHT_OPERATOR_FROM_NATIVE_RETURN")
 
   let covered : Set P := Subtype.val ⁻¹' (F '' Q)
   have hF : ContinuousOn F U :=
@@ -519,7 +496,6 @@ private theorem singular_patch_defects :
   obtain ⟨CutY, EY, hDefX, hCompactX, hDefY, hCompactY, _, hCutYCore⟩ :=
     hBothCoeffs Mcut Scut Inv M1 M2 hM hM1 hM2 hS0 hS1 hS2 hRightOperator hER
       In CutX Wdef hCutX (fun a x hx θ hθ => hCutXCore a x hx θ hθ.1 hθ.2) hGraph hWdef hKL
-  run_tac liftM (recordBoundary "ONE_ACTUAL_INVERSE_BOTH_COMPACT_NATIVE_DEFECTS")
   refine ⟨Rnat.comp (Inv.comp (Mcut.comp IY)), CutX, _, CutY, EY,
     hDefX, hDefY, hCompactX, hCompactY, ?_, ?_⟩
   · intro a x hx
@@ -530,7 +506,6 @@ private theorem singular_patch_defects :
     obtain ⟨θ, hθ, hθValue, _⟩ := a.property s
     obtain ⟨aCut, haCut, hReadCut⟩ := hCutYCore a y hy θ ⟨hθ, hθValue⟩
     exact ⟨aCut, haCut.trans (hCrop 0 a θ hθ hθValue), hReadCut⟩
-run_cmd recordBoundary "EXACT_SINGULAR_DEFECT_HELPER_CHECKED"
 
 
 local elab "apply_exact_singular_defects" : tactic =>
@@ -546,7 +521,6 @@ local elab "apply_exact_singular_defects" : tactic =>
       return Lean.mkFVar (← Lean.Meta.getLocalDeclFromUserName name).fvarId
     let singular := Lean.mkConst ``singular_patch_defects [Lean.Level.param `u]
     let proof := Lean.mkAppN singular args
-    liftM (recordBoundary "SINGULAR_BODY_PROOF_APPLICATION_ASSEMBLED")
     let proofType ← Lean.Meta.inferType proof
     let now ← liftM IO.getNumHeartbeats
     let exactType ← withTheReader Lean.Core.Context
@@ -554,7 +528,6 @@ local elab "apply_exact_singular_defects" : tactic =>
       (Lean.Meta.withReducible (Lean.Meta.isDefEq proofType goal))
     unless exactType do
       throwError "The singular-patch theorem does not prove the exact selected B1275 slot"
-    liftM (recordBoundary "SINGULAR_BODY_PROOF_APPLICATION_MATCHES_EXACT_SLOT")
     pure proof
 
 set_option linter.tacticAnalysis.introMerge false in
@@ -1042,55 +1015,41 @@ theorem the_same_finite_body_atlas_has_both_actual_native_defects_at_every_slot 
     hWeightSquares, hBodySupport, hEndSupport, hAxisJets, hFinite⟩ := hWeights
   obtain ⟨n, center, plates, bumps, wides, sites, smallQs, seeds, hCover, hAtoms,
     hChiSmooth, hChiSupport, hSquares, hAllLifts, hAxisCuts⟩ := hFinite
-  run_tac liftM (recordBoundary "SAME_B1274_ATLAS_AND_ORDINARY_DEFECTS")
   refine ⟨Ureg, hActual, hEndConditions, hWeightSmooth, hWeightBounds, weightLift, hWeightLift,
     ?_⟩
-  run_tac liftM (recordBoundary "SAME_WEIGHT_LIFTS_ATTACHED")
   refine ⟨hSin, hCos, hSinBounds, hCosBounds, hLow, hHigh, hSinSupport, hDerivSupport, hDerivCompact,
     endWeight, bodyWeight, hEndSmooth, hBodySmooth, hBodyCompact, hEndBounds, hBodyBounds,
     hEndValues, hOutsideEnds, hWeightSquares, hBodySupport, hEndSupport, hAxisJets, ?_⟩
-  run_tac liftM (recordBoundary "SAME_END_BODY_PARTITION_ATTACHED")
   refine ⟨n, center, plates, bumps, wides, sites, smallQs, seeds, hCover, ?_⟩
   refine ⟨?_, hChiSmooth, hChiSupport, hSquares, hAllLifts, hAxisCuts⟩
-  run_tac liftM (recordBoundary "EXACT_OUTER_ATLAS_WITNESS_REATTACHED")
   intro i
   obtain ⟨hiBody, hiPlate, hBranch⟩ := hAtoms i
   refine ⟨hiBody, hiPlate, ?_⟩
-  run_tac liftM (recordBoundary "ATLAS_SLOT_MEMBERSHIP_ATTACHED")
   refine Or.imp ?_ id hBranch
   intro hAxis
-  run_tac liftM (recordBoundary "SAME_SINGULAR_BRANCH_SELECTED")
   obtain ⟨s, hSite, hCenter, w, hwSmooth, hwPos, hwRead, hwLift, hScalarData⟩ := hAxis
   obtain ⟨gc, connection, hConnection, hMetric, hGram, hGramPos, hLower, hZero, hOp,
     hAt, hNormal, hBase, hDeckData⟩ := hScalarData
-  run_tac liftM (recordBoundary "SINGULAR_SCALAR_DATA_UNPACKED")
   obtain ⟨Gamma, hFinGamma, hFromDeck, hToDeck, hFree, Laff, hUhat, hUhatZero, hUnit,
     hGhat, hGhatPos, hBhat, hChat, hJac, hMap, hNormalized, hSmallData⟩ := hDeckData
-  run_tac liftM (recordBoundary "SINGULAR_DECK_NORMALIZATION_UNPACKED")
   obtain ⟨Vsmall, hVOpen, hVZero, hVCompact, hVSubset, hEstimate, r, R, hr, hrR,
     hQ, hQU, hBack, hQDeck, χ₀, η, hPlateEq, hWide, hSmallEq, hSeed, hχ₀, hη,
     hRange, hBallPlateau, hPlateauη, hηQ, hχ₀Q, hCutoffDeck, hCompactImage, hOpenPlate,
     hAtPlate, hContΦ, hNonnegΦ, hSupportΦ, hSmoothΦ, hΦPlateau, hΦRead, hUniformLifts,
     hCutData⟩ := hSmallData
-  run_tac liftM (recordBoundary "ACTUAL_SINGULAR_GEOMETRY_UNPACKED")
   obtain ⟨cut, hLift, hCut, hCutSmall, hCutQ, hCutDeck, hNear, hChiOutside, hCrop⟩ := hCutData
   refine ⟨s, hSite, hCenter, w, hwSmooth, hwPos, hwRead, hwLift, gc, connection, hConnection, hMetric,
     hGram, hGramPos, hLower, hZero, hOp, hAt, hNormal, hBase, ?_⟩
-  run_tac liftM (recordBoundary "SAME_SINGULAR_SCALAR_OPERATOR_ATTACHED")
   refine ⟨Gamma, hFinGamma, hFromDeck, hToDeck, hFree, Laff, hUhat, hUhatZero, hUnit,
     hGhat, hGhatPos, hBhat, hChat, hJac, hMap, hNormalized, ?_⟩
-  run_tac liftM (recordBoundary "SAME_DECK_AND_NORMALIZATION_ATTACHED")
   refine ⟨Vsmall, hVOpen, hVZero, hVCompact, hVSubset, hEstimate, r, R, hr, hrR,
     hQ, hQU, hBack, hQDeck, χ₀, η, hPlateEq, hWide, hSmallEq, hSeed, hχ₀, hη,
     hRange, hBallPlateau, hPlateauη, hηQ, hχ₀Q, hCutoffDeck, hCompactImage, hOpenPlate,
     hAtPlate, hContΦ, hNonnegΦ, hSupportΦ, hSmoothΦ, hΦPlateau, hΦRead, hUniformLifts, ?_⟩
-  run_tac liftM (recordBoundary "SAME_NORMALIZED_SMALL_REGION_ATTACHED")
   refine ⟨cut, hLift, hCut, hCutSmall, hCutQ, hCutDeck, hNear, hChiOutside, ?_⟩
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_CUTOFF_ATTACHED")
   refine And.intro ?_ ?_
   · intro k a θ hθ hθValue
     exact hCrop k a θ hθ hθValue
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_CROP_LAW_ATTACHED")
   let C := S.atlas.charts s
   let U := ASDGeometry.uniformizingSource G ν C.chart
   let x₀ := C.chart.chart.symm (Completion.surfaceMap disk s)
@@ -1118,11 +1077,7 @@ theorem the_same_finite_body_atlas_has_both_actual_native_defects_at_every_slot 
     Real.sqrt (∑ j : Fin n, (bumps j q.val)^2)
   have hCropEq (k : ℕ) (a : Core k) (θ : V → ContinuousMultilinearMap ℝ (fun _ : Fin 0 => V) ad)
       hθ hθValue := (hCrop k a θ hθ hθValue).2.2.2.2
-  run_tac liftM (recordBoundary "SAME_CROP_EQUALITY_PROJECTED")
   apply_exact_singular_defects
-  run_tac liftM (recordBoundary "EXACT_PHYSICAL_SQUARES_OF_BOTH_ORIGINAL_CORES")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameFiniteBodyAtlasHasItsActualSingularAndOrdinaryDefects

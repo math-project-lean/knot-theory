@@ -2,7 +2,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import KnotHolonomy.ProofExecution20261113.OriginalSphereCollarCoefficientsSeparateTheirNormalPowers
-import KnotHolonomy.ProofExecution20261113.OriginalUnitSphereNormalCollarHasActualMetricAndJacobian
 
 noncomputable section
 open Filter Set MeasureTheory
@@ -15,7 +14,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalReflectedCollarHasItsSmoothActualTangentialCoefficients
 
-#eval IO.eprintln "B982:START:NOT_PASS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -198,7 +196,6 @@ private theorem orientation_independence (O O' : OMap) (i j : Fin 4) :
   unfold rawFactor vol A
   rw [h]
 
-#eval IO.eprintln "B982:SMOOTH_TANGENTIAL_COEFFICIENTS_AND_ZERO_NORMAL_DERIVATIVE:NOT_PASS"
 
 private theorem factorization (O : OMap) (z : X) (hz : fold z ∈ U) (i j : Fin 4) :
     A O (fold z) i j = (1 - |t z|) ^ q i j * C O i j z := by
@@ -227,7 +224,6 @@ private theorem factorization (O : OMap) (z : X) (hz : fold z ∈ U) (i j : Fin 
       rw [hq, pow_one, hC]
       exact hTangent i j hi hj
 
-#eval IO.eprintln "B982:EXACT_B979_FACTOR_INTERVAL_AND_MIXED_ZERO:NOT_PASS"
 
 private theorem iterated_continuous (O : OMap) (i j : Fin 4) (k : ℕ) :
     ContinuousOn (iteratedFDeriv ℝ k (C O i j)) U₀ := by
@@ -303,7 +299,5 @@ let E4 := S4StereographicMetric.E4;
   · intro R _hR hK k
     exact common_bound hK k
 
-#eval IO.eprintln "B982:COMPACT_ALL_ORDER_COMMON_BOUND:NOT_PASS"
-#eval IO.eprintln "B982:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalReflectedCollarHasItsSmoothActualTangentialCoefficients

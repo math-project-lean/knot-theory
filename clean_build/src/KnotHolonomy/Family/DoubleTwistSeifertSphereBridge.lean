@@ -1,5 +1,4 @@
 import KnotHolonomy.Family.DoubleTwistSeifertPositiveBandSurface
-import KnotHolonomy.Geometry.PositiveSurfaceSphereBridge
 
 /-!
 # SAME actual positive Seifert carrier in the original sphere and ball

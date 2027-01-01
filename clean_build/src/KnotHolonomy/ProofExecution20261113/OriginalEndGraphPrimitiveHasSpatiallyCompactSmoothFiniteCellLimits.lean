@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEndGraphCoreIsApproximatedByCompactCoresInBothPhysicalRows
-import KnotHolonomy.ProofExecution20261113.OriginalEndGraphPrimitiveRecoversItsPhysicalCurl
-import KnotHolonomy.ProofExecution20261113.OriginalEndScalarOneFormGraphHasItsActualLinearCore
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.Normed.Module.Convex

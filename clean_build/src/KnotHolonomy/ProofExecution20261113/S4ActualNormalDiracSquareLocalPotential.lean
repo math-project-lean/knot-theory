@@ -33,16 +33,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualNormalDiracSquareLocalPote
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B733:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_73b0a3130c35_B733_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coord4 := S4StereographicMetric.E4
 private abbrev NormalProduct := Coord4 × Coord4
@@ -141,7 +131,6 @@ private theorem add_trace_cancel {F : Type*} [AddCommGroup F]
   rw [h]
   abel
 
-run_cmd recordBoundary "FIRST_SLOT_AND_LINEAR_CHIRAL_READBACK"
 
 set_option linter.unusedTactic false in
 set_option linter.unreachableTactic false in
@@ -413,7 +402,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
     S4SamePhysicalNormalCapSliceFields.the_same_joint_normal_inverse_supplies_the_concrete_slice_fields
       c r hr hrHalf O Y Metric.isOpen_ball N hN hVOpen hFSmooth hChart Linv hLinv
       hLinvForward hLinvBackward
-  run_tac do liftM (recordBoundary "EXACT_B715_JOINT_GRAM_AND_B711_SAME_SLICE_INTERFACES")
   have hFormulaComponents (Q : Z → M8) (hQ : ContDiffOn ℝ ∞ Q Ω)
       (x y : E4) (hx : x ∈ Ba) (hy : y ∈ Y) (ξ : F8) :
       let z : Z := (x,y)
@@ -476,7 +464,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
       rw [Xi8.apply_symm_apply]
     let physicalPair : E4 × E4 := (F z,y)
     let column : E4 → Famb := fun s => kernel Q (s,physicalPair.2) v
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hColumnSM")
     have hColumnSM : ContDiffOn ℝ ∞ column Vleft := by
       have hInv : ContDiffOn ℝ ∞ (fun s : E4 => Linv (s,y)) Vleft :=
         hLinv.comp hsmap.contDiffOn (fun _ h => h)
@@ -495,21 +482,17 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
     have hw : S z ∈ V := ⟨z,hz,rfl⟩
     obtain ⟨fGlob, hGlob, hGerm, _, _, hGermSq⟩ :=
       hGermRule Vleft hVleftOpen column hColumnSM (F z) hpO hw
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hRealSq")
     let localSquareValue : Famb := Dp (Dp column) physicalPair.1
     let normalSquareValue : Famb := kernel (Pnorm Q) physicalPair v
     have hNativeToLocal : Dnat (Dnat fGlob) (p (F z)) = localSquareValue := hGermSq
-    run_tac do liftM (recordBoundary "PERF_NATIVE_GERM_NORMALIZED")
     have hw' : physicalPair ∈ V := hw
     have hLocalToNormal : localSquareValue = normalSquareValue :=
       hSquarePhysical Q hQ physicalPair hw' v
-    run_tac do liftM (recordBoundary "PERF_LOCAL_SQUARE_NORMALIZED")
     have hNormalToReadout : normalSquareValue = G (F z) (XiI (Pnorm Q z ξ)) :=
       hColumn (Pnorm Q) x hx
     have hRealSq : Dnat (Dnat fGlob) (p (F z)) = G (F z) (XiI (Pnorm Q z ξ)) :=
       hNativeToLocal.trans (hLocalToNormal.trans hNormalToReadout)
     have hFnAt : ContinuousAt Fn x := ((hFn x hx).contDiffAt (Metric.isOpen_ball.mem_nhds hx)).continuousAt
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hFF")
     have hFF : (fun s => fGlob (Nn s)) =ᶠ[𝓝 x] (fun s => G (Fn s) (XiI (Q (s,y) ξ))) := by
       filter_upwards [hGerm.comp_tendsto hFnAt, Metric.isOpen_ball.mem_nhds hx] with s he hs
       rw [← hPhys s hs]
@@ -519,15 +502,12 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
     let input := XiAmb.symm.toContinuousLinearEquiv.toContinuousLinearMap.restrictScalars ℝ
     let inputP := (WithLp.fstL 2 ℝ Camb Camb).comp input
     let inputM := (WithLp.sndL 2 ℝ Camb Camb).comp input
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hσP")
     have hσP : ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ∞
         (fun p : S4 => Bundle.TotalSpace.mk' TensorModel p (σP p)) :=
       hJPSmooth.comp (contMDiff_id.prodMk (inputP.contDiff.contMDiff.comp hGlob))
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hσM")
     have hσM : ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ∞
         (fun p : S4 => Bundle.TotalSpace.mk' TensorModel p (σM p)) :=
       hJMSmooth.comp (contMDiff_id.prodMk (inputM.contDiff.contMDiff.comp hGlob))
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hσValues")
     have hσValues : ∀ᶠ s in 𝓝 x, σP (Nn s) = invP (Nn s) (rP (Q (s,y) ξ)) ∧
         σM (Nn s) = invM (Nn s) (rM (Q (s,y) ξ)) := by
       filter_upwards [hFF, Metric.isOpen_ball.mem_nhds hx] with s hs hb
@@ -547,7 +527,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
       · change JM (Nn s) (WithLp.ofLp (XiAmb.symm (fGlob (Nn s)))).2 = _
         rw [hs, XiAmb.symm_apply_apply]
         exact hJM _ _
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hReads")
     have hReads : ∀ᶠ s in 𝓝 x, coordP (Nn s) (σP (Nn s)) = rP (Q (s,y) ξ) ∧
         coordM (Nn s) (σM (Nn s)) = rM (Q (s,y) ξ) := by
       filter_upwards [hFF, Metric.isOpen_ball.mem_nhds hx] with s hs hb
@@ -565,7 +544,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
       rw [hL'] at h
       exact ⟨congrArg (fun p : Pair => (WithLp.ofLp p).1) h,
         congrArg (fun p : Pair => (WithLp.ofLp p).2) h⟩
-    run_tac do liftM (recordBoundary "ONE_ACTUAL_B713_KERNEL_COLUMN_WITH_BOTH_ENDPOINT_READBACKS")
 
     let readChartP (sectionP : (a : S4) → VP a) (s : E4) : C :=
       coordP (p (Fn s)) (sectionP (p (Fn s)))
@@ -689,7 +667,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
     have hWASmooth (i : Fin 4) : MDifferentiableAt (𝓡 4) 𝓘(ℝ,E5)
         (S4NativeProjectedConnection.ambientField (W i)) (Nn x) :=
       (hWambient i).contMDiffAt.mdifferentiableAt (by simp)
-    run_tac do liftM (recordBoundary "B714_SAME_CARTAN_AND_EXACT_JOINT_CHRISTOFFEL")
 
     have hReadP : fP =ᶠ[𝓝 x] (fun t => rP (Q (t,y) ξ)) := by
       filter_upwards [hReads, Metric.isOpen_ball.mem_nhds hx] with s h hs
@@ -700,7 +677,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
         covP j fP =ᶠ[𝓝 x] (fun s => rP (nabla j Q (s,y) ξ)) :=
       (first_order_preserves_germs (bN j) (mulP j) hReadP).trans
         ((Metric.isOpen_ball.eventually_mem hx).mono (fun s hs => (hBothFirst Q hQ s hs j).1))
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hSingleP")
     have hSingleP (j : Fin 4) :
         coordP (Nn x) (DP σP (Nn x) (tN j z)) = rP (nabla j Q z ξ) := by
       let vj := chartTangent x j
@@ -710,7 +686,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
         (hField x hx₀ j).symm).trans
         ((congrArg (fun a : S4 => coordP a (DP σP a vj)) (hPhys x hx).symm).trans
           (hAt.trans (hFirstGermP j).eq_of_nhds))
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hDoubleP")
     have hDoubleP (i j : Fin 4) :
         coordP (Nn x) (DP (fun p => DP σP p (W j p)) (Nn x) (tN i z)) =
           rP (nabla i (nabla j Q) z ξ) := by
@@ -748,7 +723,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
     obtain ⟨HP, hHessianP, hSquareP⟩ :=
       S4OriginalDiracSquareHasItsNormalCovariantTrace.original_dirac_square_plus_has_its_normal_covariant_trace
         E A hA hLeib σP hσP q (p y) eN Nn hNn r₀ hr₀ (hr₀r.trans hrHalf) x hx₀ hpGauge
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hHessValueP")
     have hHessValueP (i j : Fin 4) :
         HP (tN i z) (tN j z) = DP (fun p => DP σP p (W j p)) (Nn x) (tN i z) -
            ∑ k : Fin 4, lcN k i j z • DP σP (Nn x) (tN k z) := by
@@ -823,7 +797,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
         coordP (Nn x) (GauP i k j l) = curvP z i k j l (rP (Q z ξ)) := by
       unfold GauP
       rw [hσValues.self_of_nhds.1] <;> rfl
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hReadSquareP")
     have hReadSquareP :
         coordP (Nn x) DDP = -(WithLp.ofLp (Xi8.symm (trace Q z ξ))).1 +
           (WithLp.ofLp (potentialValue z (Xi8.symm (Q z ξ)))).1 := by
@@ -837,7 +810,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
         hUnitaryGaugeP i k j l
       simp only [hAct, potentialValue]
       abel
-    run_tac do liftM (recordBoundary "ACTUAL_PLUS_TRACE_CURVATURE_AND_UNITARY_OUTPUT")
 
     have hReadM : fM =ᶠ[𝓝 x] (fun t => rM (Q (t,y) ξ)) := by
       filter_upwards [hReads, Metric.isOpen_ball.mem_nhds hx] with s h hs
@@ -848,7 +820,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
         covM j fM =ᶠ[𝓝 x] (fun s => rM (nabla j Q (s,y) ξ)) :=
       (first_order_preserves_germs (bN j) (mulM j) hReadM).trans
         ((Metric.isOpen_ball.eventually_mem hx).mono (fun s hs => (hBothFirst Q hQ s hs j).2))
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hSingleM")
     have hSingleM (j : Fin 4) :
         coordM (Nn x) (DM σM (Nn x) (tN j z)) = rM (nabla j Q z ξ) := by
       let vj := chartTangent x j
@@ -858,7 +829,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
         (hField x hx₀ j).symm).trans
         ((congrArg (fun a : S4 => coordM a (DM σM a vj)) (hPhys x hx).symm).trans
           (hAt.trans (hFirstGermM j).eq_of_nhds))
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hDoubleM")
     have hDoubleM (i j : Fin 4) :
         coordM (Nn x) (DM (fun p => DM σM p (W j p)) (Nn x) (tN i z)) =
           rM (nabla i (nabla j Q) z ξ) := by
@@ -896,7 +866,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
     obtain ⟨HM, hHessianM, hSquareM⟩ :=
       S4OriginalDiracSquareHasItsNormalCovariantTrace.original_dirac_square_minus_has_its_normal_covariant_trace
         E A hA hLeib σM hσM q (p y) eN Nn hNn r₀ hr₀ (hr₀r.trans hrHalf) x hx₀ hpGauge
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hHessValueM")
     have hHessValueM (i j : Fin 4) :
         HM (tN i z) (tN j z) = DM (fun p => DM σM p (W j p)) (Nn x) (tN i z) -
            ∑ k : Fin 4, lcN k i j z • DM σM (Nn x) (tN k z) := by
@@ -971,7 +940,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
         coordM (Nn x) (GauM i k j l) = curvM z i k j l (rM (Q z ξ)) := by
       unfold GauM
       rw [hσValues.self_of_nhds.2] <;> rfl
-    run_tac do liftM (recordBoundary "PERF_BEFORE_hReadSquareM")
     have hReadSquareM :
         coordM (Nn x) DDM = -(WithLp.ofLp (Xi8.symm (trace Q z ξ))).2 +
           (WithLp.ofLp (potentialValue z (Xi8.symm (Q z ξ)))).2 := by
@@ -985,7 +953,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
         hUnitaryGaugeM i k j l
       simp only [hAct, potentialValue]
       abel
-    run_tac do liftM (recordBoundary "ACTUAL_MINUS_TRACE_CURVATURE_AND_UNITARY_OUTPUT")
 
     let pack (a : S4) (vP : VP a) (vM : VM a) : Famb :=
       XiAmb (WithLp.toLp 2 (IP a vP, IM a vM))
@@ -1036,7 +1003,6 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
         _ = Hloc a (pack (Nn x) DDP DDM) :=
           congrArg (Hloc a) (hRealSq.symm.trans hEnd)
         _ = _ := hPack.trans (hPoint.trans hComponents)
-    run_tac do liftM (recordBoundary "BOTH_CHIRAL_COLUMNS_IN_THE_SAME_NATIVE_PAIR")
     let plusValue : C := coordP (Nn x) DDP
     let minusValue : C := coordM (Nn x) DDM
     have hd : Xi8.symm operatorValue = WithLp.toLp 2 (plusValue, minusValue) := hFinalRead
@@ -1044,23 +1010,18 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
       hReadSquareP
     have hm : minusValue = -(WithLp.ofLp (Xi8.symm traceValue)).2 + (WithLp.ofLp potentialColumn).2 :=
       hReadSquareM
-    run_tac do liftM (recordBoundary "CHIRAL_OUTPUTS_LITERAL_COMPLEX_PRODUCT")
     have joined : operatorValue = -traceValue + Xi8 potentialColumn :=
       paired_negative_trace_readback (C := C) (F := F8) Xi8 operatorValue traceValue potentialColumn
         plusValue minusValue hd hp hm
-    run_tac do liftM (recordBoundary "EXACT_NEGATIVE_TRACE_AND_POTENTIAL_REJOINED")
     exact joined
-  run_tac do liftM (recordBoundary "THE_SAME_PNORM_POINTWISE_WITH_LITERAL_CURVATURE_POTENTIAL")
   have hFormula (Q : Z → M8) (hQ : ContDiffOn ℝ ∞ Q Ω) (z : Z) (hz : z ∈ Ω) (ξ : F8) :
       Pnorm Q z ξ = -(trace Q z ξ) + Xi8 (potentialValue z (Xi8.symm (Q z ξ))) := by
     rcases z with ⟨x,y⟩
     exact hFormulaComponents Q hQ x y hz.1 hz.2 ξ
-  run_tac do liftM (recordBoundary "NATIVE_OPERATOR_FORMULA_ON_THE_ENTIRE_ORIGINAL_NORMAL_PRODUCT")
   let one : Z → M8 := fun _ => ContinuousLinearMap.id ℂ F8
   let Vpot : Z → M8 := fun z => Pnorm one z + trace one z
   have hOne : ContDiffOn ℝ ∞ one Ω := contDiffOn_const
   have hVpot : ContDiffOn ℝ ∞ Vpot Ω := (hPnorm one hOne).add (hTraceSmooth one hOne)
-  run_tac do liftM (recordBoundary "ORIGINAL_POTENTIAL_SMOOTH_FROM_IDENTITY_COLUMN")
   have hVpotValue (z : Z) (hz : z ∈ Ω) (ξ : F8) :
       let traceOnId : F8 := trace one z ξ
       let potentialOnId : F8 := Xi8 (potentialValue z (Xi8.symm ξ))
@@ -1068,16 +1029,13 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
     intro traceOnId potentialOnId
     let readPotential (input : F8) : F8 := Xi8 (potentialValue z (Xi8.symm input))
     have hNative := hFormula one hOne z hz ξ
-    run_tac do liftM (recordBoundary "NATIVE_IDENTITY_COLUMN_FORMULA_READY")
     have hId : one z ξ = ξ := rfl
     have hArg : readPotential (one z ξ) = readPotential ξ := congrArg readPotential hId
     have hRight : -traceOnId + readPotential (one z ξ) = -traceOnId + potentialOnId :=
       congrArg (fun u : F8 => -traceOnId + u) hArg
     have hNative' : Pnorm one z ξ = -traceOnId + potentialOnId :=
       hNative.trans hRight
-    run_tac do liftM (recordBoundary "NATIVE_IDENTITY_COLUMN_VALUE_FIXED")
     exact add_trace_cancel traceOnId potentialOnId (Pnorm one z ξ) hNative'
-  run_tac do liftM (recordBoundary "ORIGINAL_POTENTIAL_EVALUATED_IN_ITS_NATIVE_COLUMNS")
   refine ⟨Vpot, hVpot, ?_, ?_⟩
   · intro z hz u
     have hValue : Vpot z (Xi8 u) = Xi8 (potentialValue z u) :=
@@ -1093,11 +1051,9 @@ theorem same_physical_normal_dirac_square_has_its_literal_local_potential :
       (hVpotValue z hz (Q z ξ)).symm
     have hValue : Psharp Q z ξ = -(trace Q z ξ) + Vpot z (Q z ξ) :=
       hSame.trans (hNative.trans (congrArg (fun a : F8 => -(trace Q z ξ) + a) hPot))
-    run_tac do liftM (recordBoundary "PERF_FINAL_TERMS_READY")
     exact hValue
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualNormalDiracSquareLocalPotential

@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisTimeProfilesHav
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1478:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d17edf386969_B1478_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 
@@ -122,7 +110,6 @@ private theorem profile_jet_value
     rw [add_sub_cancel_left]
     ring
 
-run_cmd recordBoundary "PROFILE_VALUE_CHECKED"
 
 private theorem profile_jet_bound
     {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -136,7 +123,6 @@ private theorem profile_jet_bound
   intro i _
   exact Real.abs_le_sqrt (hUnit (v i))
 
-run_cmd recordBoundary "PROFILE_BOUND_CHECKED"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -245,7 +231,5 @@ theorem the_same_original_parallel_time_has_its_literal_all_order_profile_jets_o
       ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm v)
   exact profile_jet_bound time m x (fun v => (hParallel x hx 0 v).2) k v _
 
-run_cmd recordBoundary "ORIGINAL_WITNESS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisTimeProfilesHaveTheirLiteralHigherCovariantDerivatives

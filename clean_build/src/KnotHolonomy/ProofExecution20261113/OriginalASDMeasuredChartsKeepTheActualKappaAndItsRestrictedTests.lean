@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDTransportedPhysicalFramesPreserveTheActualKappaDensity
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceAndAffineConnectionHaveTheirActualCartanAction
 
 noncomputable section
 set_option autoImplicit false

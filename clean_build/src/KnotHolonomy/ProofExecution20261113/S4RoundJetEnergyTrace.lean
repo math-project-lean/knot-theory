@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4ProjectedCoordinateCovariantDerivative
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Analysis.InnerProductSpace.Basic
 
 noncomputable section
@@ -24,23 +22,6 @@ private abbrev S4 := S4StereographicMetric.S4
 private abbrev E5 := S4StereographicMetric.E5
 private abbrev Tangent (p : S4) := TangentSpace (𝓡 4) p
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B224:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d524ebb25ac8_B224_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B224" then
-    IO.FS.withFile "B224_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def roundCovector (p : S4) (v : Tangent p) : Tangent p →ₗ[ℝ] ℝ :=
   let a : Tangent p →ₗ[ℝ] E5 := (mvfderiv (𝓡 4) ((↑) : S4 → E5) p).toLinearMap
@@ -80,7 +61,6 @@ private theorem projected_basis_resolution (p : S4) (b : Basis (Fin 4) ℝ (Tang
   simp_rw [hCoord]
   exact (S4ProjectedCoordinateCovariantDerivative.projectedCoordinates_radial_and_parseval p).2 (b j)
 
-run_cmd recordBoundary "ACTUAL_ROUND_BASIS_RESOLUTION_END"
 
 private def realInnerRow {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F] (a : F) : F →ₗ[ℝ] ℝ where
@@ -98,7 +78,6 @@ private def realInnerRow {F : Type u} [NormedAddCommGroup F] [InnerProductSpace 
     rw [← hScale, hInner]
     exact RCLike.smul_re (K := ℂ) r (inner ℂ a x)
 
-run_cmd recordBoundary "REAL_JET_PAIRING_END"
 
 theorem round_jet_energy_trace :
   ∀ (F : Type u) [NormedAddCommGroup F] [InnerProductSpace ℂ F]
@@ -138,7 +117,5 @@ theorem round_jet_energy_trace :
         congrArg (fun v : Tangent p => H (b j) v) (projected_basis_resolution p b hb j)
     _ = _ := Finset.sum_congr rfl (fun j _ => hDiag (b j))
 
-run_cmd recordBoundary "ROUND_JET_ENERGY_TRACE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4RoundJetEnergyTrace

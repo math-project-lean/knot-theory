@@ -1,11 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDensityWeightedWeakAdjointExtendsAcrossItsActualAxis
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalAdjointAndHigherBodyGraph
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSecondOrderChartHasItsE
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1283:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e758d0edd816_B1283_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev V4 := Model 4
@@ -133,7 +120,6 @@ private theorem directional_green {F : Type u} [NormedAddCommGroup F] [InnerProd
   rw [pair_restrict (test_diff hf i).2.2, pair_restrict hf.2.2]
   linarith only [h]
 
-run_cmd recordBoundary "GLOBAL_SMOOTH_SUPPORTED_COEFFICIENTS_AND_DIRECTIONAL_GREEN_CHECKED"
 private theorem measure_pairing {U : Set V4} (hU : IsOpen U) {ρ : V4 → ℝ}
     (hρ : ContinuousOn ρ U) (hp : ∀ x ∈ U, 0 < ρ x) {a b : V4 → ℝ}
     (he : ∀ x ∈ U, ρ x * a x = b x) (hb : Integrable b (measureOn U)) :
@@ -256,7 +242,6 @@ let d := fun i : Fin 4 => EuclideanSpace.single i (1 : ℝ);
   have hQ : supported Kv (Q v) := test_smul hU hv.2.2
     (hρ.inv (fun x hx => (hρPos x hx).ne')) hAdj
   have hρv : supported Kv (fun x => ρ x • v x) := test_smul hU hv.2.2 hρ hV
-  run_tac liftM (recordBoundary "SAME_PRINCIPAL_LOWER_ZERO_AND_ADJOINT_SUPPORTED_JETS")
 
   let pL (i j : Fin 4) (x : V) := -inner ℝ (δ i (δ j f) x) (A i j v x)
   let pR (i j : Fin 4) (x : V) := -inner ℝ (f x) (δ j (δ i (A i j v)) x)
@@ -301,7 +286,6 @@ let d := fun i : Fin 4 => EuclideanSpace.single i (1 : ℝ);
     exact hLeftTerms.2.trans
       ((congrArg₂ (fun p q : ℝ => p + q + ∫ x, r x ∂flat) hPrincipalSum hLowerSum).trans
         hRightTerms.2.symm)
-  run_tac liftM (recordBoundary "TWO_PRINCIPAL_INTEGRATIONS_AND_ONE_LOWER_INTEGRATION_CHECKED")
 
   have hLeft (x : V) : inner ℝ (P f x) (ρ x • v x) = threeTerms pL qL r x := by
     have hp (i j : Fin 4) :
@@ -327,7 +311,6 @@ let d := fun i : Fin 4 => EuclideanSpace.single i (1 : ℝ);
       (∫ x, inner ℝ (P f x) (ρ x • v x) ∂flat) = ∫ x, inner ℝ (f x) (adj v x) ∂flat :=
     (integral_congr_ae (Eventually.of_forall hLeft)).trans
       (hGreenTerms.trans (integral_congr_ae (Eventually.of_forall hRight)).symm)
-  run_tac liftM (recordBoundary "EXACT_FLAT_GREEN_PAIRING_WITH_ORIGINAL_FORMAL_ADJOINT")
 
   have hFlatLeft : Integrable (fun x => inner ℝ (P f x) (ρ x • v x)) flat :=
     (pair_integrable hP hρv).integrableOn
@@ -347,7 +330,5 @@ let d := fun i : Fin 4 => EuclideanSpace.single i (1 : ℝ);
   exact ⟨hP.1.continuous.continuousOn,hQ.1.continuous.continuousOn,hP.2.2,hQ.2.2,
     hPhysLeft.1,hPhysRight.1,hPhysLeft.2.trans (hGreenFlat.trans hPhysRight.2.symm),hGreenFlat⟩
 
-run_cmd recordBoundary "EXACT_DENSITY_WEIGHTED_SECOND_ORDER_GREEN_PAIRING_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSecondOrderChartHasItsExactDensityGreenPairing

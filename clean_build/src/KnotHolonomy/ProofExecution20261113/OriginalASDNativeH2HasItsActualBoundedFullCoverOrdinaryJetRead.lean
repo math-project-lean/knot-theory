@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 340000
@@ -19,18 +19,6 @@ universe u
 open KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSameNativeVolumeAndAllCompactL2Values
 open KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarJetsControlTheSameThreeFullCoverDerivatives
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisMeasuredJetClosureReturnsToItsActualH2Domain
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1180:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_df439ef94660_B1180_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -98,7 +86,6 @@ private def literalOriginalJudgment : Prop :=
             ∀ i j : Fin 4, (fun z : Model 4 => (read x).2.2 i j z) =ᵐ[muQ]
               (fun z => fderiv ℝ (fun y => fderiv ℝ theta y (dir j)) z (dir i))
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 section LinearRead
@@ -138,7 +125,6 @@ private theorem bounded_read_on_native_closure (W : Submodule ℝ (A × Y))
 
 end LinearRead
 
-run_cmd recordBoundary "LINEAR_READ_EXTENSION_ON_LITERAL_CORE_CLOSURE"
 
 private abbrev V := Model 4
 private abbrev direction (i : Fin 4) : V := EuclideanSpace.single i (1 : ℝ)
@@ -259,7 +245,6 @@ private theorem measure_slot_witness {F : Type*} [NormedAddCommGroup F] [NormedS
   exact ⟨⟨m0.toLp theta,fun i => (m1 i).toLp _,fun i j => (m2 i j).toLp _⟩,
     m0.coeFn_toLp,(fun i => (m1 i).coeFn_toLp),fun i j => (m2 i j).coeFn_toLp⟩
 
-run_cmd recordBoundary "ALL_21_SLOTS_MEASURABLE_LINEAR_AND_GERM_LOCAL"
 
 
 
@@ -347,7 +332,6 @@ local macro "nativeCoreSmul" : term => pure (Lean.mkIdent (nativeCoreName "core_
 local macro "nativeJetAdd" : term => pure (Lean.mkIdent (nativeCoreName "jetMap_add"))
 local macro "nativeJetSmul" : term => pure (Lean.mkIdent (nativeCoreName "jetMap_smul"))
 
-run_cmd recordBoundary "NATIVE_COMPONENT_L2_NORMS_AND_NULL_AXIS_TRANSPORT"
 
 
 set_option linter.style.haveILetI false in
@@ -386,7 +370,6 @@ theorem same_completed_native_H2_has_its_literal_bounded_twenty_one_chart_jet_re
   letI : MeasurableSpace P := borel P
   dsimp only
   intro hS s q Q hQ hQU X hX
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_CHART_AND_H2_CARRIER")
   let E := S.bundle
   let J := S.adjoint
   let g := S.metricData.metric
@@ -427,7 +410,6 @@ theorem same_completed_native_H2_has_its_literal_bounded_twenty_one_chart_jet_re
     apply (MeasurableEmbedding.subtype_coe hA.measurableSet).ae_map_iff.mp
     rw [hQmap]
     exact ae_restrict_mem hQ.measurableSet
-  run_tac liftM (recordBoundary "SAME_NULL_AXIS_REMOVED_AND_CHART_LIFT_EXISTS")
   let hasPull (chart : ASDGeometry.AdaptedNormalChart G) : Prop :=
     ∀ B : Set V, IsCompact B → B ⊆ ASDGeometry.uniformizingSource G ν chart →
       let A' : Set V := ASDAdjoint.OffAxisSource (G := G) ν chart
@@ -444,7 +426,6 @@ theorem same_completed_native_H2_has_its_literal_bounded_twenty_one_chart_jet_re
     exact ⟨D,hD,fun f hf => (hp f hf).2⟩
   have hAtlas : hasPull C.chart := hChart.symm ▸ hMetric
   obtain ⟨Dm,hDm,hpull⟩ := hAtlas Q hQ hQU
-  run_tac liftM (recordBoundary "ACTUAL_B1175_SAME_NATIVE_MEASURE_BOUND")
   let r := Dm ^ (1/2 : ℝ)
   have hr : r ≠ ⊤ := ENNReal.rpow_ne_top_of_nonneg (by norm_num) hDm
   let M := r.toReal * 3 + 1
@@ -471,10 +452,8 @@ theorem same_completed_native_H2_has_its_literal_bounded_twenty_one_chart_jet_re
       _ ≤ r * (3 * ENNReal.ofReal ‖embed a‖) := mul_le_mul' le_rfl (hn a).2
       _ = (r * 3) * ENNReal.ofReal ‖embed a‖ := (mul_assoc _ _ _).symm
       _ ≤ _ := mul_le_mul' hrM le_rfl
-  run_tac liftM (recordBoundary "EXACT_THREE_NATIVE_L2_REPRESENTATIVES_AND_NORM")
   obtain ⟨B,hB,hpoint⟩ := actual_native_three_scalar_jets_bound_the_same_full_cover_derivatives
     S hS s Q hQ hQU
-  run_tac liftM (recordBoundary "ACTUAL_B1178_SAME_VALUE_GRADIENT_AND_HESSIAN_BOUND")
   let c := B * M
   have hc : 0 < c := mul_pos hB hM
   have localBound (a : Core) (theta : V → Tensor) (y : L)
@@ -516,7 +495,6 @@ theorem same_completed_native_H2_has_its_literal_bounded_twenty_one_chart_jet_re
         Finset.single_le_sum (fun k _ => Finset.sum_nonneg fun l _ => norm_nonneg (d2 theta k l z.val))
           (Finset.mem_univ i)
       exact ((h_j.trans h_i).trans (le_add_of_nonneg_left (add_nonneg (norm_nonneg (theta z.val)) (hn1 z.val)))).trans (hp z hz)
-  run_tac liftM (recordBoundary "UNIFORM_NATIVE_NORM_BOUND_FOR_ALL_21_LP_SLOTS")
   let addCore : Core → Core → Core := nativeCoreAdd E J S.atlas g μ Aref Dref 0 2
   let smulCore : ℝ → Core → Core := nativeCoreSmul E J S.atlas g μ Aref Dref 0 2
   have addValue (a b : Core) : T (addCore a b) = T a + T b := rfl
@@ -525,7 +503,6 @@ theorem same_completed_native_H2_has_its_literal_bounded_twenty_one_chart_jet_re
     nativeJetAdd E J S.atlas g μ Aref Dref 0 2 a b
   have smulJet (k : ℝ) (a : Core) : embed (smulCore k a) = k • embed a :=
     nativeJetSmul E J S.atlas g μ Aref Dref 0 2 k a
-  run_tac liftM (recordBoundary "FROZEN_NATIVE_CORE_LINEAR_OPERATIONS_TYPED")
   have addLift (a b : Core) (f h : V → Tensor) (hf : lifted a f) (hh : lifted b h) :
       lifted (addCore a b) (f + h) := by
     refine ⟨hf.1.add hh.1, ?_⟩
@@ -581,7 +558,6 @@ theorem same_completed_native_H2_has_its_literal_bounded_twenty_one_chart_jet_re
     exact hX
   obtain ⟨read,hread,heq⟩ := bounded_read_on_native_closure W X hXclosure c
     (fun w => repBound w.property)
-  run_tac liftM (recordBoundary "BOUNDED_EXTENSION_ON_ACTUAL_DENSE_NATIVE_CORE")
   refine ⟨c,hc,read,hread,?_⟩
   intro a x hx θ hθ htheta
   obtain ⟨phi,hphi⟩ := liftExists a
@@ -596,10 +572,8 @@ theorem same_completed_native_H2_has_its_literal_bounded_twenty_one_chart_jet_re
       exact (hphi.2 az v).trans (htheta az v).symm)
   rw [heq x y hy']
   exact jetRel_congr hU hQ.measurableSet hQU hSame hy
-  run_tac liftM (recordBoundary "SAME_ALL_ORDINARY_CHART_JETS_ON_EVERY_ORIGINAL_LIFT")
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms same_completed_native_H2_has_its_literal_bounded_twenty_one_chart_jet_read
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2HasItsActualBoundedFullCoverOrdinaryJetRead

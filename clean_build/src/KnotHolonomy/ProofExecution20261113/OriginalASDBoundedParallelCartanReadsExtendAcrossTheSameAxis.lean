@@ -15,18 +15,6 @@ set_option maxHeartbeats 20000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDBoundedParallelCartanReadsExtendAcrossTheSameAxis
 
 open _root_.Topology
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1441:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_968714d554dc_B1441_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V := Model 4
 private abbrev Axis : Set V := {x | ASDGeometry.normalProjection x = 0}
@@ -90,7 +78,6 @@ private theorem segment_normal_displacement (x y : V) :
     simp only [map_add,map_smul,hd,smul_eq_mul,mul_zero,zero_add]
   exact fun h => hshift t ht (hEval.symm.trans (hAxis _ h))
 
-run_cmd recordBoundary "THE_ACTUAL_TWO_NORMAL_COORDINATES_GIVE_SHIFTED_REGULAR_SEGMENTS"
 
 
 
@@ -173,7 +160,6 @@ private theorem hasFDerivAt_from_regular_points {F : Type*} [NormedAddCommGroup 
     abel
   rwa [he] at hh
 
-run_cmd recordBoundary "SHIFTED_MEAN_VALUE_IDENTIFIES_THE_CONTINUOUS_CANDIDATE_DIFFERENTIAL"
 
 
 
@@ -265,7 +251,6 @@ private theorem extended_parallel_criterion {d : ℕ} {S : Set V} (hS : IsOpen S
       exact hd.congr (fun x hx => (hF x hx).fderiv)
   exact ⟨hSmooth,fun x hx v => congrArg (fun L : V →L[ℝ] Color d => L v) (hF x hx).fderiv⟩
 
-run_cmd recordBoundary "SAME_PARALLEL_EQUATION_SMOOTHNESS_AND_DENSE_AXIS_IDENTIFICATION"
 
 private def parallelCoefficient {d : ℕ} (B : V → Connection d) :
     List (Fin 4) → V → End d
@@ -337,7 +322,6 @@ private theorem fixed_order_bounds {d : ℕ} {U Q : Set V} (hU : IsOpen U)
   exact hs.trans ((le_abs_self _).trans ((hM w.length x hx).trans
     ((le_max_left _ _).trans (le_add_of_nonneg_right zero_le_one))))
 
-run_cmd recordBoundary "EVERY_ORDERED_DERIVATIVE_HAS_ITS_FIXED_PARALLEL_COEFFICIENT_BOUND"
 
 set_option linter.unusedVariables false in
 theorem the_same_bounded_parallel_cover_field_extends_smoothly_across_the_original_axis :
@@ -435,8 +419,6 @@ theorem the_same_bounded_parallel_cover_field_extends_smoothly_across_the_origin
     exact ((parallelCoefficient B w x).le_opNorm (ext x)).trans
       (mul_le_mul (hCoeff w x hx) (hFullNorm x hxB) (norm_nonneg (ext x)) (hC _).le)
 
-run_cmd recordBoundary "ACTUAL_BOUNDED_PARALLEL_FIELD_AND_EVERY_ORDERED_DERIVATIVE"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDBoundedParallelCartanReadsExtendAcrossTheSameAxis

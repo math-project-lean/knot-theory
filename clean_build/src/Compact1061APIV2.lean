@@ -1,0 +1,8 @@
+import Selected1061Joint
+import Mathlib.Topology.Compactness.SigmaCompact
+#check Topology.IsOpenEmbedding.locallyCompactSpace
+#check sigmaCompactSpace_of_locallyCompact_secondCountable
+#check isCompact_compactCovering
+#check iUnion_compactCovering
+#check exists_mem_compactCovering
+#print IsSigmaCompact

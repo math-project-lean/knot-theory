@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafePacketTopology
-import KnotHolonomy.ProofExecution20261021.Task0304OriginalSurfaceRetainedHomotopyEquivalence
 import KnotHolonomy.Geometry.SurfaceClassificationUnderlyingDisk
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected

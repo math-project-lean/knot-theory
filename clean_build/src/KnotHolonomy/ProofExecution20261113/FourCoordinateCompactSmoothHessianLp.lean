@@ -16,23 +16,6 @@ open KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonLaplacianInverse
 open MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B355:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_406c453d098c_B355_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B355" then
-    IO.FS.withFile "B355_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -53,7 +36,6 @@ private theorem moment_congr_ae (p : ℝ) {f g : E4 → ℝ} (h : f =ᵐ[μ] g) 
       ∫⁻ x : E4, ENNReal.ofReal (|g x| ^ p) ∂μ :=
   lintegral_congr_ae (h.mono fun _ hx => congrArg (fun t : ℝ => ENNReal.ofReal (|t| ^ p)) hx)
 
-run_cmd recordBoundary "ACTUAL_AE_CONGRUENCE_OF_REAL_MOMENTS_END"
 
 
 theorem original_compact_smooth_hessian_strong_above_two :
@@ -88,7 +70,5 @@ theorem original_compact_smooth_hessian_strong_above_two :
   rw [← moment_congr_ae p hOut, ← moment_congr_ae p hIn]
   exact hStrongResult.2
 
-run_cmd recordBoundary "ACTUAL_SAME_T_COMPACT_SMOOTH_HESSIAN_LP_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactSmoothHessianLp

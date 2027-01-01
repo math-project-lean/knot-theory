@@ -1,11 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyCoefficientsNormalizeInTheirSameActualSmallCell
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2HasItsActualBoundedFullCoverOrdinaryJetRead
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -17,18 +16,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1235:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8bb6c99e8453_B1235_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -105,7 +92,6 @@ private def literalOriginalJudgment : Prop :=
         ∃ M > (0 : ℝ), ∀ z ∈ Q, ‖L0 z‖ ≤ M ∧ ‖L1 z‖ ≤ M ∧ ‖H z‖ ≤ M
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev FirstJet (A : Type*) := A × (Fin 4 → A)
 private abbrev SecondJet (A : Type*) := A × ((Fin 4 → A) × (Fin 4 → Fin 4 → A))
@@ -152,7 +138,6 @@ private theorem matrixJetOperator_smooth {X ι κ : Type*} [NormedAddCommGroup X
     exact ((matrixOperator (ι := ι) (κ := κ)).contDiff.comp_contDiffOn (hP i)).clm_comp contDiffOn_const
   · exact ((matrixOperator (ι := ι) (κ := κ)).contDiff.comp_contDiffOn hZ).clm_comp contDiffOn_const
 
-run_cmd recordBoundary "FINITE_MATRIX_ACTION_AND_ORDINARY_FIRST_JET_CLM"
 
 section PackSecondJet
 variable {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -203,7 +188,6 @@ private theorem secondJetAssembly_smooth {X : Type*} [NormedAddCommGroup X] [Nor
 
 end PackSecondJet
 
-run_cmd recordBoundary "ACTUAL_SECOND_JET_CLM_ASSEMBLY_AND_SMOOTH_DEPENDENCE"
 
 private theorem local_evaluated_first_jet
     {V A B : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -258,7 +242,6 @@ private theorem compact_common_bound {X A B C : Type*} [TopologicalSpace X]
   exact ⟨M, hM, fun z hz => ⟨(hA₀ ⟨z, hz, rfl⟩).trans h₀,
     (hA₁ ⟨z, hz, rfl⟩).trans h₁, (hA₂ ⟨z, hz, rfl⟩).trans h₂⟩⟩
 
-run_cmd recordBoundary "ACTUAL_CLM_EVALUATION_DERIVATIVE_AND_COMPACT_BOUNDS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -318,7 +301,6 @@ theorem the_same_actual_regular_chart_has_its_forward_covariant_jet_maps : liter
     apply contDiffOn_pi.mpr
     intro col
     exact AdjointTensorLocalOperator.zeroOrderMatrix_contDiffOn E J g Aref Dref a bF k row col
-  run_tac liftM (recordBoundary "SAME_REGULAR_CHART_AND_NATIVE_MATRIX_COEFFICIENTS")
   let L (k : ℕ) (z : V) : D k →L[ℝ] W (k + 1) :=
     matrixJetOperator (fun i => principal k i z) (lower k z)
   have hL (k : ℕ) : ContDiffOn ℝ ∞ (L k) U :=
@@ -338,7 +320,6 @@ theorem the_same_actual_regular_chart_has_its_forward_covariant_jet_maps : liter
          fun j => (fderiv ℝ (L 0) z (b j)) (x.1,x.2.1) + L 0 z (x.2.1 j,x.2.2 j)) := by
     change L 1 z (secondJetAssembly (L 0 z) (fun i => derivativeL i z) x) = _
     rw [secondJetAssembly_apply]
-  run_tac liftM (recordBoundary "EXACT_FORWARD_CLM_VALUES_AND_SMOOTH_SECOND_JET")
   have hOp (k : ℕ) (f : V → W k) (z : V) :
       L k z (f z, fun i => fderiv ℝ f z (b i)) = op k f z := by
     rw [hLVal]
@@ -373,7 +354,6 @@ theorem the_same_actual_regular_chart_has_its_forward_covariant_jet_maps : liter
     exact compact_common_bound U Q hQ hQU (L 0) (L 1) H
       (hL 0).continuousOn (hL 1).continuousOn hH.continuousOn
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_actual_regular_chart_has_its_forward_covariant_jet_maps
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartBoundsItsActualForwardCovariantJets

@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightAndFiniteB
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1227:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b2c1e22e1417_B1227_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V4 := Model 4
 
@@ -92,7 +80,6 @@ private theorem regular_cutoff_in_same_chart
   · intro x hx
     exact mem_interior_iff_mem_nhds.mp (hη (hSupport hx))
 
-run_cmd recordBoundary "SAME_CHART_ZERO_EXTENSION_AND_GLOBAL_DECK_SUPPORT"
 
 set_option linter.style.haveILetI false in
 private def literalOriginalJudgment : Prop :=
@@ -444,7 +431,6 @@ theorem the_original_regular_weight_and_actual_chosen_body_atoms_share_the_same_
   refine ⟨hEndCond,hWeightSm,hWeightBounds,weightLift,?_,?_⟩
   · intro s
     exact ⟨hwSm s,hwPos s,hwRead s,hwDeck s,fun e => (hwEnd s e).2.2.1⟩
-  run_tac liftM (recordBoundary "SAME_B1225_CHOSEN_NATIVE_WEIGHT_AND_EXACT_END_PROFILE")
   obtain ⟨hχ,hζ,hχRange,hζRange,hLow,hHigh,hχSupp,hDerivSupp,hDerivCompact,
     endWeight,bodyWeight,hEndSmooth,hBodySmooth,hBodyCompact,hEndRange,hBodyRange,hAtEnd,
     hOutside,hSquares,hBodySupp,hEndSupp,hEndJets,hAtlas⟩ :=
@@ -458,7 +444,6 @@ theorem the_original_regular_weight_and_actual_chosen_body_atoms_share_the_same_
   refine ⟨n,center,plates,bumps,wides,sites,smallQs,seeds,?_⟩
   intro β ψ normSq cutNative
   refine ⟨hCover,?_,hSm,hSupp,hSquare,hLifts,hSites⟩
-  run_tac liftM (recordBoundary "SAME_B1220_ATLAS_AND_FULL_END_JETS_RETAINED")
   intro i z plate Φ wide smallQ seed
   obtain ⟨hZA,hZP,hi⟩ := hAtom i
   refine ⟨hZA,hZP,?_⟩
@@ -486,7 +471,6 @@ theorem the_original_regular_weight_and_actual_chosen_body_atoms_share_the_same_
       exact deck_invariant_of_supported_on Q a.val.1 cut hcQ hi hLoc x
     have hGerm (x : V) (hx : x ∈ tsupport cut) : η =ᶠ[𝓝 x] (fun _ => 1) :=
       mem_interior_iff_mem_nhds.mp (hPlateauη (hc0 hx))
-    run_tac liftM (recordBoundary "SAME_AXIS_WEIGHT_AND_GLOBAL_NORMALIZED_DECK_TAPER")
     apply Or.inl
     refine ⟨s,hs,hz,w,hw,hwp,hwr,hSame,gc,B,hB,hPull,hGram,hPos,hLower,hZero,hOp,
       hxU,hxNormal,hxMap,Γ,fi,hTo,hFrom,hFree,L,?_⟩
@@ -510,10 +494,8 @@ theorem the_original_regular_weight_and_actual_chosen_body_atoms_share_the_same_
       exact hq (hwide ▸ hw')
     have hNew := regular_cutoff_in_same_chart inc Subtype.val_injective p Q χ₁ η
       (cutNative i) (hSm i).1 hq hηPlat ht hw
-    run_tac liftM (recordBoundary "SAME_REGULAR_PHYSICAL_CUTOFF_ZERO_EXTENDS_ON_ORIGINAL_COORDINATES")
     exact Or.inr ⟨p,hs,hz,Q,χ₁,η,Ψ,hQ,hQRegion,hQAmbient,hχ₁,hη,hRange,hηPlat,hSuppη,hSuppχ,
       hχCompl,hηCompl,hΦSm,hΨSm,hRangeBoth,hΦSupp,hΨSupp,hCoord,hwide,hsmall,hseed,
       hOpen,hpPlate,hPlateA,hPlateau,hAllLift,hNew⟩
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightAndFiniteBodyAtlasHaveTheSameNativeCutoffs

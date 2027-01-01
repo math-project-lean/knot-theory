@@ -1,0 +1,5 @@
+import K036InverseOriginalRead
+import K036InverseIncomingRead
+import K036InverseOutgoingRead
+
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.P043RotationWholeSource.Rinv

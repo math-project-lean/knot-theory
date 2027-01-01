@@ -27,7 +27,7 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalWeakPhysicalLogNeckHasItsA
 
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2500000
 

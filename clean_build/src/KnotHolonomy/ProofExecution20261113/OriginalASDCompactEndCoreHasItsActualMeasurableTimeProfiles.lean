@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarHasItsLiteralTimeDerivatives
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeCutoffsHaveTheirActualPhysicalDerivatives
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarEndL2HasItsLiteralBoundaryColors
 import KnotHolonomy.ProofExecution20261113.OriginalASDUniformizingEndHasTheActualOffAxisProductCoordinates
 
 noncomputable section
@@ -8,7 +7,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -18,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndCoreHasItsAct
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1247:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c8fa561fa895_B1247_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def timeDeriv {B C : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C]
     (f : B × ℝ → C) (p : B × ℝ) : C := deriv (fun s => f (p.1,s)) p.2
@@ -80,7 +67,6 @@ private def positiveTimeOrOne (t : ℝ) : Completion.PositiveTime :=
     change (0 : ℝ) < 1
     exact zero_lt_one⟩
 
-run_cmd recordBoundary "JOINT_SMOOTH_TIME_DERIVATIVE_AND_EXTERIOR_GERM_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -229,7 +215,6 @@ theorem the_same_compact_physical_end_test_has_its_three_real_time_profiles :
       change f₀ (y,tm.val) = 0
       rw [hVal y tm h,hOff y tm h ht,hRead0]
     · simp only [f₀,ite_eq_right h]
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_OFF_AXIS_COLOR_AND_SLAB_EXTERIOR_ZERO")
   let Ip := (𝓡 3).prod 𝓘(ℝ,ℝ)
   have hSmooth₀ : ContMDiff Ip 𝓘(ℝ,C) ∞ f₀ := by
     intro p
@@ -260,7 +245,6 @@ theorem the_same_compact_physical_end_test_has_its_three_real_time_profiles :
       apply (contMDiffAt_const (c := (0 : C))).congr_of_eventuallyEq
       filter_upwards [continuous_snd.continuousAt.preimage_mem_nhds (Iio_mem_nhds hpa)] with x hx
       exact hZero₀ x.1 x.2 (fun hs => (not_le_of_gt hx) hs.1)
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_COLOR_SMOOTH_ACROSS_T_EQUALS_ONE")
   let f₁ := timeDeriv f₀
   let f₂ := timeDeriv f₁
   have hSmooth₁ : ContMDiff Ip 𝓘(ℝ,C) ∞ f₁ := smooth_timeDeriv (𝓡 3) f₀ hSmooth₀
@@ -275,7 +259,6 @@ theorem the_same_compact_physical_end_test_has_its_three_real_time_profiles :
       f₁ (y,tm.val) = deriv (coeff y tm) tm.val := (hGerm y tm ht).deriv_eq
   have hVal₂ (y : B) (tm : Completion.PositiveTime) (ht : 1 < tm.val) :
       f₂ (y,tm.val) = deriv (deriv (coeff y tm)) tm.val := (hGerm y tm ht).deriv.deriv_eq
-  run_tac liftM (recordBoundary "EXACT_FIRST_TWO_DERIVATIVES_AND_COMMON_EXTERIOR_ZERO")
   let f : Fin 3 → B × ℝ → C := ![f₀,f₁,f₂]
   have hSm (j : Fin 3) : StronglyMeasurable (f j) := by
     fin_cases j
@@ -314,7 +297,5 @@ theorem the_same_compact_physical_end_test_has_its_three_real_time_profiles :
   · intro y tm ht
     exact ⟨hVal y tm ht,hVal₁ y tm ht,hVal₂ y tm ht⟩
 
-run_cmd recordBoundary "SAME_THREE_ORIGINAL_TIME_PROFILES_WITH_SHARED_BOUND"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndCoreHasItsActualMeasurableTimeProfiles

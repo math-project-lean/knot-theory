@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalModelFourSplitsOverTheProperSource
-import KnotHolonomy.FullContracts20261013.ASDGeometry
 
 noncomputable section
 set_option autoImplicit false

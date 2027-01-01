@@ -19,23 +19,6 @@ open KnotHolonomy.ProofExecution20261113.FourCoordinateHalfOpenCubeGeometry
 open MeasureTheory Set Filter
 open scoped Topology MeasureTheory ENNReal BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B331:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4e210a312976_B331_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B331" then
-    IO.FS.withFile "B331_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -94,7 +77,6 @@ private theorem size_parent (q : Index) : size (parent q) = 16 * size q := by
   rw [zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0), zpow_one]
   ring
 
-run_cmd recordBoundary "ACTUAL_GRID_GEOMETRY_AND_FACTOR_SIXTEEN_END"
 
 private theorem abs_integrable {f : E4 → ℝ} (hf : Integrable f μ) :
     Integrable (fun x : E4 => |f x|) μ := by
@@ -190,7 +172,6 @@ private theorem maximal_average_upper {f : E4 → ℝ} (hf : Integrable f μ) {t
     _ ≤ t * size (parent q.1) := hParentBound
     _ = _ := by rw [size_parent]; ring
 
-run_cmd recordBoundary "MAXIMAL_HOT_COVER_DISJOINT_AND_UPPER_AVERAGE_END"
 
 private theorem stopping_union_measure {f : E4 → ℝ} (hf : Integrable f μ)
     {t : ℝ} (ht : 0 < t) :
@@ -248,7 +229,5 @@ theorem original_dyadic_maximal_stopping_cubes :
   exact ⟨hot_union_eq f hf t ht, maximal_disjoint f t, maximal_average_upper hf,
     stopping_union_measure hf ht⟩
 
-run_cmd recordBoundary "ACTUAL_MEASURABLE_STOPPING_UNION_AND_TOTAL_VOLUME_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateDyadicStoppingCubes

@@ -13,12 +13,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalLocalKillingCurvatureDataGiveTheActualCoverIntegral
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B908:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B844_B845_B848_PARENTS"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E5 := S4StereographicMetric.E5
@@ -184,7 +178,6 @@ private theorem angular_wedge (n ell : ℕ) (hEll : 0 < 2 * ell) (hLt : 2 * ell 
         wedge Adown (angular n x) := hPull x hx
   rw [wedge_germ hU hConnection hx, hExact, hDet x (hSub hx), Complex.ofReal_natCast]
 
-run_cmd recordBoundary "SAME_NATIVE_ANGULAR_GAUGE_AND_LOCAL_WEDGE"
 
 theorem the_original_local_Killing_curvature_data_give_the_actual_cover_integral :
 let E4 := S4StereographicMetric.E4;
@@ -286,6 +279,5 @@ let weight := S4StereographicMetric.conformalDensity;
       _ = _ := by rw [hDownW, mul_left_comm]
   exact ⟨hPoint, hTransfer up down hDownMeas hPoint⟩
 
-run_cmd recordBoundary "SAME_LOCAL_CURVATURE_AND_NORMALIZED_COVER_INTEGRAL"
 
 end KnotHolonomy.ProofExecution20261113.OriginalLocalKillingCurvatureDataGiveTheActualCoverIntegral

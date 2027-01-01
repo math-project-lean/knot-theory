@@ -1,6 +1,5 @@
 import KnotHolonomy.Family.DoubleTwistSeifertLensPortCharts
 import KnotHolonomy.Geometry.SplitTwistRibbon
-import KnotHolonomy.Family.DoubleTwistCrossingSigns
 
 /-! Actual split coefficients and whole little-cap ribbon coordinates.
 This module constructs its scalar cutoff from the actual full closed-disk

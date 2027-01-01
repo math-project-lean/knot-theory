@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeBracketHasExactAllOrderOrderedLeibniz
 import KnotHolonomy.ProofExecution20261113.OriginalASDThreeNativeJetsHaveTheirActualBoundedCubicProduct
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientScalarFirstOrder
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -19,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFixedCFCBracketContract
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1494:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6400cace8830_B1494_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Word4 (p : ℕ) := Fin p → Fin 4
 private abbrev Block (r p : ℕ) := CovariantSobolev.JetValue (n := 4) (r := r) p 0
@@ -149,7 +136,6 @@ private theorem read_assembled_slot
   change bracketSlots r p m t B a c x y (i,f) = _
   exact bracketSlots_apply r p m t B a c x y i f
 
-run_cmd recordBoundary "FINITE_CFC_SLOT_READ_ASSEMBLY_AND_NESTED_NORM"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -264,7 +250,6 @@ theorem the_original_native_bracket_has_its_fixed_bilinear_and_nested_trilinear_
       original_actual_native_CFC_fiber_coefficients_equal_fixed_model_CFC E J r b q x
     rw [hcfc,hcfc,hcfc,originalModelCFCCommutator_full_value,
       ContinuousLinearEquiv.symm_apply_apply, ContinuousLinearEquiv.symm_apply_apply, hBracket]
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_UNITARY_FIBER_BRACKET_IN_CFC")
   constructor
   · intro p j m k t l a c
     refine ⟨bracketSlots r (R p j) (R m k) (R t l) B a c,?_⟩
@@ -287,7 +272,5 @@ theorem the_original_native_bracket_has_its_fixed_bilinear_and_nested_trilinear_
          (bracketSlots r (R m k) (R n s) (R t l) B c d y z)) f = _
     rw [read_assembled_slot]
 
-run_cmd recordBoundary "SAME_ORDERED_BILINEAR_AND_TRILINEAR_NATIVE_COEFFICIENT_MAPS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFixedCFCBracketContractionsActOnTheActualNativeSlots

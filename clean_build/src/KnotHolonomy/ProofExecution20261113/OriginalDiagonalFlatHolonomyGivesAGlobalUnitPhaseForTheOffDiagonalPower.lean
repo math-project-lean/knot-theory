@@ -1,8 +1,5 @@
 import KnotHolonomy.FullContracts20261013.BoundaryModelRetained
-import KnotHolonomy.Dots.Development.FlatCorrespondence.AbelianNormalizedRealization
 import KnotHolonomy.FullContracts20261013.FloerConstruction
-import KnotHolonomy.Family.KnotComplementPathConnected
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementGaugeClassification
 
 noncomputable section
 set_option autoImplicit false

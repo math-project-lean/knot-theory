@@ -13,7 +13,7 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators BoundedContinuousFunction InnerProductSpace
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
@@ -21,23 +21,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSmoothFriedrichsConvergence
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B335:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_06459bd79a5d_B335_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B335" then
-    IO.FS.withFile "B335_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev Operator := Coordinates →L[ℂ] Coordinates
@@ -123,7 +106,6 @@ private theorem smooth_weak_direction (v : E4 → Coordinates) (hv : ContDiff �
   rw [inner_integral_swap φ (direction i v), inner_integral_swap (direction i φ) v,
     hGreen.2.2, map_neg]
 
-run_cmd recordBoundary "ACTUAL_DIRECTIONAL_WEAK_TEST_FROM_GREEN_END"
 
 private abbrev l2Average (k : E4 → ℝ) (T : E4 → L2 →ₗᵢ[ℝ] L2)
     (ε : ℝ) (u : L2) : L2 :=
@@ -181,7 +163,6 @@ private theorem coefficient_combination_ae
   exact congrArg (fun t : Coordinates => t + c x (rv x) - rg x)
     (Finset.sum_congr rfl (fun i _ => hPx i))
 
-run_cmd recordBoundary "ACTUAL_L2_AVERAGE_AND_MULTIPLIER_REPRESENTATIVES_END"
 
 theorem original_smooth_friedrichs_remainder_l2_limit :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -295,8 +276,6 @@ theorem original_smooth_friedrichs_remainder_l2_limit :
   rw [hEq]
   abel
 
-run_cmd recordBoundary "EXACT_SMOOTH_FRIEDRICHS_STRONG_CONVERGENCE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSmoothFriedrichsConvergence
 

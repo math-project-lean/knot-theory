@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSeparatedRoundBubblesSupplyTheirActualCommonSubsequenceExtraction
-import KnotHolonomy.ProofExecution20261113.OriginalFiniteDeckKeepsItsActualSpatialAndAdjointActions
 
 noncomputable section
 

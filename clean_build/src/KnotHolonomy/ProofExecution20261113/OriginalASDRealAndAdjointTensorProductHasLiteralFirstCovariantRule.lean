@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverGeometry
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverTensorJets
 
 noncomputable section
@@ -18,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRealAndAdjointTensorPro
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1487:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bc819c070d8f_B1487_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def leftBlock {W : Type*} {p r : ℕ} (v : Fin (p+r) → W) : Fin p → W :=
   fun i => v (Fin.castAdd r i)
@@ -184,7 +171,6 @@ private theorem tensorProduct_contDiffOn
     ContDiffOn ℝ ∞ (fun x => tensorProduct (a x) (b x)) s :=
   (tensorProductCLM (W := W) (V := V) p r).isBoundedBilinearMap.contDiff.comp₂_contDiffOn ha hb
 
-run_cmd recordBoundary "FIXED_CONTIGUOUS_MULTILINEAR_PRODUCT_AND_CONTINUOUS_PARAMETER_MAP"
 
 set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
@@ -320,7 +306,6 @@ theorem the_actual_real_adjoint_tensor_product_has_native_smoothness_and_exact_f
         (fun i => ASDAdjoint.coverTangent ν C.chart z (v i)))
     rw [tensorProduct_apply, ra, rb, tensorProduct_apply, map_smul]
     rfl
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_CHART_SMOOTHNESS_AND_FULL_AXIS_PRODUCT_LIFT")
   refine ⟨c,hSmooth,hOrb,hVal,?_⟩
   intro q t v w
   let Field := CovariantSobolev.VectorField (n := 4) (M := P)
@@ -408,7 +393,5 @@ theorem the_actual_real_adjoint_tensor_product_has_native_smoothness_and_exact_f
   rw [hCjet,hAjet,hBjet,← hEqY,← hEqW,hEvalU,hDer,hSum,sub_smul,smul_sub]
   abel
 
-run_cmd recordBoundary "LITERAL_NATIVE_FIRST_LEIBNIZ_AND_BOTH_LEVI_CIVITA_BLOCKS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRealAndAdjointTensorProductHasLiteralFirstCovariantRule

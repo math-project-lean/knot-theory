@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalDisjointBranchCutoffsRecoverTheSameRegularNormal
-import KnotHolonomy.ProofExecution20261113.OriginalGlobalSheetProductHasItsExactSimpleZeros
 
 noncomputable section
 set_option autoImplicit false

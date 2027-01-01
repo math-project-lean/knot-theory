@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCoverHasItsActualLocalInverse
 import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCutReadsTheActualPhysicalZeroForm
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualAngularGraphHasBoundedArclengthH1TimeProfiles
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -18,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeArclengthCoverPul
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1295:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_94adbe699be2_B1295_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -45,7 +32,6 @@ private def literalOriginalJudgment : Prop :=
           ((NormedSpace.fromTangentSpace (𝕜 := ℝ) y).symm v);
         patchedConeInner K (n : ℝ) (p y) (dp u) (dp v) = inner ℝ u v)
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 private abbrev spatialModel := 𝓘(ℝ, Spatial)
@@ -129,7 +115,6 @@ private theorem arclength_source_metric (K : Representative) (c : Circle) (y : S
       all_goals ring
     _ = _ := arclength_inner_coordinates u v
 
-run_cmd recordBoundary "ACTUAL_ARCLENGTH_SPEED_AND_NORMAL_METRIC"
 
 private theorem arclength_covered_metric_at (K : Representative) {n : ℕ} (hn : n ≠ 0)
     (b : Complement K) (c : Circle) {R : ℝ} (hR : R ≤ innerRadius K)
@@ -200,7 +185,6 @@ private theorem arclength_covered_metric_at (K : Representative) {n : ℕ} (hn :
     _ = sourcePair (e.symm y) := congrArg sourcePair (hLift hy)
     _ = _ := arclength_source_metric K c y hNormal u v
 
-run_cmd recordBoundary "EXACT_PATCHED_CONE_METRIC_ON_ARCLENGTH_GERM"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -213,7 +197,6 @@ theorem the_actual_arclength_cover_pulls_back_the_patched_end_metric_to_the_eucl
   · intro y hy
     exact (arclength_covered_metric_at K hn b c hR hy).2
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_arclength_cover_pulls_back_the_patched_end_metric_to_the_euclidean_metric
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeArclengthCoverPullsBackTheSameBoundaryMetric

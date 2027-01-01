@@ -4,7 +4,6 @@ import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
 import KnotHolonomy.ProofExecution20261113.S4ClosedRoundDivergenceIntegral
 import KnotHolonomy.ProofExecution20261113.S4TwistedPlusHermitianPairingSmooth
 import KnotHolonomy.ProofExecution20261113.S4DiracGreenFlux
-import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivative
 
 noncomputable section
 
@@ -48,23 +47,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B320:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_283d1aabf652_B320_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B320" then
-    IO.FS.withFile "B320_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev roundMeasure : Measure S4 := S4RoundVolume.roundVolume
 
@@ -132,7 +114,6 @@ private theorem minus_multiply_I (E : ASDSectors.NativeSU2Bundle.{u} S4)
           (S4TwistedCovariantDerivative.tensorConnectionMinus E A τ p)
     rw [hJet, map_smul]
 
-run_cmd recordBoundary "ACTUAL_MINUS_DIRAC_COMPLEX_SCALING_END"
 
 private theorem integrable_complex_of_real_imaginary (F : S4 → ℂ)
     (hReal : Integrable (fun p : S4 => (F p).re) roundMeasure)
@@ -153,7 +134,6 @@ private theorem integrable_complex_of_real_imaginary (F : S4 → ℂ)
   · exact (integral_re hF).symm.trans hRealZero
   · exact (integral_im hF).symm.trans hImagZero
 
-run_cmd recordBoundary "COMPLEX_INTEGRAL_RECONSTRUCTION_END"
 
 theorem original_round_complex_chiral_dirac_green :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -251,8 +231,6 @@ theorem original_round_complex_chiral_dirac_green :
   change (∫ p : S4, F p + R p ∂roundMeasure) = ∫ p : S4, R p ∂roundMeasure
   rw [integral_add hF hR, hFZero, zero_add]
 
-run_cmd recordBoundary "TRUE_COMPLEX_ROUND_DIRAC_GREEN_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedComplexDiracGreen
 

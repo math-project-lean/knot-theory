@@ -17,7 +17,6 @@ universe u
 private def recordBoundary (label : String) : IO Unit :=
   IO.eprintln ("B922:" ++ label ++ ":NOT_PASS")
 
-#eval recordBoundary "ORIGINAL_COMPLEX_DIMENSION_AND_CHARACTER_BEGIN"
 
 theorem the_original_kernel_charge_determines_its_physical_energy_floor :
 ∀ (ν ell : ℕ), 0 < 2 * ell → 2 * ell < ν →
@@ -139,9 +138,7 @@ theorem the_original_kernel_charge_determines_its_physical_energy_floor :
     obtain ⟨hz, hdim⟩ := hκGap hsmallκ
     exact ⟨by rw [hz, mul_zero], hdim⟩
 
-#eval recordBoundary "SAME_WEIGHT_MULTIPLICITIES_AND_BOTH_FLOORS_END"
 
 end KnotHolonomy.ProofExecution20261113.OriginalKernelChargeDeterminesItsPhysicalEnergyFloor
 
-#eval IO.eprintln "B922:SOURCE_EOF:NOT_PASS"
 

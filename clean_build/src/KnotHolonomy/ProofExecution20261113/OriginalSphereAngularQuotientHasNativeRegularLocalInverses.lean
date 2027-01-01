@@ -13,12 +13,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalSphereAngularQuotientHasNativeRegularLocalInverses
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B851:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B837_B838_B847"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E5 := S4StereographicMetric.E5
@@ -142,7 +136,6 @@ private theorem read_regular (c : Bool) (p : S4) (hp : p ∈ regularSphere) :
   rw [read_left c p hp, show planeCoord (readChart c p) = 0 from hz, mul_zero] at h
   exact hp h
 
-run_cmd recordBoundary "ACTUAL_CHART_SOURCES_READBACK_AND_SMOOTHNESS"
 
 private def angularMap (ν : ℕ) (x : E4) : E4 :=
   !₂[x 0, x 1, (angular ν (planeCoord x)).re, (angular ν (planeCoord x)).im]
@@ -190,7 +183,6 @@ private theorem angular_commutes (ν ell : ℕ) (hpos : 0 < 2 * ell) (hlt : 2 * 
   intro c x
   rw [hSphere, hcomm, hPlane]
 
-run_cmd recordBoundary "PUBLISHED_ANGULAR_MAPS_AND_LOCAL_INVERSES_IDENTIFIED"
 
 theorem the_original_sphere_angular_quotient_has_native_regular_local_inverses :
 let E4 := S4StereographicMetric.E4;
@@ -274,7 +266,6 @@ let read : Bool → OpenPartialHomeomorph S4 E4 := fun c => if c then RoundS4Cyc
       change S4StereographicMetric.sphereMap c (r4 (readChart c (q y))) = y
       rw [hreadq c y hy, hey, read_left c y hy]
 
-run_cmd recordBoundary "EXACT_NATIVE_REGULAR_LOCAL_INVERSES"
 end KnotHolonomy.ProofExecution20261113.OriginalSphereAngularQuotientHasNativeRegularLocalInverses
 
 run_cmd do

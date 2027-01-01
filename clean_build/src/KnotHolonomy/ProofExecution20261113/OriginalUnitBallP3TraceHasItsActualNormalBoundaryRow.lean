@@ -5,7 +5,7 @@ open Filter Set MeasureTheory Function
 open scoped Topology ENNReal NNReal InnerProductSpace
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency true
 set_option maxHeartbeats 4000000

@@ -26,20 +26,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
 
 open scoped _root_.Topology
 
-private def b583Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B583:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_650627de15e1_B583_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B583" then
-    IO.FS.withFile "B583_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b583Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.S4SameOriginalSignedClosedDiracDeckAction
 
@@ -176,8 +162,6 @@ let S4 := S4StereographicMetric.S4;
   have hSignM : ∀ x : SM, (fun z : SM => UM z)^[ν] x = -x :=
     (S4SameChiralL2SignedActionAndDiracCore.same_native_l2_rotation_iterates_with_original_fiber_values
       VM R M gSM iSM UM ν hν hUM hNegM hLiftM).2.1
-  run_tac do
-    liftM (b583Boundary "ACTUAL_TWO_NATIVE_SIGNS")
   let coreP : Set (SP × SM) := {x | ∃ (s : RP) (t : RM),
     ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ∞
       (fun p : S4 => Bundle.TotalSpace.mk' TensorModel p (s.1 p)) ∧
@@ -191,16 +175,12 @@ let S4 := S4StereographicMetric.S4;
       (∀ x y, (x,y) ∈ coreM → (UM x,UP y) ∈ coreM) :=
     S4SameOriginalSmoothDiracCoreInvariant.same_native_quotient_action_preserves_both_original_smooth_dirac_cores
       E A θ d P M hLeib hTotal hFund hP hM gSP gSM iSP iSM UP UM hUP hUM
-  run_tac do
-    liftM (b583Boundary "ACTUAL_TWO_SMOOTH_CORE_INCLUSIONS")
   obtain ⟨U, hCoordinates, hCommutes, hSign, hPeriod, hPreserves⟩ :=
     S4SameChiralL2SignedActionAndDiracCore.same_chiral_unitaries_supply_actual_block_grading_and_core
       SP SM UP UM Γ ν hν hSignP hSignM hΓ
   obtain ⟨hCoreMap, hGraph⟩ := hPreserves coreP coreM D hClosure hCore.1 hCore.2
   exact ⟨U, hCoordinates, hCommutes, hSign, hPeriod, hCoreMap, hGraph⟩
 
-run_cmd b583Boundary "DECLARATION_1"
 
-run_cmd b583Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameOriginalSignedClosedDiracDeckAction

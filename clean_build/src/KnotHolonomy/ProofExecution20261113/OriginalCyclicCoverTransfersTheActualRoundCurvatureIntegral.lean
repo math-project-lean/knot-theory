@@ -16,24 +16,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalCyclicCoverTransfersTheActualRoundCurvatureIntegral
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B844:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8f7d382cfeb9_B844_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B844" then
-    IO.FS.withFile "B844_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E5 := S4StereographicMetric.E5
@@ -92,7 +74,6 @@ private theorem sheet_lintegral {n : ℕ} (hMeas : Measurable (angular n))
       (setLIntegral_withDensity_eq_setLIntegral_mul _ S4RoundVolume.density_measurable
         (htest.comp hMeas) hs).symm
 
-run_cmd recordBoundary "SAME_POSITIVE_WEIGHTED_CHANGE_OF_VARIABLES_ON_ONE_SHEET"
 
 private theorem angular_preserves_weighted (n ell : ℕ) (hEll : 0 < 2 * ell) (hLt : 2 * ell < n)
     (hMeas : Measurable (angular n)) : MeasurePreserving (angular n) weighted weighted := by
@@ -148,7 +129,6 @@ private theorem angular_preserves_weighted (n ell : ℕ) (hEll : 0 < 2 * ell) (h
     nsmul_eq_mul] at hSums
   exact (ENNReal.mul_right_inj (by exact_mod_cast hn.ne') (by simp)).mp hSums.symm
 
-run_cmd recordBoundary "ACTUAL_FINITE_SHEETS_PRESERVE_WEIGHTED_STEREOGRAPHIC_MEASURE"
 
 
 private theorem angular_eq (n : ℕ) (u x : E4) (h0 : u 0 = x 0) (h1 : u 1 = x 1)
@@ -233,7 +213,6 @@ private theorem round_axis_null : round axis = 0 := by
 
 end RoundMeasure
 
-run_cmd recordBoundary "SAME_NATIVE_ROUND_MEASURE_AND_FIXED_AXIS_NULL"
 
 
 
@@ -310,6 +289,5 @@ let A := {p : S | z5 p = 0};
   ring
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalCyclicCoverTransfersTheActualRoundCurvatureIntegral

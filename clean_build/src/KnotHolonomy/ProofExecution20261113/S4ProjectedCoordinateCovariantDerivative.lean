@@ -13,18 +13,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 
 namespace KnotHolonomy.ProofExecution20261113.S4ProjectedCoordinateCovariantDerivative
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B176:{stage}:NOT_PASS {stamp}"
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_08f1d71a2a2d_B176_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem tangentProjection_self (p : S4) :
     S4NativeProjectedConnection.tangentProjection p (p : E5) = 0 := by
@@ -35,7 +23,6 @@ private theorem tangentProjection_self (p : S4) :
   rw [S4NativeProjectedConnection.projection_values.1 p (p : E5)]
   simp [hp, S4OutwardNativeOrientation.ambientColumn]
 
-run_cmd recordBoundary "RADIAL_PROJECTION_DONE"
 
 theorem projectedField_covariantDerivative :
 ∀ (z : E5) (p : S4) (u : TangentSpace (𝓡 4) p),
@@ -73,7 +60,6 @@ S4NativeProjectedConnection.projectedConnection
     S4NativeProjectedConnection.projection_values.2 p u, tangentProjection_self,
     smul_zero, add_zero, neg_smul]
 
-run_cmd recordBoundary "COVARIANT_DERIVATIVE_DONE"
 
 private theorem ambientBasis_sum (x : E5) :
     (∑ j : Fin 5, inner ℝ (EuclideanSpace.single j (1 : ℝ)) x •
@@ -115,6 +101,5 @@ let X := fun (j : Fin 5) =>
     rw [← map_sum, ambientBasis_sum]
     exact S4NativeProjectedConnection.projection_values.2 p u
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ProjectedCoordinateCovariantDerivative

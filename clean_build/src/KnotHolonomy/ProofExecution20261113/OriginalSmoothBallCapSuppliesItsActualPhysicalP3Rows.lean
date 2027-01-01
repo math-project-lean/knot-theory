@@ -105,7 +105,7 @@ open private smooth_local_green from
 open private sum_read from
   KnotHolonomy.ProofExecution20261113.OriginalHalfSpaceAbsorbsItsActualP3CoefficientDefect
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 4500000
 set_option synthInstance.maxHeartbeats 150000

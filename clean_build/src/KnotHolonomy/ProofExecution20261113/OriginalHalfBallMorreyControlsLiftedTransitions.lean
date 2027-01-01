@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOnePuncturedFrameTransportsEveryWindowIndependent
-import KnotHolonomy.ProofExecution20261113.TheTrueThreeDimensionalClosedBallCarriesTheHalfExponentOscillationEstimate
 
 noncomputable section
 set_option autoImplicit false

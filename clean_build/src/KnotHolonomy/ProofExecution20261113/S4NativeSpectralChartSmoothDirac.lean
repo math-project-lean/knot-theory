@@ -23,20 +23,6 @@ attribute [local instance]
   KnotHolonomy.ProofExecution20261113.S4TwistedCliffordSmooth.importSafeMinusSMulCommClassComplexReal
 
 
-private def b625Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B625:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_84da3d6061d3_B625_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B625" then
-    IO.FS.withFile "B625_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b625Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.S4NativeSpectralChartSmoothDirac
 universe u
@@ -90,7 +76,6 @@ private theorem chart_words_eq_on {U : Set E4} (hU : IsOpen U)
     exact congrArg (fun T : E4 →L[ℝ] ChartFiber => T (basis i))
       (chart_fderiv_eq_on hU ih hx)
 
-run_cmd b625Boundary "ACTUAL_OPEN_SET_CLASSICAL_WORD_AND_ACTION_CONGRUENCE"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -246,7 +231,6 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
       hSpec⟩ :=
     S4SameNativeSpectralWeightedChartEquations.same_native_closed_dirac_eigen_graph_gives_both_weighted_chart_equations
       E A hA hC hHermitian a b c
-  run_tac do liftM (b625Boundary "ACTUAL_ORIGINAL_NATIVE_WEAK_CHART")
   have hOpenP : IsOpen Uplus :=
     (S4LocalTwistedCharts.plusChart a).open_baseSet.inter
       (S4LocalTwistedCharts.fundamentalChart E b).open_baseSet
@@ -277,7 +261,6 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
       O x₀ hO hx₀ principal lower hPairedPrincipal hPairedLower ell hEll hElliptic
       weight weight_smooth weight_positive
       (fun ψ η hψ hη => hGreen ψ η hψ.1 hψ.2.1 hψ.2.2 hη.1 hη.2.1 hη.2.2)
-  run_tac do liftM (b625Boundary "ACTUAL_SAME_CUTOFF_BEFORE_ALL_ORDERS_AND_FIELDS")
   have hBallO : Metric.ball x₀ r ⊆ O := Metric.ball_subset_closedBall.trans hBall
   have hSubsetP : O ⊆ p ⁻¹' Uplus := fun _ hx => hx.1
   have hSubsetM : O ⊆ p ⁻¹' Uminus := fun _ hx => hx.2
@@ -338,7 +321,6 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
     S4NativeChartSpectralRepresentativeExactReadback.twistedMinus_same_spectral_chart_representative_glues_and_reads_back
       E a b c t x₀ r (fv true) hr (hBallO.trans hSubsetM) hSmoothM hCompactM
       (hSupportM.trans (hChiSupport.trans hSubsetM)) hAeM
-  run_tac do liftM (b625Boundary "ACTUAL_B598_SAME_SMOOTH_SECTION_COORDINATE_READBACK")
   intro σP σM hσP hσM hσAeP hσAeM xp xm U
   have hEqP : EqOn xp (fv false) U := fun x hx => (hReadP σP hσP hσAeP x hx).1
   have hEqM : EqOn xm (fv true) U := fun x hx => (hReadM σM hσM hσAeM x hx).1
@@ -377,6 +359,5 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
     rw [hWp, hWm]
     exact ⟨hBoundP word hword x, hBoundM word hword x⟩
 
-run_cmd b625Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSpectralChartSmoothDirac

@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts
-import KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles
-import KnotHolonomy.ProofExecution20261113.S4ProjectorFrames
-import KnotHolonomy.ProofExecution20261113.S4AmbientClifford
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory
@@ -35,23 +32,6 @@ open S4NativeSpinBundles S4LocalTwistedCharts
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B226:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_29ea8b9a36ff_B226_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B226" then
-    IO.FS.withFile "B226_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem plus_column_smooth (a : S4) (i : Fin 2) :
     ContMDiffOn (𝓡 4) ((𝓡 4).prod 𝓘(ℝ, H2)) ∞
@@ -87,7 +67,6 @@ private theorem minus_column_smooth (a : S4) (i : Fin 2) :
   congr 1
   rw [e.symmL_apply hq, e.symmL_apply hq]
 
-run_cmd recordBoundary "LITERAL_COLUMNS_SMOOTH_END"
 
 set_option backward.isDefEq.respectTransparency true in
 private theorem norm_inverse_of_frame (P : S4 → Mat4) [FiberBundle H2 (NativeFiber P)]
@@ -114,7 +93,6 @@ private theorem norm_inverse_of_frame (P : S4 → Mat4) [FiberBundle H2 (NativeF
     _ = ‖frameForward F z‖ := congrArg (fun w : H4 => ‖w‖) hv
     _ = ‖z‖ := hNorm z
 
-run_cmd recordBoundary "FRAME_INVERSE_NORM_END"
 
 private theorem plus_chart_inverse_norm (a p : S4) (hp : p ∈ (plusChart a).baseSet) (z : H2) :
     ‖(plusChart a).symmL ℂ p z‖ = ‖z‖ := by
@@ -145,7 +123,6 @@ private theorem plus_chart_inverse_norm (a p : S4) (hp : p ∈ (plusChart a).bas
     rw [he]
     rfl
 
-run_cmd recordBoundary "PLUS_CHART_ISOMETRY_END"
 
 private theorem minus_chart_inverse_norm (a p : S4) (hp : p ∈ (minusChart a).baseSet) (z : H2) :
     ‖(minusChart a).symmL ℂ p z‖ = ‖z‖ := by
@@ -176,7 +153,6 @@ private theorem minus_chart_inverse_norm (a p : S4) (hp : p ∈ (minusChart a).b
     rw [he]
     rfl
 
-run_cmd recordBoundary "ORIGINAL_CHART_ISOMETRIES_END"
 
 private theorem unitary_columns {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (f : H2 ≃L[ℂ] V) (L : H2 →L[ℂ] V) (hf : ⇑f = ⇑L)
@@ -237,7 +213,5 @@ theorem minus_chart_unitary_columns :
   exact unitary_columns (e.continuousLinearEquivAt ℂ p hp).symm (e.symmL ℂ p)
     (e.symm_continuousLinearEquivAt_eq hp) (minus_chart_inverse_norm a p hp)
 
-run_cmd recordBoundary "UNITARY_COLUMNS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSpinUnitaryColumnsNamespaced

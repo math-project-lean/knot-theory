@@ -1,5 +1,4 @@
 import KnotHolonomy.SourceRevision20261111.SourceNormalConventionContractDefinitions
-import KnotHolonomy.FullContracts20261013.ExceptionalPairing
 import KnotHolonomy.FullContracts20261013.ClassicalUnknotNormalization
 import KnotHolonomy.FullContracts20261013.FloerObjects
 import KnotHolonomy.FullContracts20261013.ClassicalRealization

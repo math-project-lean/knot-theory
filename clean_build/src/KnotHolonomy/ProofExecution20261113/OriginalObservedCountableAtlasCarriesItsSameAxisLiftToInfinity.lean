@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalObservedCountableAtlasGivesItsSameConstantAxisLift
-import KnotHolonomy.ProofExecution20261113.OriginalObservedCountableConnectionHasItsSameInvertedExterior
 
 noncomputable section
 open Set Filter MeasureTheory Matrix Bundle Manifold KnotHolonomy.FullContracts20261013
 open scoped _root_.Topology Manifold ENNReal ContDiff BigOperators InnerProductSpace BoundedContinuousFunction Matrix Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalObservedCountableAtlasCarriesItsSameAxisLiftToInfinity
 

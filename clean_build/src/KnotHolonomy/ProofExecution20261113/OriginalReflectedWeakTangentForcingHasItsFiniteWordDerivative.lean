@@ -12,24 +12,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalReflectedWeakTangentForcingHasItsFiniteWordDerivative
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B990:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_833f104c8601_B990_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B990" then
-    IO.FS.withFile "B990_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev E := S4StereographicMetric.E4
@@ -159,7 +141,6 @@ private theorem factor_weak_pair {r R : ℝ} (hr : 0 < r) (hR : r < R)
       r R q hr hR signed c hc
   exact (hp ℓ.val ℓ.property).2 u v h.1 h.2.1 h.2.2
 
-run_cmd recordBoundary "SAME_B988_SINGLE_DIRECTION_WEAK_RULE_AND_FINITE_PAIRINGS"
 
 private def splitStep (ps : List Split) (ℓ : Dir) : List Split :=
   ps.flatMap fun p => [(p.1 ++ [ℓ], p.2), (p.1, p.2 ++ [ℓ])]
@@ -243,7 +224,6 @@ private theorem proper_left_lt (w : Word) {p : Split}
     · simp
   omega
 
-run_cmd recordBoundary "SPLIT_MULTIPLICITIES_AND_THE_EXACT_EMPTY_RIGHT_CORRECTION"
 
 private def wordDerivative (w : Word) (c : E → ℝ) : E → ℝ :=
   w.foldl (fun g ℓ => d g ℓ.val) c
@@ -287,7 +267,6 @@ private theorem divergence_component_pair {r R : ℝ} (hr : 0 < r) (hR : r < R)
     simp only [factor_unsigned, factor_signed, divergenceCoeff, powerCoeff, hs]
     ring
 
-run_cmd recordBoundary "SAME_A_AND_DIV_A_WORD_FACTORS_WITH_THEIR_ACTUAL_WEAK_PRODUCTS"
 
 set_option linter.unusedTactic false in
 theorem the_actual_reflected_finite_word_forcing_has_its_next_weak_tangent_derivative :
@@ -393,6 +372,5 @@ let E4 := S4StereographicMetric.E4;
     exact weak_pair_eq rfl hNextEq (weak_pair_sub hForce hTerms)
   exact ⟨(hNext ⟨0, by decide⟩).1, fun ℓ => (hNext ℓ).2⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalReflectedWeakTangentForcingHasItsFiniteWordDerivative

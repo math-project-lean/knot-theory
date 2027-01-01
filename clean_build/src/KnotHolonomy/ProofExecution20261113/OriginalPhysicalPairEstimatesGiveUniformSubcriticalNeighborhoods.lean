@@ -1,10 +1,8 @@
 import KnotHolonomy.ProofExecution20261113.OriginalArbitraryCenterMetricHasUniformSmallPhysicalNeighborhoods
-import KnotHolonomy.ProofExecution20261113.OriginalLinearNormalizationKeepsTheActualPhysicalMassOnEverySubregion
-import KnotHolonomy.ProofExecution20261113.OriginalLinearChartTransfersActualWeakRowsNullSetsAndIntegrals
 
 noncomputable section
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 2000000
 open Set Filter MeasureTheory Matrix KnotHolonomy.FullContracts20261013

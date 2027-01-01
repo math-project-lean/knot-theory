@@ -31,12 +31,6 @@ open KnotHolonomy.Handoff20261011.TargetCanonicalMeridian
 open KnotHolonomy.Handoff20261011.TargetCanonicalMeridian.Annular
 open KnotHolonomy.Family.KnotExteriorPeripheralLoops
 
-#eval do
-  IO.FS.createDirAll "_tmp_preferred_boundary_closing"
-  IO.FS.writeFile "_tmp_preferred_boundary_closing/stage_00.txt" "ELAB_STAGE_CLOSING_00_IMPORTS_AND_OPTIONS\n"
-  IO.println "ELAB_STAGE_CLOSING_00_IMPORTS_AND_OPTIONS"
-  (← IO.getStdout).flush
-
 /-- The original movie and original fixed path instantiate all typed geometric stages,
 with the original core winding +1 and the original joining path unchanged. -/
 private theorem exists_actual_endpoint_framed_boundary (m : ℕ) (hm : 2 ≤ m) :
@@ -152,12 +146,6 @@ private theorem exists_actual_endpoint_framed_boundary (m : ℕ) (hm : 2 ≤ m) 
       (FundamentalGroup.fromPath ⟦ℓsource⟧)
   exact transport_concatenation α β γ ℓsource ℓsmall hsmall hγ
 
-#eval do
-  IO.FS.createDirAll "_tmp_preferred_boundary_closing"
-  IO.FS.writeFile "_tmp_preferred_boundary_closing/stage_01.txt" "ELAB_STAGE_CLOSING_01_ACTUAL_ENDPOINT_FRAMED_BOUNDARY\n"
-  IO.println "ELAB_STAGE_CLOSING_01_ACTUAL_ENDPOINT_FRAMED_BOUNDARY"
-  (← IO.getStdout).flush
-
 /-- The whole actual movie and literal endpoint reflection produce an actual
 boundary torus class, with core degree +1, for the source framed longitude. -/
 theorem exists_actual_target_framed_boundary (m : ℕ) (hm : 2 ≤ m) :
@@ -188,12 +176,6 @@ theorem exists_actual_target_framed_boundary (m : ℕ) (hm : 2 ≤ m) :
       (complementFramedLongitude (OrientedDoubleTwistEmbedding.actualRepresentative m))).symm
   exact hboundary.trans (htransport.trans hfold)
 
-#eval do
-  IO.FS.createDirAll "_tmp_preferred_boundary_closing"
-  IO.FS.writeFile "_tmp_preferred_boundary_closing/stage_02.txt" "ELAB_STAGE_CLOSING_02_ACTUAL_TARGET_FRAMED_BOUNDARY\n"
-  IO.println "ELAB_STAGE_CLOSING_02_ACTUAL_TARGET_FRAMED_BOUNDARY"
-  (← IO.getStdout).flush
-
 /-- The exact original PreferredBoundaryTransportGoal, with its original actual
 based equivalence and unchanged source correction integer. -/
 theorem preferredBoundaryTransportGoal (m : ℕ) (hm : 2 ≤ m) :
@@ -221,12 +203,6 @@ theorem preferredBoundaryTransportGoal (m : ℕ) (hm : 2 ≤ m) :
     rw [KnotHolonomy.Family.KnotFramingCorrection.correctedComplementLongitude_eq,
       map_mul, map_zpow, canonicalActualTargetGroupEquiv_meridian]
     simp only [inv_zpow, zpow_neg, inv_inv]
-
-#eval do
-  IO.FS.createDirAll "_tmp_preferred_boundary_closing"
-  IO.FS.writeFile "_tmp_preferred_boundary_closing/stage_03.txt" "ELAB_STAGE_CLOSING_03_ORIGINAL_BOUNDARY_TRANSPORT_GOAL\n"
-  IO.println "ELAB_STAGE_CLOSING_03_ORIGINAL_BOUNDARY_TRANSPORT_GOAL"
-  (← IO.getStdout).flush
 
 #check exists_actual_target_framed_boundary
 #check preferredBoundaryTransportGoal

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
 import KnotHolonomy.ProofExecution20261113.S4TwistedDirac
@@ -63,20 +62,6 @@ open scoped Bundle
 open scoped KnotHolonomy.ProofExecution20261113.S4RoundVolume
 open scoped NNReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B531:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2d666d938605_B531_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B531" then
-    IO.FS.withFile "B531_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem exists_same_original_counted_native_dirac_with_actual_heat_semigroup :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -388,8 +373,6 @@ theorem exists_same_original_counted_native_dirac_with_actual_heat_semigroup :
               (∀ (x : H) (j : I), b.repr (U x) j =
                 ((ev j : ℂ) ^ 2 * (Real.exp (-(t : ℝ) * (ev j) ^ 2) : ℂ)) * b.repr x j)))
               ) := by
-  run_tac do
-    liftM (recordBoundary "PROOF_ENTERED")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -419,8 +402,6 @@ theorem exists_same_original_counted_native_dirac_with_actual_heat_semigroup :
   letI : InnerProductSpace ℂ SM := iSM
   letI : InnerProductSpace ℂ JP := iJP
   letI : InnerProductSpace ℂ JM := iJM
-  run_tac do
-    liftM (recordBoundary "SAME_NATIVE_HILBERT_WITNESSES")
   obtain ⟨IP, IM, encP, encM, evP, evM, hMeasurements⟩ := hNative
   refine ⟨IP, IM, encP, encM, evP, evM, ?_⟩
   obtain ⟨hEncP, hInnerP, hNormP, hJetInnerP, hJetNormP, hEvalP, hGClosedP, hHCompleteP, hHNormP,
@@ -462,13 +443,9 @@ theorem exists_same_original_counted_native_dirac_with_actual_heat_semigroup :
     hInnerK, hNormK, hGraphK, ?_⟩
   obtain ⟨hCountable, hFinitePositive, b, ev, hEigen, hCount⟩ := hSpectral
   refine ⟨hCountable, hFinitePositive, b, ev, hEigen, ?_⟩
-  run_tac do
-    liftM (recordBoundary "SAME_DIRAC_AND_EIGENBASIS")
   obtain ⟨nAtlas, C₀, Ccount, approx, hC₀, hCcount, hFiniteDim, hRank, hError, hBand, hSummable⟩ :=
     hCount
   refine ⟨nAtlas, C₀, Ccount, approx, hC₀, hCcount, hFiniteDim, hRank, hError, hBand, hSummable, ?_⟩
-  run_tac do
-    liftM (recordBoundary "RETAINED_SAME_COUNT_AND_HEAT_WEIGHTS")
   let H := WithLp 2 (SP × SM)
   have hDirac :=
     SameDiracGraphExactHilbertSpectralDomain.original_same_dirac_exact_hilbert_spectral_graph_and_domain
@@ -477,8 +454,6 @@ theorem exists_same_original_counted_native_dirac_with_actual_heat_semigroup :
   obtain ⟨P, hComposition, hClosed, hSquareGraph, hSquareDomain⟩ :=
     SameDiracSquareExactSpectralGraphAndDomain.original_same_dirac_square_has_exact_closed_spectral_graph
       H _ D b ev hBlockDense hBlockClosed hSelfAdjoint (fun k => (hEigen k).2.1)
-  run_tac do
-    liftM (recordBoundary "ACTUAL_SAME_DIRAC_SQUARE_AND_CLOSED_DOMAIN")
   obtain ⟨HT, hPositive, hCoeff, hBasis, hZero, hSemigroup⟩ :=
     SameDiracExactPositiveHeatMultiplierSemigroup.original_same_eigenbasis_exact_positive_heat_multiplier_semigroup
       H _ b ev
@@ -491,6 +466,5 @@ theorem exists_same_original_counted_native_dirac_with_actual_heat_semigroup :
   exact ⟨P, HT, hComposition, hClosed, hSquareGraph, hSquareDomain,
     hPositive, hCoeff, hBasis, hZero, hSemigroup, hContinuous, hIntoSquare⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeDiracActualSpectralHeatSemigroup

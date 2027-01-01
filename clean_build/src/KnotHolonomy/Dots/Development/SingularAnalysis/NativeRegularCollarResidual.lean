@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.NativeRegularGaugeDerivative
 import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeReferenceCoefficients
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeCoveredMetric
 
 /-! Actual collar coefficients on the fixed compatible cover, with the complete
 longitudinal covector and every real auxiliary angular residual retained. -/

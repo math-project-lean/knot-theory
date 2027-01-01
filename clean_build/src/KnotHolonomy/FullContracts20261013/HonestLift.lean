@@ -1,9 +1,6 @@
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 import KnotHolonomy.ProofContracts20261013.AnalyticRetainedPath
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeComplementCurvature
 import KnotHolonomy.Dots.Development.ChernSimonsFunctional.RelativeDensity
-import KnotHolonomy.Dots.ParameterDomain
-import KnotHolonomy.ConcretePhase
 
 /-!
 A based lift is a genuine endpoint-relative path-homotopy class.  Its fiber

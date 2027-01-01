@@ -11,7 +11,7 @@ open MeasureTheory Filter Set
 open scoped ContDiff MeasureTheory Topology
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
@@ -19,23 +19,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSmoothSobolevCutoff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B314:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e3b61014ff00_B314_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B314" then
-    IO.FS.withFile "B314_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev fixedBump : ContDiffBump (0 : E4) :=
   ⟨1, 2, by norm_num, by norm_num⟩
@@ -105,7 +88,6 @@ private theorem cutProduct_eventually_eq (g : E4 → ℝ) (x : E4) :
   show cut n y * g y = g y
   rw [hValue, one_mul]
 
-run_cmd recordBoundary "FIXED_DILATED_CUTOFF_AND_EVENTUAL_LOCAL_EQUALITY_END"
 
 private theorem cut_directional (n : ℕ) (i : Fin 4) (x : E4) :
     D (cut n) i x = scale n * D fixedBump i (scale n • x) := by
@@ -184,7 +166,6 @@ private theorem cutoff_jet_error_bound {g : E4 → ℝ} (hg : ContDiff ℝ ∞ g
     (a + b) ^ 2 ≤ 2 * a ^ 2 + 2 * b ^ 2 := by nlinarith [sq_nonneg (a - b)]
     _ ≤ _ := by linarith
 
-run_cmd recordBoundary "EXACT_DERIVATIVE_ERRORS_AND_UNIFORM_SQUARE_DOMINATORS_END"
 
 private theorem integral_tendsto_zero_of_dominated (F : ℕ → E4 → ℝ) (bound : E4 → ℝ)
     (hf : ∀ n, Continuous (F n)) (hBound : ∀ n x, ‖F n x‖ ≤ bound x)
@@ -236,7 +217,6 @@ private theorem cutProduct_jet_limit {g : E4 → ℝ} (hg : ContDiff ℝ ∞ g)
       rw [hn.fderiv_eq]
     rw [hDeriv, sub_self, zero_pow (by decide : (2 : ℕ) ≠ 0)]
 
-run_cmd recordBoundary "VALUE_AND_FOUR_FIRST_JET_SQUARE_INTEGRAL_LIMITS_END"
 
 theorem original_smooth_l2_first_jet_cutoff_approximation :
     ∀ g : E4 → ℝ, ContDiff ℝ ∞ g → MemLp g 2 volume →
@@ -252,6 +232,5 @@ theorem original_smooth_l2_first_jet_cutoff_approximation :
   refine ⟨fun n => ⟨cutProduct_smooth hg n, cutProduct_compact g n⟩,
     cutProduct_value_limit hg hL2, fun i => cutProduct_jet_limit hg hL2 i (hDL2 i)⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSmoothSobolevCutoff

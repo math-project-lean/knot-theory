@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeBracketTensorHasItsLiteralFirstCovariantLeibnizRule
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeOrbifoldTensorsHaveAllTheirNestedCovariantJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientLocalH1L4
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -19,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarHessianDiff
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1491:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_35abd7b61233_B1491_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open private orbifold_add from KnotHolonomy.ProofExecution20261113.AdjointCoreSubspace
 
@@ -76,7 +63,6 @@ private theorem swap_pair {V : Type*} (x y : V) :
   · simp [Equiv.swap_apply_left]
   · simp [Equiv.swap_apply_right]
 
-run_cmd recordBoundary "ORDERED_FIN_ONE_AND_TWO_SLOTS_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -221,7 +207,6 @@ theorem the_actual_native_scalar_hessian_and_laplacian_differences_use_the_same_
     rw [append_single_empty, cons_single, cons_empty] at hr
     rw [hUVal, hVVal]
     exact hr
-  run_tac liftM (recordBoundary "EXACT_FOUR_BRACKET_TENSORS_AND_FIRST_BRACKET_JET")
   let τ : Fin 2 ≃ Fin 2 := Equiv.swap 0 1
   let Vswap : Tensor 2 := fun q => (V q).domDomCongr τ
   have hVswap (q : P) (x y : Tan q) : Vswap q ![x,y] = V q ![y,x] :=
@@ -319,7 +304,6 @@ theorem the_actual_native_scalar_hessian_and_laplacian_differences_use_the_same_
         rw [← hx, hbStep, hbJet, hx]
         simp only [H, add_apply, hVswap]
         abel
-  run_tac liftM (recordBoundary "NATIVE_HESSIAN_DIFFERENCE_WITH_SAME_LEVI_CIVITA_CORRECTION")
   refine ⟨b,U,V,W,hb,hbOrb,hU,hUOrb,hV,hVOrb,hW,hWOrb,hbVal,
     fun q x y => ⟨hUVal q x y,hVVal q x y,hWVal q x y⟩,hHS,hHOrb,hH,?_⟩
   funext q
@@ -345,7 +329,5 @@ theorem the_actual_native_scalar_hessian_and_laplacian_differences_use_the_same_
   rw [← hSum]
   abel
 
-run_cmd recordBoundary "SAME_ORIGINAL_METRIC_TRACE_GIVES_NATIVE_LAPLACIAN_DIFFERENCE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarHessianDifferenceIsTheExactFourBracketTensors

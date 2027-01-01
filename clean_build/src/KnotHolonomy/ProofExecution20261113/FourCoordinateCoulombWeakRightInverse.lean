@@ -11,7 +11,7 @@ open MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
@@ -23,23 +23,6 @@ local instance b371LpTwelve : Fact (1 ≤ (12 : ENNReal)) := ⟨by norm_num⟩
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombWeakRightInverse
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B371:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2b24205e37c3_B371_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B371" then
-    IO.FS.withFile "B371_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def directional (f : E4 → ℝ) (i : Fin 4) (x : E4) : ℝ :=
   fderiv ℝ f x (basis i)
@@ -101,7 +84,6 @@ private theorem first_directional_green (g φ : E4 → ℝ)
   rw [hComm]
   linarith
 
-run_cmd recordBoundary "ACTUAL_B215_GREEN_ON_COMPACT_TESTS_END"
 
 
 private abbrev μ : Measure E4 := volume
@@ -147,7 +129,6 @@ private theorem test_product_integrable {ψ : E4 → ℝ} (hψ : MemLp ψ (dualE
 
 end Pairing
 
-run_cmd recordBoundary "ACTUAL_HOLDER_PAIRINGS_AND_INTEGRABLE_TEST_PRODUCTS_END"
 
 
 private abbrev RawField := Fin 4 → E4 → ℝ
@@ -199,7 +180,6 @@ private abbrev GradientMatch (p : ENNReal) [Fact (1 ≤ p)]
     ∀ (hg : ∀ a, MemLp (g a) p μ) (j i : Fin 4),
       (fun x : E4 => G (coreLift p g hg) j i x) =ᵐ[μ] directional (Q g i) j
 
-run_cmd recordBoundary "ACTUAL_FINITE_PRODUCT_DENSE_SMOOTH_CORE_END"
 
 private theorem weak_gradient_component {p r : ENNReal} [Fact (1 ≤ p)] [Fact (1 ≤ r)]
     (hp : p ≠ ⊤) (Q : RawField → RawField)
@@ -245,7 +225,6 @@ private theorem weak_gradient_component {p r : ENNReal} [Fact (1 ≤ p)] [Fact (
   exact ⟨test_product_integrable p hTest (G u j i),
     test_product_integrable r hTestDeriv (R u i), (hLeft u).symm.trans (hEq.trans (hRight u))⟩
 
-run_cmd recordBoundary "ACTUAL_WEAK_DERIVATIVE_ON_WHOLE_ORIGINAL_INPUTS_END"
 
 
 private def firstOrderAssembly (p : ENNReal) [Fact (1 ≤ p)] (A : Coefficients) (a : Fin 4) :
@@ -312,7 +291,6 @@ private theorem right_inverse_component {p : ENNReal} [Fact (1 ≤ p)] (hp : p �
   rw [hEq] at hVal
   exact hVal
 
-run_cmd recordBoundary "ACTUAL_FINITE_FIRST_ORDER_MAP_AND_DENSE_RIGHT_INVERSE_END"
 
 private theorem weak_and_right_inverse {p r : ENNReal} [Fact (1 ≤ p)] [Fact (1 ≤ r)]
     (hp : p ≠ ⊤) (A : Coefficients) (Q : RawField → RawField) (hKernel : SmoothKernel A Q)
@@ -368,7 +346,6 @@ theorem original_coulomb_weak_right_inverse_l2 :
     exact ⟨(hCore g hg hc).1, (hCore g hg hc).2.1⟩
   exact weak_and_right_inverse (p := 2) (r := 4) (by norm_num) A Q hKernel R G hR hG
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_L2_WHOLE_WEAK_AND_RIGHT_INVERSE_END"
 
 theorem original_coulomb_weak_right_inverse_l3 :
     let μ : Measure E4 := volume;
@@ -411,9 +388,7 @@ theorem original_coulomb_weak_right_inverse_l3 :
     exact ⟨(hCore g hg hc).1, (hCore g hg hc).2.1⟩
   exact weak_and_right_inverse (p := 3) (r := 12) (by norm_num) A Q hKernel R G hR hG
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_L3_WHOLE_WEAK_AND_RIGHT_INVERSE_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombWeakRightInverse
 

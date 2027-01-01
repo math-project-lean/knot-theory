@@ -89,7 +89,7 @@ def ExpectedActualMovingRescalingHasOnePhysicalMetricAndForcingStage : Prop :=
                 ∀ i j : Fin 4, G (rot γ x) i j = ∑ k : Fin 4, ∑ l : Fin 4,
                   rotationEntry (rot γ) i k * G x k l * rotationEntry (rot γ) j l
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option maxHeartbeats 5000000
 

@@ -1,9 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2HasItsActualBoundedFullCoverOrdinaryJetRead
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyFourierInverseReturnsToItsActualPhysicalH2
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarSameAffineHaarChartReadsAndReturnsItsPhysicalL2
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisDeckAveragingPreservesAllThreeMeasuredJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDSameFullAxisScalarDescentsEnterTheMeasuredH2Core
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -18,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeReadAndHaarRe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1181:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8cc19207e71a_B1181_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V := Model 4
 private abbrev Color := EuclideanSpace ℝ (Fin ASDDomains.coefficientDimension)
@@ -102,7 +86,6 @@ private theorem cutSecond_apply {F G : Type*} [NormedAddCommGroup F] [NormedSpac
     ContinuousLinearMap.smulRightL_apply_apply, ContinuousLinearMap.flip_apply]
   rw [(slot1168% "along_twice") hχ w z x]
 
-run_cmd recordBoundary "LITERAL_DIRECTIONAL_AFFINE_AND_CUTOFF_FIELDS"
 
 set_option maxHeartbeats 7000000 in
 private theorem rough_cutoff_slots {H F G : Type*}
@@ -170,7 +153,6 @@ private theorem rough_cutoff_slots {H F G : Type*}
     refine hh.trans (Filter.Eventually.of_forall fun x => ?_)
     simp only [cutSecond_apply out hχ, map_add, map_smul, add_assoc, Function.comp_apply]
 
-run_cmd recordBoundary "ALL_ROUGH_AFFINE_CUTOFF_SLOTS_CHECKED"
 
 private theorem mem_of_coe_ae {F : Type*} [NormedAddCommGroup F] {μ : Measure V}
     {a : Lp F 2 μ} {f : V → F} (hf : (fun x => a x) =ᵐ[μ] f) : MemLp f 2 μ :=
@@ -197,7 +179,6 @@ private theorem unique_measured_limit {F : Type*} [NormedAddCommGroup F] {μ : M
   rw [tendsto_nhds_unique h h']
   exact MemLp.coeFn_toLp hg
 
-run_cmd recordBoundary "NATIVE_LP_LIMIT_UNIQUENESS_CHECKED"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -339,7 +320,6 @@ private def literalOriginalJudgment : Prop :=
               Tendsto (fun n => ASDDomains.jetMap E J S.atlas g μ Aref Dref 0 2 (a n))
                 atTop (𝓝 ((R f).val))
 
-run_cmd recordBoundary "ORIGINAL_LITERAL_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -415,7 +395,6 @@ theorem the_same_native_return_and_forward_read_agree_in_all_literal_chart_jet_s
   refine ⟨R, ?_⟩
   intro f
   obtain ⟨vseq,V0,V1,V2,core,hv,h0,h1,h2,t0,t1,t2,hCoreValue,hCoreTendsto⟩ := hRAp f
-  run_tac liftM (recordBoundary "ACTUAL_FORWARD_NATIVE_RETURN_AND_SMOOTH_CORES_SELECTED")
   obtain ⟨hEmb, hMP, hLeft, hRight, readColor0, _, hRead, _, _, _, _, _⟩ :=
     OriginalASDScalarSameAffineHaarChartReadsAndReturnsItsPhysicalL2.the_same_affine_physical_Haar_chart_has_its_exact_measured_read_and_return
       Color x0 L hjac hvol Q hQ hBox
@@ -451,7 +430,6 @@ theorem the_same_native_return_and_forward_read_agree_in_all_literal_chart_jet_s
       filter_upwards [ae_restrict_mem (μ := (volume : Measure V)) hQ.isClosed.measurableSet] with x hQx
       exact congrArg w (hBack x hQx)
     exact (slot1168% "mapMeasured_ae") μQ out readColor a hz
-  run_tac liftM (recordBoundary "ACTUAL_HAAR_READ_OF_SAME_VALUES_AND_EXACT_BACK_POINT")
   let prep : Slots H →L[ℝ] Local :=
     ((slot1168% "cutoffSlots") hQ χ hχ).comp ((slot1168% "composeSlots") readTensor L)
   let cut (w : V → Color) : V → Tensor := fun x => χ x • out (w (back x))
@@ -503,7 +481,6 @@ theorem the_same_native_return_and_forward_read_agree_in_all_literal_chart_jet_s
     exact ⟨hSmoothCut n, hSuppCut n, mem_of_coe_ae (hPre n).1,
       fun i => mem_of_coe_ae ((hPre n).2.1 i),
       fun i j => mem_of_coe_ae ((hPre n).2.2 i j)⟩
-  run_tac liftM (recordBoundary "SAME_PRE_AVERAGE_21_MEASURED_JETS_CONVERGE")
   have hAvg :=
     OriginalASDScalarFullAxisDeckAveragingPreservesAllThreeMeasuredJets.the_same_finite_full_axis_average_preserves_value_and_both_derivative_limits
       Gamma μQ (fun g => (hDeck g).2) Q hQ (fun g => (hDeck g).1)
@@ -554,7 +531,6 @@ theorem the_same_native_return_and_forward_read_agree_in_all_literal_chart_jet_s
     intro z v
     rw [hSameCore n]
     exact ((hDesc n).2.2.2.2 z v).symm
-  run_tac liftM (recordBoundary "SAME_NATIVE_CORES_DESCEND_WITH_ACTUAL_SUPPORT_AND_READ")
   have hEq0 := unique_measured_limit ((p0.tendsto _).comp hReadTendsto)
     (fun n => (hMeasured n).1) hAvg.2.1 hAvg.2.2.2.2.1
   have hEq1 (i : Fin 4) := unique_measured_limit (((p1 i).tendsto _).comp hReadTendsto)
@@ -571,7 +547,5 @@ theorem the_same_native_return_and_forward_read_agree_in_all_literal_chart_jet_s
     simpa only [axis_eq, fA, cutFirst_apply, readD_apply, encEq, a, A, d, along, tau, back, Function.comp_apply] using hEq1 i
   · intro i j
     simpa only [axis_eq, fB, cutSecond_apply out hχ, readD_apply, readT_apply, encEq, a, A, B, d, along, tau, back, Function.comp_apply] using hEq2 i j
-  run_tac liftM (recordBoundary "ORIGINAL_ALL_21_SLOT_LIMIT_EQUALITIES_TYPED")
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeReadAndHaarRestoreAgreeInAllTwentyOneSlots

@@ -1,5 +1,4 @@
 import Lean4.SplitPath.split_dipath
-import Lean4.fraction
 import Lean4.fraction_equalities
 
 /-

@@ -1,7 +1,5 @@
 import Mathlib.Tactic.FinCases
 import KnotHolonomy.ProofExecution20261113.OriginalEndGraphPrimitiveRecoversItsPhysicalCurl
-import KnotHolonomy.ProofExecution20261113.OriginalEndScalarOneFormGraphHasItsActualLinearCore
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframeRegularity
 
 noncomputable section
 set_option autoImplicit false

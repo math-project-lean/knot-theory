@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftPreservesEveryCompletedNativeScalarJetNorm
 import KnotHolonomy.ProofExecution20261113.OriginalASDAllOrderWeakCoverReadIdentifiesItsExactPhysicalZeroSlot
-import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredWeakFirstJetsExtendAcrossTheActualDeletedAxis
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedInverseSuppliesItsFullAxisReferencePair
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceWeakPairMovesToTheSameEndChart
 
@@ -23,18 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftReadsTheS
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1506:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1d31a5a8e8bb_B1506_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113.PhysicalTangentMetric
@@ -445,7 +432,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
   have hK1 : 0 ≤ K1 := by positivity
   let Cbound := 1 + (8 / c) * (K1^2 + K0^2)
   have hCbound : 0 < Cbound := by dsimp [Cbound]; positivity
-  run_tac liftM (recordBoundary "ACTUAL_METRIC_DENSITY_AND_CONNECTION_BOUNDS_BEFORE_TRANSLATION")
   refine ⟨Cbound,hCbound,?_⟩
   intro a ha f Read tail hSource hTarget hf hfi hMetric hForward hReadIso hRead push hPush target flat phys mZ
   have hFSource {q : P} (hq : q ∈ O) : q ∈ f.source := hSource.symm ▸ hOreg hq
@@ -541,7 +527,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
   have hQMP : Measure.QuasiMeasurePreserving r mZ μ :=
     ⟨hRmeas,(hDom.trans Measure.restrict_le_self).absolutelyContinuous⟩
   have hr (z : Off) (hz : z.val ∈ W) : r z = f (pc z) := hPushOn (hOreg (hpc z hz))
-  run_tac liftM (recordBoundary "SAME_RESTRICTED_CONE_MEASURE_AND_TARGET_SHIFT")
   let rank := ASDDomains.coefficientDimension
   let color := ASDDomains.coefficientBasis
   let readFiber (q : P) := CFCMetricReadout.originalFiberIsometry (V := ASDAdjoint.Fiber E) ad q color
@@ -589,7 +574,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
         refine mul_le_mul ?_ (hSlot l y) (norm_nonneg _) (norm_nonneg _)
         exact (norm_inner_le_norm _ _).trans_eq (by rw [(b q).norm_eq_one l,one_mul])
       _ = _ := by simp [mul_assoc]
-  run_tac liftM (recordBoundary "RANK_ONE_CFC_EVALUATION_NORM")
   have hE1 (v : Tensor) (hv : CovariantSobolev.SmoothTensor ad v) (q : P)
       (w : TangentSpace (𝓡 4) q) :
       E1 q w (first v q) = CovariantSobolev.jetAt ad g Dref.val v 1 q (fun _ => w) := by
@@ -628,7 +612,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
       rw [map_sum]
       simp only [map_smul]
     exact hsum.symm.trans (congrArg d' hExpand)
-  run_tac liftM (recordBoundary "RANK_ONE_CFC_EVALUATION_VALUE")
   have hEndExists (q : region e) : ∃ L : ASDAdjoint.Fiber E q.val ≃ₗᵢ[ℝ] ad,
       ∀ x, originalActualAdjointEndCoefficient E e q.val x = L x := by
     obtain ⟨z,hz,_,hq⟩ := (hRegion e q.val).mp q.property
@@ -674,7 +657,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
       (hEnd (qIn z hz) p).trans ((End (qIn z hz)).apply_symm_apply k)
     exact (congrArg (fun v => I (originalActualAdjointEndCoefficient E e (pc z) v)) hIn).trans
       ((congrArg I hEnd₀).trans (I.apply_symm_apply _))
-  run_tac liftM (recordBoundary "EXACT_END_RANK_ZERO_LINEAR_READ")
   have hR₁norm (z : Off) (hz : z.val ∈ W) (i : Fin 4) (y : Z₁) : ‖R₁ z i y‖ ≤ K1 * ‖y‖ := by
     let k := E1 (f (pc z)) (ψ z i) y
     let l := End (qOut z hz) k
@@ -698,7 +680,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
     have hn := (sq_le_sq₀ (norm_nonneg _) hN.le).mp hs
     exact (hE1norm (f (pc z)) (ψ z i) y).trans
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hn (by norm_num)) (norm_nonneg _))
-  run_tac liftM (recordBoundary "EXACT_END_RANK_ONE_METRIC_BOUND")
   have hSmooth (v v₀ : Tensor) (hv : CovariantSobolev.SmoothTensor ad v)
       (hv₀ : CovariantSobolev.SmoothTensor ad v₀) (z : Off) (hz : z.val ∈ W)
       (hnear : ∀ᶠ q in 𝓝 (pc z), v₀ q = originalActualAdjointTensorPullback E J e f v q) :
@@ -744,7 +725,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
       apply (End (qIn z hz)).injective
       rw [LinearIsometryEquiv.apply_symm_apply,hE1 v hv]
       exact (hEnd (qOut z hz) _).symm.trans (h1.trans (hEnd (qIn z hz) _))
-  run_tac liftM (recordBoundary "SAME_END_AND_CFC_RANK_ZERO_AND_ONE_POINTWISE_MAPS")
   let Woff := W \ Axis
   have hOffO : IsOpen A := C.offAxis_open
   have hWoffEq : Woff = W ∩ A := by
@@ -900,7 +880,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
       exact DFunLike.congr_fun (fderivWithin_of_isOpen hWoffO hq).symm (d i)
     exact (hC.comp continuous_subtype_val.continuousOn (fun z hz => hOffW z hz)).aestronglyMeasurable
       (hW.measurableSet.preimage hEmb.measurable)
-  run_tac liftM (recordBoundary "PUNCTURED_SMOOTH_CORE_JETS_AND_EXACT_NATIVE_CONNECTION_TERM")
   have hPullMem {Y : Type} [NormedAddCommGroup Y] (y : Lp Y 2 μ) :
       MemLp (fun z => y (r z)) 2 mZ :=
     ((Lp.memLp y).mono_measure (hDom.trans Measure.restrict_le_self)).comp_of_map hRmeas.aemeasurable
@@ -979,7 +958,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
   refine ⟨R₀,R₁,G₀,hTargetOpen,hPushO,hR₀,hR₀end,hSmooth,?_,?_⟩
   · intro y
     exact ⟨hG₀Read y,hGflat y, (hGeng y).trans (le_mul_of_one_le_left (hEngNonneg y) hOneLe)⟩
-  run_tac liftM (recordBoundary "ACTUAL_RANK_ZERO_MAP_ON_ARBITRARY_COMPLETED_NATIVE_L2")
   intro Jet Native X hX
   let cIn (v : aCore 2) : X :=
     ⟨aMap 2 v, by
@@ -1089,7 +1067,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
         _ ≤ Cder * (‖p0‖^2 * ‖x‖^2 + ‖p1‖^2 * ‖x‖^2) :=
           mul_le_mul_of_nonneg_left (add_le_add hN0 hN1) hCder
         _ = _ := by ring)
-  run_tac liftM (recordBoundary "SAME_FOUR_BOUNDED_MEASURED_DERIVATIVE_MAPS_WITH_TARGET_ENERGY")
   have hResult (i : Fin 4) (x : X) :
       (fun z : Off => DCLM i x z.val) =ᵐ[mZ] fun z =>
         R₁ z i (p1 x (f (pc z))) - B z.val (d i) (G₀ (p0 x) z.val) := by
@@ -1099,7 +1076,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
     have h0' : R₀ z (p0 x (r z)) = G₀ (p0 x) z.val :=
       (congrArg (fun q => R₀ z (p0 x q)) (hr z hz)).trans h0.symm
     exact hD.trans (congrArg₂ (fun a b : ad => a-b) h1 (congrArg (B z.val (d i)) h0'))
-  run_tac liftM (recordBoundary "EXACT_AE_DERIVATIVE_VALUES_AND_CONNECTION_READ")
   have hBackFlat {t : V → Prop} : (∀ᵐ v ∂flat, t v) ↔ ∀ᵐ z ∂flatOff, t (inc z) := by
     rw [← hFlatMP.map_eq,hEmb.ae_map_iff]
   have hGcore (v : aCore 2) :
@@ -1110,7 +1086,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
       (fun z => DCLM i (cIn v) z) =ᵐ[flat] fun z => fderiv ℝ (sectionRead v.val.val) z (d i) := by
     apply hBackFlat.mpr
     exact (hULread i (cIn v)).trans (hFlatAC.ae_eq (hMappedFirst v i))
-  run_tac liftM (recordBoundary "ORIGINAL_CORE_AE_VALUE_AND_DERIVATIVE_ON_FLAT_COVER")
   have hWeak (i : Fin 4) (v : V → ad) (hv : Test Woff v) (x : X) :
       (∫ z : V, inner ℝ (DCLM i x z) (v z) ∂flat) =
         -(∫ z : V, inner ℝ (G₀ (p0 x) z) (fderiv ℝ v z (d i)) ∂flat) := by
@@ -1119,7 +1094,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
       (show flat ≤ vol from Measure.restrict_le_self) (p := 2))
     have hR := pair_continuous_of_measure_le_smul hRat hFlatLe ((hDiff.memLp_of_hasCompactSupport (hv.2.1.fderiv_apply ℝ (d i))).mono_measure
       (show flat ≤ vol from Measure.restrict_le_self) (p := 2))
-    run_tac liftM (recordBoundary "NATIVE_PHYSICAL_TO_FLAT_TEST_PAIRINGS_CONTINUOUS")
     have hSet : IsClosed {x : X |
         (∫ z : V, inner ℝ (DCLM i x z) (v z) ∂flat) =
           -(∫ z : V, inner ℝ (G₀ (p0 x) z) (fderiv ℝ v z (d i)) ∂flat)} :=
@@ -1128,7 +1102,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
     apply hSet.mem_of_tendsto hu
     apply Eventually.of_forall
     intro k
-    run_tac liftM (recordBoundary "ACTUAL_GRAPH_CORE_LIMIT_FOR_FIXED_TEST")
     have hS := local_weak (W := W) hWoffO
       (hLocal (u k).val.val (u k).val.property.1) hv.1 hv.2.1
       (fun q hq => (hv.2.2 hq).1) hv.2.2 (d i)
@@ -1139,7 +1112,6 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
         ∫ z : V, inner ℝ (sectionRead (u k).val.val z) (fderiv ℝ v z (d i)) ∂flat :=
       integral_congr_ae ((hGcore (u k)).mono (fun z hz => congrArg (fun y => inner ℝ y (fderiv ℝ v z (d i))) hz))
     exact hL'.trans (hS.trans (congrArg Neg.neg hR'.symm))
-  run_tac liftM (recordBoundary "WEAK_PAIRING_ON_ACTUAL_COMPACT_SMOOTH_TESTS")
   intro x uG
   refine ⟨fun i => DCLM i x, fun i => hResult i x, fun i v hv => hWeak i v hv x, ?_⟩
   change ‖G₀ (p0 x)‖^2 + (∑ i : Fin 4, ‖Ulin i x‖^2) ≤ Cbound * (eng (p0 x) + eng (p1 x))
@@ -1151,6 +1123,5 @@ theorem the_same_translated_original_low_scalar_and_its_first_jet_give_the_actua
     _ ≤ (eng (p0 x) + eng (p1 x)) + 4 * (Cder * (eng (p0 x) + eng (p1 x))) :=
       add_le_add (le_add_of_nonneg_right (hEngNonneg (p1 x))) le_rfl
     _ = _ := by dsimp only [Cbound,Cder]; ring
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftReadsTheSameLowValueAndFirstJetOnTheAxisCover

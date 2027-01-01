@@ -1,9 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0608OriginalD0ClosedRange
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeHessianGreen
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeGaugeGreenIntegral
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeCurlGreenIntegral
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeOriginalFlatComplex
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeHilbertConnection
 import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 noncomputable section

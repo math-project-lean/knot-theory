@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedStereographicDiracOperator
-import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
 import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
@@ -22,24 +21,10 @@ attribute [local instance]
 
 set_option debug.skipKernelTC false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B661:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9b9e8cf88fdb_B661_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B661" then
-    IO.FS.withFile "B661_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4ProjectedNativeDiracChartCompatibility
 
 universe u
 
-run_cmd recordBoundary "BEGIN"
 
 private abbrev PhysicalE := EuclideanSpace ℝ (Fin 4)
 
@@ -135,7 +120,6 @@ private theorem ambient_postcompose
 
 end CovariantReadout
 
-run_cmd recordBoundary "PHYSICAL_GERM_AND_NATIVE_COVARIANT_LINEARITY"
 
 private def compatibilityClaim : Prop :=
     let S4 := S4StereographicMetric.S4
@@ -329,7 +313,6 @@ theorem same_native_projected_dirac_has_exact_two_chart_applications_for_all_smo
     change P q (XiAmb (WithLp.toLp 2 (IP q y, IM q z))) =
       XiAmb (WithLp.toLp 2 (IP q y, IM q z))
     rw [hP q (IP q y) (IM q z), hJP q y, hJM q z]
-  run_tac do liftM (recordBoundary "ACTUAL_NATIVE_J_READ_DIRAC_I_SMOOTH_AND_PROJECTED")
 
   have hZeroGerm (f : S4 → Famb) (hf : ContMDiff (𝓡 4) 𝓘(ℝ, Famb) ∞ f) (q : S4)
       (h : f =ᶠ[𝓝 q] (fun _ => 0)) : Dnat f q = 0 := by
@@ -398,7 +381,6 @@ theorem same_native_projected_dirac_has_exact_two_chart_applications_for_all_smo
     change output q (α • (DirM (readM f) q, DirP (readP f) q) +
       β • (DirM (readM g) q, DirP (readP g) q)) = _
     simp only [map_add, map_smul]
-  run_tac do liftM (recordBoundary "ACTUAL_NATIVE_SUPPORT_SQUARE_AND_REAL_LINEARITY")
   have hUplus : IsOpen Uplus :=
     (S4LocalTwistedCharts.plusChart a).open_baseSet.inter
       (S4LocalTwistedCharts.fundamentalChart E b).open_baseSet
@@ -440,7 +422,6 @@ theorem same_native_projected_dirac_has_exact_two_chart_applications_for_all_smo
     ((S4TwistedUnitaryColumns.twistedPlus_unitary_columns E a b).2 q hq).2 v |>.1
   have hRecM (q : S4) (hq : q ∈ Uminus) (v : VM q) : invM q (coordM q v) = v :=
     ((S4TwistedUnitaryColumns.twistedMinus_unitary_columns E a b).2 q hq).2 v |>.1
-  run_tac do liftM (recordBoundary "SAME_B305_COEFFICIENTS_AND_ORIGINAL_UNITARY_RECONSTRUCTION")
   have hApply (f : S4 → Famb) (hf : ContMDiff (𝓡 4) 𝓘(ℝ, Famb) ∞ f) :
       EqOn (fun x : E4 => Dnat f (p x)) (Dp (fun x : E4 => f (p x))) O := by
     let fP (x : E4) : C := coordP (p x) (readP f (p x))
@@ -486,7 +467,6 @@ theorem same_native_projected_dirac_has_exact_two_chart_applications_for_all_smo
     rw [hrM, hrP, hGValue x hx,
       hRecP (p x) hqx.1 (DirM (readM f) (p x)),
       hRecM (p x) hqx.2 (DirP (readP f) (p x))]
-  run_tac do liftM (recordBoundary "FIRST_PHYSICAL_APPLICATION_OF_SAME_NATIVE_DIRAC")
   intro f hf
   refine ⟨hNativeSm f hf, hNativeProj f, hOffSupport f hf,
     (fun g hg α β q => hNativeLinear f g hf hg α β q), ?_⟩
@@ -500,6 +480,5 @@ theorem same_native_projected_dirac_has_exact_two_chart_applications_for_all_smo
 
 end NativeContractionProof
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ProjectedNativeDiracChartCompatibility

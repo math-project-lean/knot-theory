@@ -20,12 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarKernelHa
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1090:{stage}:NOT_PASS"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem signed_energy_from_actual_test
     {P F : Type*} [MeasurableSpace P] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -70,7 +64,6 @@ private theorem signed_energy_from_actual_test
     rwa [hIntegral, integral_const_mul] at hSum
   exact ⟨hFlux,hEnergy,by linarith⟩
 
-run_cmd recordBoundary "EXACT_SIGNED_L2_PAIRING_DONE"
 
 theorem same_original_completed_scalar_laplacian_kernel_has_zero_gradient :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -532,6 +525,5 @@ theorem same_original_completed_scalar_laplacian_kernel_has_zero_gradient :
   filter_upwards [hFzero, Lp.coeFn_zero GradF 2 μ] with p hp h0
   exact hp.trans h0.symm
 
-run_cmd recordBoundary "SAME_CLOSED_SCALAR_ZERO_GRADIENT_DONE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarKernelHasZeroActualCovariantEnergy

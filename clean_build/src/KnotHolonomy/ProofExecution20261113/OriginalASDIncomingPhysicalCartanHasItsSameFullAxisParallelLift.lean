@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSameParallelPhysicalDifferential
 import KnotHolonomy.ProofExecution20261113.OriginalASDFullCoverCovariantJetsAreTheirSameFiniteCoordinateOperators
 import KnotHolonomy.ProofExecution20261113.OriginalASDBoundedParallelCartanReadsExtendAcrossTheSameAxis
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeCutoffsHaveTheirActualPhysicalDerivatives
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -18,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDIncomingPhysicalCartanH
 universe u
 
 open _root_.Topology
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1445:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b6a5c9d02c80_B1445_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -169,7 +156,6 @@ private theorem genuine_parallel_section_germ {K : Representative} {disk : Immer
   rw [hD,← original_adjoint_scalar_first_native_jet_value E J g D ζ q v]
   exact hPar v
 
-run_cmd recordBoundary "ACTUAL_NATIVE_CARTAN_GERM_AND_ITS_ZERO_REFERENCE_DERIVATIVE"
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in
@@ -288,7 +274,6 @@ private theorem parallel_equation_in_coordinates (e : Ad ≃ₗᵢ[ℝ] Coordina
     LinearIsometryEquiv.symm_apply_apply,map_neg]
   rfl
 
-run_cmd recordBoundary "ORIGINAL_COVER_CONNECTION_AND_FIXED_ORTHONORMAL_COORDINATES"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedVariables false in
@@ -428,7 +413,6 @@ theorem the_actual_incoming_cartan_section_extends_with_its_same_full_axis_equat
   have Ω_to_off (z : Ω) (hz : z.val ∈ ball) : z.val ∈ off := by
     have hh := (Set.ext_iff.mp hOffId z.val).mp z.property
     exact ⟨hz,hh.2⟩
-  run_tac liftM (recordBoundary "SAME_INCOMING_REGION_COVER_CONNECTION_AND_FIXED_BALL")
   obtain ⟨L,Kbound,hK,extend⟩ :=
     OriginalASDBoundedParallelCartanReadsExtendAcrossTheSameAxis.the_same_bounded_parallel_cover_field_extends_smoothly_across_the_original_axis
       ν (Module.finrank ℝ ad) O x₀ R hO hR hClosed BC hBC 1 zero_le_one
@@ -452,7 +436,6 @@ theorem the_actual_incoming_cartan_section_extends_with_its_same_full_axis_equat
     exact (hζPar (pc z) (hReadRegion z (hBallO hx.1))).1.le
   have hFEq (x : V) (hx : x ∈ off) (v : V) :
       fderiv ℝ f x v = -(BC x v (f x)) := (hF ⟨x,off_to_Ω hx⟩ hx.1).2 v
-  run_tac liftM (recordBoundary "SAME_CARTAN_NATIVE_VALUES_AND_ZERO_DERIVATIVE_OFF_AXIS")
   obtain ⟨ext,hLip,hSm,hRead,hNorm,hEq,_,hDeck,hOrders⟩ := extend f hFSm hFNorm hFEq
   refine ⟨ext,hLip,hSm,?_,hNorm,?_,?_,?_⟩
   · intro z hz
@@ -492,8 +475,6 @@ theorem the_actual_incoming_cartan_section_extends_with_its_same_full_axis_equat
   · intro word x hx
     simpa only [mul_one] using hOrders word x hx
 
-run_cmd recordBoundary "SAME_FULL_AXIS_CARTAN_DECK_LAW_AND_FIXED_ORDER_BOUNDS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDIncomingPhysicalCartanHasItsSameFullAxisParallelLift

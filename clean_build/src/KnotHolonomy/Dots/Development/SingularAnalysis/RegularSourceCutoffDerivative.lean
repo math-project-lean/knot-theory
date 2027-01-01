@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.RegularSourceAxisEnergy
 import KnotHolonomy.Dots.Development.SingularAnalysis.RegularSourceRows
-import KnotHolonomy.Dots.Development.SingularAnalysis.SpatialClifford
 
 /-! The literal full-source cutoff differential in the actual true-speed
 Cartesian frame, with its exact physical norm, including the normal origin. -/

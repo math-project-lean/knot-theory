@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalNativeAtlasLimitSuppliesItsActualSmallWindowRows
-import KnotHolonomy.ProofExecution20261113.OriginalAffineWeakConnectionEntersItsActualCoulombGraph
 import KnotHolonomy.ProofExecution20261113.OriginalLocalWeakSixJetsHaveTheirActualSupportedApproximation
 import KnotHolonomy.ProofExecution20261113.OriginalStoredCoulombLimitHasItsActualThirdWeakJet
 import KnotHolonomy.ProofExecution20261113.OriginalLocalOrderedWeakRowsHaveTheirActualSupportedSmoothCore
@@ -11,7 +10,7 @@ open Set MeasureTheory
 open scoped _root_.Topology ContDiff ENNReal BigOperators InnerProductSpace
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalStoredFlatCoulombLimitIsActuallySmoothOnItsPhysicalWindow
 

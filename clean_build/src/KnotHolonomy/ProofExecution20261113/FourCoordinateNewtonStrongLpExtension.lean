@@ -17,23 +17,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonStrongLpExtension
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B356:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e2238d0d69f5_B356_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B356" then
-    IO.FS.withFile "B356_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev μ : Measure E4 := volume
@@ -65,7 +48,6 @@ private theorem eLpNorm_from_moment_bound (p : ℝ) (hp : 0 < p) {f g : E4 → �
     _ ≤ (M * moment p f) ^ (1 / p) := ENNReal.rpow_le_rpow hMoment hRecip
     _ = _ := ENNReal.mul_rpow_of_nonneg M (moment p f) hRecip
 
-run_cmd recordBoundary "ACTUAL_POWER_MOMENT_TO_E_LP_NORM_END"
 
 theorem original_four_coordinate_newton_whole_lp_above_two :
     let μ : Measure E4 := volume;
@@ -111,8 +93,6 @@ theorem original_four_coordinate_newton_whole_lp_above_two :
   exact eLpNorm_from_moment_bound p hp0 hf.aestronglyMeasurable hMem.aestronglyMeasurable
     (ENNReal.ofReal (K ^ (p / q))) hMoment
 
-run_cmd recordBoundary "SAME_NEWTON_OPERATOR_ACTUAL_WHOLE_LP_EXTENSION_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonStrongLpExtension

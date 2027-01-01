@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientEndAdjointGeometry
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeProfileHasItsExactProductHessian
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarEndL2HasItsLiteralBoundaryColors
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndWeightConjugatesItsNativeScalarLaplacianExactly
@@ -9,7 +8,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -21,12 +20,6 @@ universe u
 
 set_option linter.style.haveILetI false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stderr ← IO.getStderr
-  stderr.putStrLn s!"B1030_BOUNDARY {stage} {← IO.monoMsNow}"
-  stderr.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev EndCoordinates := Model 3 × ℝ
 
@@ -379,7 +372,6 @@ private theorem actual_end_time_field {K : Representative} {disk : ImmersedDisk 
     hYY.trans (hV.trans hEnd)
   exact hP ▸ hOut
 
-run_cmd recordBoundary "PARALLEL_TIME_FIELD_CHECKED"
 
 private def timeCurveAt (z : UnitS3 × Completion.PositiveTime) (s : ℝ) :
     UnitS3 × Completion.PositiveTime :=
@@ -497,8 +489,6 @@ private theorem actual_end_section_time_derivative {K : Representative} {disk : 
   · rw [← hCoeff] at hd
     exact endColorProjection.hasFDerivAt.comp_hasDerivAt s hd
 
-run_cmd recordBoundary "ACTUAL_COLOR_FIRST_DERIVATIVE_CHECKED"
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 theorem same_original_scalar_temporal_jets_are_the_exact_color_derivatives :
@@ -658,7 +648,5 @@ theorem same_original_scalar_temporal_jets_are_the_exact_color_derivatives :
   simp only [map_sub, map_smul]
   simp only [hL]
   rw [hd₁,hVal]
-run_cmd recordBoundary "EXACT_ORIGINAL_COLOR_TIME_JETS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarHasItsLiteralTimeDerivatives

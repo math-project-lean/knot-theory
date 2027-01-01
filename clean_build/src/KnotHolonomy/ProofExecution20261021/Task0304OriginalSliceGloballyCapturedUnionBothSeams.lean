@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceGloballyCapturedUnionNegativeSeam
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalSurfacePositiveRoundingHalfChartConnection
-import KnotHolonomy.ProofExecution20261021.Task0304OriginalRetainedSurfaceImagesDisjoint
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Topology.Order.Compact

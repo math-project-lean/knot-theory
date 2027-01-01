@@ -31,7 +31,6 @@ private abbrev Principal := Fin 4 → Matrix (Fin 4) (Fin 4) ℝ
 private def Control (ν : Measure E4) (p : ℝ≥0∞) (f : E4 → ℝ) (C : ℝ) : Prop :=
   MemLp f p ν ∧ lpNorm f p ν ≤ C
 
-#eval IO.eprintln "NOT_PASS B412 BEGIN"
 
 private theorem control_mono {ν : Measure E4} {p : ℝ≥0∞} {f : E4 → ℝ} {C B : ℝ}
     (h : Control ν p f C) (hCB : C ≤ B) : Control ν p f B :=
@@ -153,7 +152,6 @@ private theorem norm_le_of_supported_rep {K : Set E4} {p : ℝ≥0∞} (v : Lp �
   rw [Lp.norm_def, eLpNorm_congr_ae hEq, ← eLpNorm_restrict_eq_of_support_subset hf hsupp]
   exact h.2
 
-#eval IO.eprintln "NOT_PASS B412 RESTRICTED_LP_RULES"
 
 private theorem cutoff_data (K : Set E4) (hK : IsCompact K) (χ : E4 → ℝ)
     (hχ : ContDiff ℝ ∞ χ) (hSupport : tsupport χ ⊆ K) :
@@ -272,7 +270,6 @@ private theorem linear_force_control {m : ℕ} {ν : Measure E4} {p : ℝ≥0∞
   exact control_sub hp
     (control_add hp (control_bdd_mul hL hχ hχB (control_add hp (hζ c a) hZSum)) hASum) hESum
 
-#eval IO.eprintln "NOT_PASS B412 LINEAR_FORCE"
 
 private def quadraticForce {m : ℕ} (χ : E4 → ℝ)
     (q : Fin m → Fin 4 → Fin m → Fin 4 → Fin m → Fin 4 → E4 → ℝ)
@@ -372,7 +369,6 @@ private theorem transfer_factors_le (ν : Measure E4) :
   exact ⟨by linarith only [h2, h3, h4], by linarith only [h1, h3, h4],
     by linarith only [h1, h2, h4], by linarith only [h1, h2, h3]⟩
 
-#eval IO.eprintln "NOT_PASS B412 QUADRATIC_FORCE_AND_UNIFORM_CONSTANT"
 
 theorem original_cutoff_force_lp3_uniform_bound :
     let μ : Measure E4 := volume;
@@ -456,7 +452,6 @@ theorem original_cutoff_force_lp3_uniform_bound :
   simpa [quadraticBudget, C] using
     (budgets_le (M_q := 0) m (principalBound_nonneg A) hL hT hME hMZ le_rfl hMζ hMu)
 
-#eval IO.eprintln "NOT_PASS B412 P3_END"
 
 theorem original_cutoff_force_lp6_uniform_bound :
     let μ : Measure E4 := volume;
@@ -555,6 +550,5 @@ theorem original_cutoff_force_lp6_uniform_bound :
   exact (norm_le_of_supported_rep (f c a) (hRep c a) hSupp hLocal).trans
     (budgets_le m (principalBound_nonneg A) hL hT hME hMZ hMq hMζ hMu)
 
-#eval IO.eprintln "NOT_PASS B412 SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalCutoffForceBounds

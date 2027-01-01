@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedReferenceCartanShellEntersEveryActualHighNativeDomain
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCartanShellHasItsActualSmoothWeightedCoverJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDTranslatedEndStripsHaveTheirSameNativeJetEnergyBound
-import KnotHolonomy.ProofExecution20261113.OriginalASDCompactBodyWeightHasAllItsNormalizedPhysicalJetBounds
-import KnotHolonomy.ProofExecution20261113.OriginalASDCartanCutoffAndReferenceShellHaveTheirActualAllOrderSupport
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -24,18 +21,6 @@ open scoped InnerProductSpace
 open private zero_iterated_step from
   KnotHolonomy.ProofExecution20261113.OriginalASDCartanCutoffAndReferenceShellHaveTheirActualAllOrderSupport
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1509:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a4b7e0454eb3_B1509_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.PhysicalTangentMetric
 open scoped InnerProductSpace
@@ -57,7 +42,6 @@ private theorem norm_restricted_slot_le
   rw [Lp.norm_def,Lp.norm_def,eLpNorm_congr_ae hv]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f) (eLpNorm_mono_measure _ Measure.restrict_le_self)
 
-run_cmd recordBoundary "PLATEAU_SECOND_DERIVATIVE_AND_L2_CONTRACTION_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -213,7 +197,6 @@ theorem the_original_high_reference_cartan_column_is_supported_on_the_same_two_i
       S (fun a => (hFrames a).1) (fun a => (hFrames a).2.2.2) hGeom hRegular
       region readTime hOpen hDis hRegion hTimeRead ζ hζ hζPar X hX encY readY gRef hEnc hPhys hRef
   refine ⟨core,gHigh,hCore,hHigh,hDown,?_⟩
-  run_tac liftM (recordBoundary "SAME_NATIVE_CARTAN_CORE_HIGH_COLUMN_AND_LOW_DESCENT")
   have hEnd :=
     (OriginalASDCompactBodyWeightHasAllItsNormalizedPhysicalJetBounds.the_actual_positive_weight_and_reciprocal_have_all_normalized_physical_covariant_bounds_on_the_same_compact_body
       S hGeom (fun e => e = false) hRegular).1
@@ -263,7 +246,6 @@ theorem the_original_high_reference_cartan_column_is_supported_on_the_same_two_i
     change CovariantSobolev.jetAt ad g Dref.val fR j q
       (fun l => CovariantSobolev.metricFrame g q (i.1 l)) = 0 at h
     simp [coeff,CovariantSobolev.weightedJet,h]
-  run_tac liftM (recordBoundary "EVERY_ACTUAL_COVARIANT_SLOT_VANISHES_OFF_THE_TWO_INCOMING_STRIPS")
   have hMeasured (k : ℕ) (c : ℝ) (j : Fin (k+1)) :
       (fun q : P => (gHigh k c).val.ofLp j q) =ᵐ[μ] fun q => c • coeff fR j.val q := by
     have hv : (gHigh k c).val.ofLp j = c • (jet k (core k)).ofLp j :=
@@ -317,6 +299,5 @@ theorem the_original_high_reference_cartan_column_is_supported_on_the_same_two_i
       _ ≤ (1 + energy) * c ^ 2 := mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _)
   · simp [hs,hSlotZero s hs]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCartanHighColumnHasItsSameTwoStripEnergy

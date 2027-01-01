@@ -1,10 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelHasItsActualFullAxisDistribution
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameDensityEndGreenHoldsForEveryActualCoverTest
-import KnotHolonomy.ProofExecution20261113.OriginalASDSameFullAxisScalarDescentsEnterTheMeasuredH2Core
-import KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSameNativeVolumeAndAllCompactL2Values
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
-import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedFullCoverReadIdentifiesItsActualPhysicalZeroJet
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm MeasureTheory Function KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -24,18 +19,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1419:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_320556bc5903_B1419_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -174,7 +157,6 @@ private def literalOriginalJudgment : Prop :=
             ∫ x : V, inner ℝ (fG x) (ξ x) ∂phys
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 open scoped ENNReal
 
@@ -340,7 +322,6 @@ private theorem operator_scaled_sum {I : Type*} [Fintype I]
     _ = c • ∑ h, read (fields h) := by rw [map_smul,map_sum]
     _ = _ := by simp only [hEval,fields]
 
-run_cmd recordBoundary "EXACT_DECK_LIFTS_AND_FINITE_DIFFERENTIAL_LINEARITY"
 
 private theorem inner_integrable_from_two_l2 (μ : Measure X4) {f g : X4 → Ad}
     (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
@@ -387,7 +368,6 @@ private theorem integral_deck_average {Gamma : Subgroup Deck} [Fintype Gamma]
   simp_rw [hPoint,integral_const_mul,integral_finsetSum _ (fun h _ => hInt h),hSame]
   rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,← mul_assoc,inv_mul_cancel₀ hc,one_mul]
 
-run_cmd recordBoundary "EXACT_NORMALIZED_AVERAGE_PAIRING_REMOVAL"
 
 
 private abbrev packZero (f : X4 → Ad) (x : X4) :
@@ -461,7 +441,6 @@ theorem the_two_native_values_satisfy_the_same_inhomogeneous_reference_weak_equa
       S hGeom s hAdj hTan hφ hφPos Gamma hGammaU hFromDeck hToDeck hFree
       gram lower zero hGram hGramPos hLower hZero hOperator).1
   refine ⟨hPrimal,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1286_PRIMAL_SUPPORT_AND_DECK_LAW")
   intro E J g μ Aref Dref φ Tensor Core Jet Native coef
     basePoint ec W hW hWcompact hWU hMaps hTarget rho flat phys mZ Test
     w hw hwPos hwRead hwDeck Qstar Δref adjTest Y hY readY v₀ f₀ hv₀ hf₀ v f hGreen
@@ -535,7 +514,6 @@ theorem the_two_native_values_satisfy_the_same_inhomogeneous_reference_weak_equa
   obtain ⟨bound,_,Read,_,hReadCore,hReadDeck⟩ :=
     OriginalASDNativeScalarTargetHasItsActualLocalInvariantCoverRead.same_native_zero_target_has_its_literal_local_deck_invariant_L2_read
       S hGeom s basePoint Q hWcompact hWU Y hY
-  run_tac liftM (recordBoundary "SAME_DEGREE_ZERO_READ_AND_NATIVE_MEASURE_PUSH")
   let basis := ASDDomains.coefficientBasis
   let modelIso := originalModelCFCCoefficientEquiv ASDDomains.coefficientDimension basis
   let fIso (p : P) := CFCMetricReadout.originalFiberIsometry (V := Adj) ad p basis
@@ -683,7 +661,6 @@ theorem the_two_native_values_satisfy_the_same_inhomogeneous_reference_weak_equa
   have hFcoef : (fun p => coef f p) =ᵐ[μ] nativeZero f₀ := hNormalized f₀ hf₀
   obtain ⟨vG,hVread,hVflat,hVinv⟩ := hLift v₀ v hVcoef
   obtain ⟨fG,hFread,hFflat,hFinv⟩ := hLift f₀ f hFcoef
-  run_tac liftM (recordBoundary "BOTH_NATIVE_L2_READS_AND_THE_SAME_DECK_INVARIANCE")
   have hSymPres (h : Gamma) : MeasurePreserving (h.val.1.symm : V → V) phys phys := by
     simpa only [Subgroup.coe_inv,Prod.fst_inv,LinearIsometryEquiv.inv_def] using
       (hDeckPres h⁻¹).2.2
@@ -810,7 +787,6 @@ theorem the_two_native_values_satisfy_the_same_inhomogeneous_reference_weak_equa
         (0 : Fin 0 → TangentSpace (𝓡 4) (pc z)) := Subsingleton.elim _ _
     rw [he] at h
     exact h.symm
-  run_tac liftM (recordBoundary "SAME_RECIPROCAL_AVERAGE_DESCENDS_TO_AMBIENT_COMPACT_NATIVE_CORE")
   let nativeXi : Tensor := fun p => (φ p)^2 • aa.val.val p
   have hTestScale (p : P) : (φ p)⁻¹ • nativeXi p = φ p • aa.val.val p := by
     dsimp only [nativeXi]
@@ -890,7 +866,6 @@ theorem the_two_native_values_satisfy_the_same_inhomogeneous_reference_weak_equa
       hTransfer fG f nativeXi ξavg hFread hNativeTestRead hAvgW hNativeTestZero
         (inner_integrable_from_two_native_l2 μ (memLp_congr_ae hFcoef |>.mpr (Lp.memLp _)) hξPhys)]
     exact hGreenPhys
-  run_tac liftM (recordBoundary "BOTH_ORIGINAL_PHYSICAL_PAIRINGS_TRANSFER_TO_THE_SAME_WEIGHTED_COVER")
   have hWeightInv (h : Gamma) (x : V) (hx : x ∈ U) : w (h.val.1.symm x) = w x := by
     simpa only [Subgroup.coe_inv,Prod.fst_inv,LinearIsometryEquiv.inv_def] using hwDeck h⁻¹ x hx
   have hRecDeck (h : Gamma) : recip (act h ξ) = action h (recip ξ) := by
@@ -954,7 +929,6 @@ theorem the_two_native_values_satisfy_the_same_inhomogeneous_reference_weak_equa
     _ = ∫ x : V, inner ℝ (fG x) (ξavg x) ∂phys := hAvgEq
     _ = _ := integral_deck_average phys hSymPres fG ξ (Lp.memLp _) hξlp hFinv
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_two_native_values_satisfy_the_same_inhomogeneous_reference_weak_equation_on_the_full_axis
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceInhomogeneousWeakEquationEntersEveryActualFullAxisCover

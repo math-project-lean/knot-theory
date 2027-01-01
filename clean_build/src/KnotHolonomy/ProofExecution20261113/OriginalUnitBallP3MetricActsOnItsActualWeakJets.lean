@@ -6,7 +6,7 @@ noncomputable section
 open MeasureTheory Set Filter Function Metric WithLp
 open scoped ContDiff ENNReal NNReal Topology BigOperators InnerProductSpace
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxHeartbeats 200000

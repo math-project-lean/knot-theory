@@ -15,22 +15,6 @@ open Set Function Filter Bundle Manifold Module Topology
 open scoped BigOperators Topology Manifold ContDiff Bundle TensorProduct InnerProductSpace
   Matrix Matrix.Norms.Elementwise ComplexConjugate
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B199:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c8126cefacb4_B199_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B199" then
-    IO.FS.withFile "B199_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4TwistedProjectedHessianTrace
 
 open KnotHolonomy.FullContracts20261013 KnotHolonomy.FullContracts20261013.ASDSectors
@@ -51,7 +35,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-run_cmd recordBoundary "BEGIN"
 
 private abbrev DirectionField := (q : S4) → TangentSpace (𝓡 4) q
 
@@ -85,7 +68,6 @@ private theorem hessian_left_tensorial (D : CovariantDerivative (𝓡 4) F W)
   · intro X Z _ _
     exact C.map_add (X p) (Z p)
 
-run_cmd recordBoundary "FIRST_SLOT_DONE"
 
 private theorem hessian_right_tensorial (D : CovariantDerivative (𝓡 4) F W)
     (σ : (q : S4) → W q) (p : S4)
@@ -133,7 +115,6 @@ private theorem hessian_right_tensorial (D : CovariantDerivative (𝓡 4) F W)
       (D (eval Y) p v - J (L Y p v)) + (D (eval Z) p v - J (L Z p v))
     rw [he, hD, hJL, add_sub_add_comm]
 
-run_cmd recordBoundary "SECOND_SLOT_LEIBNIZ_DONE"
 
 private theorem hessian_exists (D : CovariantDerivative (𝓡 4) F W)
     (σ : (q : S4) → W q) (p : S4)
@@ -159,7 +140,6 @@ private theorem hessian_exists (D : CovariantDerivative (𝓡 4) F W)
 
 end Hessian
 
-run_cmd recordBoundary "LITERAL_HESSIAN_LIFTS_DONE"
 
 -- Expand the first slot in an arbitrary basis and use the vector Parseval identity in the second.
 private theorem bilinear_trace_of_resolution
@@ -184,7 +164,6 @@ private theorem bilinear_trace_of_resolution
       simpa only [map_sum, map_smul] using
         congrArg (fun v : V => H (b j) v) (hResolution j)
 
-run_cmd recordBoundary "BILINEAR_TRACE_ALGEBRA_DONE"
 
 private def roundCovector (p : S4) (v : TangentSpace (𝓡 4) p) :
     TangentSpace (𝓡 4) p →ₗ[ℝ] ℝ :=
@@ -239,9 +218,7 @@ private theorem projected_basis_resolution (p : S4)
   simp_rw [hCoord]
   exact (S4ProjectedCoordinateCovariantDerivative.projectedCoordinates_radial_and_parseval p).2 (b j)
 
-run_cmd recordBoundary "PROJECTED_BASIS_RESOLUTION_DONE"
 
-run_cmd recordBoundary "PLUS_WHOLE_BEGIN"
 
 theorem twistedPlusHessian_tensor_and_trace :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -319,9 +296,7 @@ let P := fun (i : Fin 5) (q : S4) => S4NativeProjectedConnection.tangentProjecti
       bilinear_trace_of_resolution H (fun i : Fin 5 => P i p) b
         (projected_basis_resolution p b hb)
 
-run_cmd recordBoundary "PLUS_WHOLE_DONE"
 
-run_cmd recordBoundary "MINUS_WHOLE_BEGIN"
 
 theorem twistedMinusHessian_tensor_and_trace :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -399,7 +374,6 @@ let P := fun (i : Fin 5) (q : S4) => S4NativeProjectedConnection.tangentProjecti
       bilinear_trace_of_resolution H (fun i : Fin 5 => P i p) b
         (projected_basis_resolution p b hb)
 
-run_cmd recordBoundary "MINUS_WHOLE_DONE"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedProjectedHessianTrace
 
@@ -412,6 +386,4 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-run_cmd recordBoundary "EXPECTED_DICTIONARIES_READY"
 
-run_cmd recordBoundary "SOURCE_EOF"

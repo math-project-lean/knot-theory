@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndSquareWeightsHaveTheSameExactTimeProfiles
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarChartsGiveActualNestedBodySupports
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalUniformizerIsTheSameOpenDeckQuotient
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -17,12 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularBodyBumpsHaveThe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1214:{stage}:NOT_PASS {← IO.monoMsNow}"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private def axisFixedName : Lean.Name :=
   (Lean.Name.mkNum `_private.KnotHolonomy.ProofExecution20261113.OriginalASDNormalUniformizerIsTheSameOpenDeckQuotient 0).append
@@ -73,7 +66,6 @@ private theorem smooth_same_uniformizing_read
   · exact ((hf.contMDiffAt).comp z
       (ASDGeometry.uniformizingMap_contMDiffAt G ν C hz hAxis)).contDiffAt.contDiffWithinAt
 
-run_cmd recordBoundary "FULL_AXIS_ZERO_GERM_CHECKED"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -222,7 +214,6 @@ theorem same_regular_chart_yields_nested_physical_bumps_with_every_actual_native
   have hPlateOne : ∀ x ∈ Plate, Φ x = 1 := by
     rintro _ ⟨q,⟨hq,hqB⟩,rfl⟩
     exact (hΦread q hq).trans (fχ.toContDiffBump.one_of_mem_closedBall (Metric.ball_subset_closedBall hqB))
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_AND_COORDINATE_SUPPORTS")
   refine ⟨Q,χ,η,Φ,Ψ,Plate,isCompact_closedBall (c p) (R/2),fun x hx => (hQ hx).1,hQW,
     fχ.toContDiffBump.contDiff,fη.toContDiffBump.contDiff,?_,hNested,hηQ,hχQ,
     hAχ,hAη,hΦ,hΨ,fun x => ⟨hΦrange x,hΨrange x⟩,hΦsupp,hΨsupp,
@@ -244,6 +235,5 @@ theorem same_regular_chart_yields_nested_physical_bumps_with_every_actual_native
     · intro z
       exact ⟨rfl,rfl⟩
 
-run_cmd recordBoundary "SAME_AMBIENT_BUMPS_ON_EVERY_FULL_AXIS_CHART"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularBodyBumpsHaveTheirActualAmbientAndFullAxisReads

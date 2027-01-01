@@ -1,6 +1,5 @@
 import KnotHolonomy.Geometry.SurfaceOuterCollar
 import KnotHolonomy.Geometry.SurfaceNativeDiskRecognition
-import KnotHolonomy.Geometry.SurfaceHomology
 import Mathlib.Topology.ContinuousOn
 
 noncomputable section

@@ -18,23 +18,6 @@ set_option maxRecDepth 4096
 
 namespace KnotHolonomy.ProofExecution20261113.S4ComplexStereographicBochnerIntegral
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B325:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b05906872aff_B325_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B325" then
-    IO.FS.withFile "B325_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem sphere_map_measurable (c : Bool) : Measurable (sphereMap c) :=
   (sphereMap_smooth c 0).continuous.measurable
@@ -48,7 +31,6 @@ private theorem restricted_round_pushforward (c : Bool) (U : Set S4) (hU : Measu
     Measure.restrict_map (sphere_map_measurable c) hU,
     restrict_withDensity ((sphere_map_measurable c) hU)]
 
-run_cmd recordBoundary "ACTUAL_RESTRICTED_ROUND_PUSHFORWARD_END"
 
 theorem original_round_complex_stereographic_bocher_transport :
   let ν := S4RoundVolume.roundVolume;
@@ -86,8 +68,6 @@ theorem original_round_complex_stereographic_bocher_transport :
       (integral_withDensity_eq_integral_toReal_smul (μ := μ.restrict O)
         hDensity hFinite (fun x : E4 => f (sphereMap c x)))
 
-run_cmd recordBoundary "EXACT_COMPLEX_BOCHNER_STEREOGRAPHIC_TRANSFER_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ComplexStereographicBochnerIntegral
 

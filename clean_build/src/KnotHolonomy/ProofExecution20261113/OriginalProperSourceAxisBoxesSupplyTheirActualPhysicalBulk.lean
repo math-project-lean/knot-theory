@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalPhysicalAtlasCutBoxesHaveTheirActualSignedReparametrizedFaces
-import KnotHolonomy.Dots.Development.ImmersedCobordism.ProperSourceMeasure
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameWeakCurvatureDeterminesItsActualPhysicalNumbers
 
 noncomputable section

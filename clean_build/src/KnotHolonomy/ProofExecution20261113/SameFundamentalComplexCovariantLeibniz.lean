@@ -24,20 +24,6 @@ open scoped Manifold
 open scoped ContDiff
 open scoped Matrix.Norms.Operator
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B551:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2ee468435fbf_B551_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B551" then
-    IO.FS.withFile "B551_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem same_fundamental_chart_connection_has_complex_leibniz :
     let E := EuclideanSpace ℝ (Fin 4);
@@ -114,8 +100,6 @@ theorem same_fundamental_chart_connection_has_complex_leibniz :
     ((Z.localTriv i).mdifferentiableAt_section_iff I σ hx).mp hσ
   have coordSmul (y : X) : coord τ y = f y • coord σ y :=
     readSmul y (f y) (σ y)
-  run_tac do
-    liftM (recordBoundary "COMPLEX_LINEAR_NATIVE_CHART")
   have chartDerivative {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
       {g : X → Y} {L : E →L[ℝ] Y} :
       HasMFDerivAt I 𝓘(ℝ, Y) g x L ↔
@@ -156,8 +140,6 @@ theorem same_fundamental_chart_connection_has_complex_leibniz :
       (show F from mfderiv I 𝓘(ℝ, F) (coord τ) x v) =
         f x • (show F from mfderiv I 𝓘(ℝ, F) (coord σ) x v) + mvfderiv I f x v • coord σ x :=
     DFunLike.congr_fun hDerivativeMap v
-  run_tac do
-    liftM (recordBoundary "REAL_DERIVATIVE_COMPLEX_PRODUCT")
   let m : M := Matrix.of (fun j k : Fin 2 => a i j k x v)
   have hAτ : read x (A τ x v) =
       (show F from mfderiv I 𝓘(ℝ, F) (coord τ) x v) + Matrix.toEuclideanLin m (coord τ x) :=
@@ -190,7 +172,6 @@ theorem same_fundamental_chart_connection_has_complex_leibniz :
       congrArg (fun z : F => f₀ • z + df₀ • coord σ x) hAσ.symm
     _ = read x (f₀ • A σ x v + df₀ • σ x) := hReadProduct.symm
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameFundamentalComplexCovariantLeibniz
 

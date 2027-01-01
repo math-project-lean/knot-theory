@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameEndConnectionPreservesItsSmoothJets
-import KnotHolonomy.ProofExecution20261113.NativeEndConnectionConstruction
 
 noncomputable section
 

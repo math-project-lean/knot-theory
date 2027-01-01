@@ -3,7 +3,6 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.Analysis.Calculus.FDeriv.Mul
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallActualWeakJetsHaveSmoothCoreDensity
 
 noncomputable section
 open Filter Set MeasureTheory

@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.NativeFlatCoreCrossTerm
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeCoreLinear
 
 /-!
 # Actual compact-core degree splitting and output energy

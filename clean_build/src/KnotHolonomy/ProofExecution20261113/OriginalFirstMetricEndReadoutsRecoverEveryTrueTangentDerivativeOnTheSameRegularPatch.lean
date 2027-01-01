@@ -1,8 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndCoverHasItsActualNativeFrobeniusConnection
-import KnotHolonomy.ProofExecution20261113.EndHigherCovariantJets
-import KnotHolonomy.ProofExecution20261113.EndPositiveJetLimitRecovery
-import KnotHolonomy.ProofExecution20261113.EndTensorBorelInverse
-import KnotHolonomy.ProofExecution20261113.EndTensorBorelReadout
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum

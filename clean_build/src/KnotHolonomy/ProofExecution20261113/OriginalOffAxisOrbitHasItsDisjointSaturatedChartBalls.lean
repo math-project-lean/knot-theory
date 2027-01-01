@@ -13,24 +13,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalOffAxisOrbitHasItsDisjointSaturatedChartBalls
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B881:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bfad93998c7e_B881_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B881" then
-    IO.FS.withFile "B881_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open Filter Function
 open scoped _root_.Topology
@@ -144,7 +126,6 @@ private theorem orbit_image_ball (ν j : ℕ) (x : S) (ε : ℝ) :
     rw [← hI.dist_eq p x, hp]
     exact hy
 
-run_cmd recordBoundary "ORIGINAL_OFF_AXIS_DISTINCT_CENTERS_ISOMETRY_AND_PERIOD"
 
 private theorem choose_radius (ν : ℕ) (c : Fin ν → S) (hc : Injective c) (r : ℝ) (hr : 0 < r) :
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ r ∧ ∀ i j : Fin ν, i ≠ j → 2 * ε ≤ dist (c i) (c j) := by
@@ -238,7 +219,6 @@ private theorem ball_orbit_package (ν : ℕ) (hν : 0 < ν) (q : ContinuousMap 
       Eq.mp (congrArg (fun W : Set S => orbit ν kf.val p ∈ W) hSet) hMem
     exact mem_iUnion.mpr ⟨l, hMem'⟩
 
-run_cmd recordBoundary "ORIGINAL_DISJOINT_BALL_UNION_AND_SAME_QUOTIENT_SATURATION"
 
 
 theorem the_original_off_axis_orbit_has_its_disjoint_saturated_chart_balls :
@@ -265,8 +245,6 @@ let Axis := RoundS4CyclicGeometry.axis;
   intro S₀ Axis₀ ν hν θ R q hFiber x O hx hO hxO
   exact ball_orbit_package ν (lt_trans Nat.zero_lt_one hν) q hFiber x O hx hO hxO
 
-run_cmd recordBoundary "EXACT_ORIGINAL_OFF_AXIS_ORBIT_CONTRACT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalOffAxisOrbitHasItsDisjointSaturatedChartBalls

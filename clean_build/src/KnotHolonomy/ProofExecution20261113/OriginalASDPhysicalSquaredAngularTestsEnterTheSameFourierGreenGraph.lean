@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped ContDiff InnerProductSpace ENNReal BigOperators
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 350000
@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalSquaredAngularT
 
 universe u v w
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1234:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem real_color_pairing
     {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -181,20 +175,17 @@ theorem the_same_physical_angular_square_tests_enter_the_original_cylinder_Green
     apply Complex.ext
     · simpa only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero] using hRe
     · simpa only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero] using hIm
-  run_tac liftM (recordBoundary "SAME_TWO_COLOR_INNER_AND_SQUARE_GRAPH")
   refine ⟨hPair,hSquare,?_⟩
   intro hFinite dt L F q τ ang δ T0 Tt Ttt Tww B hT0 hTt hTtt hTww hB κ Bo
     u0 ut utt uww I ht htt mid hInput
   have hActual : ∀ᵐ t ∂dt, (u0 t,uww t) ∈ TB.graph := by
     filter_upwards [hInput] with t hm
     exact hSquare (u0 t) (uww t) (mid t) hm.1 hm.2
-  run_tac liftM (recordBoundary "ACTUAL_ANGULAR_GRAPH_ALMOST_EVERYWHERE")
   refine ⟨hActual,?_⟩
   exact
     OriginalASDWeakCylinderTestsHaveTheirActualGraphAndGreenPairing.the_same_weak_time_and_angular_test_is_an_actual_whole_cylinder_graph_value
       V b freq e TB hTB hFreq hFinite δ T0 Tt Ttt Tww B hT0 hTt hTtt hTww hB
       u0 ut utt uww ht htt hActual
 
-run_cmd recordBoundary "SAME_ACTUAL_FOURIER_GREEN_FORMULA"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalSquaredAngularTestsEnterTheSameFourierGreenGraph

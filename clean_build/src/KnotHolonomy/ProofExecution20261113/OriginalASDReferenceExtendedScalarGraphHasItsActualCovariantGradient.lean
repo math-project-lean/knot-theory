@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarGraphHasItsActualCovariantGradient
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanExtensionPreservesTheReferenceScalarIndex
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeCutoffsHaveTheirActualPhysicalDerivatives
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
-import KnotHolonomy.ProofExecution20261113.OriginalASDCartanColumnHasItsExactReferenceTraceAndWeightedNorm
 
 noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -22,18 +19,6 @@ set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 240000
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1370:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1b903df46d80_B1370_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -156,7 +141,6 @@ private def literalOriginalJudgment : Prop :=
           grad ((fun q => S.weight q • t.val.val q) + c • cR))
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem transition_derivative_zero_outside (t : ℝ) (ht : t ∉ Icc (0 : ℝ) 1) :
     deriv Real.smoothTransition t = 0 := by
@@ -356,13 +340,11 @@ theorem the_same_reference_extended_scalar_graph_supplies_its_native_covariant_g
   obtain ⟨hcR,hT1Inf⟩ := hCartanData
   have hT1L2 : MemLp (GradJ cR) 2 μ :=
     hT1Inf.mono_exponent_of_measure_support_ne_top hRefOff hSlabFin.ne le_top
-  run_tac liftM (recordBoundary "SAME_FIRST_REFERENCE_CARTAN_JET_ON_FINITE_PHYSICAL_SLAB")
 
   refine ⟨hcR,hRefOff,hT1L2,hT1Inf,?_⟩
   obtain ⟨N,hN⟩ := same_original_raw_supplies_bounded_reference_weighted_gradient
     S hGeom hW (fun a => (hFrames a).2.2.2) hLift region hOpen hRegion
     X encX readX hPhysX hLinearX
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_REFERENCE_GRADIENT_ON_THE_EXACT_CORE")
   obtain ⟨dX,hdX⟩ := original_scalar_gradient_CLM_has_actual_final_Mid_values μ rA N
   let iso := originalScalarGradientCoefficientIsometry rA
   let gradL := iso.toContinuousLinearEquiv.toContinuousLinearMap
@@ -419,7 +401,6 @@ theorem the_same_reference_extended_scalar_graph_supplies_its_native_covariant_g
     filter_upwards [Lp.coeFn_smul c yR, hGradL2.coeFn_toLp] with q hs hy
     change (c • yR) q = c • yR q at hs
     exact hs.trans ((congrArg (c • ·) hy).trans (hGradLinear cR hcR c q).1.symm)
-  run_tac liftM (recordBoundary "SAME_SCALAR_CORE_GRADIENT_AND_CARTAN_CLMS")
   refine ⟨dX,dR,dRefExt,hReadDA,hReadX,hReadR,?_⟩
   intro t c
   let T : Tensor 0 := fun q => φ q • t.val.val q
@@ -432,7 +413,6 @@ theorem the_same_reference_extended_scalar_graph_supplies_its_native_covariant_g
   exact ha.trans ((congrArg₂ (· + ·) hx (hr.trans (hGradLinear cR hcR c q).1)).trans
     (hGradLinear T hT c q).2.symm)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_reference_extended_scalar_graph_supplies_its_native_covariant_gradient
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceExtendedScalarGraphHasItsActualCovariantGradient

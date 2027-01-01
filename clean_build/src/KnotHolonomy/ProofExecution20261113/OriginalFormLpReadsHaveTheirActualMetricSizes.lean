@@ -21,7 +21,7 @@ def physicalTwoSize (H : Gram) (F : Fin 4 → Fin 4 → V) : ℝ :=
 open scoped InnerProductSpace
 open OriginalUnitBallDilationPreservesItsActualFormFiberNorms (coordinateOneSquare coordinateTwoSquare)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 3000000
 set_option synthInstance.maxHeartbeats 140000

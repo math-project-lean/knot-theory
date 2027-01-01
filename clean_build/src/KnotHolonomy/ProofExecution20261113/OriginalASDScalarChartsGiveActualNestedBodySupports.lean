@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalChartNormalizesItsActualGramAndDeck
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyExtendsItsActualMetricCoefficientsPeriodically
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients
 
 noncomputable section
 open Set MeasureTheory Filter
@@ -14,18 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarChartsGiveActualN
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1205:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_721c1e3bb42d_B1205_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open Function
 
@@ -135,7 +121,6 @@ private theorem nested_radial_cutoffs (center : E4) (R : ℝ) (hR : 0 < R)
   · exact hχSupp.trans ((Metric.closedBall_subset_ball (by linarith : R / 4 < R)).trans hQ)
   · exact fun k z => ⟨radialCut_invariant (D k) (hD k) _ _ z, radialCut_invariant (D k) (hD k) _ _ z⟩
 
-run_cmd recordBoundary "EXACT_NESTED_DECK_INVARIANT_RADIAL_CUTOFFS"
 
 set_option linter.unusedTactic false in
 theorem same_normalized_body_chart_has_nested_physical_cutoffs_in_its_small_cell :
@@ -196,7 +181,6 @@ theorem same_normalized_body_chart_has_nested_physical_cutoffs_in_its_small_cell
   obtain ⟨L, hOpen, h0, hOne, hGhat, hGhPos, hBhat, hChat, hJac, hVolume, hOp, hDeck⟩ :=
     OriginalASDScalarPhysicalChartNormalizesItsActualGramAndDeck.the_same_physical_scalar_operator_normalizes_its_actual_gram_and_deck
       C U x0 hU hx0 G b c hG hPos hb hc
-  run_tac liftM (recordBoundary "SAME_B1162_AFFINE_NORMALIZATION_RETAINED")
   refine ⟨L, ?_⟩
   intro chart Uhat Ghat bhat chat jac
   refine ⟨hOpen, h0, hOne, hGhat, hGhPos, hBhat, hChat, hJac, hVolume, hOp, hDeck, ?_⟩
@@ -219,7 +203,6 @@ theorem same_normalized_body_chart_has_nested_physical_cutoffs_in_its_small_cell
       C region 0 hRegion hRegion0 inter_subset_right Ghat bhat chat hGhat' hPos' hOne' hBhat' hChat' ε hε hSmall
   have hBound (i j : Fin 4) (z : E) (hz : z ∈ Vsmall) :
       |mOne i j - mi (Ghat z) i j| ≤ ε := hErr i j z hz
-  run_tac liftM (recordBoundary "SAME_B1143_SMALL_NORMALIZED_COEFFICIENT_CELL")
   refine ⟨Vsmall, hVO, hV0, hVC, hVsub, hBound, ?_⟩
   have hBack : Continuous back := L.symm.continuous.comp (continuous_id.sub continuous_const)
   have hBack0 : back x0 = 0 := by
@@ -240,10 +223,8 @@ theorem same_normalized_body_chart_has_nested_physical_cutoffs_in_its_small_cell
   have hBackQ : back '' Q ⊆ Vsmall := by
     rintro _ ⟨z, hz, rfl⟩
     exact (hQreg hz).2
-  run_tac liftM (recordBoundary "ACTUAL_PHYSICAL_CLOSED_BALL_INSIDE_SAME_AFFINE_CELL")
   exact ⟨R / 8, R, by positivity, by linarith, isCompact_closedBall x0 R, hQU, hBackQ,
     (fun k => deck_closedBall (D k) (hD k) R), nested_radial_cutoffs x0 R hR D hD⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarChartsGiveActualNestedBodySupports

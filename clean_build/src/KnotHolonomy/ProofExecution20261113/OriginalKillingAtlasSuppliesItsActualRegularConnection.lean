@@ -16,24 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalKillingAtlasSuppliesItsAct
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B898:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d3149fb0f11b_B898_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B898" then
-    IO.FS.withFile "B898_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev Ambient := S4StereographicMetric.E5
@@ -214,7 +196,6 @@ private theorem matrixDerivativeConstant (M : Mat) (p : Sphere) (v : Vec p) :
   rw [scalarDerivative,mfderiv_const,_root_.zero_apply]
   rfl
 
-run_cmd recordBoundary "ORIGINAL_REAL_MANIFOLD_MATRIX_DIFFERENTIAL"
 
 private theorem unitaryLeft {M : Mat} (h : M ∈ SU) : M.conjTranspose * M = 1 :=
   Matrix.mem_unitaryGroup_iff'.mp (Matrix.mem_specialUnitaryGroup_iff.mp h).1
@@ -259,7 +240,6 @@ private theorem derivative_tangent_smooth {f : Sphere → ℂ} {O : Set Sphere}
   change scalarDerivative f t.proj t.snd = mfderivWithin (𝓡 4) 𝓘(ℝ,ℂ) f O t.proj t.snd
   rw [mfderivWithin_of_mem_nhds (hOpen.mem_nhds ht)]
 
-run_cmd recordBoundary "REAL_MATRIX_DERIVATIVES_AND_SMOOTH_TANGENT_EVALUATION"
 
 
 private abbrev C2 := ASDSectors.SU2Model
@@ -385,7 +365,6 @@ private theorem original_coeff_lie (E : Native) (A : Connection E)
     rw [Matrix.trace_fin_two]
     exact h.symm
 
-run_cmd recordBoundary "ORIGINAL_HERMITIAN_AND_DETERMINANT_LAWS_GIVE_SU2"
 
 private theorem gauge_lie (ell : ℕ) (hK : ∀ z, killing ell z ∈ SU)
     (hOpen : IsOpen regular) (p : Sphere) (hp : p ∈ regular) (v : Vec p) (A : Mat)
@@ -494,7 +473,6 @@ private theorem form_smooth {E : Native} (A : Connection E) (s : Frame E) (k : S
   exact ((hAdj a 0).mul ((((hΓ 0 0).mul (hK 0 b)).add ((hΓ 0 1).mul (hK 1 b))).add (hDer 0 b))).add
     ((hAdj a 1).mul ((((hΓ 1 0).mul (hK 0 b)).add ((hΓ 1 1).mul (hK 1 b))).add (hDer 1 b)))
 
-run_cmd recordBoundary "ACTUAL_KILLING_FORM_REAL_CLM_SMOOTH_AND_LIE"
 
 private theorem gauge_equivariance_algebra (k t A A' D : Mat)
     (ht : t ∈ SU) (hA : A' * t = t * A) :
@@ -543,7 +521,6 @@ private theorem gauge_change_derivative {k g : Sphere → Mat} {p : Sphere}
     matrixDerivativeProduct (entries_diff hs) (entries_diff hg),hΓ]
   exact overlap_algebra _ _ _ _ _ _ _ (unitaryRight hUnitary.self_of_nhds) hZero
 
-run_cmd recordBoundary "LITERAL_UPSTAIRS_DIFFERENTIATED_OVERLAP_WITH_ORIGINAL_SIGN"
 
 
 set_option linter.unusedTactic false in
@@ -767,7 +744,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     change (form A (s i) k p v).conjTranspose = -(form A (s i) k p v) ∧ Matrix.trace (form A (s i) k p v) = 0
     simpa only [form_value] using
       gauge_lie ell hKill hRegOpen p hp.2 v (coeff A (s i) p v) hΓ.1 hΓ.2
-  run_tac liftM (recordBoundary "SAME_B890_BUNDLE_AND_NATIVE_GAUGE_CORRECTED_FORMS")
   let Rn : ℕ → Sphere → Sphere := fun j => RoundS4CyclicGeometry.sphereRotate ((j : ℝ) * θ)
   have hν : 1 < ν := by omega
   have hRone : Rn 1 = R := by
@@ -842,7 +818,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
         (RoundS4CyclicGeometry.sphereRotate_smooth ((j : ℝ) * θ)).mdifferentiableAt (by simp)
       rw [hComp,mfderiv_comp_apply p (hRSmooth.mdifferentiableAt (by simp)) hRnAt]
       exact (hGen i (Rn j p) (hRot j (by omega) i p hp) _).trans (ih (by omega))
-  run_tac liftM (recordBoundary "B873_CONSTANT_NATIVE_DECK_AND_CHAIN_RULE_GIVE_INVARIANCE")
   have hExactImage (i : Sphere) : q '' (U i ∩ regular) = V i ∩ regular := by
     ext y
     constructor
@@ -873,7 +848,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
       coeff A (s i) p v = k p * B i (q p) (mfderiv (𝓡 4) (𝓡 4) q p v) * (k p).conjTranspose -
         matrixDerivative k p v * (k p).conjTranspose := by
     rw [hPull i p hp v,gauge_invert_algebra _ _ _ (hK p)]
-  run_tac liftM (recordBoundary "SAME_B897_DESCENDED_FORMS_AND_TWO_LITERAL_PULLBACKS")
   have hOverlap (i j y : Sphere) (hy : y ∈ (V i ∩ V j) ∩ regular) (v : Vec y) :
       matrixDerivative (g0 i j) y v = g0 i j y * B i y v - B j y v * g0 i j y := by
     have hy' : y ∈ q '' (U i ∩ regular) := (hExactImage i).symm ▸ ⟨hy.1.1,hy.2⟩
@@ -928,8 +902,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     g0,E₀,e,hG0Smooth,hG0Formula,hG0Axis,hTriv,hUnitDet,hRead,hG0Id,hG0Mul,hG0SU,hAxisV,hAxisDown,
     B,hCoarseSmooth,hCoarseLie,hPull,hInverse,hOverlap⟩
 
-run_cmd recordBoundary "EXACT_ORIGINAL_REGULAR_CONNECTION_CONTRACT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalKillingAtlasSuppliesItsActualRegularConnection

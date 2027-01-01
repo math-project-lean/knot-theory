@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameFullAxisScalarDescentsEnterTheMeasuredH2Core
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndSquareCutoffsHaveTheirSameFullAxisFirstAndSecondJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck
 
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndChartAveragedTestsAr
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1277:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_fb8fde3afb68_B1277_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev CoverModel := Model 4
@@ -89,7 +76,6 @@ private theorem actual_average_preserves_compact_support
   rw [← hzx]
   exact hQ h (hSupp (packed_scalar_tsupport_subset ψ hz))
 
-run_cmd recordBoundary "SAME_RANK_ZERO_DECK_AVERAGE_VALUE_AND_SUPPORT_CHECKED"
 
 private theorem choose_compact_positive_height_band {X : Type*} [TopologicalSpace X]
     {Q : Set X} (hQ : IsCompact Q) (height : X → ℝ) (hCont : ContinuousOn height Q)
@@ -102,7 +88,6 @@ private theorem choose_compact_positive_height_band {X : Type*} [TopologicalSpac
   · refine ⟨2, 2, by norm_num, le_rfl, ?_⟩
     exact fun x hx => (hn ⟨x, hx⟩).elim
 
-run_cmd recordBoundary "ACTUAL_COMPACT_HEIGHT_EXTREMA_CHECKED"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -244,11 +229,9 @@ theorem the_same_averaged_end_chart_tests_descend_to_the_actual_native_band_core
   obtain ⟨lo,hi,hLo,hLe,hHeight⟩ :=
     choose_compact_positive_height_band hQ (height ∘ F)
       ((actualCompletedHeight_continuous disk).comp_continuousOn hF) hAbove
-  run_tac liftM (recordBoundary "SAME_COMPACT_COVER_IMAGE_AND_POSITIVE_PHYSICAL_HEIGHT_BAND")
   obtain ⟨A,hA,hCore⟩ :=
     OriginalASDSameFullAxisScalarDescentsEnterTheMeasuredH2Core.the_actual_smooth_full_axis_scalar_value_has_its_same_native_H2_core_and_norm_bound
       S hGeom hAdj hTan s Q hQ hQU
-  run_tac liftM (recordBoundary "SAME_UNIFORM_NATIVE_CORE_BOUND_ON_THE_FIXED_COMPACT")
   refine ⟨hFQ,lo,hi,hLo,hLe,hHeight,?_⟩
   intro Gamma _ hQDeck hDeck
   refine ⟨A,hA,?_⟩
@@ -276,7 +259,6 @@ theorem the_same_averaged_end_chart_tests_descend_to_the_actual_native_band_core
           θ (d.val.1 x) (fun j => d.val.1 (v j)) := by rw [hBase x, hArgs]
       _ = d.val.2 (θ x v) := full_cover_tensor_deck_average_covariance 0 Gamma (packScalar ψ) d x v
       _ = C.isotropy k (θ x v) := hFiber _
-  run_tac liftM (recordBoundary "ACTUAL_AVERAGE_SMOOTH_COMPACT_AND_INTEGER_DECK_EQUIVARIANT")
   obtain ⟨a,ha,hJets⟩ := hCore θ hSmooth hQθ hEquiv
   obtain ⟨_,hZero,_,_,hRead⟩ :=
     OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas.the_same_full_axis_equivariant_scalar_cutoff_descends_and_is_smooth_in_the_actual_atlas
@@ -308,7 +290,5 @@ theorem the_same_averaged_end_chart_tests_descend_to_the_actual_native_band_core
     rw [ha]
     exact hJets j
 
-run_cmd recordBoundary "ORIGINAL_AVERAGED_END_BAND_CORE_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndChartAveragedTestsAreActualNativeBandCores

@@ -4,31 +4,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseCommutesWithItsActualOrthogonalDomainAction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1100:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_477ff8c05c63_B1100_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1100" then
-    IO.FS.withFile "B1100_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric Function
@@ -62,7 +44,6 @@ private def bulk (R : O) : X ≃ᵐ X where
   measurable_toFun := R.continuous.measurable
   measurable_invFun := R.symm.continuous.measurable
 
-run_cmd recordBoundary "LITERAL_AMBIENT_ORTHOGONAL_MEASURABLE_EQUIV"
 private theorem bulk_apply (R : O) (x : X) : bulk R x = R x := rfl
 set_option maxHeartbeats 1200000 in
 private theorem bulk_ball (R : O) : (fun x : X => R x) ⁻¹' B = B := by
@@ -72,13 +53,11 @@ private theorem bulk_ball (R : O) : (fun x : X => R x) ⁻¹' B = B := by
   exact Iff.of_eq (congrArg (· < (1 : ℝ))
     ((dist_zero_right (R x)).trans ((R.norm_map x).trans (dist_zero_right x).symm)))
 
-run_cmd recordBoundary "LITERAL_OPEN_UNIT_BALL_INVARIANT"
 
 set_option maxHeartbeats 1200000 in
 private theorem bulk_volume (R : O) :
     MeasurePreserving (fun x : X => R x) (volume : Measure X) volume := R.measurePreserving
 
-run_cmd recordBoundary "LITERAL_ORTHOGONAL_HAAR_INVARIANT"
 
 set_option maxHeartbeats 1200000 in
 private theorem bulk_preserving (R : O) : MeasurePreserving (bulk R) μ μ := by
@@ -105,7 +84,6 @@ private def boundary (R : O) : S ≃ᵐ S where
 private abbrev cone (Q : Set S) : Set X :=
   Ioo (0 : ℝ) 1 • ((fun θ : S => (θ : X)) '' Q)
 
-run_cmd recordBoundary "BEGIN_preimage_cone"
 set_option maxHeartbeats 2500000 in
 private theorem preimage_cone (R : O) (Q : Set S) :
     bulk R ⁻¹' cone Q = cone (boundary R ⁻¹' Q) := by
@@ -126,7 +104,6 @@ private theorem preimage_cone (R : O) (Q : Set S) :
     refine ⟨t,ht,boundary R θ,⟨boundary R θ,hθ,rfl⟩,?_⟩
     exact (R.map_smul t (θ : X)).symm
 
-run_cmd recordBoundary "BEGIN_boundary_preserving"
 set_option maxHeartbeats 2500000 in
 private theorem boundary_preserving (R : O) : MeasurePreserving (boundary R) σ σ := by
   refine ⟨(boundary R).measurable,?_⟩
@@ -141,7 +118,6 @@ private theorem boundary_preserving (R : O) : MeasurePreserving (boundary R) σ 
   exact congrArg ((Module.finrank ℝ X : ℝ≥0∞) * ·)
     ((show MeasurePreserving (bulk R) (volume : Measure X) volume from R.measurePreserving).measure_preimage_equiv (cone Q))
 
-run_cmd recordBoundary "BEGIN_lp_inverse"
 set_option maxHeartbeats 2500000 in
 private theorem lp_inverse {α : Type*} [MeasurableSpace α] {ν : Measure α}
     (e : α ≃ᵐ α) (h : MeasurePreserving e ν ν) (u : Lp ℝ 2 ν) :
@@ -151,7 +127,6 @@ private theorem lp_inverse {α : Type*} [MeasurableSpace α] {ν : Measure α}
   exact (h.symm.quasiMeasurePreserving.ae_eq_comp (Lp.coeFn_compMeasurePreserving u h)).trans
     (Eventually.of_forall fun x => congrArg (fun y => u y) (e.apply_symm_apply x))
 
-run_cmd recordBoundary "BEGIN_pullLp"
 set_option maxHeartbeats 2500000 in
 private def pullLp {α : Type*} [MeasurableSpace α] {ν : Measure α}
     (e : α ≃ᵐ α) (h : MeasurePreserving e ν ν) : Lp ℝ 2 ν ≃ₗᵢ[ℝ] Lp ℝ 2 ν where
@@ -174,7 +149,6 @@ private theorem pullLp_integral {α : Type*} [MeasurableSpace α] {ν : Measure 
 private abbrev pullF (R : O) := pullLp (bulk R) (bulk_preserving R)
 private abbrev pullM (R : O) := pullLp (boundary R) (boundary_preserving R)
 
-run_cmd recordBoundary "BEGIN_pullF_inverse"
 set_option maxHeartbeats 2500000 in
 private theorem pullF_inverse (R : O) (u : F) : pullF R.symm (pullF R u) = u := by
   apply Lp.ext
@@ -183,7 +157,6 @@ private theorem pullF_inverse (R : O) (u : F) : pullF R.symm (pullF R u) = u := 
     (pullLp_read (bulk R) (bulk_preserving R) u)).trans
     (Eventually.of_forall fun x => congrArg (fun y => u y) (R.apply_symm_apply x))
 
-run_cmd recordBoundary "ACTUAL_HAAR_BALL_AND_RADIAL_CONE_SPHERE_MEASURE_PRESERVING_PULLBACKS"
 
 
 private def slope (u : A) : X →ₗ[ℝ] F :=
@@ -312,7 +285,6 @@ private def ambient (R : O) : A ≃ₗᵢ[ℝ] A where
 private theorem ambient_apply (R : O) (u : A) : ambient R u = actionA R u := rfl
 private theorem ambient_symm (R : O) (u : A) : (ambient R).symm u = actionA R.symm u := rfl
 
-run_cmd recordBoundary "ACTUAL_FIVE_SLOT_HILBERT_ISOMETRY_WITH_THE_LITERAL_GRADIENT_MATRIX"
 
 
 private abbrev smooth (a : A) : Prop :=
@@ -431,7 +403,6 @@ private theorem constant_pull (R : O) {H : Submodule ℝ A} (hH : (H : Set A) = 
   rw [graph_val,action_zero]
   exact Lp.ext ((read_pull R (hConst q)).trans (hConst q).symm)
 
-run_cmd recordBoundary "THE_EXACT_H1_GRAPH_TRACE_AVERAGE_AND_CONSTANTS_ARE_TRANSPORTED"
 
 
 private def dataAmbient (R : O) : G ≃ₗᵢ[ℝ] G where
@@ -511,7 +482,6 @@ private theorem inverse_pull (R : O) {H : Submodule ℝ A} (hH : (H : Set A) = c
       ((hSolve q).2.1 ((graphPull R hH).symm v))
     simpa only [LinearIsometryEquiv.apply_symm_apply] using h
 
-run_cmd recordBoundary "THE_SAME_COMPATIBLE_DATA_AND_SIGNED_GREEN_TESTS_GIVE_INVERSE_COVARIANCE"
 
 
 set_option linter.unusedTactic false in
@@ -677,6 +647,5 @@ let E4 := S4StereographicMetric.E4;
     exact inverse_pull R hSmooth hClosed trace hTraceRead avg hAvg hCompatible inverse hSolve
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseCommutesWithItsActualOrthogonalDomainAction

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCommutingNativeRelativeTraceReadsItsCurvature
-import KnotHolonomy.ProofExecution20261113.OriginalSameNativeRelativeThreeFormGluesOnTheRawComplement
 
 noncomputable section
 open Set Filter Function Module

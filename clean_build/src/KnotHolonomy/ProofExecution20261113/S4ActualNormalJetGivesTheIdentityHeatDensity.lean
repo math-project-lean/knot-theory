@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4SameNormalLinearHeatJetTracesVanish
 import KnotHolonomy.ProofExecution20261113.S4SameNormalHeatJetHasItsActualCentreCurvature
-import KnotHolonomy.ProofExecution20261113.S4SameNormalCenterIdentityHeatTrace
 
 noncomputable section
 open Set Function Filter Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.FullContracts20261013.ASDSectors KnotHolonomy.ProofExecution20261113 KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle KnotHolonomy.ProofExecution20261113.S4TwistedClifford KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory
@@ -24,18 +23,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualNormalJetGivesTheIdentityH
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B766:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6885280707b5_B766_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev TensorIndex := (Fin 2 ⊕ Fin 2) × Fin 2
 private abbrev InputSpace := EuclideanSpace ℂ (Fin 8)
@@ -58,7 +45,6 @@ private theorem read_same_intertwined_matrix
   change B.repr (Jy (T (Jy.symm (B j)))) i = B.repr (Matrix.toEuclideanLin P (B j)) i
   rw [h, Jy.apply_symm_apply]
 
-run_cmd recordBoundary "ACTUAL_CENTER_MATRIX_READ_HELPER_CHECKED"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualNormalJetGivesTheIdentityHeatDensity
 
@@ -69,7 +55,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualNormalJetGivesTheIdentityH
 
 universe u
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -236,7 +221,6 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
         (FG 0 1 (0,y) * FG 2 3 (0,y) - FG 0 2 (0,y) * FG 1 3 (0,y) +
           FG 0 3 (0,y) * FG 1 2 (0,y))) / (8 * (Real.pi : ℂ)^2)
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro E
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -251,7 +235,6 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
     Λmat Cmat pullGauge readP readMch curvP curvM potMatrix aN hγ hΛ haN haNNe hGi hLc
     Γ Rpar Vpot J Jinv hΓ hRpar hVpot hJ hJinv hJLeft hJRight hJy hFrameValue
     hRUnit hRZero hROde hFrame hPotValue d Ar Vr Lrad dLap hLrad
-  run_tac do liftM (recordBoundary "ACTUAL_B760_ARGUMENTS_READY")
   have hReadAndZeros :=
     S4SameNormalLinearHeatJetTracesVanish.the_same_normal_radial_linear_heat_jets_have_zero_actual_supertrace
       E a b c N hN A r Y hr hrHalf hY hNSmooth hBase hγ hΛ haN haNNe hGi hLc
@@ -260,7 +243,6 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
       (by
         run_tac do
           Lean.Elab.Tactic.closeMainGoalUsing `useOriginalPotential fun expected _ => do
-            liftM (recordBoundary "ACTUAL_B760_POTENTIAL_COMPARISON_BEGIN")
             let witness := Lean.mkFVar (← Lean.Meta.getLocalDeclFromUserName `hPotValue).fvarId
             let original ← Lean.Meta.inferType witness
             let started ← liftM IO.getNumHeartbeats
@@ -271,10 +253,8 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
                 let e ← Lean.Meta.whnf expected
                 if a == e then pure true else Lean.Meta.isDefEq a e
             unless linked do throwError "B760's actual potential differs from the original radial jet input"
-            liftM (recordBoundary "ACTUAL_B760_POTENTIAL_COMPARISON_CHECKED")
             pure witness)
       hLrad
-  run_tac do liftM (recordBoundary "ACTUAL_B760_SAME_POTENTIAL_AND_LAPLACIANS_LINKED")
   intro qrad cScal ΩΓ U y hy Jy hJyValue p readMat grade str hU₀ hU₁ hU₂
   have hz : ((0 : E4),y) ∈ Ω := ⟨Metric.mem_ball_self hr, hy⟩
   have hCenterValue (v : F₈) : Jy v = J (0,y) v := DFunLike.congr_fun hJyValue v
@@ -284,7 +264,6 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
         simpa only [hCenterValue] using hReadAndZeros.1 (0,y) hz v)
   have hZeros : str (readMat (dLap Vr (0,y))) = 0 ∧ str (readMat (dLap Lrad (0,y))) = 0 :=
     hReadAndZeros.2 y hy Jy hJyValue
-  run_tac do liftM (recordBoundary "ORIGINAL_POTENTIAL_READ_AND_TWO_ACTUAL_ZEROS")
   let physicalCurv (i j : Fin 4) : W :=
     (if i = j then (0 : W) else (-1 / 2 : ℂ) •
       Matrix.kronecker (Cmat i (0,y) * Cmat j (0,y)) (1 : K)) +
@@ -300,19 +279,15 @@ let ΩΓ := fun (i j : Fin 4) (z : Z) =>
     apply Finset.sum_congr rfl
     intro j _
     rw [hCurvature i j]
-  run_tac do liftM (recordBoundary "ACTUAL_B761_SAME_CENTER_CURVATURE_SQUARE")
   have hCenter :=
     S4SameNormalCenterIdentityHeatTrace.same_normal_center_has_its_original_identity_heat_trace E A b c y N hN
   obtain ⟨_, _, hOutwardBasis, _, _, _, hDensity⟩ := hCenter
   rw [hPot] at hU₁ hU₂
   rw [hSquare] at hU₂
   refine ⟨hOutwardBasis, ?_⟩
-  run_tac do liftM (recordBoundary "SAME_THREE_COEFFICIENTS_AND_SCALAR_JET_READY")
   exact hDensity (readMat (U 0 (0,y))) (readMat (U 1 (0,y))) (readMat (U 2 (0,y)))
     (readMat (dLap Vr (0,y))) (readMat (dLap Lrad (0,y))) (cScal (0,y))
     hU₀ hU₁ hZeros.1 hZeros.2 hU₂
 
-run_cmd recordBoundary "ORIGINAL_IDENTITY_DENSITY_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualNormalJetGivesTheIdentityHeatDensity

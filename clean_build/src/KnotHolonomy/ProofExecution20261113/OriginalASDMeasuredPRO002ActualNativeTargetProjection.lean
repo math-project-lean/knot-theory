@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002TargetFrameReturn
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherWeightOperators
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002Higher
 
 noncomputable section
 open Set Function Filter MeasureTheory Manifold

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientEndAdjointGeometry
 import KnotHolonomy.ProofExecution20261113.AdjointModelIdentification
 
 noncomputable section

@@ -18,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFullCoverCovariantJetsA
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1427:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_79986dfa5b42_B1427_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open scoped InnerProductSpace
@@ -79,7 +67,6 @@ private theorem coordinateLinear_injective (p : ℕ) :
   simpa only [coordinateLinear_value, OrthonormalBasis.coe_toBasis,
     ContinuousMultilinearMap.coe_coe, EuclideanSpace.basisFun_apply] using hp
 
-run_cmd recordBoundary "LITERAL_COORDINATE_READS_INJECT_ALL_ORDERED_SLOTS"
 
 private def coordinateTensor (p : ℕ) (a : Slot p) : CoverTensor p :=
   (ContinuousMultilinearMap.mkPiRing ℝ (Fin p) (ColorBasis a.2)).compContinuousLinearMap
@@ -133,7 +120,6 @@ private theorem coordinateLinear_surjective (p : ℕ) :
   change (∑ a : Slot p, (coordinateLinear p (v.ofLp a • coordinateTensor p a)).ofLp i) = v.ofLp i
   simp only [h, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
-run_cmd recordBoundary "ORDERED_MONOMIALS_REALIZE_ARBITRARY_COORDINATES"
 
 private def coverCoordinates (p : ℕ) : CoverTensor p ≃L[ℝ] Coordinates p := by
   have hInjective := coordinateLinear_injective p
@@ -146,7 +132,6 @@ private theorem coverCoordinates_value (p : ℕ) (T : CoverTensor p) (a : Slot p
     (coverCoordinates p T).ofLp a = ColorBasis.repr (T (fun j => Axis (a.1 j))) a.2 :=
   coordinateLinear_value p T a
 
-run_cmd recordBoundary "LITERAL_ORDERED_COORDINATE_EQUIVALENCE"
 
 private abbrev coordD {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -305,7 +290,6 @@ private theorem next_ordered_coefficients {V F G H : Type*}
       sum_move_direction (fun a j w => A a x (coordD d a (coeff j w) x (read j w x)))]
     abel
 
-run_cmd recordBoundary "ORDERED_FULL_LEIBNIZ_AND_FIRST_DIRECTION_REINDEXING"
 
 private theorem coefficient_compact_bound {V F G : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -367,7 +351,6 @@ private def directionalInsertion (p : ℕ) (i : Fin 4) :
     CoverTensor p →L[ℝ] V4 →L[ℝ] CoverTensor p :=
   ContinuousLinearMap.smulRightL ℝ V4 (CoverTensor p) (EuclideanSpace.proj i)
 
-run_cmd recordBoundary "SAME_CURRY_LEFT_AND_DIRECTIONAL_INSERTION"
 
 private def coverPrincipal (p : ℕ) (i : Fin 4) : Coordinates p →L[ℝ] Coordinates (p+1) :=
   (pushDerivative p).comp ((directionalInsertion p i).comp
@@ -378,7 +361,6 @@ private def coverLower (p : ℕ) (B : ConnectionField) (Γ : ChristoffelField) (
   (pushDerivative p).comp ((originalCoverTensorLower p (B x) (Γ x)).comp
     (coverCoordinates p).symm.toContinuousLinearMap)
 
-run_cmd recordBoundary "SAME_LITERAL_PRINCIPAL_AND_LOWER_OPERATORS"
 
 private theorem coverLower_smooth (p : ℕ) (U : Set V4) (B : ConnectionField) (Γ : ChristoffelField)
     (hB : ContDiffOn ℝ ∞ B U) (hΓ : ContDiffOn ℝ ∞ Γ U) :
@@ -388,7 +370,6 @@ private theorem coverLower_smooth (p : ℕ) (U : Set V4) (B : ConnectionField) (
   exact (pushDerivative p).contDiff.comp_contDiffOn
     ((original_cover_tensor_lower_smooth p U B Γ hB hΓ).clm_apply contDiffOn_const)
 
-run_cmd recordBoundary "SAME_LOWER_OPERATOR_SMOOTH"
 
 private theorem model_axis_expansion (v : V4) : (∑ i, v.ofLp i • Axis i) = v := by
   simpa only [Axis, EuclideanSpace.basisFun_apply, EuclideanSpace.basisFun_repr] using
@@ -406,7 +387,6 @@ private theorem directional_insertion_sum (p : ℕ) (T : V4 →L[ℝ] CoverTenso
     _ = T (∑ i, v.ofLp i • Axis i) := by simp
     _ = T v := by rw [model_axis_expansion]
 
-run_cmd recordBoundary "RECONSTRUCTION_OF_THE_ACTUAL_DERIVATIVE"
 
 set_option maxHeartbeats 120000 in
 private theorem derivative_through_coordinates {V F G : Type*}
@@ -423,7 +403,6 @@ private theorem derivative_through_coordinates {V F G : Type*}
   rw [hd, ContinuousLinearMap.comp_apply]
   exact e.symm_apply_apply _
 
-run_cmd recordBoundary "DERIVATIVE_COMMUTES_WITH_THE_EXACT_CONTINUOUS_EQUIVALENCE"
 
 set_option maxHeartbeats 180000 in
 private theorem coordinate_step (p : ℕ) (θ : V4 → CoverTensor p)
@@ -460,7 +439,6 @@ private theorem coordinate_step (p : ℕ) (θ : V4 → CoverTensor p)
     _ = _ := congrArg₂ (· + ·)
       (Finset.sum_congr rfl (fun i _ => (hPrincipal i).symm)) hLower.symm
 
-run_cmd recordBoundary "SAME_COVER_FIRST_ORDER_STEP_IN_COORDINATES"
 
 private theorem cover_ordered_coefficients (p m : ℕ) (U : Set V4) (hU : IsOpen U)
     (B : ConnectionField) (Γ : ChristoffelField)
@@ -502,7 +480,6 @@ private theorem cover_ordered_coefficients (p m : ℕ) (U : Set V4) (hU : IsOpen
     exact hStep (coverCoordinates p ∘ θ) (coverCoordinates n ∘ P)
       hθcoord (hFormula θ hθ) x hx
 
-run_cmd recordBoundary "SAME_COVER_COVARIANT_RECURSION_FROM_LITERAL_ORDERED_COORDINATE_OPERATORS"
 
 
 private theorem inverse_coordinate_bound {F G : Type*}
@@ -649,7 +626,6 @@ private theorem native_norm_from_cover
   nlinarith [norm_nonneg (CFCMetricReadout.originalTensorReadout (V := ASDAdjoint.Fiber S.bundle)
     ASDAdjoint.AdjointModel S.metricData.metric q ASDDomains.coefficientBasis (T q))]
 
-run_cmd recordBoundary "ACTUAL_COMPACT_METRIC_INVERSE_AND_NATIVE_CFC_NORM"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -827,8 +803,6 @@ theorem the_original_full_cover_covariant_jets_are_the_literal_finite_ordered_co
     _ ≤ D * ∑ j : Fin (m+1), ∑ i : Fin j.val → Fin 4, ‖jet j i‖ :=
       mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
 
-run_cmd recordBoundary "SAME_NATIVE_CFC_JET_REVERSE_COMPACT_BOUND"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFullCoverCovariantJetsAreTheirSameFiniteCoordinateOperators

@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.ActualTargetFullDomain
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeGraphDomain
 
 /-!
 Shared genuine spatial carriers at an explicitly selected cone integer.

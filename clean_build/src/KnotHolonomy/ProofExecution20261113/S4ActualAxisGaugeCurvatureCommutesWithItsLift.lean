@@ -17,24 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualAxisGaugeCurvatureCommutes
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B738:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_fa468e650401_B738_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B738" then
-    IO.FS.withFile "B738_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev KMat := Matrix (Fin 2) (Fin 2) ℂ
 
@@ -193,7 +175,6 @@ private theorem orderedDiagonalPower (ell r : ℕ) (θ : ℝ) :
     push_cast
     ring
 
-run_cmd recordBoundary "REAL_MATRIX_CALCULUS_AND_ORDERED_POWERS"
 
 private def reflected (c : Bool) (v : E4) : E4 := if c then reflection v else v
 
@@ -233,7 +214,6 @@ private theorem tangentLineEventually {O : Set E4} (ho : IsOpen O) {z : E4} (hz 
   · change z 3 + t * basis j 3 = 0
     rw [ht.2, hBasis.2, mul_zero, add_zero]
 
-run_cmd recordBoundary "TANGENT_GERMS_AND_NATIVE_AXIS_DERIVATIVE"
 
 set_option linter.unusedTactic false in
 theorem the_same_axis_cartan_curvature_commutes_with_the_actual_cyclic_lift :
@@ -306,7 +286,6 @@ let b := S4StereographicMetric.basis;
       Real.cos ‖z‖ * (sphereMap c y : E5) 4 +
         Real.sinc ‖z‖ * ((conformalFactor y)⁻¹ * ambientDerivative c y z 4) = 0
     simp [hc3, hc4, hd.1, hd.2]
-  run_tac do liftM (recordBoundary "SAME_NATIVE_TANGENT_SLICE_POINTWISE_AXIS_FIXED")
   intro z hz ht
   have hLaw (i j : Fin 4) (hi : i < 2) (hj : j < 2) :
       (fun t : ℝ => fderiv ℝ D (z + t • b j) (b i)) =ᶠ[𝓝 0]
@@ -324,7 +303,6 @@ let b := S4StereographicMetric.basis;
     change Matrix.trace (der 0 (Γ 1) z - der 1 (Γ 0) z + Γ 0 z * Γ 1 z - Γ 1 z * Γ 0 z) = 0
     rw [Matrix.trace_sub, Matrix.trace_add, Matrix.trace_sub, hDerivativeTrace 0 1,
       hDerivativeTrace 1 0, sub_self, zero_add, Matrix.trace_mul_comm (Γ 0 z) (Γ 1 z), sub_self]
-  run_tac do liftM (recordBoundary "MIXED_TANGENT_DERIVATIVES_AND_TRACE_FREE_CURVATURE")
   refine ⟨hAxisSlice z ht, RoundS4CyclicGeometry.axis_fixed θgen (q z) (hAxisSlice z ht),
     hCurvature, hTr, ?_⟩
   intro hGauge
@@ -344,6 +322,5 @@ let b := S4StereographicMetric.basis;
   rw [hPower, hMatrix]
   exact hLine.2.2 ((r : ℝ) * θgen)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualAxisGaugeCurvatureCommutesWithItsLift

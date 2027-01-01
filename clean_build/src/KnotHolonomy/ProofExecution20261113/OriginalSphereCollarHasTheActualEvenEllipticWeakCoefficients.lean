@@ -17,12 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalSphereCollarHasTheActualEv
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B957:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_PUBLISHED_COLLAR_AND_REFLECTION"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -227,7 +221,6 @@ private theorem fold_lip (z w : X) : ‖fold z - fold w‖ ≤ ‖z-w‖ := by
     exact pow_le_pow_left₀ (abs_nonneg _) (abs_abs_sub_abs_le_abs_sub (t z) (t w)) 2
   nlinarith [norm_nonneg (fold z - fold w), norm_nonneg (z-w)]
 
-run_cmd recordBoundary "SAME_GRAM_SMOOTH_COEFFICIENTS_AND_FOLD"
 
 private theorem choose_radius :
     ∃ r : ℝ, 0 < r ∧ Metric.closedBall (0 : X) r ⊆ U ∧
@@ -485,6 +478,5 @@ let E4 := S4StereographicMetric.E4;
   · intro Q hQ hQK u v hu hv
     exact energy_integral O Q hQ (hQK.trans hK) u v hu hv
 
-run_cmd recordBoundary "SAME_ELLIPTIC_COEFFICIENTS_AND_ENERGY"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereCollarHasTheActualEvenEllipticWeakCoefficients

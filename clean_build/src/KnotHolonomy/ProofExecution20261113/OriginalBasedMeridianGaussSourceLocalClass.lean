@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBasedMeridianGaussNegativePhysicalRay
 import KnotHolonomy.ProofExecution20261018.Task0302TorusLocalChart
-import KnotHolonomy.ProofExecution20261018.Task0302TorusTranslation
 
 /-! Localize the actual B-A class at B4336's unique preimage. Source positivity
 is computed in the translated ordered chart, not inferred from the Gauss map.

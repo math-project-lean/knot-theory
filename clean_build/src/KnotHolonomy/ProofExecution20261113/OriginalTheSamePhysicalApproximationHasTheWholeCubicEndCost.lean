@@ -1,9 +1,8 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOneTightPhysicalEscapeHasGeometricDecayAndAllCubicMoments
-import KnotHolonomy.ProofExecution20261113.OriginalOneActualTraceSampleSuppliesEverySignedBandTest
 
 noncomputable section
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 open Set Filter Function MeasureTheory Manifold Bundle Module
 open KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry

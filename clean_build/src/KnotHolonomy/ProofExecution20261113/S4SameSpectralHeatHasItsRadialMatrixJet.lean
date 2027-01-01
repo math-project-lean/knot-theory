@@ -27,18 +27,6 @@ private abbrev Z := E4 × E4
 private abbrev F₈ := EuclideanSpace ℂ (Fin 8)
 private abbrev M₈ := F₈ →L[ℂ] F₈
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B751:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1136fd7e4fae_B751_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 set_option linter.unusedTactic false in
 private theorem attach_radial_matrix_jet
@@ -152,7 +140,6 @@ private theorem attach_radial_matrix_jet
   have hWradAtCentre (j : ℕ) (y : E4) (hy : y ∈ Y) : Wrad j (0,y) = U j (0,y) := by
     change (Rpar (0,y)).adjoint * U j (0,y) = _
     rw [hRparDiagonal y hy, ContinuousLinearMap.adjoint_one, one_mul]
-  run_tac do liftM (recordBoundary "ACTUAL_B717_LOCAL_ARGUMENTS_READY")
   have hMatrix :=
     S4SameLocalRadialCoefficientMatrixJet.the_local_actual_radial_second_coefficient_has_the_same_matrix_jet
       r Y hr hY bMat aN Ar giN lcN Vr Wrad ha hgi hlc hAr hVr hWrad haPos hTransport
@@ -161,7 +148,6 @@ private theorem attach_radial_matrix_jet
         obtain ⟨hq, hL, hW1, hW2⟩ := hValues y hy
         rw [← hVrAtCentre y hy] at hW1 hW2
         exact ⟨hA0, hA1, hA2, hG0, hAr0, hq, hL, hW1, hW2⟩)
-  run_tac do liftM (recordBoundary "ACTUAL_B717_MATRIX_JET_LINKED")
   refine ⟨hMatrix.1, hMatrix.2.1, ?_⟩
   intro y hy
   have hTwice (i j : Fin 4) : (2 : ℝ) • d i (Ar j) (0,y) = Ωcurv Γ i j (0,y) := by
@@ -197,9 +183,7 @@ private theorem retain_potential_with_radial_matrix_jet {X : Type*}
   obtain ⟨x, hA, hB, hC, hD⟩ := source
   exact ⟨x, hA, hB, hC, extend x hA hD⟩
 
-run_cmd recordBoundary "LOCAL_MATRIX_JET_KERNEL_CHECKED"
 
-run_cmd recordBoundary "ORIGINAL_LITERAL_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -662,9 +646,7 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
               (α 0 x + t • α 1 x + t ^ 2 • α 2 x + remainder t x) ∧
             ‖remainder t x‖ ≤ B * t ^ 3
 := by
-  run_tac do liftM (recordBoundary "ORIGINAL_LITERAL_PUBLIC_TYPE_ELABORATED_PROOF_ENTER")
   conv => whnf
-  run_tac do liftM (recordBoundary "ORIGINAL_INPUT_HEAD_READY")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -694,7 +676,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
     PP PM cPP bPP cPM bPM hPP hPM QP QM eP eM LP LM hLP hLM hJ hP hTangent
     ι _ eig ev e T hEigRead hEigProj hDiag hNorm hMult Ccount Aeval porder
     hCount0 hEval0 hCount hEval Heat m hm Camb XiAmb jointPos
-  run_tac do liftM (recordBoundary "ACTUAL_B716_HSUPPLY_INPUTS_READY")
   have hSupply :=
     S4SameSpectralHeatRadialCurvatureCoefficients.the_same_spectral_heat_has_its_exact_radial_curvature_coefficients.{u,v}
       E A hA hLeib hHerm gSP gSM iSP iSM completeSP completeSM n
@@ -703,7 +684,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
       PP PM cPP bPP cPM bPM hPP hPM eP eM LP LM hLP hLM hJ hP hTangent
       ι eig ev e T hEigRead hEigProj hDiag hNorm hMult
       Ccount Aeval porder hCount0 hEval0 hCount hEval m hm
-  run_tac do liftM (recordBoundary "ACTUAL_B716_HSUPPLY_APPLIED")
   refine Exists.elim hSupply ?_
   intro k hChosen1
   refine Exists.elim hChosen1 ?_
@@ -718,7 +698,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
   intro C₀ hChosen6
   refine Exists.elim hChosen6 ?_
   intro C₁ hChosen7
-  run_tac do liftM (recordBoundary "ACTUAL_B716_GLOBAL_EXISTENTIALS_OPENED")
   have hPhysical := hChosen7.1
   have hChosenAnd1 := hChosen7.2
   have hSpectral := hChosenAnd1
@@ -743,10 +722,8 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
   have hGeometry := hPatchFamilyAnd9.1
   have hPatchFamilyAnd10 := hPatchFamilyAnd9.2
   have hAnalytic := hPatchFamilyAnd10
-  run_tac do liftM (recordBoundary "PHYSICAL_AND_SPECTRAL_FIELDS_TYPED")
   refine ⟨k, a, ρ, Uloc, R, C₀, C₁, ?_, hSpectral⟩
   refine ⟨ha, haHalf, hC₀, hC₁, hρSmooth, hρBounds, hWeights, hCoefficients, hLeading, ?_, hAnalytic⟩
-  run_tac do liftM (recordBoundary "GLOBAL_WITNESSES_REATTACHED")
   intro i
   refine Exists.elim (hGeometry i) ?_
   intro q hPatch1
@@ -758,7 +735,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
   intro r hPatch4
   refine Exists.elim hPatch4 ?_
   intro R₀ hPatch5
-  run_tac do liftM (recordBoundary "ACTUAL_PATCH_EXISTENTIALS_OPENED")
   have hr := hPatch5.1
   have hPatchAnd1 := hPatch5.2
   have hrHalf := hPatchAnd1.1
@@ -807,7 +783,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
   refine ⟨G, Hloc, hG, hH, hHG, hGH, hGValues, hHValues, ?_⟩
   refine Exists.elim hNormal ?_
   intro N hNormalChart1
-  run_tac do liftM (recordBoundary "ACTUAL_NORMAL_CHART_OPENED")
   have hN := hNormalChart1.1
   have hNormalChartAnd1 := hNormalChart1.2
   have hVOpen := hNormalChartAnd1.1
@@ -834,7 +809,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
   intro Rpar hRadialFields4
   refine Exists.elim hRadialFields4 ?_
   intro U hRadialFields5
-  run_tac do liftM (recordBoundary "ACTUAL_RADIAL_OPERATOR_VALUES_OPENED")
   have hLinv := hRadialFields5.1
   have hRadialFieldsAnd1 := hRadialFields5.2
   have hLinvForward := hRadialFieldsAnd1.1
@@ -880,7 +854,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
     hΓ, hΓAdjoint, hΓValues, hPnorm, hRpar, hRparValues, hRparDiagonal, hUSmooth,
     hUZero, hURecurrence, hTZero, hTRecurrence, hKernelSmooth, hKernelDiagonal,
     hKernelProjection, hSquarePhysical, ?_, hCutoff⟩
-  run_tac do liftM (recordBoundary "SAME_RADIAL_WITNESSES_REATTACHED")
   refine Exists.elim hPsharp ?_
   intro Psharp hLocalOperator1
   have hLocal := hLocalOperator1.1
@@ -891,7 +864,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
   have hLocalOperatorAnd3 := hLocalOperatorAnd2.2
   have hPotential := hLocalOperatorAnd3
   refine ⟨Psharp, hLocal, hSmoothAgreement, hSame, ?_⟩
-  run_tac do liftM (recordBoundary "ACTUAL_B716_POTENTIAL_ATTACHMENT_BEGIN")
   run_tac do
     Lean.Elab.Tactic.withMainContext do
       let goal ← Lean.Elab.Tactic.getMainGoal
@@ -926,15 +898,12 @@ theorem the_same_spectral_heat_has_its_exact_radial_matrix_jet :
       let next ← Lean.Meta.mkFreshExprSyntheticOpaqueMVar extensionType
       goal.assign (Lean.mkApp applied next)
       Lean.Elab.Tactic.replaceMainGoal [next.mvarId!]
-      liftM (recordBoundary "ACTUAL_B716_POTENTIAL_RESULT_CHECKED")
+      pure ()
   intro Vpot hVpot hRadialJets
   let Y := Metric.ball y₀ R₀
   let aN (z : Z) := (Real.sqrt (Real.sinc ‖z.1‖ ^ 3))⁻¹
-  run_tac do liftM (recordBoundary "ACTUAL_LOCAL_MATRIX_JET_ARGUMENTS_READY")
   exact attach_radial_matrix_jet r Y hr Metric.isOpen_ball Γ Rpar U Vpot aN _ _
     hRpar hRparDiagonal (hUSmooth 1) hVpot hRadialJets
 
-run_cmd recordBoundary "SAME_WITNESSES_AND_MATRIX_JET_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameSpectralHeatHasItsRadialMatrixJet

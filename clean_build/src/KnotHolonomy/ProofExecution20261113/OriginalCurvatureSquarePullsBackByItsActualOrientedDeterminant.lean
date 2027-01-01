@@ -17,17 +17,6 @@ private abbrev OneForm := Fin 4 → X → KMat
 private abbrev b (i : Fin 4) : X := EuclideanSpace.single i (1 : ℝ)
 private abbrev coord (i : Fin 4) : X →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 4 => ℝ) i
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B845:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cb8d7ed2ebef_B845_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 private theorem smoothAtOn {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {O : Set X} (ho : IsOpen O) {f : X → Y} (hf : ContDiffOn ℝ ∞ f O)
@@ -184,7 +173,6 @@ private theorem pulled_curvature {O V : Set X} {q : X → X} {A : OneForm}
   simp only [curv, smul_sub, smul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib]
   rfl
 
-run_cmd recordBoundary "LITERAL_PULLBACK_CURVATURE_WITH_CANCELLING_MIXED_TERMS"
 
 private theorem curv_skew (A : OneForm) (x : X) (i j : Fin 4) :
     curv A i j x = -curv A j i x := by
@@ -300,7 +288,6 @@ private theorem wedge_on_basis_det (F : X [⋀^Fin 4]→ₗ[ℝ] ℂ) (L : X →
       change e.det (L ∘ e) • F e = _
       rw [Module.Basis.det_comp, Module.Basis.det_self, mul_one]
 
-run_cmd recordBoundary "SIX_PAIR_TRACE_IS_AN_ACTUAL_TOP_ALTERNATING_FORM"
 
 private theorem trace_product_conjugate (g h P Q : KMat) (hhg : h * g = 1) :
     Matrix.trace ((g * P * h) * (g * Q * h)) = Matrix.trace (P * Q) := by
@@ -333,11 +320,9 @@ private theorem determinant_wedge {q : X → X} {A B C : OneForm} {g h : X → K
       simp only [pairWedge, P, bilinear_basis, wedgeDensity, Complex.real_smul]
       rfl
 
-run_cmd recordBoundary "SIGNED_REAL_DETERMINANT_FOR_THE_SAME_WEDGE"
 
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 theorem the_original_curvature_square_pulls_back_by_its_actual_oriented_determinant :
 let E4 := EuclideanSpace ℝ (Fin 4);
@@ -378,7 +363,5 @@ let wedge := fun (A : OneForm) (x : E4) => (2 : ℂ) * Matrix.trace
   intro x hx
   exact determinant_wedge x (hInv x hx).2 (hPull x hx) (hCurv x hx)
 
-run_cmd recordBoundary "ORIGINAL_CURVATURE_PULLBACK_GAUGE_AND_SIGNED_DETERMINANT_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalCurvatureSquarePullsBackByItsActualOrientedDeterminant

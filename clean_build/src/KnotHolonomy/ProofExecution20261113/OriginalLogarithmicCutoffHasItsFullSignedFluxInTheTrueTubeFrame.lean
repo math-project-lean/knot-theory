@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalRadialColoredFluxIsTheSignedNativeAngularLongitudeMinor
-import KnotHolonomy.Dots.Development.SingularAnalysis.NativeCutoffDifferential
-import KnotHolonomy.Dots.Development.SingularAnalysis.NativeCutoffEnergy
 
 noncomputable section
 set_option autoImplicit false

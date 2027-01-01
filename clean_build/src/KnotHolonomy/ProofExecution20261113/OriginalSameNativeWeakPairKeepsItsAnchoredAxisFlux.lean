@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSameReferenceWeakPairHasItsStrongRelativeTransgression
-import KnotHolonomy.ProofExecution20261113.OriginalCoreUniformizerSuppliesItsActualRelativeAxisRate
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 noncomputable section

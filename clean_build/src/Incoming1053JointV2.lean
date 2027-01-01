@@ -1,0 +1,16 @@
+import Original1049GG09Consumer
+noncomputable section
+open MeasureTheory
+open KnotHolonomy.ContractRevision20261110
+open SourceActualIncomingBallDensity001 SourceActualIncomingPhysicalMeasure001
+#print incomingActualMetricVolume
+#print incomingActualPhysicalMeasure
+open KnotHolonomy.ContractRevision20261109
+open SourceCornerChartMeasure SourceChartMetricDensity
+open SourceActualIncomingBallDensity001 SourceActualIncomingBallNative001
+#print incomingBallMetricVolume
+#print chartMetricDensity
+#print cornerChartDensity
+#print cornerChartTarget
+#check incomingBall_chart_apply
+#check incomingBall_cornerPoint_val

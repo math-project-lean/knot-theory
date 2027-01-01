@@ -16,23 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateFourierSmoothReprese
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal BigOperators InnerProductSpace BoundedContinuousFunction NNReal Pointwise FourierTransform
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B418:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_aa60026528f8_B418_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B418" then
-    IO.FS.withFile "B418_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -81,7 +64,6 @@ private theorem fourierInv_smul_swap (f : E4 → ℂ) (g : E4 → Fiber)
   rw [neg_pairing_flip] at h
   exact h
 
-run_cmd recordBoundary "ACTUAL_FOURIER_AND_INVERSE_BILINEAR_SWAPS_END"
 
 private theorem compact_real_test_schwartz (ρ : E4 → ℝ)
     (hρ : ContDiff ℝ ∞ ρ) (hSupp : HasCompactSupport ρ) :
@@ -123,7 +105,6 @@ private theorem inverse_fourier_test_identity (u : E4 → Fiber)
   rw [hFourierInv] at hEquation
   simpa only [hC] using hEquation
 
-run_cmd recordBoundary "ACTUAL_SCHWARTZ_INVERSION_AND_COMPACT_TEST_IDENTITY_END"
 
 private theorem original_fourier_integrable_of_moments (u : E4 → Fiber)
     (hu : Integrable u μ₀) (hMom : ∀ n : ℕ,
@@ -164,7 +145,6 @@ private theorem continuous_representative_support {K : Set E4} (hK : IsCompact K
   by_contra hxK
   exact hx (hOn (show x ∈ Kᶜ from hxK))
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_AND_POINTWISE_COMPACT_SUPPORT_END"
 
 set_option linter.unusedVariables false in
 theorem original_fourier_inverse_smooth_compact_representative :
@@ -183,7 +163,6 @@ theorem original_fourier_inverse_smooth_compact_representative :
       (inverse_fourier_test_identity u hu hFourier)
   exact ⟨hSmooth, hEq, continuous_representative_support hK hSupp hSmooth.continuous hEq⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateFourierSmoothRepresentative
 

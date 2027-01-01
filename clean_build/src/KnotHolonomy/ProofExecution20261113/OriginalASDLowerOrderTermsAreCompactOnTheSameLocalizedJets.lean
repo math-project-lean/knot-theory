@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientLocalH1L4
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientScalarFirstOrder
 
 noncomputable section
 open Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -14,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLowerOrderTermsAreCompa
 
 universe u v w z s
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1137:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f1db9220baa5_B1137_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem coefficient_exhaustion_L4
     {P : Type u} [MeasurableSpace P] (μ : Measure P)
@@ -111,9 +98,7 @@ private theorem coefficient_exhaustion_L4
   rw [hTarget] at hConverges
   exact ⟨aₙ,hConverges,fun n => (memLp_congr_ae (hClipped n)).mpr (hBounded n),hSupport⟩
 
-run_cmd recordBoundary "SAME_L4_FIELD_ACTUAL_DOMINATED_EXHAUSTION"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 theorem the_original_fixed_L4_coefficient_compacts_the_same_localized_L2_and_L4_jet :
 ∀ (P : Type u) [MeasurableSpace P] (μ : Measure P)
@@ -172,7 +157,6 @@ theorem the_original_fixed_L4_coefficient_compacts_the_same_localized_L2_and_L4_
       · simp [hA hp]
     rw [← hEq]
     exact hJn.clm_comp R
-  run_tac liftM (recordBoundary "ACTUAL_LOCALIZED_COMPACT_MULTIPLIERS_AND_AE_VALUES")
   have hOperatorBound (n : ℕ) : ‖K - Kₙ n‖ ≤ ‖B‖ * ‖a - aₙ n‖ * ‖J₄‖ := by
     have hDifference : K - Kₙ n = liftProduct (a - aₙ n) := by
       exact (map_sub liftProduct a (aₙ n)).symm
@@ -193,7 +177,5 @@ theorem the_original_fixed_L4_coefficient_compacts_the_same_localized_L2_and_L4_
   exact ⟨hCompact,hPair,aₙ,Kₙ,hCoeffLimit,hBounded,hSupport,fun n => hLiteral (aₙ n),
     hCompactN,hOperatorBound,hOperatorLimit⟩
 
-run_cmd recordBoundary "SAME_COMPACT_OPERATOR_AND_LITERAL_NORM_CONVERGENCE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLowerOrderTermsAreCompactOnTheSameLocalizedJets

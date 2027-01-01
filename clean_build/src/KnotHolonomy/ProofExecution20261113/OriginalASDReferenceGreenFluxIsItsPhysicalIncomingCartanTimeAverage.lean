@@ -20,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceGreenFluxIsIts
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1363:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dcd30ff99f88_B1363_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.Dots.Development.SphereIntegration
 open scoped InnerProductSpace
@@ -155,7 +143,6 @@ private theorem actual_weighted_product_time_average {P B : Type*}
       rw [← hmapTime,he.integral_map]
     _ = _ := htWhole.symm
 
-run_cmd recordBoundary "FINITE_PHYSICAL_CONTRACTION_AND_ACTUAL_PRODUCT_TIME_FUBINI_HELPERS"
 
 set_option linter.style.haveILetI false in
 theorem the_same_original_reference_cutoff_flux_is_its_signed_incoming_time_average :
@@ -334,7 +321,6 @@ theorem the_same_original_reference_cutoff_flux_is_its_signed_incoming_time_aver
   obtain ⟨hCSmooth,_hCGerm,hCValue,hCJet⟩ := hCartan ζ hζSmooth hζPar
   refine ⟨hCSmooth,_hCGerm,hCValue,hCJet,?_⟩
   intro μ BundleE Dref k β iso Tensor zero grad dχ readCut ρ v hv σ hσ fp fd boundary
-  run_tac liftM (recordBoundary "SAME_NATIVE_TWO_ENDED_CUTOFF_AND_REFERENCE_CARTAN_COLUMN")
   have hContraction (n : ℕ) (U T : Tensor) (q : P) :
       inner ℝ (grad U q) (readCut n T q) =
         ∑ i : Fin 4, dχ n i q * inner ℝ
@@ -407,7 +393,6 @@ theorem the_same_original_reference_cutoff_flux_is_its_signed_incoming_time_aver
     rw [show a n + 1 = 4+(n:ℝ) by dsimp [a]; ring] at h
     have hD : d (χ n) p = 0 := (hChi n).2.2.2.2 p h
     simp [boundary,fp,fd,hContraction,dχ,hD]
-  run_tac liftM (recordBoundary "SAME_NATIVE_CFC_CONTRACTION_AND_EXACT_BOUNDARY_SUPPORT")
   have hBoundary (n : ℕ) (p : P) : boundary n p =
       (region false).indicator (fun q => ρ n (r false q) * σ q) p := by
     by_cases hp : p ∈ region false
@@ -524,7 +509,6 @@ theorem the_same_original_reference_cutoff_flux_is_its_signed_incoming_time_aver
       change 2 * (fp n p - fd n p) = 0
       rw [hfp0,hfd0,sub_zero,mul_zero]
   refine ⟨hBoundary,?_⟩
-  run_tac liftM (recordBoundary "INCOMING_UNIT_TIME_VECTOR_GIVES_THE_POSITIVE_SIGNED_DENSITY")
   intro slope hSlope n hfp hfd
   have hInt : Integrable (boundary n) μ := (hfp.sub hfd).const_mul 2
   have hEq : boundary n = (region false).indicator (fun q => ρ n (r false q) * σ q) :=
@@ -549,7 +533,5 @@ theorem the_same_original_reference_cutoff_flux_is_its_signed_incoming_time_aver
       rw [hEq]
       exact hAvg
 
-run_cmd recordBoundary "SAME_ACTUAL_PRODUCT_MEASURE_GIVES_THE_INCOMING_CARTAN_TIME_AVERAGE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceGreenFluxIsItsPhysicalIncomingCartanTimeAverage

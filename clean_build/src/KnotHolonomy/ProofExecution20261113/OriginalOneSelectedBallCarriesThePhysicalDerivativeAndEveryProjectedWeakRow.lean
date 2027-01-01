@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitTransportAndTheActualRampDetermineTheEntireNormalizedGaugeRow
-import KnotHolonomy.ProofExecution20261113.OriginalOnePhysicalGaugeReadsBothScalesOnTheVerySameWindow
 
 noncomputable section
 

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeWeightedInverseGainsTwoOrdersInItsSameRegularChart
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularInverseHasItsSameShiftedHighSource
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTruncationCommutesWithTheSameThreePhysicalCutoffs
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -18,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualRegularInverseTak
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1467:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5776cd5caf70_B1467_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 private theorem delta_of_transported_adjoint_connection
@@ -177,7 +164,6 @@ private theorem higher_sum_bound {k : ℕ} (v : List (Fin 4) → ℝ) (M : ℝ)
     rw [one_mul]
     exact h (List.ofFn a) (by simpa only [List.length_ofFn] using Nat.le_of_lt_succ j.isLt)
 
-run_cmd recordBoundary "NATIVE_ZERO_OPERATOR_AND_RESTRICTED_NORM"
 
 private def literalJudgment : Prop :=
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -436,7 +422,6 @@ private def literalJudgment : Prop :=
                   ∀ word, word.length ≤ S.order+1 →
                     ‖jets word‖ ≤ Creg * ‖yHigh‖)
 
-run_cmd recordBoundary "EXACT_LITERAL_JUDGMENT"
 
 set_option linter.unusedVariables false in
 set_option linter.unusedTactic false in
@@ -505,7 +490,6 @@ theorem the_actual_regular_scalar_inverse_gains_the_required_two_orders_from_its
       ∀ᵐ q ∂μ, readY (Nh (encXh.symm (ASDDomains.ofCore S.bundle S.adjoint S.atlas g μ Aref Dref 0 2 a))) q 0 =
         Δref (physicalCore a) q 0 := hNref a
   obtain ⟨hCompXh,hCompYh⟩ := lift_compact.{u} Nref Qref hQx hQy
-  run_tac liftM (recordBoundary "CANONICAL_LIFT_OF_THE_SAME_NATIVE_X_AND_READS")
   obtain ⟨L₀h,gR,gRef,Lh,Lrefh,hCartanSmooth,hL₀Core,hgRCore,hgRefCore,hLh,hLrefh,hCompacth,
       hFredh,hRefFredh,hRefCokerh,hRangeh,hRefRangeh,hIndexh,hRefIndexh,
       Rh,Rfullh,hRh,hRfullh,hCompatibleh,_,_,C,hC,hRangeNorm,hFullNorm,hData⟩ :=
@@ -516,7 +500,6 @@ theorem the_actual_regular_scalar_inverse_gains_the_required_two_orders_from_its
         hCoreh Nh Qh hRefAEh hCompXh hCompYh ζ hζSmooth hFramePar hUnit hζValue
         hν z₀ b freq readScalar ι TB hRot hι hNativeGraph hDiag
         γ hγ hδ hGap hFreqZero hFreqGap hc hfInv hb
-  run_tac liftM (recordBoundary "SAME_B1421_INVERSE_CARTAN_AND_CHART_SELECTION")
   let Dh := WithLp 2 (Xh × ℝ)
   let ehD : D ≃ₗᵢ[ℝ] Dh := eh.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ ℝ)
   let ed := ehD.toContinuousLinearEquiv
@@ -566,7 +549,6 @@ theorem the_actual_regular_scalar_inverse_gains_the_required_two_orders_from_its
     change ‖ehD.symm (Rfullh.symm y)‖ ≤ C * ‖y‖
     rw [ehD.symm.norm_map]
     exact hFullNorm y
-  run_tac liftM (recordBoundary "EXACT_ORIGINAL_X_INVERSE_RANGE_INDEX_AND_NORM")
   refine ⟨L₀,gR,gRef,L,LrefExt,hCartanSmooth,hCoreL,hgRCore,hgRefCore,hL,hLref,hCompact,
     hFred,hRefFred,hRefCoker,hRange,hRefRange,hIndex,hRefIndex,
     R,Rfull,hR,hRfull,hInverse,hRight,hLeft,C,hC,hBoundRange,hBoundFull,?_⟩
@@ -616,7 +598,6 @@ theorem the_actual_regular_scalar_inverse_gains_the_required_two_orders_from_its
       (scale_read_add readPoint (S.weight p)⁻¹ b (readX x p) (readX y p))
   let ZX := continuous_l2_from_affine_read xZero xRead hxCont hxRead hxAffine
   have hxBound (x : X) : ‖xZero x‖ ≤ ‖ZX‖ * ‖x‖ := ZX.le_opNorm x
-  run_tac liftM (recordBoundary "ACTUAL_CONTINUOUS_LINEAR_ZERO_READ_OF_ENCX")
   intro a Vc Mat I0 W0 r0 A0 chart U read0 dir box
   obtain ⟨Lc,Rc,Uhat,hUhat,h0,hCompactChart,hInside,hρSmooth,hρPos,hφSmooth,hφPos,
       hMap,gram,lower,zero,hGramSmooth,hGramPos,hGram0,hLower,hZero,hOp,hΩ,
@@ -658,7 +639,6 @@ theorem the_actual_regular_scalar_inverse_gains_the_required_two_orders_from_its
       exact (ENNReal.ofReal_pos.mpr (hρPos z (hOuter hz))).ne')
   have hInOut : innerFlat ≤ outerFlat :=
     Measure.restrict_mono_set _ (Metric.ball_subset_ball (by linarith))
-  run_tac liftM (recordBoundary "ACTUAL_POSITIVE_DENSITY_AND_FIXED_HIGH_SOURCE")
   let invC := C * ‖toLow‖
   let uC := ‖ZX‖ * invC
   let fC := ‖toLow‖ + ‖gR‖ * invC
@@ -735,7 +715,5 @@ theorem the_actual_regular_scalar_inverse_gains_the_required_two_orders_from_its
       have h := mul_le_mul_of_nonneg_left hTotal hCjet.le
       simpa only [Creg, mul_assoc] using h)
 
-run_cmd recordBoundary "SAME_REGULAR_INTERIOR_HIGH_JETS_AND_UNIFORM_BOUND"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualRegularInverseTakesTheSameHighTargetAllTheWay

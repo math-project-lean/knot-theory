@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.SU2OneFormCoefficients
-import KnotHolonomy.Dots.Development.SingularAnalysis.SU2HilbertGauge
 
 /-! The actual full-SU2 isometry on the existing physical four-component fiber. -/
 noncomputable section

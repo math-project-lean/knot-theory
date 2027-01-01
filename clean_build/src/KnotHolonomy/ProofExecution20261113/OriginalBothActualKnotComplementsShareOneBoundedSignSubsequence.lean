@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheThreeActualUnitBoundsControlEveryTranslatedSignChart
-import KnotHolonomy.ProofExecution20261113.OriginalThreeNativeWeakCurvaturesReadOneActualFiniteEndStrip
-import KnotHolonomy.Family.KnotComplementPathConnected
 
 noncomputable section
 

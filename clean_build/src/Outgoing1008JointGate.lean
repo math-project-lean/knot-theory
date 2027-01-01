@@ -1,0 +1,6 @@
+import Outgoing1007ReferenceChart
+import Selected1005OutgoingArrowV2
+open KnotHolonomy.ContractRevision20261117.SourceForward0306
+#check Geometry.GG02.Reentry995.outgoing995_aligned_positive
+#check Geometry.GG02.Reentry1005.outgoing1005_normalized_pair
+#check Geometry.GG02.Reentry1007.outgoing1007_reference_weight

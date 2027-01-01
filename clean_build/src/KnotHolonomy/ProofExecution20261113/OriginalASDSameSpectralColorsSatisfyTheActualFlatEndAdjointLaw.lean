@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameDensityEndGreenHoldsForEveryActualCoverTest
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameReciprocalCoverOperatorIsItsDensityFormalAdjoint
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -22,18 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameSpectralColorsSatis
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1300:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ec14da71441e_B1300_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -349,7 +336,6 @@ theorem the_same_two_physical_spectral_colors_satisfy_the_original_flat_end_adjo
   refine ⟨Full,Local,hNorm,hFull,hLocal,?_⟩
   intro read u ustar
   refine ⟨hComplexGreen,hRealGreen,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1282_CYLINDER_LOCAL_FULL_AND_BOTH_GREEN_LAWS")
   intro hWeight hWeightPos s basePoint V4 Mat ad Cb U Fcover off pc ec ht
     Wband hW hWcompact hWU hAbove hEndCover w hw hwPos hwRead
     Gamma iGamma hMaps IsActual hFromDeck hToDeck hFree ρ μW ZR p pos μZ avg dir EndA mi
@@ -361,7 +347,6 @@ theorem the_same_two_physical_spectral_colors_satisfy_the_original_flat_end_adjo
   intro Pcover
   refine ⟨hPrimal,?_⟩
   intro Qstar
-  run_tac liftM (recordBoundary "SAME_READ_GRAM_LOWER_ZERO_AND_RECIPROCAL_OPERATOR")
   have hPrimalForward (T : ASDAdjoint.CovariantTensor S.bundle 0) (v : V4 → ad)
       (hT : CovariantSobolev.SmoothTensor ad T) (hv : ContDiffOn ℝ ∞ v U)
       (hReadV : ∀ z : off, v z.val = Cb.fiberIsometry z (T (pc z) 0)) (z : off) :
@@ -376,7 +361,6 @@ theorem the_same_two_physical_spectral_colors_satisfy_the_original_flat_end_adjo
     (hEndCover z (subset_closure hz)).2
   obtain ⟨hAdjointFormula,hCompare⟩ :=
     (hDensity w hw hwPos hwRead basePoint).2 Wband hW hWcompact hWU hTarget
-  run_tac liftM (recordBoundary "B1287_ON_THE_SAME_WEIGHT_AND_ACTUAL_OFF_AXIS_CHART")
   intro f j
   obtain ⟨uG,yG,huG,hyG,hAvg,hInv,hWeighted⟩ := hEach f j
   refine ⟨uG,yG,huG,hyG,hAvg,?_⟩
@@ -388,7 +372,5 @@ theorem the_same_two_physical_spectral_colors_satisfy_the_original_flat_end_adjo
   intro v hv
   exact (hWeighted v hv.1 hv.2.1 hv.2.2).2.2.2.2
 
-run_cmd recordBoundary "SAME_TWO_ORDINARY_L2_VALUES_AND_EXACT_FLAT_GREEN"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameSpectralColorsSatisfyTheActualFlatEndAdjointLaw

@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameChiralCoordinateRangeAndNati
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B678:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_afeaf7fe4d7c_B678_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 /-- Conjugate the two field operators by the given coordinate isometry. -/
 private theorem paired_field_properties
@@ -74,7 +62,6 @@ private theorem paired_field_properties
     fun p y => congrArg Prod.fst (half_idem p y 0),
     fun p z => congrArg Prod.snd (half_idem p 0 z)⟩
 
-run_cmd recordBoundary "PAIRED_FIELD_PROPERTIES_END"
 
 /-- The isometry onto the actual range transports the original ambient operator. -/
 private theorem native_return_of_range
@@ -132,7 +119,6 @@ private theorem native_return_of_range
     rw [← J.norm_map (A₀ x), hValue, ← J.norm_map x]
     exact A.le_opNorm (J x)
 
-run_cmd recordBoundary "NATIVE_RETURN_CONSTRUCTION_END"
 
 /-- The given same-chiral readout has exactly the range of the round projection. -/
 theorem same_chiral_pair_readout_has_the_exact_round_ambient_projection_range_and_left_inverse :
@@ -246,7 +232,5 @@ theorem same_chiral_pair_readout_has_the_exact_round_ambient_projection_range_an
   rw [hRange]
   exact hRangeQ f
 
-run_cmd recordBoundary "ACTUAL_ROUND_RANGE_AND_SAME_ACTION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameChiralCoordinateRangeAndNativeReturn

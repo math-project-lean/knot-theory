@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261018.Task0204PreferredIdentification
-import KnotHolonomy.Family.DoubleTwistSpatialLongitudeWord
-import KnotHolonomy.Handoff20261011.ActualTargetPresentation
 
 /-!
 Original 02.04 preferred-presentation consumer. The existing actual spatial

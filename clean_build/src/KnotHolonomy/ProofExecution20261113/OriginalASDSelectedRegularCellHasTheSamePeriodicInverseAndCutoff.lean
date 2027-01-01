@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyCoefficientsNormalizeInTheirSameActualSmallCell
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFixedBodyCellSuppliesTheSamePeriodicCoefficientsAndCutoff
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyPeriodicInversePreservesActualRealCoefficientJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDPeriodicBodyHasItsExactTwoSquareCutoffDefects
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -17,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSelectedRegularCellHasT
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1258:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0bb942ff95e5_B1258_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev Vec := EuclideanSpace ℝ (Fin 4)
 private abbrev Matrix4 := Matrix (Fin 4) (Fin 4) ℝ
@@ -87,7 +73,6 @@ private theorem affine_inverse_entries (L : Vec ≃L[ℝ] Vec) (G : Matrix4)
   simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul, hR]
   exact Finset.sum_comm
 
-run_cmd recordBoundary "MATRIX_INVERSE_ON_THE_SAME_AFFINE_CELL"
 
 private abbrev firstDir {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 4) (f : Vec → F) (x : Vec) : F := fderiv ℝ f x (axis i)
@@ -177,7 +162,6 @@ elab "sameCutoffLemma% " key:str : term => do
   let mod := `KnotHolonomy.ProofExecution20261113.OriginalASDPeriodicBodyHasItsExactTwoSquareCutoffDefects
   Lean.Meta.mkConstWithFreshMVarLevels (Lean.mkPrivateNameCore mod (mod.str key.getString))
 
-run_cmd recordBoundary "ACTUAL_COMPONENT_TRANSPORT_AND_CLOSED_CELL_JETS"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -402,7 +386,6 @@ theorem the_same_actual_regular_cell_has_the_periodic_operator_and_both_defects 
     (conjugateEnd ads).contDiff.comp_contDiffOn (hBhat i)
   have hcModel : ContDiffOn ℝ ∞ cModel Vsmall :=
     (conjugateEnd ads).contDiff.comp_contDiffOn hChat
-  run_tac liftM (recordBoundary "SAME_NORMALIZED_COMPACT_AND_PHYSICAL_COEFFICIENTS")
   have hCell :=
     OriginalASDScalarFixedBodyCellSuppliesTheSamePeriodicCoefficientsAndCutoff.the_same_selected_body_cell_has_its_actual_periodic_coefficients_multipliers_and_cutoff
       r Vsmall hVsmall hSmallBox Gcov bModel cModel hGcov hGPos hbModel hcModel ε hε hεSmall
@@ -445,7 +428,6 @@ theorem the_same_actual_regular_cell_has_the_periodic_operator_and_both_defects 
           (θ ∘ coord) (hθ.comp hCoordSmooth) x
       _ = N θ (coord x) := hHat θ hθ.contDiffOn x (hKInside hK)
       _ = Phys θ (coord x) := hPhys θ hθ.contDiffOn (coord x) (hVInside (hKInside hK)).1
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_AND_NORMALIZED_DIFFERENTIAL")
   obtain ⟨J0,D,T,_hJNorm,_hDNorm,hTNorm,hJ,hD,hT,_hInverse,hId,hJCompact,hDCompact⟩ :=
     OriginalASDScalarBodyPeriodicInversePreservesActualRealCoefficientJets.periodic_scalar_H2_inverse_and_jets_act_on_the_same_real_coefficient_L2 r
   refine ⟨Au,Bu,Cu,J0,D,T,hAuBound,hAu,hBu,hCu,hJ,hD,hT,?_⟩
@@ -477,6 +459,5 @@ theorem the_same_actual_regular_cell_has_the_periodic_operator_and_both_defects 
     filter_upwards [hM2 f i j] with z hz
     exact hz.trans (congrArg (fun v : ℝ => v • f z) (hCut2 i j (hRead z)))
 
-run_cmd recordBoundary "SAME_PERIODIC_INVERSE_AND_BOTH_DEFECTS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSelectedRegularCellHasTheSamePeriodicInverseAndCutoff

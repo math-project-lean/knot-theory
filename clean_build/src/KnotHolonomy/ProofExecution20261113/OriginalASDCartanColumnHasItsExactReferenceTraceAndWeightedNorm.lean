@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism
 open scoped _root_.Topology ContDiff Manifold MeasureTheory BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 8500000
 set_option debug.skipKernelTC false
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCartanColumnHasItsExact
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1017:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_72cb3dee4c17_B1017_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped Bundle
 set_option backward.isDefEq.respectTransparency false
@@ -176,7 +164,6 @@ private theorem preferred_coordinates_on_open
         exact Set.indicator_of_mem (hR' q) _
   exact CountableBorelPatch.patch_measurable U hcover hU (fun _ => f) hlocal
 
-run_cmd recordBoundary "PREFERRED_COORDINATES_AND_PROFILE_DECLS_DONE"
 
 private theorem cutoff_differential_zero {M : Type*} [TopologicalSpace M] [ChartedSpace (Model 4) M]
     [IsManifold (𝓡 4) ∞ M]
@@ -296,7 +283,6 @@ private theorem parallel_cutoff_delta_trace
     simp_rw [hSecond,ite_eq_right hq]
     simp
 
-run_cmd recordBoundary "SAME_NATIVE_CUTOFF_TRACE_DECL_DONE"
 
 theorem same_original_cartan_time_cutoff_has_its_actual_reference_laplacian_and_bounds :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -691,7 +677,5 @@ theorem same_original_cartan_time_cutoff_has_its_actual_reference_laplacian_and_
     rw [← hInd,memLp_indicator_iff_restrict hShellMeas]
     exact hRestr
 
-run_cmd recordBoundary "ACTUAL_CARTAN_TRACE_AND_WEIGHTED_BOUNDS_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCartanColumnHasItsExactReferenceTraceAndWeightedNorm

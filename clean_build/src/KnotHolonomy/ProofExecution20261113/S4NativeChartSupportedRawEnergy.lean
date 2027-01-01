@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
 import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryColumns
@@ -75,23 +74,6 @@ private abbrev lebesgue : Measure E4 := volume
 private abbrev roundMeasure := S4RoundVolume.roundVolume
 private abbrev H := Lp Coordinates 2 lebesgue
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B278:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2933b25168a3_B278_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B278" then
-    IO.FS.withFile "B278_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem ae_round_to_chart (chart : Bool) {P : S4 → Prop}
     (h : ∀ᵐ p ∂roundMeasure, P p) : ∀ᵐ x ∂lebesgue, P (sphereMap chart x) := by
@@ -130,7 +112,6 @@ private theorem integral_lp_norm_sq (f : H) :
       rw [← MeasureTheory.L2.inner_def]
       exact (InnerProductSpace.norm_sq_eq_re_inner (𝕜 := ℂ) f).symm
 
-run_cmd recordBoundary "TRUE_DENSITY_AND_L2_NORM_END"
 
 private abbrev projected (p : S4) (i : Fin 5) :=
   S4NativeProjectedConnection.tangentProjection p (EuclideanSpace.single i (1 : ℝ))
@@ -235,7 +216,6 @@ private theorem chart_supported_energy
 
 end ChiralEnergy
 
-run_cmd recordBoundary "ACTUAL_CHART_SUPPORTED_ENERGIES_END"
 
 theorem twistedPlus_chart_supported_native_raw_energy :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -308,7 +288,6 @@ theorem twistedPlus_chart_supported_native_raw_energy :
   exact valuesProof hValues
 
 
-run_cmd recordBoundary "PLUS_NATIVE_RAW_ENERGY_END"
 
 theorem twistedMinus_chart_supported_native_raw_energy :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -381,7 +360,5 @@ theorem twistedMinus_chart_supported_native_raw_energy :
   exact valuesProof hValues
 
 
-run_cmd recordBoundary "MINUS_NATIVE_RAW_ENERGY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeChartSupportedRawEnergy

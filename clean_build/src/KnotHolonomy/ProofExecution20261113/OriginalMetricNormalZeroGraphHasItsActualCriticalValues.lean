@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalMetricNormalZeroGraphHasItsActualP2Estimate
-import KnotHolonomy.ProofExecution20261113.OriginalCompactAdjointSobolevCoulombProduct
 
 noncomputable section
 open Set Filter MeasureTheory

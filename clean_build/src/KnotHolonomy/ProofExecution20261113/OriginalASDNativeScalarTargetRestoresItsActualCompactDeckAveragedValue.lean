@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 450000
@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetResto
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1187:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f450076e8c7d_B1187_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Base := Model 4
 private abbrev ScalarCover :=
@@ -150,7 +138,6 @@ private theorem extend_supported_reconstruction {L Y Z : Type*}
     change read (ret f.val) = loc f.val
     rw [hRet,hs]
 
-run_cmd recordBoundary "RESTRICTED_L2_AND_DENSE_LINEAR_EXTENSION_CHECKED"
 
 private abbrev DeckOn (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] :=
   (Base ≃ₗᵢ[ℝ] Base) × (F ≃ₗᵢ[ℝ] F)
@@ -202,7 +189,6 @@ private theorem actual_cutoff_onLp {F : Type*} [NormedAddCommGroup F] [NormedSpa
   change ‖mul f x‖ ≤ max K 0 * ‖f x‖
   rwa [hx]
 
-run_cmd recordBoundary "ORIGINAL_POINTWISE_CUTOFF_CLM_CHECKED"
 
 private abbrev CoverLp (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
     (μ : Measure Base) := Lp (CoverTensor F) 2 μ
@@ -216,7 +202,6 @@ private def coverDeckLp {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (Lp.compMeasurePreservingₗᵢ (E := CoverTensor F) (p := 2) ℝ
       (g.1.symm : Base → Base) hg).toContinuousLinearMap
 
-run_cmd recordBoundary "ORIGINAL_DECK_PULLBACK_CLM_CHECKED"
 
 set_option maxHeartbeats 450000 in
 private theorem coverDeckLp_read {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -231,7 +216,6 @@ private theorem coverDeckLp_read {F : Type*} [NormedAddCommGroup F] [NormedSpace
   exact ((fullCoverTensorDeckValue 0 g).coeFn_compLpL b).trans
     (hb.fun_comp (fullCoverTensorDeckValue 0 g))
 
-run_cmd recordBoundary "ORIGINAL_DECK_PULLBACK_REPRESENTATIVE_CHECKED"
 
 set_option maxHeartbeats 450000 in
 private theorem finite_l2_mean_read {I X F : Type*} [Fintype I]
@@ -249,7 +233,6 @@ private theorem finite_l2_mean_read {I X F : Type*} [Fintype I]
   simp only [smul_apply,sum_apply]
   exact (Lp.coeFn_smul n _).trans (hs.fun_comp (fun v : F => n • v))
 
-run_cmd recordBoundary "FINITE_L2_MEAN_REPRESENTATIVE_CHECKED"
 
 set_option maxHeartbeats 600000 in
 private theorem actual_localized_average {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -273,7 +256,6 @@ private theorem actual_localized_average {F : Type*} [NormedAddCommGroup F] [Nor
   exact finite_l2_mean_read μ D (M f) (fun g => fullCoverTensorDeckTransform 0 g.val a)
     (fun g => coverDeckLp_read μ g.val (hMP g) (M f) a ha)
 
-run_cmd recordBoundary "ORIGINAL_LOCALIZED_L2_AVERAGE_CHECKED"
 
 private theorem actual_smooth_localized_average {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (Q : Set Base)
@@ -298,7 +280,6 @@ private theorem actual_smooth_localized_average {F : Type*} [NormedAddCommGroup 
     exact zero_smul ℝ (θ x)
   exact hQ g (hχQ (ha hy))
 
-run_cmd recordBoundary "ORIGINAL_ZERO_CUTOFF_DECK_AVERAGE_AND_COMPACT_SUPPORT_CHECKED"
 
 private theorem compact_saturated_cover_integral {P : Type*} [MeasurableSpace P]
     {A Q : Set Base} (hA : MeasurableSet A) (hQ : MeasurableSet Q)
@@ -374,7 +355,6 @@ private theorem eLpNorm_le_of_same_squares {P F C : Type*} [MeasurableSpace P]
     ← original_lintegral_ofReal_norm_sq_eq_eLpNorm_sq η f₀ hf]
   exact h
 
-run_cmd recordBoundary "ACTUAL_SATURATED_RESTRICTED_COVER_INTEGRAL_CHECKED"
 
 set_option linter.style.haveILetI false in
 private theorem actual_covered_measure_comparison
@@ -465,7 +445,6 @@ private theorem actual_covered_measure_comparison
       exact zero_le
   exact ⟨hCov,hComparison⟩
 
-run_cmd recordBoundary "ACTUAL_OFF_AXIS_MEASURE_AND_DECK_SATURATION_PRODUCER_CHECKED"
 
 private abbrev NativeCoeff :=
   CovariantSobolev.JetValue (n := 4) (r := ASDDomains.coefficientDimension) 0 0
@@ -496,7 +475,6 @@ private theorem empty_tensor_norm {F : Type*} [NormedAddCommGroup F] [NormedSpac
     (f : ContinuousMultilinearMap ℝ (fun _ : Fin 0 => Base) F) :
     ‖f‖ = ‖f Fin.elim0‖ := (ContinuousMultilinearMap.fin0_apply_norm f).symm
 
-run_cmd recordBoundary "ACTUAL_SINGLE_ZERO_SLOT_AND_FIBER_VALUE_NORMS_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in
@@ -575,7 +553,6 @@ private theorem actual_rank_zero_coefficient_norm
     rw [one_mul,hv]
   rw [h,zeroCoordinateIsometry.norm_map,(KnotHolonomy.ProofExecution20261113.CFCMetricReadout.originalFiberIsometry ad p b).norm_map]
 
-run_cmd recordBoundary "ORIGINAL_NATIVE_RANK_ZERO_COEFFICIENT_ISOMETRY_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -705,7 +682,6 @@ theorem same_native_zero_target_restores_the_actual_localized_deck_average :
   let coord := ASDGeometry.uniformizingMap G ν C.chart
   obtain ⟨hCov,B,hB,hCompare⟩ := actual_covered_measure_comparison S hGeom s Q hQ hQU
     Gamma hGQ (fun k => by obtain ⟨h,hh,_⟩ := hInteger k; exact ⟨h,hh⟩)
-  run_tac liftM (recordBoundary "ORIGINAL_OFF_AXIS_PUSHFORWARD_AND_DECK_SATURATION_CHECKED")
   let κ : ℝ≥0∞ := B ^ (1/2 : ℝ)
   have hκ : κ ≠ ⊤ := ENNReal.rpow_ne_top_of_nonneg (by norm_num) hB
   let coef (T : ASDAdjoint.CovariantTensor E 0) : P → NativeCoeff :=
@@ -726,7 +702,6 @@ theorem same_native_zero_target_restores_the_actual_localized_deck_average :
         rw [hNativeNorm,empty_tensor_norm,hz,(C.fiberIsometry z).norm_map]
         exact congrArg (fun v : Fin 0 → TangentSpace (𝓡 4) (φ z) => ‖T (φ z) v‖) (Subsingleton.elim _ _)
       rw [he]
-  run_tac liftM (recordBoundary "ORIGINAL_CFC_NORM_AND_COVER_INTEGRAL_COMPARE_CHECKED")
   let β : Fin 1 → Type := fun j => ↥(Lp (CovariantSobolev.JetValue (n := 4)
     (r := ASDDomains.coefficientDimension) 0 j.val) 2 μ)
   let p₀ : Jnative →L[ℝ] Lp NativeCoeff 2 μ := PiLp.proj (𝕜 := ℝ) 2 β (0 : Fin 1)
@@ -755,7 +730,6 @@ theorem same_native_zero_target_restores_the_actual_localized_deck_average :
     (restrictLpL Measure.restrict_le_self).comp (p₀.comp Y.subtypeL)
   have hOutside (y : Y) : outside y = 0 ↔ supported y :=
     restrictLpL_zero_iff Measure.restrict_le_self (p₀ y.val)
-  run_tac liftM (recordBoundary "NATIVE_CORE_IMAGE_DENSE_AND_RESTRICTED_COORDINATES_CHECKED")
   have hInsideBound (y : Y) : ‖inside y‖ ≤ κ.toReal * ‖read y‖ := by
     refine hDense.induction_on (p := fun y : Y => ‖inside y‖ ≤ κ.toReal * ‖read y‖) y
       (isClosed_le (continuous_norm.comp inside.continuous)
@@ -796,7 +770,6 @@ theorem same_native_zero_target_restores_the_actual_localized_deck_average :
     change y.val = 0
     apply norm_eq_zero.mp
     rw [← hNorm0 y.val,hh,norm_zero]
-  run_tac liftM (recordBoundary "DENSE_NATIVE_READ_CONTROLS_SUPPORTED_ZERO_JET_CHECKED")
   obtain ⟨loc,hLoc⟩ := actual_localized_average (F := ad) Q hQ Gamma χ hχ.continuous hMP
   let good (f : L) (θ : Base → Fc) : Prop :=
     ContDiff ℝ ∞ θ ∧ (fun z => f z) =ᵐ[muQ] θ
@@ -865,23 +838,18 @@ theorem same_native_zero_target_restores_the_actual_localized_deck_average :
         rw [← hNorm0 (coreJet a),Lp.norm_def,eLpNorm_congr_ae (hCoreRead0 a),hA]
       rw [hCoreNorm]
       exact hb.trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (loc.le_opNorm f) ENNReal.toReal_nonneg)
-  run_tac liftM (recordBoundary "THE_SAME_SMOOTH_COMPACT_CORE_AND_ORDER_ZERO_BOUND_CHECKED")
   letI : IsFiniteMeasureOnCompacts muQ :=
     MeasureTheory.instIsFiniteMeasureOnCompactsRestrict (μ := (volume : Measure Base)) (s := Q)
   let D : Submodule ℝ L := smoothValues (F := Fc) muQ
-  run_tac liftM (recordBoundary "ACTUAL_SMOOTH_VALUE_SUBMODULE_TYPED")
   have hDenseD : DenseRange D.subtype := smoothValues_dense (F := Fc) muQ
-  run_tac liftM (recordBoundary "ACTUAL_SMOOTH_VALUE_SUBMODULE_DENSITY_CHECKED")
   have hDGood (f : D) : ∃ θ, good f.val θ := by
     obtain ⟨θ,hθ,hf⟩ := f.property
     exact ⟨θ,hθ,hf⟩
-  run_tac liftM (recordBoundary "ACTUAL_SMOOTH_VALUE_REPRESENTATIVES_TYPED")
   have hOnD (f : D) : ∃ y : Y, outside y = 0 ∧ read y = loc f.val ∧
       ‖y‖ ≤ (κ.toReal * ‖loc‖) * ‖f.val‖ := by
     obtain ⟨θ,hθ⟩ := hDGood f
     obtain ⟨a,_,ho,hr,hn⟩ := hSmoothCore f.val θ hθ
     exact ⟨embed a,ho,hr,hn⟩
-  run_tac liftM (recordBoundary "ACTUAL_SUPPORTED_CORE_INPUT_TYPED")
   let O := Lp NativeCoeff 2 (μ.restrict coveredᶜ)
   let iL₁ : NormedAddCommGroup L := inferInstance
   let iL₂ : NormedSpace ℝ L := inferInstance
@@ -891,11 +859,8 @@ theorem same_native_zero_target_restores_the_actual_localized_deck_average :
   let iO₁ : NormedAddCommGroup O := inferInstance
   let iO₂ : NormedSpace ℝ O := inferInstance
   have hExtend := @extend_supported_reconstruction L Y O iL₁ iL₂ iY₁ iY₂ iY₃ iO₁ iO₂
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_EXTENSION_TYPECLASS_ARGUMENTS_TYPED")
   have hExtendOn := hExtend D hDenseD read outside loc
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_EXTENSION_LINEAR_INPUTS_TYPED")
   obtain ⟨Ret,hRetSupp,hRetRead⟩ := hExtendOn hUnique (κ.toReal * ‖loc‖) hOnD
-  run_tac liftM (recordBoundary "ACTUAL_SUPPORTED_LINEAR_RETURN_EXTENSION_CHECKED")
   refine ⟨Ret,fun f => (hOutside _).mp (hRetSupp f),?_,?_,?_⟩
   · intro f
     rw [hRetRead]
@@ -909,7 +874,5 @@ theorem same_native_zero_target_restores_the_actual_localized_deck_average :
   · intro y hy hr
     exact hUnique y ((hOutside y).mpr hy) hr
 
-run_cmd recordBoundary "SAME_NATIVE_TARGET_RETURN_AND_SUPPORTED_INJECTIVITY_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetRestoresItsActualCompactDeckAveragedValue

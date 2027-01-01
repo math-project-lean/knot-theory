@@ -20,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompletedReferenceEndHa
 
 universe u v w
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1127:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_86cf5b7e706b_B1127_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem zero_extended_mode_integral {V : Type w} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] [CompleteSpace V] (eb : HilbertBasis ℕ ℂ V)
@@ -90,9 +78,7 @@ private theorem cutoff_of_original_padded_mode {V : Type w} [NormedAddCommGroup 
     OriginalASDWeakEndCutoffHasItsExactFullCylinderFourierGraph.the_same_weak_end_cutoff_enters_the_literal_joint_Fourier_graph
       V eb δ freq e u du y hD hP χ hχ hχbound hχI hχc
 
-run_cmd recordBoundary "SAME_PUBLISHED_ZERO_EXTENSION_AND_LITERAL_FOURIER_CUTOFF"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 theorem the_same_original_completed_reference_graph_has_the_exact_cutoff_fourier_graph :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -327,7 +313,6 @@ theorem the_same_original_completed_reference_graph_has_the_exact_cutoff_fourier
       S hGeom hFlat hWeight hFrame hLift region readTime hOpen hRegion hTime hMeasTime
       X Y encX encY readX readY hPhysX hPhysY hLinearX hLinearY V readScalar hI eb freq
   refine ⟨N0,hCore,?_⟩
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_COMPLETED_REFERENCE_OPERATOR")
   obtain ⟨cyl,hCyl,hReadTime,hMeasure,U,zeroExtend,hComplex,hSlice,hZero,hCurrent⟩ := hOriginal
   refine ⟨cyl,hCyl,hReadTime,hMeasure,U,zeroExtend,hComplex,hSlice,hZero,?_⟩
   intro mode
@@ -341,7 +326,6 @@ theorem the_same_original_completed_reference_graph_has_the_exact_cutoff_fourier
   obtain ⟨a,hPhysical,ha⟩ :=
     hRead hν z₀ fallback hFallback hSelf ι hι TB hReduction hBasis x₁ x₂
   refine ⟨a,hPhysical,ha,?_⟩
-  run_tac liftM (recordBoundary "SAME_CYLINDER_TRANSPORT_WEAK_GRAPH_AND_PHYSICAL_PAIR")
   have hInput :
       ∀ᵐ p : (region e : Set P) ∂physVol e,
         a.1.fst p = read p.val (normalize (readX x₁) p.val 0) ∧
@@ -357,7 +341,6 @@ theorem the_same_original_completed_reference_graph_has_the_exact_cutoff_fourier
         -(∫ t : ℝ, eb.repr ((U e a.1) t) j * ((deriv ψ t : ℝ) : ℂ) ∂dtTail) :=
     hTimeJet j ψ hψ.1 hψ.2.1 hψ.2.2
   refine ⟨D,hBound₁,hBound₂,hJet,?_⟩
-  run_tac liftM (recordBoundary "ACTUAL_SAME_FIRST_TIME_JET_AND_TWO_CONTRACTIONS")
   have hPadded :
       ∀ (j : ℕ) (ψ : ℝ → ℝ), Test ψ →
         (∫ t : ℝ, mode e j a.2 t * asC ψ t ∂dt) =
@@ -366,11 +349,8 @@ theorem the_same_original_completed_reference_graph_has_the_exact_cutoff_fourier
     rw [hW] at haSet
     exact haSet
   have hShift : κ = normalShift (S.delta false) e := by cases e <;> rfl
-  run_tac liftM (recordBoundary "SAME_PADDED_INTEGRALS_AND_NORMAL_SHIFT")
   exact cutoff_of_original_padded_mode eb (S.delta false) freq e κ hShift
     zeroExtend hZero (U e a.1) (U e D) (U e a.2) hPadded hJet
 
-run_cmd recordBoundary "ACTUAL_SAME_COMPLETED_CUTOFF_AND_JOINT_FOURIER_GRAPH"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedReferenceEndHasTheSamePhysicalFourierCutoffGraph

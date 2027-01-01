@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAdjointGeometryWithItsActu
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B737:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "SAME_TOTAL_SPACE_ATLAS_BEGIN"
 
 private theorem atlas_identity_smooth
     {X H M : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -78,7 +72,6 @@ private theorem inclusion_comp_atlas_identity
   @ContMDiff.comp ℝ _ X _ _ H _ I M _ X _ _ H _ I M _
     Y _ _ K _ I' N topN src dst chartN (f := id) (g := f) (n := ∞) hf hId
 
-run_cmd recordBoundary "SAME_TOTAL_SPACE_IDENTITY_AND_ATLAS"
 
 theorem the_actual_adjoint_geometry_admits_the_selected_borel_frames :
 ∀ {K : Representative} {disk : ImmersedDisk K}
@@ -202,6 +195,5 @@ theorem the_actual_adjoint_geometry_admits_the_selected_borel_frames :
     rfl
   · exact hBorel
 
-run_cmd recordBoundary "ORIGINAL_ADJOINT_FRAME_AND_BOREL_READBACKS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAdjointGeometryWithItsActualBorelPreferredFrames

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalRelativeNormalMetricGivesASmoothSquaredRadius
-import KnotHolonomy.Dots.Development.SphereIntegration.ComplementTubeBall
 
 noncomputable section
 set_option autoImplicit false

@@ -16,23 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateLocalWeakL6Cutoff
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter
 open scoped MeasureTheory Topology ContDiff ENNReal NNReal Pointwise BigOperators BoundedContinuousFunction InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B426:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f6a729b58674_B426_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B426" then
-    IO.FS.withFile "B426_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev chartVolume : Measure E4 := volume
 
@@ -99,7 +82,6 @@ private theorem l6_add_le {f g : E4 → ℝ}
   exact (ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hf.eLpNorm_ne_top, hg.eLpNorm_ne_top⟩)
     h).trans_eq (ENNReal.toReal_add hf.eLpNorm_ne_top hg.eLpNorm_ne_top)
 
-run_cmd recordBoundary "ACTUAL_RESTRICTED_INDICATOR_L6_BOUND_READY"
 
 private theorem integrable_compact_pair {f φ : E4 → ℝ}
     (hf : MemLp f 6 chartVolume) (hφ : Continuous φ) (hφC : HasCompactSupport φ) :
@@ -157,7 +139,6 @@ private theorem cutoff_weak_derivative {O : Set E4} {χ u g : E4 → ℝ} (j : F
   rw [hNewLeftForm, integral_add hL hC]
   linarith only [hEq]
 
-run_cmd recordBoundary "ORIGINAL_GLOBAL_WEAK_TEST_PRODUCT_READY"
 
 theorem original_local_w16_real_cutoff_with_exact_derivative :
 let μ : Measure E4 := volume;
@@ -247,6 +228,5 @@ let μ : Measure E4 := volume;
        add_le_add (mul_le_mul_of_nonneg_right hCoeffU hU0) (mul_le_mul_of_nonneg_right hCoeffG hG0)
     _ = _ := by ring
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateLocalWeakL6Cutoff

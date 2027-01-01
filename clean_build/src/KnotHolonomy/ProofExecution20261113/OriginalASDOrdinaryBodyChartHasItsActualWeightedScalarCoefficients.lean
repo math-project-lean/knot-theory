@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularBodyBumpsHaveTheirActualAmbientAndFullAxisReads
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedScalarLaplacianIsItsActualBoundedLowOperator
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyChartHasIts
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1222:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_add719f10f8f_B1222_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open scoped Matrix InnerProductSpace
@@ -141,7 +128,6 @@ private theorem orthogonal_rows_gram_positive (F A : Mat4)
   rw [hK, ← Matrix.conjTranspose_eq_transpose_of_trivial]
   exact Matrix.PosDef.conjTranspose_mul_self F (Matrix.mulVec_injective_of_det_ne_zero hDet)
 
-run_cmd recordBoundary "FINITE_MATRIX_LIFT_TRACE_AND_POSITIVE_NATIVE_GRAM"
 
 section LocalCalculus
 
@@ -302,7 +288,6 @@ private theorem weighted_second_expansion {U : Set V4} (hU : IsOpen U)
 
 end LocalCalculus
 
-run_cmd recordBoundary "WEIGHTED_SECOND_ORDER_AND_ALL_SMOOTH_LOWER_COEFFICIENTS"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option linter.style.haveILetI false in
@@ -412,7 +397,6 @@ private theorem actual_core_trace_read
   have hOuter2 : op 1 (op 0 (fun x => w (c.symm x) • read 0 T x)) z = read 2 T2 z := by
     refine (hOpCongr 1 hOuter1 hz).trans ?_
     exact AdjointTensorLocalOperator.tensorOperator_eq_firstTensor_readout E J g A D a bF 1 T1 hT1 z hz
-  run_tac liftM (recordBoundary "SAME_WEIGHT_AND_TWO_COVARIANT_TENSOR_CHART_READS")
   change negTrace r (op 1 (op 0 (fun x => w (c.symm x) • read 0 T x)) z) =
     read 0 (scalarNativeDeltaCore E J g A D Tw) z
   rw [hOuter2, original_scalar_native_delta_core_eq_metric_trace E J g A D Tw hTw]
@@ -440,7 +424,6 @@ private theorem actual_core_trace_read
       rw [map_neg, inner_neg_left, map_sum, sum_inner]
     _ = _ := congrArg (fun v : ASDAdjoint.Fiber E q => ⟪L (-v), bF j.2⟫_ℝ) hTr.symm
 
-run_cmd recordBoundary "EXACT_NATIVE_METRIC_TRACE_IN_SAME_CHART"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -558,7 +541,6 @@ theorem the_same_actual_ordinary_chart_reads_its_weighted_scalar_core_and_ellipt
       let target ← Lean.Meta.whnfR (← goal.getType)
       Lean.Elab.Tactic.replaceMainGoal [← goal.change target]
   intro _hGeom hw hwPos a V I Wd c U locWeight d bF read0 op tr N C Kmat
-  run_tac liftM (recordBoundary "ACTUAL_ORDINARY_CHART_AND_NATIVE_INPUTS_TYPED")
   let r := ASDDomains.coefficientDimension
   have hU : IsOpen U := AdjointTensorLocalOperator.chartDomain_isOpen E J a
   have ha : a ∈ c.source := mem_extChartAt_source a
@@ -586,13 +568,11 @@ theorem the_same_actual_ordinary_chart_reads_its_weighted_scalar_core_and_ellipt
     exact VaryingMetricGramSchmidt.normalizedFrame_pair c.target
       (CovariantSobolev.chartMetric g a) (ChartSmoothMetricFrame.actual_sym g a)
       (ChartSmoothMetricFrame.actual_pos g a) z hz.1 i j
-  run_tac liftM (recordBoundary "SAME_OPEN_CHART_WEIGHT_AND_POSITIVE_GRAM")
   refine ⟨hU, hCenter, hWeight, hPos, hKs, hKP, ?_, ?_⟩
   · intro T hT z hz
     change (locWeight z)⁻¹ • negTrace r (op 1 (op 0 (fun x => locWeight x • read0 T x)) z) = _
     exact congrArg (fun v : Wd 0 => (locWeight z)⁻¹ • v)
       (actual_core_trace_read E J g Aref Dref a bF S.weight hw T hT z hz)
-  run_tac liftM (recordBoundary "ORIGINAL_WEIGHTED_CORE_AND_ORDINARY_READ_IDENTIFIED")
   let X := Wd 0
   let Y := Wd 1
   let Z := Wd 2
@@ -620,7 +600,6 @@ theorem the_same_actual_ordinary_chart_reads_its_weighted_scalar_core_and_ellipt
     rw [AdjointTensorLocalOperator.principalMatrix_full_value]
     have h := leading_trace r (fun l => C l i z) (fun l => C l j z) v
     exact h.trans (neg_smul _ _)
-  run_tac liftM (recordBoundary "ACTUAL_CHART_COEFFICIENTS_AND_HIGHEST_TRACE_TYPED")
   have hExp := weighted_second_expansion (X := X) (Y := Y) (Z := Z) hU hWeight hPos
     (Pcoef 0) (Bcoef 0) (Pcoef 1) (Bcoef 1)
     (hPcoef 0) (hBcoef 0) (hPcoef 1) (hBcoef 1) (negTrace r) Kmat hPrincipal
@@ -631,6 +610,5 @@ theorem the_same_actual_ordinary_chart_reads_its_weighted_scalar_core_and_ellipt
   rw [hOp 1, hOp 0]
   exact hEval f hf z hz
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyChartHasItsActualWeightedScalarCoefficients

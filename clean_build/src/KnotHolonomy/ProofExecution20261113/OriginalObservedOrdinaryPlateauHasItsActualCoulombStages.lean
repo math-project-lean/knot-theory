@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalNativeCurvatureObservationsFeedTheirActualInnerPlateau
 import KnotHolonomy.ProofExecution20261113.OriginalProtectedAffineStageHasItsActualSmallEnergyCoulombGauge
 import KnotHolonomy.ProofExecution20261113.OriginalMovingConcentrationUsesItsActualDeckOrbit
-import KnotHolonomy.ProofExecution20261113.OriginalMovedRescalingHasItsActualPhysicalStageMargins
 
 noncomputable section
 open Set Filter MeasureTheory Matrix
@@ -100,7 +99,7 @@ def ExpectedActualOriginalOrdinaryObservationsGiveTheirSameCoulombStageFamily : 
       (∀ n, (fun x => protectedCurvatureDensity (d n x) (q n) x
         (curvatureRow (fun k => (a n k).val.1 x) (fun k l => (a n l).val.2 k x))) =ᵐ[μ] eStage n)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩

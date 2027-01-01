@@ -38,23 +38,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B196:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d96ce9342e75_B196_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B196" then
-    IO.FS.withFile "B196_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "TENSOR_SMOOTHNESS_BEGIN"
 
 private theorem plus_native_coordinate_smooth_at (a p : S4)
     (hp : p ∈ (plusChart a).baseSet) (σ : (q : S4) → NativePlus q)
@@ -289,7 +272,6 @@ private theorem tensor_action_on_factors {U V U' V' : Type*}
         (U' ⊗[ℂ] V') →ₗ[ℂ] (U' ⊗[ℂ] V')) (TensorProduct.map i j (s ⊗ₜ[ℂ] t)) := by
   simp only [map_add, TensorProduct.map_tmul, LinearMap.add_apply, LinearMap.id_apply, hs, ht]
 
-run_cmd recordBoundary "PLUS_ACTUAL_ACTION_BEGIN"
 
 theorem twistedPlusCurvature_actual_tensor_action :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -457,7 +439,6 @@ embed R =
   rw [hCurvature, hPoint]
   exact hSumAction Finset.univ
 
-run_cmd recordBoundary "MINUS_ACTUAL_ACTION_BEGIN"
 
 theorem twistedMinusCurvature_actual_tensor_action :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -625,7 +606,6 @@ embed R =
   rw [hCurvature, hPoint]
   exact hSumAction Finset.univ
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedCurvatureActualTensorAction
 

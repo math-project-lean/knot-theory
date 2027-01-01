@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyExtendsItsActualMetricCoefficientsPeriodically
-import KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -34,17 +33,6 @@ private abbrev physicalTorus (x : Physical) : Torus :=
   fun i => ((x i / period : ℝ) : UnitAddCircle)
 private def closedCell : Set Physical := {x | ∀ i : Fin 4, x i ∈ Icc (-Real.pi) Real.pi}
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1155:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_315b3449e87f_B1155_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def exactParametrixLemma (suffix : Lean.Name) (levels : List Lean.Level := []) :
     Lean.Elab.Tactic.TacticM Unit := do
@@ -135,7 +123,6 @@ private theorem SmoothPeriodic.applyMap {r : ℕ} {a : Physical → EndColor r} 
     (ha : SmoothPeriodic a) (hf : SmoothPeriodic f) : SmoothPeriodic (fun x => a x (f x)) :=
   ⟨ha.1.clm_apply hf.1,fun n x => by simp only [ha.2 n x,hf.2 n x]⟩
 
-run_cmd recordBoundary "ACTUAL_HAAR_CELL_AND_PERIODIC_CALCULUS"
 
 private theorem partialD_add {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f g : Physical → F} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
@@ -271,7 +258,6 @@ private theorem pairing_first_order {r : ℕ} {b : Physical → EndColor r}
       - pairing u (partialD i (fun x => (b x).adjoint (v x))) := by
   rw [pairing_adjoint,first_ibp hu (hb.adjoint.applyMap hv)]
 
-run_cmd recordBoundary "SECOND_ORDER_GREEN_FORMULA_ON_THE_SAME_HAAR_CELL"
 
 private theorem pairing_add_left {r : ℕ} {f g h : Physical → Color r}
     (hf : Continuous f) (hg : Continuous g) (hh : Continuous h) :
@@ -512,7 +498,6 @@ private theorem moved_operator_is_actual_adjoint {r : ℕ}
   simp only [adjointZero,_root_.add_apply,_root_.sub_apply,_root_.smul_apply,ContinuousLinearMap.id_apply]
   abel
 
-run_cmd recordBoundary "ACTUAL_ADJOINT_COEFFICIENTS_AND_SIGNED_GREEN_PAIRING"
 
 theorem the_actual_periodic_scalar_operator_and_formal_adjoint_have_the_same_second_order_coefficients :
 ∀ r : ℕ,
@@ -594,7 +579,5 @@ theorem the_actual_periodic_scalar_operator_and_formal_adjoint_have_the_same_sec
     rw [periodic_pairing_under_moved_operator shift hA hB hC hU hV,
       moved_operator_is_actual_adjoint hA hB hv shift]
 
-run_cmd recordBoundary "ACTUAL_PERIODIC_FORMAL_ADJOINT_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarPeriodicFormalAdjointHasItsActualPrincipalPart

@@ -1,6 +1,5 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 

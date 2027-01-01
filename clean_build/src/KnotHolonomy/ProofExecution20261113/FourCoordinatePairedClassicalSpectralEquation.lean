@@ -15,19 +15,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinatePairedClassicalSpectralEquation
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B622:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9960b3226dd6_B622_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B622" then
-    IO.FS.withFile "B622_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev Operator := Coordinates →L[ℂ] Coordinates
@@ -159,7 +146,6 @@ private theorem formal_adjoint_integral {A : Fin 4 → E4 → Operator} {B : E4 
     integral_finsetSum Finset.univ (fun i _ => hLeft i),
     integral_finsetSum Finset.univ (fun i _ => hRight i), hSum]
 
-run_cmd recordBoundary "ORIGINAL_HERMITIAN_GREEN_FORMULA"
 
 private theorem integral_inner_replace_on {U : Set E4} {f g t : Field}
     (h : f =ᵐ[(volume : Measure E4).restrict U] g) (ht : ∀ x, x ∉ U → t x = 0) :
@@ -242,7 +228,6 @@ private theorem pointwise_equation {U : Set E4} (hU : IsOpen U)
   simp only [d, inner_sub_right]
   rw [integral_sub hPrimalInt hOtherInt, hEq, sub_self]
 
-run_cmd recordBoundary "ORIGINAL_AE_FIELDS_CLASSICAL_ON_SAME_OPEN_SET"
 
 private theorem primal_const_smul {A : Fin 4 → E4 → Operator} {B : E4 → Operator}
     (c : ℂ) {v : Field} (hv : ContDiff ℝ ∞ v) (x : E4) :
@@ -291,7 +276,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
     pointwise_equation hU (fun i => (hA s i).1) (hB s).1
       (hv s) (hv (Bool.not s)) (hAE s) (hAE (Bool.not s))
       (fun φ hφ hc hu => (hWeak s φ ⟨hφ, hc, hu⟩).2.2) x hx
-  run_tac do liftM (recordBoundary "BOTH_ORIGINAL_FIRST_ORDER_IDENTITIES")
   refine ⟨hEquation, ?_⟩
   intro s x hx
   have hNear : primal (A s) (B s) (v s) =ᶠ[𝓝 x] fun y => (lam : ℂ) • v (Bool.not s) y := by
@@ -307,7 +291,5 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
       primal_const_smul _ (hv (Bool.not s)) x
     _ = _ := by rw [hEquation (Bool.not s) x hx, Bool.not_not, smul_smul]; simp [pow_two]
 
-run_cmd recordBoundary "SAME_ORDERED_SQUARE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePairedClassicalSpectralEquation

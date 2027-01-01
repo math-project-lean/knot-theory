@@ -4,8 +4,6 @@ import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
 import KnotHolonomy.ProofExecution20261113.S4FundamentalUnitaryColumns
 import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryColumns
 import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryCoordinateSmooth
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
@@ -67,23 +65,6 @@ private abbrev Coordinates := EuclideanSpace ℂ Column
 private abbrev projected (p : S4) (i : Fin 5) :=
   S4NativeProjectedConnection.tangentProjection p (EuclideanSpace.single i (1 : ℝ))
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B252:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2f752896bb4a_B252_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B252" then
-    IO.FS.withFile "B252_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 section LocalCoordinates
 
@@ -140,7 +121,6 @@ private theorem covariant_direction_smoothOn
   filter_upwards [hGerm] with q hq
   rw [hq]
 
-run_cmd recordBoundary "LOCAL_DIRECTION_END"
 
 variable [∀ p, InnerProductSpace ℂ (V p)]
 
@@ -240,7 +220,6 @@ private theorem unitary_coordinate_laws_on
 
 end LocalCoordinates
 
-run_cmd recordBoundary "UNITARY_LOCAL_LAWS_END"
 
 /-- The covariant coordinate laws in the original native unitary frames. -/
 theorem twisted_unitary_covariant_coordinate_laws :
@@ -384,7 +363,5 @@ theorem twisted_unitary_covariant_coordinate_laws :
       (S4TwistedDiracSmooth.projected_constant_field_smooth
         (EuclideanSpace.single i (1 : ℝ)))).contMDiffOn
 
-run_cmd recordBoundary "BOTH_NATIVE_CHIRALITIES_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryCovariantCoordinates

@@ -20,18 +20,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1309:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_58230313f51e_B1309_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -123,7 +111,6 @@ let Test := fun (F : Type u) [NormedAddCommGroup F] [NormedSpace ℝ F] (U : Set
                   (∫ x : V, inner ℝ (duh i x) (v x) ∂mO) =
                     -(∫ x : V, inner ℝ (uh x) (D i v x) ∂mO))
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 
@@ -232,7 +219,6 @@ private theorem nested_radial_cutoffs (center : E4) (R : ℝ) (hR : 0 < R)
   · exact fun k z => ⟨radialCut_invariant (D k) (hD k) _ _ z, radialCut_invariant (D k) (hD k) _ _ z⟩
 
 
-run_cmd recordBoundary "EXACT_NESTED_RADIAL_CUTOFFS"
 
 private abbrev dir (i : Fin 4) : E4 := EuclideanSpace.single i 1
 
@@ -343,7 +329,6 @@ private theorem backward_deriv (x0 : E4) (L : E4 ≃L[ℝ] E4) {v : E4 → C}
 
 end Tests
 
-run_cmd recordBoundary "ACTUAL_FORWARD_AND_INVERSE_DIRECTIONAL_JETS"
 
 
 private abbrev Mat4 := Matrix (Fin 4) (Fin 4) ℝ
@@ -471,7 +456,6 @@ private theorem test_color {U : Set E4} {v : E4 → A} (iso : F ≃ₗᵢ[ℝ] A
 
 end Color
 
-run_cmd recordBoundary "SAME_FLAT_GREEN_AND_REAL_FIBER_CONJUGATION"
 
 private theorem region_integral {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [CompleteSpace F] {A : Type u} [NormedAddCommGroup A] [InnerProductSpace ℝ A]
@@ -498,7 +482,6 @@ private theorem region_integral {F : Type u} [NormedAddCommGroup F] [InnerProduc
       (setIntegral_eq_integral_of_forall_compl_eq_zero
         (fun y hy => hp y (fun h => hy (hTU h)))).symm)
 
-run_cmd recordBoundary "EXACT_COMMON_JACOBIAN_ON_SUPPORTED_PAIRINGS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -525,7 +508,6 @@ theorem the_same_physical_weak_data_normalize_affinely_with_the_literal_operator
     exact (hOp (fun y => iso (f y)) hfColor x hx).trans
       (primal_conjugates iso g b c f hf (coord x))
   refine ⟨hOpen,hZero,hOne',hGhat,hPosHat,hBhat,hChat,hJac,hVol,hPrimal,?_⟩
-  run_tac liftM (recordBoundary "ONE_SAME_B1205_AFFINE_NORMALIZATION_AND_REAL_COLOR_OPERATOR")
   intro Vtarget hTarget hTarget0
   obtain ⟨Vold,hOld,hOld0,_,hOldSub,hSmallErr,_⟩ := hSmall
   let newRegion := Vold ∩ Vtarget
@@ -592,7 +574,6 @@ theorem the_same_physical_weak_data_normalize_affinely_with_the_literal_operator
   have hχO : tsupport (χ ∘ coord) ⊆ O := by
     rw [hχSupp,hGenuineO]
     exact preimage_mono hχQ
-  run_tac liftM (recordBoundary "SUPPORTS_INSIDE_ACTUAL_VTARGET_ON_THE_SAME_AFFINE_CHART")
   let T := interior Q
   have hTU : T ⊆ U := interior_subset.trans hQU
   have hOmap : MapsTo coord O T := fun x hx => by
@@ -703,7 +684,6 @@ theorem the_same_physical_weak_data_normalize_affinely_with_the_literal_operator
           congrArg Neg.neg (hPair _ _ (Or.inr hDiffSupp)).symm
         _ = _ := by simp only [hRead]
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_physical_weak_data_normalize_affinely_with_the_literal_operator_and_first_jets
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSamePhysicalGreenAndFirstJetsNormalizeToThePeriodicCell

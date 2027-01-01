@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarGraphHasItsActualCovariantGradient
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanExtensionPreservesTheReferenceScalarIndex
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
-import KnotHolonomy.ProofExecution20261113.OriginalASDCartanColumnHasItsExactReferenceTraceAndWeightedNorm
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 
 noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -16,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceExtendedDomain
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1371:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d1c5f99a2214_B1371_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open CovariantSobolev
 open KnotHolonomy.Dots.Development.GaugeGeometry
@@ -114,7 +99,6 @@ private theorem supported_exponential_tail_memLp {M E F : Type*}
   rw [← hIndicator]
   exact (memLp_indicator_iff_restrict hs).mpr hRes
 
-run_cmd recordBoundary "BOUNDED_SCALAR_LP_ACTION_AND_PRODUCT_EXPONENTIAL_TAIL"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -300,7 +284,6 @@ theorem the_same_reference_domain_has_its_physical_and_energy_weighted_zeroth_re
     have hz := (hCartan ζ hζ hζPar hUnit).2.1
     rw [hχEq,original_zero_weighted_jet_eq_weighted_tensor S.bundle S.adjoint g Aref Dref] at hz
     exact hz
-  run_tac liftM (recordBoundary "SAME_NATIVE_CARTAN_COLUMN_HAS_L_INFINITY_READ")
   let f (q : P) : F := S.weight q • cv cR q
   have hm : AEStronglyMeasurable f μ := hφMeas.aestronglyMeasurable.smul hCartanTop.aestronglyMeasurable
   have hZero (q : P) (hq : q ∉ region false) : f q = 0 := by
@@ -332,7 +315,6 @@ theorem the_same_reference_domain_has_its_physical_and_energy_weighted_zeroth_re
     exact mul_le_of_le_one_right (Real.exp_nonneg _) (hUnitBound (C p))
   have hCartan2 : MemLp f 2 μ := supported_exponential_tail_memLp μ (region false) (hOpen false).measurableSet
     m C hc (hMeasure false) (S.delta false) hδ f hm hZero hBound
-  run_tac liftM (recordBoundary "ACTUAL_END_PRODUCT_MEASURE_GIVES_THE_WEIGHTED_CARTAN_L2_COLUMN")
   refine ⟨hUnitBound,hCartanTop,hCartan2,?_⟩
   obtain ⟨M,hM⟩ := bounded_scalar_multiplier (F := F) μ S.weight hφMeas hφRange
   let z₀ : W 0 2 → V := ASDDomains.zeroJet S.bundle S.adjoint S.atlas g μ Aref Dref 0 2
@@ -381,7 +363,5 @@ theorem the_same_reference_domain_has_its_physical_and_energy_weighted_zeroth_re
   change S.weight q • cv (readX a) q + t • (S.weight q • cv cR q) = _
   rw [smul_comm t (S.weight q)]
 
-run_cmd recordBoundary "SAME_CLOSED_DOMAIN_GIVES_THE_TWO_CONTINUOUS_PHYSICAL_READS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceExtendedDomainHasItsActualWeightedEnergyPairingRead

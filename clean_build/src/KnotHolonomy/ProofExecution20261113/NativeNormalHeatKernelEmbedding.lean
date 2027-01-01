@@ -13,22 +13,8 @@ set_option debug.skipKernelTC false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 8192
 
-private def b655Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B655:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_aa1ff2eae295_B655_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B655" then
-    IO.FS.withFile "B655_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.NativeNormalHeatKernelEmbedding
 
-run_cmd b655Boundary "BEGIN"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev Z := E4 × E4
@@ -118,7 +104,6 @@ private def pairSymbol (A : Bool → Fin 4 → E4 → Chiral)
     (∑ i : Fin 4, fderiv ℝ φ x (EuclideanSpace.single i (1 : ℝ)) • A true i x q.2,
      ∑ i : Fin 4, fderiv ℝ φ x (EuclideanSpace.single i (1 : ℝ)) • A false i x q.1)
 
-run_cmd b655Boundary "SAME_PHYSICAL_DIRAC_AND_OPEN_GERM_LOCALITY"
 
 private theorem constant_transport_twice
     (A : Bool → Fin 4 → E4 → Chiral) (B : Bool → E4 → Chiral)
@@ -133,7 +118,6 @@ private theorem constant_transport_twice
      L (pairDirac A B (pairDirac A B (fun z => L.symm (f z))) x)
   simp only [LinearIsometryEquiv.symm_apply_apply]
 
-run_cmd b655Boundary "CONSTANT_SPLIT_COORDINATE_TRANSPORT_OF_SQUARE"
 
 private def originalSquareClaim : Prop :=
   let E := EuclideanSpace ℝ (Fin 4)
@@ -361,12 +345,10 @@ private theorem embedding_from_original_square (squareInput : originalSquareClai
   have hRead : H w.1 (Dp f w.1) = D g w.1 := hdRead hx0
   rw [hRead, hCross, map_add]
 
-run_cmd b655Boundary "EMBEDDING_FROM_ACTUAL_PHYSICAL_SQUARE_FORMULA"
 
 theorem the_same_projected_physical_operator_transports_the_normal_coefficients : embeddingClaim :=
   embedding_from_original_square
     KnotHolonomy.ProofExecution20261113.NativePhysicalSquareOnJointNormalCoefficients.physical_projected_dirac_square_pulls_back_to_smooth_normal_kernel_coefficients
 
-run_cmd b655Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.NativeNormalHeatKernelEmbedding

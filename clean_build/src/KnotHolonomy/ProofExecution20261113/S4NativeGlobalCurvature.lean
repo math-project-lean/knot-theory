@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeChartCurvature
-import KnotHolonomy.ProofExecution20261113.RoundS4CyclicGeometry
-import KnotHolonomy.ProofExecution20261113.S4StereographicTransitionPositive
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent

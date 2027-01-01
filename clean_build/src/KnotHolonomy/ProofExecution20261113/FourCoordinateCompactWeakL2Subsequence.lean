@@ -21,20 +21,6 @@ set_option linter.style.haveILetI false
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCompactWeakL2Subsequence
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B438:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c4d2dc81f6c3_B438_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B438" then
-    IO.FS.withFile "B438_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 section RealHilbert
@@ -73,7 +59,6 @@ private theorem single_subsequence (M : ℝ) (f : ℕ → H) (hf : ∀ n, ‖f n
       (InnerProductSpace.toDual_symm_apply (𝕜 := ℝ) (E := H)).symm
   simpa only [hInput, hOutput] using hEval
 
-run_cmd recordBoundary "RIESZ_WEAK_DUAL_CLOSED_BALL_READY"
 
 private theorem finite_subsequence (M : ℝ) (m : ℕ) :
     ∀ f : ℕ → Fin m → H, (∀ n j, ‖f n j‖ ≤ M) →
@@ -107,7 +92,6 @@ private theorem finite_subsequence (M : ℝ) (m : ℕ) :
 
 end RealHilbert
 
-run_cmd recordBoundary "FINITE_COMMON_SUBSEQUENCE_READY"
 
 theorem original_compact_finite_family_weak_L2_subsequence :
   let μ : Measure E4 := volume;
@@ -142,6 +126,5 @@ theorem original_compact_finite_family_weak_L2_subsequence :
   intro j φ
   simpa only [hIntegral] using hWeak j φ
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactWeakL2Subsequence

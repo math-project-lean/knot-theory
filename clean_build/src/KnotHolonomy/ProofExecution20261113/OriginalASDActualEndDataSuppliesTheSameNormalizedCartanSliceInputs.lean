@@ -3,7 +3,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDRoundIncomingScalarKernelI
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameAngularModesNormalizeTheUniquePhysicalCartanZero
 import KnotHolonomy.ProofExecution20261113.OriginalASDIncomingEndHasItsLiteralUnitParallelCartanSection
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalHessianGapBoundsTheSameScalarFrequencies
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndHessianCylinderParametrix
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone Topology KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -20,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualEndDataSuppliesTh
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1136:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d71f38bb2445_B1136_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 attribute [local instance]
@@ -76,7 +63,6 @@ private theorem same_two_colors_zero_graph
   · rintro ⟨a,b,ha,hb⟩
     exact ⟨⟨a,ha⟩,⟨b,hb⟩⟩
 
-run_cmd recordBoundary "EXACT_HESSIAN_TRANSPORT_AND_TWO_COLOR_ZERO"
 
 
 set_option linter.unusedVariables false in
@@ -229,7 +215,6 @@ theorem the_actual_original_boundary_and_selected_weight_supply_the_same_cartan_
   let gamma := min etaR etaC
   have hGamma : 0 < gamma := lt_min hEtaR hEtaC
   refine ⟨Ain,gamma,hGamma,hAinNormal,hAinFlat,?_⟩
-  run_tac liftM (recordBoundary "SAME_ACTUAL_INCOMING_OUTGOING_GAPS_BEFORE_RAW")
   intro disk S hIn hOut hNormal hFlat hGeometry _hWeightPos _hWeight G P
   let := G.ambientCharts
   let := G.ambientManifold
@@ -267,7 +252,6 @@ theorem the_actual_original_boundary_and_selected_weight_supply_the_same_cartan_
   obtain ⟨oldEb,readScalar,oldFreq,iota,TB,hRepr,hImag,hSelf,hIota,hNonneg,hFinite,hSquareZero,
     hGraph,hCoordinate,hOldMode,_⟩ :=
     hSupply ν (hN₀N.trans hνN) ell hFrequency S hOut hNormal hFlat hν z₀
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_SECTION_AND_ANGULAR_GRAPH")
   have hHFalse : H false = TR :=
     congrArg (fun X : KnotHolonomy.ProofContracts20261013.ModuliSmoothComplement.Connection Ku =>
       minimalHessian Ku hν (z₀ false) X.val X.property.1 X.property.2) hIn
@@ -316,7 +300,6 @@ theorem the_actual_original_boundary_and_selected_weight_supply_the_same_cartan_
   have hFreqNonneg (e : Bool) (j : ℕ) : 0 ≤ freq e j := hNonneg e (perm j)
   have hFreqFinite (e : Bool) (cap : ℝ) : Set.Finite {j : ℕ | freq e j ≤ cap} :=
     (hFinite e cap).preimage_embedding perm.toEmbedding
-  run_tac liftM (recordBoundary "SAME_CANONICAL_CARTAN_ZERO_AND_REINDEXED_GRAPH")
   refine ⟨eb,readScalar,freq,iota,TB,hImag,hSelf,hIota,hFreqNonneg,hFreqFinite,hSquareZero,hGraph,
     hNewDiagonal,hNewMode,hFreqZero,hNewBands,?_⟩
   let : IsFiniteMeasure (baseVol false) := patchedConeMeasure_isFinite Ku hν
@@ -331,6 +314,5 @@ theorem the_actual_original_boundary_and_selected_weight_supply_the_same_cartan_
   exact ⟨hc,hfPos,hfNormalized,oldEb,oldFreq,perm,phase,hPhase,hOnlyZero,hBasis,
     fun _ _ => rfl,hWeakInvariant⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualEndDataSuppliesTheSameNormalizedCartanSliceInputs

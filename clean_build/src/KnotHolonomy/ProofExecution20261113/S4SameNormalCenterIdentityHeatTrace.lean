@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4SameJointNormalMetricAndRadialVolumeJet
 import KnotHolonomy.ProofExecution20261113.S4ActualRadialSpinFiltrationKillsLinearIdentityHeatJets
 import KnotHolonomy.ProofExecution20261113.S4ActualNormalHeatCurvatureInAmbientSpinGaugeFrame
-import KnotHolonomy.ProofExecution20261113.S4IdentityFilteredHeatCoefficient
 
 noncomputable section
 open Set Function Manifold Module KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofExecution20261113
@@ -19,19 +18,6 @@ universe u
 
 open Filter Asymptotics
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B732:{stage}:NOT_PASS {stamp}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5b46a573d227_B732_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem radial_derivative_at_zero (q : E5) (D : E4 →L[ℝ] E5) :
     HasFDerivAt (fun x : E4 => Real.cos ‖x‖ • q + Real.sinc ‖x‖ • D x) D 0 := by
@@ -62,7 +48,6 @@ private theorem radial_derivative_at_zero (q : E5) (D : E4 →L[ℝ] E5) :
   · intro x
     simp only [sub_zero]
 
-run_cmd recordBoundary "LITERAL_RADIAL_CENTER_DERIVATIVE"
 
 private theorem round_inner_columns (p : S4) (v w : TangentSpace (𝓡 4) p) :
     S4StereographicMetric.roundInner p v w =
@@ -117,7 +102,6 @@ private theorem outward_normalized_chart_basis (c : Bool) (y : E4)
         ring
       _ = _ := by rw [inv_mul_cancel₀ hDilation.ne', one_mul, one_mul]
 
-run_cmd recordBoundary "NORMALIZED_OUTWARD_CHART_BASIS"
 
 private theorem contract_identity_gram {X : Type} [AddCommMonoid X] [Module ℝ X]
     (Q : Fin 4 → Fin 4 → Fin 4 → Fin 4 → X) :
@@ -147,7 +131,6 @@ private theorem half_of_symmetric_pair_sum {X : Type} [AddCommGroup X] [Module �
     hSymm 3 0, hSymm 3 1, hSymm 3 2]
   first | module
 
-run_cmd recordBoundary "IDENTITY_GRAM_AND_ORDERED_PAIRS"
 
 -- Progress markers record when the geometry and Cartan steps finish.
 set_option linter.unusedTactic false in
@@ -233,7 +216,6 @@ let b₀ := S4StereographicMetric.basis;
       S4StereographicMetric.roundInner p (tN i (0,y)) (tN j (0,y)) =
         if i = j then 1 else 0 := by
     rw [← hTangent i, ← hTangent j, hRound]
-  run_tac do liftM (recordBoundary "ACTUAL_NORMAL_VALUES_AND_NATIVE_ORIENTATION")
   have hGram : gram (0,y) = (1 : Matrix (Fin 4) (Fin 4) ℝ) := by
     ext i j
     change inner ℝ (nD i (0,y)) (nD j (0,y)) = _
@@ -280,7 +262,6 @@ let b₀ := S4StereographicMetric.basis;
   have hOutward := S4NativeClifford.OutwardVolume.native_outward_volume p B hOrient hRound
   simp only [hTangent] at hOutward
   have hGrade : -(C 0 * C 1 * C 2 * C 3) = S4AmbientClifford.G (p : E5) := hOutward
-  run_tac do liftM (recordBoundary "SAME_OUTWARD_GRADE_AND_ORIGINAL_CARTAN_TERM")
   refine ⟨hp, hColumn, ⟨B, hTangent, hOrient, hRound⟩, hGi, hF, hV, ?_⟩
   intro U0 U1 U2 LV LL scalarJet hU0 hU1 hLV hLL hU2
   let str' : Mat → ℂ := fun T => Matrix.trace
@@ -302,6 +283,5 @@ let b₀ := S4StereographicMetric.basis;
   rw [hStr, hV'] at hDensity
   exact hDensity hU0 hU1 hLV hLL hU2
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNormalCenterIdentityHeatTrace

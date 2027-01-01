@@ -13,12 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameNormalHeatJetHasItsActualCen
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B761:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B724_AND_B732_IMPORTS"
 
 private theorem first_slice_derivative
     {X Y V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -117,7 +111,6 @@ theorem the_same_radial_matrix_jet_reads_its_native_normal_curvature :
         Matrix.toEuclideanLin (Λmat k (x,y)) (J (x,y) v) = J (x,y) (Γ k (x,y) v) := by
     rw [first_slice_derivative hΩ hJ (hSlice hx)]
     exact hCompat (x,y) (hSlice hx) k v
-  run_tac do liftM (recordBoundary "LITERAL_FIRST_SLOT_AND_CONNECTION_IDENTITY")
   obtain ⟨B, hColumn, _, hRound⟩ :=
     (S4SameNormalCenterIdentityHeatTrace.same_normal_center_has_its_original_identity_heat_trace
       E A a c y N hN).2.2.1
@@ -146,7 +139,6 @@ theorem the_same_radial_matrix_jet_reads_its_native_normal_curvature :
     rw [first_slice_derivative hΩ (hΓ j) (hSlice h0),
       first_slice_derivative hΩ (hΓ i) (hSlice h0)] at hValue
     exact hValue
-  run_tac do liftM (recordBoundary "SAME_CENTRE_ORTHONORMAL_FRAME_AND_NATIVE_CURVATURE")
   apply read_in_pullback_basis Jy (ΩΓ i j (0,y)) (Ωphys i j (0,y))
   intro v
   change Jy.toContinuousLinearMap (ΩΓ i j (0,y) v) =
@@ -154,6 +146,5 @@ theorem the_same_radial_matrix_jet_reads_its_native_normal_curvature :
   rw [hJy]
   exact hCentreTransport v
 
-run_cmd recordBoundary "ACTUAL_PULLBACK_BASIS_MATRIX"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNormalHeatJetHasItsActualCentreCurvature

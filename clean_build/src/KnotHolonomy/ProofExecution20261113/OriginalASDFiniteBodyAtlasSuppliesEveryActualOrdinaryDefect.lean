@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFiniteBodyAtlasSupplies
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1266:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9b5ba2d1ec3e_B1266_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 
@@ -486,7 +474,6 @@ theorem the_same_finite_body_atlas_has_actual_ordinary_native_defects :
     hWeightSquares, hBodySupport, hEndSupport, hAxisJets, hFinite⟩ := hWeights
   obtain ⟨n, center, plates, bumps, wides, sites, smallQs, seeds, hCover, hAtoms,
     hChiSmooth, hChiSupport, hSquares, hAllLifts, hAxisCuts⟩ := hFinite
-  run_tac liftM (recordBoundary "SAME_ACTUAL_B1229_SELECTED_BODY_AND_END_ATLAS")
   refine ⟨Ureg, hActual, hEndConditions, hWeightSmooth, hWeightBounds, weightLift, hWeightLift,
     hSin, hCos, hSinBounds, hCosBounds, hLow, hHigh, hSinSupport, hDerivSupport, hDerivCompact,
     endWeight, bodyWeight, hEndSmooth, hBodySmooth, hBodyCompact, hEndBounds, hBodyBounds,
@@ -547,7 +534,6 @@ theorem the_same_finite_body_atlas_has_actual_ordinary_native_defects :
       by_cases hq : q ∈ c.source ∩ trv.baseSet
       · exact (ite_eq_left hq).trans (hCutOn q hq.1)
       · exact (ite_eq_right hq).trans (hχOutside q hq).symm
-    run_tac liftM (recordBoundary "SAME_NORMALIZED_ORDINARY_CELL_AND_LITERAL_PHYSICAL_CUTOFF")
     let I0 := TensorHSReadout.Index 4 ASDDomains.coefficientDimension 0
     let r := Fintype.card I0
     let ads : EuclideanSpace ℝ (Fin r) ≃ₗᵢ[ℝ] EuclideanSpace ℝ I0 :=
@@ -565,7 +551,6 @@ theorem the_same_finite_body_atlas_has_actual_ordinary_native_defects :
     obtain ⟨OrdRead, readY, J0, Ret, IY, Inv, Mcut, hReadX, hReadY, hFourier, hRet0, hRetSupport,
       hIY, hMcut, hInv, CutX, EX, CutY, EY, hEX, hEY, hCompactEX, hCompactEY, hCoreX, hCoreY⟩ := patch
     let B := Ret.comp (Inv.comp (Mcut.comp IY))
-    run_tac liftM (recordBoundary "ACTUAL_B1261_BOTH_DEFECTS_ON_ONE_SELECTED_ORDINARY_PATCH")
     refine ⟨B, CutX, EX, CutY, EY, hEX, hEY, hCompactEX, hCompactEY, ?_, ?_⟩
     · intro s x hx
       obtain ⟨v, hValue, hJet⟩ := hCoreX s x hx
@@ -575,9 +560,6 @@ theorem the_same_finite_body_atlas_has_actual_ordinary_native_defects :
       obtain ⟨v, hValue, hJet⟩ := hCoreY s y hy
       refine ⟨v, hValue.trans ?_, hJet⟩
       exact congrArg (fun f : P → ℝ => fun q : P => (f q)^2 • s.val.val q) hCutEq
-  run_tac liftM (recordBoundary "SAME_BODY_ATLAS_AND_BOTH_EXACT_CORE_SQUARES")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFiniteBodyAtlasSuppliesEveryActualOrdinaryDefect

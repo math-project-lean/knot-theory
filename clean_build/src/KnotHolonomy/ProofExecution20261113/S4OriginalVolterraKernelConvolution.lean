@@ -15,22 +15,8 @@ set_option debug.skipKernelTC false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 8192
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B669:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0bf45abe47f0_B669_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B669" then
-    IO.FS.withFile "B669_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4OriginalVolterraKernelConvolution
 
-run_cmd recordBoundary "BEGIN"
 
 private def timeBand (X : Type*) : Set (ℝ × (X × X)) :=
   {p | 0 < p.1 ∧ p.1 ≤ 1}
@@ -191,7 +177,6 @@ private theorem convolution_polynomial_bound (μ : Measure X) [IsFiniteMeasure �
   rw [convolution, ← integral_prod _ h.1]
   exact (norm_integral_le_integral_norm _).trans hbound
 
-run_cmd recordBoundary "SAME_PRODUCT_MEASURE_AND_TIME_MOMENTS"
 
 private def scaledInteraction (K L : ℝ → X × X → M) (p : ℝ × (X × X))
     (u : ℝ × X) : M :=
@@ -314,7 +299,6 @@ private theorem continuous_convolution (μ : Measure X) [IsFiniteMeasure μ]
   exact (by simpa only [mul_zero,mul_one] using intervalIntegral.smul_integral_comp_mul_left (a := 0) (b := 1) f p.1
     : p.1 • (∫ r in (0:ℝ)..1, f (p.1*r)) = ∫ s in (0:ℝ)..p.1, f s).symm
 
-run_cmd recordBoundary "FIXED_TIME_DOMINATED_CONTINUITY"
 
 private def majorant (B v : ℝ) (q : ℕ) : ℝ :=
   B ^ (q+1) * v ^ q / (q.factorial : ℝ)
@@ -418,7 +402,6 @@ private theorem convolution_series (μ : Measure X) [IsFiniteMeasure μ]
   refine ⟨hSInt, ?_⟩
   simpa only [hLine,hExact] using hasSum_integral_of_summable_integral_norm hF hFSum
 
-run_cmd recordBoundary "ABSOLUTE_CONVERGENCE_TERM_BY_TERM"
 
 private def generalResolventClaim (μ : Measure X) (M : Type*) [NormedRing M]
     [NormedAlgebra ℝ M] [CompleteSpace M] (m : ℕ) : Prop :=
@@ -599,7 +582,6 @@ private theorem volterra_kernel_resolvent (μ : Measure X) [IsFiniteMeasure μ] 
           exact hHBound q t ht ht₁ w) hMaj.summable
       _ = _ := by rw [hMaj.tsum_eq]; ring
 
-run_cmd recordBoundary "EXACT_ABSTRACT_VOLTERRA_CONVOLUTION_IDENTITY"
 
 end KernelCalculus
 
@@ -662,6 +644,5 @@ theorem original_round_residual_has_the_exact_volterra_kernel_resolvent : native
   letI : IsFiniteMeasure μ := S4OutwardRoundVolumeMeasure.roundVolume_finite_open_positive.1
   exact volterra_kernel_resolvent (M := M) μ m
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalVolterraKernelConvolution

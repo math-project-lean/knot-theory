@@ -2,7 +2,6 @@ import KnotHolonomy.ProofExecution20261113.S4SameSpectralHeatNormalOperatorLocal
 import KnotHolonomy.ProofExecution20261113.S4RadialParallelGaugeCurvatureJet
 import KnotHolonomy.ProofExecution20261113.S4LiteralRadialCoefficientReduction
 import KnotHolonomy.ProofExecution20261113.S4SameSpectralHeatHasItsPhysicalNormalDiracSquare
-import KnotHolonomy.ProofExecution20261113.S4SameJointNormalMetricAndRadialVolumeJet
 import KnotHolonomy.ProofExecution20261113.S4ActualRadialNormalJetCoefficientAssembly
 
 noncomputable section
@@ -31,18 +30,6 @@ private abbrev Z := E4 × E4
 private abbrev F₈ := EuclideanSpace ℂ (Fin 8)
 private abbrev M₈ := F₈ →L[ℂ] F₈
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B716:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7212a375d955_B716_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private theorem attach_radial_to_potential {X : Type*} {A B C D : X → Prop}
@@ -52,7 +39,6 @@ private theorem attach_radial_to_potential {X : Type*} {A B C D : X → Prop}
   exact ⟨x, hA, hB, hC, extra x hC⟩
 
 
-run_cmd recordBoundary "ORIGINAL_LITERAL_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -496,9 +482,7 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
               (α 0 x + t • α 1 x + t ^ 2 • α 2 x + remainder t x) ∧
             ‖remainder t x‖ ≤ B * t ^ 3
 := by
-  run_tac do liftM (recordBoundary "ORIGINAL_LITERAL_PUBLIC_TYPE_ELABORATED_PROOF_ENTER")
   conv => whnf
-  run_tac do liftM (recordBoundary "ORIGINAL_INPUT_HEAD_READY")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -528,7 +512,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
     PP PM cPP bPP cPM bPM hPP hPM QP QM eP eM LP LM hLP hLM hJ hP hTangent
     ι _ eig ev e T hEigRead hEigProj hDiag hNorm hMult Ccount Aeval porder
     hCount0 hEval0 hCount hEval Heat m hm Camb XiAmb jointPos
-  run_tac do liftM (recordBoundary "ACTUAL_B712_HSUPPLY_INPUTS_READY")
   have hSupply :=
     S4SameSpectralHeatHasItsPhysicalNormalDiracSquare.the_same_spectral_heat_has_the_exact_original_normal_dirac_square.{u,v}
       E A hA hLeib hHerm gSP gSM iSP iSM completeSP completeSM n
@@ -537,7 +520,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
       PP PM cPP bPP cPM bPM hPP hPM eP eM LP LM hLP hLM hJ hP hTangent
       ι eig ev e T hEigRead hEigProj hDiag hNorm hMult
       Ccount Aeval porder hCount0 hEval0 hCount hEval m hm
-  run_tac do liftM (recordBoundary "ACTUAL_B712_HSUPPLY_APPLIED")
   refine Exists.elim hSupply ?_
   intro k hChosen1
   refine Exists.elim hChosen1 ?_
@@ -552,7 +534,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
   intro C₀ hChosen6
   refine Exists.elim hChosen6 ?_
   intro C₁ hChosen7
-  run_tac do liftM (recordBoundary "ACTUAL_B712_GLOBAL_EXISTENTIALS_OPENED")
   have hPhysical := hChosen7.1
   have hChosenAnd1 := hChosen7.2
   have hSpectral := hChosenAnd1
@@ -577,10 +558,8 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
   have hGeometry := hPatchFamilyAnd9.1
   have hPatchFamilyAnd10 := hPatchFamilyAnd9.2
   have hAnalytic := hPatchFamilyAnd10
-  run_tac do liftM (recordBoundary "PHYSICAL_AND_SPECTRAL_FIELDS_TYPED")
   refine ⟨k, a, ρ, Uloc, R, C₀, C₁, ?_, hSpectral⟩
   refine ⟨ha, haHalf, hC₀, hC₁, hρSmooth, hρBounds, hWeights, hCoefficients, hLeading, ?_, hAnalytic⟩
-  run_tac do liftM (recordBoundary "GLOBAL_WITNESSES_REATTACHED")
   intro i
   refine Exists.elim (hGeometry i) ?_
   intro q hPatch1
@@ -592,7 +571,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
   intro r hPatch4
   refine Exists.elim hPatch4 ?_
   intro R₀ hPatch5
-  run_tac do liftM (recordBoundary "ACTUAL_PATCH_EXISTENTIALS_OPENED")
   have hr := hPatch5.1
   have hPatchAnd1 := hPatch5.2
   have hrHalf := hPatchAnd1.1
@@ -641,7 +619,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
   refine ⟨G, Hloc, hG, hH, hHG, hGH, hGValues, hHValues, ?_⟩
   refine Exists.elim hNormal ?_
   intro N hNormalChart1
-  run_tac do liftM (recordBoundary "ACTUAL_NORMAL_CHART_OPENED")
   have hN := hNormalChart1.1
   have hNormalChartAnd1 := hNormalChart1.2
   have hVOpen := hNormalChartAnd1.1
@@ -668,7 +645,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
   intro Rpar hRadialFields4
   refine Exists.elim hRadialFields4 ?_
   intro U hRadialFields5
-  run_tac do liftM (recordBoundary "ACTUAL_RADIAL_OPERATOR_VALUES_OPENED")
   have hLinv := hRadialFields5.1
   have hRadialFieldsAnd1 := hRadialFields5.2
   have hLinvForward := hRadialFieldsAnd1.1
@@ -714,7 +690,6 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
     hΓ, hΓAdjoint, hΓValues, hPnorm, hRpar, hRparValues, hRparDiagonal, hUSmooth,
     hUZero, hURecurrence, hTZero, hTRecurrence, hKernelSmooth, hKernelDiagonal,
     hKernelProjection, hSquarePhysical, ?_, hCutoff⟩
-  run_tac do liftM (recordBoundary "SAME_RADIAL_WITNESSES_REATTACHED")
   refine Exists.elim hPsharp ?_
   intro Psharp hLocalOperator1
   have hLocal := hLocalOperator1.1
@@ -725,11 +700,9 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
   have hLocalOperatorAnd3 := hLocalOperatorAnd2.2
   have hPotential := hLocalOperatorAnd3
   refine ⟨Psharp, hLocal, hSmoothAgreement, hSame, ?_⟩
-  run_tac do liftM (recordBoundary "EXACT_ORIGINAL_POTENTIAL_ATTACHMENT_READY")
   refine attach_radial_to_potential (X := Z → M₈) ?_ ?_
   · run_tac do
       Lean.Elab.Tactic.closeMainGoalUsing `useActualPotential fun expected _ => do
-        liftM (recordBoundary "ACTUAL_B712_POTENTIAL_ATTACHMENT_MOTIVE_READY")
         let witness := Lean.mkFVar (← Lean.Meta.getLocalDeclFromUserName `hPotential).fvarId
         let actual ← Lean.Meta.inferType witness
         let started ← liftM IO.getNumHeartbeats
@@ -741,9 +714,7 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
             if a == e then pure true else Lean.Meta.isDefEq a e
         unless linked do
           throwError "The actual B712 potential result does not match the unchanged part of B716"
-        liftM (recordBoundary "ACTUAL_B712_POTENTIAL_RESULT_CHECKED")
         pure witness
-  run_tac do liftM (recordBoundary "EXACT_ORIGINAL_POTENTIAL_SHARED")
   intro Vpot hPsharpOp
   let p := sphereMap c
   let O := p ⁻¹' (S4LocalTwistedCharts.plusBase E q q ∩ S4LocalTwistedCharts.minusBase E q q)
@@ -754,27 +725,20 @@ theorem the_same_spectral_heat_has_its_exact_radial_curvature_coefficients :
   let aN (z : Z) := (Real.sqrt (Real.sinc ‖z.1‖ ^ 3))⁻¹
   have hReadback (z : Z) (hz : z ∈ Ω) : F z ∈ O ∧ p (F z) = N z :=
     ⟨(hPhysicalChart z hz).1, (hPhysicalChart z hz).2.2.1⟩
-  run_tac do liftM (recordBoundary "ACTUAL_B715_ARGUMENTS_READY")
   have hJets :=
     S4SameJointNormalMetricAndRadialVolumeJet.the_same_joint_normal_gram_christoffel_and_density_have_the_exact_radial_jets
       c r hr hrHalf O Y Metric.isOpen_ball N F hN hFSmooth hReadback
-  run_tac do liftM (recordBoundary "ACTUAL_B715_ARGUMENTS_CHECKED")
   have hMetric := hJets.2.2.2.1
   have hChristoffel := hJets.2.2.2.2.1
   have hDensity := hJets.2.2.2.2.2.2.1
   have hJacobian := hJets.2.2.2.2.2.2.2.1
   have hCentre := hJets.2.2.2.2.2.2.2.2
-  run_tac do liftM (recordBoundary "ACTUAL_B747_ASSEMBLY_ARGUMENTS_READY")
   exact S4ActualRadialNormalJetCoefficientAssembly.assemble_the_same_actual_radial_normal_coefficients
     r Y hr Metric.isOpen_ball Γ Rpar aN _ _ Vpot Pnorm Psharp U
     hΓ hΓAdjoint hRpar hRparValues hRparDiagonal hUSmooth hUZero hURecurrence hLocal hSame
     hDensity (fun z hz => (hJacobian z hz).2.2) (fun i j => (hMetric i j).2) hChristoffel
     (fun y hy => (hCentre y hy).2) hPsharpOp
 
-run_cmd recordBoundary "SAME_PHYSICAL_PATCHES_AND_ALL_GLOBAL_WITNESSES_END"
-run_cmd recordBoundary "ORIGINAL_LITERAL_PUBLIC_THEOREM_KERNEL_CHECKED"
-run_cmd recordBoundary "ACTUAL_B747_COEFFICIENT_APPLICATION_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameSpectralHeatRadialCurvatureCoefficients
 

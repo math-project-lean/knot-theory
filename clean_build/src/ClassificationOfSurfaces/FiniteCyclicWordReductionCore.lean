@@ -5,7 +5,6 @@ Authors: ClassificationOfSurfaces contributors
 -/
 import ClassificationOfSurfaces.FiniteCyclicCancellation
 import ClassificationOfSurfaces.FiniteCyclicReduction
-import ClassificationOfSurfaces.FiniteCyclicNormalizationResult
 
 set_option backward.isDefEq.respectTransparency false
 

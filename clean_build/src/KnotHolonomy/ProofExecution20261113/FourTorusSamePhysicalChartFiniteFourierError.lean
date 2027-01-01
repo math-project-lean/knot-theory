@@ -19,20 +19,6 @@ open MeasureTheory Set Complex Function UnitAddTorus
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open scoped BigOperators ENNReal _root_.Topology InnerProductSpace ContDiff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B490:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_51acc8e3979e_B490_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B490" then
-    IO.FS.withFile "B490_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem l2_norm_sq {X : Type} [MeasurableSpace X] (ν : Measure X)
     (G : Lp ℂ 2 ν) : (∫ z : X, ‖G z‖ ^ 2 ∂ν) = ‖G‖ ^ 2 := by
@@ -72,7 +58,6 @@ private theorem physical_derivative_norm_sq {X : Type} [MeasurableSpace X]
       have h₀ : g x = 0 := notMem_support.mp (fun h => hx (hSupp h))
       simp [h₀]
 
-run_cmd recordBoundary "EXACT_PHYSICAL_DERIVATIVE_ENERGY"
 
 theorem original_same_physical_chart_exact_finite_fourier_error :
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩;
@@ -139,8 +124,6 @@ theorem original_same_physical_chart_exact_finite_fourier_error :
   dsimp only at projections
   obtain ⟨P, hSum, hCoeff, hFix, hIdem, hFinite, hRank, hTail⟩ := projections R hR
   refine ⟨P, hSum, hCoeff, hFix, hIdem, hFinite, hRank, ?_⟩
-  run_tac do
-    liftM (recordBoundary "ONE_ORIGINAL_PROJECTION")
   have physical :=
     FourTorusSamePhysicalWeakDerivativeFourierModes.original_four_torus_chart_weak_dirac_derivatives_fourier_modes
   dsimp only at physical
@@ -148,8 +131,6 @@ theorem original_same_physical_chart_exact_finite_fourier_error :
   intro K hK hKC χ hχ hχCompact hPlateau u g hu huSupp hg hWeak
   obtain ⟨f, G, hfAE, hGAE, hModes⟩ :=
     hMode K hK hKC χ hχ hχCompact hPlateau u g hu huSupp hg hWeak
-  run_tac do
-    liftM (recordBoundary "ACTUAL_SAME_RAW_FOURIER_MODES")
   have hNorm (j : Fin 4) : ‖G j‖ ^ 2 = c * (∫ x : E4, ‖g j x‖ ^ 2 ∂μ) :=
     physical_derivative_norm_sq ν μ C xMap c hc hEmbed hMeasure (G j) (g j) (hGAE j)
       ((hg j).2.trans hKC)
@@ -160,6 +141,5 @@ theorem original_same_physical_chart_exact_finite_fourier_error :
       simp_rw [hNorm]
       rw [← Finset.mul_sum, ← mul_assoc, mul_comm (((R : ℝ) ^ 2)⁻¹) c]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourTorusSamePhysicalChartFiniteFourierError

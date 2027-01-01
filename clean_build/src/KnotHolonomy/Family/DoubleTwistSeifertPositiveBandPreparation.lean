@@ -1,7 +1,5 @@
 import KnotHolonomy.Family.DoubleTwistSeifertNegativeBowl
 import KnotHolonomy.Family.DoubleTwistSeifertBoundaryHeightTrack
-import KnotHolonomy.Geometry.SupportedGraphShear
-import KnotHolonomy.Unknotting.DiagramEquivalence.ChartDiffeotopy
 
 /-! Actual positive height preparation of the SAME original double-twist clock.
 All family data are constructed from m>0 and the immutable geometry. This module

@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndTestsHaveTheirActualJointAngularTimeGraphs
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarEndL2HasItsLiteralBoundaryColors
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarColorTimeDerivativesAreStrongInActualBoundaryL2
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -20,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceHarmonicColors
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1378:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_333a91b7c202_B1378_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 elab "time1378% " key:str : term => do
   let root := Lean.Name.num
@@ -49,7 +34,6 @@ private theorem exp_smul_time_derivative {C : Type*}
     simpa only [id_eq, mul_one] using ((hasDerivAt_id t).const_mul a).exp
   simpa only [smul_add,smul_smul] using he.fun_smul hf
 
-run_cmd recordBoundary "ACTUAL_END_TIME_HELPERS_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -226,7 +210,6 @@ theorem the_same_original_physical_color_has_its_native_time_derivative_and_meas
       unfold originalActualAdjointEndSection
       rw [dite_eq_left he]
     exact (congrArg (time1378% "endColorProjection") hRead).symm
-  run_tac liftM (recordBoundary "ACTUAL_REFERENCE_NATIVE_TIME_DIRECTION_EQUALS_COLOR_DERIVATIVE")
   have hCompactCore :=
     OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore.the_same_full_axis_ambient_compact_scalar_is_an_actual_core_value
       S hGeom hAdj hTan
@@ -307,7 +290,6 @@ theorem the_same_original_physical_color_has_its_native_time_derivative_and_meas
         filter_upwards [isOpen_Ioo.mem_nhds ht] with s hs
         exact hValue y s hs)
       exact (hNative y t hti).unique hh'
-    run_tac liftM (recordBoundary "SAME_WEIGHTED_STRIP_PROFILES_RECOVER_EXACT_UNWEIGHTED_VALUE_AND_DERIVATIVE")
     let Pmax := Real.exp (|Opp| * hi)
     refine ⟨lo,hi,hlo,hlo₀,hhi₀,Pmax * (M + |Opp| * M),?_,?_⟩
     · intro t ht
@@ -350,7 +332,5 @@ theorem the_same_original_physical_color_has_its_native_time_derivative_and_meas
     exact Eventually.of_forall fun y t ht =>
       ⟨hNative y t (hlo.trans ht.1),(hM y t ht).1,(hM y t ht).2⟩
 
-run_cmd recordBoundary "ACTUAL_PHYSICAL_TIME_READ_AND_LOCAL_ENVELOPE_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceHarmonicColorsHaveTheirActualNativeTimeDerivative

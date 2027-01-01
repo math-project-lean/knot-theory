@@ -5,14 +5,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalClosedBallWeakJetLimitsHaveTheSameSmoothRepresentative
 
-#eval IO.eprintln "B1019:START:NOT_PASS"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -152,7 +151,6 @@ private theorem l2_of_coordinate_bound {ι : Type*} [Fintype ι] {F : Type*}
     rw [show eLpNorm (G i) 2 μ = eLpNorm (fun x => a i x) 2 μ from
       eLpNorm_norm _ (Lp.aestronglyMeasurable (a i)), Lp.norm_def])
 
-#eval IO.eprintln "B1019:ORIGINAL_BASIS_AND_L2_COORDINATES:NOT_PASS"
 
 private theorem iterated_l2_difference {f : ℕ → E → ℝ} (hf : ∀ n, ContDiff ℝ ∞ (f n))
     {A : ℕ → Word → L2} (hA : ∀ n w, (fun x => A n w x) =ᵐ[μ] word (f n) w)
@@ -219,7 +217,6 @@ private theorem smooth_word_uniform_cauchy {f : ℕ → E → ℝ} (hf : ∀ n, 
     ((mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k _ =>
       iterated_l2_difference hf hA w k n m) hK.le).trans_lt hs)
 
-#eval IO.eprintln "B1019:ALL_WORDS_UNIFORM_CAUCHY:NOT_PASS"
 
 
 private theorem closed_ball_limit {F : ℕ → E → ℝ} (hF : ∀ n, Continuous (F n))
@@ -363,7 +360,6 @@ private theorem within_derivative_of_uniform_limits {F : ℕ → E → ℝ} {F' 
           (add_le_add (norm_add_le _ _) le_rfl)
     _ ≤ ε * ‖y - x‖ := by linarith [hResidual y hy, hMy, hOp]
 
-#eval IO.eprintln "B1019:DERIVATIVE_WITHIN_THE_ORIGINAL_SPHERE:NOT_PASS"
 
 private theorem uniqueDiff_C : UniqueDiffOn ℝ C := by
   apply uniqueDiffOn_convex (convex_closedBall (0 : E) 1)
@@ -412,7 +408,6 @@ private theorem representative_unique {u v : E → ℝ} (hu : ContinuousOn u C)
   have hCl : closure B = C := closure_ball (0 : E) (by norm_num)
   exact hOn.of_subset_closure hv hu hsub hCl.symm.subset
 
-#eval IO.eprintln "B1019:WITHIN_WORDS_AND_UNIQUENESS:NOT_PASS"
 
 
 theorem same_original_all_order_l2_jet_limits_have_their_unique_smooth_closed_ball_values :
@@ -468,6 +463,5 @@ let E4 := S4StereographicMetric.E4;
   · intro v hv hvAE
     exact representative_unique (hU []) hv (hvAE.trans (hAE []).symm)
 
-#eval IO.eprintln "B1019:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalClosedBallWeakJetLimitsHaveTheSameSmoothRepresentative

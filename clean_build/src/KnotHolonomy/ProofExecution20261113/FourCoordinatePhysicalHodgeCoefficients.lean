@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.ASDGeometry
-import KnotHolonomy.Dots.Development.ImmersedCobordism.RealCovectorWedge
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Topology.Instances.Matrix
 
@@ -13,7 +12,7 @@ open KnotHolonomy.Analysis.SU2AngularConnection
 open scoped Topology Manifold Matrix Matrix.Norms.Elementwise BigOperators InnerProductSpace
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
@@ -26,23 +25,6 @@ attribute [local instance]
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalHodgeCoefficients
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B271:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b567a5afd42e_B271_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B271" then
-    IO.FS.withFile "B271_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Gram := Matrix (Fin 4) (Fin 4) ℝ
 
@@ -104,7 +86,6 @@ private theorem coefficients_continuous_at_one :
     (hEntry (ASDGeometry.pairSecond (ASDGeometry.complementaryPair i)) l)).mul
       continuousAt_const
 
-run_cmd recordBoundary "EXACT_COEFFICIENT_MATRIX_AND_CONTINUITY_END"
 
 theorem physicalHodgeCoefficient_exact :
     let G4 := Matrix (Fin 4) (Fin 4) ℝ;
@@ -122,7 +103,6 @@ theorem physicalHodgeCoefficient_exact :
   dsimp only
   exact ⟨fun _ _ _ => rfl, coefficient_at_one, coefficients_continuous_at_one⟩
 
-run_cmd recordBoundary "EUCLIDEAN_POSITIVE_COMPLEMENT_PERMUTATION_END"
 
 private theorem covector_on_tangentFrame {K : Representative} {d : ImmersedDisk K}
     (G : Completion.Geometry d) (q : ASDGeometry.Complement G) (i j : Fin 4) :
@@ -209,7 +189,6 @@ private theorem distribute_raised_coefficients {F : Type*} [AddCommMonoid F] [Mo
       intro j _
       simp only [term, ← Finset.sum_smul, smul_smul]
 
-run_cmd recordBoundary "ORIGINAL_COVECTOR_BASIS_AND_SIGNED_ALT_TABLE_END"
 
 theorem matrixHodge_eq_physicalHodgeCoefficient_of_positive :
     ∀ {K : Representative} {d : ImmersedDisk K} (G : Completion.Geometry d)
@@ -256,8 +235,6 @@ theorem matrixHodge_eq_physicalHodgeCoefficient_of_positive :
         (alternating_pair_expansion (A q) frame k l)
     _ = _ := distribute_raised_coefficients c weight (fun j => A q (pair j))
 
-run_cmd recordBoundary "ORIGINAL_POSITIVE_MATRIX_HODGE_VALUES_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalHodgeCoefficients
 

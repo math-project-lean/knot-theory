@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOnePerturbedCoulombEnergyControlsEverySignedGradientRow
-import KnotHolonomy.ProofExecution20261113.OriginalCoulombSameFieldHasItsActualHigherWeakJets
 
 noncomputable section
 set_option autoImplicit false

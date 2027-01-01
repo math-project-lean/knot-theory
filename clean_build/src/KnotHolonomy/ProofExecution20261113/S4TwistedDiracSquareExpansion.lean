@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
 import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordCovariance
-import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivativeRegularity
 
 noncomputable section
 

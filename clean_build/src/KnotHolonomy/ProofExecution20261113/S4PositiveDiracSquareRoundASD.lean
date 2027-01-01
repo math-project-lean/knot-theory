@@ -48,23 +48,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B211:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3c168f525988_B211_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B211" then
-    IO.FS.withFile "B211_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 def nativeRoundGaugeSelfDualAt :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -101,7 +84,6 @@ theorem nativeRoundGaugeSelfDualAt_exact :
   intro E A hA hC a p hp
   rfl
 
-run_cmd recordBoundary "ACTUAL_SELF_DUAL_DATA_END"
 
 theorem twistedDiracSquarePlus_eq_neg_trace_add_three_of_roundASD :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -250,7 +232,5 @@ theorem twistedDiracSquarePlus_eq_neg_trace_add_three_of_roundASD :
   apply hInjective
   rw [map_add, map_neg, map_smul, hSquare₀, hSameTrace]
 
-run_cmd recordBoundary "POSITIVE_DIRAC_SQUARE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4PositiveDiracSquareRoundASD

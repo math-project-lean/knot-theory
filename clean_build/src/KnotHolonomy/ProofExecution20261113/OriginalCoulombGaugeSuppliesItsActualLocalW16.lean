@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalGaugeCarriesItsActualSelfDualForcing
 import KnotHolonomy.ProofExecution20261113.OriginalCoulombColorRowsHaveTheirActualLocalCoefficients
-import KnotHolonomy.ProofExecution20261113.OriginalPhysicalCoulombHasItsSameLocalW16
 
 noncomputable section
 open Set Filter MeasureTheory Matrix

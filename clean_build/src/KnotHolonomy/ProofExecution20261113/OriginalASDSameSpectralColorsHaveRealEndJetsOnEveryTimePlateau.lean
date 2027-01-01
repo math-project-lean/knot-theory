@@ -21,18 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameSpectralColorsHaveR
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1308:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7b494dbd102d_B1308_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Ambient4 := KnotHolonomy.ProofContracts20261013.ModuliFourGeometry.Model 4
 private abbrev ScalarColor := SU2HilbertTrace.HilbertSU2
@@ -85,7 +73,6 @@ private theorem projected_weak_jet
   rw [hEq]
   exact Complex.neg_re _
 
-run_cmd recordBoundary "CONSTANT_REAL_PROJECTION_TRANSPORTS_THE_ACTUAL_COMPLEX_WEAK_TEST"
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 36000000 in
@@ -296,7 +283,6 @@ theorem the_same_two_real_native_spectral_colors_have_four_weak_jets_for_any_bou
   obtain ⟨_,_,_,_,_,hSpectral⟩ := hSpectralChart
   refine ⟨Read,E,hCoord,hPres,hRead,?_⟩
   let coord := E ∘ pack
-  run_tac liftM (recordBoundary "SAME_B1303_H1_GRAPH_READ_AND_COORDINATES")
   intro baseVol EndR Tmin Vm _ _ _ basis freq e ColorIso ι hι hNonneg hI
     W includePair pairGraph hMode TB hTB dt' Lm LW F weight τ ang T₀ hT₀
   obtain ⟨Tt,Ttt,Tw,Ttw,Tww,hTtNorm,hTttNorm,hTwNorm,hTtwNorm,hTwwNorm,
@@ -311,7 +297,6 @@ theorem the_same_two_real_native_spectral_colors_have_four_weak_jets_for_any_bou
   obtain ⟨_,hPhysicalRead⟩ :=
     OriginalASDArclengthEndCutReadsTheActualPhysicalZeroForm.the_native_arclength_cut_reads_the_original_zero_form_in_the_actual_cover_frame
       K n hn ell z₀ b c R hR chi ι hι
-  run_tac liftM (recordBoundary "SAME_B1288_TWO_SPECTRAL_COLORS_AND_ACTUAL_B1290_READ")
   intro f j Cj u ut utt g gt g2
   obtain ⟨hu,hut,hutt,hg,hgt,hg2,hMin,hWeak,_⟩ := hColor f j
   refine ⟨hu,hut,hutt,hg,hgt,hg2,hMin,hWeak,?_⟩
@@ -326,7 +311,6 @@ theorem the_same_two_real_native_spectral_colors_have_four_weak_jets_for_any_bou
     (hWeak φ hφ hCompact).1
   obtain ⟨h,hh,hHt,hBound,hReads,hTimeCut,hAmbient⟩ :=
     hPlateau u g ut hu hg hut hMax hFirst θ hθ hθBound
-  run_tac liftM (recordBoundary "SAME_MINIMAL_GRAPH_PROFILES_UNDER_THE_GIVEN_TIME_PLATEAU")
   refine ⟨h,hh,hHt,hBound,hReads,hTimeCut,?_⟩
   intro H4
   obtain ⟨Acplx,Dcplx,hAread,hDtime,hDspace,hCplxWeak⟩ := hAmbient
@@ -364,13 +348,10 @@ theorem the_same_two_real_native_spectral_colors_have_four_weak_jets_for_any_bou
       (hxRead hx)
     change (θ t • Read (ι (fj t))) x = θ t • Read (ι (fj t)) x at hxScale
     rw [hxA,hxScale,hPhysical,real_smul_on_complex_form,← mul_smul,map_smul]
-  run_tac liftM (recordBoundary "ORIGINAL_ZERO_FORM_READ_ON_THE_SAME_TWO_PLATEAU_SLICES")
   refine ⟨projectZero.comp_memLp Acplx,fun i => projectZero.comp_memLp (Dcplx i),hScalarSlice,?_⟩
   intro ψ hψ hψK i
   exact projected_weak_jet projectZero Acplx (Dcplx i) (d4 i)
     (fun test hTest hComp => hCplxWeak test hTest hComp i) ψ hψ hψK
 
-run_cmd recordBoundary "SAME_FOUR_REAL_SCALAR_WEAK_DERIVATIVES"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameSpectralColorsHaveRealEndJetsOnEveryTimePlateau

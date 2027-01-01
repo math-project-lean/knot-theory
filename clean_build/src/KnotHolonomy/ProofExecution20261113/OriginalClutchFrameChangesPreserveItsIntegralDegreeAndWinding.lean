@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalClutchFrameChangesPreserve
 
 open unitInterval
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B823:{stage}:NOT_PASS {stamp}"
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_870ff8e8f800_B823_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Ball (E : Type) [SeminormedAddCommGroup E] :=
   ↥(Metric.closedBall (0 : E) 1)
@@ -139,7 +127,6 @@ private def su2Path (g h : SU2) : Path g h := by
   exact ((PathConnectedSpace.somePath (groupToSphere g) (groupToSphere h)).map
     sphereToGroup.continuous).cast (sphereToGroup_read g).symm (sphereToGroup_read h).symm
 
-run_cmd recordBoundary "ACTUAL_QUATERNION_CONTINUOUS_COORDINATES"
 
 theorem the_original_clutch_degree_is_invariant_under_its_two_four_ball_frame_changes :
 let E4 := EuclideanSpace ℝ (Fin 4);
@@ -190,7 +177,6 @@ let R := S4StereographicMetric.reflection;
     (ContinuousMap.Homotopic.refl groupToSphere).comp ⟨Hconst.trans Hradial⟩
   exact ⟨f, fNew, fun _ => rfl, fun _ => rfl, h, integralSingularHomologyMap_homotopic 3 h⟩
 
-run_cmd recordBoundary "ACTUAL_DEGREE_HOMOTOPY_AND_INTEGRAL_MAP"
 
 private def diskPoint (x : Circle) : Ball ℂ :=
   ⟨(x : ℂ), by simp [Metric.mem_closedBall, dist_zero_right]⟩
@@ -286,7 +272,6 @@ private theorem disk_frame_change (z zNew : C(Circle, Circle))
   exact congrArg loopClass hm.symm |>.trans
     (homotopic_loop_class (normalized_homotopy F (Path.refl b)))
 
-run_cmd recordBoundary "DISK_COMPARISON_ACTUAL_BASED_HOMOTOPY"
 
 private theorem reflection_turn (b : Circle) (t : I) :
     reflection (turn b t) = turn (reflection b) (unitInterval.symm t) := by
@@ -347,7 +332,6 @@ private theorem reverse_reflected_class (z : C(Circle, Circle)) (b : Circle) :
   rw [KnotHolonomy.Topology.CircleAngleWinding.angleClass_eq_positive_zpow,
     KnotHolonomy.Topology.CircleAngleWinding.angleClass_eq_positive_zpow]
 
-run_cmd recordBoundary "ACTUAL_COVERING_LIFT_REVERSED_REFLECTION"
 
 theorem the_original_axis_clutch_winding_is_invariant_under_its_two_disk_frame_changes :
 let D := ↥(Metric.closedBall (0 : ℂ) 1);
@@ -369,6 +353,5 @@ let trace := fun (f : Circle → Circle) (t : unitInterval) =>
   refine ⟨normalizedLoop z b, normalizedLoop zNew b, normalizedLoop rev b, fun _ => ⟨rfl, rfl, rfl⟩,
     disk_frame_change z zNew inChange outChange b hChange, reverse_reflected_class z b⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalClutchFrameChangesPreserveItsIntegralDegreeAndWinding

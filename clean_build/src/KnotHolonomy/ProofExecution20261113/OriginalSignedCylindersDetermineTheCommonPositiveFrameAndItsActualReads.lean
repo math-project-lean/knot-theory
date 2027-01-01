@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBothSignedEndsExtendToOnePositiveMetricFrame
-import KnotHolonomy.ProofExecution20261113.OriginalSignedEndFrameMeasuresTheActualSixScalarCoordinates
 
 noncomputable section
 set_option autoImplicit false

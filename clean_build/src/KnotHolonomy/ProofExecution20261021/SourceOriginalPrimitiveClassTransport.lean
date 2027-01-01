@@ -10,7 +10,7 @@ set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 200000
-set_option Elab.async false
+set_option Elab.async true
 open Set Function Filter Topology Manifold Bundle FiberBundle unitInterval
 open scoped Manifold ContDiff Matrix Matrix.Norms.Elementwise InnerProductSpace
 open KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotComplement
@@ -29,11 +29,6 @@ local instance originalDeRhamAdjointModule : Module ℝ su2 :=
   (inferInstance : NormedSpace ℝ su2).toModule
 attribute [local instance] coreFiber_topologicalAddGroup coreFiber_continuousSMul
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CLASS_START_NOT_PASS")
-  Lean.logInfo "CLASS_START_NOT_PASS"
-
 local instance complementLPC (K : Representative) : LocallyPathConnectedSpace (Complement K) :=
   complement_locallyPathConnected K
 
@@ -47,26 +42,10 @@ private theorem quotient_equiv_symm_mkQ {X Y : Type}
 section ParentReadbacks
 variable {K : Representative} {b : Complement K} (P : PrimitiveData K b)
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_TRANSITION_BEGIN_NOT_PASS")
-  Lean.logInfo "CP0_TRANSITION_BEGIN_NOT_PASS"
-
 private theorem frame_transition (i j : Complement K) (x : Complement K) :
     representationTransition P.cover P.paths P.rho i j x =
       (P.frame j x)⁻¹ * P.frame i x :=
   transportedLocalFrame_representationTransition _ _ _ _ _ _ _ i j x
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_TRANSITION_END_NOT_PASS")
-  Lean.logInfo "CP0_TRANSITION_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_BASE_BEGIN_NOT_PASS")
-  Lean.logInfo "CP0_BASE_BEGIN_NOT_PASS"
 
 private theorem frame_base_normalization :
     P.frame (P.cover.indexAt b) b * P.baseFrame = 1 := by
@@ -77,17 +56,6 @@ private theorem frame_base_normalization :
       (complementParallelFrame_mdifferentiableAt K P.A.form P.A.mem_su2 P.A.smooth P.flat)
       (complementParallelFrame_mvfderiv K P.A.form P.A.mem_su2 P.A.smooth P.flat)
       P.cover P.paths)
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_BASE_END_NOT_PASS")
-  Lean.logInfo "CP0_BASE_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_TRANSPORT_BEGIN_NOT_PASS")
-  Lean.logInfo "CP0_TRANSPORT_BEGIN_NOT_PASS"
 
 private theorem frame_transport {x y : Complement K}
     (gamma : Path.Homotopic.Quotient x y) :
@@ -102,17 +70,6 @@ private theorem frame_transport {x y : Complement K}
       (complementParallelFrame_mdifferentiableAt K P.A.form P.A.mem_su2 P.A.smooth P.flat)
       (complementParallelFrame_mvfderiv K P.A.form P.A.mem_su2 P.A.smooth P.flat)
       P.cover P.paths gamma (1 : SU2))
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_TRANSPORT_END_NOT_PASS")
-  Lean.logInfo "CP0_TRANSPORT_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_PHYSICAL_BEGIN_NOT_PASS")
-  Lean.logInfo "CP0_PHYSICAL_BEGIN_NOT_PASS"
 
 private theorem physical_local (i : Complement K) (z : P.core.TotalSpace) :
     P.physical z = adjointLinear (P.frame i z.proj)
@@ -129,17 +86,6 @@ private theorem physical_local (i : Complement K) (z : P.core.TotalSpace) :
   rw [ha, ← map_add, ← Module.End.mul_apply, ← adjointLinear_mul,
     (frame_transition P), mul_inv_cancel_left]
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_PHYSICAL_END_NOT_PASS")
-  Lean.logInfo "CP0_PHYSICAL_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_AFFINE_BEGIN_NOT_PASS")
-  Lean.logInfo "CP0_AFFINE_BEGIN_NOT_PASS"
-
 private theorem basedMonodromy_affine (gamma : FundamentalGroup (Complement K) b) (v : su2) :
     P.basedMonodromy gamma v = adjointLinear (P.rho gamma) v + P.zeta gamma := by
   dsimp only [PrimitiveData.basedMonodromy, PrimitiveData.zeta, PrimitiveData.cover,
@@ -148,17 +94,6 @@ private theorem basedMonodromy_affine (gamma : FundamentalGroup (Complement K) b
   exact framedPrimitiveMonodromy_affine (complementSimplyConnectedOpenCover K) P.paths P.rho
     (fun i => complementPrimitiveFunction K b P.paths P.rho i P.alpha.val)
     (complementClosedOneForm_shift K b P.paths P.rho P.alpha) gamma v
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_AFFINE_END_NOT_PASS")
-  Lean.logInfo "CP0_AFFINE_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_ORIGINAL_CLASS_BEGIN_NOT_PASS")
-  Lean.logInfo "CP0_ORIGINAL_CLASS_BEGIN_NOT_PASS"
 
 private theorem original_class_readback :
     complementOriginalDeRhamToGroupH1 K P.A.form P.A.mem_su2 P.A.smooth P.flat b P.paths
@@ -181,17 +116,7 @@ private theorem original_class_readback :
   rw [hi, complementDeRhamToGroupH1_mk]
   rfl
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP0_ORIGINAL_CLASS_END_NOT_PASS")
-  Lean.logInfo "CP0_ORIGINAL_CLASS_END_NOT_PASS"
-
 end ParentReadbacks
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP1_PHI_DATA_BEGIN_NOT_PASS")
-  Lean.logInfo "CP1_PHI_DATA_BEGIN_NOT_PASS"
 
 def primitiveCoverMap {Ks Kt : Representative} {bs : Complement Ks} {bt : Complement Kt}
     (e : Complement Ks ≃ₘ⟮𝓡 3,𝓡 3⟯ Complement Kt) (g : SU2)
@@ -199,20 +124,10 @@ def primitiveCoverMap {Ks Kt : Representative} {bs : Complement Ks} {bt : Comple
   ⟨e z.proj, ⟨adjointLinear (Pt.frame (Pt.cover.indexAt (e z.proj)) (e z.proj))⁻¹
     (adjointLinear g⁻¹ (Ps.physical z)) - Pt.q (Pt.cover.indexAt (e z.proj)) (e z.proj)⟩⟩
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP1_PHI_DATA_END_NOT_PASS")
-  Lean.logInfo "CP1_PHI_DATA_END_NOT_PASS"
-
 def primitiveMapValue {Ks Kt : Representative} {bs : Complement Ks} {bt : Complement Kt}
     (e : Complement Ks ≃ₘ⟮𝓡 3,𝓡 3⟯ Complement Kt) (g : SU2)
     (Ps : PrimitiveData Ks bs) (Pt : PrimitiveData Kt bt) (x : Complement Ks) (v : su2) : su2 :=
   discreteBundleValue Pt.core (primitiveCoverMap e g Ps Pt (discreteFiberPoint Ps.core x v).val)
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP1_phi_DATA_END_NOT_PASS")
-  Lean.logInfo "CP1_phi_DATA_END_NOT_PASS"
 
 def basedPrimitiveMap (m : ℕ) (hm : 2 ≤ m)
     (A : ChernSimonsFunctional.SmoothForm (targetRep m))
@@ -231,22 +146,12 @@ def basedPrimitiveMap (m : ℕ) (hm : 2 ≤ m)
       (primitiveMapValue (fixedMap m hm) SourceExistingFamilyTransport.sourceWeyl Ps Pt
         (sourceBasepoint m) (adjointLinear Ps.baseFrame v)))
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP1_J_DATA_END_NOT_PASS")
-  Lean.logInfo "CP1_J_DATA_END_NOT_PASS"
-
 private theorem primitiveCoverMap_proj {Ks Kt : Representative}
     {bs : Complement Ks} {bt : Complement Kt}
     (e : Complement Ks ≃ₘ⟮𝓡 3,𝓡 3⟯ Complement Kt) (g : SU2)
     (Ps : PrimitiveData Ks bs) (Pt : PrimitiveData Kt bt) (z : Ps.core.TotalSpace) :
     (primitiveCoverMap e g Ps Pt z).proj = e z.proj := rfl
 
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP1_PHYSICAL_BEGIN_NOT_PASS")
-  Lean.logInfo "CP1_PHYSICAL_BEGIN_NOT_PASS"
 
 private theorem primitiveCoverMap_physical {Ks Kt : Representative}
     {bs : Complement Ks} {bt : Complement Kt}
@@ -259,17 +164,6 @@ private theorem primitiveCoverMap_physical {Ks Kt : Representative}
         (adjointLinear g⁻¹ (Ps.physical z)) - Pt.q (Pt.cover.indexAt (e z.proj)) (e z.proj))) = _
   have hc (a c : su2) : a + (c - a) = c := by abel
   rw [hc, adjointLinear_apply_inv_cancel]
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP1_PHYSICAL_END_NOT_PASS")
-  Lean.logInfo "CP1_PHYSICAL_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP1_LOCALTRIV_BEGIN_NOT_PASS")
-  Lean.logInfo "CP1_LOCALTRIV_BEGIN_NOT_PASS"
 
 private theorem primitiveCoverMap_localTriv :
     ∀ {Ks Kt : Representative} {bs : Complement Ks} {bt : Complement Kt}
@@ -314,11 +208,6 @@ private theorem primitiveCoverMap_localTriv :
         (adjointLinear (mixedCoefficient e g Ps Pt i j z.proj) (Ps.core.localTriv i z).2.value),
         add_sub_assoc]
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP1_LOCALTRIV_END_NOT_PASS")
-  Lean.logInfo "CP1_LOCALTRIV_END_NOT_PASS"
-
 private theorem primitiveMapValue_point {Ks Kt : Representative}
     {bs : Complement Ks} {bt : Complement Kt}
     (e : Complement Ks ≃ₘ⟮𝓡 3,𝓡 3⟯ Complement Kt) (g : SU2)
@@ -338,16 +227,6 @@ private theorem primitiveMapValue_difference {Ks Kt : Representative}
   simp only [primitiveMapValue, primitiveCoverMap, PrimitiveData.physical, discreteBundleValue,
     discreteFiberPoint, mixedCoefficient, adjointLinear_mul, Module.End.mul_apply, map_add, map_sub]
   abel
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP1_DIFFERENCE_END_NOT_PASS")
-  Lean.logInfo "CP1_DIFFERENCE_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP2_GENERIC_CONTINUITY_BEGIN_NOT_PASS")
-  Lean.logInfo "CP2_GENERIC_CONTINUITY_BEGIN_NOT_PASS"
 
 private theorem generic_primitiveCoverMap_continuous
     {Ks Kt : Representative} {bs : Complement Ks} {bt : Complement Kt}
@@ -375,10 +254,6 @@ private theorem generic_primitiveCoverMap_continuous
     rw [primitiveCoverMap_localTriv e g Ps Pt i j,
       primitiveCoverMap_localTriv e g Ps Pt i j, hzL,hzb,hzc]
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP2_GENERIC_CONTINUITY_END_NOT_PASS")
-  Lean.logInfo "CP2_GENERIC_CONTINUITY_END_NOT_PASS"
-
 section ActualComparison
 variable (m : ℕ) (hm : 2 ≤ m)
   (A : ChernSimonsFunctional.SmoothForm (targetRep m))
@@ -404,10 +279,6 @@ variable (hPB : ∀ (x : Complement (sourceRep m)) (v : TangentSpace (𝓡 3) x)
   BS.val x v = adjointLinear SourceExistingFamilyTransport.sourceWeyl
     (BT.val (fixedMap m hm x) (mfderiv (𝓡 3) (𝓡 3) (fixedMap m hm) x v)))
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP2_PHI_CONTINUOUS_BEGIN_NOT_PASS")
-  Lean.logInfo "CP2_PHI_CONTINUOUS_BEGIN_NOT_PASS"
-
 include hPB in
 private theorem primitiveCoverMap_continuous : Continuous Φ := by
   apply generic_primitiveCoverMap_continuous F W Ps Pt
@@ -417,15 +288,6 @@ private theorem primitiveCoverMap_continuous : Continuous Φ := by
   · intro i j x hx
     exact SourceOriginalPrimitiveGermTransport.actual_mixedOffset_germ
       m hm A hflat pT pS BT BS hPB i j hx
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP2_PHI_CONTINUOUS_END_NOT_PASS")
-  Lean.logInfo "CP2_PHI_CONTINUOUS_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP3_LIFT_BEGIN_NOT_PASS")
-  Lean.logInfo "CP3_LIFT_BEGIN_NOT_PASS"
 
 include hPB in
 private theorem primitiveCoverMap_lift {x y : Complement (sourceRep m)}
@@ -441,15 +303,6 @@ private theorem primitiveCoverMap_lift {x y : Complement (sourceRep m)}
   · rw [discretePathLift_zero]
     rfl
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP3_LIFT_END_NOT_PASS")
-  Lean.logInfo "CP3_LIFT_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP3_QUOTIENT_BEGIN_NOT_PASS")
-  Lean.logInfo "CP3_QUOTIENT_BEGIN_NOT_PASS"
-
 include hPB in
 private theorem primitiveMapValue_monodromy {x y : Complement (sourceRep m)}
     (gamma : Path.Homotopic.Quotient x y) (v : su2) :
@@ -462,15 +315,6 @@ private theorem primitiveMapValue_monodromy {x y : Complement (sourceRep m)}
     simpa only [PrimitiveData.monodromy, primitiveMonodromy, ← Path.Homotopic.Quotient.mk_map,
       discreteMonodromyValue_path, primitiveMapValue_point F W Ps Pt, discretePathLift_projection, Path.target]
       using he
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP3_QUOTIENT_END_NOT_PASS")
-  Lean.logInfo "CP3_QUOTIENT_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP4_J_LINEAR_BEGIN_NOT_PASS")
-  Lean.logInfo "CP4_J_LINEAR_BEGIN_NOT_PASS"
 
 private theorem basedPrimitiveMap_linear (v : su2) :
     J v = adjointLinear (D).kappa⁻¹ v + J 0 := by
@@ -512,15 +356,6 @@ private theorem basedPrimitiveMap_linear (v : su2) :
     rw [← adjointLinear_mul, ← adjointLinear_mul, ← adjointLinear_mul, hg]
   exact sub_eq_iff_eq_add.mp hdiff
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP4_J_LINEAR_END_NOT_PASS")
-  Lean.logInfo "CP4_J_LINEAR_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP4_DELTA_PATH_BEGIN_NOT_PASS")
-  Lean.logInfo "CP4_DELTA_PATH_BEGIN_NOT_PASS"
-
 private theorem target_based_delta (gamma : FundamentalGroup (Complement (sourceRep m)) (sourceBasepoint m))
     (v : su2) :
     (Pt).monodromy ((D).e gamma) ((Pt).monodromy delta v) =
@@ -540,15 +375,6 @@ private theorem target_based_delta (gamma : FundamentalGroup (Complement (source
     ((Pt).monodromy (delta).symm ((Pt).monodromy delta v))) = _
   rw [hinv]
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP4_DELTA_PATH_END_NOT_PASS")
-  Lean.logInfo "CP4_DELTA_PATH_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP4_J_INTERTWINING_BEGIN_NOT_PASS")
-  Lean.logInfo "CP4_J_INTERTWINING_BEGIN_NOT_PASS"
-
 include hPB in
 private theorem basedPrimitiveMap_intertwines
     (gamma : FundamentalGroup (Complement (sourceRep m)) (sourceBasepoint m)) (v : su2) :
@@ -564,15 +390,6 @@ private theorem basedPrimitiveMap_intertwines
     primitiveMapValue_monodromy m hm A hflat pT pS BT BS hPB,
     target_based_delta m hm A hflat pT BT]
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP4_J_INTERTWINING_END_NOT_PASS")
-  Lean.logInfo "CP4_J_INTERTWINING_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP4_ZERO_BEGIN_NOT_PASS")
-  Lean.logInfo "CP4_ZERO_BEGIN_NOT_PASS"
-
 include hPB in
 private theorem actual_zero_evaluation
     (gamma : FundamentalGroup (Complement (sourceRep m)) (sourceBasepoint m)) :
@@ -583,15 +400,7 @@ private theorem actual_zero_evaluation
     basedPrimitiveMap_linear] at he
   exact he
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP4_ZERO_END_NOT_PASS")
-  Lean.logInfo "CP4_ZERO_END_NOT_PASS"
-
 end ActualComparison
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_PLUS_BEGIN_NOT_PASS")
-  Lean.logInfo "CP5_PLUS_BEGIN_NOT_PASS"
 
 private theorem affine_zero_evaluation_plus
     {Gs Gt : Type} [Group Gs] [Group Gt]
@@ -628,15 +437,6 @@ private theorem affine_zero_evaluation_plus
 /- H1 sees the canonical transported class, while the literal cocycle retains
 its actual translation coboundary. No d=0 normalization is used. -/
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_PLUS_END_NOT_PASS")
-  Lean.logInfo "CP5_PLUS_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_H1_BEGIN_NOT_PASS")
-  Lean.logInfo "CP5_H1_BEGIN_NOT_PASS"
-
 private theorem affine_zero_evaluation_h1
     {Gs Gt : Type} [Group Gs] [Group Gt]
     (D : Transport Gs Gt)
@@ -652,15 +452,6 @@ private theorem affine_zero_evaluation_h1
     coboundaryCocycle_H1_zero, add_zero]
   exact ((D).h1Equiv_projection zetaT).symm
 
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_H1_END_NOT_PASS")
-  Lean.logInfo "CP5_H1_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_SUPPORT_BEGIN_NOT_PASS")
-  Lean.logInfo "CP5_SUPPORT_BEGIN_NOT_PASS"
 
 private theorem originalPullback_hasCompactSupport {K L : Representative}
     (F : Complement K ≃ₘ⟮𝓡 3, 𝓡 3⟯ Complement L)
@@ -691,15 +482,6 @@ private theorem originalPullback_hasCompactSupport {K L : Representative}
   change BT (F p) (mfderiv (𝓡 3) (𝓡 3) F p v) = 0 at hz
   rw [hz, map_zero]
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_SUPPORT_END_NOT_PASS")
-  Lean.logInfo "CP5_SUPPORT_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_PUBLIC_CLASS_BEGIN_NOT_PASS")
-  Lean.logInfo "CP5_PUBLIC_CLASS_BEGIN_NOT_PASS"
-
 theorem actual_originalDeRham_class_naturality :
   ∀ (m : ℕ) (hm : 2 ≤ m)
       (A : ChernSimonsFunctional.SmoothForm (targetRep m))
@@ -721,52 +503,19 @@ theorem actual_originalDeRham_class_naturality :
       (complementOriginalDeRhamToGroupH1 (targetRep m) A.form A.mem_su2 A.smooth hflat
         (targetBasepoint m) pT
         ((complementOriginalExactOneForms (targetRep m) A.form A.mem_su2 A.smooth).mkQ BT)) := by
-  run_tac do
-    liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_PUBLIC_CLASS_BODY_BEGIN_NOT_PASS")
-    Lean.logInfo "CP5_PUBLIC_CLASS_BODY_BEGIN_NOT_PASS"
   intro m hm A hflat pT pS
-  run_tac do
-    liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_BODY_TOP_INTROS_END_NOT_PASS")
-    Lean.logInfo "CP5_BODY_TOP_INTROS_END_NOT_PASS"
   dsimp only
-  run_tac do
-    liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_BODY_LETS_REDUCED_NOT_PASS")
-    Lean.logInfo "CP5_BODY_LETS_REDUCED_NOT_PASS"
   intro BT BS hPB
-  run_tac do
-    liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_BODY_ALL_INTROS_END_NOT_PASS")
-    Lean.logInfo "CP5_BODY_ALL_INTROS_END_NOT_PASS"
   let Ps := sourceData m hm A hflat pS BS
   let Pt := targetData m hm A hflat pT BT
-  run_tac do
-    liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_BODY_ACTUAL_DATA_LETS_END_NOT_PASS")
-    Lean.logInfo "CP5_BODY_ACTUAL_DATA_LETS_END_NOT_PASS"
   have hs := original_class_readback Ps
-  run_tac do
-    liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_BODY_SOURCE_READBACK_END_NOT_PASS")
-    Lean.logInfo "CP5_BODY_SOURCE_READBACK_END_NOT_PASS"
   have ht := original_class_readback Pt
-  run_tac do
-    liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_BODY_TARGET_READBACK_END_NOT_PASS")
-    Lean.logInfo "CP5_BODY_TARGET_READBACK_END_NOT_PASS"
   have hmid : groupCohomology.H1π (adjointRep Ps.rho) Ps.zeta =
       (nativeH1Equiv m hm A hflat) (groupCohomology.H1π (adjointRep Pt.rho) Pt.zeta) := by
     exact affine_zero_evaluation_h1 (nativeTransport m hm A hflat) Ps.zeta Pt.zeta
       (basedPrimitiveMap m hm A hflat pT pS BT BS 0)
       (actual_zero_evaluation m hm A hflat pT pS BT BS hPB)
-  run_tac do
-    liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_BODY_MIDDLE_CLASS_END_NOT_PASS")
-    Lean.logInfo "CP5_BODY_MIDDLE_CLASS_END_NOT_PASS"
   exact hs.trans (hmid.trans (congrArg (nativeH1Equiv m hm A hflat) ht.symm))
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_PUBLIC_CLASS_END_NOT_PASS")
-  Lean.logInfo "CP5_PUBLIC_CLASS_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_PUBLIC_COMPACT_BEGIN_NOT_PASS")
-  Lean.logInfo "CP5_PUBLIC_COMPACT_BEGIN_NOT_PASS"
 
 theorem actual_compact_originalDeRham_class_naturality :
   ∀ (m : ℕ) (hm : 2 ≤ m)
@@ -796,15 +545,6 @@ theorem actual_compact_originalDeRham_class_naturality :
   intro BT BS hPB hcompact
   exact ⟨originalPullback_hasCompactSupport (fixedMap m hm) BT.val BS.val hPB hcompact,
     actual_originalDeRham_class_naturality m hm A hflat pT pS BT BS hPB⟩
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CP5_PUBLIC_COMPACT_END_NOT_PASS")
-  Lean.logInfo "CP5_PUBLIC_COMPACT_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "DATA_FUNCTION_RFL_BEGIN_NOT_PASS")
-  Lean.logInfo "DATA_FUNCTION_RFL_BEGIN_NOT_PASS"
 
 private theorem primitiveCoverMap_function :
     ∀ {Ks Kt : Representative} {bs : Complement Ks} {bt : Complement Kt}
@@ -848,15 +588,6 @@ private theorem basedPrimitiveMap_function :
   intro m hm A hflat pT pS BT BS
   rfl
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "DATA_FUNCTION_RFL_END_NOT_PASS")
-  Lean.logInfo "DATA_FUNCTION_RFL_END_NOT_PASS"
-
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "ACTUAL_INPUTS_RFL_BEGIN_NOT_PASS")
-  Lean.logInfo "ACTUAL_INPUTS_RFL_BEGIN_NOT_PASS"
-
 private theorem actual_inputs_readback :
     ∀ (m : ℕ) (hm : 2 ≤ m)
       (A : ChernSimonsFunctional.SmoothForm (targetRep m))
@@ -878,11 +609,6 @@ private theorem actual_inputs_readback :
       (nativeH1Equiv m hm A hflat = D.h1Equiv) := by
   intro m hm A hflat pT pS BT BS
   exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "ACTUAL_INPUTS_RFL_END_NOT_PASS")
-  Lean.logInfo "ACTUAL_INPUTS_RFL_END_NOT_PASS"
-
 
 end KnotHolonomy.ProofExecution20261021.SourceOriginalPrimitiveClassTransport
 
@@ -956,8 +682,4 @@ open KnotHolonomy.ProofExecution20261021.SourceOriginalPrimitiveClassTransport
   (hflat : ∀ p, complementCurvature (targetRep m) A.form p = 0),
   groupCohomology.H1 (adjointRep (nativeTargetRepresentation m hm A hflat)) ≃ₗ[ℝ]
     groupCohomology.H1 (adjointRep (nativeSourceRepresentation m hm A hflat)))
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveClassTransport.LAST.txt" "CLASS_SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "CLASS_SOURCE_EOF_NOT_PASS"
 

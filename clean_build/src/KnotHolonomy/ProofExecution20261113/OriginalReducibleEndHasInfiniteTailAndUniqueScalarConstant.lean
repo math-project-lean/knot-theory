@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientRegionalH1L4Slabs
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientScalarFirstOrder
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 160000
@@ -16,24 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalReducibleEndHasInfiniteTai
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B998:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3e01de5e521e_B998_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B998" then
-    IO.FS.withFile "B998_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -92,7 +73,6 @@ private theorem native_open_positive
     exact hMass.ne' hm0
   exact hPos.trans_le (measure_mono Set.inter_subset_left)
 
-run_cmd recordBoundary "ORIGINAL_METRIC_VOLUME_IS_POSITIVE_ON_THE_ACTUAL_NATIVE_SLAB"
 
 private theorem constant_one_regional_mass {P : Type v} [MeasurableSpace P]
     (μ : Measure P) (U : Set P) :
@@ -208,7 +188,6 @@ private theorem native_infinite_tail
   dsimp only [shift] at hqTime
   linarith [Nat.cast_nonneg (α := ℝ) k]
 
-run_cmd recordBoundary "ACTUAL_ISOMETRIC_TIME_TRANSLATES_GIVE_THE_SAME_INFINITE_TAIL"
 
 private theorem constant_zero_of_infinite_tail {P Y : Type} [MeasurableSpace P]
     [NormedAddCommGroup Y] (μ : Measure P) (Z : Set P) (hZ : μ Z = ⊤)
@@ -373,6 +352,5 @@ theorem the_original_R_end_has_infinite_tail_and_the_same_scalar_constant_splits
   have ha : a = 0 := enc.injective (hFaithful hJet)
   exact ⟨ha, (sub_eq_zero.mp hδ).symm⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalReducibleEndHasInfiniteTailAndUniqueScalarConstant

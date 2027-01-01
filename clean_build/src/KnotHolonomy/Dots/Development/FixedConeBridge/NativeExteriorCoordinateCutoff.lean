@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeRationalInnerGraph
-import KnotHolonomy.Dots.Development.SphereIntegration.CompactExtension
-import KnotHolonomy.Dots.Development.SphereIntegration.ComplementDensityCoordinates
 
 /-! Actual compact exterior representatives in the one genuine global
 complement chart. A native L2 class which vanishes near the knot is first

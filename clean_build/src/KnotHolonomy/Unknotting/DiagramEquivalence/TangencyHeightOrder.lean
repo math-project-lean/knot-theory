@@ -1,5 +1,4 @@
 import KnotHolonomy.Unknotting.DiagramEquivalence.CommonTangencyCoordinates
-import KnotHolonomy.Unknotting.DiagramEquivalence.CriticalHeightOrder
 
 /-!
 # Actual height order on whole normalized RII branches

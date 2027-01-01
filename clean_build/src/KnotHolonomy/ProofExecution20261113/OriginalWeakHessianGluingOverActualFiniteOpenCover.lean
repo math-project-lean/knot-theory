@@ -7,25 +7,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 10000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalWeakHessianGluingOverActualFiniteOpenCover
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B974:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c7261e6d4f86_B974_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped Manifold
 
@@ -84,7 +72,6 @@ private theorem derivative_unique_ae {S : Set E} (hS : IsOpen S) (hSB : S ⊆ B)
   filter_upwards [hz,ae_restrict_mem hS.measurableSet] with x hx hxS
   exact sub_eq_zero.mp (hx hxS)
 
-run_cmd recordBoundary "ACTUAL_OVERLAP_WEAK_UNIQUENESS"
 
 private def cell {N : ℕ} (O : Fin N → Set E) (i : Fin N) : Set E :=
   O i \ ⋃ j : Fin N, ⋃ (_ : j < i), O j
@@ -170,7 +157,6 @@ private theorem glue_component {N : ℕ} (O : Fin N → Set E) (ho : ∀ i, IsOp
       exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top (H i)) (eLpNorm_mono_measure _ (hCellMeasure i))
     exact (norm_sum_le Finset.univ piece).trans (Finset.sum_le_sum fun i _ => hNorm i)
 
-run_cmd recordBoundary "ACTUAL_FINITE_CELL_GLUING_AND_L2_BOUND"
 
 private theorem pairing_sum {N : ℕ} (v : E → ℝ) (φ : Fin N → E → ℝ) (ψ : E → ℝ)
     (hφ : ∀ i, Integrable (fun x => v x * φ i x) μ) (hSum : ∀ x, (∑ i, φ i x) = ψ x) :
@@ -237,7 +223,6 @@ private theorem global_test {N : ℕ} (O : Fin N → Set E) (ho : ∀ i, IsOpen 
     _ = -(∫ x, v x * d φ k x ∂μ) := by
       rw [Finset.sum_neg_distrib, pairing_sum _ (fun i => d (ψ i) k) (d φ k) hIR hdψ]
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_PARTITION_TEST_DECOMPOSITION"
 
 theorem the_same_local_weak_hessians_glue_with_exact_overlap_values_and_norm :
 let E4 := S4StereographicMetric.E4;
@@ -278,7 +263,5 @@ let E4 := S4StereographicMetric.E4;
   exact derivative_unique_ae Metric.isOpen_ball (subset_rfl) (Lp.memLp (K' k j)) (Lp.memLp (K k j))
     (fun φ hφ hc hs => hK' j φ hφ hc hs k) (hDeriv k j)
 
-run_cmd recordBoundary "ACTUAL_GLOBAL_HESSIAN_AND_UNIQUENESS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalWeakHessianGluingOverActualFiniteOpenCover

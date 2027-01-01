@@ -2,7 +2,6 @@ import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeOrientation
 import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeBochner
 import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeVolumeCoordinates
 import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeOrientedIntegral
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframe
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 noncomputable section

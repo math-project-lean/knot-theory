@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.SourceHigherJetReadout
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframeRegularity
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeSmoothSectionOperations
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeSmoothDifferential
 
 noncomputable section
 set_option autoImplicit false

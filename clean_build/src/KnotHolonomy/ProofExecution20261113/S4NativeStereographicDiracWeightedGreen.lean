@@ -48,23 +48,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B347:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6a406be97d63_B347_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B347" then
-    IO.FS.withFile "B347_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
@@ -134,7 +117,6 @@ private theorem supported_round_pairing_in_coordinates (c : Bool) (U : Set S4)
     _ = ∫ y in U, f y ∂roundMeasure := hVolume.symm
     _ = ∫ y : S4, f y ∂roundMeasure := setIntegral_eq_integral_of_forall_compl_eq_zero hfZero
 
-run_cmd recordBoundary "ACTUAL_HERMITIAN_COORDINATES_AND_WEIGHTED_BOCHNER_TRANSFER_END"
 
 theorem native_original_twisted_dirac_stereographic_weighted_green :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -337,8 +319,6 @@ theorem native_original_twisted_dirac_stereographic_weighted_green :
       hRightZero hRightCoordZero hPairR
   exact ⟨hLeftInt, hRightInt, hLeftValue.trans (hGreen.2.2.trans hRightValue.symm)⟩
 
-run_cmd recordBoundary "TRUE_WEIGHTED_ROUND_GREEN_WITH_ORIGINAL_CHIRAL_COEFFICIENTS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeStereographicDiracWeightedGreen
 

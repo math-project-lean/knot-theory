@@ -1,30 +1,17 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalCellTestsMatchTheActualPeriodicWeakTests
 import KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalVolumeAdjointTransfersToTheSameFlatChart
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameLocalizedWeakSourceEntersThePeriodicStrongGraph
 
 noncomputable section
 open Set Filter MeasureTheory Function
 open scoped ContDiff BigOperators ENNReal InnerProductSpace _root_.Topology
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactPhysicalWeakJetsEnterTheSamePeriodicHaarProblem
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1176:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f68bb70afd1d_B1176_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev Color (r : ℕ) := EuclideanSpace ℝ (Fin r)
@@ -125,7 +112,6 @@ private theorem compact_l2 {r : ℕ} {K : Set E4} (hK : IsCompact K)
   filter_upwards [ae_restrict_mem hK.measurableSet] with x hx
   exact hB x hx
 
-run_cmd recordBoundary "SAME_FIRST_AND_SECOND_GERMS_AND_COMPACT_PHYSICAL_L2"
 
 set_option linter.unusedTactic false in
 theorem compact_physical_Pstar_and_first_weak_jets_transfer_to_same_periodic_Haar :
@@ -231,7 +217,6 @@ theorem compact_physical_Pstar_and_first_weak_jets_transfer_to_same_periodic_Haa
   have hPush : Measure.map physRead (mu.restrict Ktor) = ENNReal.ofReal m0 • muK := hMap.map_eq
   have hMass : 0 < m0 := inv_pos.mpr (pow_pos (mul_pos (by norm_num) Real.pi_pos) 4)
   have hMassNE : ENNReal.ofReal m0 ≠ 0 := (ENNReal.ofReal_pos.mpr hMass).ne'
-  run_tac liftM (recordBoundary "SAME_B1174_RETURN_AT_ACTUAL_IDENTITY_AFFINE_CHART")
   refine ⟨ret, hRetRead, ?_⟩
   intro U hU hUK
   let phys := (volume : Measure E4).restrict U
@@ -296,7 +281,6 @@ theorem compact_physical_Pstar_and_first_weak_jets_transfer_to_same_periodic_Haa
         integral_congr_ae (hTorus.mono (fun z hz => congrArg (inner ℝ (ret f z)) hz.symm))
       _ = m0 * ∫ x : E4, inner ℝ (f x) (Pk x) ∂muK := (hPair f Pk (ret Pk) hMatched).2.2
       _ = _ := congrArg (fun x : ℝ => m0 * x) hPhys
-  run_tac liftM (recordBoundary "SAME_COMPACT_AND_HAAR_TESTS_WITH_EXACT_RESTRICTED_INTEGRALS")
   constructor
   · intro v hv
     obtain ⟨p, hp, h0, _, hPs⟩ := hPrepare v hv
@@ -327,6 +311,5 @@ theorem compact_physical_Pstar_and_first_weak_jets_transfer_to_same_periodic_Haa
       _ = _ := congrArg Neg.neg
         (hTransport u (part i p) (part i v) (part_smooth hp.1 i).continuous hp10 (h1 i)).symm
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactPhysicalWeakJetsEnterTheSamePeriodicHaarProblem

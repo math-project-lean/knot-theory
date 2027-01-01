@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualRecoveredFactoryPositiveAtlas
 import Batteries.Tactic.OpenPrivate
-import KnotHolonomy.ProofExecution20261021.Task0304ActualCompactPageBoundaryAtlas
-import KnotHolonomy.ProofExecution20261021.Task0304ActualCompactPageCoorientation
 import Mathlib.Tactic.FinCases
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Basis.Prod

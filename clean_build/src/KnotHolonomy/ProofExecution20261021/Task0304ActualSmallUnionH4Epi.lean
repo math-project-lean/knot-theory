@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualSubdivisionDegreeFour
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSimplexCycleBounding
 import KnotHolonomy.ProofExecution20261021.Task0304ActualControlledCycleLift
 import Batteries.Tactic.OpenPrivate
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat

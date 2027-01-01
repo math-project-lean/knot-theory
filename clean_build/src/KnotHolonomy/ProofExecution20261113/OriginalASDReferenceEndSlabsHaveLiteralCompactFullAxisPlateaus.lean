@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSameParallelPhysicalDifferential
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndSquareCutoffsHaveTheirSameFullAxisFirstAndSecondJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndCutoffHasItsExactUniformTranslatedStrips
-import KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEndSlabsHaveLi
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1330:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0f404867199a_B1330_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev EndSource := UnitS3 × Completion.PositiveTime
 
@@ -72,7 +59,6 @@ private theorem compact_end_band {a b : ℝ} (ha : 0 < a) :
   rw [← Set.univ_prod]
   exact hSphere.prod hTime
 
-run_cmd recordBoundary "PROFILE_AND_COMPACT_TIME_BANDS"
 
 -- The pinned B1198 proof establishes smoothness of this literal ambient height
 -- by the inverse of the original positive-end immersion.
@@ -205,7 +191,6 @@ theorem the_actual_original_reference_and_translated_end_slabs_have_compact_full
     obtain ⟨z, hz, rfl⟩ := hx
     rw [hOnEnd]
     exact profile_one ⟨by linarith [hz.1], by linarith [hz.2]⟩
-  run_tac liftM (recordBoundary "ACTUAL_COMPACT_PHYSICAL_PLATEAUS")
   refine ⟨w, fun e m => ⟨(hSmooth e m).continuous,
     (hQ e m).of_isClosed_subset (isClosed_tsupport _) (hSupp e m),
     (hSupp e m).trans (hQB e m), hRange e m, hOne e m, hOnEnd e m,
@@ -243,6 +228,5 @@ theorem the_actual_original_reference_and_translated_end_slabs_have_compact_full
       exact hZero e m (F y) hy.2
   · intro j x hx
     exact congrArg (w e m) (C.deck_base j x hx)
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEndSlabsHaveLiteralCompactFullAxisPlateaus

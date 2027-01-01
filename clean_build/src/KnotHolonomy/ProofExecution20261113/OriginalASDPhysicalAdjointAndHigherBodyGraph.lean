@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeCompactModelDefect
-import KnotHolonomy.ProofExecution20261113.FourTorusExactFourierModeProjection
-import KnotHolonomy.ProofExecution20261113.FourTorusFourierTailFromActualDerivatives
-import KnotHolonomy.ProofExecution20261113.FourTorusPhysicalChartScalingAndFourier
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Fourier.AddCircleMulti
 import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -852,7 +849,6 @@ run_cmd do
   out.flush
 
 
--- Every reference is to the immutable AGY17 .olean pinned in PARENTS.json.
 elab "body17% " key:str : term => do
   let root := Lean.Name.num `_private.KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix 0
   let ns := ((root.str "KnotHolonomy").str "ProofExecution20261113").str "OriginalASDBodyChartParametrix"

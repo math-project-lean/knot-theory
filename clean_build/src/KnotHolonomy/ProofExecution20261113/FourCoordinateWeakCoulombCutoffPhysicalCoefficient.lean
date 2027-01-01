@@ -19,23 +19,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B409:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f04d8f246911_B409_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B409" then
-    IO.FS.withFile "B409_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev volume4 : Measure E4 := volume
@@ -135,7 +118,6 @@ private theorem cutoff_value_norm_le {O : Set E4} (hO : MeasurableSet O) {ρ u :
       rw [norm_mul, Real.norm_eq_abs (ρ x), abs_of_nonneg (hRange x).1]
       exact mul_le_of_le_one_left (norm_nonneg _) (hRange x).2
 
-run_cmd recordBoundary "ACTUAL_NATIVE_RESTRICTION_AND_CONTRACTIVE_RHO_VALUE_END"
 
 
 private abbrev Graph (p₂' r₄' : ENNReal)
@@ -184,7 +166,6 @@ private theorem cutoff_actual_graph_colors (p₂' r₄' : ENNReal)
   choose w hValue hJet hFlat using hEach
   exact ⟨w, hValue, hJet, hFlat⟩
 
-run_cmd recordBoundary "ACTUAL_B389_GRAPH_AND_CUTOFF_COMMUTATOR_FOR_EACH_COLOR_END"
 
 private theorem force_memLp_and_zero {m : ℕ} {O K : Set E4} (hK : IsCompact K) (hKO : K ⊆ O)
     [Fact (1 ≤ (4 : ENNReal))] [ENNReal.HolderTriple ⊤ 4 4]
@@ -247,7 +228,6 @@ private theorem force_memLp_and_zero {m : ℕ} {O K : Set E4} (hK : IsCompact K)
   exact ⟨memLp_from_restriction hK.isClosed.measurableSet (hForceK.mono_exponent (by norm_num)) hZero,
     memLp_from_restriction hK.isClosed.measurableSet (hForceK.mono_exponent (by norm_num)) hZero, hZero⟩
 
-run_cmd recordBoundary "ACTUAL_COMPACT_FORCE_AT_BOTH_EXPONENTS_END"
 
 
 private abbrev LocalEquation {m : ℕ} (O : Set E4) (u ζ : RawField m) (J : RawJet m)
@@ -327,7 +307,6 @@ private theorem assemble_localized_equation {m : ℕ} {O : Set E4} (hO : Measura
   rw [hxForce, hForceAt, hMetricAt, hPolarizedAt, hFlatAt, hxLocal]
   ring
 
-run_cmd recordBoundary "ORIGINAL_SIGNS_CUTOFF_COMMUTATOR_AND_QUADRATIC_REPLACEMENT_END"
 
 set_option linter.unusedVariables false in
 theorem original_weak_coulomb_cutoff_local_forcing_with_unrestricted_principal :
@@ -442,9 +421,7 @@ theorem original_weak_coulomb_cutoff_local_forcing_with_unrestricted_principal :
     (fun c a d i => ⟨hBNorm c a d i, hBSupport c a d i⟩),
     (fun c a => ⟨hF₂ c a, hF₃ c a, hF₃Supp c a⟩), hEquation⟩
 
-run_cmd recordBoundary "EXACT_ACTUAL_LOCALIZED_TWO_EXPONENT_FORCING_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakCoulombCutoffPhysicalCoefficient
 

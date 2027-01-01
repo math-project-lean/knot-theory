@@ -1,12 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalUniformizerIsTheSameOpenDeckQuotient
-import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisScalarBumpsDescendWithTheirActualAtlasLifts
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -19,18 +17,6 @@ universe u
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDNormalUniformizerIsTheSameOpenDeckQuotient
 open KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisScalarBumpsDescendWithTheirActualAtlasLifts
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1210:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9fe601e14bd2_B1210_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -102,7 +88,6 @@ private def literalOriginalJudgment : Prop :=
             (t = s → Set.EqOn ft (fun z => (χ z)^2) Ut) ∧
             Set.EqOn ft (Φ ∘ ASDGeometry.uniformizingMap G ν Ct.chart) Ut
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 
@@ -222,7 +207,6 @@ private theorem actual_uniformizing_chart_quotient
     have hxy : B x = B y := C.chart.injOn hx hy he
     exact (hDeck y x).1 hxy
 
-run_cmd recordBoundary "ACTUAL_CHART_QUOTIENT_AND_COMPACT_EXTENSION"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -257,7 +241,6 @@ theorem same_full_axis_scalar_bump_has_the_literal_ambient_plateau_and_all_its_n
   letI : ∀ q : P, NormedSpace ℝ (ASDAdjoint.Fiber S.bundle q) :=
     fun q => inferInstanceAs (NormedSpace ℝ (ASDAdjoint.AdjointFiber (S.bundle.Fiber q)))
   letI : MeasurableSpace P := borel P
-  run_tac liftM (recordBoundary "NATIVE_INSTANCES_BOUND")
   run_tac do
     let goal ← Lean.Elab.Tactic.getMainGoal
     goal.withContext do
@@ -280,7 +263,6 @@ theorem same_full_axis_scalar_bump_has_the_literal_ambient_plateau_and_all_its_n
   let g := fun z : V => (χ z) ^ 2
   obtain ⟨hA, hφSmooth, hφPos, hφZero, hφRead, hLift⟩ :=
     hBump Q hQ hQU χ hχ hχQ hχDeck
-  run_tac liftM (recordBoundary "SAME_B1199_CARTAN_BUMP_AND_LIFTS")
   refine ⟨hA, hφSmooth, hφPos, hφZero, hφRead, ?_⟩
   have hU : IsOpen U := C.uniformizing_open
   have hW : IsOpen W := C.chart.chart.open_target
@@ -303,7 +285,6 @@ theorem same_full_axis_scalar_bump_has_the_literal_ambient_plateau_and_all_its_n
     rw [hχDeck]
   obtain ⟨Φ, hΦ, hΦCompact, hΦSupp, hΦPos, hΦZero, hΦRead⟩ :=
     descended_compact_nonnegative p U W A g hU hW hImage hOpen hg hgPos hgFiber hA hAW hgZero
-  run_tac liftM (recordBoundary "SAME_SQUARE_EXTENDED_ON_THE_AMBIENT")
   have hEq (q : P) : Φ q.val = φ q := by
     by_cases hq : q.val ∈ W
     · have hmem : q.val ∈ p '' U := hImage.symm ▸ hq
@@ -346,7 +327,6 @@ theorem same_full_axis_scalar_bump_has_the_literal_ambient_plateau_and_all_its_n
     hSparse.of_subset_closure hft.continuousOn (hΦ.comp_continuousOn hpt) (fun _ hz => hz.1) hDense
   exact ⟨ft, hft, hftPos, hftDeck, hftRead, hftSelected, hLiftEq⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms same_full_axis_scalar_bump_has_the_literal_ambient_plateau_and_all_its_native_lifts
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisBodyBumpDescendsContinuouslyOnTheAmbient

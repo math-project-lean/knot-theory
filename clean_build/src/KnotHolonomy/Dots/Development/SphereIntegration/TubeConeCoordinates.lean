@@ -1,7 +1,4 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.TubeCartesianParameter
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeMeasure
-import KnotHolonomy.Dots.Development.SphereIntegration.RadialCoordinates
-import KnotHolonomy.Family.KnotTubularNeighborhood
 
 /-! The literal radius-first cone over the actual angular-Cartesian tube.
 This is the four-dimensional map used for native sphere-measure change of variables. -/

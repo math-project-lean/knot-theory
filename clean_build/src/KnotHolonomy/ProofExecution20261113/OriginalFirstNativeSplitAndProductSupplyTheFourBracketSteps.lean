@@ -3,7 +3,6 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeBracketTensorHasItsLiteralFirstCovariantLeibnizRule
-import KnotHolonomy.ProofExecution20261113.AdjointFirstCovariantTensor
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Tactic.Ring

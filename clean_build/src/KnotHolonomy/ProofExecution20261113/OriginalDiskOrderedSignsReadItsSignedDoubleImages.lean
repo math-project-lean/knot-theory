@@ -1,6 +1,5 @@
 import KnotHolonomy.Geometry.ImmersedDiskFiniteness
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalDerivativeComparison
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalLinearMaps
 
 noncomputable section
 open Set Function Filter Topology ContinuousMap

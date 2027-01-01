@@ -25,23 +25,6 @@ attribute [local instance]
 namespace KnotHolonomy.ProofExecution20261113.S4SameNativeHilbertBasisPointwiseSpectralReadout
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B604:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_33d65775871d_B604_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B604" then
-    IO.FS.withFile "B604_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev BaseSphere := S4StereographicMetric.S4
 private abbrev Half (n : ℕ) := EuclideanSpace ℂ (Fin n)
@@ -75,7 +58,6 @@ private theorem paired_readout_norm_le (n : ℕ)
       norm_add_le _ _
     _ = ‖x‖ + ‖y‖ := by rw [WithLp.norm_toLp_fst, WithLp.norm_toLp_snd]
 
-run_cmd recordBoundary "ORIGINAL_FINITE_PAIR_SMOOTH_AND_NORM_READY"
 
 theorem same_native_dirac_hilbert_basis_has_orthogonal_pointwise_spectral_readout :
   let S4 := S4StereographicMetric.S4;
@@ -246,12 +228,10 @@ theorem same_native_dirac_hilbert_basis_has_orthogonal_pointwise_spectral_readou
     hJ, hJRaw, hAddP, hScalarP, hAddM, hScalarM⟩ :=
     S4SameNativeChiralSpectralOrthogonalReadout.same_native_chiral_quotients_have_orthogonal_pointwise_spectral_readout
       E gSP gSM iSP iSM hInnerP hInnerM
-  run_tac do liftM (recordBoundary "ACTUAL_B603_SAME_COORDINATES_READY")
   obtain ⟨C₀, m, hC₀, hRegular⟩ :=
     S4SameNativeSpectralGlobalSmoothRepresentatives.same_native_closed_dirac_eigen_graph_has_global_smooth_representatives_with_polynomial_norm
       E A hA hC hHermitian gSP gSM iSP iSM TP TM D hMaxP hMaxM hSplit
       hScalarP hScalarM hNormP hNormM
-  run_tac do liftM (recordBoundary "ACTUAL_B599_SAME_GRAPH_READY")
   let SmoothP (σ : (y : S4) → VP y) : Prop :=
     ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ∞
       (fun y : S4 => Bundle.TotalSpace.mk' TensorModel (E := VP) y (σ y))
@@ -295,7 +275,6 @@ theorem same_native_dirac_hilbert_basis_has_orthogonal_pointwise_spectral_readou
     rw [hVectorNorm, mul_one] at hEstimate
     exact hEstimate
   choose σP σM hσP hσM hAE hBounds using hRepresented
-  run_tac do liftM (recordBoundary "ACTUAL_BASIS_SMOOTH_REPRESENTATIVES_AND_AE_READY")
   have hSmooth (j : ι) : ContMDiff (𝓡 4) 𝓘(ℝ, Joined n) ∞ (evaluate (σP j) (σM j)) :=
     smooth_paired_readout n Xi (fun y => IP y (σP j y)) (fun y => IM y (σM j y))
       (hIP.comp (hσP j)) (hIM.comp (hσM j))
@@ -316,8 +295,6 @@ theorem same_native_dirac_hilbert_basis_has_orthogonal_pointwise_spectral_readou
   intro j y
   exact hFixed y (σP j y) (σM j y)
 
-run_cmd recordBoundary "ORIGINAL_SINGLE_READOUT_AND_ALL_BASIS_VECTORS_READY"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeHilbertBasisPointwiseSpectralReadout

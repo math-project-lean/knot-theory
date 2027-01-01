@@ -16,12 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesIt
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1225:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem exp_directional_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {t : V → ℝ} {x : V} (ht : DifferentiableAt ℝ t x) (a : ℝ) (v : V) :
@@ -159,7 +153,6 @@ theorem the_original_regular_weight_has_the_same_positive_full_axis_lift_and_sig
   have hRes : KnotHolonomy.FullContracts20261013.ASDDomains.EndRescalingCondition
       (G := G) reducible S.delta S.weight := hData.1
   refine ⟨hOrig,hRes.1,hRes.2.1,?_⟩
-  run_tac liftM (recordBoundary "SAME_REGULAR_END_WEIGHT_CONDITION")
   intro s C V U F Reads
   obtain ⟨w,hw,hRead,hDeck,hPos⟩ := hData.2 s
   let Ω := ASDAdjoint.OffAxisSource (G := G) ν C.chart
@@ -176,7 +169,6 @@ theorem the_original_regular_weight_has_the_same_positive_full_axis_lift_and_sig
     · exact fun _ hx => hx.1
     · exact hDense
   refine ⟨w,hw,hRead,hDeck,hPos,hUnique,?_⟩
-  run_tac liftM (recordBoundary "SAME_POSITIVE_AXIS_LIFT")
   intro e em O time κ
   obtain ⟨_gc,hEnd⟩ :=
     OriginalASDFullAxisEndHasItsActualUnitParallelTimeDirection.the_same_original_outward_time_has_its_unit_parallel_full_axis_direction
@@ -209,10 +201,8 @@ theorem the_original_regular_weight_has_the_same_positive_full_axis_lift_and_sig
     · exact Real.continuous_exp.comp_continuousOn (continuousOn_const.mul hTime.continuousOn)
     · exact inter_subset_right
     · exact hDenseO
-  run_tac liftM (recordBoundary "ACTUAL_EXPONENTIAL_END_GERM")
   have hJets := reciprocal_end_jets O hO time w κ hTime hExp
   exact ⟨hO,hTime,hExp,hJets.1,hJets.2⟩
 
-run_cmd recordBoundary "SAME_POSITIVE_AXIS_WEIGHT_AND_SIGNED_END_JETS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift

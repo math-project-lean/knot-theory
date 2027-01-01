@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSelectedSourceUsesItsActualFrames
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalHodgePreservesItsNativeSmoothTwoForms
 
 noncomputable section
 open Set Filter MeasureTheory Bundle Manifold

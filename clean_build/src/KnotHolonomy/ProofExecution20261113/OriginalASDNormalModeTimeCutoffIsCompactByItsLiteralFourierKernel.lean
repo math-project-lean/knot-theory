@@ -18,17 +18,6 @@ open KnotHolonomy.Dots.Development.FixedConeFamilyBridge
 
 private abbrev TimeL2 := Lp (α := ℝ) ℂ 2 (volume : Measure ℝ)
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1133:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_020c0b3773dd_B1133_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def inversePhase (t ξ : ℝ) : ℂ :=
   Complex.exp (((2 * Real.pi * t * ξ : ℝ) : ℂ) * Complex.I)
@@ -120,7 +109,6 @@ private theorem cutoff_character_family (chi : ℝ → ℝ) (hχ : Continuous ch
       dsimp [d]
       ring
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_PHASES_CONTINUOUS_IN_L2"
 
 theorem both_actual_modal_time_weights_are_square_integrable :
 ∀ (omega : ℝ),
@@ -177,7 +165,6 @@ theorem both_actual_modal_time_weights_are_square_integrable :
         rw [Real.norm_of_nonneg (sq_nonneg _)]
         exact h1bound x))⟩
 
-run_cmd recordBoundary "BOTH_LITERAL_MODAL_WEIGHTS_CHECKED"
 
 private theorem inner_cutoff_phase_fourier
     (chi : ℝ → ℝ) (Ψ : TimeL2) (ξ : ℝ)
@@ -217,7 +204,6 @@ private theorem real_cutoff_moves_to_first_test
   rw [hg,hh',hv,hh,RCLike.inner_apply,RCLike.inner_apply,map_mul,Complex.conj_ofReal]
   ring
 
-run_cmd recordBoundary "LITERAL_SCHWARTZ_PAIRING_AND_FOURIER_SIGN"
 
 theorem the_real_time_cutoff_of_an_actual_square_integrable_fourier_multiplier_is_compact :
 let L := Lp (α := ℝ) ℂ 2 (volume : Measure ℝ);
@@ -311,7 +297,5 @@ let F := Lp.fourierTransformₗᵢ ℝ ℂ;
       (fun a => by simpa only [p,SchwartzMap.toLpCLM_apply] using hTest f a)
   exact hEq ▸ hPCompact
 
-run_cmd recordBoundary "ACTUAL_FOURIER_COMPACTNESS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalModeTimeCutoffIsCompactByItsLiteralFourierKernel

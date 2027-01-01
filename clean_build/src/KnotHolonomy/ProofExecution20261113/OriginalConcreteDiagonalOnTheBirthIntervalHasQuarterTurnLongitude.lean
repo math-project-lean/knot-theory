@@ -1,7 +1,4 @@
 import KnotHolonomy.ConcretePhase
-import KnotHolonomy.DiagonalRiley
-import KnotHolonomy.DiagonalInverse
-import KnotHolonomy.BirthBounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 noncomputable section

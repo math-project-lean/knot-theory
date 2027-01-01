@@ -1,6 +1,5 @@
 import Pro002Resume.OriginalEndSpatialNativeConnection
 import Pro002Resume.OriginalEndSpatialSectionDerivative
-import Pro002Resume.OriginalEndRankOneFirstJet
 import Pro002Resume.OriginalEndSmoothExtendedSlice
 
 noncomputable section

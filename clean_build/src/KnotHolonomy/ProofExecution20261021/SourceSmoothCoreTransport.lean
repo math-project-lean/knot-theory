@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceAnalyticTransport
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeCoreLinear
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeSmoothDifferential
-import KnotHolonomy.Dots.Development.GaugeGeometry.TangentFormRegularity
 import Mathlib.Tactic
 
 /-!

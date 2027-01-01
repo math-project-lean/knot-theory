@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism
 open scoped _root_.Topology ContDiff Manifold MeasureTheory BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 8500000
 set_option debug.skipKernelTC false
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -17,24 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarGraphHasI
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1029:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0fbfba1c2d32_B1029_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1029" then
-    IO.FS.withFile "B1029_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
@@ -77,7 +59,6 @@ private theorem bounded_bilinear_mul_memLp
     exact congrArg (fun x => B (a q) x) hq
   exact (memLp_congr_ae hEq).mp (Lp.memLp (R (hf.toLp f)))
 
-run_cmd recordBoundary "SCALAR_WEIGHT_AND_COMMUTATOR_L2_HELPERS"
 
 set_option linter.style.haveILetI false in
 private theorem native_scalar_first_jet_add_smul
@@ -118,7 +99,6 @@ private theorem native_scalar_first_jet_add_smul
   simp only [original_adjoint_scalar_first_native_jet_value E J]
   exact ⟨DFunLike.congr_fun ha v, DFunLike.congr_fun hsum v⟩
 
-run_cmd recordBoundary "LITERAL_NATIVE_SCALAR_FIRST_JET_LINEAR_LAWS"
 
 
 set_option linter.unusedTactic false in
@@ -311,7 +291,6 @@ theorem same_original_extended_scalar_laplacian_and_covariant_gradient_share_one
   obtain ⟨L₀, Lref, Pert, gR, L, hcR, hLapInt, hLapSum, hLapReads, hL, hgR, hLread⟩ := hLap
   refine ⟨L₀, Lref, Pert, gR, L, hcR, hLapInt, hLapSum, hLapReads, hL, hgR, hLread, ?_⟩
   intro rA GradF Mid Core J grad liftCore
-  run_tac liftM (recordBoundary "B1027_SAME_CARTAN_AND_LAPLACIAN_VALUES")
 
   let refJet := fun (z : Tensor 0) (n : ℕ) =>
     CovariantSobolev.weightedJet Adj g Dref.val b (fun _ => 1) z n
@@ -425,7 +404,6 @@ theorem same_original_extended_scalar_laplacian_and_covariant_gradient_share_one
   have hT0Inf : MemLp (refJet cR 0) ∞ μ := hRefInf.1
   have hT1L2 : MemLp (refJet cR 1) 2 μ :=
     hT1Inf.mono_exponent_of_measure_support_ne_top hRefOff hSlabFin.ne le_top
-  run_tac liftM (recordBoundary "SAME_FIRST_REFERENCE_CARTAN_JET_ON_FINITE_PHYSICAL_SLAB")
 
   let aNorm : Tensor 1 := fun q => (φ q)⁻¹ • aRef q
   let read0 (degree : ℕ) (T : Tensor degree) (q : P) :=
@@ -478,7 +456,6 @@ theorem same_original_extended_scalar_laplacian_and_covariant_gradient_share_one
   have hJcR : MemLp (J cR) 2 μ := by
     refine (memLp_congr_ae ?_).mp (hComm.add hT1L2)
     exact Eventually.of_forall fun q => (sub_eq_iff_eq_add.mp (hActual q)).symm
-  run_tac liftM (recordBoundary "ACTUAL_PERTURBED_CARTAN_FIRST_JET_IN_L2")
 
   obtain ⟨N,hN⟩ := same_original_raw_actual_DA_weighted_gradient_on_same_scalar_core
     S hGeom hW (fun a => (hFrames a).2.2.2) hLift region hOpen hRegion
@@ -539,7 +516,6 @@ theorem same_original_extended_scalar_laplacian_and_covariant_gradient_share_one
     filter_upwards [Lp.coeFn_smul c yR, hGradL2.coeFn_toLp] with q hs hy
     change (c • yR) q = c • yR q at hs
     exact hs.trans ((congrArg (c • ·) hy).trans (hGradLinear cR hcR c q).1.symm)
-  run_tac liftM (recordBoundary "SAME_SCALAR_CORE_GRADIENT_AND_CARTAN_CLMS")
   refine ⟨dX,dR,dA,hReadDA,hReadX,hReadR,?_⟩
   intro t c
   let T : Tensor 0 := fun q => φ q • t.val.val q
@@ -553,6 +529,5 @@ theorem same_original_extended_scalar_laplacian_and_covariant_gradient_share_one
     (hGradLinear T hT c q).2.symm)
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarGraphHasItsActualCovariantGradient

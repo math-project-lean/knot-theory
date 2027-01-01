@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelSuppliesItsActualNormalizedGreenTests
 import KnotHolonomy.ProofExecution20261113.OriginalASDSmoothReferenceCokernelSatisfiesItsPointwiseNativeHarmonicEquation
-import KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanExtensionPreservesTheReferenceScalarIndex
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -19,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameSmoothReferenceCoke
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1400:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b0935412e5f3_B1400_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -194,7 +180,6 @@ theorem the_same_native_smooth_representative_has_the_original_harmonic_equation
       rw [← hp,real_inner_smul_left,real_inner_smul_right,← mul_assoc,
         mul_inv_cancel₀ (hNonzero p),one_mul]
     exact ⟨(hWeak a).1.congr hCancel,(integral_congr_ae hCancel.symm).trans (hWeak a).2⟩
-  run_tac liftM (recordBoundary "SAME_REFERENCE_COKERNEL_READ_AND_TESTS")
   have hHarm : ∀ p : P, Δref T p 0 = 0 :=
     (OriginalASDSmoothReferenceCokernelSatisfiesItsPointwiseNativeHarmonicEquation.the_same_smooth_reference_cokernel_is_pointwise_native_harmonic
       S hGeom hReg hAdj hTan T hT hCoreT).2
@@ -210,10 +195,8 @@ theorem the_same_native_smooth_representative_has_the_original_harmonic_equation
     · intro hy₀
       filter_upwards [hDetect.mpr hy₀,hSame] with p hp hq
       exact hq.trans hp
-  run_tac liftM (recordBoundary "SAME_SMOOTH_NATIVE_HARMONIC_AND_CARTAN")
   exact ⟨hScaled,hMem,hCoreT,hHarm,hCartan.congr hCartanRead,
     (integral_congr_ae hCartanRead.symm).trans hCartanZero,hDetection⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameSmoothReferenceCokernelSuppliesHarmonicAndZeroCartanData

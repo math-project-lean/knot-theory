@@ -1,0 +1,6 @@
+import K036OutgoingZeroTangent
+import K036OutgoingWeightedRead
+
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.P043RotationOutgoingMixed.compact_cap_tangent_zero_of_g
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.P043RotationOutgoingMixed.original_cap_tangent_zero_of_f
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.P043RotationOutgoingMixed.original_cap_band

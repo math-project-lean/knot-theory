@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverTensorJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientNativeScalarSecondJet
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientScalarFirstOrder
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarLaplacianPerturbationInActualCFCJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
@@ -31,11 +30,6 @@ private abbrev Mat4 := Matrix (Fin 4) (Fin 4) ℝ
 
 private def axis (i : Fin 4) : X4 := EuclideanSpace.single i 1
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStdout
-  out.putStrLn ("AGY58:" ++ stage)
-  out.flush
-
 private theorem coordinate_sum (v : X4) : (∑ i, v.ofLp i • axis i) = v := by
   convert (EuclideanSpace.basisFun (Fin 4) ℝ).sum_repr v using 1
   simp [axis, EuclideanSpace.basisFun_apply]
@@ -46,7 +40,6 @@ private theorem diff_at_on_open {F : Type*} [NormedAddCommGroup F] [NormedSpace 
   ((hf x hx).contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)
 
 
-run_cmd recordBoundary "METRIC_TRACE_READY"
 
 /-- Apply the weight product rule to the actual first-order Hessian difference. -/
 private theorem weighted_difference_slot
@@ -74,7 +67,6 @@ private theorem weighted_difference_slot
     smul_smul, inv_mul_cancel₀ hw, one_smul]
   abel
 
-run_cmd recordBoundary "WEIGHTED_FIRST_ORDER_SLOT_READY"
 
 
 /- Extend a constant cover direction to a smooth native vector field near a punctured point. -/
@@ -225,7 +217,6 @@ private theorem cover_bracket
       U (ASDAdjoint.AdjointFiber.toEnd _ b (U.symm (U (ASDAdjoint.AdjointFiber.toEnd _ a (U.symm x)))))
   simp only [map_sub, LinearIsometryEquiv.symm_apply_apply]
 
-run_cmd recordBoundary "ACTUAL_OFF_AXIS_FIELDS_AND_BRACKET_READY"
 
 
 
@@ -573,7 +564,6 @@ theorem the_same_native_scalar_connection_difference_is_the_literal_first_order_
       intro j _
       rw [smul_comm ((w x)⁻¹) ((@Inv.inv Mat Matrix.inv (gram x)) i j), hSlot i j]
 
-run_cmd recordBoundary "FULL_LITERAL_FIRST_ORDER_FORMULA"
 
 
 

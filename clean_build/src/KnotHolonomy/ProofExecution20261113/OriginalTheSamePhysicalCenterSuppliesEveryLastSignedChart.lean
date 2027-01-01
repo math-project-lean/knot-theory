@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheActualLastSignChartUsesTheSingleBoundedTable
 import KnotHolonomy.ProofExecution20261113.OriginalTheOneSignedPhysicalCenterCanBeConsumedOnTheFixedMiddleBand
-import Pro002Resume.OriginalEndJointRankOneCoefficients
 
 noncomputable section
 set_option autoImplicit false

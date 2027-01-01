@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.TrivialNormalReduction
-import KnotHolonomy.FullContracts20261013.ASDAdjoint
 
 noncomputable section
 set_option autoImplicit false

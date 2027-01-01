@@ -1,5 +1,4 @@
 import Pro002Resume.OriginalEndJointNativeDirections
-import KnotHolonomy.FullContracts20261013.Completion
 
 noncomputable section
 open Set Function Bundle Manifold

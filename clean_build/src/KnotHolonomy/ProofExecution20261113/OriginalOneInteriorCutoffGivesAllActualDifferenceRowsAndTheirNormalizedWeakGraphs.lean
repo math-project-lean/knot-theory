@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheWeakPhysicalRowsAdmitTheirActualCutOffTranslatedDifferenceOnAllFourCoordinates
-import KnotHolonomy.ProofExecution20261113.OriginalCoulombCompactCoreHasItsActualP3GradientEstimate
 
 noncomputable section
 set_option autoImplicit false

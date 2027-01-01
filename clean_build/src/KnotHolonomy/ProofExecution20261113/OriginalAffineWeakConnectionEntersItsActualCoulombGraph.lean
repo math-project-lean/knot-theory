@@ -77,7 +77,7 @@ open OriginalCompactGaugeLimitKeepsItsActualDeckAction
 open private affineHomeomorph map_affine_volume from
   KnotHolonomy.ProofExecution20261113.OriginalWeakAffineRescalingPreservesItsActualCurvatureMass
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 private theorem affine_ball_pushforward (y : E4) (r : ℝ) (hr : 0 < r) :

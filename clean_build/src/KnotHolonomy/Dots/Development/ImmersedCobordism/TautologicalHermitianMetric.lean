@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.TautologicalLineBundle
-import KnotHolonomy.Dots.Development.ImmersedCobordism.BlowupComplexCoordinates
 
 /-! # Physical Hermitian metric and actual smooth unit frames
 

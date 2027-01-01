@@ -18,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCartanShellHas
 universe u
 
 open _root_.Topology KnotHolonomy.ProofExecution20261113.PhysicalTangentMetric
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1454:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4b1a949615be_B1454_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev X4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -94,7 +82,6 @@ private theorem reference_cover_expression_smooth {U : Set X4} (hU : IsOpen U)
     ContDiffOn.sum fun i _ => (hLower i).clm_apply (hFirst i)
   exact (hPrincipal.neg.add hLinear).add (hZero.clm_apply hθ)
 
-run_cmd recordBoundary "EXACT_INVERSE_GRAM_AND_SMOOTH_SIGNED_COVER_EXPRESSION"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -268,7 +255,6 @@ theorem the_same_reference_cartan_column_has_its_literal_shell_and_all_local_wea
     rw [hCutEq]
   rw [hSameCutTensor] at hCR hOff hShell hLp
   refine ⟨hOff,hShell,hLp,?_⟩
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_CARTAN_CUTOFF_SHELL_AND_WEIGHTED_L2")
   have hWeightSmooth : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ S.weight := hWeight.1.1
   have hWeightNonzero (q : P) : S.weight q ≠ 0 := (hWeight.1.2.1 q).1.ne'
   have hInvWeight : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ (fun q => (S.weight q)⁻¹) :=
@@ -295,7 +281,6 @@ theorem the_same_reference_cartan_column_has_its_literal_shell_and_all_local_wea
     have hRead : θE z.val = e (C.fiberIsometry z (T (pc z) 0)) := hθERead z
     exact (congrArg (fun y : F => e.symm y) hRead).trans
       (LinearIsometryEquiv.symm_apply_apply e _)
-  run_tac liftM (recordBoundary "SAME_INVERSE_WEIGHT_TENSOR_AND_NORMALIZED_COVER_VALUE")
   obtain ⟨gc,B,_,_,hGram,hPos,hLower,hZero,hFormula⟩ :=
     OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients.the_actual_normalized_reference_scalar_laplacian_has_its_same_full_cover_principal_and_lower_fields
       S hGeom hWeightSmooth s w hw hwPos hwRead
@@ -330,14 +315,11 @@ theorem the_same_reference_cartan_column_has_its_literal_shell_and_all_local_wea
       hFormula T θ hT hθ hθRead z
     rw [hRecover] at hh
     exact congrArg e hh.symm
-  run_tac liftM (recordBoundary "ACTUAL_SIGNED_WEIGHTED_REFERENCE_FIELD_HAS_THE_LITERAL_PHYSICAL_READ")
   refine ⟨f,hf,hRead,?_⟩
   intro x₀ R hR hClosed
   exact OriginalASDSmoothFullCoverFieldsSupplyTheirSameMeasuredOrderedJets.every_smooth_field_on_the_original_full_cover_ball_has_its_own_ordered_L2_weak_jets
     (Module.finrank ℝ ad) U x₀ R hU hR hClosed f hf
 
-run_cmd recordBoundary "SAME_REFERENCE_SHELL_AND_EVERY_LOCAL_ORDERED_WEAK_JET"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCartanShellHasItsActualSmoothWeightedCoverJets

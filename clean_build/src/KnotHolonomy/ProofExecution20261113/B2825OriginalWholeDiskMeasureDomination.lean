@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyToriHaveTheirActualSheetJacobians
-import KnotHolonomy.Dots.Development.SphereIntegration.FrameRegularity
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCoordinateL2
 
 /-!
 # Actual original full disk finite-sheet measure domination

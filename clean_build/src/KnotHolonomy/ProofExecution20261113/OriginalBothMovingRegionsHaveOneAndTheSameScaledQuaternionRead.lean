@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheSingleLastRampAlreadyCarriesBothNormalizedStrongRows
-import KnotHolonomy.ProofExecution20261113.OriginalTheVerySameNormalizedGaugeCarriesBothResidualScales
 
 noncomputable section
 set_option autoImplicit false

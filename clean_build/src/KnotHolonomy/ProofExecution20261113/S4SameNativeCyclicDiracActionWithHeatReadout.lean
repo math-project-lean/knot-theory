@@ -28,20 +28,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameNativeCyclicDiracActionWithH
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B675:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_41796f6d380d_B675_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B675" then
-    IO.FS.withFile "B675_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private def exactOriginalActionWithReadout : Prop :=
@@ -285,7 +271,6 @@ private theorem continuous_of_basis_readouts
   rw [hSum]
   exact continuous_finsetSum _ fun i _ => (part i).continuous.comp (hA i)
 
-run_cmd recordBoundary "B581_FINITE_BASIS_CLM_CONTINUITY"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option synthInstance.maxHeartbeats 120000 in
@@ -418,8 +403,6 @@ let S4 := S4StereographicMetric.S4;
     S4OriginalRotationPreservesRoundMeasure.original_sphere_rotation_preserves_exact_round_volume (-θ)
   have hR : Continuous R := (RoundS4CyclicGeometry.sphereRotate_smooth θ).continuous
   have hRinv : Continuous Rinv := (RoundS4CyclicGeometry.sphereRotate_smooth (-θ)).continuous
-  run_tac do
-    liftM (recordBoundary "B581_ACTUAL_TOTAL_ACTION_AND_MEASURE")
   let AP (r : S4) : C →ₗ[ℂ] C :=
     (IP (R r)).toLinearMap.comp ((P r).toLinearEquiv.toLinearMap.comp (XP r))
   let AM (r : S4) : C →ₗ[ℂ] C :=
@@ -460,8 +443,6 @@ let S4 := S4StereographicMetric.S4;
     continuous_of_basis_readouts (EuclideanSpace.basisFun (Fin (n+n)) ℂ).toBasis S
       (fun i => hEvalCont _)
   have hTCont : Continuous T := hS.comp hRinv
-  run_tac do
-    liftM (recordBoundary "B581_ACTUAL_COORDINATE_FIELD_AND_CONTINUITY")
   refine ⟨T, hR, hRinv, hLeft, hMeasure, hTCont, hT, ?_⟩
   intro x
   obtain ⟨s, hs⟩ := Quotient.exists_rep (WithLp.ofLp x).1
@@ -495,7 +476,6 @@ let S4 := S4StereographicMetric.S4;
   rw [ho, hi, ha]
   exact hAt (Rinv p) p (hRight p)
 
-run_cmd recordBoundary "B581_SAME_CONSTRUCTION_WITH_FUNCTION_INPUT"
 
 
 theorem the_same_native_geometric_cyclic_action_preserves_the_dirac_graph_and_has_the_original_heat_readout : exactOriginalActionWithReadout.{u} := by
@@ -530,12 +510,10 @@ theorem the_same_native_geometric_cyclic_action_preserves_the_dirac_graph_and_ha
   obtain ⟨_, _, _, _, _, _, _, _, _, _, hAddP, hSmulP, hAddM, hSmulM⟩ :=
     b675ApplyPublished KnotHolonomy.ProofExecution20261113.S4SameMeasuredChiralPairCoordinateReadout.same_native_chiral_pair_has_exact_measured_coordinate_readout
       [E, gSP, gSM, iSP, iSM, n, IP, IM, encP, encM, hReadP, hReadM, hInnerP, hInnerM]
-  run_tac do liftM (recordBoundary "B580_SAME_RAW_ARITHMETIC")
   obtain ⟨hInverseP, hInverseM, UP, UM, hForwardP, hBackwardP, hForwardM, hBackwardM⟩ :=
     b675ApplyPublished KnotHolonomy.ProofExecution20261113.S4SameNativeChiralCyclicQuotientLiftFromPublishedJudgments.finite_original_chiral_deck_lifts_descend_with_exact_inverses
       [E, θ, d, P, M, hTotal, hPureP, hPureM, ν, hν, hFullP, hFullM,
         gSP, gSM, iSP, iSM, hAddP, hSmulP, hAddM, hSmulM, hNormP, hNormM]
-  run_tac do liftM (recordBoundary "B667_SAME_TWO_QUOTIENT_ISOMETRIES_AND_FOUR_REPRESENTATIVES")
   have hNegP (s : RP) : ∃ t : RP, qP t = -(qP s) ∧ ∀ᵐ p ∂μ, t.1 p = -s.1 p := by
     obtain ⟨t, ht, hpoint⟩ := hSmulP (-1 : ℂ) s
     refine ⟨t, ?_, ?_⟩
@@ -552,7 +530,6 @@ theorem the_same_native_geometric_cyclic_action_preserves_the_dirac_graph_and_ha
     KnotHolonomy.ProofExecution20261113.S4SameOriginalSignedClosedDiracDeckAction.same_original_geometric_deck_action_on_the_closed_dirac_graph
       E A θ d P M hLeibniz hTotal hCovariance hPureP hPureM gSP gSM iSP iSM
         UP UM hForwardP hForwardM hNegP hNegM ν hν hHalfP hHalfM Γ D hΓ hClosedGraph
-  run_tac do liftM (recordBoundary "B583_SAME_U_SIGNED_PERIOD_AND_DIRAC_GRAPH")
   let scalar : ℂ := 1
   let B : H → H := fun x => U x
   have hB (x : H) : WithLp.ofLp (B x) =
@@ -563,7 +540,6 @@ theorem the_same_native_geometric_cyclic_action_preserves_the_dirac_graph_and_ha
       E θ d P M hTotal hPureP hPureM gSP gSM iSP iSM n IP IM XP XM Xi J
         hXP hXM hIPCont hIMCont hXPCont hXMCont hJ hSmulM UP UM hForwardP hForwardM
         scalar B hB
-  run_tac do liftM (recordBoundary "B581_SAME_U_AND_CALLER_COORDINATE_READOUT")
   refine ⟨?_, ?_, UP, UM, hForwardP, hBackwardP, hForwardM, hBackwardM,
     U, hU, hGrade, hHalf, hFull, hCore, hGraph,
     T, hRCont, hRinvCont, hRinvR, hMeasure, hT, ?_, ?_⟩
@@ -572,7 +548,5 @@ theorem the_same_native_geometric_cyclic_action_preserves_the_dirac_graph_and_ha
   · simpa only [scalar, one_smul] using hTValues
   · simpa only [B] using hReadout
 
-run_cmd recordBoundary "EXACT_ORIGINAL_WHOLE_DECLARATION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeCyclicDiracActionWithHeatReadout

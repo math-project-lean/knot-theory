@@ -19,23 +19,6 @@ open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open scoped _root_.Topology MeasureTheory ENNReal BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B275:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bbd4c50dd1f8_B275_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B275" then
-    IO.FS.withFile "B275_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Index := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Index
@@ -90,7 +73,6 @@ private theorem columnAction_norm_le (K : Set E4) (γ : Index → E4 → Coordin
   · rw [Set.indicator_of_notMem hx, norm_zero]
     exact mul_nonneg (mul_nonneg (by norm_num) hM) (norm_nonneg _)
 
-run_cmd recordBoundary "ORIGINAL_COLUMN_ACTION_AND_NORM_END"
 
 private theorem columnAction_aestronglyMeasurable (K : Set E4) (hK : IsCompact K)
     (γ : Index → E4 → Coordinates) (hγ : ∀ j, ContinuousOn (γ j) K) (v : L2Coords) :
@@ -108,7 +90,6 @@ private theorem columnAction_aestronglyMeasurable (K : Set E4) (hK : IsCompact K
     (hγ j).aestronglyMeasurable_of_isCompact hK hK.measurableSet
   exact hEval.smul hColumn
 
-run_cmd recordBoundary "ACTUAL_COMPACT_MEASURABLE_INDICATOR_END"
 
 theorem exists_compact_coordinate_l2_multiplier :
     let B := Fin 2 × Fin 2;
@@ -175,8 +156,6 @@ theorem exists_compact_coordinate_l2_multiplier :
   intro v
   exact hRepr v
 
-run_cmd recordBoundary "EXACT_LP_MAP_NORM_AND_VALUES_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4CompactCoordinateL2Multiplier
 

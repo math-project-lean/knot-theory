@@ -12,24 +12,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalConnectionHasItsLocallySmoothTimeCoefficient
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B861:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_aed4ea4b23f6_B861_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B861" then
-    IO.FS.withFile "B861_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev K := Matrix (Fin 2) (Fin 2) ℂ
@@ -111,7 +93,6 @@ private theorem coefficient_skew_trace (ε : ℝ) (A : OneForm)
   · simp only [coefficient, Matrix.trace_neg, Matrix.trace_sum, Matrix.trace_smul,
       (hAt _).2, smul_zero, Finset.sum_const_zero, neg_zero]
 
-run_cmd recordBoundary "SAME_PHYSICAL_SCALE_AND_SMOOTH_SKEW_COEFFICIENT"
 
 private theorem time_strip_cutoff (ε : ℝ) (A : OneForm)
     (hA : ∀ i : Fin 4, ContDiffOn ℝ ∞ (A i) {x | ‖normal x‖ < ε})
@@ -164,7 +145,6 @@ private theorem time_strip_cutoff (ε : ℝ) (A : OneForm)
   change χ (t, y) • coefficient A (t, y) = coefficient A (t, y)
   rw [(hOne _).mp hty, one_smul]
 
-run_cmd recordBoundary "GLOBAL_SMOOTH_CUTOFF_IS_EXACT_ON_THE_CLOSED_TIME_STRIP"
 
 private theorem coefficient_properties (ε : ℝ) (A : OneForm)
     (hA : ∀ i : Fin 4, ContDiffOn ℝ ∞ (A i) {x | ‖normal x‖ < ε})
@@ -190,7 +170,6 @@ private theorem coefficient_properties (ε : ℝ) (A : OneForm)
   · intro x hx
     exact time_strip_cutoff ε A hA x hx
 
-run_cmd recordBoundary "CANONICAL_COEFFICIENT_AND_TIME_STRIP_ASSEMBLED"
 
 
 theorem the_original_normal_connection_has_its_locally_smooth_time_coefficient :
@@ -219,8 +198,6 @@ let time := Set.Icc (0 : ℝ) 1;
   dsimp only [E4₀, K₀, OneForm₀, z4, scale₀, radial₀, read, time, D, C] at hA hLie ⊢
   exact coefficient_properties ε A hA hLie
 
-run_cmd recordBoundary "ORIGINAL_TRANSPORT_COEFFICIENT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNormalConnectionHasItsLocallySmoothTimeCoefficient

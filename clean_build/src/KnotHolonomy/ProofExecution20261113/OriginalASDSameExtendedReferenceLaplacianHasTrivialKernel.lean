@@ -5,7 +5,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDSmoothExtendedScalarHasIts
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceExtendedWeakGradientHasTrivialKernel
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualScalarCokernelHasItsReciprocalWeightAndCartanPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
 
 noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -25,18 +24,6 @@ set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 250000
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1374:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9ccb809361dd_B1374_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -226,7 +213,6 @@ private def literalOriginalJudgment : Prop :=
               Function.Injective LrefExt
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 private theorem smooth_scalar_tensor_add_sub
@@ -443,7 +429,6 @@ theorem the_same_original_extended_reference_laplacian_obeys_global_energy_and_i
   obtain ⟨gRef,LrefExt,hColumn,hRefOutside,hRefTrace,hRefExt,hDiff,hCompact,hPath,hReference,hIndex⟩ := hRef
   refine ⟨gRef,LrefExt,hColumn,hRefOutside,hRefTrace,hRefExt,hDiff,hCompact,hPath,hReference,hIndex,?_⟩
   intro F Mid cv grad EY
-  run_tac liftM (recordBoundary "RETAINED_SAME_B1361_REFERENCE_COLUMN_AND_EXTENDED_OPERATOR")
 
   let E := S.bundle
   let J := S.adjoint
@@ -463,7 +448,6 @@ theorem the_same_original_extended_reference_laplacian_obeys_global_energy_and_i
     OriginalASDReferenceExtendedDomainHasItsActualWeightedEnergyPairingRead.the_same_reference_domain_has_its_physical_and_energy_weighted_zeroth_reads
       S hGeom hFlat hWeight hFrames hLift region r hOpen hDisjoint hRegion hTime
       X encX readX hPhysX hLinearX ζ hζ hPar hUnit χR hχOff hχTime
-  run_tac liftM (recordBoundary "SAME_COMPLETED_REFERENCE_GRADIENT_AND_WEIGHTED_ZERO_READ")
 
   obtain ⟨chart,_,hChartTime,_,_,_⟩ :=
     OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct.same_physical_end_measure_is_the_actual_boundary_cone_times_Lebesgue
@@ -498,7 +482,6 @@ theorem the_same_original_extended_reference_laplacian_obeys_global_energy_and_i
     OriginalASDReferenceExtendedWeakGradientHasTrivialKernel.the_same_original_reference_extended_covariant_gradient_is_injective
       S hGeom hFlat hWeight hFrames hLift region time hOpen hDisjoint hRegion hTimeRead hTimeM
       X encX readX hPhysX hLinearX ζ hζ hPar hUnit χR hχOff hχTime hcR dRefExt hDCore
-  run_tac liftM (recordBoundary "SAME_END_TIME_HAS_ITS_BOREL_EXTENSION_AND_GRADIENT_INJECTIVITY")
   let zero (T : Tensor 0) : P → F :=
     CovariantSobolev.weightedJet Adj g Dref.val b (fun _ => 1) T 0
   have hZero (T : Tensor 0) : zero T = cv T :=
@@ -559,7 +542,6 @@ theorem the_same_original_extended_reference_laplacian_obeys_global_energy_and_i
         v (ASDAdjoint.deckCoordinates ν k q) (fun i => fderiv ℝ (ASDAdjoint.deckCoordinates ν k) q (args i)) =
           (S.atlas.charts s).isotropy k (w q • v q args)
       rw [hwDeck k q hq,hvDeck k q hq args,map_smul]
-  run_tac liftM (recordBoundary "EXACT_NATIVE_ZERO_PAIRING_AND_FULL_AXIS_CORE_LIFT")
 
   let pairCore (t : Core2) (c : ℝ) : D := WithLp.toLp 2 (liftCore t,c)
   have hCoreEnergy (t : Core2) (c : ℝ) :
@@ -633,7 +615,6 @@ theorem the_same_original_extended_reference_laplacian_obeys_global_energy_and_i
         integral_congr_ae (hDRead.mono fun q hq =>
           (congrArg (fun z => ‖z‖ ^ 2) hq.symm).trans (real_inner_self_eq_norm_sq _).symm)
       _ = _ := (L2.inner_def (dRefExt x) (dRefExt x)).symm.trans (real_inner_self_eq_norm_sq _)
-  run_tac liftM (recordBoundary "NATIVE_GREEN_ENERGY_ON_THE_SAME_DENSE_CORE_PRODUCT")
   have hLiftDense : DenseRange liftCore :=
     original_core_dense_in_carrier E J S.atlas g μ Aref Dref 0 2 X encX
   let project := Prod.map liftCore (id : ℝ → ℝ)
@@ -660,7 +641,6 @@ theorem the_same_original_extended_reference_laplacian_obeys_global_energy_and_i
   rw [map_sub,hxy,sub_self]
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_extended_reference_laplacian_obeys_global_energy_and_is_injective
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameExtendedReferenceLaplacianHasTrivialKernel

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalSurfaceReparametrizedTwoSidedCutCollar
-import KnotHolonomy.Geometry.SurfaceOuterCollarField
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 

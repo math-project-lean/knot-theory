@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -15,18 +15,6 @@ set_option maxHeartbeats 20000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDParallelTimeFunctionIsSmoothAcrossTheActualFullAxis
 
 open _root_.Topology
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1200:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2d5bb70f1f23_B1200_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -45,7 +33,6 @@ let AX : Set V := {x | ASDGeometry.normalProjection x = 0};
     ∀ x ∈ U, ∀ v w : V,
       (fderiv ℝ (fderiv ℝ f) x) v w = fderiv ℝ f x (Γ x v w)
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 private abbrev V := Model 4
@@ -110,7 +97,6 @@ private theorem segment_normal_displacement (x y : V) :
     simp only [map_add,map_smul,hd,smul_eq_mul,mul_zero,zero_add]
   exact fun h => hshift t ht (hEval.symm.trans (hAxis _ h))
 
-run_cmd recordBoundary "THE_ACTUAL_TWO_NORMAL_COORDINATES_GIVE_SHIFTED_REGULAR_SEGMENTS"
 
 
 
@@ -193,7 +179,6 @@ private theorem hasFDerivAt_from_regular_points {F : Type*} [NormedAddCommGroup 
     abel
   rwa [he] at hh
 
-run_cmd recordBoundary "SHIFTED_MEAN_VALUE_IDENTIFIES_THE_CONTINUOUS_CANDIDATE_DIFFERENTIAL"
 
 
 
@@ -309,7 +294,6 @@ private theorem parallel_regular_on_ball
   rw [hEq.fderiv_eq,(hA x hx).fderiv]
   exact (hfEq hx).symm ▸ christoffelAction_value (a x) (G x) v w
 
-run_cmd recordBoundary "CONTINUOUS_COVECTOR_EXTENSION_AND_ACTUAL_CHRISTOFFEL_BOOTSTRAP"
 
 
 set_option linter.style.haveILetI false in
@@ -350,7 +334,6 @@ theorem same_scalar_with_the_actual_parallel_first_jet_extends_smoothly_across_t
     exact he
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms same_scalar_with_the_actual_parallel_first_jet_extends_smoothly_across_the_deleted_axis
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDParallelTimeFunctionIsSmoothAcrossTheActualFullAxis

@@ -22,18 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualTwistedSpinGaugeActionRead
 
 universe u
 
-private def recordBoundary (phase : String) : IO Unit := do
-  let message := "B749:" ++ phase ++ ":NOT_PASS"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_959c0e500573_B749_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem matrix_entry_in_euclidean_basis
     {ι : Type*} [Fintype ι] [DecidableEq ι] (S : Matrix ι ι ℂ) (i j : ι) :
@@ -110,7 +98,6 @@ private theorem tensor_read_commutes
     simp only [LinearMap.comp_apply, hAction, TensorProduct.map_tmul, hSpin, hGauge]
   exact DFunLike.congr_fun h z
 
-run_cmd recordBoundary "STANDARD_KRONECKER_AND_TENSOR_READ"
 
 set_option linter.style.haveILetI false in
 theorem the_same_actual_fibre_lift_is_the_twisted_heat_matrix :
@@ -240,7 +227,6 @@ let grade := fun p : S4StereographicMetric.S4 =>
   let rdM (v : TwistedMinus E y) : C := WithLp.toLp 2 (fun i : B => inner ℂ (cm y i) v)
   have hRecP (v : TwistedPlus E y) : unP y (rdP v) = v := (hColsP v).1
   have hRecM (v : TwistedMinus E y) : unM y (rdM v) = v := (hColsM v).1
-  run_tac do liftM (recordBoundary "ACTUAL_B725_FRAME_AND_TARGET_COLUMNS")
   intro n Ca Fa IP IM JP JM XiA Ga hGa Gx Gy Hy hGx hGy hRead hHy d P M hP hM hJxP hJxM T hT
     j readW gaugeMap gauge twisted
   have hgauge : Matrix.toEuclideanLin gauge = gaugeMap := read_standard_matrix gaugeMap
@@ -279,7 +265,6 @@ let grade := fun p : S4StereographicMetric.S4 =>
       (e.continuousLinearMapAt ℂ x).toLinearMap (e.continuousLinearMapAt ℂ y).toLinearMap gaugeMap
       (S4NativeSpinLift.liftMinus θ x) d.toLinearEquiv.toLinearMap M.toLinearEquiv.toLinearMap
       hLiftM hGauge hM v
-  run_tac do liftM (recordBoundary "NATIVE_SPIN_GAUGE_TENSOR_ACTION")
   have hCoord (z w : C) :
       Hy (T (Gx (WithLp.toLp 2 (z,w)))) =
         WithLp.toLp 2 (rdP (P (unP x z)), rdM (M (unM x w))) := by
@@ -316,7 +301,6 @@ let grade := fun p : S4StereographicMetric.S4 =>
   have hTwisted : twisted = K := by
     change LinearMap.toMatrix hBasis hBasis lifted = K
     rw [hLifted, Matrix.toEuclideanLin_eq_toLin_orthonormal, LinearMap.toMatrix_toLin]
-  run_tac do liftM (recordBoundary "ACTUAL_ACTION_IN_SAME_TWO_FRAMES")
   refine ⟨hgaugeValue, hTwisted, ?_⟩
   intro Q L matrixQ
   have h :
@@ -326,7 +310,5 @@ let grade := fun p : S4StereographicMetric.S4 =>
   rw [hTwisted] at h
   exact h
 
-run_cmd recordBoundary "ORIGINAL_GRADED_TRACE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualTwistedSpinGaugeActionReadInItsHeatFrame

@@ -1,9 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryColumns
 import KnotHolonomy.ProofExecution20261113.S4CommonSpinorSquaredPartition
-import KnotHolonomy.ProofExecution20261113.S4FundamentalUnitaryColumns
-import KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts
-import KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle
-import KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
@@ -37,23 +33,6 @@ private abbrev S4 := S4StereographicMetric.S4
 private abbrev PairIndex := Fin 2 × Fin 2
 private abbrev BlockModel (n : ℕ) := EuclideanSpace ℂ (Fin n × PairIndex)
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B230:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7a8d8f4c2ad7_B230_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B230" then
-    IO.FS.withFile "B230_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def analysisMap {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     {n : ℕ} (ρ : Fin n → ℝ) (c : Fin n → PairIndex → F) : F →ₗ[ℂ] BlockModel n where
@@ -115,7 +94,6 @@ private def blockIsometry {F : Type u} [NormedAddCommGroup F] [InnerProductSpace
     F →ₗᵢ[ℂ] BlockModel n :=
   { analysisMap ρ c with norm_map' := analysis_norm ρ c hNonneg hSquares hParseval }
 
-run_cmd recordBoundary "COMPLEX_BLOCK_ISOMETRY_END"
 
 private theorem extraction_analysis {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     {n : ℕ} (ρ : Fin n → ℝ) (c : Fin n → PairIndex → F)
@@ -165,7 +143,6 @@ private theorem analysis_adjoint_extraction {F : Type u}
       (inner_sum (𝕜 := ℂ) Finset.univ (fun k : Fin n × PairIndex =>
         ((ρ k.1 : ℂ) * y k) • c k.1 k.2) z).symm
 
-run_cmd recordBoundary "RECONSTRUCTION_AND_ADJOINT_END"
 
 theorem exists_twisted_patched_fiber_isometries :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -270,7 +247,5 @@ theorem exists_twisted_patched_fiber_isometries :
   · intro p z y
     exact analysis_adjoint_extraction (fun i => ρ i p) (fun i j => cm i j p) z y
 
-run_cmd recordBoundary "WHOLE_ORIGINAL_CHIRAL_ISOMETRIES_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedPatchedFiberIsometries

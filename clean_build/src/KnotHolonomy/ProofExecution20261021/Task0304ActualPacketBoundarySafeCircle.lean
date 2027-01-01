@@ -41,17 +41,6 @@ Draft generation is authorized before registration; native/printer/probe is not.
 -/
 noncomputable section
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS AFTER_IMPORTS {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -117,30 +106,8 @@ open private
 
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS CTX_READY {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P01_actual_addcircle_homotopy_real_lift_fixed_on {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem actual_addcircle_homotopy_real_lift_fixed_on
     (X : Type u) [TopologicalSpace X]
@@ -192,17 +159,6 @@ private theorem actual_addcircle_homotopy_real_lift_fixed_on
   exact ⟨L,hLift,hStart,L1,(fun _ => rfl),hEnd,hRelative⟩
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P02_actual_circle_homotopy_real_lift_fixed_on {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem actual_circle_homotopy_real_lift_fixed_on
     (X : Type u) [TopologicalSpace X]
@@ -259,17 +215,6 @@ private theorem actual_circle_homotopy_real_lift_fixed_on
 
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P03_compact_uniform_exterior_cap_radius {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem compact_uniform_exterior_cap_radius
     {Y : Type u} [TopologicalSpace Y] [CompactSpace Y]
@@ -309,49 +254,16 @@ private theorem compact_uniform_exterior_cap_radius
 
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P04_physicalComplement {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private abbrev physicalComplement (K : Set SphereChart.E4) :=
   {x : SphereChart.E4 // x ∉ K}
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P05_physicalClosedExterior {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private abbrev physicalClosedExterior (K : Set SphereChart.E4) :=
   {x : physicalComplement K // 1 ≤ ‖x.val‖}
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P06_actual_closed_exterior_lift {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- Extend the GIVEN exterior lift by an explicit radial collar homotopy.
 No simple-connectedness, local-connectedness or nonempty provider is assumed. -/
@@ -476,17 +388,6 @@ private theorem actual_closed_exterior_lift
       exact (hJone x).trans hPhysical.symm
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P07_actualUnitNormalAnchor {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- The literal radius-R anchor, with the inherited subtype topology. -/
 private def actualUnitNormalAnchor
@@ -503,17 +404,6 @@ private def actualUnitNormalAnchor
       exact (hbase.add (hscale.smul hvector)).congr (fun _ => rfl) }
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P08_actual_small_exterior_anchor_strip {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- Instantiate the compact bad-set lemma with the ACTUAL normal anchor.
 The private hemisphere premise is proved from SAME L/frame data, not supplied
@@ -595,17 +485,6 @@ private theorem actual_small_exterior_anchor_strip
   exact ⟨hvOut,hv0⟩
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P09_actual_closed_exterior_normal_ray_constant {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- The SAME real lift is constant along an actual outward normal segment,
 including a possible norm=1 start point. -/
@@ -706,17 +585,6 @@ private theorem actual_closed_exterior_normal_ray_constant
   simpa only [hRay0,hRay1] using hConst
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P10_exists_square_cutoff {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem exists_square_cutoff {r R : ℝ} (hr : 0 < r) (hrR : r < R) :
     ∃ χ : ℝ → ℝ,
@@ -746,51 +614,18 @@ section Coordinates
 variable {E : Type u} [NormedAddCommGroup E]
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P11_coordinateCarrier {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private def coordinateCarrier (U : TopologicalSpace.Opens E) (nu : U → E)
     (r : ℝ) : Set E :=
   (Subtype.val : U → E) '' {y : U | ‖nu y‖ ≤ r}
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P12_coordinateNeighborhood {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private def coordinateNeighborhood (U : TopologicalSpace.Opens E) (nu : U → E)
     (r : ℝ) : Set E :=
   (Subtype.val : U → E) '' {y : U | ‖nu y‖ < r}
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P13_compact_lift_to_open {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem compact_lift_to_open (U : TopologicalSpace.Opens E) (C : Set E)
     (hC : IsCompact C) (hCU : C ⊆ (U : Set E)) :
@@ -801,17 +636,6 @@ private theorem compact_lift_to_open (U : TopologicalSpace.Opens E) (C : Set E)
   exact Topology.IsEmbedding.subtypeVal.isInducing.isCompact_preimage' hC hRange
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P14_coordinateCarrier_mem {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem coordinateCarrier_mem (U : TopologicalSpace.Opens E) (nu : U → E)
     (r : ℝ) (y : U) :
@@ -825,17 +649,6 @@ private theorem coordinateCarrier_mem (U : TopologicalSpace.Opens E) (nu : U →
     exact ⟨y, hy, rfl⟩
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P15_coordinateCarrier_compact {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- Smaller carriers are closed sublevels INSIDE the actual compact lifted carrier. -/
 private theorem coordinateCarrier_compact (U : TopologicalSpace.Opens E) (nu : U → E)
@@ -858,17 +671,6 @@ private theorem coordinateCarrier_compact (U : TopologicalSpace.Opens E) (nu : U
   exact y.property
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P16_coordinateNeighborhood_open {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem coordinateNeighborhood_open (U : TopologicalSpace.Opens E)
     (nu : U → E) (hnu : Continuous nu) (r : ℝ) :
@@ -876,17 +678,6 @@ private theorem coordinateNeighborhood_open (U : TopologicalSpace.Opens E)
   U.isOpen.isOpenMap_subtype_val _ (isOpen_lt hnu.norm continuous_const)
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P17_relative_carrier_neighborhood {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- Only relative closedness is asserted after puncturing; no compactness of S is claimed. -/
 private theorem relative_carrier_neighborhood (U O : TopologicalSpace.Opens E)
@@ -915,17 +706,6 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
 variable {model : ModelWithCorners ℝ EM H}
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P18_exists_actual_tube_gauge {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- Actual-coordinate input, scalar cutoff construction, compact support, and smooth zero extension. -/
 private theorem exists_actual_tube_gauge
@@ -1000,48 +780,15 @@ private theorem exists_actual_tube_gauge
 end Gauge
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P19_boundaryRealClamp {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private def boundaryRealClamp (x : ℝ) : ℝ := max (-(31 / 32 : ℝ)) (min (-(1 / 32 : ℝ)) x)
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P20_boundaryRealClamp_continuous {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem boundaryRealClamp_continuous : Continuous boundaryRealClamp := by
   exact continuous_const.max (continuous_const.min continuous_id)
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P21_boundaryRealClamp_bounds {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem boundaryRealClamp_bounds (x : ℝ) :
     -(31 / 32 : ℝ) ≤ boundaryRealClamp x ∧
@@ -1050,17 +797,6 @@ private theorem boundaryRealClamp_bounds (x : ℝ) :
   exact ⟨le_max_left _ _, max_le (by norm_num) (min_le_left _ _)⟩
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P22_boundaryRealClamp_eq_of_strip {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem boundaryRealClamp_eq_of_strip (x : ℝ)
     (hlo : -(15 / 16 : ℝ) ≤ x) (hhi : x ≤ -(1 / 16 : ℝ)) :
@@ -1070,17 +806,6 @@ private theorem boundaryRealClamp_eq_of_strip (x : ℝ)
   simp only [boundaryRealClamp, min_eq_right hright, max_eq_right hleft]
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P23_paste_clamped_real_correction {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem paste_clamped_real_correction
     {M : Type u} [TopologicalSpace M] [NormalSpace M]
@@ -1145,17 +870,6 @@ private theorem paste_clamped_real_correction
     exact hdx.trans (hqS x hx)
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P24_real_relative_boundary_correction {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem real_relative_boundary_correction
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -1211,17 +925,6 @@ private theorem real_relative_boundary_correction
 
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P25_actual_tube_point_coordinates {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- Actual H inverse coordinates at every literal normal offset in its radius. -/
 private theorem actual_tube_point_coordinates
@@ -1241,17 +944,6 @@ private theorem actual_tube_point_coordinates
   · rw [H.symm_apply_apply]
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P26_actual_geometric_coordinate_carrier_eq {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- The geometric carrier is the closed sublevel of the SAME inverse radius. -/
 private theorem actual_geometric_coordinate_carrier_eq
@@ -1283,51 +975,18 @@ private theorem actual_geometric_coordinate_carrier_eq
       _ = x := hyx
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P27_actualCirclePhase {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private def actualCirclePhase (t : ℝ) : Circle :=
   AddCircle.homeomorphCircle (show (1 : ℝ) ≠ 0 from one_ne_zero)
     (t : AddCircle (1 : ℝ))
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P28_actualCirclePhase_zero {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem actualCirclePhase_zero : actualCirclePhase 0 = 1 := by
   simp only [actualCirclePhase,AddCircle.homeomorphCircle_apply,AddCircle.coe_zero,
     AddCircle.toCircle_zero]
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P29_actualCirclePhase_add {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem actualCirclePhase_add (s t : ℝ) :
     actualCirclePhase (s+t) = actualCirclePhase s * actualCirclePhase t := by
@@ -1335,17 +994,6 @@ private theorem actualCirclePhase_add (s t : ℝ) :
     AddCircle.coe_add,AddCircle.toCircle_add]
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P30_actualCirclePhase_contMDiff {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem actualCirclePhase_contMDiff :
     ContMDiff 𝓘(ℝ) (𝓡 1) ∞ actualCirclePhase := by
@@ -1357,17 +1005,6 @@ private theorem actualCirclePhase_contMDiff :
     AddCircle.toCircle_apply_mk,div_one]
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P31_actualCirclePhase_ne_one_of_negative_sheet {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem actualCirclePhase_ne_one_of_negative_sheet (t : ℝ)
     (ht : -(63 / 64 : ℝ) < t ∧ t < -(1 / 64 : ℝ)) :
@@ -1387,33 +1024,11 @@ private theorem actualCirclePhase_ne_one_of_negative_sheet (t : ℝ)
   omega
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P32_actualH {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private def actualH : AddCircle (1 : ℝ) ≃ₜ Circle :=
   AddCircle.homeomorphCircle (show (1 : ℝ) ≠ 0 from one_ne_zero)
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P33_actualH_real_re {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem actualH_real_re (x : ℝ) :
     (actualH (x : AddCircle (1 : ℝ)) : ℂ).re = Real.cos (2 * Real.pi * x) := by
@@ -1423,17 +1038,6 @@ private theorem actualH_real_re (x : ℝ) :
   simp only [div_one, Complex.exp_ofReal_mul_I_re]
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P34_actualH_real_im {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem actualH_real_im (x : ℝ) :
     (actualH (x : AddCircle (1 : ℝ)) : ℂ).im = Real.sin (2 * Real.pi * x) := by
@@ -1443,17 +1047,6 @@ private theorem actualH_real_im (x : ℝ) :
   simp only [div_one, Complex.exp_ofReal_mul_I_im]
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P35_actual_real_lifts_cos_sub {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem actual_real_lifts_cos_sub
     (A B : ℝ) (z w : Circle)
@@ -1465,17 +1058,6 @@ private theorem actual_real_lifts_cos_sub
   simp only [actualH_real_re, actualH_real_im, mul_sub, Real.cos_sub]
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P36_compact_of_actual_circle_orbit_section {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem compact_of_actual_circle_orbit_section
     {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace X]
@@ -1494,17 +1076,6 @@ private theorem compact_of_actual_circle_orbit_section
   exact Function.Surjective.compactSpace hF hsurj
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P37_compact_actual_unitNormalTotalSpace {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem compact_actual_unitNormalTotalSpace
     (X : Type u) [TopologicalSpace X] [ChartedSpace Plane X] [CompactSpace X]
@@ -1524,17 +1095,6 @@ private theorem compact_actual_unitNormalTotalSpace
     exact (htrans v w h).exists
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P38_real_cos_nonneg_path_upper {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem real_cos_nonneg_path_upper
     (Gamma : C(I,ℝ)) (h0 : Gamma 0 = 0)
@@ -1563,17 +1123,6 @@ private theorem real_cos_nonneg_path_upper
   linarith
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P39_real_cos_nonneg_path_branch {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem real_cos_nonneg_path_branch
     (Gamma : C(I,ℝ)) (h0 : Gamma 0 = 0)
@@ -1593,17 +1142,6 @@ private theorem real_cos_nonneg_path_branch
   exact ⟨by linarith,hu⟩
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P40_normalized_unit_hemisphere_path {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem normalized_unit_hemisphere_path
     {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -1659,17 +1197,6 @@ private theorem normalized_unit_hemisphere_path
     exact mul_nonneg (inv_nonneg.mpr (norm_nonneg _)) (huc t)
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P41_unit_contact_anchor_outside {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem unit_contact_anchor_outside
     {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -1686,17 +1213,6 @@ private theorem unit_contact_anchor_outside
   nlinarith
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P42_center_bound_of_real_approximation {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 private theorem center_bound_of_real_approximation
     (A L : ℝ) (h : |A - (L + (1 / 2 : ℝ))| < (1 / 8 : ℝ)) :
@@ -1705,17 +1221,6 @@ private theorem center_bound_of_real_approximation
   constructor <;> linarith
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P43_actual_contact_hemisphere_anchorPhase_bound {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- F is the actual central anchorPhase=L(anchor)-a(base).
 The phase premise below is the exact actual polar formula; the only absolute
@@ -1814,17 +1319,6 @@ private theorem actual_contact_hemisphere_anchorPhase_bound
 
 
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS P44_actual_rotated_phase_one_iff {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 /-- Complete ONbasis coordinates identify the rotated phase-zero ray literally. -/
 private theorem actual_rotated_phase_one_iff
@@ -1874,17 +1368,6 @@ private theorem actual_rotated_phase_one_iff
 
 -- M429_PUBLIC_DECLARATION_BEGIN
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS PUBLIC_START {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 
 theorem ball_safe_packet_actual_boundary_safe_circle :
 ∀ (e : (Plane × Plane) ≃L[ℝ] SphereChart.E4)
@@ -2343,177 +1826,23 @@ let T : N → SphereChart.E4 := fun z => P.iSigma z.val.1 + z.val.2
                      PsiRot tx.2) ∧
                ∀ (t : I) (x : Z), x.down.val ∈ Cprotect → homSafe (t,x) = PsiRot x
 ) := by
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_PROOF_ENTRY {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   classical
   intro e c m hm h2 w P
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_ARGUMENTS_INTRODUCED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   have hM414 :=
     Task0304ActualPacketSmoothPolarCircle.ball_safe_packet_actual_smooth_polar_circle e c m hm h2 w P
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_PARENT_CALL_ELABORATED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hM414 with ⟨cSigma,hM414Chart⟩
   letI : ChartedSpace Plane P.Sigma := cSigma
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_CHART_SELECTED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hM414Chart with ⟨hM,hM414Manifold⟩
   letI : IsManifold (𝓡 2) ∞ P.Sigma := hM
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_MANIFOLD_SELECTED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hM414Manifold with ⟨hiSmooth,hiImm,C,hCover,hMax,hPositive,A,hZero,hAgree,mu,F,
       hM414Payload⟩
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_F_SELECTED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hM414Payload with ⟨hEarlier,oN,quarterTurn,R,Ru,hActions,hDelta,hSign,muG,G,hG,hMuG,hKer,hGAll,hLocal,epsilonTube,hM414Part01⟩
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_PAYLOAD_016 {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hM414Part01 with ⟨hEpsilonTube,hU,H,hForward,hPi,hNu,hCoordinates,hZeroSection,hOffRange,hOffK,hTimeContinuous,hTimeZero,hTimeAdd,hTimeOne,hRadius,E,hM414Part02⟩
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_PAYLOAD_032 {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hM414Part02 with ⟨hE,hDegree,Q,g,hCorrection,hEquiv,s0,hs0,hGZero,sInfinity,hsInfinity,hNormalInfinity,hApproxInfinity,hTauSmooth,hTauNormal,hPointBasis,hM414Part03⟩
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_PAYLOAD_048 {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hM414Part03 with ⟨unitNu,hUnitNu,b,hbUnit,psi,hPsi,phi,hPhi,hPhiZero,hPhiEquiv,hPhaseCompare,Ejoint,hJointFormula,hAnchor,Djoint,hJointCompare,hM414Part04⟩
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_PAYLOAD_064 {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hM414Part04 with ⟨hCarrierCompact,hCarrierClosed,hCarrierSubset,B,hBzero,hBradial,Gpolar,hGpolar,hGpolarOutside,hom,hHom,hNear,PsiPolar,hPsiPolar,hNearPsi,hClosedK,hM414Part05⟩
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_PAYLOAD_080 {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hM414Part05 with ⟨hCcompact,hCclosed,hCsubset,hSclosed,hNopen,hSN,hNS,hNearSmooth,aComplex,haSmooth,haClose,haEq,haNZ,PsiSmooth,hPsiSmooth,hPsiNorm,hM414Part06⟩
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_PAYLOAD_096 {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   rcases hM414Part06 with ⟨hPsiEq,hNearSmoothPsi,homSmooth,hHomLiteral,hHomFixed⟩
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_PAYLOAD_101 {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_PARENT_SELECTED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
   as_aux_lemma =>
     obtain ⟨hCompact,hEmbedding,hBound⟩ := actual_packet_compact_embedding_bound m hm h2 w P
     letI : CompactSpace P.Sigma := hCompact
@@ -2545,17 +1874,6 @@ let T : N → SphereChart.E4 := fun z => P.iSigma z.val.1 + z.val.2
         epsilonTube hEpsilonTube sInfinity (fun p => quarterTurn p (sInfinity p))
         hsInfinity hTauSmooth hNormalInfinity hTauNormal psi hPsi phi hPhi
         Ejoint hJointFormula Gpolar hNear
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_INWARD_SUPPLIED {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     let Contact : Set P.Sigma := {p | ‖P.iSigma p‖ = 1}
     let Outside : Type u := ULift.{u} {x : SphereChart.E4 // 1 < ‖x‖}
     let nuInward : P.Sigma → SphereChart.E4 := fun p =>
@@ -2564,17 +1882,6 @@ let T : N → SphereChart.E4 := fun z => P.iSigma z.val.1 + z.val.2
     let ExteriorClosed := physicalClosedExterior P.K
     obtain ⟨Lbar,hLbar,hLbarAgree⟩ :=
       actual_closed_exterior_lift P.K hKBound Gpolar outIncl hOutIncl L hL
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_CLOSED_LIFT_SUPPLIED {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     let atClosed : C(ExteriorClosed,Z) :=
       ⟨fun x => ULift.up x.val,continuous_uliftUp.comp continuous_subtype_val⟩
     let closedPolar : C(ExteriorClosed,Circle) := PsiPolar.comp atClosed
@@ -2608,17 +1915,6 @@ let T : N → SphereChart.E4 := fun z => P.iSigma z.val.1 + z.val.2
     obtain ⟨gauge,hGaugeSmooth,hGaugeSupport,hGaugeTSupport,hGaugePlateau,hGaugeOuter,hGaugeOutside⟩ :=
       exists_actual_tube_gauge U piTube nuTube hPi hNu angleInfinity hAngleSmooth
         Csmall hCcompact hCsubset (epsilonTube/16) (epsilonTube/8) (by linarith) (by linarith) hCr
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_GAUGE_SUPPLIED {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     have hGaugePoint (p : P.Sigma) (v : SphereChart.E4)
         (hv : v ∈ normalPlane P.Sigma P.iSigma p) (hn : ‖v‖ ≤ epsilonTube/16) :
         gauge (P.iSigma p + v) = angleInfinity p := by
@@ -2929,339 +2225,31 @@ let T : N → SphereChart.E4 := fun z => P.iSigma z.val.1 + z.val.2
         homSafe (t,x) = PsiRot x := by
       change actualCirclePhase ((t : ℝ) * dSmooth x.down) * PsiRot x = PsiRot x
       rw [hDprotect x.down hx,mul_zero,actualCirclePhase_zero,one_mul]
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_START {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_001 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨cSigma,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_002 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hM,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_003 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hiSmooth,hiImm,C,hCover,hMax,hPositive,A,hZero,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_011 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hAgree,mu,F,hEarlier,oN,quarterTurn,R,Ru,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_019 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hActions,hDelta,hSign,muG,G,hG,hMuG,hKer,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_027 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hGAll,hLocal,epsilonTube,hEpsilonTube,hU,H,hForward,hPi,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_035 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hNu,hCoordinates,hZeroSection,hOffRange,hOffK,hTimeContinuous,hTimeZero,hTimeAdd,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_043 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hTimeOne,hRadius,E,hE,hDegree,Q,g,hCorrection,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_051 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hEquiv,s0,hs0,hGZero,sInfinity,hsInfinity,hNormalInfinity,hApproxInfinity,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_059 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hTauSmooth,hTauNormal,hPointBasis,unitNu,hUnitNu,b,hbUnit,psi,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_067 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hPsi,phi,hPhi,hPhiZero,hPhiEquiv,hPhaseCompare,Ejoint,hJointFormula,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_075 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hAnchor,Djoint,hJointCompare,hCarrierCompact,hCarrierClosed,hCarrierSubset,B,hBzero,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_083 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hBradial,Gpolar,hGpolar,hGpolarOutside,hom,hHom,hNear,PsiPolar,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_091 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hPsiPolar,hNearPsi,hClosedK,hCcompact,hCclosed,hCsubset,hSclosed,hNopen,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_099 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hSN,hNS,hNearSmooth,aComplex,haSmooth,haClose,haEq,haNZ,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_107 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨PsiSmooth,hPsiSmooth,hPsiNorm,hPsiEq,hNearSmoothPsi,homSmooth,hHomLiteral,hHomFixed,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_115 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨outIncl,hOutIncl,L,hL,push,hPush,angleInfinity,hAngleSmooth,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_123 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hAngleContact,hNuSmooth,hNuNormal,hNuInward,delta,hDeltaPos,hDeltaQuarter,hPage,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_131 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨Lbar,hLbar,hLbarAgree,Mbar,hMbar,hMbarFixed,rho,hRho,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_139 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hRhoDelta,hRhoEps,gauge,hGaugeSmooth,hGaugePoint,hGaugeOutside,dSmooth,hDSmooth,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_147 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hDprotect,PsiRot,(fun _ => rfl),PsiSafe,hSafeSmooth,(fun _ => rfl),hSafeGerm,hSafeRay,?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_155 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     refine ⟨hAvoid,Lsafe,hLsafePhase,hSafeSheet,homRotate,(fun _ => rfl),homSafe,(fun _ => rfl),?_⟩
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_ASSEMBLY_BEFORE_163 {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     change ∀ (t : I) (x : Z), x.down.val ∈ Cprotect → homSafe (t,x) = PsiRot x
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_FINAL_GOAL_CHANGED {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
     exact hHomSafeFixed
-    run_tac do
-      liftM <| (show IO Unit from do
-        let stamp ← IO.monoMsNow
-        let msg := s!"M469_PROGRESS PUBLIC_TACTICS_DONE {stamp}"
-        let output ← IO.getStdout
-        output.putStrLn msg
-        output.flush
-        if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-          IO.FS.withFile logPath .append fun log => do
-            log.putStrLn msg
-            log.flush)
-  run_tac do
-    liftM <| (show IO Unit from do
-      let stamp ← IO.monoMsNow
-      let msg := s!"M469_PROGRESS PUBLIC_AUX_RETURNED {stamp}"
-      let output ← IO.getStdout
-      output.putStrLn msg
-      output.flush
-      if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-        IO.FS.withFile logPath .append fun log => do
-          log.putStrLn msg
-          log.flush)
 
 end KnotHolonomy.ProofExecution20261021.Task0304ActualPacketBoundarySafeCircle
 
-run_elab do
-  liftM <| (show IO Unit from do
-    let stamp ← IO.monoMsNow
-    let msg := s!"M469_PROGRESS SOURCE_DONE {stamp}"
-    let output ← IO.getStdout
-    output.putStrLn msg
-    output.flush
-    if let some logPath ← IO.getEnv "M469_PROGRESS_FILE" then
-      IO.FS.withFile logPath .append fun log => do
-        log.putStrLn msg
-        log.flush)
 

@@ -14,21 +14,7 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalSphereChargeAndItsSameKern
 
 universe u v
 
-private def recordBoundary (label : String) : IO Unit := do
-  let now ← IO.monoMsNow
-  let line := "B924:" ++ label ++ ":NOT_PASS " ++ toString now
-  let stderr ← IO.getStderr
-  stderr.putStrLn line
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d903d04702a0_B924_TIMED_BOUNDARIES.log" .append fun out => do
-      out.putStrLn line
-      out.flush
 
-run_cmd recordBoundary "IMPORTS_READY"
-
-run_cmd recordBoundary "BEGIN_EXACT_CONTRACT"
 
 theorem the_original_sphere_charge_and_its_same_kernel_exclude_subthreshold_energy :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -674,8 +660,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
       (hAxisChartVals false) hAxisMeas hRankSame hFinal hComplexM hGenerator hTraceSame
   exact ⟨hChern, hAxis, hEnergy⟩
 
-run_cmd recordBoundary "PUBLIC_DECLARATION_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereChargeAndItsSameKernelExcludeSubthresholdEnergy

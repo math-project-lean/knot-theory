@@ -3,18 +3,13 @@ import Pro002V004.OriginalEndGivenPacketTimeParallel
 import Pro002Resume.OriginalEndJointRankOneCoefficients
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Pro002Resume.OriginalEndRaisedTrace
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeD1CoordinateFrame
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeHodgeTwo
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 import Pro002Resume.OriginalEndRawChartPacket
 import Pro002Resume.OriginalEndSpatialDivergenceRow
-import Pro002Resume.OriginalEndMapDerivative
-import KnotHolonomy.ProofExecution20261113.AdjointHigherCovariantJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeEndFirstJetColorNorm
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002RealizationFiniteJetBound
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherNativeVanishingJets
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeHessianCoordinateExpression
 
 /- The existing LC and given product-packet modules are imported without
 duplicating their declarations. The following not-yet-validated units are

@@ -8,31 +8,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallHasItsAssembledPhysicalBesovNormalLift
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1060:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0013801ab246_B1060_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1060" then
-    IO.FS.withFile "B1060_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric Function
@@ -158,7 +140,6 @@ private theorem annulus_compact : IsCompact annulus :=
   (isCompact_closedBall (0 : X) (5/4)).of_isClosed_subset annulus_closed
     (fun _ hx => mem_closedBall_zero_iff.mpr hx.2)
 
-run_cmd recordBoundary "SAME_B954_CHART_AND_B1057_READ_LOCATE_THE_ORIGINAL_BOUNDARY_AND_CLOSED_ANNULUS"
 
 
 private abbrev dc (u : X → ℝ) (i : Fin 4) (x : X) :=
@@ -277,7 +258,6 @@ private theorem W₂_sum (p : ℝ) (hp : 2 < p) {u : I → X → ℝ}
       _ = _ := Finset.sum_comm
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib,hs₁,hs₃]
 
-run_cmd recordBoundary "FINITE_MINKOWSKI_FOR_THE_LITERAL_WITHIN_WEAK_JET_NORMS"
 
 
 private abbrev surfNorm (p : ℝ) (g : X → ℝ) : ℝ≥0∞ :=
@@ -387,7 +367,6 @@ private theorem physical_supplier (p : ℝ) (hp : 2 < p) :
   obtain ⟨hu,hc,hs,_,hT,_,he⟩ := hLift L hL hSupp h0
   exact ⟨u,hu,hc,hs,hT,he⟩
 
-run_cmd recordBoundary "ACTUAL_LOCALIZATIONS_AND_BOTH_ACTUAL_FLAT_AND_PHYSICAL_LIFTS_BOUND"
 
 private theorem bound_component {p A B M : ℝ} (hp : 2 < p) (hA : 0 < A) (hB : 0 < B)
     (hM : 0 < M) {g : X → ℝ} {h : Y → ℝ} {L : W → ℝ} {u : X → ℝ}
@@ -465,7 +444,6 @@ private theorem component (p : ℝ) (hp : 2 < p) (inc : Inc)
       exact (by norm_num : (0:ℝ) < 1/4).trans_le hb
     rw [hOut hv,hχ0,zero_mul]
 
-run_cmd recordBoundary "SAME_COMPONENTS_HAVE_PHYSICAL_SUPPORT_AND_THE_PARTITION_WEIGHTED_OUTWARD_TRACE"
 
 
 set_option linter.unusedTactic false in
@@ -537,6 +515,5 @@ let E4 := S4StereographicMetric.E4;
       _ = _ := (Finset.sum_mul _ _ _).symm
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallHasItsAssembledPhysicalBesovNormalLift

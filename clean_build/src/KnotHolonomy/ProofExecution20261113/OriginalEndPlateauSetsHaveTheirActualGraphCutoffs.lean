@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.TubeArclengthSpatialChart
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeOrthonormalFrame
-import KnotHolonomy.Dots.Development.GaugeGeometry.TangentFormRegularity
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 /-! Compact smooth graph cutoffs on the actual filled-axis and regular chart domains. -/

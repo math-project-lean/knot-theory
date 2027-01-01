@@ -14,24 +14,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalSphereCollarExtendsTheActualPhysicalTestFunction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B966:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f8020ec2bbed_B966_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B966" then
-    IO.FS.withFile "B966_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open S4StereographicMetric (E4 basis)
 
@@ -82,7 +64,6 @@ private theorem inverse_extension {U V : Set E4} (hV : IsOpen V)
       exact image_eq_zero_of_notMem_tsupport (by simpa only [hTopSupport] using hy)
     exact contDiffAt_const.congr_of_eventuallyEq hNear
 
-run_cmd recordBoundary "ACTUAL_COMPACT_ZERO_EXTENSION_AND_EXACT_AMBIENT_SUPPORT"
 private def directional (u : E4 → ℝ) (i : Fin 4) (x : E4) : ℝ :=
   fderiv ℝ u x (basis i)
 
@@ -163,7 +144,6 @@ private theorem directional_green_on_ball (v ψ : E4 → ℝ)
   rw [hOne, hTwo, first_directional_green v ψ hv hψ hs]
   simp only [neg_neg, mul_comm]
 
-run_cmd recordBoundary "ACTUAL_PHYSICAL_BALL_INTEGRATION_BY_PARTS"
 
 set_option linter.unusedTactic false in
 theorem the_actual_normal_inverse_chart_extends_its_compact_physical_test :
@@ -239,7 +219,6 @@ let E4 := S4StereographicMetric.E4;
       filter_upwards [hN] with y hy
       exact hPull hy
     exact congrArg (fun A : E4 →L[ℝ] ℝ => A (b i)) hNear.fderiv_eq
-  run_tac liftM (recordBoundary "SAME_B954_INVERSE_RADIUS_AND_INTERIOR_TEST_JET")
   have hRhs (f : E4 → ℝ) : (∫ x, f x * v x ∂μ) =
       ∫ z in P, Real.sqrt (Matrix.det (G O z)) * f (F O z) * φ z ∂m := by
     have ht : Continuous t := continuous_id.inner continuous_const
@@ -278,6 +257,5 @@ let E4 := S4StereographicMetric.E4;
     _ = -(∫ x, v x * d ψ i x ∂μ) := directional_green_on_ball v ψ hv hψ hψK hψB i
     _ = _ := congrArg Neg.neg (integral_congr_ae (ha0.mul EventuallyEq.rfl)).symm
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereCollarExtendsTheActualPhysicalTestFunction

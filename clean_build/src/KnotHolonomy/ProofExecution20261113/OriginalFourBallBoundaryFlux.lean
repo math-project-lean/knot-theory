@@ -14,18 +14,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFourBallBoundaryFlux
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B788:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ff0ad7d2130f_B788_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev S := ↥(Metric.sphere (0 : E) 1)
@@ -92,7 +80,6 @@ private theorem polar_integral (g : E → ℝ) (hg : Integrable g (volume : Meas
       simp_rw [hpow, smul_eq_mul]
       exact integral_subtype_comap measurableSet_Ioi (fun r : ℝ => r^3 * g (r • (u : E)))
 
-run_cmd recordBoundary "ACTUAL_SPHERE_AREA_AND_HAAR_POLAR_CHECKED"
 
 private def kernel (s : ℝ) : ℝ := deriv Real.smoothTransition s
 
@@ -236,7 +223,6 @@ private theorem divergence_continuousOn {O : Set E} {V : E → E}
   have hF := hV.continuousOn_fderiv_of_isOpen hO le_rfl
   exact (hF.clm_apply continuousOn_const).inner continuousOn_const
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_AND_DIVERGENCE_PRODUCT_CHECKED"
 
 private abbrev enlargedBall (δ : ℝ) : Set E := Metric.closedBall 0 (1 + δ)
 
@@ -299,7 +285,6 @@ private theorem cutoff_boundary_integrals {δ ε : ℝ} (hε : 0 < ε) (hεLe : 
     integral_sub (hWeighted.integrableOn_compact hK) hFluxOn] at hApply
   exact (sub_eq_zero.mp hApply).trans (setIntegral_eq_integral_of_forall_compl_eq_zero hFluxZero)
 
-run_cmd recordBoundary "ACTUAL_B215_CUTOFF_BALANCE_CHECKED"
 
 private theorem radial_substitution {ε : ℝ} (hε : 0 < ε) (φ : ℝ → ℝ) :
     (∫ r in Ioi (0 : ℝ), r^3 * (radialWeight ε r * φ r)) =
@@ -348,7 +333,6 @@ private theorem shell_integral_eq {ε : ℝ} (hε : 0 < ε) (V : E → E)
     r^3 * (radialWeight ε r * inner ℝ (V (r • (u : E))) (u : E))
   rw [radialFlux, norm_radius_smul u hr.le, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
 
-run_cmd recordBoundary "ACTUAL_RADIAL_R_CUBED_SUBSTITUTION_CHECKED"
 
 private theorem cutoff_divergence_limit {δ : ℝ} (hδ : 0 < δ)
     (ε : ℕ → ℝ) (hε : ∀ n, 0 < ε n)
@@ -388,7 +372,6 @@ private theorem cutoff_divergence_limit {δ : ℝ} (hδ : 0 < δ)
       change 0 = cutoff (ε n) x * divergence V x
       rw [cutoff_zero (hε n) (by linarith), zero_mul]
 
-run_cmd recordBoundary "EXACT_CLOSED_BALL_DOMINATED_LIMIT_CHECKED"
 
 private theorem shell_flux_limit {δ : ℝ} (hδ : 0 < δ)
     (ε : ℕ → ℝ) (hε : ∀ n, 0 < ε n) (hεLe : ∀ n, ε n ≤ δ)
@@ -471,7 +454,6 @@ private theorem shell_flux_limit {δ : ℝ} (hδ : 0 < δ)
   rw [hEnd] at hLimit
   exact hLimit.congr' (Eventually.of_forall fun n => (hOuter (ε n) (hεMem n)).symm)
 
-run_cmd recordBoundary "ACTUAL_SPHERE_PRODUCT_DOMINATED_LIMIT_CHECKED"
 
 private theorem exists_enlargement {O : Set E} (hO : IsOpen O) (hD : D ⊆ O) :
     ∃ δ : ℝ, 0 < δ ∧ enlargedBall δ ⊆ O := by
@@ -521,10 +503,8 @@ private theorem boundary_flux_eq {O : Set E} {V : E → E} (hO : IsOpen O)
   exact tendsto_nhds_unique hBall
     (hSphere.congr' (Eventually.of_forall fun n => (hSame n).symm))
 
-run_cmd recordBoundary "ORIGINAL_BOUNDARY_FLUX_LIMITS_IDENTIFIED"
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -543,7 +523,6 @@ let b := S4StereographicMetric.basis;
   Integrable outward σ ∧
   (∫ x in D, div x ∂(volume : Measure E4)) = ∫ u : S, outward u ∂σ
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro E4 unitBall sphere area basis
   refine ⟨sphere_total_area, ?_⟩
   intro O V hO hD hV div outward
@@ -562,7 +541,5 @@ let b := S4StereographicMetric.basis;
   exact ⟨hDiv, hOutward, boundary_flux_eq hO hD hV⟩
 
 
-run_cmd recordBoundary "ORIGINAL_POSITIVE_FLUX_THEOREM_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFourBallBoundaryFlux

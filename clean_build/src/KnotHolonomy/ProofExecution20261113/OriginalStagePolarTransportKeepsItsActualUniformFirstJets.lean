@@ -62,7 +62,7 @@ def ExpectedActualStageTargetFrameMatrixKeepsItsSameUniformFirstJets : Prop :=
     TendstoUniformlyOn (fun n x => fderiv ℝ (kn n) x) (fun x => fderiv ℝ k x) atTop K
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 500000
 
 open OriginalCoulombPolarComparisonHasItsSameQuantitativeJets

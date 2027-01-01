@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304CanonicalInwardDifferentialSmooth
 import KnotHolonomy.ProofExecution20261021.Task0304PhysicalCompactSeifertBundle
-import KnotHolonomy.Geometry.SurfaceNativeDiskRecognition
-import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
-import TauCeti.KnotTheory.SmoothCircle
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Analysis.InnerProductSpace.PiL2

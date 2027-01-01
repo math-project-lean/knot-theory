@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalGaussFillingHasItsActualSignedCrossSheetRoots
 import KnotHolonomy.ProofExecution20261113.OriginalDiskOrderedSignsReadItsSignedDoubleImages
-import KnotHolonomy.Dots.Development.ImmersedCobordism.SignedCounts
 import Mathlib.Algebra.BigOperators.Finprod
 
 noncomputable section

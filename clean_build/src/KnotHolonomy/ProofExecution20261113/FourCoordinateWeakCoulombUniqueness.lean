@@ -17,23 +17,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateWeakCoulombUniqueness
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B376:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5bdae4e88085_B376_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B376" then
-    IO.FS.withFile "B376_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev μ : Measure E4 := volume
@@ -102,7 +85,6 @@ private theorem scalarLaplacian_singleTest (i j : Fin 4) (φ : E4 → ℝ) (x : 
   · simp only [singleTest, ite_eq_left hj]
   · simp only [singleTest, ite_eq_right hj, scalarLaplacian_zero]
 
-run_cmd recordBoundary "EXACT_SINGLE_COMPONENT_TEST_AND_COMPACT_LAPLACIAN_END"
 
 set_option linter.unusedVariables false in
 theorem original_flat_coulomb_distribution_operator_injective :
@@ -174,9 +156,7 @@ theorem original_flat_coulomb_distribution_operator_injective :
   filter_upwards [hZero] with x hx
   exact sub_eq_zero.mp hx
 
-run_cmd recordBoundary "ORIGINAL_COMPONENTWISE_WEAK_COULOMB_INJECTIVITY_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakCoulombUniqueness
 

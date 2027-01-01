@@ -19,20 +19,6 @@ set_option maxHeartbeats 1400000
 
 open scoped _root_.Topology
 
-private def b574Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B574:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_76d302c200d9_B574_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B574" then
-    IO.FS.withFile "B574_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b574Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.S4IdentityHeatIndexGluing
 
@@ -136,7 +122,6 @@ private theorem alternating_basis_value {V : Type*} [AddCommGroup V] [Module ℝ
     a e = (m.compAlternatingMap b.det) e := DFunLike.congr_fun hAll e
     _ = _ := by simp [m, Complex.real_smul]
 
-run_cmd b574Boundary "ALTERNATING_WEDGE_HELPERS"
 
 theorem round_original_wedge_trace_covariant_on_all_frames :
 let S4 := S4StereographicMetric.S4;
@@ -179,7 +164,6 @@ let K := Matrix (Fin 2) (Fin 2) ℂ;
           ((S4OutwardRoundVolume.outwardRoundVolume p).toAlternatingMap e : ℂ) * a b
         rw [hVol]
 
-run_cmd b574Boundary "DECLARATION_1"
 
 private theorem trace_mul_norm_bound {I : Type*} [Fintype I]
     (G R : Matrix I I ℂ) (A B : ℝ) (hA : 0 ≤ A)
@@ -256,8 +240,6 @@ let M := Matrix I I ℂ;
   obtain ⟨h0, h1, hCoeff⟩ :=
     S4IdentityFilteredHeatCoefficient.native_identity_heat_density p e he
       (fun i j => F (e i) (e j)) hSkew U0 U1 U2 LV LL C hU0 hU1 hLV hLL hU2
-  run_tac do
-    liftM (b574Boundary "SAME_AGY05_TRACE_COEFFICIENT")
   have hDiff : str H - (-w / (8 * (Real.pi : ℂ) ^ 2)) =
       (((4 * (Real.pi : ℂ) * (t : ℂ)) ^ 2)⁻¹) * str R := by
     rw [← hCoeff]
@@ -278,7 +260,6 @@ let M := Matrix I I ℂ;
     _ = _ := by
       field_simp [Real.pi_ne_zero, ne_of_gt ht] <;> ring
 
-run_cmd b574Boundary "DECLARATION_2"
 
 theorem round_identity_integral_right_limit :
 let S4 := S4StereographicMetric.S4;
@@ -319,7 +300,6 @@ let μ := S4RoundVolume.roundVolume;
   · filter_upwards [hPos, hLt] with t htp htδ
     exact hBound t htp htδ
 
-run_cmd b574Boundary "DECLARATION_3"
 
 theorem round_identity_same_kernel_dimension_from_curvature.{u} :
 let S4 := S4StereographicMetric.S4;
@@ -403,8 +383,6 @@ let M := Matrix I I ℂ;
       (U0 p) (U1 p) (U2 p) (LV p) (LL p) (H t p) (R t p) (C p)
       Gmax B t ht hGmax hB (hData p) (hH t p ht htδ) (hG p) (fun i j => hR t p i j ht htδ)
   have hLimit := (round_identity_integral_right_limit f g cBound δ hcBound hδ hg hIntegrable hPoint).2
-  run_tac do
-    liftM (b574Boundary "SAME_CURVATURE_RIGHT_LIMIT")
   have hTrace (t : ℝ) (ht : 0 < t) :
       (∫ p, f t p ∂μ) = -(Module.finrank ℂ V : ℂ) := by
     have h := (hSpectral t ht).trans (hChar t ht)
@@ -432,8 +410,6 @@ let M := Matrix I I ℂ;
   intro p e
   rw [hVolume p (b p) (hOriented p) (hBasis p) e, ha p (b p)]
 
-run_cmd b574Boundary "DECLARATION_4"
 
-run_cmd b574Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4IdentityHeatIndexGluing

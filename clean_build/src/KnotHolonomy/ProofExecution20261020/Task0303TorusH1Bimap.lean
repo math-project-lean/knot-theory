@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261020.Task0303TorusFirstH1
 import KnotHolonomy.ProofExecution20261020.Task0303TorusSecondH1
-import KnotHolonomy.Handoff20261011.IntegralHurewiczEquiv
 import Mathlib.GroupTheory.Coset.Defs
 import Mathlib.GroupTheory.Abelianization.Defs
 

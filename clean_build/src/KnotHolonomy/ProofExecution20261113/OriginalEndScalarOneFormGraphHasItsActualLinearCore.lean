@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEndScalarCoreLiftsOnItsActualCommonTubeCharts
-import KnotHolonomy.ProofExecution20261113.SmoothFirstCovariantTensor
-import KnotHolonomy.FullContracts20261013.CovariantSobolevZero
 
 noncomputable section
 

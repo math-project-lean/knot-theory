@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261018.Task0302TorusRelativeTriangle
 import KnotHolonomy.Handoff20261011.IntegralHurewiczSphereEquator
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
 
 /-! The actual closed square, its unique lift of the original torus sample,
 and its actual maps of point-complement pairs. The original B parametrization

@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCyclicCoverTransfersTheActualRoundCurvatureIntegral
 import KnotHolonomy.ProofExecution20261113.OriginalCurvatureSquarePullsBackByItsActualOrientedDeterminant
-import KnotHolonomy.ProofExecution20261113.OriginalRadiusPreservingAngularMapHasPositiveCoverJacobian
-import KnotHolonomy.ProofExecution20261113.OriginalRadiusPreservingKillingGaugeDescendsItsActualClutch
 
 noncomputable section
 open Set Filter Function MeasureTheory KnotHolonomy.ProofExecution20261113
@@ -14,24 +12,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalKillingCurvaturesGiveTheActualCoverIntegralIdentity
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B848:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6bfd8795d7ca_B848_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B848" then
-    IO.FS.withFile "B848_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E5 := S4StereographicMetric.E5
@@ -154,7 +134,6 @@ private theorem regular_chart {p : S} (hp : z5 (p : E5) ≠ 0) :
     2 * x 3 / S4StereographicMetric.denominator x := rfl
   simp [z5, hA, hB, h2, h3]
 
-run_cmd recordBoundary "ACTUAL_KILLING_INVERSE_AND_ORIGINAL_REGULAR_CHART"
 
 
 private abbrev directionDerivative (i : Fin 4) (f : E4 → K) (x : E4) :=
@@ -208,7 +187,6 @@ private theorem angular_wedge (n ell : ℕ) (hEll : 0 < 2 * ell) (hLt : 2 * ell 
         wedge Adown (angular n x) := hPull x hx
   rw [wedge_germ hConnection hx, hExact, hDet x hx, Complex.ofReal_natCast]
 
-run_cmd recordBoundary "ACTUAL_ORIENTED_CURVATURE_PULLBACK_AND_OPEN_GERM"
 
 
 
@@ -309,6 +287,5 @@ let weight := S4StereographicMetric.conformalDensity;
   exact ⟨hPoint, hTransfer up down hDownMeas (fun p hp => hPoint p hp)⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalKillingCurvaturesGiveTheActualCoverIntegralIdentity

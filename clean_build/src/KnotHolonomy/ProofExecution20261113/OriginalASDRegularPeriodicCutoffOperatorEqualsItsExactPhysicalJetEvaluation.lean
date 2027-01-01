@@ -1,12 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicH2ReturnsByItsSamePhysicalCutoff
-import KnotHolonomy.ProofExecution20261113.OriginalASDSamePeriodicRealScalarJetsHaveSmoothPhysicalFourierCores
-import KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise InnerProductSpace
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -16,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicCutoffOp
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1253:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_71c76c3831c3_B1253_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -125,7 +111,6 @@ let dir := fun i : Fin 4 => EuclideanSpace.single i (1 : ℝ);
               fun x => ads (Pper (Scut f) (chartInv x))
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev V4 := Model 4
 private abbrev Slots (A : Type*) := A × (Fin 4 → A) × (Fin 4 → Fin 4 → A)
@@ -326,7 +311,6 @@ private theorem pointJets_cutoff {A : Type*} [NormedAddCommGroup A] [NormedSpace
       (congrArg₂ (· + ·) (along_mul hχ (along_smooth hf (axisDir j)) (axisDir i) x)
         (along_mul (along_smooth hχ (axisDir j)) hf (axisDir i) x))
 
-run_cmd recordBoundary "CONTINUOUS_JET_EVALUATION_AND_EXACT_SMOOTH_CHAIN_LEIBNIZ"
 
 
 private theorem finite_ae_subsequence {X A I : Type*} [MeasurableSpace X]
@@ -420,7 +404,6 @@ private theorem normalized_cutoff_identity_of_limit
   exact tendsto_nhds_unique_of_forall (hL.continuousAt.tendsto.comp hj)
     (hR.continuousAt.tendsto.comp hj) hEq
 
-run_cmd recordBoundary "ACTUAL_AFFINE_HAAR_AND_CLOSED_FINITE_JET_IDENTITY"
 
 
 private theorem ae_lp_add {X F : Type*} [MeasurableSpace X] [NormedAddCommGroup F] {μ : Measure X}
@@ -470,7 +453,6 @@ theorem the_same_regular_periodic_operator_of_the_cutoff_is_the_literal_physical
     simpa only [add_sub_cancel_left, Laff.symm_apply_apply, affineBack] using hh
   refine ⟨hRight,?_⟩
   intro f
-  run_tac liftM (recordBoundary "ACTUAL_B1174_HAAR_AND_EXACT_AFFINE_RIGHT_INVERSE")
   let coreJet (g : H) (z : Tor) : Slots A :=
     (J0 g z, fun i => D i g z, fun i j => T i j g z)
   have hScut : ∀ᵐ z ∂muT,
@@ -515,7 +497,6 @@ theorem the_same_regular_periodic_operator_of_the_cutoff_is_the_literal_physical
     filter_upwards [h] with z hz
     rw [hOp]
     simpa only [Pi.add_apply, Pi.neg_apply, normJetEval, coreJet] using hz
-  run_tac liftM (recordBoundary "SAME_SCUT_AND_ACTUAL_PERIODIC_EVALUATION_READ")
   obtain ⟨v,U,U1,U2,hSmooth,hRead,hRead1,hRead2,_,hLim,hLim1,hLim2⟩ :=
     OriginalASDSamePeriodicRealScalarJetsHaveSmoothPhysicalFourierCores.the_same_real_periodic_H2_resolvent_has_an_actual_smooth_physical_core
       r J0 D T hJ hD hT f
@@ -548,7 +529,6 @@ theorem the_same_regular_periodic_operator_of_the_cutoff_is_the_literal_physical
     have hMain := h0.prodMk_nhds ((tendsto_pi_nhds.mpr h1).prodMk_nhds
       (tendsto_pi_nhds.mpr (fun i => tendsto_pi_nhds.mpr (h2 i))))
     exact hMain.congr' (Eventually.of_forall fun n => hMeas (ns n))
-  run_tac liftM (recordBoundary "ACTUAL_B1149_SIMULTANEOUS_21_SLOT_AE_SUBSEQUENCE")
   have hOnQ : ∀ᵐ x ∂muHaar, x ∈ Q := ae_restrict_mem hQ.isClosed.measurableSet
   filter_upwards [hOnQ, hAE hConvergence, hAE hScut, hAE (hPer (Scut f)),
     hEval (returnedJets f), hR0 f, ae_all_iff.mpr (hR1 f),
@@ -610,7 +590,6 @@ theorem the_same_regular_periodic_operator_of_the_cutoff_is_the_literal_physical
     _ = ads (Pper (Scut f) (chartInv x)) := congrArg ads hOperator.symm
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_regular_periodic_operator_of_the_cutoff_is_the_literal_physical_jet_evaluation
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicCutoffOperatorEqualsItsExactPhysicalJetEvaluation

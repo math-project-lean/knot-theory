@@ -4,7 +4,7 @@ noncomputable section
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric KnotHolonomy.FullContracts20261013 MeasureTheory Set Filter
 open scoped _root_.Topology ContDiff ENNReal BigOperators Matrix Matrix.Norms.Elementwise BoundedContinuousFunction
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -254,7 +254,6 @@ private theorem exact_local_mass {X : Type} [MeasurableSpace X] {μ ν : Measure
 private def recordBoundary (label : String) : IO Unit :=
   IO.eprintln ("B931:" ++ label ++ ":NOT_PASS")
 
-#eval recordBoundary "EXACT_SAME_B503_SUBSEQUENCE_BEGIN"
 
 theorem the_same_actual_rescaled_curvature_has_its_local_physical_energy_limit :
 let μ : Measure E4 := volume;
@@ -513,9 +512,7 @@ let μ : Measure E4 := volume;
     (tendsto_congr' hmass).2 tendsto_const_nhds
   exact tendsto_nhds_unique hLimit hConst
 
-#eval recordBoundary "SAME_WEIGHTED_CURVATURE_AND_MASS_END"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRescaledCurvatureHasItsSameLocalEnergyLimit
 
-#eval IO.eprintln "B931:SOURCE_EOF:NOT_PASS"
 

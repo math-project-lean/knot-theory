@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.BirthNativeCollarFamily
-import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarScalarExtension
-import KnotHolonomy.Dots.Development.FlatCorrespondence.GaugePullbackNaturality
 
 /-!
 The relative birth collar gauge extends to the whole actual complement by

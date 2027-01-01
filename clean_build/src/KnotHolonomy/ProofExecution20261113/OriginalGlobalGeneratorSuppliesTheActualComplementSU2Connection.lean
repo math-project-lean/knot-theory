@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalGlobalGeneratorSuppliesTheActualComplementDiagonalConnection
-import KnotHolonomy.ProofExecution20261113.OriginalTrivialNormalResidueHasItsActualGlobalGenerator
 
 noncomputable section
 open Set Filter Bundle Manifold

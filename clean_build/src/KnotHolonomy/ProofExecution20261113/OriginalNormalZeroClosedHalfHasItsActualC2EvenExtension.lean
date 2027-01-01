@@ -12,7 +12,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalZeroClosedHalfHasItsActualC2EvenExtension
 
-#eval IO.eprintln "B1032:START:NOT_PASS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -141,7 +140,6 @@ private theorem derivative_piece_basis (η : ℝ) (f : X → ℝ) (x : X) (i : F
   rw [reflect_basis, map_smul]
   rfl
 
-#eval IO.eprintln "B1032:ORIGINAL_REFLECTION_AND_HALVES:NOT_PASS"
 
 private theorem c1_reflection (η : ℝ) (f : X → ℝ) (hf : ContDiffOn ℝ 1 f P)
     (hVal : ∀ x, height x = 0 → η * f x = f x)
@@ -219,7 +217,6 @@ private theorem c1_reflection (η : ℝ) (f : X → ℝ) (hf : ContDiffOn ℝ 1 
       rw [derivative_piece_basis]
       simp [extend, hx]
 
-#eval IO.eprintln "B1032:ONE_DERIVATIVE_GLUES_ON_THE_PLANE:NOT_PASS"
 
 
 private theorem height_line (x : X) (r : ℝ) (i : Fin 4) :
@@ -284,7 +281,6 @@ private theorem mixed_components_agree {u : X → ℝ} (hu : ContDiffOn ℝ 2 u 
   rw [second_component hu hx, second_component hu hx]
   exact hSym.eq (b j) (b i)
 
-#eval IO.eprintln "B1032:WITHIN_HESSIAN_AT_THE_PLANE:NOT_PASS"
 
 private theorem c2_from_components {f : X → ℝ} (hf : ContDiff ℝ 1 f)
     (h : ∀ i, ContDiff ℝ 1 (d f i)) : ContDiff ℝ 2 f := by
@@ -339,7 +335,6 @@ private theorem compact_support_by_reflection (u : X → ℝ) {r : ℝ}
   exact ⟨(isCompact_closedBall (0 : X) r).of_isClosed_subset (isClosed_tsupport _)
     (hBound.trans Metric.ball_subset_closedBall), hBound⟩
 
-#eval IO.eprintln "B1032:LITERAL_SUPPORT_IN_THE_SAME_BALL:NOT_PASS"
 
 
 theorem original_homogeneous_normal_closed_half_extends_with_its_literal_two_jets :
@@ -413,6 +408,5 @@ let E4 := S4StereographicMetric.E4;
   · intro r _ hBall
     exact compact_support_by_reflection u hBall
 
-#eval IO.eprintln "B1032:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNormalZeroClosedHalfHasItsActualC2EvenExtension

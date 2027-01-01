@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalDeckFirstLineHasItsSameAdaptedDiskFrames
-import KnotHolonomy.ProofExecution20261113.S4OriginalFirstLineIsParallelOnItsPhysicalDisks
 import KnotHolonomy.ProofExecution20261113.OriginalFirstLineCurvatureIsTheCurlOfItsDiskConnection
 import KnotHolonomy.ProofExecution20261113.S4OriginalFixedAxisCurvatureInItsOrientedDisks
 import KnotHolonomy.ProofExecution20261113.OriginalNativeUnitaryFrameNormalizesItsOwnDeterminant
@@ -28,17 +27,6 @@ private abbrev E4 := S4StereographicMetric.E4
 private abbrev Disk := EuclideanSpace ℝ (Fin 2)
 private abbrev Ambient (n : ℕ) := EuclideanSpace ℂ (Fin n)
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B813:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c3de081654d2_B813_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev FiberModel := ASDSectors.SU2Model
@@ -199,7 +187,6 @@ private theorem native_orthonormal_reconstruction (E : NativeSU2Bundle.{u} S4)
     (hv.linearIndependent.span_eq_top_of_card_eq_finrank hdim).ge
   simpa only [OrthonormalBasis.coe_mk] using (OrthonormalBasis.mk hv hvSpan).sum_repr' w
 
-run_cmd recordBoundary "ORIGINAL_PAIRING_AND_FIBRE_ALGEBRA"
 
 private def physicalChart (c : Bool) : OpenPartialHomeomorph Sphere E4 :=
   if c then RoundS4CyclicGeometry.chartInfinityOPH else RoundS4CyclicGeometry.chartZeroOPH
@@ -344,7 +331,6 @@ private theorem disk_columns_smooth {q : Disk → S4} (hq : ContMDiff 𝓘(ℝ, 
     exact contMDiffAt_vectorSpace_iff_contDiffAt.mpr contDiffAt_const
   exact (hq.contMDiff_tangentMap (by simp)).comp hconst
 
-run_cmd recordBoundary "ORIGINAL_DISK_READBACK_AND_FIXED_FIRST_COLUMN_NORMALIZATION"
 
 private theorem smooth_matrix_product {O : Set Disk} {f g : Disk → Mat}
     (hf : ContDiffOn ℝ ∞ f O) (hg : ContDiffOn ℝ ∞ g O) :
@@ -456,7 +442,6 @@ private theorem chart_read_lift_cast (E : NativeSU2Bundle.{u} S4) (a : S4)
   subst p'
   rfl
 
-run_cmd recordBoundary "SAME_CHART_FRAME_DIAGONALIZES_ACTUAL_NATIVE_LINEAR_ACTION"
 
 set_option linter.unusedVariables false in
 set_option linter.unusedTactic false in
@@ -684,7 +669,6 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
         E A hA hC).1 W₁ s hW₁ hSmooth 0 0
     have hcol := disk_columns_smooth hq (b i)
     exact (hCoef.comp hcol.contMDiffOn (fun x hx => hMap x hx)).contDiffOn
-  run_tac do liftM (recordBoundary "ACTUAL_NORMALIZED_FRAME_AND_SMOOTH_NATIVE_BETA")
   refine ⟨hW₁,hMap,fun i => ⟨he i,hSmooth i,hβSmooth i⟩,?_⟩
   intro x hx
   let a := q x
@@ -764,7 +748,6 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
           ((proj (ax x)).comp (t.symmL ℂ (q x)).toLinearMap))) v
     rw [mat_read_map]
     exact h
-  run_tac do liftM (recordBoundary "ACTUAL_DECK_MATRIX_IN_FIXED_FRAME_AND_SAME_B778_PROJECTOR")
   let Em : X → Mat := fun y => Wm y * Qfirst
   let Rm : X → Mat := fun y => Qfirst * Vm y
   let cov (i : Fin 2) (y : X) := fderiv ℝ Em y (b i) + Γ i y * Em y
@@ -841,6 +824,5 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
   exact ⟨hs0,(hNormalized x hx).2.1,(hNormalized x hx).2.2.1,
     (hLine x hx).1,(hLine x hx).2,hAline 0,hAline 1,hCurlScaled⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAxisFramesGiveTheLiteralLineConnectionCurl

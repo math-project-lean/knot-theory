@@ -15,20 +15,6 @@ set_option maxHeartbeats 1400000
 
 open scoped _root_.Topology
 
-private def b571Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B571:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9317d374f764_B571_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B571" then
-    IO.FS.withFile "B571_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b571Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.S4OriginalRotationCliffordContraction
 
@@ -75,7 +61,6 @@ private theorem transported_round_basis (θ : ℝ) (p : RoundS4CyclicGeometry.S4
   intro i j
   rw [hImage i, hImage j, hRound, hb i j]
 
-run_cmd b571Boundary "ACTUAL_TRANSPORTED_ROUND_BASIS"
 
 
 theorem same_original_rotation_preserves_twisted_clifford_contraction.{u} :
@@ -118,8 +103,6 @@ let S4 := RoundS4CyclicGeometry.S4;
   obtain ⟨P, M, hP, hM, hPlus, hMinus⟩ :=
     S4ExactTwistedDeckFiberIsometry.same_original_spin_and_fundamental_action_isometric_and_clifford E θ p D
   obtain ⟨b, c, hb, hc, hImage⟩ := transported_round_basis θ p
-  run_tac do
-    liftM (b571Boundary "SAME_CHIRAL_ISOMETRIES")
   refine ⟨P, M, hP, hM, hPlus, hMinus, ?_, ?_⟩
   · intro J K hJet
     have hFrom := S4TwistedDiracContraction.contraction_frame_independent.1 E p b hb J
@@ -133,7 +116,7 @@ let S4 := RoundS4CyclicGeometry.S4;
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hPlus (b i) (J (b i)), hImage i, hJet (b i)]
   · run_tac do
-      liftM (b571Boundary "ACTUAL_PLUS_CONTRACTION")
+      pure ()
     intro J K hJet
     have hFrom := S4TwistedDiracContraction.contraction_frame_independent.2 E p b hb J
     have hTo := S4TwistedDiracContraction.contraction_frame_independent.2 E q c hc K
@@ -146,6 +129,5 @@ let S4 := RoundS4CyclicGeometry.S4;
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hMinus (b i) (J (b i)), hImage i, hJet (b i)]
 
-run_cmd b571Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalRotationCliffordContraction

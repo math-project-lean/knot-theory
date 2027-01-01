@@ -19,23 +19,6 @@ set_option maxRecDepth 4096
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateLocalEllipticEnergy
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B295:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c7e4106b65f2_B295_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B295" then
-    IO.FS.withFile "B295_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coord := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev Lebesgue := (volume : Measure E4)
@@ -88,7 +71,6 @@ private theorem sqrt_integral_eq_norm {g : E4 → Coord} (hg : MemLp g 2 Lebesgu
     rw [hx]
   rw [hIntegral, integral_lp_norm_sq, Real.sqrt_sq (norm_nonneg _)]
 
-run_cmd recordBoundary "ACTUAL_COMPACT_L2_AND_INTEGRAL_NORM_END"
 
 private theorem finite_coefficient_bound (A : Fin 4 → Coord →L[ℂ] Coord)
     (v : Fin 4 → Coord) (a : ℝ) (hA : (∑ i : Fin 4, ‖A i‖ ^ 2) ≤ a) :
@@ -124,7 +106,6 @@ private theorem norm_frozen_le
   rw [hLp]
   exact (norm_sub_le X (Y + Z)).trans (add_le_add le_rfl (norm_add_le Y Z))
 
-run_cmd recordBoundary "FINITE_CAUCHY_SCHWARZ_AND_ACTUAL_L2_TRIANGLE_END"
 
 theorem local_frozen_symbol_gradient_bound :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -236,7 +217,6 @@ theorem local_frozen_symbol_gradient_bound :
     ‖hPLp.toLp P‖ + M * Real.sqrt (∫ x : E4, ‖f x‖ ^ 2 ∂Lebesgue)
   nlinarith only [hBoth]
 
-run_cmd recordBoundary "ACTUAL_FROZEN_ENERGY_PERTURBATION_ABSORBED_END"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateLocalEllipticEnergy
 

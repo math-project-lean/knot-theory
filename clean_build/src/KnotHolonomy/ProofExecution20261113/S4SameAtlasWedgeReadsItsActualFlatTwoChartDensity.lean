@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4SameReconstructedAtlasReadsItsActualStereographicEnergy
-import KnotHolonomy.ProofExecution20261113.OriginalNativeSphereCurvatureHasItsSamePhysicalEnergy
 
 noncomputable section
 

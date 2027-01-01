@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002RealizationNativeTargetDimension
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherNativeTargetCore
-import KnotHolonomy.ProofExecution20261113.CFCMetricReadout
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

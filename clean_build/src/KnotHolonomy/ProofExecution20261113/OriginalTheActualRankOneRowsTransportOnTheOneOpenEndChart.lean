@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheOneMatrixTransportGivesItsWholeQuaternionTimeRow
 import KnotHolonomy.ProofExecution20261113.OriginalTheSameUncutClockGivesTheActualSmoothInverseOnBothEnds
-import Pro002Resume.OriginalEndJointRankOneCoefficients
 
 noncomputable section
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.CompletionAmbientSmoothAtlas
 import KnotHolonomy.ProofExecution20261113.CompletionSourceSmoothAtlas
-import KnotHolonomy.ProofExecution20261113.CompletionSourceCollarDiffeomorphisms
 import KnotHolonomy.ProofExecution20261113.CompletionSurfaceTopology
 import Mathlib.Geometry.Manifold.Immersion
 

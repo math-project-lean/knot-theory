@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -18,18 +18,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1262:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_66c9c776b65a_B1262_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -63,7 +51,6 @@ let χ := fun (n : ℕ) (x : V) =>
           -(∫ x : V, inner ℝ (u x) (fderiv ℝ ψ x (d i)) ∂μ)
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 open KnotHolonomy.Dots.Development.SingularAnalysis
@@ -134,7 +121,6 @@ private theorem normal_lintegral_on_compact_le (Q : Set V4) (hQ : IsCompact Q) :
       exact congrArg (fun t => volume D * t)
         (Complex.orthonormalBasisOneI.repr.measurePreserving.lintegral_comp hF)
 
-run_cmd recordBoundary "SAME_REAL_TANGENT_NORMAL_HAAR_AND_AXIS_NULL"
 
 private def width (n : ℕ) : ℝ := (n : ℝ) + 1
 
@@ -194,7 +180,6 @@ private theorem plane_energy_along_width :
     simpa only [ENNReal.ofReal_zero,Function.comp_def] using (ENNReal.continuous_ofReal.tendsto 0).comp he
   exact ht.congr fun n => (planeEnergy_lintegral (width_pos n)).symm
 
-run_cmd recordBoundary "LITERAL_LOG_CUTOFF_SMOOTH_SUPPORT_AND_ENERGY"
 
 
 private theorem eLpNorm_two_eq_sqrt {F : Type u} [NormedAddCommGroup F]
@@ -316,7 +301,6 @@ private theorem cutoff_derivative_term_tends {F : Type u} [NormedAddCommGroup F]
   apply norm_tends_from_squares μ a (fun n => (ha n).aestronglyMeasurable)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hTop (fun _ => zero_le) hb
 
-run_cmd recordBoundary "EXACT_VALUE_AND_LOG_ENERGY_L2_LIMITS"
 
 
 private def AxisTest {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -398,7 +382,6 @@ private theorem cutoff_test_limits {F : Type u} [NormedAddCommGroup F] [NormedSp
   rw [hsplit n]
   exact eLpNorm_add_le (by norm_num)
 
-run_cmd recordBoundary "EXACT_VALUE_AND_FOUR_FIRST_JET_NORM_LIMITS"
 
 private theorem pairing_L2 {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {μ : Measure V4} {f g : V4 → F} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
@@ -447,7 +430,6 @@ private theorem extend_test_identity {F : Type u}
     (fun n => test_fderiv_memLp (hCut n) v) hDLp (hDerivative v)).neg
   exact tendsto_nhds_unique hLeft (hRight.congr fun n => (hAway _ (hCut n)).symm)
 
-run_cmd recordBoundary "SAME_MEASURED_WEAK_TESTS_ON_THE_FULL_AXIS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -465,7 +447,6 @@ theorem the_actual_deleted_axis_does_not_change_the_measured_weak_first_chart_je
   · intro w dw hw hdw hAway i f hf
     exact extend_test_identity hw (hdw i) (coordDir i) (hAway i) f hf
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_deleted_axis_does_not_change_the_measured_weak_first_chart_jets
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredWeakFirstJetsExtendAcrossTheActualDeletedAxis

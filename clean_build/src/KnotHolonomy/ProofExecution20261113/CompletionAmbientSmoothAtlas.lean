@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.InteriorManifoldCharting
 import KnotHolonomy.ProofExecution20261113.CompletionSeamTopology
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalCollarDiffeomorphisms
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas

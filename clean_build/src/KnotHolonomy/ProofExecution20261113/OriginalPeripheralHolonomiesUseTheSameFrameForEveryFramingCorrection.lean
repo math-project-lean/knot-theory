@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalPeripheralPairUsesOneRadialPathAtEveryPositiveTubeRadius
-import KnotHolonomy.ProofExecution20261018.Task0204RadialLongitude
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementGaugeClassification
 import KnotHolonomy.FullContracts20261013.FloerConstruction
 
 noncomputable section

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSignedTubeCurvatureHasItsActualTwoSlotEnergy
 import KnotHolonomy.ProofExecution20261113.OriginalUnclockedEndTubeHasItsGeometricCartanCurvature
-import KnotHolonomy.ProofExecution20261113.AdjointUnitaryConjugation
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 

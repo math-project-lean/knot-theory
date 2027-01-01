@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeSeamOpenCharts
-import KnotHolonomy.ProofExecution20261021.Task0304ActualOrientedCoverAssembly
 import Batteries.Tactic.OpenPrivate
 
 /-! A positive ordinary atlas on every ONE supplied ball-safe packet.

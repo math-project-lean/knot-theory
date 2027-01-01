@@ -47,23 +47,6 @@ private abbrev AmbientTensor := H4 ⊗[ℂ] GaugeModel
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B197:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_fde527d02cf5_B197_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B197" then
-    IO.FS.withFile "B197_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev projectedDirection (i : Fin 5) (p : S4) : TangentSpace (𝓡 4) p :=
   S4NativeProjectedConnection.tangentProjection p (EuclideanSpace.single i (1 : ℝ))
@@ -94,7 +77,6 @@ private theorem matrix_native_product_apply (m n : SpinMatrix) (z : H4) :
   rw [Matrix.toLpLin_mul_same] <;>
     simp only [LinearMap.comp_apply, Matrix.toLpLin_apply, S4ProjectorFrames.pact]
 
-run_cmd recordBoundary "SPIN_MATRIX_MAP_END"
 
 private theorem embed_doubleCliffordPlus
     (E : ASDSectors.NativeSU2Bundle.{u} S4) (p : S4) (v w : TangentSpace (𝓡 4) p)
@@ -150,7 +132,6 @@ private theorem embed_doubleCliffordMinus
   | add s t hs ht =>
     simp only [map_add, hs, ht]
 
-run_cmd recordBoundary "DOUBLE_CLIFFORD_EMBEDDING_END"
 
 private theorem split_spin_gauge_action (m n : SpinMatrix)
     (g : GaugeModel →ₗ[ℂ] GaugeModel) (z : AmbientTensor) :
@@ -197,7 +178,6 @@ private theorem projected_curvature_action_sum (p : S4) (z : AmbientTensor)
   simp only [split_spin_gauge_action, Finset.sum_add_distrib, smul_add]
   rw [projected_spin_action p z]
 
-run_cmd recordBoundary "PROJECTED_SPIN_AND_GAUGE_SUM_END"
 
 theorem twistedDiracSquarePlus_projected_gauge_curvature :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -309,7 +289,6 @@ embed (S4TwistedDirac.diracMinus E A (fun q => S4TwistedDirac.diracPlus E A σ q
   rw [hSum, ← add_assoc] at hTrace
   exact hTrace
 
-run_cmd recordBoundary "PLUS_DIRAC_SQUARE_END"
 
 theorem twistedDiracSquareMinus_projected_gauge_curvature :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -421,8 +400,6 @@ embed (S4TwistedDirac.diracPlus E A (fun q => S4TwistedDirac.diracMinus E A σ q
   rw [hSum, ← add_assoc] at hTrace
   exact hTrace
 
-run_cmd recordBoundary "MINUS_DIRAC_SQUARE_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedDiracSquareProjectedCurvature

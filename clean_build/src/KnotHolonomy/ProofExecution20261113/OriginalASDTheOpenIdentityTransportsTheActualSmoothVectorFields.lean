@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDTheSameOpenComplementHasItsLiteralIdentityDiffeomorphism
-import KnotHolonomy.FullContracts20261013.ASDConfiguration
 import Mathlib.Geometry.Manifold.VectorField.Pullback
 
 noncomputable section

@@ -21,18 +21,6 @@ universe u v
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1333:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_392914efa6d7_B1333_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -59,7 +47,6 @@ let V := Model 4;
         (Input f).1 = Value f ∧ (Input f).2.1 = Load f ∧ Green f ∧ HasJets f (Input f).2.2) ∧
       ∀ (f : L) (du : Fin 4 → H), HasJets f du ↔ du = (Input f).2.2
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev E4 := Model 4
 
@@ -116,7 +103,6 @@ private theorem l2_zero_of_supported_tests {F : Type*}
       (hW.ae_eq_zero_of_integral_contDiff_smul_eq_zero hLoc hSep)
   exact Lp.ext (hZero.trans (Lp.coeFn_zero (E := F) (p := 2) (μ := m)).symm)
 
-run_cmd recordBoundary "COMPACT_BOCHNER_TEST_SEPARATION_ON_THE_SAME_OPEN_SET"
 
 
 set_option linter.style.haveILetI false in
@@ -161,7 +147,6 @@ theorem the_same_flat_green_values_and_four_weak_derivatives_give_one_bounded_in
     have h : inner ℝ (du₁ i - du₂ i) (t z) = 0 := by
       rw [inner_sub_left,h₁ i z,h₂ i z,sub_self]
     rwa [hValueRead] at h
-  run_tac liftM (recordBoundary "FIXED_TESTS_READ_THE_LITERAL_INTEGRALS_AND_FORCE_UNIQUE_JETS")
   choose jet hJet using fun f : L => (hAll f).2
   have hJetEq (f : L) : Eqn f (jet f) := (hEqn f (jet f)).mp (hJet f)
   let J : L →ₗ[ℝ] Pair :=
@@ -198,7 +183,6 @@ theorem the_same_flat_green_values_and_four_weak_derivatives_give_one_bounded_in
     have hRhs : Continuous (fun z : L × Pair => -inner ℝ (Value z.1) (td i v)) :=
       ((Value.continuous.comp continuous_fst).inner continuous_const).neg
     exact isClosed_eq hLhs hRhs
-  run_tac liftM (recordBoundary "CLOSED_GRAPH_FROM_THE_SAME_CONTINUOUS_TEST_EQUALITIES")
   let Jb : L →L[ℝ] Pair := ContinuousLinearMap.ofIsClosedGraph hGraph
   let Input : L →L[ℝ] (H × (H × Pair)) := Value.prod (Load.prod Jb)
   have hInput (f : L) : (Input f).2.2 = jet f := rfl
@@ -219,7 +203,6 @@ theorem the_same_flat_green_values_and_four_weak_derivatives_give_one_bounded_in
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_flat_green_values_and_four_weak_derivatives_give_one_bounded_input
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDExactFlatGreenInputsGiveOneBoundedLocalJetMap

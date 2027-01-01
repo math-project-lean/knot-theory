@@ -18,23 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateFlatCutoffStrongDeri
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators Matrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B461:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cfdb2a879ee7_B461_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B461" then
-    IO.FS.withFile "B461_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ₀ : Measure E4 := volume
 
@@ -74,7 +57,6 @@ private theorem weakTest_from_restrict {K O : Set E4} (hK : MeasurableSet K) (hO
   obtain ⟨hU, hUIntegral⟩ := supported_integral_from_restrict hK hUS hUi
   exact ⟨hG, hU, hGIntegral.trans (hEq.trans (congrArg Neg.neg hUIntegral.symm))⟩
 
-run_cmd recordBoundary "EXACT_RESTRICTED_WEAK_TESTS_TRANSFERRED_TO_VOLUME"
 
 private theorem cutoff_memLp_of_le {p : ENNReal} {χ f : E4 → ℝ}
     (hχ : HasCompactSupport χ) (hSupp : Function.support f ⊆ tsupport χ)
@@ -88,7 +70,6 @@ private theorem contraction_memLp {p : ENNReal} (A : Fin 4 → Fin 4 → Fin 4 �
   memLp_finsetSum Finset.univ fun j _ =>
     memLp_finsetSum Finset.univ fun i _ => (hJ j i).const_mul (A j a i)
 
-run_cmd recordBoundary "COMPACT_CUTOFF_LOWER_EXPONENTS_AND_CONTRACTION_READY"
 
 theorem original_flat_coulomb_cutoff_same_strong_weak_derivative_limit :
   let μ : Measure E4 := volume;
@@ -186,8 +167,6 @@ theorem original_flat_coulomb_cutoff_same_strong_weak_derivative_limit :
     exact eLpNorm_congr_ae ((hReadout (some n) c j i).sub (hReadout none c j i))
   simpa only [hDistance] using tendsto_iff_edist_tendsto_0.1 hEntry
 
-run_cmd recordBoundary "ONE_ACTUAL_L6_OPERATOR_GIVES_SAME_CUTOFF_STRONG_DERIVATIVE_LIMIT"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateFlatCutoffStrongDerivativeLimit

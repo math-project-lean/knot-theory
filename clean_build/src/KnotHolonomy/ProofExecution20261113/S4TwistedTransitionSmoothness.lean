@@ -21,10 +21,6 @@ open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles
 universe u
 
-#eval (show IO Unit from do
-  let h ← IO.getStderr
-  h.putStrLn "B130 BEGIN NOT_PASS"
-  h.flush)
 
 def columnMatrixLinear : (H2 →L[ℝ] H2) →ₗ[ℝ] S4ProjectorFrames.M2 :=
   { toFun := fun f i j => (f (EuclideanSpace.single j (1 : ℂ))) i
@@ -62,10 +58,6 @@ def tensorMapBilinearReal : (H2 →L[ℂ] H2) →L[ℝ] (H2 →L[ℂ] H2) →L[�
   (ContinuousLinearMap.restrictScalarsIsometry ℂ (H2 →L[ℂ] H2) (S4LocalTwistedCharts.TensorModel →L[ℂ] S4LocalTwistedCharts.TensorModel) ℝ ℝ).toContinuousLinearMap.comp
     (tensorMapBilinearComplex.restrictScalars ℝ)
 
-#eval (show IO Unit from do
-  let h ← IO.getStderr
-  h.putStrLn "B130 DATA NOT_PASS"
-  h.flush)
 
 theorem columnMatrixLinear_values :
 (fun (f : (H2 →L[ℝ] H2)) (i j : Fin 2) => columnMatrixLinear f i j) =
@@ -96,10 +88,6 @@ by
     simp [S4NativeSpinBundles.matrixAction]
   exact LinearMap.congr_fun h x
 
-#eval (show IO Unit from do
-  let h ← IO.getStderr
-  h.putStrLn "B130 RECOVERY NOT_PASS"
-  h.flush)
 
 theorem tensorMapBilinear_values :
 (fun (f g : (H2 →L[ℂ] H2)) => tensorMapBilinearComplex f g) =
@@ -227,10 +215,6 @@ by
   rw [← fundamental_coordChange_restrictScalars E a a2 p]
   exact columnRecovery_restrictScalars _
 
-#eval (show IO Unit from do
-  let h ← IO.getStderr
-  h.putStrLn "B130 FACTOR_SMOOTH NOT_PASS"
-  h.flush)
 
 set_option maxSynthPendingDepth 4 in
 theorem plus_tensorTransition_complex_smooth :
@@ -330,10 +314,6 @@ by
   exact ⟨minus_tensorTransition_complex_smooth E a b a2 b2,
     S4LocalTwistedCharts.minus_overlap_whole E a b a2 b2⟩
 
-#eval (show IO Unit from do
-  let h ← IO.getStderr
-  h.putStrLn "B130 SOURCE_EOF NOT_PASS"
-  h.flush)
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedTransitionSmoothness
 

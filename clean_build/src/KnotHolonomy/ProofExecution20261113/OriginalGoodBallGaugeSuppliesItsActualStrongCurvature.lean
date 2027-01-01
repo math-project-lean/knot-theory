@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCoulombDensityDivergenceIsItsActualChristoffelRow
 import KnotHolonomy.ProofExecution20261113.OriginalGaugeCurvatureHasItsActualB481ColorRows
-import KnotHolonomy.ProofExecution20261113.FourCoordinateSamePhysicalLimitStrongCurvature
 
 noncomputable section
 open Set Filter MeasureTheory Matrix

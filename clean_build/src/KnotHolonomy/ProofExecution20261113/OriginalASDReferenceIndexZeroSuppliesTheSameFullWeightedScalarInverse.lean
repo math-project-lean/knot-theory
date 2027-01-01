@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReferenceIndexZeroSuppl
 
 universe v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1395:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4b72c6d27826_B1395_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 theorem the_actual_reference_cokernel_vanishing_supplies_the_full_original_weighted_closed_range_inverse :
@@ -90,7 +78,5 @@ theorem the_actual_reference_cokernel_vanishing_supplies_the_full_original_weigh
     let yRange : L.range := ⟨y, hy⟩
     exact (congrArg norm (hSame yRange)).le.trans (hBound yRange)
 
-run_cmd recordBoundary "REFERENCE_INDEX_ZERO_AND_THE_SAME_BOUNDED_FULL_WEIGHTED_INVERSE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceIndexZeroSuppliesTheSameFullWeightedScalarInverse

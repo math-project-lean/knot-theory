@@ -21,21 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOneNativeReferenceOpera
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1415:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1415_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_7e5ff7bfaaca_B1415_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 private theorem transports_exact_subtype_values {A B : Type*}
@@ -52,7 +37,6 @@ private theorem transports_exact_subtype_values {A B : Type*}
   exact (hY (encY.symm b)).symm.trans
     (congrArg (fun y : T₂ => y.val) (encY.apply_symm_apply b))
 
-run_cmd recordBoundary "EXACT_SUBTYPE_VALUE_TRANSPORT_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -291,12 +275,10 @@ theorem the_original_open_ends_and_closed_native_pair_supply_the_same_reference_
     refine ⟨(hOrigin e).1,?_⟩
     rw [(hOrigin e).2]
     norm_num
-  run_tac liftM (recordBoundary "SAME_ACTUAL_OPEN_ENDS_HEIGHT_AND_TIME_TWO_ORIGINS")
   obtain ⟨X,Y,hX,hY,hClosedX,hClosedY,encX,encY,N0,readX,readY,hEncX,hEncY,
     hPhysX,hPhysY,hReadXlin,hReadYlin,hReadXCore,hReadYCore,hN0Core,hPointwise⟩ :=
     OriginalASDNativeReferenceOperatorsHaveTheSamePointwisePhysicalCoreAndClosedDomains.the_original_native_scalar_reference_uses_one_closed_domain_and_its_same_core_values
       S hGeom hFlat hReg hTan region readTime hOpen hRegion hTime hTimeMeas hAdj C hI b freq
-  run_tac liftM (recordBoundary "SAME_CLOSED_NATIVE_SPACES_ENCODINGS_OPERATOR_AND_PHYSICAL_READS")
   have hN0 : ∀ a : Core 2, ∃ c : Core 0,
       c.val.val = phiDelta a.val.val ∧
         ∀ x : X, x.val = coreJet 2 a → (N0 x).val = coreJet 0 c := by
@@ -307,7 +289,6 @@ theorem the_original_open_ends_and_closed_native_pair_supply_the_same_reference_
     have hx' : x.val = (ofCore 2 a).val := hx
     exact transports_exact_subtype_values encX encY hEncX hEncY N0
       (ofCore 2 a) (ofCore 0 c) x hN hx'
-  run_tac liftM (recordBoundary "SAME_NATIVE_CORE_OUTPUT_IN_THE_ORIGINAL_JET_SUBTYPES")
   obtain ⟨endWeight,bodyWeight,hEndValues,hOutside,n,bodyCut,Bbody,Bend,CutX,EX,CutY,EY,
     EndX,DX,EndY,DY,hSquares,hBodyDef,hEndDef,hCutX,hCutY,hQx,hQy,hCompX,hCompY⟩ :=
     OriginalASDPhysicalBodyAndBothActualNormalEndsGiveTheNativeScalarParametrix.the_same_body_and_actual_normal_end_returns_give_the_global_native_scalar_parametrix
@@ -315,7 +296,6 @@ theorem the_original_open_ends_and_closed_native_pair_supply_the_same_reference_
       region readTime hOpen hRegion hTime hTimeMeas p₀ hp₀ hν z₀
       b C freq ι TB hI hSelf hClosed hSym hIota hFreq hFinite hPhysical hModal
       γ hδ hγ hGap T0 Tt Ttt Tww Bop hSymbols
-  run_tac liftM (recordBoundary "ACTUAL_BODY_AND_BOTH_NORMAL_END_COMPACT_DEFECTS_RETURNED")
   let Qref : Y →L[ℝ] X := (∑ i : Fin n, Bbody i) + Bend false + Bend true
   refine ⟨region,readTime,p₀,hRegionValue,hDisjoint,hOpen,hRegion,hHeight,hTimeCM,hTime,hOrigin,
     X,Y,hX,hY,hClosedX,hClosedY,encX,encY,N0,readX,readY,hEncX,hEncY,hPhysX,hPhysY,
@@ -324,8 +304,6 @@ theorem the_original_open_ends_and_closed_native_pair_supply_the_same_reference_
   exact ⟨endWeight,bodyWeight,hEndValues,hOutside,n,bodyCut,Bbody,Bend,CutX,EX,CutY,EY,
     EndX,DX,EndY,DY,hSquares,hBodyDef,hEndDef,hCutX,hCutY,rfl,hQx,hQy,hCompX,hCompY⟩
 
-run_cmd recordBoundary "LITERAL_QREF_SUM_AND_ALL_SAME_PHYSICAL_FIELDS_KERNELED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOneNativeReferenceOperatorHasTheActualGlobalParametrix

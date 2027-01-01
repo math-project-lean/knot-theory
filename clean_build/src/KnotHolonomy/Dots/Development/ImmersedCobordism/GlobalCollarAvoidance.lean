@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalBlowupBoundary
-import KnotHolonomy.Dots.Development.ImmersedCobordism.CollarSmoothExtensions
 
 /-! # Uniformly smaller old collars avoid the actual compact modification support
 

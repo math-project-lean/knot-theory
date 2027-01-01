@@ -1,9 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4FundamentalUnitaryColumns
 import KnotHolonomy.ProofExecution20261113.S4NativeSpinUnitaryColumnsNamespaced
-import KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts
 import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordSmooth
-import KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle
-import KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory
 import Mathlib.Analysis.InnerProductSpace.TensorProduct
 
 noncomputable section
@@ -34,23 +31,6 @@ universe u
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev SpinModel := _root_.KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles.H2
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let cwd ← IO.Process.getCurrentDir
-  let stamp ← IO.monoMsNow
-  let message := s!"B227:{stage}:NOT_PASS {stamp}"
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9c392c7b0a78_B227_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B227" then
-    IO.FS.withFile "B227_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let e ← IO.getStderr
-  e.putStrLn message
-  e.flush
-
-run_cmd recordBoundary "TENSOR_COLUMNS_BEGIN"
 
 private theorem orthonormalBasis_of_reconstruction {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F]
@@ -63,7 +43,6 @@ private theorem orthonormalBasis_of_reconstruction {F : Type*}
     exact Submodule.sum_mem _ (fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩))
   exact ⟨OrthonormalBasis.mk hv hSpan, OrthonormalBasis.coe_mk hv hSpan⟩
 
-run_cmd recordBoundary "ORTHONORMAL_RECONSTRUCTION_END"
 
 private theorem tensor_columns_of_reconstruction {F G : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F]
@@ -90,7 +69,6 @@ private theorem tensor_columns_of_reconstruction {F G : Type*}
   exact ⟨by simpa only [hColumns] using b.sum_repr' z,
     by simpa only [hColumns] using b.sum_sq_norm_inner_right z⟩
 
-run_cmd recordBoundary "ORTHONORMAL_TENSOR_COLUMNS_END"
 
 private theorem model_tmul_smooth_at (f : S4 → SpinModel) (g : S4 → ASDSectors.SU2Model) (p : S4)
     (hf : ContMDiffAt (𝓡 4) 𝓘(ℝ, SpinModel) ∞ f p)
@@ -105,7 +83,6 @@ private theorem model_tmul_smooth_at (f : S4 → SpinModel) (g : S4 → ASDSecto
   simpa only [Function.comp_def, B, ContinuousLinearMap.bilinearRestrictScalars_apply_apply,
     TensorProduct.mkL_apply_apply] using hB.contMDiff.contMDiffAt.comp p hPair
 
-run_cmd recordBoundary "FIBER_BASIS_AND_MODEL_TMUL"
 
 /-- The actual plus tensor column family on its original chart intersection. -/
 theorem twistedPlus_unitary_columns :
@@ -193,7 +170,6 @@ theorem twistedPlus_unitary_columns :
     exact tensor_columns_of_reconstruction (F := S4NativeSpinBundles.NativePlus p) (G := E.Fiber p)
       (fun i => s i p) (fun i => t i p) hs hsRepr ht htRepr
 
-run_cmd recordBoundary "PLUS_COLUMNS_END"
 
 /-- The actual minus tensor column family on its original chart intersection. -/
 theorem twistedMinus_unitary_columns :
@@ -281,6 +257,5 @@ theorem twistedMinus_unitary_columns :
     exact tensor_columns_of_reconstruction (F := S4NativeSpinBundles.NativeMinus p) (G := E.Fiber p)
       (fun i => s i p) (fun i => t i p) hs hsRepr ht htRepr
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryColumns

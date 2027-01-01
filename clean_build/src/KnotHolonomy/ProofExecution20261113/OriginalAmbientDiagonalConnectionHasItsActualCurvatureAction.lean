@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalGlobalGeneratorSuppliesTheActualParallelAmbientSU2Connection
 import KnotHolonomy.ProofExecution20261113.OriginalAmbientDiagonalDerivativeHasItsActualScalarCurvature
-import KnotHolonomy.FullContracts20261013.ASDCharacteristicNumbers
 
 noncomputable section
 open Set Filter Bundle Manifold

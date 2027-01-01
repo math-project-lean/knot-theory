@@ -17,18 +17,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1240:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_eb2800f74359_B1240_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -167,7 +155,6 @@ private def literalOriginalJudgment : Prop :=
               (fun p => (S.weight p)⁻¹ • F0 p) (pc z) 0) = Nm f z.val
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem exp_profile_smooth (c : ℝ) :
     ContDiff ℝ ∞ (fun t : ℝ => Real.exp (c * t)) :=
@@ -326,7 +313,6 @@ theorem the_same_original_reference_end_operator_has_both_signed_time_drifts : l
       S geo reducible hReg
   obtain ⟨w,hw,hwRead,_,hwPos,_,hEnd⟩ := hChart s
   obtain ⟨_,_,hExp,hExpInv,hLog⟩ := hEnd endSide
-  run_tac liftM (recordBoundary "SAME_ACTUAL_WEIGHT_AND_LOG_DERIVATIVE")
   obtain ⟨gc,B,hB,hPull,hCoeffs⟩ :=
     OriginalASDActualWeightedEndCutoffHasItsCovariantTimeCommutator.actual_weight_normalized_end_operator_has_its_literal_time_cutoff_commutator
       S geo hWeight s endSide w hw hwPos hwRead
@@ -341,7 +327,6 @@ theorem the_same_original_reference_end_operator_has_both_signed_time_drifts : l
   obtain ⟨hO,hTime,hTimeH,T,hT,hDual,hUnit,hParallel,hTRead,hComm⟩ := hGeometry
   refine ⟨hO,hTime,hTimeH,T,hT,hDual,hUnit,hParallel,hTRead,?_⟩
   intro weight dTime N0 Nm
-  run_tac liftM (recordBoundary "SAME_ACTUAL_REFERENCE_CHART_OPERATOR")
   have hSigned (a : ℝ) (f : V → ad) (hf : ContDiffOn ℝ ∞ f O)
       (x : V) (hx : x ∈ O) :
       weight (-a) x • N (fun y => weight a y • f y) x =
@@ -364,7 +349,6 @@ theorem the_same_original_reference_end_operator_has_both_signed_time_drifts : l
     rw [show -(-2 * κ) = 2 * κ by ring] at hm
     exact signed_drift_differences κ (N f x) (N0 f x) (Nm f x)
       (dTime f x) (f x) h0 hm
-  run_tac liftM (recordBoundary "BOTH_SIGNED_EXPONENTIAL_CONJUGATIONS")
   intro F0 f hF0 hf hfRead z' hz'
   have hRecip : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ (fun p : P => (S.weight p)⁻¹) :=
     hWeight.inv₀ (fun p => (hWeightPos p).1.ne')
@@ -411,7 +395,6 @@ theorem the_same_original_reference_end_operator_has_both_signed_time_drifts : l
   rw [hMul2] at hNative2
   have hValue1 : C.fiberIsometry z' (a⁻¹ • d0) = N f1 z'.val := hNative1
   have hValue2 : C.fiberIsometry z' (a⁻¹ • d1) = N f2 z'.val := hNative2
-  run_tac liftM (recordBoundary "TWO_APPLIED_ACTUAL_NATIVE_READS")
   have hInvSquare (y : V) (hy : y ∈ O) :
       ((w y)⁻¹)^2 = weight (-2 * κ) y := by
     change ((w y)⁻¹)^2 = Real.exp ((-2 * κ) * time y)
@@ -452,7 +435,6 @@ theorem the_same_original_reference_end_operator_has_both_signed_time_drifts : l
         rw [hValue2,hN2,hScale2]
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_reference_end_operator_has_both_signed_time_drifts
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameReferenceEndOperatorHasBothExactWeightSigns

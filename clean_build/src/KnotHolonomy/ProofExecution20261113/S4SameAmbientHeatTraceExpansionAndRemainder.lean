@@ -13,19 +13,6 @@ set_option maxHeartbeats 2400000
 
 namespace KnotHolonomy.ProofExecution20261113.S4SameAmbientHeatTraceExpansionAndRemainder
 
-private def b726Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B726:{stage}:NOT_PASS {stamp}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_86f8089503a1_B726_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b726Boundary "BEGIN"
 
 private abbrev Ambient (d : ℕ) := EuclideanSpace ℂ (Fin d)
 private abbrev AmbientMap (d : ℕ) := Ambient d →L[ℂ] Ambient d
@@ -65,7 +52,6 @@ private theorem traceLeft_norm_le {d : ℕ} (G L : AmbientMap d) :
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left (G.opNorm_comp_le L) (Nat.cast_nonneg d))
 
-run_cmd b726Boundary "AMBIENT_TRACE_BOUND"
 
 theorem same_ambient_identity_trace_has_its_integrated_curvature_limit :
 let S4 := S4StereographicMetric.S4;
@@ -188,7 +174,6 @@ let μ := S4RoundVolume.roundVolume;
     (norm_integral_le_of_norm_le_const (μ := μ)
       (Filter.Eventually.of_forall (hPoint t ht)))
 
-run_cmd b726Boundary "IDENTITY_INTEGRATED_RIGHT_LIMIT"
 
 theorem same_ambient_twisted_trace_has_its_gaussian_sum_and_small_remainder :
 let S4 := S4StereographicMetric.S4;
@@ -323,8 +308,6 @@ let μ := S4RoundVolume.roundVolume;
   · filter_upwards [hPos, hLt] with t htp ht₁
     exact hBound t ⟨htp, ht₁.le⟩
 
-run_cmd b726Boundary "TWISTED_INTEGRATED_GAUSSIAN_SUM"
 
-run_cmd b726Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameAmbientHeatTraceExpansionAndRemainder

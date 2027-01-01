@@ -5,7 +5,7 @@ import KnotHolonomy.ProofExecution20261113.FourCoordinateWeakSobolevCoulombInjec
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 local instance KnotHolonomy.ProofExecution20261113.FourCoordinateFlatWeakCoulombGradientL6.b458ExponentSix :
@@ -16,23 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateFlatWeakCoulombGradi
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators Matrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B458:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c9ddc25b50f5_B458_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B458" then
-    IO.FS.withFile "B458_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ₀ : Measure E4 := volume
 private abbrev Field (p : ENNReal) := Fin 4 → Lp ℝ p μ₀
@@ -101,7 +84,6 @@ private theorem holder_conjugate_ofReal {p q : ℝ} (h : Real.HolderConjugate p 
     ENNReal.HolderConjugate (ENNReal.ofReal p) (ENNReal.ofReal q) :=
   ENNReal.holderConjugate_iff.mpr h.inv_add_inv_ennreal
 
-run_cmd recordBoundary "ORIGINAL_WEAK_REPRESENTATIVES_AND_INJECTIVITY_READY"
 
 theorem original_flat_coulomb_actual_weak_gradient_by_l6_inverse :
   let μ : Measure E4 := volume;
@@ -196,8 +178,6 @@ theorem original_flat_coulomb_actual_weak_gradient_by_l6_inverse :
   rw [← hSameJet]
   exact hJRep j i
 
-run_cmd recordBoundary "SAME_ORIGINAL_WEAK_JET_IDENTIFIED_WITH_FIXED_L6_INVERSE_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateFlatWeakCoulombGradientL6

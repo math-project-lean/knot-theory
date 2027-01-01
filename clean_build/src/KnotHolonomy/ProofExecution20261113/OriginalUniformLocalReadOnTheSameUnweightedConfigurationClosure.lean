@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheClosedGraphOfEachContinuousLocalTensorReadControlsTheFullUniformApproximation
-import KnotHolonomy.ProofExecution20261113.AdjointCoreSubspace
 
 noncomputable section
 set_option autoImplicit false

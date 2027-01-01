@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalFourFormCoordinates
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalRegularDiffeomorph
 import Mathlib.MeasureTheory.Measure.Comap
 
 /-! # Actual Borel carriers and regular inverse used for global integration -/

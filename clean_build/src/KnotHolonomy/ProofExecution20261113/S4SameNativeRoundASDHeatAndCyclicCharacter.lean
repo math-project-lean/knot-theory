@@ -1,11 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4SameNativeHeatAndPairedCharacter
 import KnotHolonomy.ProofExecution20261113.S4PositiveNativeDiracASDKernelVanishing
-import KnotHolonomy.ProofExecution20261113.S4PositiveDiracSquareRoundASD
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
-import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
-import KnotHolonomy.ProofExecution20261113.S4TwistedDirac
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.RepresentationTheory.Basic
 import Mathlib.LinearAlgebra.Trace
@@ -76,20 +70,6 @@ open scoped Bundle
 open scoped KnotHolonomy.ProofExecution20261113.S4RoundVolume
 open scoped NNReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B561:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a4c2989a9e6e_B561_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B561" then
-    IO.FS.withFile "B561_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem exists_same_native_round_asd_heat_and_cyclic_character :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -480,8 +460,6 @@ theorem exists_same_native_round_asd_heat_and_cyclic_character :
                       (∑' k : J, inner ℂ (f k) (Γ (((fun z : H => U z)^[r]) (HT t (f k))))) =
                         -LinearMap.trace ℂ Vminus (ρ (Multiplicative.ofAdd (r : ZMod (2 * ν))))))))))
               ) := by
-  run_tac do
-    liftM (recordBoundary "PROOF_ENTERED")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -511,8 +489,6 @@ theorem exists_same_native_round_asd_heat_and_cyclic_character :
   letI : InnerProductSpace ℂ SM := iSM
   letI : InnerProductSpace ℂ JP := iJP
   letI : InnerProductSpace ℂ JM := iJM
-  run_tac do
-    liftM (recordBoundary "SAME_NATIVE_HILBERT_WITNESSES")
   obtain ⟨IP, IM, encP, encM, evP, evM, hMeasurements⟩ := hNative
   refine ⟨IP, IM, encP, encM, evP, evM, ?_⟩
   obtain ⟨hEncP, hInnerP, hNormP, hJetInnerP, hJetNormP, hEvalP, hGClosedP, hHCompleteP, hHNormP,
@@ -523,8 +499,6 @@ theorem exists_same_native_round_asd_heat_and_cyclic_character :
     hContraction⟩ := hMeasurements
   refine ⟨hEncM, hInnerM, hNormM, hJetInnerM, hJetNormM, hEvalM, hGClosedM, hHCompleteM,
     hHNormM, ?_⟩
-  run_tac do
-    liftM (recordBoundary "RETAINED_ORIGINAL_MEASURED_FIELDS")
   obtain ⟨CP, CM, hCPBound, hCP, hCMBound, hCM, hOperators⟩ := hContraction
   refine ⟨CP, CM, hCPBound, hCP, hCMBound, hCM, ?_⟩
   obtain ⟨FP, FM, TP, TM, hOperators⟩ := hOperators
@@ -536,8 +510,6 @@ theorem exists_same_native_round_asd_heat_and_cyclic_character :
   have hTPzero :=
     (@S4PositiveNativeDiracASDKernelVanishing.original_positive_native_closed_dirac_asd_vanishing.{u}
       E A hA hComplex hMetric hSD gSP gSM iSP iSM TP hNormP hNormM hP.2.1).2
-  run_tac do
-    liftM (recordBoundary "ASD_VANISHING_FOR_SAME_POSITIVE_GRAPH")
   obtain ⟨iP, iM, hiP, hiM, hInjectiveP, hInjectiveM, hDenseRangeP, hDenseRangeM,
     hProjectionGraphP, hProjectionGraphM, hCompactP, hCompactM, hAdjointFredholm⟩ := hInclusion
   refine ⟨iP, iM, hiP, hiM, hInjectiveP, hInjectiveM, hDenseRangeP, hDenseRangeM,
@@ -546,8 +518,6 @@ theorem exists_same_native_round_asd_heat_and_cyclic_character :
   refine ⟨completeP, completeM, hAdjP, hAdjM, hFredholm, ?_⟩
   letI : CompleteSpace SP := completeP
   letI : CompleteSpace SM := completeM
-  run_tac do
-    liftM (recordBoundary "RETAINED_SAME_ADJOINT_AND_FREDHOLM")
   obtain ⟨D, i, AF, hBlockDomain, hBlockGraph, hBlockDense, hBlockClosed, hSelfAdjoint,
     hRemainder⟩ := hBlock
   refine ⟨D, i, AF, hBlockDomain, hBlockGraph, hBlockDense, hBlockClosed, hSelfAdjoint, ?_⟩
@@ -563,8 +533,6 @@ theorem exists_same_native_round_asd_heat_and_cyclic_character :
     hInnerK, hNormK, hGraphK, ?_⟩
   obtain ⟨hCountable, hFinitePositive, b, ev, hEigen, hCount⟩ := hSpectral
   refine ⟨hCountable, hFinitePositive, b, ev, hEigen, ?_⟩
-  run_tac do
-    liftM (recordBoundary "SAME_DIRAC_AND_EIGENBASIS")
   obtain ⟨nAtlas, C₀, Ccount, approx, hC₀, hCcount, hFiniteDim, hRank, hError, hBand, hSummable,
     hDiracGraph, hDiracDomain, hHeat⟩ := hCount
   refine ⟨nAtlas, C₀, Ccount, approx, hC₀, hCcount, hFiniteDim, hRank,
@@ -572,8 +540,6 @@ theorem exists_same_native_round_asd_heat_and_cyclic_character :
   let H := WithLp 2 (SP × SM)
   obtain ⟨P, HT, hComposition, hClosed, hSquareGraph, hSquareDomain,
     hPositive, hCoeff, hBasis, hZero, hSemigroup, hContinuous, hIntoSquare, hAllPowers, hUnique, hTrace⟩ := hHeat
-  run_tac do
-    liftM (recordBoundary "RETAINED_SAME_HEAT_POWERS_AND_IVP")
   obtain ⟨Pker, hPker, hPkerSquare, hPkerSquareFixed, hTrace, hPaired⟩ := hTrace
   refine ⟨P, HT, hComposition, hClosed, hSquareGraph, hSquareDomain, hPositive, hCoeff, hBasis, hZero,
     hSemigroup, hContinuous, hIntoSquare, hAllPowers, hUnique, ?_⟩
@@ -581,8 +547,6 @@ theorem exists_same_native_round_asd_heat_and_cyclic_character :
   obtain ⟨Γ, hΓValue, hΓSquare, hΓInner, hΓD, hΓP, hKernel⟩ := hPaired
   obtain ⟨Vplus, Vminus, finitePlus, finiteMinus, hVplus, hVminus, hPkerCoord, hPkerD, hPkerDFixed,
     hHeatCharacter, hCyclicCharacter⟩ := hKernel
-  run_tac do
-    liftM (recordBoundary "SAME_PAIRED_HEAT_AND_CHARACTER_WITNESSES")
   have hVplusZero (z : Vplus) : (z : H) = 0 := by
     obtain ⟨hzGraph, hzChirality⟩ := (hVplus (z : H)).mp z.property
     have hPlusGraph : ((WithLp.ofLp (z : H)).1, (0 : SM)) ∈ TP.graph :=
@@ -599,13 +563,10 @@ theorem exists_same_native_round_asd_heat_and_cyclic_character :
       exact (smul_eq_zero.mp hTwo).resolve_left two_ne_zero
     apply WithLp.ofLp_injective 2
     exact Prod.ext hPlusZero hMinusZero
-  run_tac do
-    liftM (recordBoundary "SAME_POSITIVE_CHIRAL_KERNEL_ZERO")
   refine ⟨Γ, hΓValue, hΓSquare, hΓInner, hΓD, hΓP, Vplus, Vminus, finitePlus, finiteMinus,
     hVplus, hVminus, hPkerCoord, hPkerD, hPkerDFixed, hHeatCharacter, hVplusZero, ?_⟩
   intro ν hν U core hClosure hCoreInvariant hCommute hOrder
   exact hCyclicCharacter ν hν U core hClosure hCoreInvariant hCommute hOrder hVplusZero
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeRoundASDHeatAndCyclicCharacter

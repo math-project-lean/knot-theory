@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheOriginalChartRowsAlreadyGiveTheEntireNormalizedGeometricCover
-import KnotHolonomy.ProofExecution20261113.OriginalOneActualPhysicalLiftAlreadyFixesAllOrdinaryRowsOnTheEnds
 
 noncomputable section
 set_option autoImplicit false

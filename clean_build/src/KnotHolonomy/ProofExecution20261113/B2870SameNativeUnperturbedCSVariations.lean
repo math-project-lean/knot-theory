@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTargetHasItsUnconditionalNativeChernSimons
-import KnotHolonomy.ProofExecution20261113.OriginalTargetChernSimonsHasItsActualBanachCubic
 
 noncomputable section
 

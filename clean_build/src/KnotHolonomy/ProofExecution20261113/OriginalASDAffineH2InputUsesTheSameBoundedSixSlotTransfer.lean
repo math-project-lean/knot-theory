@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDAffineNormalizationTransportsItsActualPhysicalWeakTests
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarSameAffineHaarChartReadsAndReturnsItsPhysicalL2
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedPhysicalWeakBodyHasItsActualLocalizedPeriodicH2Solution
 
 noncomputable section
@@ -14,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDAffineH2InputUsesTheSam
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1313:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ea512c59eb3a_B1313_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 
@@ -100,7 +87,6 @@ private theorem affine_l2_equiv {F A : Type u} [NormedAddCommGroup F] [NormedSpa
   rw [hRight f] at hNormBack
   rw [hNormBack, ← mul_assoc, inv_mul_cancel₀ (Real.sqrt_pos.2 hm).ne', one_mul]
 
-run_cmd recordBoundary "ACTUAL_AFFINE_L2_EQUIVALENCE_BOTH_REPRESENTATIVES_AND_EXACT_NORMS"
 
 private theorem restrict_l2 {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (vol : Measure E4) {Q W : Set E4} (hQW : Q ⊆ W) :
@@ -126,7 +112,6 @@ private theorem lp_row_ae {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F
   rw [Finset.sum_apply]
   exact Finset.sum_congr rfl (fun j _ => hMul j)
 
-run_cmd recordBoundary "RESTRICTION_CONTRACTION_AND_ACTUAL_FINITE_L2_ROWS"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option linter.unusedTactic false in
@@ -180,7 +165,6 @@ theorem the_literal_affine_restriction_is_linear_on_the_same_six_actual_L2_input
   have hcoord : MeasurePreserving e mK (ENNReal.ofReal (jac⁻¹) • mQ) := ⟨e.measurable,hMapK⟩
   have hback := hcoord.symm e
   refine ⟨hMeasK,hcoord,hback,?_⟩
-  run_tac liftM (recordBoundary "LITERAL_AFFINE_MAP_OF_BOTH_RESTRICTED_MEASURES")
   obtain ⟨res,hResBound,hRes⟩ := restrict_l2 (F := F) vol hQW
   obtain ⟨r,hRF,hRB,hRN,hRBN⟩ := affine_l2_equiv iso e mK mQ (inv_pos.mpr hJac) hcoord
   have hInvNorm (f : LK) : ‖r.symm f‖ = Real.sqrt jac * ‖f‖ := by
@@ -210,7 +194,5 @@ theorem the_literal_affine_restriction_is_linear_on_the_same_six_actual_L2_input
     (ae_mono (Measure.restrict_mono hQW le_rfl))
   exact (hBase _).trans ((hForward hSumQ).mono fun x hx => congrArg iso hx)
 
-run_cmd recordBoundary "SAME_BOUNDED_SIX_SLOT_MAP_AND_FOUR_LITERAL_WEAK_ROWS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAffineH2InputUsesTheSameBoundedSixSlotTransfer

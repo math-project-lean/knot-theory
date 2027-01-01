@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarInnerDescent
 import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeSource
-import KnotHolonomy.Dots.Development.ReferenceConnection.Cutoff
 
 /-! The genuine open collar source and its native smooth covering, local
 right inverses and surjective tangent maps. No tangent identification or

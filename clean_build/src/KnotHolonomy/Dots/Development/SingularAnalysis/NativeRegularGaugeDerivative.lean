@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.NativeRegularCoverGauge
 import KnotHolonomy.Dots.Development.SingularAnalysis.CompatibleCoverReference
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeNormalCalculus
 
 /-! The literal native source derivative of the compatible killing gauge. -/
 noncomputable section

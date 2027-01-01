@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
 import KnotHolonomy.ProofExecution20261113.S4TwistedDirac
@@ -76,20 +75,6 @@ open scoped Bundle
 open scoped KnotHolonomy.ProofExecution20261113.S4RoundVolume
 open scoped NNReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B547:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c68b5bb0a467_B547_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B547" then
-    IO.FS.withFile "B547_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem exists_original_native_paired_heat_with_same_kernel_and_cyclic_character :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -478,8 +463,6 @@ theorem exists_original_native_paired_heat_with_same_kernel_and_cyclic_character
                       (∑' k : J, inner ℂ (f k) (Γ (((fun z : H => U z)^[r]) (HT t (f k))))) =
                         -LinearMap.trace ℂ Vminus (ρ (Multiplicative.ofAdd (r : ZMod (2 * ν))))))))))
               ) := by
-  run_tac do
-    liftM (recordBoundary "PROOF_ENTERED")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -509,8 +492,6 @@ theorem exists_original_native_paired_heat_with_same_kernel_and_cyclic_character
   letI : InnerProductSpace ℂ SM := iSM
   letI : InnerProductSpace ℂ JP := iJP
   letI : InnerProductSpace ℂ JM := iJM
-  run_tac do
-    liftM (recordBoundary "SAME_NATIVE_HILBERT_WITNESSES")
   obtain ⟨IP, IM, encP, encM, evP, evM, hMeasurements⟩ := hNative
   refine ⟨IP, IM, encP, encM, evP, evM, ?_⟩
   obtain ⟨hEncP, hInnerP, hNormP, hJetInnerP, hJetNormP, hEvalP, hGClosedP, hHCompleteP, hHNormP,
@@ -521,8 +502,6 @@ theorem exists_original_native_paired_heat_with_same_kernel_and_cyclic_character
     hContraction⟩ := hMeasurements
   refine ⟨hEncM, hInnerM, hNormM, hJetInnerM, hJetNormM, hEvalM, hGClosedM, hHCompleteM,
     hHNormM, ?_⟩
-  run_tac do
-    liftM (recordBoundary "RETAINED_ORIGINAL_MEASURED_FIELDS")
   obtain ⟨CP, CM, hCPBound, hCP, hCMBound, hCM, hOperators⟩ := hContraction
   refine ⟨CP, CM, hCPBound, hCP, hCMBound, hCM, ?_⟩
   obtain ⟨FP, FM, TP, TM, hOperators⟩ := hOperators
@@ -539,8 +518,6 @@ theorem exists_original_native_paired_heat_with_same_kernel_and_cyclic_character
   refine ⟨completeP, completeM, hAdjP, hAdjM, hFredholm, ?_⟩
   letI : CompleteSpace SP := completeP
   letI : CompleteSpace SM := completeM
-  run_tac do
-    liftM (recordBoundary "RETAINED_SAME_ADJOINT_AND_FREDHOLM")
   obtain ⟨D, i, AF, hBlockDomain, hBlockGraph, hBlockDense, hBlockClosed, hSelfAdjoint,
     hRemainder⟩ := hBlock
   refine ⟨D, i, AF, hBlockDomain, hBlockGraph, hBlockDense, hBlockClosed, hSelfAdjoint, ?_⟩
@@ -556,8 +533,6 @@ theorem exists_original_native_paired_heat_with_same_kernel_and_cyclic_character
     hInnerK, hNormK, hGraphK, ?_⟩
   obtain ⟨hCountable, hFinitePositive, b, ev, hEigen, hCount⟩ := hSpectral
   refine ⟨hCountable, hFinitePositive, b, ev, hEigen, ?_⟩
-  run_tac do
-    liftM (recordBoundary "SAME_DIRAC_AND_EIGENBASIS")
   obtain ⟨nAtlas, C₀, Ccount, approx, hC₀, hCcount, hFiniteDim, hRank, hError, hBand, hSummable,
     hDiracGraph, hDiracDomain, hHeat⟩ := hCount
   refine ⟨nAtlas, C₀, Ccount, approx, hC₀, hCcount, hFiniteDim, hRank,
@@ -565,14 +540,10 @@ theorem exists_original_native_paired_heat_with_same_kernel_and_cyclic_character
   let H := WithLp 2 (SP × SM)
   obtain ⟨P, HT, hComposition, hClosed, hSquareGraph, hSquareDomain,
     hPositive, hCoeff, hBasis, hZero, hSemigroup, hContinuous, hIntoSquare, hAllPowers, hUnique, hTrace⟩ := hHeat
-  run_tac do
-    liftM (recordBoundary "RETAINED_SAME_HEAT_POWERS_AND_IVP")
   obtain ⟨Pker, hPker, hPkerSquare, hPkerSquareFixed, hTrace⟩ := hTrace
   refine ⟨P, HT, hComposition, hClosed, hSquareGraph, hSquareDomain, hPositive, hCoeff, hBasis, hZero,
     hSemigroup, hContinuous, hIntoSquare, hAllPowers, hUnique, ?_⟩
   refine ⟨Pker, hPker, hPkerSquare, hPkerSquareFixed, hTrace, ?_⟩
-  run_tac do
-    liftM (recordBoundary "SAME_ZERO_MODE_AND_ORDINARY_TRACE")
   have hPaired :=
     SamePairedNativeChiralityHeatCharacter.original_paired_dirac_actual_chirality_has_same_heat_and_character.{_, _, _, v}
       SP SM (inferInstance : CompleteSpace H) _ b ev TP TM D P HT
@@ -580,8 +551,6 @@ theorem exists_original_native_paired_heat_with_same_kernel_and_cyclic_character
   obtain ⟨Γ, hΓValue, hΓSquare, hΓInner, hΓD, hΓP, hKernel⟩ := hPaired
   obtain ⟨Vplus, Vminus, finitePlus, finiteMinus, Q, hVplus, hVminus, hQ, hQD, hQFixed,
     hHeatCharacter, hCyclicCharacter⟩ := hKernel
-  run_tac do
-    liftM (recordBoundary "SAME_PAIRED_GRAPH_SIGNS_AND_CHARACTER")
   have hQeq : Q = Pker := by
     apply ContinuousLinearMap.ext
     intro x
@@ -590,11 +559,8 @@ theorem exists_original_native_paired_heat_with_same_kernel_and_cyclic_character
     funext j
     exact (hQ x j).trans (hPker x j).symm
   rw [hQeq] at hQD hQFixed hHeatCharacter
-  run_tac do
-    liftM (recordBoundary "SAME_SQUARE_AND_DIRAC_ZERO_PROJECTION")
   exact ⟨Γ, hΓValue, hΓSquare, hΓInner, hΓD, hΓP, Vplus, Vminus, finitePlus, finiteMinus,
     hVplus, hVminus, hPker, hQD, hQFixed, hHeatCharacter, hCyclicCharacter⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeHeatAndPairedCharacter

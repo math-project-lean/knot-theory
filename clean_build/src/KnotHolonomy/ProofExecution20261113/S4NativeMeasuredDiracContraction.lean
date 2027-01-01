@@ -4,10 +4,6 @@ import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Hilbert
 import KnotHolonomy.ProofExecution20261113.S4RoundJetCoordinates
 import KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetQuotient
 import KnotHolonomy.ProofExecution20261113.S4MeasuredDirectionalClifford
-import KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 
 noncomputable section
 
@@ -38,23 +34,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeMeasuredDiracContraction
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B251:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0e3ee7169c6c_B251_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B251" then
-    IO.FS.withFile "B251_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coordinates (n : ℕ) := EuclideanSpace ℂ (Fin n)
 private abbrev roundMeasure := S4RoundVolume.roundVolume
@@ -97,9 +76,7 @@ private theorem integral_norm_bound {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
   apply (sq_le_sq₀ ha (mul_nonneg (by norm_num) hb)).mp
   nlinarith only [h]
 
-run_cmd recordBoundary "MEASURED_SUM_AND_NORM_HELPERS_END"
 
-run_cmd recordBoundary "CONTRACTION_BOTH_CHIRALITIES_BEGIN"
 
 theorem native_round_measured_dirac_contractions :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -335,8 +312,6 @@ theorem native_round_measured_dirac_contractions :
     rw [hp, hParseval (j.1 p) b hb]
     exact S4TwistedDiracContraction.contraction_intrinsic_bound.2 E p b hb (j.1 p)
 
-run_cmd recordBoundary "TWO_ORIGINAL_CONTRACTIONS_AND_BOUND_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeMeasuredDiracContraction
 

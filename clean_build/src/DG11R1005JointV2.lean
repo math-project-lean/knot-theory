@@ -1,0 +1,17 @@
+import DG11R1002ActualCompact
+import DG11R996PD06JointV2
+noncomputable section
+open DifferentialGeometry.Topology
+#print integralRelativeHomologyMap_linearEquiv_eq_det_sign
+#print integralRelativeHomologyMap_eq_of_restriction_homotopic
+#print integralLocalHomologyOpenPartialHomeomorphIso_translation_eq_det_sign
+#check integralRelativeHomologyMap
+#print axioms integralRelativeHomologyMap_linearEquiv_eq_det_sign
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306.DG11R1005
+open KnotHolonomy.FullContracts20261013.FloerObjects
+open KnotHolonomy.ContractRevision20261109 SourceEndpointContracts
+open SourceCapBranchedCarrier SourceActualCapIntrinsicCollar
+theorem direct_original_cap_double (x:TargetSpectralPoint) (d:SourceWorkingDisk x)
+ (n:ℕ) (hn:0<n) : PD06.PhysicalCapAndDouble x d n hn :=
+ PD06.actual.{0}.capAndClosedDouble x d n hn
+end KnotHolonomy.ContractRevision20261117.SourceForward0306.DG11R1005

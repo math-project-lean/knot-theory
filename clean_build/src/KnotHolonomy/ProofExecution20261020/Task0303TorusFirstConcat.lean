@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.IntegralTorusGaussCycle
-import KnotHolonomy.Handoff20261011.IntegralSingularLoopClass
 
 /-! First-variable additivity of the literal integral B-minus-A torus class.
 The three tetrahedra are constructed in the actual standard simplex before any

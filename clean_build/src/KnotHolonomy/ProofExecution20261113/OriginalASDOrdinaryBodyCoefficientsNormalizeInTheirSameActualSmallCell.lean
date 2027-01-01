@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyChartHasItsActualWeightedScalarCoefficients
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarChartsGiveActualNestedBodySupports
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualBodyAtomsGiveTheSameFinitePhysicalSquareAtlas
 
 noncomputable section
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyCoefficient
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1226:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_52065741de47_B1226_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open scoped Matrix InnerProductSpace
@@ -93,7 +80,6 @@ private theorem gram_positive (A : Mat4) (hSym : ∀ i j, A i j = A j i)
     rw [hStar, hEq]
     exact hPos v hv
 
-run_cmd recordBoundary "ACTUAL_ORTHONORMAL_GRAM_INVERSE_AND_POSITIVITY"
 
 private def bodyOperator {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (G : V4 → Mat4) (b : Fin 4 → V4 → F →L[ℝ] F) (c : V4 → F →L[ℝ] F)
@@ -179,7 +165,6 @@ private theorem affine_cell_pullback (U Vsmall box : Set V4) (x0 : V4)
       obtain ⟨x, hx, rfl⟩ := hQ hz
       exact ⟨x, (hInside hx).2, rfl⟩
 
-run_cmd recordBoundary "LOCAL_TWO_JET_GERMS_AND_ACTUAL_AFFINE_CELL_INVERSE"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -336,7 +321,6 @@ theorem the_same_actual_regular_scalar_chart_selects_its_normalized_physical_cel
       lower, zero, hLower, hZero, hN⟩ :=
     OriginalASDOrdinaryBodyChartHasItsActualWeightedScalarCoefficients.the_same_actual_ordinary_chart_reads_its_weighted_scalar_core_and_elliptic_coefficients
       S hGeom hw hwPos a
-  run_tac liftM (recordBoundary "SAME_ACTUAL_ORDINARY_WEIGHTED_OPERATOR")
   refine ⟨hU, hCenter, hWeight, hPos, hKsm, hKpos, hCore,
     lower, zero, hLower, hZero, hN, ?_⟩
   intro x0 Mat gram mi unit bin
@@ -363,7 +347,6 @@ theorem the_same_actual_regular_scalar_chart_selects_its_normalized_physical_cel
         (∑ i : Fin 4, lower i z (fderiv ℝ f z (d i))) + zero z (f z) := hN f hf z hz
     rw [hInv z hz] at h
     exact h
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_MATRIX_AND_OPERATOR_ON_OPEN_CHART")
   refine ⟨hGramSmooth, hGramPos, hInv, ?_⟩
   intro ε hε hSmall
   obtain ⟨L, hOpen, h0, hOne, hGhat, hGhPos, hBhat, hChat, hJac, hVol, hGlobal,
@@ -371,7 +354,6 @@ theorem the_same_actual_regular_scalar_chart_selects_its_normalized_physical_cel
     OriginalASDScalarChartsGiveActualNestedBodySupports.same_normalized_body_chart_has_nested_physical_cutoffs_in_its_small_cell
       (Wd 0) U x0 hU hCenter gram lower zero hGramSmooth hGramPos hLower hZero
       (fun _ : ℤ => LinearIsometryEquiv.refl ℝ V) (fun _ => rfl) ε hε hSmall
-  run_tac liftM (recordBoundary "B1205_SINGLE_ACTUAL_NORMALIZER_AND_SMALL_CELL")
   refine ⟨L, ?_⟩
   intro coord back Uhat Ghat bhat chat box jac normalized
   refine ⟨hOpen, h0, hOne, hGhat, hGhPos, hBhat, hChat, hJac, hVol, ?_, ?_⟩
@@ -391,9 +373,6 @@ theorem the_same_actual_regular_scalar_chart_selects_its_normalized_physical_cel
       _ = N f (coord x) := (hLocalN f hf _ hxU).symm
   · refine ⟨Vsmall, hVO, hV0, hVC, hVsub, hErr, ?_⟩
     exact affine_cell_pullback U Vsmall box x0 L hVO hV0 (subset_closure.trans hVsub)
-  run_tac liftM (recordBoundary "EXACT_LOCAL_AFFINE_OPERATOR_AND_REGULAR_SUPPORT")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyCoefficientsNormalizeInTheirSameActualSmallCell

@@ -12,24 +12,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalChernSimonsGaugeTransitionTransgression
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B790:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_30e5536bd211_B790_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B790" then
-    IO.FS.withFile "B790_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev KMat := Matrix (Fin 2) (Fin 2) ℂ
 
@@ -160,7 +142,6 @@ private theorem transitionPolynomial (P Q R U V W X Y Z : KMat) :
     Fin.sum_univ_two]
   ring
 
-run_cmd recordBoundary "FINITE_TRACE_TRANSITION_POLYNOMIAL_AND_CONJUGATION"
 
 
 private def matrixTraceCLM : KMat →L[ℝ] ℂ :=
@@ -227,7 +208,6 @@ let dc := fun (i : Fin 4) (f : E4 → ℂ) (x : E4) => fderiv ℝ f x (b i);
       rw [← mul_assoc, (hInverse x hx).1, one_mul]
     change g x * A i x * h x - d i g x * h x = g x * (A i x - θ i x) * h x
     rw [hGValue, mul_sub, sub_mul]
-  run_tac do liftM (recordBoundary "ACTUAL_GAUGE_COEFFICIENTS_AND_TRANSITION_SMOOTH")
   have hLocal (x : E4) (hx : x ∈ O) :
       (∀ i j : Fin 4, da θ i j x = -(θ i x * θ j x - θ j x * θ i x) ∧
         F B i j x = g x * F A i j x * h x) ∧
@@ -278,7 +258,6 @@ let dc := fun (i : Fin 4) (f : E4 → ℂ) (x : E4) => fderiv ℝ f x (b i);
       rw [hThetaDer i j, hThetaDer j i, hMix]
       dsimp only [bracket]
       abel
-    run_tac do liftM (recordBoundary "ACTUAL_INVERSE_DERIVATIVE_AND_LEFT_MAURER_CARTAN")
     have hBDir (i j : Fin 4) :
         d i (B j) x = J (d i (C j) x + bracket (θ i x) (C j x)) := by
       have hGerm : B j =ᶠ[𝓝 x] fun y => g y * C j y * h y := by
@@ -328,7 +307,6 @@ let dc := fun (i : Fin 4) (f : E4 → ℂ) (x : E4) => fderiv ℝ f x (b i);
           dsimp only [F, bracket]
           abel
     refine ⟨fun i j => ⟨hMC i j, hCurv i j⟩, ?_⟩
-    run_tac do liftM (recordBoundary "ACTUAL_CONJUGATE_CURVATURE_AND_SHIFTED_DERIVATIVES")
     have hTransD (l i j : Fin 4) : dc l (trans i j) x =
         Matrix.trace (θ i x * d l (A j) x + d l (θ i) x * A j x -
           (θ j x * d l (A i) x + d l (θ j) x * A i x)) := by
@@ -370,6 +348,5 @@ let dc := fun (i : Fin 4) (f : E4 → ℂ) (x : E4) => fderiv ℝ f x (b i);
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalChernSimonsGaugeTransitionTransgression

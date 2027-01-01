@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSmoothDilationGaugeHasItsActualUniformMatrixJets
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3FirstJetsDescendToTheirActualP2Trace
 
 noncomputable section
 open Set Filter MeasureTheory Matrix
@@ -70,7 +69,7 @@ open private boundedLp constantLp_bound volumeFactor unitary_matrix_bound readLp
 open private finiteP3P2 finiteP3P2_read from
   KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3FirstJetsDescendToTheirActualP2Trace
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 

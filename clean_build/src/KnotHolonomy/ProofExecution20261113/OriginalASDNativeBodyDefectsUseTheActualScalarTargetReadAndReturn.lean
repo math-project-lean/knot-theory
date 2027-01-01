@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameBodyInverseHasBothNativeCompactDefects
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetHasItsActualLocalInvariantCoverRead
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetRestoresItsActualCompactDeckAveragedValue
 
 noncomputable section
@@ -15,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeBodyDefectsUseThe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1206:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_242705d8fd59_B1206_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -240,7 +227,6 @@ theorem same_original_native_body_defects_use_the_constructed_target_read_and_re
 
   intro E J g Aref Dref ad μ hGeom Adj Tan AdjMap TanMap hAdj hTan s C U Core
     Q hQ hQU Fc muQ L Jnative Ynative covered coreJet lift Y hY
-  run_tac liftM (recordBoundary "ORIGINAL_SCALAR_TARGET_TELESCOPE_OPENED")
   let b := Classical.choice (KnotHolonomy.Family.KnotComplement.complement_nonempty K)
   let t : Completion.PositiveTime := ⟨2, by
     change (0 : ℝ) < 2
@@ -260,7 +246,6 @@ theorem same_original_native_body_defects_use_the_constructed_target_read_and_re
       (hθ : lift a θ) : (fun z => read y z) =ᵐ[muQ] θ :=
     hCoreReadUnpacked a y hy θ hθ.1 hθ.2
   refine ⟨Dread, read, hDread, hReadNorm, hCoreRead, ?_⟩
-  run_tac liftM (recordBoundary "PUBLISHED_ACTUAL_TARGET_READ_AND_NORM_ATTACHED")
   intro Gamma instGamma hDeck hMPdeck hDeckExact hDeckBack χ η hχ hχQ hχDeck hη hηQ hηOne
     avg localized supported
   have hInvariant := @hReadDeck Gamma instGamma hDeck hMPdeck hDeckBack
@@ -272,7 +257,6 @@ theorem same_original_native_body_defects_use_the_constructed_target_read_and_re
   obtain ⟨Ret, hRetSupp, hRetRead, hRetCore, hRetInject⟩ :=
     @hRetReadInput Gamma instGamma hDeck hMPdeck hDeckExact η hη hηQ
   refine ⟨Ret, hRetSupp, hRetRead, hRetCore, hRetInject, ?_⟩
-  run_tac liftM (recordBoundary "PUBLISHED_ACTUAL_TARGET_RETURN_AND_SUPPORTED_INJECTIVITY_ATTACHED")
   have hDefectGeometry :=
     @OriginalASDSameBodyInverseHasBothNativeCompactDefects.same_body_return_has_both_literal_compact_defects_on_the_original_native_spaces.{u}
       K disk ν omega S hGeom hAdj hTan s Q hQ hQU
@@ -281,7 +265,5 @@ theorem same_original_native_body_defects_use_the_constructed_target_read_and_re
   have hDefectCutoffs := hDefectDeck χ η hχ hχQ hχDeck hη hηQ hηOne
   exact hDefectCutoffs Ret hRetSupp hRetRead hRetCore hRetInject
 
-run_cmd recordBoundary "ACTUAL_TARGET_READ_AND_RETURN_WITH_BOTH_NATIVE_DEFECTS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeBodyDefectsUseTheActualScalarTargetReadAndReturn

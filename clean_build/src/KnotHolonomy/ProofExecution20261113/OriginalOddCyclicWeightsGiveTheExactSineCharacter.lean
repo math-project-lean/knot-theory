@@ -14,18 +14,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalOddCyclicWeightsGiveTheExactSineCharacter
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B828:{stage}:NOT_PASS {stamp}"
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_128c75a0ea9d_B828_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def fullLabel (ν j : ℕ) : ZMod (2 * ν) := ((2 * j + 1 : ℕ) : ZMod (2 * ν))
 
@@ -87,7 +75,6 @@ private theorem bandLabel_odd (ν ell j : ℕ) [NeZero (2 * ν)] :
     omega
   exact_mod_cast hp
 
-run_cmd recordBoundary "LITERAL_ODD_RESIDUES_AND_SIGNED_BAND"
 
 private theorem residue_power (n : ℕ) [NeZero n] (a : ℂ) (ha : a ≠ 0)
     (hperiod : a ^ n = 1) (k : ℤ) :
@@ -153,7 +140,6 @@ private theorem band_telescopes (a : ℂ) (ha : a ≠ 0) (ell : ℕ) :
       rw [h, zpow_natCast]
       simp
 
-run_cmd recordBoundary "INTEGER_RESIDUE_PERIODICITY_AND_SIGNED_TELESCOPE"
 
 private theorem exp_difference_sine (x : ℝ) :
     Complex.exp ((x : ℂ) * Complex.I) - (Complex.exp ((x : ℂ) * Complex.I))⁻¹ =
@@ -212,7 +198,6 @@ private theorem band_sine (ell : ℕ) (θ : ℝ) (a : ℂ)
         (2 * Complex.I * (Real.sin (θ / 2) : ℂ)) := by ring
     _ = _ := by rw [← hDen, band_telescopes a ha₀ ell, hNum]
 
-run_cmd recordBoundary "LITERAL_COMPLEX_EULER_SINE_RATIO"
 
 theorem the_original_odd_cyclic_weights_give_the_exact_sine_character :
 ∀ (ν ell : ℕ), 0 < 2 * ell → 2 * ell < ν →
@@ -308,6 +293,5 @@ theorem the_original_odd_cyclic_weights_give_the_exact_sine_character :
             exact residue_power n a ha hperiod (bandExponent ell j)
           _ = _ := band_sine ell θ a hx ha2
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalOddCyclicWeightsGiveTheExactSineCharacter

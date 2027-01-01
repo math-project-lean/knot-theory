@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter MeasureTheory Function
 open scoped ContDiff BigOperators ENNReal InnerProductSpace _root_.Topology
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 25000000
@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDAffineNormalizationTran
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1182:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4fb43eab990c_B1182_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 
@@ -93,7 +81,6 @@ private theorem pull_memLp (e : E4 ≃ₜ E4) (m n : Measure E4) (s : ℝ) (hs :
     have hz := hf.smul_measure (c := (ENNReal.ofReal s)⁻¹) (ENNReal.inv_ne_top.mpr hne)
     rwa [smul_smul, ENNReal.inv_mul_cancel hne ENNReal.ofReal_ne_top, one_smul] at hz
 
-run_cmd recordBoundary "EXACT_WEIGHTED_PUSH_AND_ACTUAL_TEST_PULLBACK"
 
 private def jetValue (du : Fin 4 → E4 → C) (w x : E4) : C :=
   ∑ i, w.ofLp i • du i x
@@ -167,7 +154,6 @@ private theorem backward_deriv (x0 : E4) (L : E4 ≃L[ℝ] E4) {v : E4 → C}
 
 end Tests
 
-run_cmd recordBoundary "ACTUAL_FORWARD_AND_INVERSE_DIRECTIONAL_JETS"
 
 set_option linter.unusedTactic false in
 theorem same_affine_normalization_preserves_the_actual_Green_and_first_weak_jet :
@@ -290,7 +276,6 @@ theorem same_affine_normalization_preserves_the_actual_Green_and_first_weak_jet 
   have hPair (f v : E4 → C) :
       pair physHat (f ∘ coord) (v ∘ coord) = jac⁻¹ * pair phys f v :=
     hPhysInt (fun x => inner ℝ (f x) (v x))
-  run_tac liftM (recordBoundary "SAME_FLAT_AND_WEIGHTED_MEASURE_TEST_AND_LP_TRANSPORT")
   refine ⟨hUhat, hRhoHat, (fun y hy => hRhoPos (coord y) hy),
     hFlatPush, hPhysPush, hFlatInt, hPhysInt, hTests, hTestsBack, hPhysLp, hFlatLp, ?_, ?_, ?_⟩
   · intro A B
@@ -327,7 +312,7 @@ theorem same_affine_normalization_preserves_the_actual_Green_and_first_weak_jet 
         pair physHat (g ∘ coord) (v ∘ coord) at hEq
       simp only [conj, hCoordBack, hPair] at hEq
       exact mul_left_cancel₀ hScale.ne' hEq
-  · run_tac liftM (recordBoundary "SAME_GREEN_AND_WEAK_PAIRINGS_BOTH_DIRECTIONS")
+  ·
     intro u₀ du hu hdu
     let duHat (j : Fin 4) (y : E4) := jetValue du (L (dir j)) (coord y)
     have hduHat (j : Fin 4) : MemLp (duHat j) 2 flatHat := by
@@ -380,6 +365,5 @@ theorem same_affine_normalization_preserves_the_actual_Green_and_first_weak_jet 
       rw [hLeft, hRight, ← mul_neg] at hNormalized
       exact mul_left_cancel₀ hScale.ne' hNormalized
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAffineNormalizationTransportsItsActualPhysicalWeakTests

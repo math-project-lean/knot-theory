@@ -10,7 +10,7 @@ open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContr
 open scoped ContDiff Manifold _root_.Topology BigOperators Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 480000
@@ -21,18 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalCoverOperator
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1286:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ff7e1c485240_B1286_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open scoped ENNReal Pointwise
@@ -158,7 +146,6 @@ private theorem sumDeck_on_one_neighborhood {Gamma : Subgroup Deck} [Fintype Gam
   rw [Finset.sum_eq_single (1 : Gamma) (fun g _ hg => hOther g hg) (fun h => (h (Finset.mem_univ _)).elim)]
   rfl
 
-run_cmd recordBoundary "FREE_FINITE_ORBIT_AND_LITERAL_UNNORMALIZED_TESTS_CHECKED"
 
 private abbrev localOperator (gram : X4 → Mat4) (lower : Fin 4 → X4 → EndAd)
     (zero : X4 → EndAd) (f : X4 → Ad) (x : X4) : Ad :=
@@ -320,7 +307,6 @@ private theorem finite_orbit_integral_folds
       integral_iUnion_fintype hM hSep (fun _ => hF.integrableOn)
     _ = _ := by simp only [hEach, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
-run_cmd recordBoundary "SAME_MEASURED_ORBIT_TRANSFER_AND_SUPPORTED_WEIGHT_HELPERS_CHECKED"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -566,7 +552,6 @@ theorem the_same_reciprocal_reference_operator_is_the_physical_green_partner_off
       change phi y.val = p.val
       rw [hyx, hxp]
     exact he ▸ hy
-  run_tac liftM (recordBoundary "ACTUAL_FREE_NEIGHBORHOOD_IN_THE_SAME_NATIVE_TARGET")
 
   let mZ := ((volume : Measure X4).comap (Subtype.val : Z → X4)).withDensity
     (fun y => ENNReal.ofReal (rho y.val))
@@ -602,7 +587,6 @@ theorem the_same_reciprocal_reference_operator_is_the_physical_green_partner_off
     unfold mW mO
     rw [restrict_withDensity hO.measurableSet,
       Measure.restrict_restrict hO.measurableSet, Set.inter_eq_left.mpr hOW]
-  run_tac liftM (recordBoundary "EXACT_PHYSICAL_VOLUME_AND_DECK_INVARIANT_RESTRICTIONS")
   let Core (k : ℕ) := ASDDomains.OrbifoldCore S.bundle S.adjoint S.atlas S.metricData.metric S.measure
     S.reference.val.val S.nativeAdjoint 0 k
   let delta := scalarNativeDeltaCore S.bundle S.adjoint S.metricData.metric S.reference.val.val S.nativeAdjoint
@@ -689,7 +673,6 @@ theorem the_same_reciprocal_reference_operator_is_the_physical_green_partner_off
       apply (C.fiberIsometry y).injective
       rw [map_smul, ← hReadA y, ← hReadT y, hw y]
     · rw [ha p hp, ht p hp, smul_zero]
-  run_tac liftM (recordBoundary "ACTUAL_ORDER_TWO_CORES_AND_SAME_NATIVE_TRACE_SUPPLY")
 
   refine ⟨O,hO,hzO,hC,hCZ,hCT,hDisjoint,?_⟩
   intro f v hf hv
@@ -759,7 +742,6 @@ theorem the_same_reciprocal_reference_operator_is_the_physical_green_partner_off
       ((hGradOne tw).mono_measure Measure.restrict_le_self)
       ((hDeltaOne ui).mono_measure Measure.restrict_le_self)
       ((hGradOne ui).mono_measure Measure.restrict_le_self)
-  run_tac liftM (recordBoundary "ORIGINAL_NATIVE_RECIPROCAL_GREEN_ON_THE_SAME_CORES")
   let pLeft (q : P) := inner ℝ (Nnative t.val.val q) (u.val.val q 0)
   let pRight (q : P) := inner ℝ (t.val.val q 0)
     (S.weight q • delta (fun p => (S.weight p)⁻¹ • u.val.val p) q 0)
@@ -815,7 +797,6 @@ theorem the_same_reciprocal_reference_operator_is_the_physical_green_partner_off
     hCheckGreen.2.1 hRightZero hzRightZero hPullR
   have hGreenW : (∫ x, zLeft x ∂mW) = ∫ x, zRight x ∂mW :=
     hVolL.symm.trans (hCheckGreen.2.2.trans hVolR)
-  run_tac liftM (recordBoundary "NATIVE_PAIRINGS_READ_AS_THE_LITERAL_PRIMAL_AND_RECIPROCAL_COVER_OPERATORS")
 
   have hOpSmooth (r : X4 → Ad) (hr : ContDiff ℝ ∞ r) : ContDiffOn ℝ ∞ (L r) U :=
     (hOperator r hr).1
@@ -880,7 +861,5 @@ theorem the_same_reciprocal_reference_operator_is_the_physical_green_partner_off
   rw [hMRO] at hFoldLeft hFoldRight
   exact ⟨hIntLocL,hIntLocR,mul_left_cancel₀ hCard (hFoldLeft.symm.trans (hGreenW.trans hFoldRight))⟩
 
-run_cmd recordBoundary "EXACT_LOCAL_OFF_AXIS_PHYSICAL_GREEN_PAIRING_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalCoverOperatorHasItsExactLocalPhysicalGreenPairing

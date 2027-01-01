@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndCutoffHasItsExactUniformTranslatedStrips
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeakCylinderTestsHaveTheirActualGraphAndGreenPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseReadsItsActualAngularSquareAndMixedJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedScalarCylinderHasCompactLocalizedFirstTimeJets
 
 noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -16,21 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNormalGraphLocalizesOnI
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1324:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1324_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_6da1bc9c82ac_B1324_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev Cylinder (V : Type u) [NormedAddCommGroup V] :=
   Lp (α := ℝ) V 2 (volume : Measure ℝ)
@@ -382,7 +365,6 @@ private theorem drift_localization {V : Type u} [NormedAddCommGroup V] [NormedSp
     map_sub, map_smul]
   match_scalars <;> ring
 
-run_cmd recordBoundary "EXACT_LOCAL_GRAPH_MULTIPLIER"
 
 private theorem norm_sq_integral {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (f : Cylinder V) : ‖f‖ ^ 2 = ∫ t : ℝ, ‖f t‖ ^ 2 := by
@@ -655,7 +637,6 @@ theorem the_same_normal_graph_consumes_each_actual_cutoff_strip_with_summable_en
   · intro p m f
     exact (hSlab p m f).trans
       (mul_le_mul_of_nonneg_right hKC (integral_nonneg (hEnn f)))
-  run_tac liftM (recordBoundary "EXACT_SAME_STRIPS_AND_ENERGIES")
   intro p f
   have hTotal : (∫ t : ℝ, energy f t ∂dt) ≤ D * ‖f‖ ^ 2 := by
     have hAdd : (∫ t : ℝ, energy f t ∂dt) = ‖f‖ ^ 2 + ‖Tt f‖ ^ 2 + ‖T0 f‖ ^ 2 := by
@@ -684,6 +665,5 @@ theorem the_same_normal_graph_consumes_each_actual_cutoff_strip_with_summable_en
     summable_of_sum_le (fun m => sq_nonneg _) hFinite
   exact ⟨hSum,hSum.tsum_le_of_sum_le hFinite⟩
 
-run_cmd recordBoundary "SAME_EXACT_STRIP_GRAPHS_AND_SQUARE_ENERGY"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalGraphLocalizesOnItsExactEndSquareStripPartition

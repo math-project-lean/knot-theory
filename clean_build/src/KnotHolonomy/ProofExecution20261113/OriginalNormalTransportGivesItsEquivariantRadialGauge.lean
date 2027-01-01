@@ -12,12 +12,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalTransportGivesItsEquivariantRadialGauge
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B860:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B855_B859"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev K := Matrix (Fin 2) (Fin 2) ℂ
@@ -198,7 +192,6 @@ private theorem axis_derivative {ε : ℝ} {h : E4 → K}
   rw [he] at hline
   exact hline.unique (hasDerivAt_const 0 (1 : K))
 
-run_cmd recordBoundary "LITERAL_SCALE_CHART_CONNECTION_AND_AXIS"
 
 private abbrev rotate (θ : ℝ) := RoundS4CyclicGeometry.normalRotate θ
 
@@ -280,7 +273,6 @@ private theorem rotate_derivative {ε : ℝ} {h : E4 → K} {x : E4}
     exact he y hy
   exact congrArg (fun F : E4 →L[ℝ] K => F v) (hleft.unique (hright.congr_of_eventuallyEq hev))
 
-run_cmd recordBoundary "EXACT_NATIVE_ROTATION_AND_REAL_DERIVATIVE"
 
 
 
@@ -434,7 +426,6 @@ let mid := Set.Ioo (0 : ℝ) 1;
     rw [hP, adjoint_conjugate, ← conjugate_mul hleft, ← conjugate_mul hleft,
       ← conjugate_mul hleft, ← conjugate_add]
 
-run_cmd recordBoundary "EXACT_SAME_RADIAL_GAUGE_AND_DECK_COVARIANCE"
 end KnotHolonomy.ProofExecution20261113.OriginalNormalTransportGivesItsEquivariantRadialGauge
 
 run_cmd do

@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
 import ClassificationOfSurfaces.Moise.AdaptiveTriangulation
-import ClassificationOfSurfaces.Moise.IntrinsicFaceModel
 import ClassificationOfSurfaces.Moise.LocallyFiniteFaceModel
 
 set_option backward.isDefEq.respectTransparency false

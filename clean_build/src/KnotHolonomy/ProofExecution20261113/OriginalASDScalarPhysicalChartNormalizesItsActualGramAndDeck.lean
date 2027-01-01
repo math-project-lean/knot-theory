@@ -5,7 +5,7 @@ noncomputable section
 open Set MeasureTheory Filter
 open scoped ContDiff BigOperators ENNReal InnerProductSpace _root_.Topology Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 21000000
@@ -21,12 +21,6 @@ private def dir (i : Fin 4) : E4 := EuclideanSpace.single i 1
 private def bin (A : Mat4) (v w : E4) : ℝ :=
   ∑ i : Fin 4, ∑ j : Fin 4, v.ofLp i * A i j * w.ofLp j
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1162:{stage}:NOT_PASS {← IO.monoMsNow}"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem sum_basis (v : E4) : (∑ i, v.ofLp i • dir i) = v := by
   simpa only [dir, EuclideanSpace.basisFun_apply, EuclideanSpace.basisFun_repr] using
@@ -126,7 +120,6 @@ private theorem inverse_congruence (A : Mat4) (L : E4 ≃L[ℝ] E4) :
       simp only [Matrix.mul_assoc]
     _ = _ := by simp only [hMN, hNtMt, one_mul, mul_one]
 
-run_cmd recordBoundary "SAME_GRAM_AND_EXACT_MATRIX_INVERSE"
 
 private def affine (x0 : E4) (L : E4 ≃L[ℝ] E4) (x : E4) : E4 := x0 + L x
 
@@ -203,7 +196,6 @@ private theorem read_second (x0 : E4) (L : E4 ≃L[ℝ] E4) {f : E4 → C}
 
 end Differential
 
-run_cmd recordBoundary "SAME_AFFINE_VOLUME_DERIVATIVES_AND_DECK"
 
 section Algebra
 
@@ -279,7 +271,6 @@ private theorem same_lower (L : E4 ≃L[ℝ] E4) (b : Fin 4 → C →L[ℝ] C) (
 
 end Algebra
 
-run_cmd recordBoundary "SAME_PRINCIPAL_AND_ALL_LOWER_CONTRACTIONS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -391,6 +382,5 @@ theorem the_same_physical_scalar_operator_normalizes_its_actual_gram_and_deck :
   · intro D hDx hD
     exact conjugate_deck x0 (G x0) L hL D hDx hD
 
-run_cmd recordBoundary "SAME_PHYSICAL_SCALAR_OPERATOR_AND_UNIQUE_DECK"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalChartNormalizesItsActualGramAndDeck

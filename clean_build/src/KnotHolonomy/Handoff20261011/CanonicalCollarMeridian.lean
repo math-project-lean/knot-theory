@@ -1,6 +1,5 @@
 import KnotHolonomy.Handoff20261011.TargetCanonicalMeridian
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarMeridianIdentification
-import KnotHolonomy.Family.KnotComplementPathConnected
 
 /-!
 # Canonical boundary meridian and the actual birth-collar meridian

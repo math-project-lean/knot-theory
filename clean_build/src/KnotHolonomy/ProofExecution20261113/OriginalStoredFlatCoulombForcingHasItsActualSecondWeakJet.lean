@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCoulombGaugeHasItsActualFourCoordinateRows
 import KnotHolonomy.ProofExecution20261113.OriginalNativeAtlasLimitSuppliesItsActualSmallWindowRows
-import KnotHolonomy.ProofExecution20261113.OriginalAffineWeakConnectionEntersItsActualCoulombGraph
 import KnotHolonomy.ProofExecution20261113.OriginalWeakPolarComparisonCarriesItsActualSobolevJets
 import KnotHolonomy.ProofExecution20261113.OriginalMixedWeakJetsHaveTheirActualOneSmoothApproximation
 
@@ -9,7 +8,7 @@ open Set Filter MeasureTheory Matrix
 open scoped _root_.Topology ContDiff ENNReal BigOperators InnerProductSpace
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1200000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalStoredFlatCoulombForcingHasItsActualSecondWeakJet

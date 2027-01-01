@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDBothActualEndsHaveInfin
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1073:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_34dbfd33c257_B1073_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 
@@ -173,6 +161,5 @@ theorem each_same_original_physical_end_tail_has_infinite_volume :
       _ = ⊤ := ENNReal.tsum_const_eq_top_of_ne_zero (hBasePositive e).ne'
   exact top_unique (hInfinite ▸ measure_mono hWithin)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDBothActualEndsHaveInfiniteVolumeTails

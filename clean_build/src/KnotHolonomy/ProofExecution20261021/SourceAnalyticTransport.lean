@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceExistingContractCorrections
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeHilbert
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeMetric
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeVolumeCoordinates
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Measure.Map

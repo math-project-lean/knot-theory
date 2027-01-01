@@ -12,7 +12,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalClosedUnitBallHasTheActualThirdJetUniformEstimate
 
-#eval IO.eprintln "B1015:START:NOT_PASS"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev B : Set E := Metric.ball 0 1
@@ -104,7 +103,6 @@ private theorem cs_halfBall {g : E → ℝ} (hg : Integrable g ν)
     exact sub_nonneg.mp h
   exact (Real.le_sqrt_of_sq_le hbound).trans_eq (Real.sqrt_mul mass_pos.le _)
 
-#eval IO.eprintln "B1015:COMPACT_INTEGRABILITY_AND_CAUCHY_SCHWARZ:NOT_PASS"
 
 private abbrev segment (z x : E) (t : ℝ) : E := z + t • (x - z)
 
@@ -230,7 +228,6 @@ private theorem weighted_average_le {g : E → ℝ} (hg : Continuous g)
     (ae_time.mono fun _ ht => weighted_slice_le hg hx ht)
   simpa only [integral_const, measureReal_def, smul_eq_mul, time_mass, one_mul] using h
 
-#eval IO.eprintln "B1015:AFFINE_HAAR_CANCELLATION_AND_FUBINI:NOT_PASS"
 
 private abbrev jet (f : E → ℝ) (k : ℕ) (x : E) : ℝ := ‖iteratedFDeriv ℝ k f x‖
 
@@ -325,7 +322,6 @@ private theorem jet_average_le {f : E → ℝ} (hf : ContDiff ℝ ∞ f) (k : �
     (Eventually.of_forall fun z => sq_nonneg (jet f k z)) (unitBall_integrable (hc.pow 2))
   exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hmono) (Real.sqrt_nonneg _)
 
-#eval IO.eprintln "B1015:POINTWISE_TAYLOR:NOT_PASS"
 
 
 theorem smooth_functions_have_a_uniform_closed_ball_bound_from_the_same_open_ball_jets :
@@ -377,6 +373,5 @@ let E4 := S4StereographicMetric.E4;
         (mul_le_mul_of_nonneg_left hTail (by norm_num))
     _ = _ := by ring
 
-#eval IO.eprintln "B1015:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalClosedUnitBallHasTheActualThirdJetUniformEstimate

@@ -10,7 +10,7 @@ open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators InnerPro
 open scoped BoundedContinuousFunction NNReal Pointwise
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
@@ -26,20 +26,6 @@ private abbrev WordTable := Word → Field
 private abbrev Term := (E4 → Operator) × Word
 private abbrev volume4 : Measure E4 := volume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B419:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7886f765359b_B419_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B419" then
-    IO.FS.withFile "B419_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev direction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 4) (f : E4 → F) (x : E4) : F := fderiv ℝ f x (basis i)
@@ -102,7 +88,6 @@ private theorem supported_apply {K : Set E4} (hK : IsCompact K) {u : Field}
     change a x (u x) = 0
     rw [ha0, zero_apply]
 
-run_cmd recordBoundary "COMPACT_COEFFICIENT_SUPPORT_READY"
 
 private theorem weak_zero (i : Fin 4) : WeakDirection i 0 0 := by
   intro φ hφ hφC
@@ -191,7 +176,6 @@ private theorem word_terms_valid {K : Set E4} {a : E4 → Operator}
     exact ⟨ha, haS, le_rfl⟩
   | cons i w ih => exact differentiated_terms_valid i (wordTerms a w) ih
 
-run_cmd recordBoundary "FINITE_PRODUCT_WORDS_READY"
 
 theorem original_compact_coefficient_weak_direction_words :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -228,6 +212,5 @@ theorem original_compact_coefficient_weak_direction_words :
       (fun s hs => hEdges s i (hs.trans_lt hw))
       (wordTerms a w) (word_terms_valid ha haS w)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakDerivativeWordProduct

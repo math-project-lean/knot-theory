@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.NativeBoundaryNormalFormDescentAndHessian
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
-import KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBoundaryModelsSupplyTheirActualSelfAdjointHessians
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEndSlabsHaveLiteralCompactFullAxisPlateaus
 
 noncomputable section
@@ -20,21 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFarAxisHasItsLiteralRat
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1343:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1343_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_e7dd37c5718f_B1343_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -159,7 +142,6 @@ theorem the_actual_far_axis_centers_supply_the_same_rational_collar_and_positive
     exact ⟨w, hw, hPos, hRead, hDeck⟩
   choose w hw using hLift
   refine ⟨hq, hqMul, hWeight, hSmoothWeight, fun a => (hPosWeight a).1, w, hw, ?_⟩
-  run_tac liftM (recordBoundary "EXACT_RATIONAL_FREQUENCY_AND_POSITIVE_WEIGHT")
   intro e Kb A
   have hAtEnd : KnotHolonomy.FullContracts20261013.BoundaryModel.NormalForm Kb ν ell
       (S.boundary e) := hBoundary e
@@ -170,7 +152,6 @@ theorem the_actual_far_axis_centers_supply_the_same_rational_collar_and_positive
     NativeBoundaryNormalFormDescentAndHessian.the_same_regular_boundary_coefficients_descend_to_the_original_collar
       Kb ν ell hn (q : ℝ) hqMul (S.boundary e) r hr hrInner longitude hSmooth hConst hFrame
   refine ⟨r, beta, hr, hrInner, hBeta, hCollar, ?_⟩
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_COLLAR_DESCENT")
   intro s p ht hAxis
   have hImage : endMap e p ∈ Set.range (Completion.surfaceMap disk) := ⟨s, hAxis.symm⟩
   have hKnot : p.1 ∈ Set.range Kb := by
@@ -197,6 +178,5 @@ theorem the_actual_far_axis_centers_supply_the_same_rational_collar_and_positive
       _ = endMap e p := hAxis.symm
       _ = endMap e (Kb k₀, p.2) := congrArg (endMap e) (Prod.ext hk₀.symm rfl)
 
-run_cmd recordBoundary "ACTUAL_FAR_AXIS_CENTERS_AND_SAME_COLLAR"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFarAxisHasItsLiteralRationalCollarAndPositiveWeight

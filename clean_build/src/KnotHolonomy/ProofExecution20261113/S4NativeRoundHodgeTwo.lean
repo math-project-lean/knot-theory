@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4RoundWedgeMetricVolume
-import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolume
-import KnotHolonomy.ProofExecution20261113.S4OrientedRoundBasis
-import KnotHolonomy.FullContracts20261013.ASDGeometry
 
 noncomputable section
 
@@ -22,23 +19,6 @@ private abbrev S4 := S4StereographicMetric.S4
 private abbrev Tangent (p : S4) := TangentSpace (𝓡 4) p
 private abbrev WedgeTwo (p : S4) := ⋀[ℝ]^2 (Tangent p)
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B209:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f0e2a8952ea5_B209_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B209" then
-    IO.FS.withFile "B209_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem two_add_two (p : S4) : 2 + 2 = Module.finrank ℝ (Tangent p) := by
   obtain ⟨b, _, _⟩ := S4OrientedRoundBasis.oriented_round_orthonormal_basis_exists p
@@ -70,7 +50,6 @@ private theorem metric_hodge_eq_wedge (p : S4)
   simp only [exteriorPower.hodgeStar, LinearEquiv.trans_apply,
     LinearEquiv.apply_ofBijective_symm_apply, LinearMap.toLinearMap_toPerfPair]
 
-run_cmd recordBoundary "HODGE_DEFINITION_END"
 
 private theorem volume_cast_apply {M : Type*} [AddCommGroup M] [Module ℝ M] {m n : ℕ}
     (h : m = n) (vol : (⋀[ℝ]^n M) →ₗ[ℝ] ℝ) (u : Fin m → M) :
@@ -105,7 +84,6 @@ private theorem wedgePairing_ιMulti (p : S4) (u v : Fin 2 → Tangent p) :
   change Fin.append u v ((finCongr h).symm (finCongr h j)) = Fin.append u v j
   rw [Equiv.symm_apply_apply]
 
-run_cmd recordBoundary "LITERAL_WEDGE_END"
 
 private def deltaRows (R : Type*) [Zero R] [One R] {n : ℕ}
     (cols rows : Fin n → Fin 4) : Matrix (Fin n) (Fin n) R :=
@@ -148,7 +126,6 @@ private theorem delta_det_pair (i : Fin 6) (v : Fin 2 → Fin 4) :
   rw [hv, laplaceDet_eq, laplaceDet_eq] at h
   simpa only [Int.cast_det, deltaRows_cast] using congrArg (fun x : ℤ => (x : ℝ)) h
 
-run_cmd recordBoundary "COMPLEMENT_LABEL_DETERMINANTS_END"
 
 private theorem basis_wedgePairing (p : S4) (b : Basis (Fin 4) ℝ (Tangent p))
     (ho : b.orientation = S4OutwardNativeOrientation.nativeOutwardOrientation p)
@@ -211,7 +188,6 @@ private theorem basis_orderedPair (p : S4) (b : Basis (Fin 4) ℝ (Tangent p)) (
   funext j
   fin_cases j <;> rfl
 
-run_cmd recordBoundary "NATIVE_FRAME_ACTION_END"
 
 theorem roundHodgeTwo_exact :
   ∀ p : S4StereographicMetric.S4,
@@ -235,6 +211,5 @@ theorem roundHodgeTwo_exact :
   · intro b ho hb i
     simpa only [basis_orderedPair p b] using basis_hodgePair p b ho hb i
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeRoundHodgeTwo

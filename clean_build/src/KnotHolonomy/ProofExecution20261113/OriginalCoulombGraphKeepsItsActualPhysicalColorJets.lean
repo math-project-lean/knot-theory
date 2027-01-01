@@ -68,7 +68,7 @@ open OriginalUnitBallP3FirstJetsDescendToTheirActualP2Trace (weakJet)
 open OriginalPhysicalCoulombHasItsSameLocalW16
   (coordinateDerivative the_same_physical_density_preserves_the_actual_weak_jet)
 
-set_option Elab.async false
+set_option Elab.async true
 
 private theorem norm_colorRead_apply {m : ℕ} (b : OrthonormalBasis (Fin m) ℝ V)
     (c : Fin m) (v : V) : ‖colorRead b c v‖ ≤ ‖v‖ := by

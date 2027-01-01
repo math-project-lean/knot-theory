@@ -3,7 +3,7 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDEndHessianCylinderParametr
 noncomputable section
 open Set KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development.FlatCorrespondence KnotHolonomy.ProofExecution20261021
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000
@@ -14,17 +14,6 @@ open Function _root_.Topology
 open KnotHolonomy.Dots.Development.SphereIntegration
 open KnotHolonomy.ProofExecution20261021.Task0608OriginalKernelNativeInput
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1126:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_555c3d82d2aa_B1126_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem actual_coordinates_openEmbedding (K : Representative) (z₀ : Circle) :
     IsOpenEmbedding (kphiNativeChartCenter K z₀) := by
@@ -113,7 +102,6 @@ private theorem exists_closed_ball_in_centered_patch
   exact ⟨ε / 2, half_pos hε, fun _ hx => hBall
     (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hx).trans_lt (half_lt_self hε)))⟩
 
-run_cmd recordBoundary "ACTUAL_CENTERED_COORDINATES_INVERSE_AND_CLOSED_BALLS"
 
 private theorem convex_preimage_simply_connected {X : Type} [TopologicalSpace X]
     {f : X → NativeWL1R3} (hf : IsEmbedding f) {s : Set NativeWL1R3}
@@ -181,7 +169,6 @@ private theorem global_ball_in_coordinate_range
     x - kphiNativeChartCenter K z₀ p at hq
   exact ⟨q,sub_left_injective hq⟩
 
-run_cmd recordBoundary "ACTUAL_BALL_IMAGES_COMPACTNESS_AND_CONVEXITY"
 
 theorem the_original_boundary_has_the_literal_countable_centered_kernel_cover :
 ∀ (K : Representative) (z₀ : Circle),
@@ -277,7 +264,5 @@ theorem the_original_boundary_has_the_literal_countable_centered_kernel_cover :
     exact convex_preimage_simply_connected (actual_coordinates_openEmbedding K z₀).isEmbedding
       hConvex hVNonempty hRange
 
-run_cmd recordBoundary "ACTUAL_COUNTABLE_CENTERED_COVER_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryHasItsActualCountableCenteredScalarKernelCover

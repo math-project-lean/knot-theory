@@ -211,7 +211,7 @@ def ExpectedActualOriginalObservedDeckPlateauYieldsItsSameLocalBubble : Prop :=
             ∀ (γ : ZMod ν) (x : E4), x ∈ Metric.closedBall (orbit n γ) (H * ρ (τ n)) →
               ASDGeometry.normalProjection (x - x₀) ≠ 0)))
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩

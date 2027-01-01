@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.CompletionInducedNormalAreaCore
-import KnotHolonomy.ProofExecution20261113.CompletionNativeEndNormalMetric
-import KnotHolonomy.ProofExecution20261113.CompletionNormalVectorBundle
 import KnotHolonomy.ProofExecution20261113.CompletionRelativeNormalMetric
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.Analysis.SpecialFunctions.Sqrt

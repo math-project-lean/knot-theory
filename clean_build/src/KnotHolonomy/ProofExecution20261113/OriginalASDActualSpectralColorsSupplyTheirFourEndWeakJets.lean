@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCutEndProfilesHaveTheirActualFourDimensionalWeakJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseSuppliesEachActualNativeEndTimeProfile
 import KnotHolonomy.ProofExecution20261113.OriginalASDBoundedEndSlicesEnterTheActualTwoMinimalHessianGraphs
-import KnotHolonomy.ProofExecution20261113.OriginalASDChosenBoundaryCartanDataUsesTheSamePhysicalCutoffInverse
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -21,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualSpectralColorsSup
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1288:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a19e81e19dd3_B1288_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option maxRecDepth 8192 in
 set_option synthInstance.maxHeartbeats 380000 in
@@ -214,7 +201,6 @@ theorem the_same_two_end_spectral_colors_have_their_actual_four_cut_weak_jets :
   intro V dx dv Zst pack d3 d4
   obtain ⟨Read,E,hCoord,hPres,hRead,hCut⟩ := hChart
   refine ⟨Read,E,hCoord,hPres,hRead,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1271_OPERATOR_READ_AND_AMBIENT_CHART")
   intro baseVol EndR Tmin Vm _ _ _ basis freq e ColorIso ι _hZeroForm hNonneg hI
     W includePair pairGraph hMode TB hTB dt' Lm LW F weight τ ang T₀ hT₀
   have hClosed : IsClosed (Tmin.graph : Set (Hn × Hn)) :=
@@ -230,7 +216,6 @@ theorem the_same_two_end_spectral_colors_have_their_actual_four_cut_weak_jets :
     exact closedCompactHessianGraph_green K hν z₀ A hA hreg hx' hy'
   have hGraphIncl : Tmin.graph ≤ Graph :=
     LinearPMap.le_graph_of_le (minimalHessian_le_maximal K hν z₀ A hA hreg)
-  run_tac liftM (recordBoundary "ORIGINAL_MINIMAL_HESSIAN_CLOSED_SYMMETRIC_AND_GRAPH_INCLUSION")
   obtain ⟨Tt,Ttt,Tw,Ttw,Tww,hTtNorm,hTttNorm,hTwNorm,hTtwNorm,hTwwNorm,
     hTt,hTtt,hTw,hTtw,hTww,hModalWeak,hSymbol,hTime⟩ :=
     OriginalASDNormalInverseSuppliesEachActualNativeEndTimeProfile.the_same_normal_inverse_supplies_the_actual_two_native_time_profile_pairs
@@ -241,7 +226,6 @@ theorem the_same_two_end_spectral_colors_have_their_actual_four_cut_weak_jets :
   refine ⟨Aprofile,At,hANorm,hAtNorm,hPair,hAngularWeak,?_⟩
   obtain ⟨Inc,Pick,hInc,hPick,hIncNorm,hPickNorm,hColor⟩ := hColors
   refine ⟨Inc,Pick,hInc,hPick,hIncNorm,hPickNorm,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1273_FIVE_MODAL_OPERATORS_AND_EXACT_TWO_COLORS")
   intro f j Cj u ut utt g gt g2
   obtain ⟨hu,hut,hutt,hg,hgt,hg2,hMin,hWeak⟩ := hColor f j
   refine ⟨hu,hut,hutt,hg,hgt,hg2,hMin,hWeak,?_⟩
@@ -253,7 +237,5 @@ theorem the_same_two_end_spectral_colors_have_their_actual_four_cut_weak_jets :
     (hWeak φ hφ hCompact).1
   exact hCut u g ut hu hg hut hMax hFirst
 
-run_cmd recordBoundary "EXACT_BOTH_CUTS_ALL_FOUR_WEAK_JETS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualSpectralColorsSupplyTheirFourEndWeakJets

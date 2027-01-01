@@ -1,0 +1,40 @@
+import GP031046PiecesV2
+noncomputable section
+open scoped ContDiff Manifold
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046
+open KnotHolonomy.FullContracts20261013 KnotHolonomy.FullContracts20261013.FloerObjects
+open KnotHolonomy.ContractRevision20261109.SourceEndpointContracts
+open _root_.KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031045V2
+open _root_.KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031044Record
+attribute [local instance] quotientTopology
+universe u
+theorem actual_original_ordinary_manifold (x : TargetSpectralPoint) (d : SourceWorkingDisk x)
+ (n : ℕ) (S : ASDSetup.Raw.{u} d.disk n x.omega) :
+ letI := actualPieceChartedSpace x d S.completion
+ IsManifold (𝓡 4) ∞ (KnotHolonomy.ContractRevision20261110.SourceActualTwoCapGluing001.ActualTwoCapAttachment x d S.completion) :=
+ actualOrdinaryIsManifold x d S.completion (actual_same_completion x d n S)
+#print axioms actual_original_ordinary_manifold
+end KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.liftedTransition
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.liftedTransition_incident
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.liftedTransition_value
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.liftedTransition_smooth
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.samePieceTransition_smooth
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.disjointPiecesTransition_smooth
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.identifiedPiecesTransition_forward_smooth
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.identifiedPiecesTransition_backward_smooth
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.mem_smoothGroupoid_of_euclidean
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.outgoing_original_incidence
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.incoming_original_incidence
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.distinct_cap_images
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.ordinaryAtlas_allTransitions
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.actualOrdinaryIsManifold
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.pieceInclusion_contMDiff
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.pieceImage
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.pieceImageEquiv
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.pieceInverse_contMDiff
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.pieceInclusionDiffeomorph
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.outgoingPieceDiffeomorph
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.incomingPieceDiffeomorph
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.originalPieceDiffeomorph
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.GP031046.actualOrdinaryBoundaryless

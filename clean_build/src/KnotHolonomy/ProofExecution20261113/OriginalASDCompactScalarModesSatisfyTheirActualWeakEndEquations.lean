@@ -8,7 +8,7 @@ open KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Developme
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -20,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactScalarModesSatis
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1092:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0694881a5856_B1092_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem jets_eq_on_positive {C : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C]
     {f g : ℝ → C} {t : ℝ} (ht : 0 < t)
@@ -251,7 +239,6 @@ private theorem compact_mode_time_tests {I : Set ℝ} (hI : IsOpen I)
       integral_const_mul (2*k) (fun t => u t * test₁ t), hIBP₀₂, hIBP₀₁]
     ring
 
-run_cmd recordBoundary "TIME_TESTS_AND_EXACT_COLOR_READBACKS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -420,14 +407,12 @@ theorem same_actual_compact_scalar_modes_satisfy_both_weak_end_equations :
     EndR EndH H ι hι V vNorm vInner vComplete readScalar TB eb freq hI squared hGraph hBasis
     Tensor timeCurve coeff f₀ f₁ f₂ F G₀ hF hG hSupport a b ha hab I
   classical
-  run_tac liftM (recordBoundary "ORIGINAL_INPUTS")
   have hFmem : F ∈ ({F,G₀} : Set Tensor) := Set.mem_insert _ _
   have hGmem : G₀ ∈ ({F,G₀} : Set Tensor) := Set.mem_insert_of_mem _ (Set.mem_singleton _)
   have hInside (t : ℝ) (ht : t ∈ I) : 1 < t := ha.trans ht.1
   obtain ⟨_, L, hL, hSlices, hEnvelope⟩ :=
     OriginalASDCompactEndCoreSuppliesActualTimeJetEnvelopes.same_actual_compact_end_core_has_a_common_time_jet_envelope
       S hGeom region readTime hOpen hRegion hTime hTimeM e tm F G₀ hF hG hSupport
-  run_tac liftM (recordBoundary "SAME_ACTUAL_COMPACT_TIME_JET_ENVELOPE")
   have hMeas (t : ℝ) (ht : t ∈ I) (T : Tensor) (hT : T ∈ ({F,G₀} : Set Tensor)) :
       AEStronglyMeasurable (f₀ T t) μ ∧ AEStronglyMeasurable (f₁ T t) μ ∧
         AEStronglyMeasurable (f₂ T t) μ :=
@@ -441,7 +426,6 @@ theorem same_actual_compact_scalar_modes_satisfy_both_weak_end_equations :
     OriginalASDScalarColorTimeDerivativesAreStrongInActualBoundaryL2.same_original_color_time_jets_are_strong_l2_and_mode_derivatives
       S hGeom hWeight e (region e) (hOpen e) (hRegion e) a b ha.le hab tm F G₀ hF hG
       hMeas hEnvelopeI V readScalar eb
-  run_tac liftM (recordBoundary "SAME_ACTUAL_STRONG_TIME_JETS")
   have hLp (t : ℝ) (ht : t ∈ I) (T : Tensor) (hT : T ∈ ({F,G₀} : Set Tensor)) :
       MemLp (f₀ T t) 2 μ ∧ MemLp (f₁ T t) 2 μ ∧ MemLp (f₂ T t) 2 μ := by
     obtain ⟨h₀,h₁,h₂⟩ := hMeas t ht T hT
@@ -562,7 +546,6 @@ theorem same_actual_compact_scalar_modes_satisfy_both_weak_end_equations :
             (eb.repr X₀) j - (eb.repr X₂) j - (2 * (κ e : ℂ)) * (eb.repr X₁) j :=
         hAtResult.2.2.2
       simpa only [hX₀, hX₁, hX₂] using hMode
-  run_tac liftM (recordBoundary "ORIGINAL_GRAPH_MODAL_IDENTITIES_ON_THE_SAME_SLICES")
   let yU : ℝ → V := fun t => if ht : t ∈ I then (hData t ht).choose else 0
   let yW : ℝ → V := fun t => if ht : t ∈ I then (hData t ht).choose_spec.choose else 0
   have hResult (t : ℝ) (ht : t ∈ I) : dataSpec t (yU t) (yW t) := by
@@ -597,7 +580,6 @@ theorem same_actual_compact_scalar_modes_satisfy_both_weak_end_equations :
          (hModeNorm j _).trans (hNorm t ht).2.1,
          (hModeNorm j _).trans (hNorm t ht).2.2⟩) ψ hψ hψc hψs
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactScalarModesSatisfyTheirActualWeakEndEquations
 

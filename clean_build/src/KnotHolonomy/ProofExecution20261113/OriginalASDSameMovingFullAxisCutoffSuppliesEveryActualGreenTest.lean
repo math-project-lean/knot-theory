@@ -19,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameMovingFullAxisCutof
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1367:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_95c7322cf85d_B1367_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -56,7 +44,6 @@ private theorem profile_smoothOn_cover {A V : Type*} [TopologicalSpace A]
     filter_upwards [hW.mem_nhds ⟨hx,hw⟩] with y hy
     exact image_eq_zero_of_notMem_tsupport (f := w) hy.2
 
-run_cmd recordBoundary "CLOSED_AMBIENT_SUPPORT_GIVES_SMOOTH_COVER_GERMS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -201,7 +188,6 @@ theorem the_same_original_moving_two_end_cutoff_has_compact_full_cover_green_dat
   intro cut χ
   obtain ⟨hCut,hχ,hEventually,hBound,hCartan⟩ := hOld
   refine ⟨hCut,hχ,hEventually,hBound,?_,hCartan⟩
-  run_tac liftM (recordBoundary "ORIGINAL_TWO_END_CUTOFFS_AND_CARTAN_WITNESSES_RETAINED")
   intro χA n
   let a : ℝ := 3 + (n : ℝ)
   have ha : 1 < a := by dsimp [a]; linarith [Nat.cast_nonneg (α := ℝ) n]
@@ -252,7 +238,5 @@ theorem the_same_original_moving_two_end_cutoff_has_compact_full_cover_green_dat
     dsimp only [a] at ht
     linarith
 
-run_cmd recordBoundary "ACTUAL_MOVING_CUTOFF_AND_ALL_GREEN_DATA_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameMovingFullAxisCutoffSuppliesEveryActualGreenTest

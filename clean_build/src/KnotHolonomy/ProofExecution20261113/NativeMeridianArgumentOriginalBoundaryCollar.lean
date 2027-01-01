@@ -1,7 +1,5 @@
 import KnotHolonomy.FullContracts20261013.BoundaryModel
 import KnotHolonomy.Dots.Development.SingularAnalysis.NativeRegularCollarResidual
-import KnotHolonomy.Dots.Development.SphereIntegration.TubeSourceFrameRegularity
-import KnotHolonomy.Family.KnotTubeMap
 
 noncomputable section
 open Set Function Filter Topology Manifold MeasureTheory Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence KnotHolonomy.Dots.SharedGeometry
@@ -18,17 +16,6 @@ attribute [local instance]
 
 namespace KnotHolonomy.ProofExecution20261113.NativeMeridianArgumentOriginalBoundaryCollar
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B703:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5c4bafb9a648_B703_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -117,7 +104,6 @@ private theorem phaseCovector_contMDiff (phase : Circle → ℂ) (omega : ℝ)
     (Complex.imCLM.contDiff.const_smul (-omega)).contMDiff
   exact hIm.comp (hMul.comp ((hInv.comp hProj).prodMk_space hDeriv))
 
-run_cmd recordBoundary "REAL_SCALE_CANCELS_AND_PHASE_COVECTOR_IS_SMOOTH"
 
 private theorem native_collar_of_meridian_argument
     (K : Representative) (zeta : S3 → ℂ) (phase : Circle → ℂ) (omega : ℝ)
@@ -176,7 +162,6 @@ private theorem native_collar_of_meridian_argument
       (-omega) * ((phase x.val.1)⁻¹ * mvfderiv (𝓡 1) phase x.val.1 w.1).im
   ring
 
-run_cmd recordBoundary "ORIGINAL_COLLAR_LOGARITHMIC_DERIVATIVE"
 
 private def actualLongitude (K : Representative) (phase : Circle → ℂ) (omega : ℝ)
     (x : Source) : ℝ :=
@@ -249,7 +234,6 @@ private theorem compatible_boundary_from_collar
     KnotHolonomy.Analysis.SU2AngularConnection.H
     KnotHolonomy.FullContracts20261013.BoundaryModel.generator rfl h₀ h₁ h₂ i
 
-run_cmd recordBoundary "SAME_COMPATIBLE_CARTESIAN_NORMAL_FORM"
 
 theorem the_same_meridian_argument_has_the_original_native_and_compatible_boundary_forms :
   ∀ (K : Representative) (zeta : S3 → ℂ) (phase : Circle → ℂ),
@@ -292,8 +276,6 @@ theorem the_same_meridian_argument_has_the_original_native_and_compatible_bounda
   exact ⟨innerRadius K, innerRadius_pos K, le_rfl, actualLongitude K phase omega, hLongitude,
     (fun _ => rfl), hFrame⟩
 
-run_cmd recordBoundary "ORIGINAL_COLLAR_AND_COMPATIBLE_BOUNDARY_MODE"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.NativeMeridianArgumentOriginalBoundaryCollar

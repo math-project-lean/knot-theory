@@ -18,23 +18,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B396:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4b0402f5c716_B396_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B396" then
-    IO.FS.withFile "B396_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev volume4 : Measure E4 := volume
@@ -114,7 +97,6 @@ private theorem memLp_from_restriction {K : Set E4} (hK : MeasurableSet K) {f : 
   rw [← indicator_of_zero_outside h]
   exact (memLp_indicator_iff_restrict hK).mpr hf
 
-run_cmd recordBoundary "ACTUAL_COORDINATES_CUTOFF_SUPPORT_AND_RESTRICTION_END"
 
 
 private abbrev Graph (p₃' r₁₂' : ENNReal)
@@ -163,7 +145,6 @@ private theorem cutoff_actual_graph_colors (p₃' r₁₂' : ENNReal)
   choose w hValue hJet hFlat using hEach
   exact ⟨w, hValue, hJet, hFlat⟩
 
-run_cmd recordBoundary "ACTUAL_B389_GRAPH_AND_CUTOFF_COMMUTATOR_FOR_EACH_COLOR_END"
 
 
 private theorem higher_force_memLp_and_zero {m : ℕ} {O K : Set E4} (hK : IsCompact K) (hKO : K ⊆ O)
@@ -244,7 +225,6 @@ private theorem higher_force_memLp_and_zero {m : ℕ} {O K : Set E4} (hK : IsCom
   exact ⟨memLp_from_restriction hK.isClosed.measurableSet (hForceK.mono_exponent (by norm_num)) hZero,
     memLp_from_restriction hK.isClosed.measurableSet hForceK hZero, hZero⟩
 
-run_cmd recordBoundary "ACTUAL_COMPACT_QUADRATIC_FORCE_AT_SIX_AND_THREE_END"
 
 
 
@@ -315,7 +295,6 @@ private theorem assemble_higher_localized_equation {m : ℕ} {O : Set E4} (hO : 
   rw [hxForce, hForceAt, hMetricAt, hFlatAt, hxLocal]
   ring
 
-run_cmd recordBoundary "ORIGINAL_NEGATIVE_QUADRATIC_AND_SIGNED_CUTOFF_EQUATION_END"
 
 set_option linter.unusedVariables false in
 theorem original_weak_coulomb_localized_three_six_forcing :
@@ -400,9 +379,7 @@ theorem original_weak_coulomb_localized_three_six_forcing :
     (graphJet w) (fun c a x => f₃ c a x) hJets hFlat hF₃
   exact ⟨w, f₃, f₆, hValues, hJets, (fun c a => ⟨hF₃ c a, hF₆ c a, hF₆Supp c a⟩), hEquation⟩
 
-run_cmd recordBoundary "EXACT_COMMON_HIGHER_FORCE_AND_ORIGINAL_CUTOFF_GRAPH_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakCoulombLocalizedHigherForcing
 

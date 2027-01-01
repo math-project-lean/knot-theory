@@ -1,0 +1,5 @@
+import K036IncomingAltAdd
+import K036IncomingAltSmul
+
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.P043RotationCapTargetLinearity.incoming_two_add
+#print axioms KnotHolonomy.ContractRevision20261117.SourceForward0306.P043RotationCapTargetLinearity.incoming_two_smul

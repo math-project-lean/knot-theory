@@ -15,18 +15,6 @@ open scoped SchwartzMap LineDeriv
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndFrameRecoversItsPhysicalColor
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1291:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b9336d426845_B1291_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 10000000 in
@@ -70,7 +58,6 @@ theorem the_actual_arclength_cover_frame_has_a_smooth_contracting_physical_color
     change ‖(arc.symm y).2‖ < tubeRadius K ∧ (arc.symm y).2 ≠ 0
     exact ⟨(hRadius y hy).trans ((innerRadius_lt_outerRadius K).trans
       (outerRadius_lt_tubeRadius K)), (hNormal y).symm ▸ hy.2⟩
-  run_tac liftM (recordBoundary "ORIGINAL_OPEN_PUNCTURED_CHART_AND_INNER_RADIUS")
   let Q : RealForm →L[ℝ] Color := FixedCone.zeroFormInclusion.adjoint
   let onTube (x : nativeTubeSourceOpen K) : F →L[ℝ] Color :=
     Q.comp ((regularCoverFiberInverse K n ell z₀ x).comp SU2OneForm.realRecovery)
@@ -147,7 +134,5 @@ theorem the_actual_arclength_cover_frame_has_a_smooth_contracting_physical_color
     rw [SU2OneForm.realRecovery_realEmbedding,
       regularCoverFiberInverse_left K hn ell z₀ x (hRadius y hyΩ).le, hZero]
 
-run_cmd recordBoundary "EXACT_SMOOTH_CONTRACTION_AND_REAL_SCALAR_RECOVERY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndFrameRecoversItsPhysicalColor

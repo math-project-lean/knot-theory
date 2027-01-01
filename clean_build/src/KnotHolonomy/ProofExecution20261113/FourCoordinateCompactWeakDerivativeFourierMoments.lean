@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCompactWeakDerivativeFourierMoments
@@ -13,23 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCompactWeakDerivativ
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal BigOperators InnerProductSpace BoundedContinuousFunction NNReal Pointwise FourierTransform
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B417:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_17ae99e8d530_B417_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B417" then
-    IO.FS.withFile "B417_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -78,7 +61,6 @@ private theorem repeated_coordinate_transform {K : Set E4} (hK : IsCompact K)
         have hk' : k ≤ r := Nat.le_of_succ_le hk
         rw [List.replicate_succ, hTrans, (ih hk').2 ξ, smul_smul, pow_succ']
 
-run_cmd recordBoundary "ACTUAL_REPEATED_WEAK_FOURIER_SYMBOL_END"
 
 private def mass (f : E4 → Fiber) : ℝ := ∫ x : E4, ‖f x‖ ∂μ₀
 
@@ -156,7 +138,6 @@ private theorem integrable_bracket_decay :
   rw [show -(6 : ℝ) / 2 = -(3 : ℝ) by norm_num, Real.rpow_neg (by positivity)]
   rw [show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
 
-run_cmd recordBoundary "FOUR_COORDINATE_DECAY_AND_HAAR_BRACKET_END"
 
 private theorem moment_from_repeated_transforms (n : ℕ) (u : E4 → Fiber) (hu : Integrable u μ₀)
     (v : Fin 4 → E4 → Fiber)
@@ -198,7 +179,6 @@ private theorem moment_from_repeated_transforms (n : ℕ) (u : E4 → Fiber) (hu
         mul_le_mul_of_nonneg_left (fourier_norm_le_mass (v i) ξ) (pow_nonneg hπ _)
       _ ≤ M := mul_le_mul_of_nonneg_left hFinite (pow_nonneg hπ _)
 
-run_cmd recordBoundary "ALL_FINITE_ORDERS_OF_FOURIER_MOMENTS_END"
 
 set_option linter.unusedVariables false in
 theorem original_compact_weak_derivative_fourier_all_moments :
@@ -236,7 +216,6 @@ theorem original_compact_weak_derivative_fourier_all_moments :
     (repeated_coordinate_transform hK i u huI (n+6) V hBase hMem hWeak (n+6) le_rfl).2 ξ
   exact moment_from_repeated_transforms n u huI v hTrans
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactWeakDerivativeFourierMoments
 

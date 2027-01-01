@@ -4,31 +4,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNeumannSolutionHasItsCompatibleWordFamilyAndPoissonValues
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1021:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f29eb6f1b668_B1021_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1021" then
-    IO.FS.withFile "B1021_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open OriginalNeumannSolutionHasAllGlobalCartesianWeakJets
 
@@ -264,7 +246,6 @@ private theorem appendedWeakPairCommutes (Z : Family)
     _ = _ := by
       simpa only [List.append_assoc, List.singleton_append] using hj.symm
 
-run_cmd recordBoundary "WEAK_TEST_UNIQUENESS_AND_MIXED_WORD_COMMUTATION"
 
 private theorem flatOriginal (u : T) (f : LpB) (fSmooth : E → ℝ)
     (hf : (fun x => f x) =ᵐ[μ] fSmooth)
@@ -340,7 +321,6 @@ private theorem poissonWordValue (Z : Family) (f : E → ℝ) (hf : ContDiff ℝ
       simp only [hD, Finset.sum_neg_distrib]
     _ = _ := by rw [hF w φ hφ hc hs, neg_neg]
 
-run_cmd recordBoundary "SIGNED_FLAT_EQUATION_AND_ACTUAL_POISSON_VALUE_AT_EVERY_WORD"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -390,7 +370,6 @@ let E4 := S4StereographicMetric.E4;
     change (∫ x, Z (w ++ [j]) x * φ x ∂μ) = -(∫ x, Z w x * d φ j x ∂μ)
     rw [hZ]
     exact hw
-  run_tac liftM (recordBoundary "SAME_B1012_FINITE_ARRAYS_GIVE_ONE_COHERENT_FAMILY")
   have hMixed := appendedWeakPairCommutes Z hGlobal
   have hFlatBase : Flat B (fun j x => Z [j] x) fSmooth := by
     intro φ hφ hc hs
@@ -400,6 +379,5 @@ let E4 := S4StereographicMetric.E4;
   refine ⟨Z, hBase, hFirst, hGlobal, hMixed, ?_⟩
   exact poissonWordValue Z fSmooth hSmooth hGlobal hFlat
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNeumannSolutionHasItsCompatibleWordFamilyAndPoissonValues

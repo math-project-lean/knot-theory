@@ -13,18 +13,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalDiagNormalModelHasItsExactRelativeChernDensity
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B835:{stage}:NOT_PASS {stamp}"
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a5ea07b1f2b8_B835_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Plane := ℝ × ℝ
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
@@ -191,7 +179,6 @@ private theorem full_curvature (β₁ β₂ η₁ η₂ : Plane → ℝ) (w : �
       ring
     _ = _ := by rw [base_skew, normal_skew, hb, ← sub_smul, sub_eq_add_neg]
 
-run_cmd recordBoundary "ACTUAL_DIAGONAL_DERIVATIVES_AND_SIGNED_CURVATURE"
 
 private theorem diagonal_square_trace : Matrix.trace (generator * generator) = (-2 : ℂ) := by
   unfold generator
@@ -217,7 +204,6 @@ private theorem density_formula (A B : Fin 4 → E4 → K) (x : E4) (f w W : ℝ
   field_simp [Complex.ofReal_ne_zero.mpr Real.pi_ne_zero]
   ring
 
-run_cmd recordBoundary "ACTUAL_SIX_PAIR_TRACE_AND_RELATIVE_DENSITY"
 
 private def punctured : Set Plane := ({(0 : Plane)} : Set Plane)ᶜ
 
@@ -261,7 +247,6 @@ private theorem integrated_density (D : E4 → ℂ) (f W : Plane → ℝ) (w : �
     dsimp [s, k]
     field_simp [Real.pi_ne_zero]
 
-run_cmd recordBoundary "ACTUAL_PUNCTURED_NORMAL_INTEGRAL_ON_THE_SAME_PATCH"
 
 theorem the_original_diagonal_normal_model_has_its_exact_relative_chern_density :
 let N := ℝ × ℝ;
@@ -364,6 +349,5 @@ let wedge := fun (A : Fin 4 → E4 → K) (x : E4) =>
   change density (put p q) = _
   rw [((hpoint (put p q) htan).2 hnor).2, ht, hn]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalDiagNormalModelHasItsExactRelativeChernDensity

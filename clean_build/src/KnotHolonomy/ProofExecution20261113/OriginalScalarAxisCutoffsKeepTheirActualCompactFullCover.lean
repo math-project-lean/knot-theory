@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualRegularEndWeightExists
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndAndBodyCutoffsPreserveEveryNativeScalarDomain
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

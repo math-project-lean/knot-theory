@@ -13,24 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAngularResidueGluesInTheSa
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B901:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0fc9134f9fe1_B901_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B901" then
-    IO.FS.withFile "B901_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open Filter
 open scoped BigOperators
@@ -77,7 +59,6 @@ private theorem conjugatedRealGeneratorLie {M : Mat} (h : M ∈ SU) (r : ℝ) :
   · rw [Matrix.trace_smul, Matrix.trace_mul_comm (M * angularGenerator) M.conjTranspose,
       ← mul_assoc, unitaryLeft h, one_mul, angularGeneratorTrace, smul_zero]
 
-run_cmd recordBoundary "ORIGINAL_ANGULAR_GENERATOR_AND_UNITARY_CONJUGATION"
 
 private theorem smoothBaseProduct {x : Sphere} {f g : Sphere → ℂ}
     (hf : ContMDiffAt (𝓡 4) 𝓘(ℝ,ℂ) ∞ f x)
@@ -106,7 +87,6 @@ private theorem smoothTangentProduct {x : TangentBundle (𝓡 4) Sphere}
   (contDiff_mul (𝕜 := ℝ) (𝔸 := ℂ) (n := ∞)).contMDiff.contMDiffAt.comp x
     (hf.prodMk_space hg)
 
-run_cmd recordBoundary "SMOOTH_MATRIX_AND_TANGENT_EVALUATION"
 
 theorem the_original_angular_residue_glues_in_the_same_coarse_atlas :
 let S := S4StereographicMetric.S4;
@@ -251,8 +231,6 @@ let G := Matrix.specialUnitaryGroup (Fin 2) ℂ;
       exact conjugatedRealGeneratorLie (hSU k i p ⟨hpk, hp⟩) (η p v)
     · simp [hZero i p (hEtaOutside p hpC)]
 
-run_cmd recordBoundary "EXACT_SAME_ATLAS_FORM_AND_ALL_LAWS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAngularResidueGluesInTheSameCoarseAtlas

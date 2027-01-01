@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeSpinLift
 import KnotHolonomy.ProofExecution20261113.S4NativeSpinCovariantDerivative
-import KnotHolonomy.ProofExecution20261113.S4GrassmannConnection
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 noncomputable section
@@ -14,23 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4OriginalSpinRotationCovariant
 open Set Function Manifold Bundle KnotHolonomy.ProofExecution20261113
 open scoped _root_.Topology Manifold ContDiff Bundle
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B564:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a1a78155dc80_B564_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B564" then
-    IO.FS.withFile "B564_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Sphere := S4NativeSpinBundles.S4
 private abbrev FiberModel := S4NativeSpinBundles.H2
@@ -136,7 +118,6 @@ private theorem ambient_connection_rotates (θ : ℝ) (ψ φ : Sphere → Ambien
       (S4GrassmannConnection.connectionForm p v) (ψ p))
   simp only [← action_mul, form_intertwines]
 
-run_cmd recordBoundary "AMBIENT_GRASSMANN_ROTATION"
 
 set_option maxHeartbeats 300000 in
 private theorem plus_connection_agrees_in_ambient
@@ -171,7 +152,6 @@ private theorem plus_connection_intertwines (θ : ℝ)
       (hrot.trans (congrArg (S4GrassmannConnection.act (spin θ))
         (plus_connection_agrees_in_ambient s p v).symm))
 
-run_cmd recordBoundary "NATIVE_PLUS_CONNECTION_HELPER"
 
 set_option maxHeartbeats 300000 in
 private theorem minus_connection_agrees_in_ambient
@@ -206,7 +186,6 @@ private theorem minus_connection_intertwines (θ : ℝ)
       (hrot.trans (congrArg (S4GrassmannConnection.act (spin θ))
         (minus_connection_agrees_in_ambient s p v).symm))
 
-run_cmd recordBoundary "NATIVE_MINUS_CONNECTION_HELPER"
 
 set_option maxHeartbeats 120000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -226,7 +205,6 @@ private theorem plus_rebase_total
   exact congrArg (fun q : Bundle.TotalSpace FiberModel S4NativeSpinBundles.NativePlus =>
     (q.snd : Ambient)) (congrFun htotal x)
 
-run_cmd recordBoundary "NATIVE_PLUS_REBASE_HELPER"
 
 set_option maxHeartbeats 120000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -253,7 +231,6 @@ private theorem plus_smooth_rotated_section (θ : ℝ)
     exact (hRepresentative (rotate θ p)).trans hAmbient
   exact ⟨t, hLift⟩
 
-run_cmd recordBoundary "NATIVE_PLUS_TRANSPORT_HELPER"
 
 set_option maxHeartbeats 120000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -273,7 +250,6 @@ private theorem minus_rebase_total
   exact congrArg (fun q : Bundle.TotalSpace FiberModel S4NativeSpinBundles.NativeMinus =>
     (q.snd : Ambient)) (congrFun htotal x)
 
-run_cmd recordBoundary "NATIVE_MINUS_REBASE_HELPER"
 
 set_option maxHeartbeats 120000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -300,7 +276,6 @@ private theorem minus_smooth_rotated_section (θ : ℝ)
     exact (hRepresentative (rotate θ p)).trans hAmbient
   exact ⟨t, hLift⟩
 
-run_cmd recordBoundary "NATIVE_MINUS_TRANSPORT_HELPER"
 
 set_option maxHeartbeats 300000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -321,7 +296,6 @@ let H := S4NativeSpinBundles.NativePlus;
   refine ⟨t, hLift, ?_⟩
   exact plus_connection_intertwines θ s t hLift
 
-run_cmd recordBoundary "NATIVE_PLUS_CONNECTION"
 
 set_option maxHeartbeats 300000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -342,8 +316,6 @@ let H := S4NativeSpinBundles.NativeMinus;
   refine ⟨t, hLift, ?_⟩
   exact minus_connection_intertwines θ s t hLift
 
-run_cmd recordBoundary "NATIVE_MINUS_CONNECTION"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalSpinRotationCovariant

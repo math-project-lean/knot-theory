@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter MeasureTheory Matrix Manifold Bundle TopologicalSpace
 open scoped _root_.Topology ContDiff ENNReal BigOperators InnerProductSpace Matrix Manifold Bundle
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 2000000
 

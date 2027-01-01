@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarNativeDomain
-import KnotHolonomy.Dots.Development.ReferenceConnection.TubeGeometry
 
 /-! A genuine smaller radial cutoff for extending the actual collar normalizer.
 It reuses the existing smooth radial profile at four times the normal vector,

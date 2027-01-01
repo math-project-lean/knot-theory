@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalIncomingCartanSlopeIsItsActualColorFlux
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarColorTimeDerivativesAreStrongInActualBoundaryL2
-import KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryColorL2HasItsActualTimeSlices
-import KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalEndModesReconstructTheirPhysicalDecayingTail
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone Topology KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -15,18 +12,6 @@ set_option maxHeartbeats 18000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDConstantRemovedFourierTailReadsItsPhysicalNativeTemporalL2
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1383:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0f1c1fcc013c_B1383_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem dominated_strong_lp_derivative_ae
     {α C : Type*} [MeasurableSpace α] [NormedAddCommGroup C] [NormedSpace ℝ C]
@@ -145,7 +130,6 @@ private theorem product_memLp_of_actual_l2_sections
       rw [Real.norm_of_nonneg (sq_nonneg _),hy]
     exact ((memLp_two_iff_integrable_sq_norm hX.aestronglyMeasurable).mp hX).congr hNorm.symm
 
-run_cmd recordBoundary "COMMON_NULL_SET_STRONG_L2_DERIVATIVE_AND_PRODUCT_L2"
 
 set_option linter.style.haveILetI false in
 theorem the_same_constant_removed_tail_gives_its_actual_first_color_and_native_time_l2 :
@@ -214,7 +198,6 @@ theorem the_same_constant_removed_tail_gives_its_actual_first_color_and_native_t
       (fun s hs => hX s (hSub hs)) (fun s hs => hY s (hSub hs))
       (hW.mono fun y hy s hs => (hy s hs).1)
       (hW.mono fun y hy s hs => (hy s hs).2.2) t ⟨hlt,hth⟩
-  run_tac liftM (recordBoundary "EXACT_PHYSICAL_FIRST_COLOR_HAS_ITS_NATIVE_TIME_DERIVATIVE")
   let L₁ : V →L[ℝ] EndR := (WithLp.fstL 2 ℝ EndR EndR).comp readScalar.toContinuousLinearEquiv.toContinuousLinearMap
   let L₂ : V →L[ℝ] EndR := (WithLp.sndL 2 ℝ EndR EndR).comp readScalar.toContinuousLinearEquiv.toContinuousLinearMap
   have hXcont : ContinuousOn X I := fun t ht => (hStrong t ht).continuousAt.continuousWithinAt
@@ -256,7 +239,6 @@ theorem the_same_constant_removed_tail_gives_its_actual_first_color_and_native_t
   have hDTailRead (t : ℝ) (ht : t ∈ I) : (fun y : B => L₁ (dTail t) y) =ᵐ[μ] fun y => dF (y,t) :=
     (hDerivs t ht).1.symm ▸ hY t ht
   refine ⟨fun t ht => ⟨hTailRead t ht,hDTailRead t ht,(hDerivs t ht).2⟩,?_⟩
-  run_tac liftM (recordBoundary "ACTUAL_AE_VALUE_UPGRADED_AND_BOTH_DERIVATIVE_COLORS_IDENTIFIED")
   have hAmeas : AEStronglyMeasurable (fun p : B × ℝ => a p.1) mprod :=
     (Lp.stronglyMeasurable a).comp_measurable measurable_fst |>.aestronglyMeasurable
   have hfprod : AEStronglyMeasurable f mprod := hFprod.sub hAmeas
@@ -266,7 +248,5 @@ theorem the_same_constant_removed_tail_gives_its_actual_first_color_and_native_t
     product_memLp_of_actual_l2_sections μ mt dF (fun t => L₁ (dTail t)) hDFprod
       (L₁.comp_memLp' hDTail) (hSupport.mono hDTailRead)⟩
 
-run_cmd recordBoundary "SAME_CONSTANT_REMOVED_VALUE_AND_TIME_DERIVATIVE_IN_PRODUCT_L2"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDConstantRemovedFourierTailReadsItsPhysicalNativeTemporalL2

@@ -4,7 +4,7 @@ import Mathlib.Data.ZMod.Basic
 noncomputable section
 open Matrix KnotHolonomy.FullContracts20261013
 open scoped Matrix BigOperators
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 4200000

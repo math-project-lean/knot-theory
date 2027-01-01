@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSplitNormalChangesRestrictToSmoothFourCoordinateChanges
 import KnotHolonomy.ProofExecution20261113.CompletionOrientedNormalFrame
-import KnotHolonomy.SourceRevision20261111.SourceNormalConventionContractDefinitions
 
 noncomputable section
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEndScalarCutoffHasItsActualSpatialGraphRows
 import KnotHolonomy.ProofExecution20261113.OriginalEndScalarCurlHasItsActualSymmetricGreenPairing
-import KnotHolonomy.Dots.Development.SingularAnalysis.NativeCutoffWeightedLimit
 
 noncomputable section
 

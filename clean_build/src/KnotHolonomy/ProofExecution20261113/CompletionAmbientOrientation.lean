@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.CompletionAmbientSmoothAtlas
 import KnotHolonomy.ProofExecution20261113.CompletionNativeImmersions
 import KnotHolonomy.ProofExecution20261113.PositiveTopFormGluing
-import KnotHolonomy.ProofExecution20261113.CompletionAttachTopology
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalOrientationCoefficients
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 /-! Incomplete ambient orientation development. No global orientation is claimed:

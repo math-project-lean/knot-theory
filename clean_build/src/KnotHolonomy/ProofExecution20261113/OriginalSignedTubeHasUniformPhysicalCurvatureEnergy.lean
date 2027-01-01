@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnclockedTorusHasUniformPhysicalSlotSpeeds
 import KnotHolonomy.ProofExecution20261113.OriginalSignedTubeCurvatureHasItsActualTwoSlotEnergy
-import KnotHolonomy.ProofExecution20261113.OriginalSignedPrefixMassHasItsActualWholeTimeCurvatureEnergy
 
 noncomputable section
 open Set Filter Function Manifold Bundle MeasureTheory

@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeEndRankOneRead
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeHilbert
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeAdjointEndDerivativeUsesTheSameBoundaryHilbertConnection
 
 noncomputable section
 open KnotHolonomy.FullContracts20261013

@@ -15,21 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDClosedScalarDomainsCarr
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1431:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1431_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_b218cb5aa1d8_B1431_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 @[instance_reducible] private def uliftInner (X : Type)
@@ -332,13 +317,11 @@ theorem the_same_closed_native_scalar_pair_has_the_weighted_full_inverse_and_wea
     γ hγ hδ hδγ hFreqZero hFreqGap color hc fR hNorm0 hRead0
   letI : IsClosed (X : Set Jet2) := hClosedX
   letI : CompleteSpace X := IsClosed.completeSpace_coe
-  run_tac liftM (recordBoundary "SAME_CLOSED_NATIVE_DOMAINS_AND_PHYSICAL_CARTAN_GIVEN")
   have hInverseOnGeometry :=
     OriginalASDNativeWeightedFullInverseHasTheSameInhomogeneousPhysicalWeakEquation.the_actual_weighted_full_inverse_supplies_its_genuine_inhomogeneous_weak_equation
       S hGeom hFlat hReg hBorel region r
       hOpen hDisjoint hRegion hTime hTimeMeas
       A aRef aH hARef hAH Aactual hConnection DA model
-  run_tac liftM (recordBoundary "B1412_ON_THE_ACTUAL_RAW_AND_CONNECTION_DATA")
   -- B1412 quantifies its domain in the universe of the original bundle fibres.
   -- Use the canonical isometric lift internally and keep the original closed X.
   let Xh := ULift.{u} (↥X)
@@ -359,31 +342,24 @@ theorem the_same_closed_native_scalar_pair_has_the_weighted_full_inverse_and_wea
       ∀ᵐ q ∂μ, readY (Nh (encXh.symm (ASDDomains.ofCore S.bundle S.adjoint S.atlas g μ Aref Dref 0 2 a))) q 0 =
         Δref (physicalCore a) q 0 := hRefAE a
   obtain ⟨hCompXh,hCompYh⟩ := lift_compact.{u} N0 Qref hCompX hCompY
-  run_tac liftM (recordBoundary "CANONICAL_ULIFT_PRESERVES_THE_SAME_DOMAIN_READS_AND_DEFECTS")
   have hInverseOnDomains :=
     @hInverseOnGeometry Xh
       (inferInstanceAs (NormedAddCommGroup Xh))
       (inferInstanceAs (InnerProductSpace ℝ Xh))
       (inferInstanceAs (CompleteSpace Xh)) Y hY
-  run_tac liftM (recordBoundary "B1412_ON_THE_SAME_NATIVE_HILBERT_DOMAIN_AND_TARGET")
   have hInverseOnPhysicalReads := hInverseOnDomains encXh encY readXh readY
     hEncY hPhysXh hPhysY hReadXhlin hReadYlin hCoreh
-  run_tac liftM (recordBoundary "B1412_ON_THE_ACTUAL_PHYSICAL_CORE_AND_READS")
   have hInverseOnReferencePair := hInverseOnPhysicalReads Nh Qh
   have hInverseOnReference := hInverseOnReferencePair hRefAEh hCompXh hCompYh
-  run_tac liftM (recordBoundary "B1412_ON_THE_LITERAL_REFERENCE_AND_BOTH_DEFECTS")
   have hInverseOnOperator := hInverseOnReference ζ hZSmooth hZFrame hZNorm hZTarget
-  run_tac liftM (recordBoundary "B1412_ON_THE_SAME_CLOSED_SPACES_CARTAN_AND_PARAMETRIX")
   have hInverseOnSpectrum :=
     hInverseOnOperator hν z₀ eb freq readScalar ι TB hI hIota hPhysical hModal
       γ hγ hδ hδγ hFreqZero hFreqGap hc hNorm0 hRead0
-  run_tac liftM (recordBoundary "B1412_ON_THE_SAME_NORMALIZED_SPECTRUM")
   obtain ⟨L₀h,gR,gRef,Lh,Lrefh,hCartanSmooth,hL₀Core,hgRCore,hgRefCore,hLh,hLrefh,
     hCompacth,hFredh,hRefFredh,hRefCokerh,hRangeh,hRefRangeh,hIndexh,hRefIndexh,hInverse⟩ :=
     hInverseOnSpectrum
   obtain ⟨Rh,Rfullh,hRh,hRfullh,hCompatibleh,_,_,hNormBounds⟩ := hInverse
   obtain ⟨Cbnd,hCbnd,hRangeNorm,hFullNorm,hWeak⟩ := hNormBounds
-  run_tac liftM (recordBoundary "SAME_B1412_INVERSE_WITNESSES_AND_PHYSICAL_WEAK_FORM")
   let D := WithLp 2 (↥X × ℝ)
   let Dh := WithLp 2 (Xh × ℝ)
   let ehD : D ≃ₗᵢ[ℝ] Dh := eh.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ ℝ)
@@ -412,7 +388,6 @@ theorem the_same_closed_native_scalar_pair_has_the_weighted_full_inverse_and_wea
   have hRefRange : LrefExt.range = ⊤ := hRefRangeEq.trans hRefRangeh
   have hIndex : L.index = 0 := (index_comp_equiv ed hFredh).trans hIndexh
   have hRefIndex : LrefExt.index = 0 := (index_comp_equiv ed hRefFredh).trans hRefIndexh
-  run_tac liftM (recordBoundary "ORIGINAL_WEIGHTED_OPERATORS_PRESERVE_BOTH_INDICES_AND_RANGES")
   let rangeCast : Lh.range ≃L[ℝ] L.range :=
     ContinuousLinearEquiv.ofEq _ _ hRangeEq.symm
   let R : D ≃L[ℝ] L.range := (ed.trans Rh).trans rangeCast
@@ -438,14 +413,11 @@ theorem the_same_closed_native_scalar_pair_has_the_weighted_full_inverse_and_wea
     change ‖ehD.symm (Rfullh.symm y)‖ ≤ Cbnd * ‖y‖
     rw [ehD.symm.norm_map]
     exact hFullNorm y
-  run_tac liftM (recordBoundary "CANONICAL_DOWN_PRESERVES_THE_FULL_INVERSE_AND_BOUNDS")
   refine ⟨L₀,gR,gRef,L,LrefExt,hCartanSmooth,hCoreL,hgRCore,hgRefCore,hL,hLref,
     hCompact,hFred,hRefFred,hCoker,hRange,hRefRange,hIndex,hRefIndex,?_⟩
   refine ⟨R,Rfull,hR,hRfull,hCompatible,hRight,hLeft,?_⟩
   exact ⟨Cbnd,hCbnd,hRangeNorm',hFullNorm',hWeak⟩
 
-run_cmd recordBoundary "SAME_FULL_WEIGHTED_INVERSE_AND_EXACT_PHYSICAL_Y_MINUS_GRC"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDClosedScalarDomainsCarryTheSameWeightedFullInverse

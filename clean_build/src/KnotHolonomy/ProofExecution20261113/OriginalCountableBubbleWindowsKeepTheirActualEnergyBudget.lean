@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalObservedBubbleAtlasHasItsSamePositiveNativeLimit
-import KnotHolonomy.ProofExecution20261113.OriginalPositivePlateauFitsTheActualInnerGoodBall
 
 noncomputable section
 open Set Filter MeasureTheory

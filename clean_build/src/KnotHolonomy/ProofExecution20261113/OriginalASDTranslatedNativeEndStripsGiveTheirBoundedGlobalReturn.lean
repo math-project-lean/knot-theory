@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDTimeShiftPreservesLocalCompletedCovariantJetNorms
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalGraphLocalizesOnItsExactEndSquareStripPartition
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalGraphCommutesWithItsActualTimeTranslation
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndCutoffHasItsExactUniformTranslatedStrips
 import KnotHolonomy.ProofExecution20261113.OriginalASDOverlapBoundedLocalReturnsSummablyEnterTheNativeCompletion
 import KnotHolonomy.ProofExecution20261113.OriginalASDFiniteLocalReturnsGlueOnTheSameNativeCompactEndStrip
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEndSlabsHaveLiteralCompactFullAxisPlateaus
@@ -27,18 +26,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDTranslatedNativeEndStri
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1337:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1aec65b64776_B1337_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open MeasureTheory.Measure
 
@@ -140,7 +127,6 @@ private theorem square_sum_bounded {a b : ℕ → ℝ} (A C n : ℝ)
     _ ≤ A ^ 2 * (C ^ 2 * n ^ 2) := mul_le_mul_of_nonneg_left hbound (sq_nonneg A)
     _ = _ := by ring
 
-run_cmd recordBoundary "SAME_COLOR_FULL_READ_AND_SUPPORTED_NORM_TRANSPORT"
 
 set_option linter.style.haveILetI false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -369,7 +355,6 @@ theorem the_original_native_end_returns_glue_with_the_same_translated_strip_ener
       V b freq e TB hTB hfreq hfinite δ T0 Tt Ttt Tww Bop hT0 hTt hTtt hTww hBop
   obtain ⟨_,_,_,_,hCutSmooth,hPartition,hOverlap,_⟩ :=
     OriginalASDNativeEndCutoffHasItsExactUniformTranslatedStrips.the_same_original_end_cutoff_and_square_have_uniform_translated_strip_partition.{u}
-  run_tac liftM (recordBoundary "EXACT_ENERGY_AND_ACTUAL_TIME_SHIFT")
   letI : SigmaFinite (baseVol e) :=
     KnotHolonomy.Dots.Development.SphereIntegration.patchedConeMeasure_sigmaFinite (ASDGeometry.endKnot e) (ν : ℝ)
   let inc : Cyl e → E e × ℝ := fun z => (z.1,z.2.val)
@@ -556,7 +541,6 @@ theorem the_original_native_end_returns_glue_with_the_same_translated_strip_ener
       exact Finset.sum_congr rfl fun k _ => congrArg (fun n : ℝ => n ^ (2 : ℝ≥0∞).toReal) (hk k)
     rw [← hnorm]
     exact ((Rloc 0 j).le_opNorm f₀).trans_eq (congrArg ((‖Rloc 0 j‖) * ·) ((shift a).norm_map f))
-  run_tac liftM (recordBoundary "UNIFORM_ACTUAL_NATIVE_STRIP_NORM")
   let Rstrip (p j : Fin 2) (m : ℕ) : L →L[ℝ] X :=
     (Rloc m j).comp ((Gstrip p m).restrictScalars ℝ)
   have hCount (I : Finset ℕ) (x : P) :
@@ -579,7 +563,6 @@ theorem the_original_native_end_returns_glue_with_the_same_translated_strip_ener
         (fun m => hNorm m j (Gstrip p m f)) (hEsum p f).1 (hEsum p f).2)
   choose R hRbound hSum hAeSum using hReturns
   refine ⟨R,hRbound,hSum,hAeSum,?_⟩
-  run_tac liftM (recordBoundary "NATIVE_COMPLETION_HAS_SUM_IN_ALL_SLOTS")
   intro p j f
   have hZeroTerm (m : ℕ) : (fun x : P => (Rloc m j (Gstrip p m f)).val.ofLp 0 x) =ᵐ[μ]
       fun x => c p m (readTime e x) • Extend (Local j (T0 f)) x := by
@@ -644,6 +627,5 @@ theorem the_original_native_end_returns_glue_with_the_same_translated_strip_ener
   rw [heq] at hsum
   exact hsum.unique hs
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTranslatedNativeEndStripsGiveTheirBoundedGlobalReturn

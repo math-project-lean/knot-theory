@@ -7,7 +7,7 @@ open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContr
 open scoped ContDiff Manifold _root_.Topology BigOperators Matrix.Norms.Elementwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 480000
@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplac
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1170:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_37dd1288c2af_B1170_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev X4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -128,7 +116,6 @@ private theorem local_operator_support (gram : X4 → Mat4) (lower : Fin 4 → X
     exact image_eq_zero_of_notMem_tsupport hy
   exact hx ((local_operator_germ gram lower zero he).trans (by simp [localOperator]))
 
-run_cmd recordBoundary "SAME_OPERATOR_LOCALITY_INVERSE_GRAM_AND_SUPPORT"
 
 private theorem action_smooth {Gamma : Subgroup Deck} (g : Gamma) {f : X4 → Ad}
     (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (action g f) :=
@@ -248,7 +235,6 @@ private theorem value_transport {P : Type*} {F : P → Type*}
   cases h
   rfl
 
-run_cmd recordBoundary "ACTUAL_FREE_ORBIT_BUMP_AND_SAME_SCALAR_TENSOR_GERM"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -409,7 +395,6 @@ theorem the_actual_weighted_scalar_local_operator_is_deck_equivariant_at_every_p
     rw [hCast] at hFiber
     have hGermRead : L theta w.val = L f w.val :=
       local_operator_germ gram lower zero hGerm
-    run_tac liftM (recordBoundary "SAME_NATIVE_FIBER_AND_BOTH_ACTUAL_GERMS")
     calc
       L (action h f) z.val = L theta z.val := (local_operator_germ gram lower zero hGermAtZ).symm
       _ = C.fiberIsometry z (Nnative T (pc z)) := hNativeRead z
@@ -426,6 +411,5 @@ theorem the_actual_weighted_scalar_local_operator_is_deck_equivariant_at_every_p
   exact (heq.of_subset_closure hLeft hRight (fun _ hy => hy.1)
     (actual_full_source_subset_closure_off_axis ν C.chart)) hx
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck

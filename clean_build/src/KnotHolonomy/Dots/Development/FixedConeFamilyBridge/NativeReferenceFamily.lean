@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeFamilyBridge.NativeBoundedRealization
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeReferenceCommonDomain
 
 /-!
 # Actual real reference Hessians on one fixed birth graph

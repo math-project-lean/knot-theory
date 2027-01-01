@@ -24,7 +24,6 @@ local instance : ChartedSpace Mat42 Mat42 := chartedSpaceSelf Mat42
 open KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles
 
 -- Candidate only: the real scalar structure is inherited from the complex fibers.
-#eval IO.eprintln "NOT_PASS B139 BF_BEGIN"
 
 private def frameBackwardLinear (F : Mat42) : H4 →ₗ[ℝ] H2 where
   toFun := frameBackward F
@@ -52,7 +51,6 @@ private theorem frameBackwardOperator_apply (F : Mat42) (z : H4) :
     frameBackwardOperator F z = frameBackward F z := by
   rfl
 
-#eval IO.eprintln "NOT_PASS B139 BF_END_AMBIENT_BEGIN"
 
 private theorem ambient_smooth_plus (σ : (q : S4) → NativePlus q)
     (hσ : ContMDiffOn (𝓡 4) ((𝓡 4).prod 𝓘(ℝ,H2)) (∞+1)
@@ -203,7 +201,6 @@ private def ambientDerivativeCoords (ψ : S4 → H4) (p₀ q : S4) : E4 →L[ℝ
   inTangentCoordinates (𝓡 4) 𝓘(ℝ,H4) id ψ
     (mfderiv (𝓡 4) 𝓘(ℝ,H4) ψ) p₀ q
 
-#eval IO.eprintln "NOT_PASS B139 COEFFICIENT_BEGIN"
 
 private theorem coefficient_plus (σ : (q : S4) → NativePlus q) (p₀ q : S4)
     (F : Mat42) (hq : q ∈ (chartAt E4 p₀).source)
@@ -261,7 +258,6 @@ private theorem US_open_local : IsOpen S4ProjectorFrames.US := by
   apply isOpen_lt _ continuous_const
   exact (PiLp.continuous_apply 2 _ (0 : Fin 5)).comp continuous_subtype_val
 
-#eval IO.eprintln "NOT_PASS B139 HOM_BEGIN"
 
 private theorem plus_hom_at_of_frame (σ : (q : S4) → NativePlus q)
     (hσ : ContMDiffOn (𝓡 4) ((𝓡 4).prod 𝓘(ℝ,H2)) (∞+1)
@@ -329,7 +325,6 @@ private theorem minus_hom_at_of_frame (σ : (q : S4) → NativeMinus q)
       (S4NativeSpinCovariantDerivative.spinConnectionMinus σ q))).mpr
   exact ⟨contMDiffAt_id, hc⟩
 
-#eval IO.eprintln "NOT_PASS B139 PUBLIC_BEGIN"
 
 theorem native_spin_hom_smooth :
 (∀ (σ : (q:S4) → KnotHolonomy.ProofExecution20261113.S4NativeSpinBundles.NativePlus q),
@@ -416,6 +411,5 @@ CovariantDerivative.ContMDiffCovariantDerivative KnotHolonomy.ProofExecution2026
   exact ⟨⟨⟨fun {σ} hσ => native_spin_hom_smooth.1 σ hσ⟩⟩,
     ⟨⟨fun {σ} hσ => native_spin_hom_smooth.2 σ hσ⟩⟩⟩
 
-#eval IO.eprintln "NOT_PASS B139 SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSpinCovariantDerivativeSmooth

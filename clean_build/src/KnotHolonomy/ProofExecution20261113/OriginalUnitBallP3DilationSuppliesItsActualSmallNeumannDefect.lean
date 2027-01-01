@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3MetricDefectHasItsActualGreenRows
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallMetricDilationMakesItsActualCoefficientDefectSmall
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3SphereTraceHasItsActualChordCapKernel
 
 noncomputable section
 
@@ -8,7 +7,7 @@ open Filter MeasureTheory
 open scoped _root_.Topology ContDiff ENNReal InnerProductSpace BigOperators
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false

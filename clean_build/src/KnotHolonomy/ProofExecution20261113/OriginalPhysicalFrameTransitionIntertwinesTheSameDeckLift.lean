@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalPhysicalFrameTransitionInt
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B878:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B865_B871"
 
 private theorem frame_intertwines {V W : Type u}
     [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -48,7 +42,6 @@ private theorem frame_intertwines {V W : Type u}
       intro k _
       rw [inner_smul_right, mul_comm]
 
-run_cmd recordBoundary "ONE_LIFTED_VECTOR_READ_IN_BOTH_FRAMES"
 
 theorem the_original_physical_frame_transition_intertwines_the_same_deck_lift :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4),
@@ -99,7 +92,6 @@ let rotate := RoundS4CyclicGeometry.normalRotate θ;
       (fun i => s i (R (N₀ x))) (fun i => t i (R (N₀ x)))
       (lift (N₀ x)).toLinearEquiv.toLinearMap hsx htR
 
-run_cmd recordBoundary "ACTUAL_OVERLAP_ROTATION_AND_EXACT_MATRIX_INTERTWINING"
 end KnotHolonomy.ProofExecution20261113.OriginalPhysicalFrameTransitionIntertwinesTheSameDeckLift
 
 run_cmd do

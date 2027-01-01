@@ -17,23 +17,6 @@ open KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonPotentialLimit
 open MeasureTheory Set Filter
 open scoped Topology MeasureTheory ENNReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B341:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ef1cf13f10bd_B341_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B341" then
-    IO.FS.withFile "B341_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -121,7 +104,6 @@ private theorem product_kernel_integrable (f g : E4 → ℝ) (hf : Continuous f)
       mul_le_mul_of_nonneg_left (hMg _) (mul_nonneg (norm_nonneg _) hMf₀)
     _ = _ := by ring
 
-run_cmd recordBoundary "ACTUAL_PRODUCT_INTEGRABILITY_WITH_TRUNCATED_NEWTON_KERNEL_END"
 
 private theorem product_kernel_integrate_second (f g : E4 → ℝ) (x : E4) :
     (∫ y : E4, productKernel f g (x, y) ∂μ) = applyPotential f x * g x :=
@@ -161,7 +143,6 @@ private theorem reflected_shifted_pairing (f g : E4 → ℝ) (y : E4) :
     simp only [productKernel, sub_eq_add_neg]
     ring
 
-run_cmd recordBoundary "ACTUAL_FUBINI_HAAR_TRANSLATION_AND_EVENNESS_END"
 
 
 theorem original_newton_potential_symmetric_pairing :
@@ -194,7 +175,5 @@ theorem original_newton_potential_symmetric_pairing :
       (pairing_swap_integrals g f hGF).symm
     _ = _ := integral_congr_ae (Eventually.of_forall fun x => mul_comm _ _)
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_SYMMETRIC_NEWTON_PAIRING_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonPotentialPairing

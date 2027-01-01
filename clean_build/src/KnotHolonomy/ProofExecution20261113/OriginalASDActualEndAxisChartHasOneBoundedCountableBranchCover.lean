@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndAxisHasOneCommonArclengthPlateau
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualTimeFirstArclengthTransitionIsALocalMetricIsometry
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndChartMetricControlsTheSameOffAxisTransition
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndCoverHasBoundedSheetMultiplicity
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndChartTransitionPreservesAllFourWeakFirstJets
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -25,18 +23,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualEndAxisChartHasOn
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1307:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7d07f972f9db_B1307_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open _root_.Topology
 open KnotHolonomy.Dots.Development.ReferenceConnection
@@ -91,7 +77,6 @@ private theorem compact_schwartz_plateau {K U : Set Spatial} (hK : IsCompact K)
   intro x hx
   exact h1.self_of_nhdsSet x hx
 
-run_cmd recordBoundary "COMPACT_COMMON_SCHWARTZ_PLATEAU_AND_TIME_COORDINATES"
 
 private def metricRead (g : SmoothMetric (n := 4) Space) (x : Space) : Bil := g.tensor x
 
@@ -163,7 +148,6 @@ private theorem normal_ball_nonempty (x : Space) {r : ℝ} (hr : 0 < r)
     rw [map_add,map_smul,hx,zero_add] at heq
     exact (smul_eq_zero.mp heq).resolve_left (ne_of_gt (half_pos hr))
 
-run_cmd recordBoundary "ONE_CONTINUOUS_POSITIVE_COVER_METRIC_AND_NONEMPTY_PUNCTURED_BALL"
 
 private theorem restrict_original_jacobian
     (e : OpenPartialHomeomorph Space Space) {W P : Set Space}
@@ -208,7 +192,6 @@ private theorem restrict_original_jacobian
   rw [indicator_of_mem hx]
   exact indicator_of_mem (hPW hx) _
 
-run_cmd recordBoundary "ACTUAL_CHANGE_OF_VARIABLES_RESTRICTS_TO_MEASURABLE_BRANCH_PIECES"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option linter.unusedTactic false in
@@ -399,7 +382,6 @@ theorem the_native_axis_neighborhood_has_countably_many_true_metric_branches_wit
     (hUS j) (fun x hx => ((hu j).2.2.2 x (subset_closure hx)).1)
     (he j).2.1 (he j).2.2.1
     (fun x hx => (he j).2.2.2.2 x (hUS j hx))
-  run_tac liftM (recordBoundary "COUNTABLE_ACTUAL_BRANCHES_AND_ONE_UNIFORM_DERIVATIVE_BOUND")
   obtain ⟨hDegree,_,hOverlap⟩ :=
     OriginalASDActualEndCoverHasBoundedSheetMultiplicity.the_same_actual_uniformizing_end_branches_have_the_native_finite_multiplicity
       S s
@@ -424,7 +406,5 @@ theorem the_native_axis_neighborhood_has_countably_many_true_metric_branches_wit
   exact fun j => ⟨(hu j).1,(hu j).2.1,(hu j).2.2.1,(he j).1,(he j).2.1,
     (he j).2.2.1,(he j).2.2.2.1,(hu j).2.2.2⟩
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualEndAxisChartHasOneBoundedCountableBranchCover

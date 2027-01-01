@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.FloerConstruction
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementMeridianConvention
 import KnotHolonomy.ProofExecution20261020.Task0505MeridionalL2PeriodZero
 
 noncomputable section

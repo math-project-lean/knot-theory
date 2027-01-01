@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBoundaryHolonomyToriHaveTheirActualSmoothSheetPartition
-import KnotHolonomy.Dots.Development.SphereIntegration.ComplementChart
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Function.Jacobian
 

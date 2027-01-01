@@ -12,10 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualCovariantHessianTensor
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  IO.eprintln s!"B699:{stage}:NOT_PASS {← IO.monoMsNow}"
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem firstJet_mdifferentiableAt
     {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -39,7 +35,6 @@ private theorem firstJet_mdifferentiableAt
     simpa using hσ.contMDiffOn
   exact ((hJet p).mdifferentiableAt (by simp)).clm_bundle_apply hY
 
-run_cmd recordBoundary "FIRST_JET_MANIFOLD_DIFFERENTIABILITY"
 
 set_option maxHeartbeats 900000 in
 private theorem tensor_of_roundConnection :
@@ -152,7 +147,6 @@ private theorem tensor_of_roundConnection :
   rw [← hTorsion, map_sub]
   abel
 
-run_cmd recordBoundary "BILINEAR_TENSOR_AND_TORSION_REDUCTION"
 
 theorem the_same_covariant_hessian_is_a_native_bilinear_tensor_with_its_curvature_skew_part :
   ∀ (F : Type u) [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -183,6 +177,5 @@ theorem the_same_covariant_hessian_is_a_native_bilinear_tensor_with_its_curvatur
  := tensor_of_roundConnection S4NativeProjectedConnection.projectedConnection
       S4NativeProjectedConnection.round_torsion_free
 
-run_cmd recordBoundary "ACTUAL_TENSOR_AND_CURVATURE_SKEW"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualCovariantHessianTensor

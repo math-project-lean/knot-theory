@@ -23,21 +23,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeSpectralHeatOfLiteralRadia
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B690:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1320483c10dc_B690_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B690" then
-    IO.FS.withFile "B690_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem uniform_norm_from_basis_evaluations
     {X F ι : Type*} [TopologicalSpace X] [CompactSpace X]
@@ -98,7 +83,6 @@ private theorem normalize_weighted_polynomial {M : Type*} [AddCommMonoid M] [Mod
     fac * (ρ i * (fac⁻¹ * t^j)) = (fac * fac⁻¹) * (t^j * ρ i) := by ring
     _ = _ := by rw [mul_inv_cancel₀ hfac, one_mul]
 
-run_cmd recordBoundary "NATIVE_EVALUATION_BOUNDS_AND_POLYNOMIAL_REORDERING"
 
 private theorem unit_sphere_diagonal_gaussian
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -178,7 +162,6 @@ private theorem normalized_diagonal_cubic_remainder
     rw [hRem]
     exact (norm_add_le _ _).trans ((add_le_add hRescale hTail).trans_eq (add_mul _ _ _).symm)
 
-run_cmd recordBoundary "UNIFORM_CUBIC_DIAGONAL_ESTIMATE"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -386,7 +369,6 @@ theorem actual_spectral_heat_has_the_same_radial_parametrix_and_diagonal_expansi
   intro PP PM cPP bPP cPM bPM hPP hPM QP QM eP eM LP LM hLP hLM hJ hP hTangent
   intro ι _ eig ev e T hEigRead hEigProj hDiag hNorm hMult Ccount Aeval porder
     hCount0 hEval0 hCount hEval Heat m hm
-  run_tac do liftM (recordBoundary "SAME_NATIVE_QUOTIENT_AND_AMBIENT_TELESCOPES")
   obtain ⟨k,a,ρ,Uloc,R,C₀,C₁,ha,haPi,hC₀,hC₁,hρsm,hρb,hρsum,hUloc,hU0,
     _,_,hSupport,hKjoint,hKDjoint,hErrJoint,hKProj,_,hErrProj,hUcont,hUdiag,hKCalc,hCols,hErrBound,
       Bschur,hBschur,hSchur⟩ :=
@@ -394,7 +376,6 @@ theorem actual_spectral_heat_has_the_same_radial_parametrix_and_diagonal_expansi
       E A hA hLeib hHerm gSP gSM iSP iSM n
       IP IM JP JM Xi J P hJP hJM hBlock hIPSmooth hIMSmooth hJPSmooth hJMSmooth hJRaw
       TP TM D D₂ hGraph hSquare hCoreP hCoreM m hm
-  run_tac do liftM (recordBoundary "ACTUAL_B689_LITERAL_FIELDS")
   let poly := fun (i : Fin k) (t : ℝ) (w : S4 × S4) =>
     ∑ j ∈ Finset.range (m+2+1), t^j • Uloc i j w
   let K : Ker := fun t w => ∑ i : Fin k, ρ i w.2 • (gauss t w • poly i t w)
@@ -410,7 +391,6 @@ theorem actual_spectral_heat_has_the_same_radial_parametrix_and_diagonal_expansi
     S4SameOriginalSpectralHeatKernelReadout.the_same_actual_spectral_multiplier_has_the_literal_projected_heat_kernel_readout
       n H ι eig ev J e P T hEigRead hP hEigProj hNorm hMult
       Ccount Aeval porder hCount0 hEval0 hCount hEval
-  run_tac do liftM (recordBoundary "ACTUAL_B683_SAME_SPECTRAL_READOUT")
   have hRead : ∀ t ∈ band, ∀ f : H, ∃ g : ContinuousMap S4 F,
       (∀ x : S4, Integrable (fun y : S4 => Heat t (x,y) (J f y)) μ ∧
         g x = ∫ y : S4, Heat t (x,y) (J f y) ∂μ) ∧
@@ -436,7 +416,6 @@ theorem actual_spectral_heat_has_the_same_radial_parametrix_and_diagonal_expansi
       (fun t ht x => (hSchur t ht x).2.2.1) (fun t ht y => (hSchur t ht y).2.2.2)
       hErrBound hTangent hUcont hUdiag (fun t ht w v => (hKCalc t ht w v).2)
       (fun t ht ht₁ x y v => (hKCalc t ⟨ht,ht₁.le⟩ (x,y) v).1) hCols hRead
-  run_tac do liftM (recordBoundary "ACTUAL_B681_SAME_CORRECTION_AND_W")
   let join := fun (K R : Ker) (t : ℝ) (w : S4 × S4) =>
     ∫ s, ∫ z : S4, (K (t-s) (w.1,z)).comp (R s (z,w.2)) ∂μ
       ∂((volume : Measure ℝ).restrict (Ioo (0 : ℝ) t))
@@ -470,7 +449,5 @@ theorem actual_spectral_heat_has_the_same_radial_parametrix_and_diagonal_expansi
     W,hW0,hW,hWstep,hHeatCont,hHeatProj,hCorrected,hSupport,hUdiag,
     (fun t ht w v => (hKCalc t ht w v).2.2),hUdiag,hCubic⟩
 
-run_cmd recordBoundary "SAME_NATIVE_RADIAL_AND_SPECTRAL_WITNESSES_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeSpectralHeatOfLiteralRadialFamily

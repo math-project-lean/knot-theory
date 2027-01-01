@@ -12,22 +12,6 @@ open Set Function Filter Bundle Manifold Module Topology
 open scoped BigOperators Topology Manifold ContDiff TensorProduct InnerProductSpace
   Matrix Matrix.Norms.Elementwise ComplexConjugate
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B179:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5ab223f92e02_B179_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B179" then
-    IO.FS.withFile "B179_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4TwistedDiracTraceAlternation
 
 open KnotHolonomy.FullContracts20261013 KnotHolonomy.FullContracts20261013.ASDSectors
@@ -57,7 +41,6 @@ attribute [local instance]
   KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction.plusConstContinuous
   KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction.minusConstContinuous
 
-run_cmd recordBoundary "BEGIN"
 
 -- The transposed sum is obtained by exchanging the two finite indices.
 -- The local anticommutator then gives the symmetric term exactly.
@@ -98,10 +81,8 @@ private theorem separate_trace_and_alternation
   change P = -trace + (1 / 2 : ℂ) • alt
   simpa only [smul_add, smul_smul, hPos, hNeg, one_smul, neg_one_smul] using hHalf
 
-run_cmd recordBoundary "FINITE_ALGEBRA_DONE"
 
 
-run_cmd recordBoundary "PLUS_FIBER_ALGEBRA_BEGIN"
 
 set_option backward.isDefEq.respectTransparency true in
 private theorem plus_input_trace_and_alternation
@@ -122,9 +103,7 @@ private theorem plus_input_trace_and_alternation
     twisted_clifford_relations.1 E p (X i) (X j) (H i j)
   exact separate_trace_and_alternation F H metric hSub hSym
 
-run_cmd recordBoundary "PLUS_FIBER_ALGEBRA_DONE"
 
-run_cmd recordBoundary "PLUS_PUBLIC_BEGIN"
 
 theorem diracMinus_diracPlus_trace_and_alternation :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -184,10 +163,8 @@ S4TwistedDirac.diracMinus E A (fun q => S4TwistedDirac.diracPlus E A σ q) p =
   have hTrace := plus_input_trace_and_alternation E p (fun j => X j p) H
   exact hHessian.trans hTrace
 
-run_cmd recordBoundary "PLUS_INPUT_PUBLIC_DONE"
 
 
-run_cmd recordBoundary "MINUS_FIBER_ALGEBRA_BEGIN"
 
 set_option backward.isDefEq.respectTransparency true in
 private theorem minus_input_trace_and_alternation
@@ -208,9 +185,7 @@ private theorem minus_input_trace_and_alternation
     twisted_clifford_relations.2 E p (X i) (X j) (H i j)
   exact separate_trace_and_alternation F H metric hSub hSym
 
-run_cmd recordBoundary "MINUS_FIBER_ALGEBRA_DONE"
 
-run_cmd recordBoundary "MINUS_PUBLIC_BEGIN"
 
 theorem diracPlus_diracMinus_trace_and_alternation :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -270,7 +245,6 @@ S4TwistedDirac.diracPlus E A (fun q => S4TwistedDirac.diracMinus E A σ q) p =
   have hTrace := minus_input_trace_and_alternation E p (fun j => X j p) H
   exact hHessian.trans hTrace
 
-run_cmd recordBoundary "MINUS_INPUT_PUBLIC_DONE"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedDiracTraceAlternation
 
@@ -292,6 +266,4 @@ attribute [local instance]
   KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction.plusConstContinuous
   KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction.minusConstContinuous
 
-run_cmd recordBoundary "EXPECTED_DICTIONARIES_READY"
 
-run_cmd recordBoundary "SOURCE_EOF"

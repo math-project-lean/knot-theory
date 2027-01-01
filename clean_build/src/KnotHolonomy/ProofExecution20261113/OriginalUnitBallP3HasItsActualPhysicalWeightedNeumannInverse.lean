@@ -3,9 +3,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3CurvedNeumannMapHas
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallMetricConstructsItsActualWeightedNeumannTrace
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3HasItsActualWeightedMeanZeroDomain
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallMetricSuppliesItsActualBracketNoFlux
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallMetricSuppliesItsActualDensityAndConormalBounds
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallMetricPreservesItsActualWeightedLpSlots
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3WeakJetsHaveTheirActualTraceExtension
 
 noncomputable section
 
@@ -13,7 +10,7 @@ open Set Filter MeasureTheory Matrix
 open scoped _root_.Topology ENNReal ContDiff BigOperators Matrix InnerProductSpace
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxRecDepth 8192

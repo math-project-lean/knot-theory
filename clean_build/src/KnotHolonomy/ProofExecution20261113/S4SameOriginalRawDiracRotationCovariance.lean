@@ -25,20 +25,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
 
 open scoped _root_.Topology
 
-private def b577Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B577:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ec63ce0d8ed1_B577_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B577" then
-    IO.FS.withFile "B577_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b577Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.S4SameOriginalRawDiracRotationCovariance
 
@@ -84,7 +70,6 @@ private theorem original_fiber_contraction.{u}
   subst M₀
   exact ⟨hCPlus, hCMinus⟩
 
-run_cmd b577Boundary "ACTUAL_FIBER_MAP_IDENTIFICATION"
 
 theorem original_raw_dirac_plus_covariant_under_same_twisted_rotation.{u} :
 letI : InnerProductSpace ℂ S4NativeSpinBundles.H4 :=
@@ -157,8 +142,6 @@ let S4 := S4StereographicMetric.S4;
   obtain ⟨σR, hσR, hValue, hJet⟩ :=
     S4OriginalTwistedConnectionRotationCovariance.original_plus_twisted_rotation_preserves_same_tensor_connection
       E A θ dLinear L hLeib hTotal hFund hP σ hσ
-  run_tac do
-    liftM (b577Boundary "SAME_PLUS_TENSOR_JET")
   refine ⟨σR, hσR, hValue, ?_⟩
   intro p
   let J := S4TwistedCovariantDerivative.tensorConnectionPlus E A σ p
@@ -171,7 +154,6 @@ let S4 := S4StereographicMetric.S4;
   rw [S4TwistedDirac.dirac_data_values.1 E A]
   exact hContraction.symm
 
-run_cmd b577Boundary "DECLARATION_1"
 
 theorem original_raw_dirac_minus_covariant_under_same_twisted_rotation.{u} :
 letI : InnerProductSpace ℂ S4NativeSpinBundles.H4 :=
@@ -244,8 +226,6 @@ let S4 := S4StereographicMetric.S4;
   obtain ⟨σR, hσR, hValue, hJet⟩ :=
     S4OriginalTwistedConnectionRotationCovariance.original_minus_twisted_rotation_preserves_same_tensor_connection
       E A θ dLinear L hLeib hTotal hFund hM σ hσ
-  run_tac do
-    liftM (b577Boundary "SAME_MINUS_TENSOR_JET")
   refine ⟨σR, hσR, hValue, ?_⟩
   intro p
   let J := S4TwistedCovariantDerivative.tensorConnectionMinus E A σ p
@@ -258,8 +238,6 @@ let S4 := S4StereographicMetric.S4;
   rw [S4TwistedDirac.dirac_data_values.2 E A]
   exact hContraction.symm
 
-run_cmd b577Boundary "DECLARATION_2"
 
-run_cmd b577Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameOriginalRawDiracRotationCovariance

@@ -19,18 +19,6 @@ universe u
 
 open scoped InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1456:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_18c6c2349fff_B1456_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev E4 := Model 4
 private abbrev Word := List (Fin 4)
@@ -124,7 +112,6 @@ private theorem off_measure {O B : Set E4} (hO : MeasurableSet O) (hB : Measurab
       (hρ.measurable.comp hI.measurable).ennreal_ofReal.aemeasurable
       (Eventually.of_forall fun z => (ENNReal.ofReal_pos.mpr (hPos z.val)).ne')
 
-run_cmd recordBoundary "SAME_L2_REINDEXED_TESTS_AND_OFF_AXIS_MEASURE"
 
 private abbrev RankZeroIndex (d : ℕ) := TensorHSReadout.Index 4 d 0
 private abbrev RankZeroColor (d : ℕ) := EuclideanSpace ℝ (RankZeroIndex d)
@@ -145,7 +132,6 @@ private theorem lp_comp_read {A F : Type*} [NormedAddCommGroup A] [NormedAddComm
     (fun x => (e.toLinearIsometry.toContinuousLinearMap.compLpL 2 μ v) x) =ᵐ[μ] fun x => e (v x) :=
   e.toLinearIsometry.toContinuousLinearMap.coeFn_compLpL v
 
-run_cmd recordBoundary "EXACT_RANK_ZERO_COORDINATE_ISOMETRY"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -289,7 +275,6 @@ theorem the_same_high_scalar_target_has_its_original_cover_jets_and_the_low_zero
   have hBound (word : Word) (hw : word.length ≤ m) (y : Ym) :
       ‖jets word y‖ ≤ D * ‖y‖ :=
     (reindex_bound iso (raw word y)).trans (hRawBound word hw y)
-  run_tac liftM (recordBoundary "ACTUAL_B1426_HIGH_NATIVE_WEAK_JETS")
 
   let inc : Off → V := Subtype.val
   have hOff : IsOpen Off := C.offAxis_open
@@ -313,7 +298,6 @@ theorem the_same_high_scalar_target_has_its_original_cover_jets_and_the_low_zero
     rw [hInc.comap_restrict]
   have hMap : MeasurePreserving inc flatOff flat := hFlatOff ▸ hMapRaw
   have hAC : flatOff ≪ physOff := hFlatOff ▸ hACRaw
-  run_tac liftM (recordBoundary "SAME_CONULL_BALL_AND_POSITIVE_NATIVE_DENSITY")
 
   have hSame (y : Ym) : (fun z : Off => jets [] y z.val) =ᵐ[flatOff]
       fun z => e ((w z.val)⁻¹ • C.fiberIsometry z (readY (T y) (pc z) 0)) := by
@@ -361,7 +345,6 @@ theorem the_same_high_scalar_target_has_its_original_cover_jets_and_the_low_zero
     rw [hpull,rankZeroIso_coeff]
     change e (C.fiberIsometry z ((S.weight (pc z))⁻¹ • readY (T y) (pc z) 0)) = _
     rw [hwRead z,map_smul]
-  run_tac liftM (recordBoundary "SAME_TRUNCATED_PHYSICAL_ZERO_REPRESENTATIVE")
   have hEqual (y : Ym) : jets [] y = RY (T y) := by
     apply Lp.ext
     apply (congrArg (fun μ' : Measure V =>
@@ -369,7 +352,6 @@ theorem the_same_high_scalar_target_has_its_original_cover_jets_and_the_low_zero
     exact hInc.ae_map_iff.mpr ((hSame y).trans (hRY (T y)).symm)
   refine ⟨D,hD,jets,hWeak,hEqual,hBound,hSame⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_high_scalar_target_has_its_original_cover_jets_and_the_low_zero_slot
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDHigherScalarTargetReadsTheSameLowForcingValue

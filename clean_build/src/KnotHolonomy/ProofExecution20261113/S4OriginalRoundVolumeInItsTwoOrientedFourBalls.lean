@@ -12,17 +12,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4OriginalRoundVolumeInItsTwoOrientedFourBalls
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B787:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0f52a5643804_B787_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E5 := S4StereographicMetric.E5
 private abbrev Sphere4 := S4StereographicMetric.S4
@@ -64,8 +53,6 @@ private theorem sphere_equator_coordinates (x : E4) (hx : ‖x‖ = 1) :
       (1 + ‖S4StereographicMetric.reflection x‖ ^ 2) = 2 * x j / (1 + ‖x‖ ^ 2)
     rw [reflection_twice, reflection_norm_sq]
 
-run_cmd recordBoundary "EXACT_STEREOGRAPHIC_HEAD_AND_EQUATOR_REFLECTION"
-run_cmd recordBoundary "ORIGINAL_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -136,7 +123,6 @@ let equator := {p : S4 | (p : E5) 0 = 0};
   have hMSouth : MeasurableSet south := (isClosed_le hCoord continuous_const).measurableSet
   have hMEquator : MeasurableSet equator := (isClosed_eq hCoord continuous_const).measurableSet
   have hDisk : MeasurableSet disk := Metric.isClosed_closedBall.measurableSet
-  run_tac do liftM (recordBoundary "EXACT_DISK_AND_UNIT_SPHERE_PREIMAGES")
 
   let dens (x : E4) : ℝ≥0∞ := ENNReal.ofReal (weight x)
   let ν : Measure E4 := (volume : Measure E4).withDensity dens
@@ -168,7 +154,6 @@ let equator := {p : S4 | (p : E5) 0 = 0};
       Measure.restrict_union₀ hAEDisjoint hMSouth.nullMeasurableSet
   have hMaps : μ = Measure.map σ₀ diskMeasure + Measure.map σ₁ diskMeasure :=
     hSplit.trans (congrArg₂ (· + ·) hNorthMap hSouthMap)
-  run_tac do liftM (recordBoundary "ORIGINAL_ROUND_VOLUME_TWO_RESTRICTED_PUSHFORWARDS")
 
   refine ⟨hNorth,hSouth,sphere_equator_coordinates,hEquator,hNorthMap,hSouthMap,hMaps,?_⟩
   intro f hf
@@ -198,7 +183,5 @@ let equator := {p : S4 | (p : E5) 0 = 0};
   refine ⟨hf₀,hf₁,?_⟩
   rw [hMaps, integral_add_measure hfNorth hfSouth, hIntegral₀, hIntegral₁]
 
-run_cmd recordBoundary "ORIGINAL_COMPLEX_BOCHNER_TWO_FOUR_BALLS_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalRoundVolumeInItsTwoOrientedFourBalls

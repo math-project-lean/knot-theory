@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualCompactPageCoorientation
-import KnotHolonomy.Unknotting.SphereChart
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.Logic.Equiv.Fin.Basic

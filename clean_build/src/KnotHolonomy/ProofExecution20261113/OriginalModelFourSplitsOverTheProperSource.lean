@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalRadialProductSplitsOverBorelCorePieces
-import KnotHolonomy.ProofContracts20261013.ModuliFourGeometry
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace

@@ -15,10 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameFundamentalCurvatureInNormal
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  IO.eprintln s!"B714:{stage}:NOT_PASS {← IO.monoMsNow}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev NativeSmoothField :=
   ContMDiffSection (𝓡 4) E4 ∞ (TangentSpace (𝓡 4) : S4 → Type)
@@ -97,7 +93,6 @@ private theorem pullback_cartan
   have hj : γW j (N x) = γN j x := (hSame j hx).symm
   rw [← hDeriv x hx i j, ← hDeriv x hx j i, hBracket x hx i j, hZero, sub_zero, hi, hj]
 
-run_cmd recordBoundary "SAME_NORMAL_FIELD_GERMS_AND_CARTAN"
 
 private theorem fundamentalGamma_zero
     (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -142,6 +137,5 @@ theorem the_original_fundamental_cartan_curvature_pulls_back_in_the_actual_norma
     (S4FundamentalConnectionCoordinates.fundamental_gamma_smooth E A hA a)
     (fundamentalGamma_zero E A a)
 
-run_cmd recordBoundary "ACTUAL_FUNDAMENTAL_CHART_AND_CONNECTION"
 
 end KnotHolonomy.ProofExecution20261113.S4SameFundamentalCurvatureInNormalCoordinates

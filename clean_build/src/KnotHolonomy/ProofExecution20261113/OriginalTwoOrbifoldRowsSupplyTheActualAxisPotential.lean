@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheSamePuncturedBallHasADeckInvariantPrimitive
-import KnotHolonomy.ProofExecution20261113.OriginalTheSameAxisBallProvidesAPhysicalPrimitiveAtTheAmbientCenter
 
 noncomputable section
 set_option autoImplicit false

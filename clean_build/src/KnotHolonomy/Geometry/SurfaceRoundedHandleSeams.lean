@@ -1,8 +1,6 @@
 import KnotHolonomy.Geometry.SurfaceCriticalAttachmentTopology
-import KnotHolonomy.Geometry.SurfaceRegularSublevelAtlas
 import KnotHolonomy.Geometry.StandardDiskAmbientSmooth
 import KnotHolonomy.Geometry.StandardDiskImmersion
-import KnotHolonomy.Family.StandardUnknotDisk
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Analysis.Calculus.FDeriv.Comp

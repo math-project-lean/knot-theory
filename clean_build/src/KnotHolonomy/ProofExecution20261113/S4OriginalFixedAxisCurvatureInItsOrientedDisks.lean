@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4OriginalFixedAxisCurvatureInItsO
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B780:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B765_AND_B734_IMPORTS"
 
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 
@@ -261,7 +255,6 @@ theorem the_original_fixed_axis_curvature_pulls_back_with_its_exact_area_factor 
   have hGammaSmooth (i : Fin 2) : ContDiffOn ℝ ∞ (Γ i) O := by
     rw [hGamma i]
     exact (hGammaChart (planeIndex i)).comp hEmbSmooth.contDiffOn (fun _ hy => hy)
-  run_tac do liftM (recordBoundary "ACTUAL_PLANAR_COLUMNS_AND_GAMMA")
   refine ⟨hO, hGammaSmooth, ?_⟩
   intro x hp F
   have hx₄ : emb x ∈ O₄ := hp
@@ -301,7 +294,6 @@ theorem the_original_fixed_axis_curvature_pulls_back_with_its_exact_area_factor 
     have hPlane3 : (emb x) 3 = 0 := rfl
     rw [hTail 2 (by decide), hTail 3 (by decide), hPlane2, hPlane3]
     simp
-  run_tac do liftM (recordBoundary "SAME_B765_BIVECTOR_AND_PLANAR_CURL")
   obtain ⟨B, hB, hBAmbient, hOrientation, hOrtho⟩ := outward_normalized_chart_basis c (emb x)
   have hColumn2 : S4OutwardNativeOrientation.ambientColumn (q x) (B 2) =
       (EuclideanSpace.single 3 (1 : ℝ) : E5) := by
@@ -331,6 +323,5 @@ theorem the_original_fixed_axis_curvature_pulls_back_with_its_exact_area_factor 
   rw [← hCurvature, hScale0, hScale1, bivector_uniform_smul, map_smul,
     mul_smul_comm, Matrix.trace_smul]
 
-run_cmd recordBoundary "ACTUAL_OUTWARD_BASIS_AND_EXACT_AREA_FACTOR"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalFixedAxisCurvatureInItsOrientedDisks

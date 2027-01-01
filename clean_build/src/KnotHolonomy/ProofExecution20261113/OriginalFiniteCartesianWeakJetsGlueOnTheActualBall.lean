@@ -11,7 +11,6 @@ set_option maxHeartbeats 10500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalFiniteCartesianWeakJetsGlueOnTheActualBall
 
-#eval IO.eprintln "B1010:START:NOT_PASS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev B := Metric.ball (0 : X) 1
@@ -41,7 +40,6 @@ private theorem glue_next_columns {M : ℕ} {O : Fin M → Set X}
       M O hOpen hCover (fun _ => v) (fun i k _ => h i k) (fun i _ => hLocal i)
   exact ⟨fun j => H j 0, fun i j => hRead i j 0, hWeak 0, fun j => hBound j 0⟩
 
-#eval IO.eprintln "B1010:SAME_B974_FIRST_COLUMN_WITH_EXACT_NORM:NOT_PASS"
 
 private theorem glue_through_depth {N M : ℕ} {O : Fin M → Set X}
     (hOpen : ∀ i, IsOpen (O i)) (hCover : (⋃ i, O i) = B)
@@ -139,7 +137,6 @@ private theorem glue_through_depth {N M : ℕ} {O : Fin M → Set X}
         rw [hColumn]
         exact hVbound p j
 
-#eval IO.eprintln "B1010:ALL_OLD_WORDS_PRESERVED_BY_APPENDING_ONE_INDEX:NOT_PASS"
 
 theorem same_finite_local_cartesian_derivative_words_glue_with_actual_values :
 let E4 := S4StereographicMetric.E4;
@@ -175,6 +172,5 @@ let E4 := S4StereographicMetric.E4;
   exact ⟨Z, hZero, hRead, fun w hw => hWeak w (Nat.lt_succ_of_le hw),
     fun w hw => hBound w (Nat.lt_succ_of_le hw)⟩
 
-#eval IO.eprintln "B1010:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFiniteCartesianWeakJetsGlueOnTheActualBall

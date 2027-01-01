@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeHeatPhaseGradientAndDivergence
-import KnotHolonomy.ProofExecution20261113.S4NativeNormalExponentialAndRadialJacobian
-import KnotHolonomy.ProofExecution20261113.S4NativeStereographicVectorCoordinates
 
 noncomputable section
 open Set Function Filter Manifold Module _root_.Topology MeasureTheory KnotHolonomy.ProofExecution20261113 KnotHolonomy.ProofExecution20261113.S4StereographicMetric KnotHolonomy.ProofExecution20261113.S4NativeStereographicVectorCoordinates
@@ -12,18 +10,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4SamePhysicalNormalCapReadback
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B687:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_195b8635b194_B687_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B687" then
-    IO.FS.withFile "B687_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev NormalAt (p : S4StereographicMetric.S4) := (ℝ ∙ (p : E5))ᗮ
 private abbrev Joint := E4 × E4
@@ -80,7 +66,6 @@ private theorem physicalChart_left (c : Bool) : Function.LeftInverse (physicalCh
   · rw [← hCharts.2.1]
     exact RoundS4CyclicGeometry.chartInfinity_inverse
 
-run_cmd recordBoundary "EXACT_NORMAL_FRAME_AND_NATIVE_CHART"
 
 theorem the_same_native_normal_coordinates_supply_the_exact_spherical_cap_and_chart_range :
     ∀ (c : Bool) (r : ℝ), 0 < r → r < Real.pi / 2 →
@@ -151,7 +136,5 @@ theorem the_same_native_normal_coordinates_supply_the_exact_spherical_cap_and_ch
   exact ⟨⟨e, normalFrame_value c y hDim⟩, hImageExact, hRange, hPreimage, hFImage, hMeasure,
     fun x hx => (hDiv x hx).2⟩
 
-run_cmd recordBoundary "SAME_NORMAL_CAP_RANGE_ROUND_MEASURE_AND_DIVERGENCE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SamePhysicalNormalCapReadback

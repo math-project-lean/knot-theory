@@ -1,6 +1,4 @@
 import KnotHolonomy.Family.DoubleTwistPieceData
-import KnotHolonomy.Family.DoubleTwistRegions
-import KnotHolonomy.Family.DoubleTwistIntervals
 
 /-!
 # Actual separation of the double-twist run and corner pieces

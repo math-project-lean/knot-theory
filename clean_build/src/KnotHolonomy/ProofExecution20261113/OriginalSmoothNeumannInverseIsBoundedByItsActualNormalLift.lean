@@ -5,14 +5,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalSmoothNeumannInverseIsBoundedByItsActualNormalLift
 
-#eval IO.eprintln "B1048:BEGIN:NOT_PASS"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -206,7 +205,6 @@ private theorem lapWithin_le_W₂ {p : ℝ} (hp : 1 ≤ ENNReal.ofReal p) {u : E
   exact hdg.trans (le_add_of_nonneg_left
     (add_nonneg (size_nonneg p u) (Finset.sum_nonneg fun _ _ => size_nonneg _ _)))
 
-#eval IO.eprintln "B1048:CLOSED_BALL_JETS:NOT_PASS"
 
 
 
@@ -320,7 +318,6 @@ private theorem meanFactor_eq_two {p : ℝ} (hp : 1 ≤ ENNReal.ofReal p)
   rw [div_self hV.ne']
   norm_num
 
-#eval IO.eprintln "B1048:SAME_FINITE_VOLUME_AND_CENTERED_LIFT_NORM:NOT_PASS"
 
 
 
@@ -598,6 +595,5 @@ let E4 := S4StereographicMetric.E4;
     _ = Ktotal * (N p fSmooth + W₂ p lift) := by dsimp only [Ktotal]; ring
 
 
-#eval IO.eprintln "B1048:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSmoothNeumannInverseIsBoundedByItsActualNormalLift

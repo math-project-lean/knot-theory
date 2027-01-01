@@ -14,16 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameNormalProjectedConnectionTra
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B698:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3f8cb5e52949_B698_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev ambientColumn := S4OutwardNativeOrientation.ambientColumn
@@ -92,7 +82,6 @@ private theorem resolve_projection (p : S4) (f : Fin 4 → TangentSpace (𝓡 4)
       rw [← Finset.sum_smul, ← inverse_gram_sum G hG a k]
       simp only [hCoordinates]
 
-run_cmd recordBoundary "INVERSE_GRAM_RESOLVES_ACTUAL_TANGENT_PROJECTION"
 
 private theorem trace_in_resolved_frame {W : Type u} [AddCommGroup W] [Module ℝ W]
     (p : S4) (f : Fin 4 → TangentSpace (𝓡 4) p) (w : Fin 4 → E5)
@@ -140,7 +129,6 @@ private theorem trace_in_resolved_frame {W : Type u} [AddCommGroup W] [Module �
       simp only [map_sum, map_smul, Finset.smul_sum]
     _ = _ := by simp only [hParseval]
 
-run_cmd recordBoundary "PARSEVAL_IN_SECOND_SLOT_OF_UNRESTRICTED_BILINEAR_TRACE"
 
 private theorem symmetric_column_derivative (F : E4 → E5) (hF : ContDiff ℝ ∞ F)
     (x v w : E4) :
@@ -154,7 +142,6 @@ private theorem symmetric_column_derivative (F : E4 → E5) (hF : ContDiff ℝ �
   rw [h w, h v]
   exact (hF.contDiffAt.isSymmSndFDerivAt (by simp)) v w
 
-run_cmd recordBoundary "SYMMETRY_OF_THE_ACTUAL_AMBIENT_SECOND_DERIVATIVE"
 
 set_option linter.unusedTactic false in
 theorem the_actual_normal_chart_has_the_same_projected_levi_civita_connection_and_trace :
@@ -224,7 +211,6 @@ theorem the_actual_normal_chart_has_the_same_projected_levi_civita_connection_an
       change tangentProjection (N x) (D x (b i)) = _
       rw [hComp, S4NativeProjectedConnection.projection_values.2]
     exact ⟨hCol.symm, by rw [hCol, ← hComp]⟩
-  run_tac do liftM (recordBoundary "B691_SMOOTH_EXP_AND_GENUINE_NATIVE_COORDINATE_COLUMNS")
   have hProjection (x : E4) (hx : x ∈ B) (v : E5) :
       tangentProjection (N x) v =
         ∑ k : Fin 4, ∑ l : Fin 4, (gi k l x * inner ℝ (D x (b l)) v) • column k x := by
@@ -269,7 +255,6 @@ theorem the_actual_normal_chart_has_the_same_projected_levi_civita_connection_an
     refine Finset.sum_congr rfl (fun l _ => ?_)
     rw [← hHalf x i j l]
     ring
-  run_tac do liftM (recordBoundary "KOSZUL_FORMULA_FOR_LITERAL_CHRISTOFFEL")
   refine ⟨hSmooth, (fun x _ i => hNative x i), hProjection, hGamma, ?_, ?_⟩
   · intro x hx i j Y hY hMatch
     have hGerm : (fun z => S4NativeProjectedConnection.ambientField Y (N z)) =ᶠ[𝓝 x]
@@ -294,6 +279,5 @@ theorem the_actual_normal_chart_has_the_same_projected_levi_civita_connection_an
     exact trace_in_resolved_frame (N x) (fun i => column i x) (fun i => D x (b i))
       (fun _ => rfl) (fun i j => gi i j x) (hProjection x hx) T
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNormalProjectedConnectionTrace

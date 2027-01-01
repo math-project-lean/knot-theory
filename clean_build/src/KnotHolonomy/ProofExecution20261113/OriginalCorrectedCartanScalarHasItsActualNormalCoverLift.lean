@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalAdjointCorrectionKeepsItsActualFlatTailCurvature
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalHodgePreservesItsNativeSmoothTwoForms
-import KnotHolonomy.ProofExecution20261113.OriginalASDFlatReferenceGivesItsActualAffineCurvature
 
 noncomputable section
 open Set Filter Bundle Manifold

@@ -1,0 +1,9 @@
+import Selected1010IncomingAllArrow
+import Selected1009OutgoingAxisArrow
+import Selected1003RetainedArrowV2
+open KnotHolonomy.ContractRevision20261117.SourceForward0306
+#check gg07_selected1001_same_full_tuple
+#check Geometry.GG02.Reentry1003.selected1003_retained_arrow
+#check Geometry.GG02.Reentry1005.selected1005_outgoing_arrow
+#check Geometry.GG02.Reentry1009.selected1009_outgoing_axis_arrow
+#check Geometry.GG02.Reentry1010.selected1010_incoming_all_arrow

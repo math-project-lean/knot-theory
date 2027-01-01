@@ -20,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDWeakDensityHasItsUnique
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1391:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_344422e699f6_B1391_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -69,7 +57,6 @@ private def literalOriginalJudgment : Prop :=
           EqOn (fun x : E => k (s (g x))) s U
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -123,7 +110,6 @@ theorem the_actual_weak_density_and_native_weight_recover_the_unique_smooth_phys
       -(∫ x : E, inner ℝ (lift (jets w) x) (fderiv ℝ v x (dir i)) ∂μ)
     rw [hLeft,hRight]
     exact hj w i hw test hTest
-  run_tac liftM (recordBoundary "SAME_ORDERED_WEAK_JETS_TRANSPORTED_BY_ACTUAL_REAL_ISOMETRY")
 
   let weight (x : E) : ℝ := (ρ x * φ x)⁻¹
   have hWeight : ContDiffOn ℝ ∞ weight U :=
@@ -186,7 +172,6 @@ theorem the_actual_weak_density_and_native_weight_recover_the_unique_smooth_phys
     intro a ha
     filter_upwards [hFp a, ae_restrict_mem (μ := vol) (hVo a).measurableSet] with x hx hxV
     exact (hAgree a hxV).trans hx
-  run_tac liftM (recordBoundary "SMOOTH_PHYSICAL_VALUE_PATCHED_ON_COUNTABLY_MANY_OPEN_PLATEAUS")
   have hUnique (s' : E → F) (hCont : ContinuousOn s' U) (hRead : s' =ᵐ[μ] physical) :
       EqOn s' s U :=
     Measure.eqOn_open_of_ae_eq (hRead.trans hsAE.symm) hU hCont hs.continuousOn
@@ -205,7 +190,6 @@ theorem the_actual_weak_density_and_native_weight_recover_the_unique_smooth_phys
     rw [hx,map_smul,hw,hd]
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_weak_density_and_native_weight_recover_the_unique_smooth_physical_local_value
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeakDensityHasItsUniqueSmoothPhysicalLocalRepresentative

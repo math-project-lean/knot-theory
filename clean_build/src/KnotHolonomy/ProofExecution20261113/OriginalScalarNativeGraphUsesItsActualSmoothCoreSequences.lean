@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalScalarSelfDualNativeGraphHasItsActualCodifferential
 import KnotHolonomy.ProofExecution20261113.OriginalScalarBodyCutoffsPreserveTheirActualSelfDualJets
-import KnotHolonomy.ProofExecution20261113.TrivialTensorChartSmoothness
 import Mathlib.Topology.Sequences
 
 noncomputable section

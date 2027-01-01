@@ -92,7 +92,7 @@ def ExpectedActualDeckOrbitTransitionsKeepTheirLiteralLiftsAndBlocks : Prop :=
     NativeDeckLaw (fun g x => O g x) B
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 open OriginalFiniteDeckKeepsItsActualSpatialAndAdjointActions

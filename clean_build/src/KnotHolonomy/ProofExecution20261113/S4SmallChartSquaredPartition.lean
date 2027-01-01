@@ -17,23 +17,6 @@ set_option maxRecDepth 4096
 
 namespace KnotHolonomy.ProofExecution20261113.S4SmallChartSquaredPartition
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B308:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cabbbddc692e_B308_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B308" then
-    IO.FS.withFile "B308_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem finite_neighborhood_cover (U : S4 → Set S4)
     (hOpen : ∀ p : S4, IsOpen (U p)) (hMem : ∀ p : S4, p ∈ U p) :
@@ -54,7 +37,6 @@ private theorem finite_neighborhood_cover (U : S4 → Set S4)
   change p ∈ U (s.equivFin.symm (s.equivFin t)).val
   simpa only [Equiv.symm_apply_apply] using hbp
 
-run_cmd recordBoundary "ACTUAL_OPEN_NEIGHBORHOOD_FINITE_SUBCOVER_END"
 
 private theorem mvfderiv_finite_sum {ι : Type} (s : Finset ι) (f : ι → S4 → ℝ)
     (hSmooth : ∀ i, ContMDiff (𝓡 4) 𝓘(ℝ, ℝ) ∞ (f i)) (p : S4)
@@ -100,7 +82,6 @@ private theorem exact_partition_derivative {n : ℕ} (f : Fin n → S4 → ℝ)
         (fun i => (hSmooth i).pow 2) p v).symm
     _ = 0 := by rw [hConstant, mvfderiv_const, _root_.zero_apply]
 
-run_cmd recordBoundary "ACTUAL_FINITE_SQUARE_SUM_DERIVATIVE_END"
 
 theorem exists_squared_partition_subordinate_to_actual_neighborhoods :
   ∀ U : S4 → Set S4, (∀ p : S4, IsOpen (U p)) → (∀ p : S4, p ∈ U p) →
@@ -155,7 +136,6 @@ theorem exists_squared_partition_subordinate_to_actual_neighborhoods :
   · intro i p
     exact div_nonneg (φ.nonneg i p) (hdpos p).le
 
-run_cmd recordBoundary "ACTUAL_MATHLIB_SUBORDINATE_AND_POSITIVE_SQUARED_NORMALIZATION_END"
 
 end KnotHolonomy.ProofExecution20261113.S4SmallChartSquaredPartition
 

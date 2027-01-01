@@ -1,7 +1,5 @@
 import KnotHolonomy.Family.DoubleTwistBoundaryLongitudeWord
-import KnotHolonomy.Family.DoubleTwistComplementRepresentations
 import KnotHolonomy.Family.DoubleTwistPreferredLongitudeCalibration
-import KnotHolonomy.Family.DoubleTwistSpatialLongitudeWord
 import KnotHolonomy.Handoff20261011.TargetPeripheralTransport
 
 /-! Public task 02.04 contract bindings. Every declaration is a direct alias of

@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualPacketRegularBoundarySafeCircle
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import KnotHolonomy.Unknotting.SphereChart
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
@@ -29,7 +28,6 @@ import Mathlib.Tactic.NormNum
 import KnotHolonomy.ProofExecution20261021.Task0304ActualRegularZeroAmbientChart
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 import KnotHolonomy.ProofExecution20261021.Task0304SigmaProductBoundaryManifold
-import KnotHolonomy.ProofExecution20261021.Task0304BallSafeDependentPacket
 import Mathlib.Analysis.Normed.Group.Basic
 
 /-! M500 SOURCE_ONLY candidate. Same literal topology and ONE retained M442 bundle.

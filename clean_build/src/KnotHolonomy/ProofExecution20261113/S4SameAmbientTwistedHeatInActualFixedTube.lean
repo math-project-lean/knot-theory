@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4SameAmbientHeatTraceExpansionAndRemainder
 import KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisNormalTubeAndGaussianPhase
-import KnotHolonomy.ProofExecution20261113.S4FixedSurfaceNormalHeatLocalization
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 import KnotHolonomy.ProofExecution20261113.S4ActualFixedAxisTubeRoundMeasure
@@ -17,18 +16,6 @@ set_option maxHeartbeats 2400000
 namespace KnotHolonomy.ProofExecution20261113.S4SameAmbientTwistedHeatInActualFixedTube
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B731:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8b88bb2ec3ae_B731_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem continuous_trace (d : ℕ) :
     Continuous (fun L : EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d) =>
@@ -69,7 +56,6 @@ private theorem factor_coefficient (t : ℝ) (j : ℕ) (b : ℂ) :
   simp only [div_eq_mul_inv, mul_inv_rev]
   ring
 
-run_cmd recordBoundary "TRACE_CONTINUITY_AND_PHASE_WEIGHT_BOUNDS"
 
 theorem same_ambient_twisted_heat_localizes_on_its_actual_fixed_tube :
 let S4 := S4StereographicMetric.S4;
@@ -222,7 +208,6 @@ let jac := fun z : W => (Real.cos (radius z))^2 * Real.sinc (radius z);
     (hWeight t).mul (hAmp j)
   have hWeightedInt (j : ℕ) (t : ℝ) : Integrable (fun y => weight t y * a j y) μ :=
     (hWeightedCont j t).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  run_tac do liftM (recordBoundary "SAME_ROTATION_PHASE_AND_CONTINUOUS_AMPLITUDES")
   have hMeasureExist :=
     (S4ActualFixedAxisTubeRoundMeasure.actual_fixed_tube_transports_round_volume_with_exact_normal_weight
       F hFFormula).2.2.2
@@ -293,7 +278,6 @@ let jac := fun z : W => (Real.cos (radius z))^2 * Real.sinc (radius z);
           (Real.exp (-phase q.2 / (4*t)) : ℂ) * A j q
         rw [Complex.real_smul, hwq, hAq]
         ring
-  run_tac do liftM (recordBoundary "SAME_B729_WEIGHTED_COEFFICIENTS_AND_AXIS_VALUES")
   let off (j : ℕ) (t : ℝ) := ∫ y in tubeᶜ, weight t y * a j y ∂μ
   have hCut (y : S4) : y ∈ tubeᶜ ↔
       (Real.sin ε)^2 ≤ ((y : E5) 3)^2 + ((y : E5) 4)^2 := by
@@ -345,7 +329,6 @@ let jac := fun z : W => (Real.cos (radius z))^2 * Real.sinc (radius z);
         (𝓝[Set.Ioi 0] 0) (𝓝 0) := by
       simpa using (tendsto_finsetSum (Finset.Icc 0 (m+2)) (fun j _ => hOffLimit j))
     simpa only [zero_add] using hHeatRem.add hSum
-  run_tac do liftM (recordBoundary "ACTUAL_AGY04_OFF_TUBE_AND_B726_REMAINDER")
   refine ⟨F, axisChart, hFCont, hAxisMeas, hFFormula, hFZero, hAxis, hTubeHomeo, hAreaFinite,
     hAProps, hInside, hRemLimit, ?_⟩
   intro t ht
@@ -373,8 +356,6 @@ let jac := fun z : W => (Real.cos (radius z))^2 * Real.sinc (radius z);
       change heatError t + (_ + _) = (heatError t + _) + _
       abel
 
-run_cmd recordBoundary "LITERAL_ORIGINAL_TUBE_TRACE_EXPANSION"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameAmbientTwistedHeatInActualFixedTube

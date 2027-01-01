@@ -15,23 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalWeakL6TestCo
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter
 open scoped _root_.Topology ENNReal
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B441:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c0192e3b1c51_B441_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B441" then
-    IO.FS.withFile "B441_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev dualExp : ℝ≥0∞ := 6 / 5
 
@@ -90,7 +73,6 @@ private theorem pairing_test_error {ν : Measure E4} {u ψ φ : E4 → ℝ} {M :
   exact ((holder_pairing hu (hψ.sub hφ)).2).trans
     (mul_le_mul_of_nonneg_right hBound ENNReal.toReal_nonneg)
 
-run_cmd recordBoundary "EXACT_PHYSICAL_HOLDER_PAIRING_AND_INTEGRABILITY_READY"
 
 private theorem simple_to_dual_approximation {ν : Measure E4} [IsFiniteMeasure ν]
     {ψ : E4 → ℝ} (hψ : MemLp ψ dualExp ν) {δ : ℝ} (hδ : 0 < δ) :
@@ -112,7 +94,6 @@ private theorem simple_to_dual_approximation {ν : Measure E4} [IsFiniteMeasure 
   rw [eLpNorm_congr_ae hEq, ← Lp.norm_def, ← dist_eq_norm]
   exact hq
 
-run_cmd recordBoundary "ACTUAL_SIMPLE_FUNCTION_L2_DENSITY_READY"
 
 private theorem tested_convergence {ν : Measure E4} [IsFiniteMeasure ν]
     (f : ℕ → Lp ℝ 2 ν) (g : Lp ℝ 2 ν) (M : ℝ) (hM : 0 ≤ M)
@@ -156,7 +137,6 @@ private theorem tested_convergence {ν : Measure E4} [IsFiniteMeasure ν]
       (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
     _ < ε := by linarith
 
-run_cmd recordBoundary "SAME_SEQUENCE_ALL_DUAL_TEST_LIMIT_READY"
 
 theorem original_weak_L2_test_convergence_gives_all_physical_L6_dual_tests :
 let μ : Measure E4 := volume;
@@ -183,6 +163,5 @@ let μ : Measure E4 := volume;
   exact ⟨fun n => (holder_pairing (hf n).1 hψ).1, (holder_pairing hg hψ).1,
     tested_convergence f g M hM hf hg hgBound hWeak ψ hψ⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalWeakL6TestConvergence

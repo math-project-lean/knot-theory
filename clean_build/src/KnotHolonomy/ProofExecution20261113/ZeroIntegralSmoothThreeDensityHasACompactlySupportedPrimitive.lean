@@ -20,19 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.ZeroIntegralSmoothThreeDensityHasA
 open Filter
 open scoped Interval
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B805:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1be6bab78c27_B805_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def parameterDerivative
     {H Y : Type} [NormedAddCommGroup H] [NormedSpace ℝ H]
@@ -110,7 +97,6 @@ private theorem fixed_interval_smooth {H : Type} [NormedAddCommGroup H] [NormedS
   rw [h, contDiff_infty]
   exact fun n => fixed_interval_smooth_finite a b n G hG
 
-run_cmd recordBoundary "FIXED_INTERVAL_SMOOTH_END"
 
 private def integralAxis {H : Type} (g : ℝ × H → ℝ) (a : ℝ) (p : ℝ × H) : ℝ :=
   ∫ t in a..p.1, g (t,p.2)
@@ -194,7 +180,6 @@ private theorem integralAxis_vanishes {H : Type} {K : Set H} (g : ℝ × H → �
       (fun hx => hp ⟨hx,h⟩)
   · simp [integralAxis, hg₂ p.2 h]
 
-run_cmd recordBoundary "ONE_COORDINATE_PRIMITIVE_END"
 
 
 open scoped Matrix
@@ -276,7 +261,6 @@ private theorem primitive_along_line (g : ℝ → ℝ) (hg : Continuous g) (a x 
   simpa only [Function.comp_def, mul_one] using
     (primitive_derivative g hg a x).comp_of_eq 0 h (by simp)
 
-run_cmd recordBoundary "ORIGINAL_EUCLIDEAN_HAAR_AND_COORDINATES_END"
 
 set_option linter.unusedTactic false in
 theorem zero_integral_smooth_three_density_has_a_compactly_supported_primitive :
@@ -371,7 +355,6 @@ let b := fun i : Fin 3 => (EuclideanSpace.single i (1 : ℝ) : E3);
     residual_zero_integral ψ m₁ hψInt hψMass p
       (box_fiber_integrable _ (hm₁.continuous.comp (continuous_id.prodMk continuous_const))
         (fun t ht => hm₁Off (t,p) (fun hz => ht hz.1)))
-  run_tac do liftM (recordBoundary "TWO_ACTUAL_MARGINALS_AND_ZERO_FIBER_MASS")
 
   let u₀ := integralAxis g₀ lo
   let u₁ : X3 → ℝ := fun p => ψ p.1 * integralAxis g₁ lo p.2
@@ -457,6 +440,5 @@ let b := fun i : Fin 3 => (EuclideanSpace.single i (1 : ℝ) : E3);
     rw [euclOfTriple_inverse]
     ring
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.ZeroIntegralSmoothThreeDensityHasACompactlySupportedPrimitive

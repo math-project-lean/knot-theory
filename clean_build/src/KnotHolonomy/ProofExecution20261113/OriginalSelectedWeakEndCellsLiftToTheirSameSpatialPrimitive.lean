@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalWeakEndCellsDetermineTheSameSignedPrimitive
 import KnotHolonomy.ProofExecution20261113.OriginalSelectedScalarKernelUsesItsActualClosedSpatialEndGraph
-import KnotHolonomy.ProofExecution20261113.OriginalEndBoundedPhysicalSlicesHaveTheSameClosedGraphGap
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 

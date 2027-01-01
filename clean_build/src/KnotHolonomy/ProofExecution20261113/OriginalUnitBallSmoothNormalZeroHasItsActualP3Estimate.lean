@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSmallBallCapHasItsActualPhysicalP3Estimate
-import KnotHolonomy.ProofExecution20261113.OriginalCompactFieldsHaveTheirActualP3DivCurlEstimate
 
 noncomputable section
 

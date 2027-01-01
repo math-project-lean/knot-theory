@@ -1,7 +1,6 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeExteriorL2Return
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeGraphDomain
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeHessianCoordinateExpression
-import KnotHolonomy.Dots.Development.SingularAnalysis.NativeCoefficientSmoothField
 
 /-! Actual compact native test fields reconstructed from real Schwartz fields.
 The physical coefficient function, original L2 value, and all first derivatives

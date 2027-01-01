@@ -1,6 +1,5 @@
 import Pro002V004.EndSourceParts.Part01
 import Pro002V004.EndSourceParts.Part02
-import Pro002V004.OriginalCylinderNativeEnergyTools
 
 section
 /- Actual full-cylinder forward proof units, with unchanged original public statements. -/

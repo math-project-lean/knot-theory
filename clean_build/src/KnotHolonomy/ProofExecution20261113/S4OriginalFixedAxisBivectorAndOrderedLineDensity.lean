@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4OriginalFixedAxisLineCurvatureOnChartOverlaps
 import KnotHolonomy.ProofExecution20261113.S4ActualNormalChartsMatchTheFixedAxisTube
-import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
 
 noncomputable section
 open Bundle Manifold Module
@@ -18,17 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4OriginalFixedAxisBivectorAndOrde
 
 universe u
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B769:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dbe5405ca2ae_B769_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev E5 := S4StereographicMetric.E5
@@ -103,7 +91,6 @@ private theorem two_slot_determinant {n : ℕ} {V W : Type*}
   rw [hAnti]
   rw [sub_smul, smul_neg, sub_eq_add_neg]
 
-run_cmd recordBoundary "SAME_TWO_SLOT_DETERMINANT_FOR_ALTERNATING_MAPS"
 
 set_option linter.unusedTactic false in
 theorem the_original_fixed_axis_bivector_and_line_density_agree :
@@ -171,7 +158,6 @@ let Kb := S4NativeGaugeCurvatureBivector.fundamentalGaugeCurvatureOnBivectors E 
       _ = _ := by rw [sum_four, hZ₂ i hi₂, hZ₃ i hi₃, zero_smul, zero_smul, add_zero, add_zero]
   have h₀ := hPlane 0 (by decide) (by decide)
   have h₁ := hPlane 1 (by decide) (by decide)
-  run_tac do liftM (recordBoundary "SAME_ACTUAL_NORMALS_AND_TANGENT_PLANE")
   let Δ : ℝ := coord 0 0 * coord 1 1 - coord 0 1 * coord 1 0
   let vol := (S4OutwardRoundVolume.outwardRoundVolume p).toAlternatingMap
   have hAvol : vol ba = 1 := by
@@ -208,7 +194,6 @@ let Kb := S4NativeGaugeCurvatureBivector.fundamentalGaugeCurvatureOnBivectors E 
       Δ • xa at h
     rw [← h₀, ← h₁, hΔ, one_smul] at h
     exact h
-  run_tac do liftM (recordBoundary "OUTWARD_VOLUME_ONE_AND_SAME_ORIGINAL_BIVECTOR")
   refine ⟨hWedge, ?_⟩
   intro eigFirst eigOther hDistinct hMa hMb
   have hOverlap := S4OriginalFixedAxisLineCurvatureOnChartOverlaps.the_original_ordered_line_curvature_agrees_on_chart_overlaps
@@ -218,7 +203,5 @@ let Kb := S4NativeGaugeCurvatureBivector.fundamentalGaugeCurvatureOnBivectors E 
   rw [← hWedge]
   exact hValue.symm
 
-run_cmd recordBoundary "SAME_ORDERED_LINE_DENSITY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalFixedAxisBivectorAndOrderedLineDensity

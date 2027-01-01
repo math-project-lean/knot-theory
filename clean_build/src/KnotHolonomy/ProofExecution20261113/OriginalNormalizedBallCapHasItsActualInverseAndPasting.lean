@@ -81,7 +81,7 @@ open private derivative_of_inverse_pair from
 open private normalize_smooth boundary_norm from
   KnotHolonomy.ProofExecution20261113.OriginalBallCapHasItsActualNormalizedMetricAtTheBoundary
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2800000
 

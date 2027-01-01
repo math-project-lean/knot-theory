@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.DiagonalExponentialCalculus
-import KnotHolonomy.Dots.Development.GaugeGeometry.ManifoldMatrixCalculus
 
 /-! Actual baseline-preserving diagonal phase adjustment of a full parallel
 frame. The new coefficient is constructed in the existing tangent-form carrier,

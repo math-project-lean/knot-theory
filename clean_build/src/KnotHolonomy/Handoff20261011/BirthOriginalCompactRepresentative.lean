@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.BirthNativeCompactRepresentative
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementDeRhamReconstruction
 
 /-!
 # Compact representatives for the unchanged original flat connection

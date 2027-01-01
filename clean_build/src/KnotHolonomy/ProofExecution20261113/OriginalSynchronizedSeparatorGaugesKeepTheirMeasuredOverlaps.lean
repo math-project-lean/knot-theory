@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalAffineCoulombChartsHaveTheirCommonPullbackOverlap
-import KnotHolonomy.ProofExecution20261113.OriginalGoodBallCoulombHasItsSameHolderFields
 
 noncomputable section
 open Set Filter MeasureTheory Matrix

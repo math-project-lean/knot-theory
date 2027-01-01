@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndSquareWeightsHaveTheSameExactTimeProfiles
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
 import KnotHolonomy.ProofExecution20261113.OriginalASDProductEndTimeHasParallelDifferentialInTheSameCover
 import KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSameNativeVolumeAndAllCompactL2Values
 
@@ -7,7 +6,7 @@ noncomputable section
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDUniformizingEndHasTheAc
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1207:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e82104abb146_B1207_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V4 := Model 4
 private abbrev V3 := Model 3
@@ -107,7 +94,6 @@ private theorem genuine_cover_injective_derivative {K : Representative} {d : Imm
   change Function.Injective (mfderiv (𝓡 4) (𝓡 4) (ASDGeometry.uniformizingMap G ν C) x.val)
   exact he ▸ hd
 
-run_cmd recordBoundary "ACTUAL_END_INVERSE_AND_COVER_DERIVATIVE_INJECTIVITY"
 
 private theorem model_split_bijective (D : V4 →L[ℝ] V3 × ℝ)
     (h : Function.Injective D) : Function.Bijective D := by
@@ -227,7 +213,6 @@ theorem same_actual_off_axis_end_uses_the_literal_boundary_chart_and_outward_tim
     change actualCompletedHeight disk (em (ep x)) = (t x).val at hh
     rw [hE x hx] at hh
     exact hh
-  run_tac liftM (recordBoundary "ACTUAL_PUNCTURED_END_CHART_AND_LITERAL_TIME_SELECTED")
   let inc : B → UnitS3 := Subtype.val
   have hInc : ContMDiff (𝓡 3) (𝓡 3) ∞ inc :=
     contMDiff_subtype_val (I := 𝓡 3)
@@ -307,7 +292,6 @@ theorem same_actual_off_axis_end_uses_the_literal_boundary_chart_and_outward_tim
           (mfderiv 𝓘(ℝ,V) Completion.ambientEndModel ep x (sourceVector x v))) at hv
     rw [hEpD x hx v] at hv
     exact (native_tangent_transport (hE x hx) _).trans hv.symm
-  run_tac liftM (recordBoundary "EXACT_TWO_DERIVATIVE_COMPONENTS_AND_AMBIENT_TANGENT_TRANSPORT")
   have hBij (x : V) (hx : x ∈ O) : Function.Bijective (fderiv ℝ split x) := by
     apply model_split_bijective
     intro u v he
@@ -337,6 +321,5 @@ theorem same_actual_off_axis_end_uses_the_literal_boundary_chart_and_outward_tim
     exact ⟨hx.2,hE x hx,hx.1.2,hTime x hx⟩
   · intro x hx v
     exact ⟨hFirst x hx v,hSecond x hx v,hE x hx,hNative x hx v⟩
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDUniformizingEndHasTheActualOffAxisProductCoordinates

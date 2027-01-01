@@ -4,7 +4,7 @@ noncomputable section
 open Set Filter MeasureTheory KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open scoped ContDiff BigOperators _root_.Topology
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 20000000
@@ -12,18 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisDeckAvera
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1157:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7acb5eb011ca_B1157_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Base := Model 4
 
@@ -73,7 +61,6 @@ private theorem transformed_jets_converge {F : Type*}
     full_cover_tensor_deck_transform_memLp 0 g μ hmp v h.2.1,
     full_cover_tensor_deck_transform_L2_convergence 0 g μ hmp f v h.1 h.2.1 h.2.2⟩
 
-run_cmd recordBoundary "FINITE_LINEAR_LIMITS_AND_DECK_ISOMETRY_CHECKED"
 
 private abbrev along {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (a : Base → W) (w : Base) : Base → W := fun x => fderiv ℝ a x w
@@ -107,7 +94,6 @@ private theorem along_linear_combination {I W : Type*} [Fintype I]
   funext x
   exact full_cover_finite_combination_fderiv L a x w (fun i => (ha i).differentiable (by simp) x)
 
-run_cmd recordBoundary "EXACT_FIXED_DIRECTION_CHAIN_RULES_CHECKED"
 
 /-- The original finite degree-zero deck average preserves the three measured
 limits, evaluating the first and second fields in the actual rotated directions. -/
@@ -265,7 +251,5 @@ theorem the_same_finite_full_axis_average_preserves_value_and_both_derivative_li
     (full_cover_tensor_deck_average_tsupport_subset 0 Gamma (f n) hx)
   exact hQ g ((hf n).2.1 hy)
 
-run_cmd recordBoundary "ORIGINAL_SMOOTH_INVARIANT_AVERAGE_AND_ALL_THREE_LIMITS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisDeckAveragingPreservesAllThreeMeasuredJets

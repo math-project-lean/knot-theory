@@ -22,24 +22,10 @@ attribute [local instance]
 
 set_option debug.skipKernelTC false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B666:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_eee3cf601d86_B666_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B666" then
-    IO.FS.withFile "B666_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4FinitePhysicalHeatPatchAssembly
 
 universe u
 
-run_cmd recordBoundary "BEGIN"
 
 private theorem averaged_norm_le {ι F : Type*} [Fintype ι]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (r : ι → ℝ)
@@ -158,7 +144,6 @@ private theorem gaussian_prefactor_weaken (t d : ℝ) (ht : 0 < t) (N : ℕ) :
     _ = (((4 * Real.pi * t)^2)⁻¹ * t^N) * Real.exp (-(d^2)/(4*t)) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hArg) (by positivity)
 
-run_cmd recordBoundary "GAUSSIAN_TAIL_AND_FINITE_LINEAR_SUMS"
 
 section CoordinateAssembly
 
@@ -289,7 +274,6 @@ private theorem assemble_coordinate_patches
       exact Finset.sum_eq_zero (fun i _ => by rw [(hSupport i t ht w hw).1,smul_zero])
     · change (∑ i : Fin k, ρ i w.2 • R i t w) = 0
       exact Finset.sum_eq_zero (fun i _ => by rw [(hSupport i t ht w hw).2,smul_zero])
-  run_tac do liftM (recordBoundary "SMOOTH_RIGHT_WEIGHTED_NATIVE_COLUMNS_AND_DIAGONAL")
   have hTime (t : ℝ) (ht : 0 < t) (w : X × X) (v : Famb) :
       HasDerivAt (fun s : ℝ => K s w v) (KD t w v) t := by
     simp only [hKRead,hKDRead]
@@ -331,7 +315,6 @@ private theorem assemble_coordinate_patches
       rw [hDiff]
       exact averaged_norm_le (fun i => ρ i w.2) (fun i => hρNonneg i w.2) (hρOne w.2)
         (fun i => L i t w v - gauss t w • U₀ i w v) (fun i => (hBound i t ht ht₁ w v).2.1)
-  run_tac do liftM (recordBoundary "EXACT_FIRST_VARIABLE_HEAT_IDENTITY_AND_ORIGINAL_DOMINANCE")
   obtain ⟨Q,hQ,hTail⟩ := gaussian_annulus_absorbed a ha N
   let C₁ := C₀ * (1 + Q)
   have hC₁ : 0 ≤ C₁ := mul_nonneg hC₀ (by positivity)
@@ -365,7 +348,6 @@ private theorem assemble_coordinate_patches
 
 end CoordinateAssembly
 
-run_cmd recordBoundary "ABSTRACT_FINITE_HEAT_PATCH_ASSEMBLY"
 
 set_option linter.unusedVariables false in
 private def originalAssemblyClaim : Prop :=
@@ -556,9 +538,7 @@ theorem actual_finite_center_heat_patches_glue_to_one_native_parametrix : origin
       Dnat (fun x => α • f x + β • g x) q = α • Dnat f q + β • Dnat g q :=
     (hNative f hf).2.2.2.1 g hg α β q
   have hAngleNonneg (w : S4 × S4) : 0 ≤ d w := InnerProductGeometry.angle_nonneg _ _
-  run_tac do liftM (recordBoundary "ACTUAL_B661_NATIVE_COLUMN_SMOOTHNESS_AND_REAL_LINEARITY")
   exact assemble_coordinate_patches (I₀ := (𝓡 4)) P Dnat d hAngleNonneg hDSm hDLinear
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4FinitePhysicalHeatPatchAssembly

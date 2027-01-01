@@ -1,6 +1,5 @@
 import KnotHolonomy.Geometry.SurfaceOuterCollarField
 import KnotHolonomy.Geometry.SurfaceNativeDiskRecognition
-import KnotHolonomy.Dots.SharedGeometry
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace

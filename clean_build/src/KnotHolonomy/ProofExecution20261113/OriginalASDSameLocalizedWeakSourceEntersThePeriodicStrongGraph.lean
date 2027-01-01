@@ -12,12 +12,6 @@ set_option maxHeartbeats 24000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameLocalizedWeakSourceEntersThePeriodicStrongGraph
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1172:{stage}:NOT_PASS {← IO.monoMsNow}"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem diagonal_contraction {C : Type} [AddCommGroup C] [Module ℝ C]
     (a : Fin 4 → Fin 4 → ℝ) (w : Fin 4 → Fin 4 → C) :
@@ -57,7 +51,6 @@ private theorem solveTriple_value {H : Type} [NormedAddCommGroup H] [NormedSpace
   simp only [solveTriple, ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst',
     ContinuousLinearMap.coe_snd', ContinuousLinearMap.proj_apply, add_apply, sum_apply, smul_apply]
 
-run_cmd recordBoundary "ACTUAL_DIAGONAL_AND_HAAR_PAIRING_AND_TRIPLE_MAP"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -162,7 +155,6 @@ theorem actual_periodic_weak_cutoff_enters_the_same_positive_shift_maximal_graph
   refine ⟨shift, Rp, Rs, hshift, ?_⟩
   intro Pp Psp
   refine ⟨hRpP, hPRp, hRsP, hPRs, hRp, hRs, ?_⟩
-  run_tac liftM (recordBoundary "SAME_POSITIVE_SHIFT_AND_PERIODIC_GRAPH_INVERSES")
   intro delta m W chi hChi hChiPer hSupp c0 c1
   obtain ⟨Mchi, K0, K1, hMchi, hK0, hK1, hCut⟩ :=
     OriginalASDScalarPhysicalWeakCutoffHasItsActualFirstJetCommutator.the_same_local_scalar_weak_graph_cutoff_has_its_exact_physical_value_and_source
@@ -178,7 +170,6 @@ theorem actual_periodic_weak_cutoff_enters_the_same_positive_shift_maximal_graph
         (∑ i : Fin 4, ∑ j : Fin 4, a i j x • delta i (delta j v) x)) +
         (∑ i : Fin 4, bstar i x (delta i v x)) + cstar x (v x)
     rw [hprincipal]
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_FORMAL_ADJOINT_AND_CUTOFF_SOURCE")
   let Solve := solveTriple Rp Mchi K0 K1 shift
   refine ⟨Mchi, K0, K1, Solve, hMchi, hK0, hK1, ?_⟩
   intro source
@@ -206,6 +197,5 @@ theorem actual_periodic_weak_cutoff_enters_the_same_positive_shift_maximal_graph
   rw [hValue]
   exact (hMax (Mchi u) gu).mp hWeak
 
-run_cmd recordBoundary "SAME_LOCALIZED_WEAK_SOURCE_ENTERS_PERIODIC_GRAPH"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameLocalizedWeakSourceEntersThePeriodicStrongGraph

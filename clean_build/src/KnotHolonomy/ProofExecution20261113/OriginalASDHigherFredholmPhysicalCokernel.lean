@@ -14,7 +14,7 @@ open scoped BigOperators InnerProductSpace Topology MeasureTheory
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1200000
 set_option debug.skipKernelTC false
 
@@ -102,17 +102,6 @@ def original_inverse_weight_cancels_only_in_the_physical_dual_pairingExpected : 
       (∫ x, inner ℝ (ψ x) (physical x) ∂μ) = ∫ x, inner ℝ (z x) (f x) ∂μ
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"AGY21:{stage}:NOT_PASS {stamp}"
-  IO.FS.withFile "AGY21_BOUNDARIES.log" .append fun out => do
-    out.putStrLn message
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def adjointEquiv {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
@@ -159,7 +148,6 @@ private def restrictEquiv {E F : Type*}
     · intro hy
       exact ⟨e.symm y, (h _).mp (by simpa using hy), by simp⟩)
 
-run_cmd recordBoundary "INVERSE_WEIGHT_BEGIN"
 
 theorem original_inverse_weight_cancels_only_in_the_physical_dual_pairing :
     original_inverse_weight_cancels_only_in_the_physical_dual_pairingExpected.{u,v} := by
@@ -170,7 +158,6 @@ theorem original_inverse_weight_cancels_only_in_the_physical_dual_pairing :
     simp [ne_of_gt (hφ x)]
   exact ⟨h, by simp only [h], by simp only [h]⟩
 
-run_cmd recordBoundary "PHYSICAL_DUALS_BEGIN"
 
 theorem original_exterior_and_product_duals_use_the_same_true_target_adjoint :
     original_exterior_and_product_duals_use_the_same_true_target_adjointExpected.{u,v,w,z,s} := by
@@ -231,7 +218,6 @@ private theorem finite_dense_surjective {E F : Type*}
   rw [T.range.closed_of_finiteDimensional.closure_eq] at hy
   exact hy
 
-run_cmd recordBoundary "HIGHER_FREDHOLM_BEGIN"
 
 theorem original_compatible_low_and_higher_asd_graphs_have_exact_range_and_fredholm_index :
     original_compatible_low_and_higher_asd_graphs_have_exact_range_and_fredholm_indexExpected.{u,v,w,z} := by
@@ -410,7 +396,6 @@ private theorem surjective_gram {F C : Type*}
   · exact isSelfAdjoint_starProjection ell.kerᗮ
   · simp
 
-run_cmd recordBoundary "PHYSICAL_GRAM_BEGIN"
 
 theorem original_physical_l2_annihilator_gives_higher_gram_and_a_bounded_range_inverse :
     original_physical_l2_annihilator_gives_higher_gram_and_a_bounded_range_inverseExpected.{u,v,w,z} := by
@@ -501,6 +486,5 @@ theorem original_physical_l2_annihilator_gives_higher_gram_and_a_bounded_range_i
       rw [hqu, inner_zero_right]
   · simpa only [hellk] using hproj
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDHigherFredholmPhysicalCokernel

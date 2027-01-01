@@ -18,18 +18,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1276:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a95a640ca729_B1276_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -143,7 +131,6 @@ private def literalOriginalJudgment : Prop :=
             Q θ z.val
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev X4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -239,7 +226,6 @@ private theorem local_operator_support (gram : X4 → Mat4) (lower : Fin 4 → X
     exact image_eq_zero_of_notMem_tsupport hy
   exact hx ((local_operator_germ gram lower zero he).trans (by simp [localOperator]))
 
-run_cmd recordBoundary "ACTUAL_LOCAL_OPERATOR_AND_INVERSE_GRAM"
 
 
 private abbrev jet {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -353,7 +339,6 @@ private theorem conjugate_algebra {F : Type*} [NormedAddCommGroup F] [NormedSpac
   simp only [smul_add, smul_sub, smul_neg, smul_smul, hr, one_smul]
   abel
 
-run_cmd recordBoundary "ACTUAL_FIRST_SECOND_LEIBNIZ_AND_RECIPROCAL_COEFFICIENT_ALGEBRA"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -396,7 +381,6 @@ theorem the_same_full_cover_operator_has_the_original_reciprocal_weight_and_coef
   obtain ⟨hGram, hPos, hLower, hZero, hOp⟩ := hFields
   refine ⟨hGram, hPos, hLower, hZero, hOp, ?_⟩
   intro V Mat mi r δr δδr lowerDual zeroDual Op Q
-  run_tac liftM (recordBoundary "SAME_B1156_METRIC_CONNECTION_AND_PRIMAL_FIELDS")
   have hU : IsOpen U := C.uniformizing_open
   have hr : ContDiffOn ℝ ∞ r U := (hw.inv (fun x hx => (hwPos x hx).ne')).pow 2
   have hInv (i j : Fin 4) : ContDiffOn ℝ ∞ (fun x => mi (gram x) i j) U := by
@@ -434,7 +418,7 @@ theorem the_same_full_cover_operator_has_the_original_reciprocal_weight_and_coef
   · intro f hf
     exact ⟨(local_operator_smooth hGram hPos hLD hZD hf).continuousOn,
       local_operator_support gram lowerDual zeroDual f⟩
-  · run_tac liftM (recordBoundary "ACTUAL_RECIPROCAL_CHART_CONJUGATION_AND_SUPPORT")
+  ·
     intro T θ hT hθ hθRead z
     let reciprocal (p : P) := ((S.weight p)⁻¹)^2
     let W : ASDAdjoint.CovariantTensor E 0 := fun p => reciprocal p • T p
@@ -482,7 +466,6 @@ theorem the_same_full_cover_operator_has_the_original_reciprocal_weight_and_coef
       _ = (w z.val)^2 • Op lower zero θ' z.val := congrArg (fun t : ad => (w z.val)^2 • t) hCore
       _ = Q θ z.val := (hConj θ hθ z.val z.property.1).symm
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_full_cover_operator_has_the_original_reciprocal_weight_and_coefficients
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameFullCoverHasItsActualReciprocalWeightCoefficients

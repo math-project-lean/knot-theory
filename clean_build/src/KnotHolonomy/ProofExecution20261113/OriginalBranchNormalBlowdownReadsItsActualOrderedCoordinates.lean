@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.SourceSheetComplexCharts
-import KnotHolonomy.Dots.Development.ImmersedCobordism.SheetNormalCoordinates
-import KnotHolonomy.Dots.Development.ImmersedCobordism.BlowupCanonicalJacobian
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 
 noncomputable section

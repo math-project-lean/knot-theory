@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ReferenceConnection.RadialComplement
-import KnotHolonomy.Topology.CircleFundamentalGroup
 import Mathlib.Topology.Homotopy.Product
 
 /-! Actual positively oriented torus loop classes, their genuine commutation,

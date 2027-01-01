@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeTubeBound
 import KnotHolonomy.Dots.Development.SingularAnalysis.RegularLongitudeCoefficient
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeOneFormInner
 
 /-!
 Actual native coefficient admission from the literal collar normal form.

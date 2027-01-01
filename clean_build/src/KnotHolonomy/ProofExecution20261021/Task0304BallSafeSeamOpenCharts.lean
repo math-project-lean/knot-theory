@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafePacketTopology
-import KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceGloballyCapturedUnionBothSeams
 import Batteries.Tactic.OpenPrivate
 
 /-! Given-data open neighborhoods of the actual two seam clocks on SAME P.

@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeProfileHasItsExactProductHessian
-import KnotHolonomy.ProofExecution20261113.MetricVolumeChartRestriction
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 240000
@@ -16,7 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactChartDivergenceH
 
 universe u
 
-#eval IO.eprintln "B1036:START:NOT_PASS"
 
 open scoped InnerProductSpace Matrix
 open CovariantSobolev
@@ -93,7 +91,6 @@ private theorem trace_of_christoffel_expression (I : Mat) (D : Fin 4 → Mat)
   intro l _
   rw [hD j i l]
 
-#eval IO.eprintln "B1036:JACOBI_AND_CHRISTOFFEL_TRACE:NOT_PASS"
 
 private theorem density_directional :
     ∀ {K : Representative} {disk : ImmersedDisk K} {G : Completion.Geometry disk},
@@ -142,7 +139,6 @@ private theorem density_directional :
     _ = (Real.sqrt (M z).det)^2 * Matrix.trace ((M z)⁻¹ * D j) := by rw [Real.sq_sqrt hPos.le]
     _ = _ := by ring
 
-#eval IO.eprintln "B1036:SAME_DENSITY_DERIVATIVE:NOT_PASS"
 
 
 private abbrev divExpression (Γ : E → Fin 4 → Fin 4 → Fin 4 → ℝ)
@@ -261,7 +257,6 @@ private theorem flatDiv_compact_integral {F : E → E} (hF : ContDiff ℝ ∞ F)
   simpa only [flatDiv, EuclideanSpace.basisFun_apply, S4StereographicMetric.basis,
     EuclideanSpace.inner_single_right, RCLike.conj_to_real, one_mul] using hZero
 
-#eval IO.eprintln "B1036:ACTUAL_COMPACT_CHART_DIVERGENCE:NOT_PASS"
 
 
 theorem same_original_chart_native_divergence_integrates_to_zero_in_its_metric_volume :
@@ -378,6 +373,5 @@ theorem same_original_chart_native_divergence_integrates_to_zero_in_its_metric_v
       setIntegral_eq_integral_of_forall_compl_eq_zero fun z hz => hFlatOff z (fun h => hz (hJU h))
     _ = 0 := hFlatZero
 
-#eval IO.eprintln "B1036:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactChartDivergenceHasItsActualMetricVolumeCancellation

@@ -6,7 +6,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNeumannSolutionHasAllActua
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1008:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_THREE_PUBLISHED_INTERIOR_JET_PARENTS"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -284,7 +278,6 @@ private theorem flat_derivative {y : E} {r : ℝ} {f : E → ℝ} {g : Fin 4 →
     _ = -(∫ x, d f j x * φ x ∂(rvol Q)) := by
       rw [hOld, neg_neg, smooth_forcing_ibp hf hφ hComp hSupp]
 
-run_cmd recordBoundary "SAME_COMPACT_TEST_AND_DIFFERENTIATED_FLAT_EQUATION"
 
 private theorem quarter_hessian {y : E} {r : ℝ} (hr : 0 < r) {u f : E → ℝ} {g : Fin 4 → E → ℝ}
     (hu : MemLp u 2 (rvol (Metric.ball y r))) (hf : MemLp f 2 (rvol (Metric.ball y r)))
@@ -478,6 +471,5 @@ let E4 := S4StereographicMetric.E4;
   exact ⟨S.z,S.g,EventuallyEq.of_eq S.read,fun j => EventuallyEq.of_eq (S.readGrad j),
     S.rows,fun w hw j => EventuallyEq.of_eq (S.edge w hw j)⟩
 
-run_cmd recordBoundary "SAME_ORIGINAL_INTERIOR_JETS_AND_FORCING"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNeumannSolutionHasAllActualInteriorWeakJets

@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.TargetActualMeridian
-import KnotHolonomy.Family.DoubleTwistPresentationComparison
 import KnotHolonomy.Handoff20261011.PresentedMeridianFlip
 
 /-!

@@ -13,18 +13,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 24000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarActualPeriodicAdjointTestsIdentifyItsMaximalH2Graph
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1159:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a34099402dcd_B1159_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 local instance fixedUnitCircleMeasure : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 
@@ -165,7 +153,6 @@ private theorem perturbation_bound {r : ℕ}
       add_le_add (add_le_add hPsum hBsum) hCterm
     _ = _ := by ring
 
-run_cmd recordBoundary "ACTUAL_SHIFT_INVERSE_AND_BOUNDS_HELPERS"
 
 private abbrev physicalOperator {r : ℕ} (a : Fin 4 → Fin 4 → Phys → ℝ)
     (b : Fin 4 → Phys → EndColor r) (c : Phys → EndColor r)
@@ -270,7 +257,6 @@ private theorem inner_congr_physical {r : ℕ} (f g : VectorLp r) (u v : Torus �
   filter_upwards [hf, hg] with z hz hw
   rw [hz, hw]
 
-run_cmd recordBoundary "REAL_PHYSICAL_HAAR_JET_READ_AND_STRONG_LIMIT_HELPERS"
 
 set_option linter.unusedTactic false in
 theorem the_actual_periodic_weak_adjoint_graph_is_the_same_strong_H2_graph :
@@ -475,7 +461,6 @@ theorem the_actual_periodic_weak_adjoint_graph_is_the_same_strong_H2_graph :
     (norm_mul_le _ _).trans ((mul_le_mul_of_nonneg_right hUn (norm_nonneg _)).trans (by simpa using hVp))
   have hRs : ‖Rs‖ ≤ 2 / γ :=
     (norm_mul_le _ _).trans ((mul_le_mul_of_nonneg_right hUn (norm_nonneg _)).trans (by simpa using hVs))
-  run_tac liftM (recordBoundary "SAME_SHIFTED_BOTH_INVERSES_AND_NORM")
   have hCore := fun f =>
     OriginalASDSamePeriodicRealScalarJetsHaveSmoothPhysicalFourierCores.the_same_real_periodic_H2_resolvent_has_an_actual_smooth_physical_core
       r J D T hJ hD hT f
@@ -508,7 +493,6 @@ theorem the_actual_periodic_weak_adjoint_graph_is_the_same_strong_H2_graph :
           inner_congr_physical (V0 n) (Wg n) _ _ (hv0 n) heW]
       exact (hGreen shift (v n) (w n) (hv n).1 (hw n).1 (hv n).2 (hw n).2).2.2
     exact tendsto_nhds_unique_of_forall (hvLim.inner hlw0) (hlv0.inner hwLim) hPairN
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_CORE_ADJOINT_PAIRING_LIMIT")
   refine ⟨shift, Rp, Rs, hShift, hLrp, hRrp, hLrs, hRrs, hRp, hRs, ?_⟩
   intro u g
   let f := Rp (g + shift • u)
@@ -573,6 +557,5 @@ theorem the_actual_periodic_weak_adjoint_graph_is_the_same_strong_H2_graph :
       inner_congr_physical (G n) v _ _ hG hV]
     simpa only [zero_smul, add_zero] using ((hGreen 0 (w n) phi (hw n).1 hPhi (hw n).2 hPhiPer).2.2).symm
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarActualPeriodicAdjointTestsIdentifyItsMaximalH2Graph

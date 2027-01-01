@@ -1,5 +1,4 @@
 import KnotHolonomy.Geometry.SeifertRadialPushIn
-import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.Diffeomorph

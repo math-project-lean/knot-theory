@@ -28,18 +28,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4AssembledLiteralNativeRadialHeat
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B688:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2625d23bd504_B688_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B688" then
-    IO.FS.withFile "B688_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev Coord := E4 × E4
@@ -259,7 +247,6 @@ private theorem physicalAngle_diagonal (q : Sphere) : physicalAngle (q,q) = 0 :=
     simp [h] at hq
   exact InnerProductGeometry.angle_self hne
 
-run_cmd recordBoundary "EXACT_ARBITRARY_CUTOFF_AND_LITERAL_PATCH_OUTPUTS"
 
 private def exactAssembledLiteralRadialHeatFamily : Prop :=
     let S4 := S4StereographicMetric.S4
@@ -409,11 +396,9 @@ theorem literal_radial_coefficients_give_the_finite_global_native_heat_parametri
           · intro v hv x hx
             exact (hCap v hv).2.2.1 hx
         · exact ⟨N, Ac, Bc, G, H, U, hN, fun _ => rfl, hDiag, hFinish⟩)
-  run_tac do liftM (recordBoundary "B686_B685_B687_SAME_POINT_CENTERED_NORMAL_DATA_AND_ARBITRARY_FINISH")
   obtain ⟨k, c, y₀, O, r, R₀, F, Linv, hGeom, a, β, ξ, ρ, χ, ha, haπ, hRadius, _, _,
     hXiRadii, hRhoSmooth, hRhoSupport, hRhoRange, hPartition, _, hCutoffs, _, _, hβZero, _, _⟩ :=
       hFinite
-  run_tac do liftM (recordBoundary "B662_ONE_COMMON_PHYSICAL_RADIUS_AND_SAME_RIGHT_PARTITION")
   have hPatch (i : Fin k) :
       ∃ (U : ℕ → Sphere × Sphere → KernelMap n) (R : TimeKernel n) (Ci : ℝ),
         LocalPatchProperties Dnat P (ρ i) a (m+2) U R Ci := by
@@ -495,7 +480,6 @@ theorem literal_radial_coefficients_give_the_finite_global_native_heat_parametri
     have hab := scale (t * physicalGaussian t w) (mul_nonneg ht.le hg)
     rw [← mul_assoc (Cpart i), ← mul_assoc C₀] at hab
     exact hApprox.trans hab
-  run_tac do liftM (recordBoundary "B685_LITERAL_POLYNOMIALS_AT_M_PLUS_TWO_WITH_SAME_CUTOFFS")
   let q := sphereMap false (0 : E4)
   obtain ⟨_, Ac, Bc, hAcSmooth, hBcSmooth, hAc, hBc,
       G, H, hG, hH, hHG, hGH, hGValues, hHValues, _⟩ := hAtlas q q false
@@ -510,7 +494,6 @@ theorem literal_radial_coefficients_give_the_finite_global_native_heat_parametri
       (fun i => (hLocal i).project)
       (fun i t ht w hw => ⟨((hLocal i).outside t w ht hw).1, ((hLocal i).outside t w ht hw).2.2⟩)
       (fun i => (hLocal i).residual) C₀ hC₀ hLocalBounds
-  run_tac do liftM (recordBoundary "B666_SAME_FINITE_K_KD_ERR_U_AND_GLOBAL_BOUNDS")
   refine ⟨k, a, ρ, Uloc, R, C₀, C₁, ha, haπ, hC₀, hC₁, hRhoSmooth, hRhoRange, hPartition,
     (fun i => (hLocal i).coefficientSmooth), (fun i => (hLocal i).diagonal),
     (fun i => (hLocal i).joint), (fun i => (hLocal i).outside), hUSmooth, hUDiag, hKSmooth,
@@ -518,6 +501,5 @@ theorem literal_radial_coefficients_give_the_finite_global_native_heat_parametri
   intro t ht ht₁ w v
   exact ⟨(hMainBound t ht ht₁ w v).1, (hMainBound t ht ht₁ w v).2, hErrBound t ht ht₁ w v⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4AssembledLiteralNativeRadialHeatFamily

@@ -13,22 +13,6 @@ open Set Function Filter Bundle Manifold Module Topology
 open scoped BigOperators Topology Manifold ContDiff TensorProduct InnerProductSpace
   Matrix Matrix.Norms.Elementwise ComplexConjugate
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B188:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_14a01d78f1c3_B188_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B188" then
-    IO.FS.withFile "B188_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4TwistedDecomposableCurvature
 
 open KnotHolonomy.FullContracts20261013 KnotHolonomy.FullContracts20261013.ASDSectors
@@ -48,7 +32,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-run_cmd recordBoundary "BEGIN"
 
 -- The two mixed products appear once in each order of differentiation.
 private theorem tensor_commutator_algebra
@@ -61,7 +44,6 @@ private theorem tensor_commutator_algebra
   simp only [TensorProduct.sub_tmul, TensorProduct.tmul_sub]
   abel
 
-run_cmd recordBoundary "POINTWISE_ALGEBRA_DONE"
 
 -- The native-to-model charts are the actual chosen spin and fundamental
 -- charts used by the B160 tensor-bundle smoothness proof.
@@ -256,7 +238,6 @@ private theorem minus_tensor_section_smooth_at (E : ASDSectors.NativeSU2Bundle.{
   simpa [e, VectorPrebundle.trivializationOfMemPretrivializationAtlas,
     FiberPrebundle.trivializationOfMemPretrivializationAtlas] using hq
 
-run_cmd recordBoundary "TENSOR_SMOOTH_CHARTS_DONE"
 
 private abbrev GaugeLeibniz (E : ASDSectors.NativeSU2Bundle.{u} S4)
     (A : CovariantDerivative (𝓡 4) ASDSectors.SU2Model E.Fiber) : Prop :=
@@ -290,7 +271,6 @@ private theorem gauge_derivative_smooth
   have hHom := contMDiffOn_univ.mp (hA.contMDiff.contMDiff (σ := t) htOn)
   exact hHom.clm_bundle_apply hY
 
-run_cmd recordBoundary "GAUGE_DERIVATIVE_SMOOTH_DONE"
 
 private abbrev SmoothPlus (s : (q : S4) → NativePlus q) : Prop :=
   ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ, H2)) ∞
@@ -307,7 +287,6 @@ private theorem plus_derivative_smooth
   have hHom := contMDiffOn_univ.mp (hS.contMDiff.contMDiff (σ := s) hsOn)
   exact hHom.clm_bundle_apply hY
 
-run_cmd recordBoundary "PLUS_SPIN_DERIVATIVE_SMOOTH_DONE"
 
 private theorem plus_product_at
     (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -338,7 +317,6 @@ private theorem plus_product_at
   exact tensor_connection_actual_decomposable.1 E A hC Set.univ isOpen_univ s t
     hs.contMDiffOn ht.contMDiffOn p (Set.mem_univ p) v
 
-run_cmd recordBoundary "PLUS_SECOND_PRODUCT_BEGIN"
 
 private theorem plus_second_product
     (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -406,7 +384,6 @@ private theorem plus_second_product
     _ = D σ₁ p v + D σ₂ p v := congrArg (fun L => L v) hAdd
     _ = _ := congrArg₂ (fun (x y : TwistedPlus E p) => x + y) hFirst hSecond
 
-run_cmd recordBoundary "PLUS_SECOND_PRODUCT_DONE"
 
 theorem twistedPlusCurvature_actual_decomposable :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -476,7 +453,6 @@ D (fun q : S4 => D σ q (Y q)) p (X p) -
     (t p) (tx p) (ty p) (A ty p (X p)) (A tx p (Y p)) (A t p B)
   exact hExpansion.trans hCancel
 
-run_cmd recordBoundary "PLUS_WHOLE_DONE"
 
 private abbrev SmoothMinus (s : (q : S4) → NativeMinus q) : Prop :=
   ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ, H2)) ∞
@@ -493,7 +469,6 @@ private theorem minus_derivative_smooth
   have hHom := contMDiffOn_univ.mp (hS.contMDiff.contMDiff (σ := s) hsOn)
   exact hHom.clm_bundle_apply hY
 
-run_cmd recordBoundary "MINUS_SPIN_DERIVATIVE_SMOOTH_DONE"
 
 private theorem minus_product_at
     (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -524,7 +499,6 @@ private theorem minus_product_at
   exact tensor_connection_actual_decomposable.2 E A hC Set.univ isOpen_univ s t
     hs.contMDiffOn ht.contMDiffOn p (Set.mem_univ p) v
 
-run_cmd recordBoundary "MINUS_SECOND_PRODUCT_BEGIN"
 
 private theorem minus_second_product
     (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -592,7 +566,6 @@ private theorem minus_second_product
     _ = D σ₁ p v + D σ₂ p v := congrArg (fun L => L v) hAdd
     _ = _ := congrArg₂ (fun (x y : TwistedMinus E p) => x + y) hFirst hSecond
 
-run_cmd recordBoundary "MINUS_SECOND_PRODUCT_DONE"
 
 theorem twistedMinusCurvature_actual_decomposable :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -662,7 +635,6 @@ D (fun q : S4 => D σ q (Y q)) p (X p) -
     (t p) (tx p) (ty p) (A ty p (X p)) (A tx p (Y p)) (A t p B)
   exact hExpansion.trans hCancel
 
-run_cmd recordBoundary "MINUS_WHOLE_DONE"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedDecomposableCurvature
 
@@ -675,6 +647,4 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-run_cmd recordBoundary "EXPECTED_DICTIONARIES_READY"
 
-run_cmd recordBoundary "SOURCE_EOF"

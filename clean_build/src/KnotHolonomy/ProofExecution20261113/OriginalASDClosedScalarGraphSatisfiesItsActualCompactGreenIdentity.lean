@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDClosedScalarGraphSatisf
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1082:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_11303c7243b6_B1082_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 -- Use the exact continuously bounded coefficient action of the actual cutoff parent.
 elab "boundedScalarAction1081" : term => do
@@ -282,7 +270,6 @@ theorem same_completed_original_scalar_graph_has_its_actual_cutoff_Green_identit
       S (fun a => (hFrames a).2.2.2) hW X encX readX hPhysX cR dA
       χA hχA hχAC hBound hDerivative hCartan
   refine ⟨Zχ,Mχ,hZχ,hMχ,hZχRead,hMχRead,?_⟩
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_EXTENDED_GRAPH_AND_CONTINUOUS_CUTOFF_READS")
 
   let smoothA : E.SmoothConnection := ⟨Ac, by
     rw [← hAc]
@@ -341,7 +328,6 @@ theorem same_completed_original_scalar_graph_has_its_actual_cutoff_Green_identit
       exact (hχBound p).2
     · rw [hχOff p hp,zero_smul,norm_zero]
       norm_num
-  run_tac liftM (recordBoundary "NATIVE_COMPACT_CORE_PHYSICAL_REALIZATION_AND_CARTAN_BOUND")
   have hCoreGreen (t : JCore) (c : ℝ) :
       let x : D := WithLp.toLp 2 (liftCore t,c)
       inner ℝ (ZY (L x)) (Zχ x) = inner ℝ (dA x) (Mχ x) := by
@@ -405,7 +391,6 @@ theorem same_completed_original_scalar_graph_has_its_actual_cutoff_Green_identit
         hZeroU hGradU ⟨Wtest,fun n => (hK n).1,hConv0,hConv1⟩
     have hGreenEq : (∫ p, inner ℝ (jZero (ΔA T) p) (jZero U p) ∂μ) =
         ∫ p, inner ℝ (grad T p) (grad U p) ∂μ := hGreen.2.2.1
-    run_tac liftM (recordBoundary "SAME_NATIVE_TWO_JET_APPROXIMANTS_GIVE_CORE_GREEN")
     let χ₂ : P → ℝ := fun p => (χ p)^2
     have hχ₂ : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ χ₂ := hχ.pow 2
     have hSect := original_smooth_scalar_tensor_has_smooth_native_section E Eadj T hT
@@ -476,7 +461,6 @@ theorem same_completed_original_scalar_graph_has_its_actual_cutoff_Green_identit
       filter_upwards [hReadGrad,hMχActual] with p hp hq
       rw [hp,hq]
     exact hLeft.trans (hGreenEq.trans hRight.symm)
-  run_tac liftM (recordBoundary "SAME_L2_READS_IDENTIFY_THE_CORE_PAIRING")
   let lift : JCore × ℝ → D := fun y => WithLp.toLp 2 (liftCore y.1,y.2)
   have hDenseCore : DenseRange liftCore :=
     original_core_dense_in_carrier E Eadj S.atlas g μ Aref Dref 0 2 X encX
@@ -493,7 +477,5 @@ theorem same_completed_original_scalar_graph_has_its_actual_cutoff_Green_identit
   exact congrFun (hDense.equalizer hLeftContinuous hRightContinuous
     (funext fun z => hCoreGreen z.1 z.2)) x
 
-run_cmd recordBoundary "EXACT_COMPLETED_GRAPH_COMPACT_GREEN"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDClosedScalarGraphSatisfiesItsActualCompactGreenIdentity

@@ -22,18 +22,6 @@ open private smooth_add jetAt_add from KnotHolonomy.ProofExecution20261113.Adjoi
 
 set_option backward.isDefEq.respectTransparency false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1488:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f803a994be87_B1488_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS"
 
 private abbrev Rank := CovariantSobolev.tensorRank
 
@@ -287,7 +275,6 @@ private theorem list_get_eval {V W : Type*} {p j : ℕ}
     rw [ht]
   exact fixed (List.ofFn d) List.length_ofFn (List.get_ofFn d)
 
-run_cmd recordBoundary "ORDERED_SPLITS_AND_ORIGINAL_SLOT_REINDEX"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -603,7 +590,6 @@ theorem the_same_native_bracket_has_the_literal_ordered_covariant_Leibniz_expans
     (list_get_eval (fun k => Jet a k q) (leftDirections s d) v).symm
     (list_get_eval (fun k => Jet b k q) (rightDirections s d) w).symm)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_native_bracket_has_the_literal_ordered_covariant_Leibniz_expansion
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeBracketHasExactAllOrderOrderedLeibniz

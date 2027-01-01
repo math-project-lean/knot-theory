@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.NativeExteriorEvaluationRegularity
 import KnotHolonomy.Dots.Development.SphereIntegration.CoordinateFrame
-import KnotHolonomy.Family.KnotComplement
 
 /-! Real-linear operations on the unchanged native smooth section carriers. -/
 noncomputable section

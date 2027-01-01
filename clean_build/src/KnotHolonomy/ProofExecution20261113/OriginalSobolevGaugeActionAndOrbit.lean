@@ -15,17 +15,6 @@ set_option maxHeartbeats 2000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalSobolevGaugeActionAndOrbit
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"AGY09:{stage}:NOT_PASS {stamp}"
-  IO.FS.withFile "AGY09_BOUNDARIES.log" .append fun out => do
-    out.putStrLn message
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Mat := Matrix (Fin 2) (Fin 2) ℂ
 
@@ -109,7 +98,6 @@ private theorem bounded_factor_product_strong
   exact eLpNorm_add_le (p := 2) (by norm_num)
 
 
-run_cmd recordBoundary "AGY09_DECL_0_BEGIN"
 
  theorem four_coordinate_matrix_l4_bound_from_original_scalar_sobolev :
 let M := Matrix (Fin 2) (Fin 2) ℂ;
@@ -179,7 +167,6 @@ let D := fun (f : E4 → ℝ) (k : Fin 4) (x : E4) => fderiv ℝ f x (basis k);
     ENNReal.sum_lt_top.mpr fun j _ => ENNReal.sum_lt_top.mpr fun k _ => (h1 q i j k).eLpNorm_lt_top
 
 
-run_cmd recordBoundary "AGY09_DECL_1_BEGIN"
 
  theorem same_two_positive_gauge_factors_have_strong_l2_product :
 let M := Matrix (Fin 2) (Fin 2) ℂ;
@@ -223,7 +210,6 @@ let M := Matrix (Fin 2) (Fin 2) ℂ;
     (by simpa using (hc₁.add hc₂).add hc₃) (fun _ => bot_le) hbound
 
 
-run_cmd recordBoundary "AGY09_DECL_2_BEGIN"
 
  theorem same_affine_gauge_values_are_strongly_continuous_in_l2 :
 let M := Matrix (Fin 2) (Fin 2) ℂ;
@@ -283,7 +269,6 @@ letI : BorelSpace M := ⟨rfl⟩;
   exact eLpNorm_sub_le (p := 2) (by norm_num)
 
 
-run_cmd recordBoundary "AGY09_DECL_3_BEGIN"
 
  theorem ordered_native_gauge_jets_have_exact_noncommutative_leibniz_words :
 let M := Matrix (Fin 2) (Fin 2) ℂ;
@@ -353,7 +338,6 @@ let splits := fun w : W =>
     rw [jappend]
 
 
-run_cmd recordBoundary "AGY09_DECL_4_BEGIN"
 
  theorem same_native_gauge_intertwining_is_the_actual_direct_orbit :
 let M := Matrix (Fin 2) (Fin 2) ℂ;
@@ -448,6 +432,5 @@ let Field := E4 → M;
 
 
 
-run_cmd recordBoundary "AGY09_SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSobolevGaugeActionAndOrbit

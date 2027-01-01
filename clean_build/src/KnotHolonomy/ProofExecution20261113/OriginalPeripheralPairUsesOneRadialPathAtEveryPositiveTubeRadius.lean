@@ -1,8 +1,5 @@
 import KnotHolonomy.Handoff20261011.TargetCanonicalMeridian
 import KnotHolonomy.ProofExecution20261018.Task0204RadialLongitude
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PeripheralTorusLoops
-import KnotHolonomy.Handoff20261011.CanonicalCollarMeridian
-import KnotHolonomy.Topology.CircleFundamentalGroup
 
 noncomputable section
 set_option autoImplicit false

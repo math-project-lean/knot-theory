@@ -13,7 +13,7 @@ open MeasureTheory Set Filter Function
 open scoped ENNReal NNReal Topology BigOperators InnerProductSpace
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4096
@@ -95,13 +95,6 @@ def native_asd_exact_compact_defect_is_stable_under_the_actual_summable_body_fam
     IsCompactOperator (C : X → Y) ∧ IsCompactOperator ((P - P₀ : X →L[ℝ] Y) : X → Y) ∧
     ∀ ε > 0, ∃ N₀ : ℕ, ∀ N ≥ N₀, ‖C - (CT + ∑ n ∈ Finset.range N, CΩ n)‖ ≤ ε
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  IO.FS.withFile "AGY19_BOUNDARIES.log" .append fun out => do
-    out.putStrLn s!"AGY19:{stage}:NOT_PASS {stamp}"
-    out.flush
-
-run_cmd recordBoundary "SUM_BEGIN"
 
 theorem native_asd_exact_compact_defect_is_stable_under_the_actual_summable_body_family :
     native_asd_exact_compact_defect_is_stable_under_the_actual_summable_body_familyExpected.{u,v} := by
@@ -126,7 +119,6 @@ theorem native_asd_exact_compact_defect_is_stable_under_the_actual_summable_body
     refine ⟨N₀, fun N hN => ?_⟩
     simpa only [dist_eq_norm, norm_sub_rev] using (hN₀ N hN).le
 
-run_cmd recordBoundary "SUM_END"
 
 private theorem bounded_operator_multiplier {E H : Type*} [MeasurableSpace E]
     [NormedAddCommGroup H] [NormedSpace ℝ H]
@@ -167,7 +159,6 @@ private theorem bounded_operator_multiplier {E H : Type*} [MeasurableSpace E]
     exact ((Q x).le_opNorm _).trans (mul_le_mul_of_nonneg_right (hb x) (norm_nonneg _))
   exact ⟨q.mkContinuous M hnorm, q.mkContinuous_norm_le hM hnorm, hv⟩
 
-run_cmd recordBoundary "MULTIPLIER_END"
 
 private theorem compact_vanishing_multiplier
     (H X : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -251,7 +242,6 @@ private theorem compact_vanishing_multiplier
   exact ⟨CZ, CZR, hval, hrval, hcompact, happrox,
     isCompactOperator_of_tendsto hlim (Eventually.of_forall hcompact)⟩
 
-run_cmd recordBoundary "TAIL_HELPER_END"
 
 theorem native_asd_unfrozen_tail_and_stationary_hessian_difference_is_exact_compact :
     native_asd_unfrozen_tail_and_stationary_hessian_difference_is_exact_compactExpected.{u,v} := by
@@ -282,7 +272,6 @@ theorem native_asd_unfrozen_tail_and_stationary_hessian_difference_is_exact_comp
     squeeze_zero (fun r => norm_nonneg _) hnorm (by simpa only [zero_add] using hBb.add hbDZ)
   exact compact_vanishing_multiplier H X J hJ Z hZ (CB + C₀) (add_nonneg hCB hC₀) hZbound htZ hbZ
 
-run_cmd recordBoundary "TAIL_END"
 
 private theorem integral_enorm_sq_le {T F : Type*} [MeasurableSpace T]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -331,7 +320,6 @@ private theorem moving_base_product_map_bound
       simp only [lintegral_const]
       ac_rfl
 
-run_cmd recordBoundary "BODY_MEASURE_HELPERS_END"
 
 private theorem l2_enorm_sq {E F : Type*} [MeasurableSpace E]
     [NormedAddCommGroup F] (μ : Measure E) (g : E → F) (hg : AEStronglyMeasurable g μ) :
@@ -443,7 +431,6 @@ private theorem moving_base_product_estimate
       rw [← l2_enorm_sq μ u (Lp.aestronglyMeasurable u), ← Lp.enorm_def]
       ac_rfl
 
-run_cmd recordBoundary "BODY_PRODUCT_ESTIMATE_END"
 
 private theorem mean_l2_of_product_bound
     {M T F : Type*} [MeasurableSpace M] [MeasurableSpace T]
@@ -500,7 +487,6 @@ private theorem moving_base_ae_pullback
   rw [hm] at heq
   exact (ae_restrict_iff' (hB.preimage measurable_snd)).mp heq
 
-run_cmd recordBoundary "BODY_MEAN_AND_PULLBACK_END"
 
 theorem native_weighted_moving_base_body_hessian_has_actual_bounded_localized_extension :
     native_weighted_moving_base_body_hessian_has_actual_bounded_localized_extensionExpected.{u,v,w,z} := by
@@ -609,7 +595,5 @@ theorem native_weighted_moving_base_body_hessian_has_actual_bounded_localized_ex
     rw [heq]
     exact hcompact.clm_comp KΩ
 
-run_cmd recordBoundary "BODY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeCompactModelDefect

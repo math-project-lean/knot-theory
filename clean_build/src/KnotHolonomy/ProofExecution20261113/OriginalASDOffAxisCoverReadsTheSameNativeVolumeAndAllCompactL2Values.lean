@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientFullAxisSobolev
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverGeometry
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -14,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSam
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1175:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_48257d71ae4c_B1175_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem offAxisMeasurePreserving {P : Type u} [MeasurableSpace P]
     {A : Set (Model 4)} (hA : MeasurableSet A) {φ : A → P} (hφ : Measurable φ)
@@ -93,7 +80,6 @@ private theorem compactComap_le_weighted {A Q : Set (Model 4)} (hA : MeasurableS
     νQ = c⁻¹ • (c • νQ) := by rw [smul_smul, ENNReal.inv_mul_cancel hc hcTop, one_smul]
     _ ≤ _ := smulMeasureMono hle _
 
-run_cmd recordBoundary "EXACT_SUBTYPE_MEASURE_AND_COMPACT_DOMINATION_LEMMAS"
 
 private theorem pullback_under_map_bound {Z : Type} [MeasurableSpace Z]
     {P : Type u} [MeasurableSpace P] {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -113,7 +99,6 @@ private theorem pullback_under_map_bound {Z : Type} [MeasurableSpace Z]
   · intro f g heq
     exact ae_of_ae_map hφ.aemeasurable ((Measure.absolutelyContinuous_of_le_smul hMap).ae_eq heq)
 
-run_cmd recordBoundary "EXACT_MEMLP_NORM_AND_AE_PULLBACK_LEMMA"
 
 set_option linter.style.haveILetI false in
 /-- The original off-axis covering reads the native restricted measure
@@ -209,7 +194,5 @@ theorem actual_singular_chart_preserves_physical_volume_and_reads_compact_ordina
   intro F normF realF
   exact pullback_under_map_bound hPhi hD hMap
 
-run_cmd recordBoundary "EXACT_ACTUAL_OFF_AXIS_NATIVE_VOLUME_AND_COMPACT_L2"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSameNativeVolumeAndAllCompactL2Values

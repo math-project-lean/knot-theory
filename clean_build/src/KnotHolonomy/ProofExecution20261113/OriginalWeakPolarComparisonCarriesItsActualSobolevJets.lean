@@ -5,7 +5,7 @@ noncomputable section
 open Set Filter MeasureTheory Matrix KnotHolonomy.FullContracts20261013
 open scoped _root_.Topology ENNReal ContDiff BigOperators InnerProductSpace Matrix Matrix.Norms.L2Operator
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 2500000
 

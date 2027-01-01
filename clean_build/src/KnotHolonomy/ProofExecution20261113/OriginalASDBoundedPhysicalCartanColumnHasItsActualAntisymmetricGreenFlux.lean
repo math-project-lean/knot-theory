@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualCartanColumnHasItsAntisymmetricFullAxisGreenFlux
 import KnotHolonomy.ProofExecution20261113.OriginalAmbientCutoffTestOfBoundedSmoothScalarHasActualCoreApproximants
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenExtendsAcrossItsActualAxisAndTimeCutoff
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenPassesBothActualJetsToItsCutoff
 
 noncomputable section
@@ -18,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDBoundedPhysicalCartanCo
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1376:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3754d59cbf06_B1376_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 elab "green1376% " key:str : term => do
   let root := Lean.Name.num
@@ -66,7 +53,6 @@ private theorem compact_weighted_inner
   exact ((green1376% "integrable_and_integral_of_zero_outside") μ s hs _
     (fun p hp => by rw [hz p hp,zero_mul]) hLocal).1
 
-run_cmd recordBoundary "SAME_COMPACTLY_WEIGHTED_L2_PAIRING_HELPERS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -217,7 +203,6 @@ theorem the_same_bounded_physical_cartan_column_has_the_actual_signed_full_axis_
     OriginalASDScalarGreenExtendsAcrossItsActualAxisAndTimeCutoff.the_same_original_compact_orbifold_test_has_green_pairing_and_the_exact_cutoff_flux
       S hTan hGeom A DA cR Wv hcR hWvComp
       (hcK.2.2.mono_measure hWvMeas) (hcK.2.1.mono_measure hWvMeas)
-  run_tac liftM (recordBoundary "SAME_COMPACT_FULL_AXIS_HARMONIC_TEST_AND_CARTAN_GREEN_PAIR")
   have hInclusion : ContMDiff (𝓡 4) (𝓡 4) ∞ ambient :=
     contMDiff_subtype_val (I := 𝓡 4) (U := G.complementOpen)
   have hχ : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ χ := hχA.comp hInclusion
@@ -263,7 +248,6 @@ theorem the_same_bounded_physical_cartan_column_has_the_actual_signed_full_axis_
       simp only [map_smul,map_add,PiLp.add_apply,PiLp.smul_apply,smul_eq_mul] at hP ⊢
       exact hP.trans (by ring)
     exact (congrArg iso hProduct).trans (by rw [map_add,map_smul,map_smul])
-  run_tac liftM (recordBoundary "LITERAL_CUTOFF_PRODUCT_FOR_BOTH_ACTUAL_CFC_GRADIENTS")
   obtain ⟨B,_hBpos,hB⟩ := hB
   have hCutK (T : Tensor) (hZ : MemLp (zero T) 2 μK) : MemLp (cut T) 2 μK := by
     let I := CovariantSobolev.JetIndex (n := 4) (r := r) 0 1
@@ -330,7 +314,6 @@ theorem the_same_bounded_physical_cartan_column_has_the_actual_signed_full_axis_
         change inner ℝ (Δ v p 0) ((W n).val.val p 0) = 0
         rw [hp,inner_zero_left])
       _ = 0 := integral_zero P ℝ
-  run_tac liftM (recordBoundary "ACTUAL_DELETED_AXIS_CORE_TESTS_HAVE_ZERO_PAIRING_WITH_HARMONIC_V")
   let localGrad := s.indicator (grad v)
   have hLocalGrad : MemLp localGrad 2 μ :=
     (memLp_indicator_iff_restrict hs).mpr hvK.2.1
@@ -373,7 +356,6 @@ theorem the_same_bounded_physical_cartan_column_has_the_actual_signed_full_axis_
   have hGreenV : (∫ p : P, inner ℝ (grad v p) (grad U p) ∂μ) = 0 := by
     rw [← hPairSame U hSuppU]
     exact tendsto_nhds_unique hConst tendsto_const_nhds
-  run_tac liftM (recordBoundary "SAME_LOCAL_HARMONIC_GRADIENT_PAIRS_WITH_THE_ACTUAL_CUTOFF_LIMIT")
   have hEnergyVP : (fun p : P => inner ℝ (grad v p) (grad U p)) =
       fun p => ec p + 2 * fd p := by
     funext p
@@ -393,7 +375,5 @@ theorem the_same_bounded_physical_cartan_column_has_the_actual_signed_full_axis_
   refine ⟨hIntPair,hFP,hFD,?_⟩
   linarith [hFinalC,hFinalV]
 
-run_cmd recordBoundary "ACTUAL_BOUNDED_CARTAN_SIGNED_GREEN_FLUX_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDBoundedPhysicalCartanColumnHasItsActualAntisymmetricGreenFlux

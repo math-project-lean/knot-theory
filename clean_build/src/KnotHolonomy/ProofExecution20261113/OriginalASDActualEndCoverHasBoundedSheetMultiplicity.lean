@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndColorFrameIsSmoothOnTheOffAxisCover
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeArclengthCoverPullsBackTheSameBoundaryMetric
-import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCoverHasItsActualLocalInverse
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -23,21 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualEndCoverHasBounde
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1305:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1305_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_d9b6df95e3a1_B1305_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem finite_count_from_injection {X Y : Type*} {A : Set X} [Finite Y]
     (read : A → Y) (hRead : Injective read) : A.Finite ∧ A.ncard ≤ Nat.card Y := by
@@ -104,7 +88,6 @@ private theorem sum_of_restrictions_le_of_actual_count {X : Type*} [MeasurableSp
       exact_mod_cast (hCount y).2
     _ = (degree : ℝ≥0∞) * μ A := by rw [lintegral_const,Measure.restrict_apply_univ]
 
-run_cmd recordBoundary "EXACT_FINITE_INDICATOR_COUNT_GIVES_MEASURE_BOUND"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -196,7 +179,6 @@ theorem the_same_actual_uniformizing_end_branches_have_the_native_finite_multipl
       rw [hPhaseValue y,hPhaseValue z,hSamePhase]
     · have hEmpty : pre = ∅ := Set.not_nonempty_iff_eq_empty.mp hExists
       simp [hEmpty]
-  run_tac liftM (recordBoundary "SAME_ACTUAL_PUNCTURED_PHYSICAL_FIBER_EMBEDS_IN_DECK_GROUP")
   refine ⟨Nat.card_pos,hFiber,?_⟩
   intro side Kb B em base c _radius arc p e τ P hP hDisjoint hRead Q
   have hQ (k : ℕ) : MeasurableSet (Q k) :=
@@ -247,9 +229,7 @@ theorem the_same_actual_uniformizing_end_branches_have_the_native_finite_multipl
       exact ⟨hFin,hBound.trans hCountPre.2⟩
     · have hEmpty : ids = ∅ := Set.not_nonempty_iff_eq_empty.mp hExists
       simp [hEmpty]
-  run_tac liftM (recordBoundary "SAME_DISJOINT_TIME_FIRST_BRANCHES_INJECT_INTO_PHYSICAL_FIBER")
   exact ⟨hQ,hCount,sum_of_restrictions_le_of_actual_count volume Q hQ degree hCount⟩
 
-run_cmd recordBoundary "ORIGINAL_FINITE_SHEET_MULTIPLICITY_MEASURE_BOUND"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualEndCoverHasBoundedSheetMultiplicity

@@ -23,12 +23,6 @@ universe u
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarGreenExtendsAcrossItsActualAxisAndTimeCutoff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1062:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_FROZEN_B1050"
 
 private theorem pairing_limit_zero
     {P F : Type*} [MeasurableSpace P] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -55,7 +49,6 @@ private theorem pairing_limit_zero
   obtain ⟨hi,hval⟩ := (scalarGreen1050% "l2_inner_integral") μ a u ha hu
   exact ⟨hi, hval.trans (tendsto_nhds_unique hLimit hLimitZero)⟩
 
-run_cmd recordBoundary "SAME_STRONG_L2_GRADIENT_LIMIT_PRESERVES_GREEN_PAIRING"
 
 set_option linter.style.haveILetI false in
 theorem the_same_harmonic_scalar_cutoff_has_its_green_flux_from_actual_core_approximation :
@@ -263,6 +256,5 @@ theorem the_same_harmonic_scalar_cutoff_has_its_green_flux_from_actual_core_appr
     exact hh.trans (by rw [integral_add hEnergyI (hFluxI.const_mul 2), integral_const_mul])
   exact ⟨hGreenInt,hGreenZero,hFluxI,hEnergyI,by linarith [hIntSplit,hGreenZero]⟩
 
-run_cmd recordBoundary "ACTUAL_HARMONIC_CUTOFF_GREEN_AND_SIGNED_FLUX"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDHarmonicTimeCutoffGreenPassesFromActualCoreTests

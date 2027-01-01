@@ -9,7 +9,6 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import KnotHolonomy.ProofExecution20261113.OriginalGoodBallCoulombHasItsSameHolderFields
-import KnotHolonomy.ProofExecution20261113.OriginalPhysicalCoulombHasItsSameLocalW16
 
 noncomputable section
 set_option autoImplicit false

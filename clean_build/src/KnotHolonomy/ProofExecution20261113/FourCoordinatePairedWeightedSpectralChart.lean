@@ -24,20 +24,6 @@ private abbrev Operator := Coordinates →L[ℂ] Coordinates
 private abbrev Field := E4 → Coordinates
 private abbrev volume4 : Measure E4 := volume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B591:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_94f65e0f4407_B591_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B591" then
-    IO.FS.withFile "B591_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev direction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 4) (f : E4 → F) (x : E4) : F := fderiv ℝ f x (basis i)
@@ -132,7 +118,6 @@ private theorem local_equation_of_plateau {U : Set E4} {A A' : Fin 4 → E4 → 
   rw [hSource, hSection] at hIntegral
   exact ⟨hLeft, hRight, hIntegral⟩
 
-run_cmd recordBoundary "BOTH_NONZERO_PLATEAU_TESTS_READY"
 
 private abbrev WeightedGreen (O : Set E4) (A Q : Fin 4 → E4 → Operator)
     (B N : E4 → Operator) (w : E4 → ℝ) : Prop :=
@@ -191,7 +176,6 @@ private theorem get_extension {O K : Set E4} (hO : IsOpen O)
     exact (hCutoff u f hLp (fun eta he hec heO => hEq eta ⟨he, hec, heO⟩)
       chi hChi hChiC hChiV).2.2.2.2
 
-run_cmd recordBoundary "ACTUAL_B352_EXTENSION_AND_SYMMETRY_READY"
 
 private theorem controlled_ball {V : Set E4} {c : E4} {ellipticity : ℝ}
     {A' : Fin 4 → E4 → Operator} {B' : E4 → Operator}
@@ -243,7 +227,6 @@ private theorem fixed_plateau {V : Set E4} {c : E4} {δ : ℝ} (hδ : 0 < δ)
     simp only [direction, hZero, zero_apply]
 
 
-run_cmd recordBoundary "COMMON_BALL_PLATEAU_READY"
 
 private abbrev density (w : E4 → ℝ) : E4 → ℝ≥0∞ := fun x => ENNReal.ofReal (w x)
 
@@ -301,7 +284,6 @@ private theorem same_restricted_norm_bound {U O : Set E4} {w : E4 → ℝ} {beta
     _ ≤ (normFactor beta).toReal * L := mul_le_mul_of_nonneg_left hBound ENNReal.toReal_nonneg
     _ ≤ max 1 (normFactor beta).toReal * L := mul_le_mul_of_nonneg_right (le_max_right _ _) hL
 
-run_cmd recordBoundary "ORIGINAL_WEIGHTED_NORM_TRANSFER_READY"
 
 theorem original_paired_weighted_spectral_tests_give_same_local_unweighted_equations_and_norm :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -449,6 +431,5 @@ theorem original_paired_weighted_spectral_tests_give_same_local_unweighted_equat
         (hChiS.trans (hSV s))
       exact local_equation_of_plateau hPlateau hGlobal
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePairedWeightedSpectralChart

@@ -11,17 +11,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4SamePhysicalNormalCapSliceFields
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B711:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_23dcb56f9cbe_B711_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1400000
@@ -64,7 +53,6 @@ private theorem angle_cap_isOpen (p : S4) (r : ℝ) :
       (x := q) hAt hPairAt rfl
   exact isOpen_lt hAngle continuous_const
 
-run_cmd recordBoundary "PHYSICAL_BRANCH_READ_AND_OPEN_ACTUAL_CAP"
 
 private theorem smooth_fixed_slice_with_derivative {Ba Y : Set E4}
     (hBa : IsOpen Ba) (hY : IsOpen Y) {y : E4} (hy : y ∈ Y)
@@ -86,7 +74,6 @@ private theorem smooth_fixed_slice_with_derivative {Ba Y : Set E4}
   have hEq := (hdF.hasFDerivAt.comp x hdSlice).fderiv
   exact congrArg (fun d' : E4 →L[ℝ] E4 => d' v) hEq
 
-run_cmd recordBoundary "JOINT_DERIVATIVE_EXACTLY_RESTRICTS_TO_FIRST_SLOT"
 
 theorem the_same_joint_normal_inverse_supplies_the_concrete_slice_fields :
   ∀ (c : Bool) (r : ℝ), 0 < r → r < Real.pi / 2 →
@@ -166,7 +153,6 @@ theorem the_same_joint_normal_inverse_supplies_the_concrete_slice_fields :
     exact ⟨hx, rfl⟩
   obtain ⟨hFn, hdFn⟩ := smooth_fixed_slice_with_derivative Metric.isOpen_ball hY hy F hF
   have hFnO : Set.MapsTo Fn Ba O := fun x hx => (hChart (x, y) ⟨hx, hy⟩).1
-  run_tac do liftM (recordBoundary "LITERAL_SAME_CAP_INVERSE_AND_FIRST_SLOT_DERIVATIVE")
   have hNn (x : E4) : (Nn x : E5) =
       Real.cos ‖x‖ • (sphereMap c y : E5) +
         Real.sinc ‖x‖ • ((e x : (ℝ ∙ (sphereMap c y : E5))ᗮ) : E5) := by
@@ -177,8 +163,6 @@ theorem the_same_joint_normal_inverse_supplies_the_concrete_slice_fields :
       (sphereMap c y) e Nn hNn r hr hrHalf L hOpenC hLSmooth hLeft
   exact ⟨hOpenC, hLSmooth, hLeft, hRight, hFn, hFnO, hdFn, hFields⟩
 
-run_cmd recordBoundary "ACTUAL_SMALLER_SLICE_FIELDS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SamePhysicalNormalCapSliceFields

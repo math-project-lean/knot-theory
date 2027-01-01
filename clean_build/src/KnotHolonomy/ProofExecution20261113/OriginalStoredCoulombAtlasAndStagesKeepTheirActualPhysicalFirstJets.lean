@@ -392,7 +392,7 @@ open OriginalSmoothCoulombProjectionHasItsNativeQuaternionicFrames
 open OriginalWeakPolarFramesCarryTheirActualNativeCurvature
   (the_actual_weak_polar_and_fixed_frame_read_their_same_su2_gauge)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 private theorem actual_matrix_read_continuous : Continuous (matrixRead : V → Matrix2) := by

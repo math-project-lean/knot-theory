@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCutReadsTheActualPhysicalZeroForm
 import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndFrameRecoversItsPhysicalColor
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualAngularGraphHasBoundedArclengthH1TimeProfiles
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -16,18 +15,6 @@ open scoped SchwartzMap LineDeriv
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDArclengthScalarFrameHasItsActualSmoothLongitudeConnection
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1298:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0f9dcfafbafe_B1298_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem regular_frame_on_zero_forms (K : Representative) {n : ℕ} (hn : n ≠ 0)
@@ -63,7 +50,6 @@ private theorem arclength_longitude_derivative (K : Representative) (c : Circle)
   rw [tubeArclengthSourceParam_mfderiv] at h
   exact congrArg Prod.fst h
 
-run_cmd recordBoundary "ORIGINAL_ZERO_FORM_AND_TRUE_LONGITUDINAL_DERIVATIVE"
 
 set_option linter.tacticAnalysis.introMerge false in
 set_option linter.style.haveILetI false in
@@ -187,7 +173,6 @@ theorem the_actual_regular_scalar_end_frame_intertwines_the_boundary_connection_
         exact mul_le_mul_of_nonneg_left (T₀.le_opNorm u) (abs_nonneg _))
     exact (hNorm y).trans ((mul_le_mul_of_nonneg_right hBy (norm_nonneg T₀)).trans
       (le_add_of_nonneg_right zero_le_one))
-  run_tac liftM (recordBoundary "SAME_SMOOTH_SCALAR_GAUGE_AND_GLOBALLY_BOUNDED_LONGITUDE_CLM")
   refine ⟨G, C, hG, hC, hBound, hCValue, ?_, ?_⟩
   · intro y hy hyt v
     refine ⟨hGValue y hyt v, ?_⟩
@@ -245,7 +230,6 @@ theorem the_actual_regular_scalar_end_frame_intertwines_the_boundary_connection_
       have hw : NormedSpace.fromTangentSpace (𝕜 := ℝ) y w = v :=
         (NormedSpace.fromTangentSpace (𝕜 := ℝ) y).apply_symm_apply v
       simpa only [dx, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, hw] using h
-    run_tac liftM (recordBoundary "ACTUAL_COVER_COMPOSITION_WITH_UNCHANGED_DP_AND_FY_GERM")
     let inc : nativeTubeSourceOpen K → Source := Subtype.val
     have hInc : ContMDiff sourceModel sourceModel ∞ inc := contMDiff_subtype_val
     have hArcGerm : inc ∘ l =ᶠ[𝓝 y] (arc.symm : Spatial → Source) := by
@@ -296,7 +280,6 @@ theorem the_actual_regular_scalar_end_frame_intertwines_the_boundary_connection_
       hilbertNativeAdjointConnection (𝓡 3) A hA f z u
     have hEval : evalConn (p y) dp = evalConn (pNative x) (mfderiv sourceModel (𝓡 3) pNative x dx) :=
       congrArg₂ evalConn hParamVal hDP
-    run_tac liftM (recordBoundary "NATIVE_COMPATIBLE_CONNECTION_HAS_ONLY_THE_ORIGINAL_LONGITUDE")
     calc
       fderiv ℝ Fy y v + C y v (Fy y) = mvfderiv sourceModel Rs x dx + a • Hact (Rs x) := by
         rw [hPrim, hCValue, hRy y hy]
@@ -313,10 +296,7 @@ theorem the_actual_regular_scalar_end_frame_intertwines_the_boundary_connection_
       _ = G y (hilbertNativeAdjointConnection (𝓡 3) A hA f (p y) dp) := by
         change _ = G y (evalConn (p y) dp)
         rw [hEval, hGauge y hy]
-  run_tac liftM (recordBoundary "ACTUAL_BETA_INTERTWINING_WITH_SAME_REAL_GAUGE_AND_DP")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDArclengthScalarFrameHasItsActualSmoothLongitudeConnection
 

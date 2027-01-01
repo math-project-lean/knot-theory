@@ -14,18 +14,6 @@ set_option maxRecDepth 4096
 
 namespace KnotHolonomy.ProofExecution20261113.S4PhysicalGaussianCutoffResidual
 
-private def mark (stage : String) : IO Unit := do
-  let message := s!"B660:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5670c7c86db3_B660_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-  else if (cwd.parent.bind fun path => path.fileName) == some "B660" then
-    IO.FS.withFile "B660_RESIDENT_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd mark "BEGIN"
 
 private abbrev Spin := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev Pair := WithLp 2 (Spin × Spin)
@@ -455,7 +443,6 @@ private theorem jointAction_real_mul {P : @symbolF F _ _} {L : E4 → F →L[ℂ
 
 end CutoffCalculus
 
-run_cmd mark "LITERAL_PROJECTED_PRODUCT_RULE_AND_ZERO_GERMS"
 
 private def gaussian (φ : Z → ℝ) (t : ℝ) (w : Z) : ℝ :=
   ((4 * Real.pi * t) ^ 2)⁻¹ * Real.exp (-(φ w) / t)
@@ -589,7 +576,6 @@ private theorem compact_op_bound {X : Type*} [TopologicalSpace X]
 
 end MatrixCalculus
 
-run_cmd mark "GAUSSIAN_FACTOR_AND_SMOOTH_OPERATOR_COEFFICIENTS"
 
 section CutoffResidual
 
@@ -675,7 +661,6 @@ private theorem joint_error_gaussian
 
 end CutoffResidual
 
-run_cmd mark "PROJECTED_SQUARE_AND_CUTOFF_ERROR_FACTORIZATION"
 
 
 section UniformBounds
@@ -787,7 +772,6 @@ private theorem gaussian_uniform_bounds {V K A : Set Z} (hK : IsCompact K)
 
 end UniformBounds
 
-run_cmd mark "COMPACT_MATRIX_BOUND_AND_EXACT_T_POW_NEG_THREE"
 
 
 private def physicalCutoffClaim : Prop :=
@@ -1004,12 +988,10 @@ private theorem physicalCutoffProof : physicalCutoffClaim := by
       exact gaussian_uniform_bounds hK hKV hAK haφ hχunit hChiZero
         (hW k).continuousOn k hAmp.continuousOn hErrorZero hErrAmp
 
-run_cmd mark "ACTUAL_ORIGINAL_RESIDUAL_AND_COMMON_BOUND"
 
 theorem actual_projected_gaussian_cutoff_has_exact_residual_and_exponential_annular_error :
     physicalCutoffClaim := physicalCutoffProof
 
-run_cmd mark "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4PhysicalGaussianCutoffResidual
 

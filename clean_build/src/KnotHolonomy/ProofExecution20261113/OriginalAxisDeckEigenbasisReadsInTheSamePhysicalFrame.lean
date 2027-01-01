@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAxisDeckEigenbasisReadsInT
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B875:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B774_B868"
 
 private theorem fixed_entry
     (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -57,7 +51,6 @@ private theorem frame_mulVec {V : Type u} [NormedAddCommGroup V] [InnerProductSp
       rw [map_smul, inner_smul_right, mul_comm]
     _ = inner ℂ (f i) (D z) := by rw [← inner_sum, ← map_sum, hspan]
 
-run_cmd recordBoundary "EXACT_DEPENDENT_FIXED_POINT_AND_FRAME_COORDINATES"
 
 theorem the_original_axis_deck_eigenbasis_reads_in_the_same_physical_frame :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4),
@@ -152,7 +145,6 @@ let K := Matrix (Fin 2) (Fin 2) ℂ;
     change α • (Q (d p z) - eigOther • Q z) = Q (α • d p z - (α * eigOther) • z)
     rw [smul_sub, map_sub, map_smul, map_smul, smul_smul]
 
-run_cmd recordBoundary "SAME_ORDERED_EIGENBASIS_AND_INTRINSIC_PROJECTOR"
 end KnotHolonomy.ProofExecution20261113.OriginalAxisDeckEigenbasisReadsInTheSamePhysicalFrame
 
 run_cmd do

@@ -1,6 +1,5 @@
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 import KnotHolonomy.ProofExecution20261021.Task0304ActualRelativeH3Excision
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSmallFullH2Comparison
 import Batteries.Tactic.OpenPrivate
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat

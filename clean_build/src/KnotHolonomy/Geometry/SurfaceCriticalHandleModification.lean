@@ -1,6 +1,5 @@
 import KnotHolonomy.Geometry.SurfaceNativeBandProduct
 import KnotHolonomy.Geometry.StandardDiskManifold
-import KnotHolonomy.Family.KnotBoundaryTorus
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.ContDiff.Deriv

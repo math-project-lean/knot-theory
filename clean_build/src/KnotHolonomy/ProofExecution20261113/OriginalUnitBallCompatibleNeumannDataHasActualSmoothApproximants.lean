@@ -6,31 +6,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallCompatibleNeumannDataHasActualSmoothApproximants
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1080:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_895968e6b0b3_B1080_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1080" then
-    IO.FS.withFile "B1080_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric Function
@@ -165,7 +147,6 @@ private theorem toLp_two_tendsto {α : Type*} [MeasurableSpace α] {ν : Measure
   filter_upwards [(norm_toReal_zero h).eventually (gt_mem_nhds hr)] with n hn
   exact (hEq n).trans_lt hn
 
-run_cmd recordBoundary "THE_EXACT_ANGULAR_MOMENT_AND_FINITE_MEASURE_NORM_TRANSFERS"
 
 
 private theorem interior_sequence {p : ℝ} (hp : 2 < p) {f : X → ℝ} (hf : MemLp f (ep p) μ) :
@@ -273,7 +254,6 @@ private theorem pack_same_compatible_data {P : Submodule ℝ G} (hP : (P : Set G
     ((WithLp.prod_continuous_toLp 2 F M).tendsto (WithLp.ofLp d.val)).comp hPair
   exact tendsto_subtype_rng.2 hLift
 
-run_cmd recordBoundary "ACTUAL_MEAN_SHIFT_AND_COMPATIBLE_PAIR_IN_THE_SAME_SUBMODULE"
 
 
 set_option linter.unusedTactic false in
@@ -357,6 +337,5 @@ let E4 := S4StereographicMetric.E4;
     (norm_down σ ENNReal.ofReal_ne_top (by norm_num : (0:ℝ≥0∞)<2) (ep_two_le hp) hBoundary)
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallCompatibleNeumannDataHasActualSmoothApproximants

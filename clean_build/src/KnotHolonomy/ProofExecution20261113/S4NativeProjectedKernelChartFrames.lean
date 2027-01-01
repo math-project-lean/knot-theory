@@ -25,19 +25,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4NativeProjectedKernelChartFrames
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B628:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ba72c3a91bb1_B628_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B628" then
-    IO.FS.withFile "B628_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Physical := EuclideanSpace ℂ Column
@@ -105,7 +92,6 @@ private theorem sphere_pair_smooth {X : Type*} [NormedAddCommGroup X] [NormedSpa
     ContMDiffOn 𝓘(ℝ, E4) ((𝓡 4).prod 𝓘(ℝ, X)) ∞ (fun x => (sphereMap c x, z)) O :=
   (sphereMap_smooth c ∞).contMDiffOn.prodMk contMDiffOn_const
 
-run_cmd recordBoundary "FINITE_LINEAR_SMOOTH_FRAME_INTERFACES"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -189,7 +175,6 @@ let VM := TwistedMinus E;
   have hColumnsM := S4TwistedUnitaryColumns.twistedMinus_unitary_columns E a b
   have hSmoothP := S4TwistedUnitaryCoordinateSmooth.twistedPlus_unitary_coordinate_smooth E a b
   have hSmoothM := S4TwistedUnitaryCoordinateSmooth.twistedMinus_unitary_coordinate_smooth E a b
-  run_tac do liftM (recordBoundary "EXACT_B227_B231_CHART_FIELDS")
   let forwardLinear (x : E4) : Pair →ₗ[ℂ] F :=
     Xi.toLinearEquiv.toLinearMap.comp
       (onPair ((IP (p x)).toLinearMap.comp (frameUnread (fun j => cp j (p x))))
@@ -214,7 +199,6 @@ let VM := TwistedMinus E;
       H x (Xi (WithLp.toLp 2 (z, w))) =
         WithLp.toLp 2 (coordP (p x) (JP (p x) z), coordM (p x) (JM (p x) w)) := by
     simpa only [LinearIsometryEquiv.symm_apply_apply] using hHFull x (Xi (WithLp.toLp 2 (z, w)))
-  run_tac do liftM (recordBoundary "SAME_LINEAR_VALUES")
   have hGPlus (z : C₄) : ContDiffOn ℝ ∞ (fun x => IP (p x) (invP (p x) z)) O := by
     have hIn := sphere_pair_smooth c (O := O) z
     have hMap : ContMDiffOn 𝓘(ℝ, E4) ((𝓡 4).prod 𝓘(ℝ, TensorModel)) ∞
@@ -252,7 +236,6 @@ let VM := TwistedMinus E;
     intro v
     exact (pair_smooth (hHPlus (WithLp.ofLp (Xi.symm v)).1)
       (hHMinus (WithLp.ofLp (Xi.symm v)).2)).congr (fun x _ => hHFull x v)
-  run_tac do liftM (recordBoundary "SAME_B231_TWO_WAY_SMOOTH_OPERATORS")
   have hReadInvP (y : S4) (hy : y ∈ Uplus) (z : C₄) :
       coordP y (invP y z) = z :=
     read_unread (hColumnsP.2 y hy).1 z
@@ -278,7 +261,5 @@ let VM := TwistedMinus E;
   · intro x hx z w
     rw [hGValue, hInvReadP (p x) hx.1, hInvReadM (p x) hx.2]
 
-run_cmd recordBoundary "SAME_HG_GH_AND_NATIVE_EIGENFIELD_VALUES"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeProjectedKernelChartFrames

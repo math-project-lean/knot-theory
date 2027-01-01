@@ -23,18 +23,6 @@ universe u
 
 set_option backward.isDefEq.respectTransparency false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1501:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a96afbc24fb6_B1501_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS"
 
 open KnotHolonomy.Dots.Development.GaugeGeometry
 open private core_add jetMap_add smooth_add weightedJet_add from KnotHolonomy.ProofExecution20261113.AdjointCoreSubspace
@@ -220,7 +208,6 @@ private theorem range₂ (S : Submodule ℝ V) (hS : IsClosed (S : Set V))
 
 end BoundedAlgebra
 
-run_cmd recordBoundary "FINITE_ORDERED_SPLITS_AND_CLOSED_MULTILINEAR_ASSEMBLY"
 
 section MeasuredAssembly
 
@@ -307,7 +294,6 @@ private theorem lp_read_list_sum {A F : Type*} [NormedAddCommGroup F]
 
 end MeasuredAssembly
 
-run_cmd recordBoundary "FINITE_MEASURED_COORDINATE_INSERTION_AND_POSTCOMPOSITION"
 
 private structure PairAtom (P : Type*) [MeasurableSpace P] (s n : ℕ) where
   a : Σ j : ℕ, DirectionWord (CovariantSobolev.tensorRank 1 j)
@@ -544,7 +530,6 @@ private theorem fixed_L4_L4_product
   rw [hq,hr]
   rfl
 
-run_cmd recordBoundary "FIXED_CARTAN_LINFTY_WITH_TWO_ACTUAL_L4_INPUTS"
 
 set_option linter.style.haveILetI false in
 private theorem measured_bilinear_bound
@@ -679,7 +664,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
   intro Tan TanMap hGeom hFrame reducible hWeight region hRegionOpen hRegion
   intro E J g Aref Dref μ Tensor Jets Native Core jet ad b coeff s hs h weighted deltaCartan
   intro cR hcR hcROrb hcInf _q₀ XA Y hXA hY
-  run_tac liftM (recordBoundary "PUBLIC_TYPE_AND_NATIVE_BINDERS")
   let r := ASDDomains.coefficientDimension
   let basis := b
   let Z (p j : ℕ) := CovariantSobolev.JetValue (n := 4) (r := r) p j
@@ -723,7 +707,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
   have core_read (p n : ℕ) (a : Core p n) (j : Fin (n+1)) :
       (fun q => (jet p n a).ofLp j q) =ᵐ[μ] read a.val.val j.val :=
     (a.val.property.2 j).coeFn_toLp
-  run_tac liftM (recordBoundary "SAME_CFC_JET_READ_AND_DIRECTION_WORDS")
   obtain ⟨hw, hwi, hMeasured⟩ :=
     OriginalASDNormalizedWeightJetCoefficientsHaveActualMeasuredMultipliers.the_same_all_order_normalized_weight_coefficients_act_boundedly_on_the_actual_measured_slots
       S hGeom hFrame reducible hWeight region hRegionOpen hRegion
@@ -737,7 +720,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
       S hWeight).2
   have hIorb : ASDDomains.OrbifoldScalar E S.atlas invWeight :=
     same_full_positive_lift_supplies_the_same_inverse_weight S hData.2
-  run_tac liftM (recordBoundary "SAME_FULL_AXIS_WEIGHT_WITNESSES")
   let plus {j : ℕ} (d : DirectionWord j) (q : P) :=
     invWeight q * originalRealScalarJet g weight hw j q (Frame q (scalarWord d))
   let minus {j : ℕ} (d : DirectionWord j) (q : P) :=
@@ -752,7 +734,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
     exact ⟨C, hC, (h (scalarWord d)).2.2.1⟩
   obtain ⟨hCFBr, hPairModel, hTripleModel⟩ :=
     OriginalASDFixedCFCBracketContractionsActOnTheActualNativeSlots.the_original_native_bracket_has_its_fixed_bilinear_and_nested_trilinear_slot_contractions S
-  run_tac liftM (recordBoundary "SAME_WEIGHT_READS_AND_BOUNDED_NATIVE_PRODUCTS")
   let weightAtom : BoundedCoefficient P :=
     ⟨weight, hw.continuous.measurable,
       ⟨1, zero_le_one, fun q => by
@@ -830,7 +811,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
     rw [post₂_apply, hq, hv, PiLp.smul_apply, smul_eq_mul]
     exact congrArg (c.fn q * ·) (ht _ _ _ i.1 i.2)
   choose term₃ term₃_ae using three_term
-  run_tac liftM (recordBoundary "ACTUAL_L2_LINFTY_AND_L4_L4_LINFTY_CFC_ATOMS")
   have hJetZero {p : ℕ} (T : Tensor p) (q : P) (v : Fin p → Tan q) :
       Jet T 0 q v = T q v := by
     change T q (fun i => FiberBundle.extend (Model 4) (v i) q) = T q v
@@ -947,7 +927,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
     · intro j q d v w
       exact (hJet q j d v w).trans (list_split_sum d (fun n m' da du =>
         Br q (Jet T n q (pack p n da v)) (Jet U m' q (pack m m' du w))))
-  run_tac liftM (recordBoundary "ACTUAL_ORDERED_SCALAR_AND_BRACKET_LEIBNIZ")
   let Input (p : ℕ) := Σ j : ℕ, DirectionWord (CovariantSobolev.tensorRank p j)
   let splitInput (p : ℕ) (a : Input p) (z : OrderedSplit a.1) : Input p :=
     ⟨OrderedSplit.right z, pack p (OrderedSplit.right z)
@@ -1032,7 +1011,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
     have hz := split_rank z
     dsimp [cubicInputs]
     omega
-  run_tac liftM (recordBoundary "ACTUAL_FINITE_ORDER_BUDGETS_AND_NORMALIZED_INPUT_SLOT_VALUES")
   have hOrder : 4 ≤ s := hGeom.order_admissible
   let derive {p : ℕ} (T : Tensor p) (hT : Smooth T) : Tensor (p+1) :=
     AdjointHigherCovariantJets.smoothJetTensor E J g Aref Dref T hT 1
@@ -1098,7 +1076,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
         scalarWord (leftDirections o (Frame q d)) := frame_scalar q (leftDirections o d)
     change CF q (_ • Jet (Tr T) n q (scalarWord (Frame q e))) = -(_ • _)
     rw [hd, map_smul, hSub, map_neg, map_sum, smul_neg]
-  run_tac liftM (recordBoundary "ACTUAL_FIRST_SLOT_AND_SIGNED_FINAL_PAIR_TRACE")
   have smooth_weighted {p : ℕ} (T : Tensor p) (hT : Smooth T) : Smooth (wts p T) :=
     original_smooth_scalar_mul_tensor E J weight hw p T hT
   have orbifold_weighted {p : ℕ} (T : Tensor p) (hT : Orb p T) : Orb p (wts p T) :=
@@ -1212,7 +1189,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
       dsimp only [cubicInputs, Read]
       rw [read_slot, read_slot, read_slot, frame_pack, frame_pack, frame_scalar]
       rfl
-  run_tac liftM (recordBoundary "ACTUAL_SAME_SMOOTH_ORBIFOLD_CORE_BRACKET_FACTORS")
   let pairAtoms (j : Fin (h+1)) (d : DirectionWord j.val) (derivativeOnA : Bool) :
       List (PairAtom P s j.val) :=
     (splits j.val).flatMap (fun o =>
@@ -1290,7 +1266,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
     ∑ j : Fin (h+1), (insertLpSlot j).comp (pairSlot j b)
   let tripleAll : XA →L[ℝ] XA →L[ℝ] Jets 0 h :=
     ∑ j : Fin (h+1), post₂ (insertLpSlot j) (tripleSlot j)
-  run_tac liftM (recordBoundary "SEPARATE_LINEAR_AND_ORDERED_BILINEAR_FINITE_OPERATORS")
   have pair_formula (b : Bool) (A : Tensor 1)
       (hA : Smooth A) (T : Tensor 2) (hT : Smooth T)
       (hRaw : ∀ j d i q, traceRead T j d i q = pairRaw b j d i A cR q)
@@ -1367,7 +1342,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
     dsimp [tripleValue, BoundedCoefficient.mul, weightAtom, minusAtom, minus]
     congr 1
     ring
-  run_tac liftM (recordBoundary "NORMALIZED_WEIGHT_AND_ITS_SQUARE_WITH_THE_SAME_SIGNED_JET_VALUES")
   let CanRead (j : ℕ) (a : XA) (A : Tensor 1) : Prop :=
     ∀ (n : ℕ) (_ : n ≤ j+1) (hsn : n < s+1),
       (fun q : P => a.val.ofLp ⟨n,hsn⟩ q) =ᵐ[μ] read A n
@@ -1471,7 +1445,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
       (tripleAll a b).ofLp j = tripleSlot j a b := by
     simp only [tripleAll, _root_.sum_apply, post₂_apply]
     exact dependent_slots_sum (fun j => tripleSlot j a b) j
-  run_tac liftM (recordBoundary "SAME_AE_JET_READS_WITH_LOCAL_INPUT_ORDER_BUDGET")
   have pair_core (kind : Bool) (ac : Core 1 s) (a : XA) (ha : a.val = jet 1 s ac) :
       ∃ (T : Tensor 2) (f : Core 0 h),
         (∀ (q : P) (x y : Tan q), T q ![x,y] =
@@ -1510,7 +1483,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
     intro j
     rw [tripleAll_slot]
     exact Lp.ext ((hSlots j).trans ((core_read 0 h f j).symm))
-  run_tac liftM (recordBoundary "ACTUAL_CORE_TRACE_SLOTS_ARE_IN_THE_FIXED_HIGHER_TARGET")
   have physical_trace_difference (aNorm : Tensor 1) (hNorm : Smooth aNorm)
       (DA : ASDAdjoint.NativeAdjointConnection E J (ASDAdjoint.addToConnection E Aref (weighted aNorm)))
       (U V W : Tensor 2)
@@ -1641,7 +1613,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
     have hNeg (x y : ASDAdjoint.Fiber E q) : -x - -y = -(x-y) := by abel
     rw [hNeg, hSum]
     simp only [Finset.sum_add_distrib, neg_add, smul_add]
-  run_tac liftM (recordBoundary "ARBITRARY_SMOOTH_INPUT_ACTUAL_NATIVE_DIFFERENCE_WITHOUT_ORBIFOLD_LIFT")
   let incA (a : Core 1 s) : XA := ⟨jet 1 s a, by
     change jet 1 s a ∈ (XA : Set (Jets 1 s))
     rw [hXA]
@@ -1691,7 +1662,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
   have hC₁ : ‖L‖ ≤ C := by dsimp [C]; linarith
   have hC₂ : D ≤ C := by dsimp [C]; linarith [ContinuousLinearMap.opNorm_nonneg L]
   have hC : 0 < C := by dsimp [C]; linarith [ContinuousLinearMap.opNorm_nonneg L]
-  run_tac liftM (recordBoundary "LINEAR_AND_BILINEAR_MAPS_IN_ACTUAL_CLOSED_NATIVE_TARGET")
   refine ⟨C,P₁,P₂,hC,?_,?_,?_⟩
   · intro a b
     constructor
@@ -1704,7 +1674,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
     obtain ⟨TU, fU, hTU, hvU, hjU⟩ := pair_core true ac a ha
     obtain ⟨TV, fV, hTV, hvV, hjV⟩ := pair_core false ac a ha
     obtain ⟨TW, fW, hTW, hvW, hjW⟩ := triple_core ac ac a a ha ha
-    run_tac liftM (recordBoundary "ACTUAL_WEAK_CARTAN_CORE_WITNESSES")
     let plusCore := core_add E J S.atlas g μ Aref Dref 0 h
     let f := plusCore (plusCore (plusCore fU fV) fV) fW
     have heq := physical_trace_difference ac.val.val ac.val.property.1 DA TU TV TW
@@ -1733,7 +1702,6 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
       (fun q x y => by simpa only [ite_true] using hUVal q x y)
       (fun q x y => by simpa only [Bool.false_eq_true, ite_false] using hVVal q x y)
       hWVal
-    run_tac liftM (recordBoundary "ARBITRARY_NATIVE_INPUT_DIAGONAL_FORMULA")
     have hU := pairSlot_read true aNorm a ha TU hTU hURaw z hA
     have hV := pairSlot_read false aNorm a ha TV hTV hVRaw z hA
     have hW := tripleSlot_read aNorm aNorm a a ha ha TW hTW hWRaw z hA hA
@@ -1773,9 +1741,7 @@ theorem the_literal_bounded_cartan_argument_gives_the_higher_native_connection_d
     simp only [Pi.add_apply] at huv huvv htotal
     rw [htotal, huvv, huv]
     exact congrArg₂ (· + ·) (congrArg₂ (· + ·) (congrArg₂ (· + ·) hu hv) hv) hw
-  run_tac liftM (recordBoundary "BOTH_ORIGINAL_CORE_AND_ARBITRARY_SMOOTH_ZEROTH_READ_CLAUSES")
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_literal_bounded_cartan_argument_gives_the_higher_native_connection_difference_column
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDBoundedCartanArgumentHasItsActualHigherConnectionColumn

@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceInhomogeneousWeakEquationEntersEveryActualFullAxisCover
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
-import KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSameNativeVolumeAndAllCompactL2Values
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedInverseSuppliesItsFullAxisReferencePair
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceWeakPairMovesToTheSameEndChart
 
@@ -30,18 +28,6 @@ open private action average action_smooth support_weight_subset supported_smooth
   continuous_of_open_support operator_scaled_sum inner_integrable_from_two_l2
   integral_deck_average packZero pack_smooth pack_support from KnotHolonomy.ProofExecution20261113.OriginalASDReferenceInhomogeneousWeakEquationEntersEveryActualFullAxisCover
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1507:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_692dd5af47e4_B1507_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem restricted_pairing_transport
     {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
@@ -68,7 +54,6 @@ private theorem restricted_pairing_transport
       rw [← hpMeasure.map_eq]
       exact (integral_map hpMeasure.measurable.aemeasurable (hpMeasure.map_eq.symm ▸ hg)).symm
 
-run_cmd recordBoundary "RESTRICTED_REAL_PAIRING_TRANSPORT_KERNEL_READY"
 
 set_option linter.style.haveILetI false in
 private theorem delta_core_preserves_local_support :
@@ -188,7 +173,6 @@ private theorem delta_core_preserves_local_support :
     simp only [hJet, smul_zero, Finset.sum_const_zero, neg_zero]
   exact hTrace
 
-run_cmd recordBoundary "ACTUAL_NATIVE_SCALAR_DELTA_PRESERVES_CLOSED_PHYSICAL_SUPPORT"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -437,7 +421,6 @@ theorem the_same_transported_local_green_pair_gives_the_punctured_reference_equa
       exact (I.continuous.continuousAt.comp hc.continuousAt).continuousWithinAt
     apply (hCont.aestronglyMeasurable hO.measurableSet).congr
     exact (ae_restrict_mem hO.measurableSet).mono (fun q hq => (hReadFiber q _).trans (hRead q hq T).symm)
-  run_tac liftM (recordBoundary "EXACT_RESTRICTED_NATIVE_HAAR_PUSH_AND_END_ISOMETRY")
   let k (h : Gamma) : ℤ := Classical.choose (hFromDeck h)
   have hk (h : Gamma) := Classical.choose_spec (hFromDeck h)
   let deckZ (h : Gamma) (z : Z) : Z :=
@@ -502,7 +485,6 @@ theorem the_same_transported_local_green_pair_gives_the_punctured_reference_equa
     rw [he',h.val.2.apply_symm_apply]
   have hVinv := hInvariant uG uH hReadU
   have hFinv := hInvariant fG fH hReadF
-  run_tac liftM (recordBoundary "SAME_MEASURED_COLOR_VALUES_ARE_DECK_EQUIVARIANT")
   have hSymPres (h : Gamma) : MeasurePreserving (h.val.1.symm : V → V) phys phys := by
     simpa only [Subgroup.coe_inv,Prod.fst_inv,LinearIsometryEquiv.inv_def] using
       (hDeckPres h⁻¹).2.2
@@ -634,7 +616,6 @@ theorem the_same_transported_local_green_pair_gives_the_punctured_reference_equa
         (0 : Fin 0 → TangentSpace (𝓡 4) (pc z)) := Subsingleton.elim _ _
     rw [he] at h
     exact h.symm
-  run_tac liftM (recordBoundary "SAME_RECIPROCAL_AVERAGE_DESCENDS_TO_COMPACT_NATIVE_TEST")
   let nativeXi : Tensor := fun p => (φ p)^2 • aa p
   have hTestScale (p : P) : (φ p)⁻¹ • nativeXi p = φ p • aa p := by
     dsimp only [nativeXi]
@@ -657,10 +638,8 @@ theorem the_same_transported_local_green_pair_gives_the_punctured_reference_equa
     change (w z.val)^2 • Pcover (recip ξavg) z.val =
       (φ (pc z))^2 • Pcover (recip ξavg) z.val
     rw [hwRead z]
-  run_tac liftM (recordBoundary "EXACT_WEIGHTED_NATIVE_GREEN_TEST_READS")
   have hNativeSmooth : CovariantSobolev.SmoothTensor ad nativeXi :=
     original_smooth_scalar_mul_tensor E J (fun q => (φ q)^2) (hφ.pow 2) 0 _ hAASmooth
-  run_tac liftM (recordBoundary "NATIVE_COMPACT_TEST_IS_SMOOTH")
   have hNativeAdjSmooth : CovariantSobolev.SmoothTensor ad (adjTest nativeXi) := by
     have hwProd := original_smooth_scalar_mul_tensor E J φ hφ 0 _ hAASmooth
     have hΔ := original_scalar_native_delta_core_smooth E J g S.reference.val.val Dref
@@ -668,7 +647,6 @@ theorem the_same_transported_local_green_pair_gives_the_punctured_reference_equa
     change CovariantSobolev.SmoothTensor ad (fun q => φ q • Δref (fun r => (φ r)⁻¹ • nativeXi r) q)
     rw [funext hTestScale]
     exact original_smooth_scalar_mul_tensor E J φ hφ 0 _ hΔ
-  run_tac liftM (recordBoundary "NATIVE_ADJOINT_TEST_IS_SMOOTH")
   have hTest : NativeTest O nativeXi := by
     refine ⟨hNativeSmooth,PhysSupp,hPhysComp,hPhysO,?_⟩
     intro p hp
@@ -689,7 +667,6 @@ theorem the_same_transported_local_green_pair_gives_the_punctured_reference_equa
   have hAvgAdjSupp : tsupport (Qstar ξavg) ⊆ tsupport ξavg :=
     (support_weight_subset (fun x => (w x)^2) (Pcover (recip ξavg))).trans
       ((hPrimal (recip ξavg) hRecAvgSmooth).2.1.trans hRecAvgSupp)
-  run_tac liftM (recordBoundary "NATIVE_TEST_AND_ADJOINT_HAVE_THE_EXACT_COVER_READS")
   have hTransfer (rG : Lp ad 2 phys) (rH : Lp H 2 (μ.restrict O)) (T : Tensor) (θ : V → ad)
       (hReadR : (fun z : Z => I (originalActualAdjointEndCoefficient E e (pc z)
         ((C.fiberIsometry z).symm (rG z.val)))) =ᵐ[mZ] fun z => rH (pc z))
@@ -729,7 +706,6 @@ theorem the_same_transported_local_green_pair_gives_the_punctured_reference_equa
         (hAvgAdjSupp.trans hAvgW) hAdjNativeTest,
       hTransfer fG fH nativeXi ξavg hReadF hNativeTestRead hAvgW hTest]
     exact hGreen nativeXi hTest
-  run_tac liftM (recordBoundary "SAME_NATIVE_GREEN_TRANSFERS_BOTH_ORIGINAL_COLOR_PAIRINGS")
   have hWeightInv (h : Gamma) (x : V) (hx : x ∈ U) : w (h.val.1.symm x) = w x := by
     simpa only [Subgroup.coe_inv,Prod.fst_inv,LinearIsometryEquiv.inv_def] using hwDeck h⁻¹ x hx
   have hRecDeck (h : Gamma) : recip (act h ξ) = action h (recip ξ) := by
@@ -793,6 +769,5 @@ theorem the_same_transported_local_green_pair_gives_the_punctured_reference_equa
     _ = ∫ x : V, inner ℝ (fG x) (ξavg x) ∂phys := hAvgEq
     _ = _ := integral_deck_average phys hSymPres fG ξ (Lp.memLp _) hξlp hFinv
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTransportedLocalGreenPairingGivesItsPuncturedConeEquation

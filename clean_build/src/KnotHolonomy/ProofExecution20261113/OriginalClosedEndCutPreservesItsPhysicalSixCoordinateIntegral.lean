@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalAxialCutHasItsPhysicalSixCoordinates
 import KnotHolonomy.ProofExecution20261113.OriginalClosedEndGraphHasSymmetricPhysicalCurl
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeFiniteVolume
-import KnotHolonomy.FullContracts20261013.ASDGeometry
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Tactic.NormNum
 

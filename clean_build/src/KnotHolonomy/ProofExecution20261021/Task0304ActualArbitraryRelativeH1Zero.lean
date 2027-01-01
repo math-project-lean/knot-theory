@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualLocalPathReplacement
 import KnotHolonomy.ProofExecution20261021.Task0304ActualSingularRelativePair
 import KnotHolonomy.ProofExecution20261021.Task0304ActualGeometricPathAvoidance
-import KnotHolonomy.Handoff20261011.IntegralHurewiczEquiv
 
 /-!
 # Actual relative H1 vanishing from the genuine punctured basis

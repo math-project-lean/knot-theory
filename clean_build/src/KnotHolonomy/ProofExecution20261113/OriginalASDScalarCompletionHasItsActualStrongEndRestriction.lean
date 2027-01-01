@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarCompletionHasItsA
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1102:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5ae471709465_B1102_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -112,7 +100,6 @@ private theorem strong_limit_of_restricted_reads
     rw [dist_eq_norm,dist_eq_norm,(hq _).1,(hq _).2,hxq,hdist₀]
   exact tendsto_nhds_unique hUq (tendsto_iff_dist_tendsto_zero.mpr hDist)
 
-run_cmd recordBoundary "STRONG_END_RESTRICTION_AND_COMMON_AE_SUBSEQUENCE"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -220,7 +207,6 @@ theorem strong_limits_of_original_scalar_zero_jets_have_the_same_physical_end_va
   have hEndRead (n : ℕ) := hEnd e (fun q => F n q 0) (hSmoothRead n)
   have hMeas (n : ℕ) : AEStronglyMeasurable (color e (F n)) (physVol e) :=
     (hEndRead n).1.aestronglyMeasurable
-  run_tac liftM (recordBoundary "SAME_NATIVE_END_COLOR_AND_MEASURE")
 
   let pad : EuclideanSpace ℝ (Fin D) → Z :=
     fun A => WithLp.toLp 2 (fun p : (Fin 0 → Fin 4) × Fin D => A p.2)
@@ -259,14 +245,11 @@ theorem strong_limits_of_original_scalar_zero_jets_have_the_same_physical_end_va
     rw [← hPoint]
     obtain ⟨V,hV⟩ := original_actual_adjoint_end_coefficient_is_same_unitary_value S.bundle e z hz
     rw [hV,hV,← map_sub,idColor.norm_map,← map_sub,V.norm_map]
-  run_tac liftM (recordBoundary "ACTUAL_ZERO_JET_AND_END_COLOR_POINTWISE_ISOMETRIES")
   exact strong_limit_of_restricted_reads μ (physVol e) i hi.measurable hmap (fun n => cfc (F n)) (cfc T)
     (fun n => color e (F n)) (color e T) v x hMeas hRead hLimit hx
     (fun n q => ((hEndRead n).2.1 q).trans (hCFCNorm (F n) q.val).symm)
     (fun n m q => (hColorDist (F n) (F m) q).trans (hCFCDist (F n) (F m) q.val).symm)
     (fun n q => (hColorDist (F n) T q).trans (hCFCDist (F n) T q.val).symm)
 
-run_cmd recordBoundary "ACTUAL_STRONG_L2_END_RESTRICTION"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarCompletionHasItsActualStrongEndRestriction

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalStrongOrderedWeakJetsOfTheActualVariableBilinearProductOnEverySmallerBall
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherOrdinaryWeakJetAlgebra
 
 noncomputable section
 set_option autoImplicit false

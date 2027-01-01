@@ -13,18 +13,6 @@ open KnotHolonomy.Dots.Development.EuclideanDirac KnotHolonomy.Dots.Development.
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDArclengthTimeProfilesHaveTheirJointMeasuredL2Values
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1264:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_611422a457f3_B1264_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 /- Generic slicing follows the checked B1013 proof with time-first product order and complex linearity. -/
 local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
@@ -140,7 +128,6 @@ private theorem actualSlice_measurable (μ : Measure B) [SFinite μ]
   rw [hEq]
   exact hFormula.piecewise hD measurable_const
 
-run_cmd recordBoundary "ACTUAL_SLICE_AND_BOCHNER_MEASURABILITY_END"
 
 variable (μ : Measure B) (τ : Measure A) [SFinite μ]
 
@@ -196,7 +183,6 @@ private theorem curryLp_norm (f : Lp F 2 (τ.prod μ)) :
     eLpNorm_two (slices_memLp μ τ f).aestronglyMeasurable,eLpNorm_two (Lp.aestronglyMeasurable f),
     slice_integral μ τ f]
 
-run_cmd recordBoundary "TONELLI_ACTUAL_NORM_AND_SLICE_VALUES_END"
 
 variable [NormedSpace ℂ F]
 
@@ -239,7 +225,6 @@ private def curryIsometry : Lp F 2 (τ.prod μ) →ₗᵢ[ℂ] Lp (Lp F 2 μ) 2 
     exact hProd'.trans (congrArg (a • ·) hf'.symm)
   norm_map' := curryLp_norm μ τ
 
-run_cmd recordBoundary "L2_LINEAR_ISOMETRY_END"
 
 omit [NormedSpace ℂ F] in
 private theorem curryLp_indicator (v : Lp F 2 μ) {s : Set A} (hs : MeasurableSet s)
@@ -311,11 +296,9 @@ private theorem productCurryEquivalence [CompleteSpace F] :
   filter_upwards [ht] with y hy
   exact hy.symm
 
-run_cmd recordBoundary "DENSE_TIME_INDICATORS_ONTO_AND_INVERSE_END"
 
 end Slices
 
-run_cmd recordBoundary "EXACT_ORIGINAL_ARCLENGTH_COROLLARY"
 
 set_option linter.style.haveILetI false in
 set_option maxHeartbeats 3000000 in
@@ -359,7 +342,5 @@ let Joint := Lp ComplexForm 2 M;
       _ = inner ℂ f g := K.symm.inner_map_map f g
       _ = ∫ t, inner ℂ (f t) (g t) ∂dt := L2.inner_def (𝕜 := ℂ) _ _
 
-run_cmd recordBoundary "SAME_ORIGINAL_TWO_SLICES_UNIQUENESS_AND_COMPLEX_PAIRING"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDArclengthTimeProfilesHaveTheirJointMeasuredL2Values

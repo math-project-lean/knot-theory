@@ -12,21 +12,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDSmoothMatrixCoefficientsMultiplyTheSameOrderedWeakJets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1433:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1433_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_4fdecae83b5a_B1433_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 private abbrev X := EuclideanSpace ℝ (Fin 4)
@@ -129,7 +114,6 @@ private theorem each_word_le_word_sum (n : ℕ) (f : Word → ℝ) (hf : ∀ w, 
     (f := fun k : Fin (n+1) => ∑ j : Fin k.val → Fin 4, f (List.ofFn j))
     (fun k _ => Finset.sum_nonneg fun j _ => hf _) (Finset.mem_univ k)
 
-run_cmd recordBoundary "ACTUAL_OPERATOR_PLATEAU_PRESERVES_EVERY_WORD_AND_SPLIT_MULTIPLICITY"
 
 private abbrev CompactTest {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (S : Set X) (v : X → F) := ContDiff ℝ ∞ v ∧ HasCompactSupport v ∧ tsupport v ⊆ S
@@ -273,7 +257,6 @@ private theorem norm_list_bound {ι E : Type} [SeminormedAddCommGroup E]
 
 end Pairings
 
-run_cmd recordBoundary "SAME_MEASURE_L2_OPERATOR_NORMS_AND_COMPACT_TEST_PAIRINGS"
 
 section Adjoint
 
@@ -340,7 +323,6 @@ private theorem weak_operator_product {μ : Measure X} [IsFiniteMeasureOnCompact
 
 end Adjoint
 
-run_cmd recordBoundary "RECTANGULAR_REAL_ADJOINT_TRANSFERS_THE_ORIGINAL_WEAK_TEST"
 
 set_option linter.unusedTactic false in
 theorem the_same_smooth_matrix_coefficients_multiply_all_the_original_ordered_L2_weak_jets :
@@ -401,7 +383,6 @@ theorem the_same_smooth_matrix_coefficients_multiply_all_the_original_ordered_L2
   let C : ℝ := M * 2^n
   have hC : 0 < C := mul_pos hM (pow_pos (by norm_num) _)
   refine ⟨C,hC,?_⟩
-  run_tac liftM (recordBoundary "COMPACT_COEFFICIENT_CONSTANT_BEFORE_JETS")
   intro jets hWeak
   have hMem (p : Word × Word) :
       MemLp (fun x => D p.1 x (jets p.2 x)) 2 μ :=
@@ -415,7 +396,6 @@ theorem the_same_smooth_matrix_coefficients_multiply_all_the_original_ordered_L2
       (fun x => out w x) =ᵐ[μ]
         (fun x => ((orderedSplits w).map (fun p => D p.1 x (jets p.2 x))).sum) :=
     coe_list_sum (orderedSplits w) read _ (fun p _ => hRead p)
-  run_tac liftM (recordBoundary "SAME_RESTRICTED_L2_AND_EXACT_ORDERED_LIST_READ")
   refine ⟨out,?weak,?read,?bound⟩
   case read =>
     intro w _
@@ -483,7 +463,6 @@ theorem the_same_smooth_matrix_coefficients_multiply_all_the_original_ordered_L2
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_smooth_matrix_coefficients_multiply_all_the_original_ordered_L2_weak_jets
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSmoothMatrixCoefficientsMultiplyTheSameOrderedWeakJets

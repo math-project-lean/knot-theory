@@ -39,11 +39,6 @@ theorem sourceCandidatePairing_swap (m : ℕ) (hm : 0 < m)
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourcePairingSlide.LAST.txt" "SourcePairingSlide_START_NOT_PASS")
-  Lean.logInfo "SourcePairingSlide_START_NOT_PASS"
-
 /-- Precisely the geometric assertion needed for the straight normal slide.
 Zero on either side is allowed, but equality of the two times is excluded. -/
 def OppositeSideSeparationAt (m : ℕ) (hm : 0 < m) (δ : ℝ) : Prop :=
@@ -107,11 +102,6 @@ theorem slidingDifference_one
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourcePairingSlide.LAST.txt" "SourcePairingSlide_SLIDING_HOMOTOPY_BEGIN_NOT_PASS")
-  Lean.logInfo "SourcePairingSlide_SLIDING_HOMOTOPY_BEGIN_NOT_PASS"
-
 /-- This is a constructed physical normalized-difference homotopy. The old
 map is fixed by its complete normalized vector, not by a desired degree. -/
 def sourceSlidingHomotopy
@@ -149,11 +139,6 @@ theorem sourceGaussCoordinate_eq_raw_swapped
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourcePairingSlide.LAST.txt" "SourcePairingSlide_RAW_PAIRING_RECEIVER_BEGIN_NOT_PASS")
-  Lean.logInfo "SourcePairingSlide_RAW_PAIRING_RECEIVER_BEGIN_NOT_PASS"
-
 /-- The tiny slide parameter is chosen internally; arbitrary allowed SOURCE
 sizes are reached by the already constructed all-loop size homotopy. -/
 theorem sourcePairingAt_of_raw_and_oppositeSide
@@ -264,17 +249,5 @@ private theorem data_sourceSlidingHomotopy_value :
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourcePairingSlide.LAST.txt" "SourcePairingSlide_DATA_READBACKS_DONE_NOT_PASS")
-  Lean.logInfo "SourcePairingSlide_DATA_READBACKS_DONE_NOT_PASS"
-
-
-
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourcePairingSlide.LAST.txt" "SourcePairingSlide_SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "SourcePairingSlide_SOURCE_EOF_NOT_PASS"
-
 end KnotHolonomy.ContractRevision20261024.SourcePairingSlide

@@ -24,17 +24,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatSupplies
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B773:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c52077e1693f_B773_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 local elab "same_original " h:ident : tactic =>
   Lean.Elab.Tactic.closeMainGoalUsing `sameOriginalField fun expected _ => do
     let proof := Lean.mkFVar (← Lean.Meta.getLocalDeclFromUserName h.getId).fvarId
@@ -47,7 +36,6 @@ local elab "same_original " h:ident : tactic =>
       throwError "The original proof field {h.getId} differs from the exact expected field"
     pure proof
 
-run_cmd recordBoundary "ORIGINAL_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -582,9 +570,7 @@ theorem the_same_original_spectral_heat_gives_the_identity_dimension :
                 (Module.finrank ℂ Vminus : ℂ) = (∫ x : S4, density x ∂μ) / (8 * (Real.pi : ℂ)^2) ∧
                 ∀ t : ℝ, 0 < t → heatIntegral t = -(Module.finrank ℂ Vminus : ℂ)
 := by
-  run_tac do liftM (recordBoundary "ORIGINAL_LITERAL_PUBLIC_TYPE_ELABORATED_PROOF_ENTER")
   conv => whnf
-  run_tac do liftM (recordBoundary "ORIGINAL_INPUT_HEAD_READY")
   intro E A
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -614,7 +600,6 @@ theorem the_same_original_spectral_heat_gives_the_identity_dimension :
     PP PM cPP bPP cPM bPM hPP hPM QP QM eP eM LP LM hLP hLM hJ hP hTangent
     ι _ eig ev e T hEigRead hEigProj hDiag hNorm hMult Ccount Aeval porder
     hCount0 hEval0 hCount hEval Heat m hm Camb XiAmb jointPos
-  run_tac do liftM (recordBoundary "ACTUAL_B764_HSUPPLY_INPUTS_READY")
   have hSupply :=
     S4SameSpectralHeatJetWithItsActualNormalFrame.the_same_spectral_heat_has_its_radial_matrix_jet_and_actual_normal_frame.{u,v}
       E A hA hLeib hHerm gSP gSM iSP iSM completeSP completeSM n
@@ -623,7 +608,6 @@ theorem the_same_original_spectral_heat_gives_the_identity_dimension :
       PP PM cPP bPP cPM bPM hPP hPM eP eM LP LM hLP hLM hJ hP hTangent
       ι eig ev e T hEigRead hEigProj hDiag hNorm hMult
       Ccount Aeval porder hCount0 hEval0 hCount hEval m hm
-  run_tac do liftM (recordBoundary "ACTUAL_B764_HSUPPLY_APPLIED")
   refine Exists.elim hSupply ?_
   intro k hChosen1
   refine Exists.elim hChosen1 ?_
@@ -638,7 +622,6 @@ theorem the_same_original_spectral_heat_gives_the_identity_dimension :
   intro C₀ hChosen6
   refine Exists.elim hChosen6 ?_
   intro C₁ hChosen7
-  run_tac do liftM (recordBoundary "ACTUAL_B764_GLOBAL_EXISTENTIALS_OPENED")
   have hPhysical := hChosen7.1
   have hChosenAnd1 := hChosen7.2
   have hSpectral := hChosenAnd1
@@ -648,14 +631,12 @@ theorem the_same_original_spectral_heat_gives_the_identity_dimension :
   have hGeometry := hPhysical.2.2.2.2.2.2.2.2.2.1
   refine ⟨k,a,ρ,Uloc,R,C₀,C₁,?_,?_⟩
   · same_original hPhysical
-  run_tac do liftM (recordBoundary "WHOLE_ORIGINAL_B764_PHYSICAL_WITNESS_RETAINED")
   obtain ⟨Bschur,hBschur,W,hW₀,hWJoint,hWRec,hHeatCont,hHeatProj,hVolterra,hSupport,
     hDiagonal,hGaussian,hAlpha,B,hB,hRemainder⟩ := hSpectral
   refine ⟨Bschur,hBschur,W,hW₀,hWJoint,hWRec,hHeatCont,hHeatProj,hVolterra,hSupport,
     hDiagonal,hGaussian,hAlpha,B,hB,hRemainder,?_⟩
   intro V Ktensor wedge tr heatIntegral ν Vminus hFinite rep hVminus hSpectralTrace
   letI : FiniteDimensional ℂ Vminus := hFinite
-  run_tac do liftM (recordBoundary "ORIGINAL_DIAGONAL_REMAINDER_AND_SPECTRAL_IDENTITY")
   have hIdentity :=
     S4OriginalIdentityHeatIntegralGivesItsCurvatureAndKernelDimension.the_original_identity_heat_integral_gives_its_curvature_and_kernel_dimension.{u}
       E A hA hLeib n k Ga Heat ρ Uloc hρSmooth hWeights hCoefficients hHeatCont
@@ -688,7 +669,6 @@ theorem the_same_original_spectral_heat_gives_the_identity_dimension :
           (congrArg Linv (hDiagonalMap y hy)).symm.trans (hLinvForward (0,y) hz)
         have hb0 : N (0,y) ∈ (S4LocalTwistedCharts.fundamentalChart E q).baseSet :=
           (hBase (0,y) hz).1.2
-        run_tac do liftM (recordBoundary "SAME_ACTIVE_CUTOFF_AND_NORMAL_CENTRE")
         obtain ⟨_,_,_,_,hFramePack,hPotential⟩ := hLocalOp
         obtain ⟨hNSmooth,hSlice,hΓg,hΛ,JL,Jinv,hJL,hJinv,hJLeft,hJRight,hJEquiv,hJValues,hJConnection⟩ := hFramePack
         obtain ⟨Vpot,hVpot,hPotValue,_,hAN,hANNe,hGi,hLc,_,_,_,_,_,_,_,hMatrixJet⟩ := hPotential
@@ -724,7 +704,6 @@ theorem the_same_original_spectral_heat_gives_the_identity_dimension :
               (hJConnection z hz' i v)
         have hUnit := fun z hz' => And.intro (hRparValues z hz').1 (hRparValues z hz').2.1
         have hOde := fun z hz' => (hRparValues z hz').2.2
-        run_tac do liftM (recordBoundary "SAME_SLICED_GAUGE_CONNECTION_AND_MATRIX_JETS")
 
         let B₄ := Fin 2 × Fin 2
         let C₄ := EuclideanSpace ℂ B₄
@@ -743,7 +722,6 @@ theorem the_same_original_spectral_heat_gives_the_identity_dimension :
             hCut j (y,y)
           rw [← hCentre, hχ, hLinvDiag, one_smul] at hVal
           simpa only [ContinuousLinearMap.comp_assoc] using hVal
-        run_tac do liftM (recordBoundary "SAME_U_LOC_ACTUAL_DIAGONAL_EXACT_CUTOFF")
         have hCutTraces :=
           S4ActualCutDiagonalHeatReadsOriginalCurvatureWedge.the_actual_cut_diagonal_heat_uses_the_original_curvature_wedge.{u}
             E q q c N (by same_original hN) A hA hLeib r Y hr hrHalf Metric.isOpen_ball
@@ -764,15 +742,11 @@ theorem the_same_original_spectral_heat_gives_the_identity_dimension :
             (by
               intro j
               simpa only [ContinuousLinearMap.comp_assoc] using hCutDiag j) hb0
-        run_tac do liftM (recordBoundary "ACTUAL_B771_SAME_ACTIVE_PATCH_CURVATURE_WEDGE")
         obtain ⟨frame,_,hOrient,hOrtho,hZero,hOne,hTwo⟩ := hCutTraces
         rw [← hNx]
         exact ⟨q,hb0,frame,hOrient,hOrtho,hZero,hOne,hTwo⟩)
       B hB hRemainder ν Vminus rep hSpectralTrace
-  run_tac do liftM (recordBoundary "ACTUAL_B772_SAME_INTEGRAL_AND_NEGATIVE_DIMENSION")
   same_original hIdentity
 
-run_cmd recordBoundary "ORIGINAL_SPECTRAL_HEAT_IDENTITY_DIMENSION_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatSuppliesTheIdentityDimension

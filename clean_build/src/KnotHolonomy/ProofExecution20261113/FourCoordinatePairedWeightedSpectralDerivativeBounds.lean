@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.FourCoordinatePairedWeightedSpectralChart
 import KnotHolonomy.ProofExecution20261113.FourCoordinatePairedLocalSpectralSmoothEstimate
-import KnotHolonomy.ProofExecution20261113.FourCoordinatePairedSpectralInteriorWordRegularity
 import KnotHolonomy.ProofExecution20261113.FourCoordinateCompactSpectralDerivativeBounds
 
 noncomputable section
@@ -14,20 +13,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 1450000
 
 
-private def b621Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B621:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7a0db84bf7f0_B621_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B621" then
-    IO.FS.withFile "B621_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b621Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinatePairedWeightedSpectralDerivativeBounds
 
@@ -83,7 +68,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
   obtain ⟨R, M₀, Cw, A', B', hR, hM₀, hCw, hClosed, hA', hB', hSmall, hBoundB, hConvert⟩ :=
     FourCoordinatePairedWeightedSpectralChart.original_paired_weighted_spectral_tests_give_same_local_unweighted_equations_and_norm
       O c hO hc A B hA hB ell hell hEll w hw hwpos hPair
-  run_tac do liftM (b621Boundary "ACTUAL_ORIGINAL_WEIGHTED_CHART_CONVERSION")
   let r : ℝ := R / 2
   have hr : 0 < r := half_pos hR
   have hrR : r < R := half_lt_self hR
@@ -105,7 +89,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
   have hWords :=
     FourCoordinatePairedSpectralInteriorWordRegularity.original_local_paired_spectral_cutoff_has_all_words_and_polynomial_l2_bound
       c R hR A' B' hSmoothA' hSmoothB' A₀ ell M₀ hell hM₀ hEll hSmall hBoundB chi hchi hchiC hchiU
-  run_tac do liftM (b621Boundary "SAME_RADIUS_CUTOFF_AND_FOURIER_CONSTANT")
   refine ⟨r, chi, hr, hSmallBall, hchi, hchiC, hchiO, hPlateau, ?_⟩
   intro n
   obtain ⟨m, CW, hCW, hAtOrder⟩ := hWords (n + 6)
@@ -125,7 +108,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
   let Lwords := (CW * (1 + |lam|) ^ m) * (Cw * L)
   have hLwords : 0 ≤ Lwords :=
     mul_nonneg (mul_nonneg hCW0 (pow_nonneg (by positivity) _)) hCL
-  run_tac do liftM (b621Boundary "SAME_FIELDS_AT_ORIGINAL_ORDER_PLUS_SIX")
   intro s
   obtain ⟨hvs, hvc, hvK, hvAE, _⟩ := hBaseResult s
   refine ⟨hvs, hvc, hvK, hvAE, ?_⟩
@@ -141,13 +123,11 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
         obtain ⟨hMem, hSupport, _⟩ := hNormK s a ha
         exact ⟨hMem, hSupport⟩)
       (W s) (hRoot s) (hWordNorm s) (hWordWeak s)
-  run_tac do liftM (b621Boundary "ACTUAL_B620_SAME_INVERSE_FOURIER_DERIVATIVES")
   intro word hword x
   calc
     ‖(word.foldr (fun i g y => fderiv ℝ g y (basis i)) (v s)) x‖ ≤ CF * Lwords :=
       (hDerivative word hword).2.2 x
     _ = (C₀ * (1 + |lam|) ^ m) * L := by dsimp only [C₀, Lwords]; ring
 
-run_cmd b621Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePairedWeightedSpectralDerivativeBounds

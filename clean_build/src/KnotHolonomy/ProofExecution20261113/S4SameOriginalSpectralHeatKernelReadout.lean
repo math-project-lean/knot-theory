@@ -14,21 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatKernelRe
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B683:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2490465bd848_B683_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B683" then
-    IO.FS.withFile "B683_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev heatWeight {ι : Type v} (ev : ι → ℝ) (t : ℝ) (i : ι) : ℝ :=
   Real.exp (-t * (ev i)^2)
@@ -91,7 +76,6 @@ private theorem multiplier_positive_real_expansion
   simpa only [heatWeight, Real.coe_toNNReal _ ht.le] using
     multiplier_basis_expansion b ev T hDiag (Real.toNNReal t) f
 
-run_cmd recordBoundary "ACTUAL_COORDINATES_AND_SPECTRAL_EXPANSION"
 
 private theorem selfadjoint_inner {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [CompleteSpace F] (P : F →L[ℂ] F) (hP : P.adjoint = P) (a b : F) :
@@ -113,7 +97,6 @@ private theorem projected_both_endpoints {F : Type*} [NormedAddCommGroup F] [Nor
         rw [ContinuousLinearMap.comp_assoc A (K.comp B) B, ContinuousLinearMap.comp_assoc K B B, hB]
       _ = K := h
 
-run_cmd recordBoundary "TWO_ENDPOINTS_FROM_SAME_SANDWICH"
 
 theorem the_same_actual_spectral_multiplier_has_the_literal_projected_heat_kernel_readout :
     letI : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace;
@@ -191,7 +174,5 @@ theorem the_same_actual_spectral_multiplier_has_the_literal_projected_heat_kerne
       (multiplier_positive_real_expansion b ev T hDiag)
   exact ⟨hCoe,hBasis,hStrong,hExpansion,hMajorant.2,hEndpoints,hRead⟩
 
-run_cmd recordBoundary "ACTUAL_B480_B575_SAME_HEAT_READOUT_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameOriginalSpectralHeatKernelReadout

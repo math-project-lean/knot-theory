@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOrbitOverlapLimitsSupplyTheirActualNativeRows
-import KnotHolonomy.ProofExecution20261113.OriginalExhaustedCoulombOverlapKeepsItsActualWeakJet
 
 noncomputable section
 open Set Filter MeasureTheory Matrix

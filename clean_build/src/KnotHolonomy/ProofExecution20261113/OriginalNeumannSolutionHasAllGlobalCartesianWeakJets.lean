@@ -16,12 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNeumannSolutionHasAllGloba
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1012:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_FOUR_PUBLISHED_COVER_AND_JET_PARENTS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -116,7 +110,6 @@ private theorem glue_local_arrays {ι : Type} [Fintype ι] (patch : ι → Set X
   have hw : ([j] : Word).length ≤ N+1 := by simp
   exact ((hLocalZ i [j] hw).trans (hRead i [j] hw)).trans ((localJets i).readGrad j)
 
-run_cmd recordBoundary "SAME_FINITE_LOCAL_WORD_VALUES"
 
 private theorem finite_interior_balls {C : Set X} (hC : IsCompact C) (hCB : C ⊆ B) (q : ℝ) (hq : 0 < q) :
     ∃ δ : ℝ, ∃ centers : Finset X, 0 < δ ∧
@@ -271,6 +264,5 @@ let E4 := S4StereographicMetric.E4;
     intro w hw
     exact weak_readback (hRows w (by omega)).2.2.1 EventuallyEq.rfl (fun j => (hStep w (by omega) j).symm)
 
-run_cmd recordBoundary "SAME_GLOBAL_VALUE_AND_FIRST_CARTESIAN_JETS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNeumannSolutionHasAllGlobalCartesianWeakJets

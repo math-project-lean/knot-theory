@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularHighNativeReturn
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1475:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_548cfcd474b0_B1475_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS"
 
 private theorem cutoff_quotient_extends_smoothly
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -59,7 +47,6 @@ private theorem cutoff_quotient_extends_smoothly
     by_contra hzQ
     exact hz (hOff z hzQ)
 
-run_cmd recordBoundary "SMOOTH_RECIPROCAL_CUTOFF"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -230,7 +217,6 @@ theorem the_actual_regular_high_native_return_has_the_same_normalized_zeroth_val
       (div_mul_cancel₀ (β q) (hweightPos q).ne')
   exact hValue.trans (Eventually.of_forall (congrFun (congrArg native0 hTensor)))
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_regular_high_native_return_has_the_same_normalized_zeroth_value
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularHighNativeReturnHasTheSameNormalizedCutoff

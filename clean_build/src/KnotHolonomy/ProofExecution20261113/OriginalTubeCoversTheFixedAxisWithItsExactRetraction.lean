@@ -12,12 +12,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalTubeCoversTheFixedAxisWithItsExactRetraction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B887:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B836_B883_PARENTS"
 
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E4 := S4StereographicMetric.E4
@@ -173,7 +167,6 @@ private theorem quotient_radius (ν : ℕ) (x : E4) :
     radius (read (Q ν x)) = radius (read x) :=
   powerPair_radius ν (read x)
 
-run_cmd recordBoundary "ACTUAL_GENERATOR_AND_NATIVE_NORMAL_COORDINATES"
 
 theorem the_original_tube_covers_the_fixed_axis_with_its_exact_retraction :
 let E2 := EuclideanSpace ℝ (Fin 2);
@@ -329,6 +322,5 @@ let radial := fun x : E4 => (!₂[0,0,x 2,x 3] : E4);
   obtain ⟨hLeft,hTx,hProj⟩ := (hR c).2.2.1 x hx
   exact ⟨hLeft,hTx,hProj,hProj.trans (hCenter c (base x)).symm⟩
 
-run_cmd recordBoundary "SAME_AXIS_COVER_AND_EXACT_RETRACTION"
 
 end KnotHolonomy.ProofExecution20261113.OriginalTubeCoversTheFixedAxisWithItsExactRetraction

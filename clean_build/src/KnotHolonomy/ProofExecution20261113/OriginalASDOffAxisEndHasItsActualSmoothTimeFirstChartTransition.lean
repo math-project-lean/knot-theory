@@ -5,7 +5,7 @@ noncomputable section
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisEndHasItsActualS
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1285:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_06bf39450208_B1285_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem spatialDerivativeEquiv
     (sigma : OpenPartialHomeomorph (Model 3) (Model 3))
@@ -59,7 +47,6 @@ private theorem spatialDerivativeEquiv
     (LinearMap.ker_eq_bot.mpr hInj) (LinearMap.range_eq_top.mpr hSurj)
   exact ⟨L, by simpa only [L, ContinuousLinearEquiv.coe_ofBijective] using hA⟩
 
-run_cmd recordBoundary "SPATIAL_DERIVATIVE_EQUIV"
 
 private theorem smoothInverseOnOpen
     (f : Model 4 → Model 4) (D : Set (Model 4)) (hD : IsOpen D)
@@ -88,7 +75,6 @@ private theorem smoothInverseOnOpen
   obtain ⟨M, hM⟩ := hRegular (h.symm y) hyD
   exact (h.contDiffAt_symm hy hM (hf.contDiffAt (hD.mem_nhds hyD))).contDiffWithinAt
 
-run_cmd recordBoundary "OPEN_RESTRICTION_SMOOTH_INVERSE"
 
 private theorem timeFirstTransition
     (pack : (Model 3 × ℝ) ≃L[ℝ] Model 4)
@@ -185,7 +171,6 @@ private theorem timeFirstTransition
         (hEq.fderiv_eq.trans (proj3.hasFDerivAt.comp x hsDx).fderiv)
     exact congrArg (fun A : Model 4 →L[ℝ] ℝ => A v) hDeriv
 
-run_cmd recordBoundary "TIME_FIRST_TRANSITION_AND_DERIVATIVES"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -254,7 +239,6 @@ theorem the_same_off_axis_end_chart_has_a_smooth_time_first_inverse :
   refine ⟨O,b,t,a,?_⟩
   intro c split ep
   refine ⟨hO,hzO,hOΩ,hbz,htz,hData,hb,hSplit,hBij,hD,?_⟩
-  run_tac liftM (recordBoundary "ORIGINAL_B1207_WITNESS_RETAINED")
   intro sigma hSigma hInv hzSigma
   obtain ⟨_,E,hCoor,_,_,_,_,_⟩ :=
     OriginalASDArclengthSpaceTimeHasItsActualAmbientFourCoordinates.the_actual_arclength_time_product_is_the_same_ambient_weak_jet_chart.{0}
@@ -264,9 +248,7 @@ theorem the_same_off_axis_end_chart_has_a_smooth_time_first_inverse :
   have hPack (v : Model 3 × ℝ) :
       (pack v).ofLp 0 = v.2 ∧ ∀ j : Fin 3, (pack v).ofLp j.succ = v.1.ofLp j :=
     hCoor (WithLp.toLp 2 (v.2,v.1))
-  run_tac liftM (recordBoundary "ORIGINAL_B1267_COORDINATE_PACKING")
   exact timeFirstTransition pack hPack split height O hO hzO hSplit hBij
     (fun x hx => (hData x hx).2.2.2) sigma hSigma hInv hzSigma
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisEndHasItsActualSmoothTimeFirstChartTransition

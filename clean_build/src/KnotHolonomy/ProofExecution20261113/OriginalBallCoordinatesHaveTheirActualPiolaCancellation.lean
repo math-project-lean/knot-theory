@@ -51,7 +51,7 @@ def ExpectedActualDensityInverseColumnIsDivergenceFree : Prop :=
       (∀ i : Fin 4, DifferentiableAt ℝ (densityInverseEntry D i k) q) ∧
       (∑ i : Fin 4, fderiv ℝ (densityInverseEntry D i k) q (flatBasis i)) = 0
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option maxHeartbeats 300000
 

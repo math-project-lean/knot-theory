@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.CompletionNormalMetricSeam
 import KnotHolonomy.ProofExecution20261113.CompletionNormalMetricBackground
-import KnotHolonomy.ProofExecution20261113.CompletionNativeEndNormalMetric
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Topology.Compactness.Paracompact

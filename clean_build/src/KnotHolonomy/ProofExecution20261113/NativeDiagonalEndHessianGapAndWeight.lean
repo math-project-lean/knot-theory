@@ -1,7 +1,5 @@
 import KnotHolonomy.Dots.Development.FixedConeFamilyBridge.NativeSelfAdjoint
 import KnotHolonomy.Dots.Development.FixedConeFamilyBridge.NativeReferenceCompactness
-import KnotHolonomy.Dots.Development.FixedConeFamilyBridge.NativeBoundedRealization
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeReferenceGraph
 import KnotHolonomy.Handoff20261011.NativeGraphCompactDomainTransfer
 import KnotHolonomy.Handoff20261011.ClosedGraphCompactRange
 
@@ -20,21 +18,6 @@ attribute [local instance]
 
 namespace KnotHolonomy.ProofExecution20261113.NativeDiagonalEndHessianGapAndWeight
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B694:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a7a73993d371_B694_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B694" then
-    IO.FS.withFile "B694_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem orthogonal_gap_from_closed_graph_bound
     {L : Type*} [NormedAddCommGroup L] [InnerProductSpace ℝ L]
@@ -78,7 +61,6 @@ private theorem admissible_fraction_of_gap (η : ℝ) (hη : 0 < η) :
     (min_le_left _ _).trans_lt (by linarith),
     (min_le_right _ _).trans_lt (by linarith)⟩
 
-run_cmd recordBoundary "CLOSED_GRAPH_ORTHOGONAL_GAP_CONVERSION"
 
 open KnotHolonomy.Dots.Development.SingularAnalysis.SU2HilbertTrace
 
@@ -112,7 +94,6 @@ private theorem original_constant_cartan_is_native_parallel
     (fun _ : Complement K => hColor) p v mdifferentiableAt_const, hZero, map_zero]
 end
 
-run_cmd recordBoundary "ACTUAL_CONSTANT_CARTAN_PARALLEL"
 
 set_option backward.isDefEq.respectTransparency false in
 theorem the_actual_diagonal_collar_hessian_has_its_native_cartan_mode_and_an_admissible_gap :
@@ -158,7 +139,6 @@ theorem the_actual_diagonal_collar_hessian_has_its_native_cartan_mode_and_an_adm
     rw [← hMax]
     change (u,v) ∈ ((maximalHessian K hν z₀ A hA hreg).graph : Set (L × L)) ↔ _
     rw [maximalHessian_graph K hν z₀ A hA hreg]
-  run_tac do liftM (recordBoundary "ACTUAL_MINIMAL_MAXIMAL_AND_WEAK_GRAPH")
   have hn : n ≠ 0 := by exact_mod_cast hν.ne'
   have hwidth : 1 < (n : ℝ) * (b-a) :=
     (div_lt_iff₀ (sub_pos.mpr hab)).mp ((le_max_left _ _).trans_lt hlarge)
@@ -178,7 +158,6 @@ theorem the_actual_diagonal_collar_hessian_has_its_native_cartan_mode_and_an_adm
       K hν z₀ A hA hreg (referenceConnection K (q : ℝ))
       (referenceConnection_mem_su2 K (q : ℝ)) (referenceConnection_contMDiff K (q : ℝ))
       (hDomReference.trans hDomCollar).symm.le hCompactQ
-  run_tac do liftM (recordBoundary "ACTUAL_RATIONAL_REFERENCE_TRANSFER")
   have hCartanNonzero : cartan ≠ 0 := referenceStabilizerH_ne_zero K hν z₀ b₀
   have hCartanClosed : (cartan, (0 : L)) ∈ closedCompactHessianGraph K hν z₀ A hA hreg :=
     smoothParallel_mem_closedCompactHessianGraph K hν z₀ A hA hreg
@@ -194,7 +173,6 @@ theorem the_actual_diagonal_collar_hessian_has_its_native_cartan_mode_and_an_adm
     have hd : cartan ∈ T.domain := hu ▸ u.property
     have hu' : (⟨cartan,hd⟩ : T.domain) = u := Subtype.ext hu.symm
     exact ⟨hd, (congrArg T hu').trans hTu⟩
-  run_tac do liftM (recordBoundary "ORIGINAL_NONZERO_CARTAN_IN_KERNEL")
   let G := nativeClosedGraph K hν z₀ A hA hreg
   have hCompactG :
       IsCompactOperator (KnotHolonomy.Handoff20261011.ClosedGraphCompactRange.closedGraphValue G) :=
@@ -206,7 +184,5 @@ theorem the_actual_diagonal_collar_hessian_has_its_native_cartan_mode_and_an_adm
     C⁻¹,hη,orthogonal_gap_from_closed_graph_bound T G rfl C hC hEstimate,
     admissible_fraction_of_gap C⁻¹ hη⟩
 
-run_cmd recordBoundary "ACTUAL_HESSIAN_AND_ADMISSIBLE_CAP_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.NativeDiagonalEndHessianGapAndWeight

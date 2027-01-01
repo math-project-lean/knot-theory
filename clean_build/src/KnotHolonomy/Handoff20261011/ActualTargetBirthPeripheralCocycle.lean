@@ -1,6 +1,5 @@
 import KnotHolonomy.Handoff20261011.BirthPeripheralRootCocycle
 import KnotHolonomy.Handoff20261011.ActualTargetBirthMeridional
-import KnotHolonomy.Dots.Development.FlatCorrespondence.RadialPeripheralMeridian
 
 /-!
 # Actual target peripheral normalization at the same physical birth baseline

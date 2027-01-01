@@ -12,7 +12,7 @@ open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators InnerPro
 open scoped BoundedContinuousFunction NNReal Pointwise
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
@@ -25,20 +25,6 @@ private abbrev Operator := Coordinates →L[ℂ] Coordinates
 private abbrev Field := E4 → Coordinates
 private abbrev volume4 : Measure E4 := volume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B429:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bcc86334f6dd_B429_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B429" then
-    IO.FS.withFile "B429_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev direction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 4) (f : E4 → F) (x : E4) : F := fderiv ℝ f x (basis i)
@@ -127,7 +113,6 @@ private theorem local_kernel_of_cutoff {U : Set E4} {A A' : Fin 4 → E4 → Ope
   rw [hLeft, hRight, integral_zero'] at hEq
   exact ⟨hInt, hEq.symm⟩
 
-run_cmd recordBoundary "ORIGINAL_UNWEIGHTED_TESTS_READY"
 
 private theorem controlled_ball {V : Set E4} {c : E4} {ellipticity : ℝ}
     {A' : Fin 4 → E4 → Operator} {B' : E4 → Operator}
@@ -178,7 +163,6 @@ private theorem fixed_plateau {V : Set E4} {c : E4} {δ : ℝ} (hδ : 0 < δ)
       rfl
     simp only [direction, hZero, zero_apply]
 
-run_cmd recordBoundary "ORIGINAL_COEFFICIENT_AND_PLATEAU_BALL_READY"
 
 theorem original_weighted_weak_dirac_kernel_smooth_representative :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -259,6 +243,5 @@ theorem original_weighted_weak_dirac_kernel_smooth_representative :
   exact (withDensity_absolutelyContinuous (volume4.restrict (Metric.ball c r))
     (fun x : E4 => ENNReal.ofReal (w x))).ae_eq hvAE
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeightedWeakDiracKernelSmoothRepresentative

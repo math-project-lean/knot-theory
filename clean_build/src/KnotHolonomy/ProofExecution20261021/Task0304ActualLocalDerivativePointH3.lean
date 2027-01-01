@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualEuclideanRelativeH3
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSingularRelativePair
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Normed.Operator.NormedSpace

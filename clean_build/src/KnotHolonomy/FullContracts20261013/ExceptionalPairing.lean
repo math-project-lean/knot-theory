@@ -3,7 +3,6 @@ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Simplex
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
 import KnotHolonomy.Handoff20261011.IntegralHurewiczSphereOutwardAtlas
 import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalOrientationCoefficients
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalProperSmoothEmbedding
 
 /-!
 Actual integral topology and intersection output for the fixed compact blow-up.

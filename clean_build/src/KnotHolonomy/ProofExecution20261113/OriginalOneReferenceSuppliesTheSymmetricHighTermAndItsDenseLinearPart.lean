@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheSameHighQuadraticTermHasItsPhysicalSymmetricPolarization
-import KnotHolonomy.ProofExecution20261113.OriginalTheActualGaugeLeavesOnlyOneExteriorEquationForTheLowReference
 
 noncomputable section
 set_option autoImplicit false

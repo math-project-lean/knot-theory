@@ -1,7 +1,6 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.PullbackMeridionalConstraint
 import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementSmoothObstruction
 import KnotHolonomy.Dots.Development.ReferenceConnection.MeridianHolonomy
-import KnotHolonomy.Topology.CircleFundamentalGroup
 
 /-!
 # The actual native meridian-only boundary condition

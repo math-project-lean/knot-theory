@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyHasItsExactTw
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1145:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_13af5a66fd85_B1145_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem scalar_neumann_inverse {W : Type u} [NormedAddCommGroup W] [NormedSpace ℝ W]
     [CompleteSpace W] (E : W →L[ℝ] W) (r : ℝ) (hE : ‖E‖ ≤ r) (hr : r < 1) :
@@ -56,9 +44,7 @@ private theorem scalar_neumann_inverse {W : Type u} [NormedAddCommGroup W] [Norm
   apply (le_div_iff₀ (sub_pos.mpr hr)).2
   nlinarith only [hRNorm]
 
-run_cmd recordBoundary "ACTUAL_REAL_NEUMANN_RIGHT_AND_LEFT_INVERSE_NORM"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 theorem same_frozen_scalar_H2_graph_gives_both_exact_actual_body_parametrix_defects :
 ∀ (W : Type u) [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W],
@@ -110,7 +96,6 @@ theorem same_frozen_scalar_H2_graph_gives_both_exact_actual_body_parametrix_defe
       _ ≤ ∑ _i : Fin 4, ∑ _j : Fin 4, ε := Finset.sum_le_sum (fun i _ => by
         exact (norm_sum_le Finset.univ _).trans (Finset.sum_le_sum (fun j _ => hTerm i j)))
       _ = 16 * ε := by norm_num [Finset.sum_const,nsmul_eq_mul,Fintype.card_fin] <;> ring
-  run_tac liftM (recordBoundary "SAME_MASS_COMPENSATOR_AND_ALL_SIXTEEN_PRINCIPAL_TERMS")
   obtain ⟨R,hLeft,hRight,hRNorm⟩ := scalar_neumann_inverse E (16*ε) hE hSmall
   have hLeftVal : R.comp P = I + R.comp K := by
     rw [hSplit,ContinuousLinearMap.comp_add,hLeft]
@@ -131,7 +116,5 @@ theorem same_frozen_scalar_H2_graph_gives_both_exact_actual_body_parametrix_defe
   exact ⟨hSplit,hK,R,hLeft,hRight,hRNorm,hLeftDefect,hRightDefect,
     hCLeft,hCRight,hJ.comp_clm R,fun i => (hD i).comp_clm R⟩
 
-run_cmd recordBoundary "EXACT_BOTH_PERIODIC_PARAMETRIX_DEFECTS_AND_COMPACT_RESTORATIONS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyHasItsExactTwoPeriodicParametrixDefects

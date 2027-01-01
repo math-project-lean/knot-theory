@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheOneHigherTargetReadsTheActualWeightedQuadraticTerm
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002RealizationDifferentialRows
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002LowRealizations
 
 noncomputable section
 open Set Function Filter MeasureTheory Manifold Bundle

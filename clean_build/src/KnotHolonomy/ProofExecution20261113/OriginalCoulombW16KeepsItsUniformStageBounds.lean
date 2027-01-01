@@ -68,7 +68,7 @@ def ExpectedActualCoulombW16HasUniformPhysicalStageConstants : Prop :=
               actualAd (U x) (F i j x)) →
           SamePhysicalLocalW16 b a a₄ d E (8 * D) Q C₃ C₆ C_sec M
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 open scoped NNReal
 

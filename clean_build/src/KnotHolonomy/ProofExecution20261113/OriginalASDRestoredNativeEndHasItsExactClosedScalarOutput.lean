@@ -1,9 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualPhysicalEndHasItsSpectralGreenIdentity
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedScalarOperatorIsDeterminedByTheSamePhysicalGreenTests
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetReadsAndExtendsItsActualEndColors
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndSquareWeightsHaveTheSameExactTimeProfiles
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRestoresItsActualCompactCores
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeCovariantJetSupportIsDeterminedByItsZeroRead
 
 noncomputable section
@@ -25,18 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRestoredNativeEndHasIts
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1339:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0efd4367ca60_B1339_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 elab "actualGreen1339% " key:str : term => do
   let root := Lean.Name.num
@@ -138,7 +123,6 @@ private theorem prod_ae_zero_before
     exact imp_iff_not_or
   exact (Measure.ae_prod_iff_ae_ae hMeas).mpr ((Measure.ae_ae_comm hMeas).mpr h)
 
-run_cmd recordBoundary "PHYSICAL_FRAME_INTEGRAL_AND_PRODUCT_SUPPORT_HELPERS"
 
 set_option linter.style.haveILetI false in
 theorem the_same_far_physical_native_return_has_the_literal_normal_graph_load :
@@ -361,7 +345,6 @@ theorem the_same_far_physical_native_return_has_the_literal_normal_graph_load :
     hPhysical e hν z₀ basis freq C ι hι hFreq hRot hClosed hSym hModes TB hTB hFinite
       T0 Tt Ttt Tww Bop hT0 hTt hTtt hTww hBop
   refine ⟨Full,Local,hNorm,hFull,hLocal,?_⟩
-  run_tac liftM (recordBoundary "SAME_SPECTRAL_COLORS_AND_ACTUAL_CYLINDER")
   intro μp Cores Native Jet coreJet Tensor Z zeroRead H0 A0 Far
     ColorFrame Extend hFrame hExtend X Y hX hY E0 hE0 N0 hN0
   let Eb := S.bundle
@@ -460,7 +443,6 @@ theorem the_same_far_physical_native_return_has_the_literal_normal_graph_load :
       · intro p hp
         exact (actualCore1339%) g Dref.val b v hKc.isClosed.isOpen_compl hvZero j p hp
     exact ⟨⟨⟨v,hSmooth,fun j => hJ j.val⟩,hOrb⟩,rfl⟩
-  run_tac liftM (recordBoundary "ALL_ORIGINAL_COMPACT_SMOOTH_TESTS_HAVE_NATIVE_ORDER_TWO_CORES")
   have hFarCl : IsClosed Far :=
     (actualFarAmbient_isClosed disk e 2 (by norm_num)).preimage continuous_subtype_val
   have hFarSub : Far ⊆ region e := by
@@ -548,7 +530,6 @@ theorem the_same_far_physical_native_return_has_the_literal_normal_graph_load :
       simpa only [dite_eq_right hpr] using he
   have hxFar := hFarExtend (T0 f) (hSmall.mono fun _ hp ht => (hp ht).1)
   have hyFar := hFarExtend (Bop f) (hSmall.mono fun _ hp ht => (hp ht).2)
-  run_tac liftM (recordBoundary "LITERAL_INPUT_AND_LOAD_VANISH_OFF_THE_ACTUAL_FAR_END")
   have hZeroTest : Test ∅ 0 :=
     ⟨CovariantSobolev.SmoothTensor_zero ad 0,∅,isCompact_empty,empty_subset _,fun _ _ => rfl⟩
   have hAdjZero : adjTest 0 = 0 := by
@@ -627,7 +608,6 @@ theorem the_same_far_physical_native_return_has_the_literal_normal_graph_load :
         change (paired (Local 0 (T0 f) p) (Local 1 (T0 f) p)
           (readColor (adjTest sZero.val.val) p) (readColor (adjTest s.val.val) p)).re = _
         simp only [hReal,hs,hsZero,hAdjZero,hRead,hReadZero,inner_zero_right,zero_add] <;> rfl
-  run_tac liftM (recordBoundary "EXACT_ORIGINAL_REGIONAL_REAL_GREEN_FROM_TWO_SPECTRAL_COLORS")
   have hRegionEq := hUnique (region e) (hOpen e) x y hRegional
   have hComplementEq := hUnique Farᶜ hFarCl.isOpen_compl x y (by
     intro v hv
@@ -655,7 +635,5 @@ theorem the_same_far_physical_native_return_has_the_literal_normal_graph_load :
   · exact hp (hFarSub hpf)
   · exact hc hpf
 
-run_cmd recordBoundary "SAME_NATIVE_CLOSED_OUTPUT_ON_THE_FULL_PHYSICAL_DOMAIN"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRestoredNativeEndHasItsExactClosedScalarOutput

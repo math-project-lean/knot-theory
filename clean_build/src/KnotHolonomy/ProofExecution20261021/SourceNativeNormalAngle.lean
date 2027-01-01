@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceNativeTubeTransition
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeReferenceCoefficients
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Star
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -22,11 +21,6 @@ open KnotHolonomy.ProofExecution20261021
 open SourceMarkedFamilyAlignment
 open KnotHolonomy.Dots.Development
 open KnotHolonomy.Dots.Development.SphereIntegration
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceNativeNormalAngle.LAST.txt" "NORMAL_ANGLE_START_NOT_PASS")
-  Lean.logInfo "NORMAL_ANGLE_START_NOT_PASS"
 
 /-- Actual radius from the original R1 existence proof, no supplied radius input. -/
 def angleRadius (m : ℕ) (hm : 2 ≤ m) : ℝ :=
@@ -227,10 +221,6 @@ theorem phaseMaurer_contMDiff (m : ℕ) (hm : 2 ≤ m) :
   have hp := complexMul_contMDiff.contMDiffAt.comp u (hinv.prodMk_space (hv u))
   exact (Complex.imCLM.contMDiff.contMDiffAt.comp u hp)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeNormalAngle.LAST.txt" "NORMAL_ANGLE_A0_JOINT_SMOOTH_WRITTEN_NOT_PASS")
-  Lean.logInfo "NORMAL_ANGLE_A0_JOINT_SMOOTH_WRITTEN_NOT_PASS"
-
 /- The following helpers are proved from the existing real calculus API.
 They are not additional hypotheses on the actual transition. -/
 private theorem mvfderiv_linear_apply
@@ -370,9 +360,6 @@ private theorem logarithmicProduct_im (C Z Q dC dZ dQ : ℂ)
   change (C⁻¹ * dC).im + -(Z⁻¹ * dZ).im + (Q⁻¹ * dQ).im = _
   ring
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeNormalAngle.LAST.txt" "NORMAL_ANGLE_A1_A2_CALCULUS_WRITTEN_NOT_PASS")
-  Lean.logInfo "NORMAL_ANGLE_A1_A2_CALCULUS_WRITTEN_NOT_PASS"
 /-- Original actual angular covector identity on the actual punctured source tube. -/
 theorem normalTheta_pullback (m : ℕ) (hm : 2 ≤ m) (p : Source)
     (hp : p ∈ (angleSourceOpen m hm : Set Source)) (v : TangentSpace sourceModel p) :
@@ -482,10 +469,6 @@ theorem sourceAngular_pullback (m : ℕ) (hm : 2 ≤ m) (p : Source)
   rw [← hnormal]
   exact normalTheta_pullback m hm p hp v
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeNormalAngle.LAST.txt" "NORMAL_ANGLE_ORIGINAL_SOURCE_ANGULAR_WRITTEN_NOT_PASS")
-  Lean.logInfo "NORMAL_ANGLE_ORIGINAL_SOURCE_ANGULAR_WRITTEN_NOT_PASS"
-
 /-- Joint smoothness is on the actual punctured native source only. -/
 theorem nativeNormalAngle_contMDiffAt (m : ℕ) (hm : 2 ≤ m)
     (x : nativeTubeSourceOpen (sourceRepresentative m)) (hx : ‖x.val.2‖ < angleRadius m hm) :
@@ -547,7 +530,4 @@ theorem nativeAngular_pullback (m : ℕ) (hm : 2 ≤ m)
 #check (@KnotHolonomy.ProofExecution20261021.SourceNativeNormalAngle.nativeNormalAngle : ∀ (m : ℕ) (hm : 2 ≤ m) (x : nativeTubeSourceOpen (sourceRepresentative m)),
   ℝ)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeNormalAngle.LAST.txt" "NORMAL_ANGLE_WHOLE_NATIVE_TANGENT_SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "NORMAL_ANGLE_WHOLE_NATIVE_TANGENT_SOURCE_EOF_NOT_PASS"
 end KnotHolonomy.ProofExecution20261021.SourceNativeNormalAngle

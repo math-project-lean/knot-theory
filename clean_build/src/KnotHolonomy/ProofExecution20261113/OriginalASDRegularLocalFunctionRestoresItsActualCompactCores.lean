@@ -1,12 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDFiniteBodyAtlasUsesItsSameChosenRegularCells
-import KnotHolonomy.ProofExecution20261113.OriginalASDSameFullAxisScalarDescentsEnterTheMeasuredH2Core
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularBodyBumpsHaveTheirActualAmbientAndFullAxisReads
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -16,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRes
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1233:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_70230300a307_B1233_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 attribute [local instance] originalCoverAdjointNormedGroup originalCoverAdjointNormedSpace
@@ -100,7 +86,6 @@ private theorem weighted_jets_zero_on_open
 
 end Locality
 
-run_cmd recordBoundary "NATIVE_JET_LOCALITY_CHECKED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -300,7 +285,6 @@ theorem the_same_regular_local_function_zero_extends_to_the_actual_two_native_co
     by_contra h
     obtain ⟨v,hv⟩ := hq
     exact hv ((hT q v).trans (hZero q h))
-  run_tac liftM (recordBoundary "REGULAR_RESTORE_EXACT_READ_AND_COMPACT_ZERO_GERM")
   have hTZero (q : P) (hq : q ∉ H) : T q = 0 := by
     ext v
     rw [hT, hZero q hq]
@@ -348,7 +332,6 @@ theorem the_same_regular_local_function_zero_extends_to_the_actual_two_native_co
         · change originalActualOffAxisCoverTensor E J C 0 T y = 0
           simp [originalActualOffAxisCoverTensor,hyOff]
       exact (contDiffAt_const.congr_of_eventuallyEq hFzero).contDiffWithinAt
-  run_tac liftM (recordBoundary "SAME_RESTORED_TENSOR_SMOOTH_ACROSS_ALL_ORIGINAL_AXES")
   refine ⟨T,hT,hSmooth,hRead,hH,hSupp,?_⟩
   intro hAdj hTan
   have hFinite : μ H < ⊤ := by
@@ -417,14 +400,11 @@ theorem the_same_regular_local_function_zero_extends_to_the_actual_two_native_co
         filter_upwards [ae_restrict_mem hH.measurableSet] with q hq using hn q hq)
     rw [memLp_iff, ← eLpNorm_restrict_eq_of_support_subset hj.aestronglyMeasurable hSuppJet]
     exact memLp_iff.mp hJres
-  run_tac liftM (recordBoundary "SAME_MEASURED_CFC_JETS_FINITE_ON_COMPACT_REGULAR_SUPPORT")
   let core0 : ASDDomains.OrbifoldCore E J S.atlas g μ Aref Dref 0 0 :=
     ⟨⟨T,hSmooth,fun j => hJ j.val⟩,hOrb⟩
   let core2 : ASDDomains.OrbifoldCore E J S.atlas g μ Aref Dref 0 2 :=
     ⟨⟨T,hSmooth,fun j => hJ j.val⟩,hOrb⟩
   exact ⟨core0,core2,rfl,rfl⟩
 
-run_cmd recordBoundary "EXACT_TWO_CORES_RETAIN_SAME_RESTORED_SCALAR"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRestoresItsActualCompactCores

@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalImmersedDiskHasItsActualPositiveRadialNormalFrame
-import KnotHolonomy.Dots.SharedGeometry
-import KnotHolonomy.Family.KnotTubeMap
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.InnerProductSpace.Calculus

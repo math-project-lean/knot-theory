@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedScalarCon
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1411:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ad67be2493f8_B1411_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open scoped Matrix InnerProductSpace
@@ -155,7 +143,6 @@ theorem the_same_actual_scalar_connection_has_its_conjugate_regular_coordinate_n
       let target ← Lean.Meta.whnfR (← goal.getType)
       Lean.Elab.Tactic.replaceMainGoal [← goal.change target]
   intro _hGeom A DA ψ hw hwPos a V I Wd c U locWeight d bF read0 op tr N C Kmat
-  run_tac liftM (recordBoundary "ACTUAL_ORDINARY_CHART_AND_NATIVE_INPUTS_TYPED")
   let r := ASDDomains.coefficientDimension
   have hU : IsOpen U := AdjointTensorLocalOperator.chartDomain_isOpen E J a
   have ha : a ∈ c.source := mem_extChartAt_source a
@@ -183,13 +170,11 @@ theorem the_same_actual_scalar_connection_has_its_conjugate_regular_coordinate_n
     exact VaryingMetricGramSchmidt.normalizedFrame_pair c.target
       (CovariantSobolev.chartMetric g a) (ChartSmoothMetricFrame.actual_sym g a)
       (ChartSmoothMetricFrame.actual_pos g a) z hz.1 i j
-  run_tac liftM (recordBoundary "SAME_OPEN_CHART_WEIGHT_AND_POSITIVE_GRAM")
   refine ⟨hU, hCenter, hWeight, hPos, hKs, hKP, ?_, ?_⟩
   · intro T hT z hz
     change (locWeight z)⁻¹ • (bodyChart1411% "negTrace") r (op 1 (op 0 (fun x => locWeight x • read0 T x)) z) = _
     exact congrArg (fun v : Wd 0 => (locWeight z)⁻¹ • v)
       ((bodyChart1411% "actual_core_trace_read") E J g A.val.val DA a bF ψ hw T hT z hz)
-  run_tac liftM (recordBoundary "SAME_ACTUAL_WEIGHTED_CONNECTION_AND_NATIVE_TRACE")
   let X := Wd 0
   let Y := Wd 1
   let Z := Wd 2
@@ -217,7 +202,6 @@ theorem the_same_actual_scalar_connection_has_its_conjugate_regular_coordinate_n
     rw [AdjointTensorLocalOperator.principalMatrix_full_value]
     have h := (bodyChart1411% "leading_trace") r (fun l => C l i z) (fun l => C l j z) v
     exact h.trans (neg_smul _ _)
-  run_tac liftM (recordBoundary "ACTUAL_CHART_COEFFICIENTS_AND_HIGHEST_TRACE_TYPED")
   have hExp := (bodyChart1411% "weighted_second_expansion") (X := X) (Y := Y) (Z := Z) hU hWeight hPos
     (Pcoef 0) (Bcoef 0) (Pcoef 1) (Bcoef 1)
     (hPcoef 0) (hBcoef 0) (hPcoef 1) (hBcoef 1) ((bodyChart1411% "negTrace") r) Kmat hPrincipal
@@ -228,6 +212,5 @@ theorem the_same_actual_scalar_connection_has_its_conjugate_regular_coordinate_n
   rw [hOp 1, hOp 0]
   exact hEval f hf z hz
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedScalarConnectionHasItsRegularCoordinateOperator

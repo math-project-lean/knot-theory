@@ -1,0 +1,18 @@
+import Actual876SameBasisRecovery
+import Incoming872ActualCosts
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology
+open scoped ContDiff Manifold
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306
+open GC03 GC05 GC06 Geometry.GG02
+#check chart876_recovery_with_same_differentials
+#check incoming872_actual_all_costs
+#check Original829InverseData
+#check IsOpenEmbedding.toOpenPartialHomeomorph
+#check IsOpenEmbedding.toOpenPartialHomeomorph_source
+#check original786_fullBox_openEmbedding
+#check OpenPartialHomeomorph.continuousAt
+#check ContinuousLinearEquiv.toHomeomorph
+#check Filter.EventuallyEq.fderiv_eq
+end KnotHolonomy.ContractRevision20261117.SourceForward0306

@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementDeRhamReconstruction
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeComplementOneFormCoordinates
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollarAdmission
 import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeMinimalHessian
 

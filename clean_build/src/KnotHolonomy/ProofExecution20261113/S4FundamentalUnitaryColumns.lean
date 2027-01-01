@@ -23,23 +23,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B225:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_90bbd64b593b_B225_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B225" then
-    IO.FS.withFile "B225_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev standard (i : Fin 2) : SU2Model :=
   EuclideanSpace.basisFun (Fin 2) ℂ i
@@ -85,7 +68,6 @@ theorem fundamentalUnitaryColumns_value :
   intro E a e v w i p
   rfl
 
-run_cmd recordBoundary "LITERAL_DATA_END"
 
 private theorem chart_inverse_smooth (E : NativeSU2Bundle.{u} S4) (a : S4)
     (z : S4 → SU2Model)
@@ -151,7 +133,6 @@ private theorem norm_smooth (E : NativeSU2Bundle.{u} S4) (a : S4)
   intro q _
   exact (Real.sqrt_sq (norm_nonneg (e.symmL ℂ q (z q)))).symm
 
-run_cmd recordBoundary "INVERSE_CHART_NORM_END"
 
 local instance : ContMDiffMul 𝓘(ℝ, ℂ) ∞ ℂ where
   contMDiff_mul := by
@@ -198,7 +179,6 @@ private theorem chart_pairing_smooth (E : NativeSU2Bundle.{u} S4) (a : S4)
   push_cast at h ⊢
   simpa only [e, map_add, map_sub, map_smul] using! h
 
-run_cmd recordBoundary "ACTUAL_HERMITIAN_POLARIZATION_END"
 
 private def rawBasis (E : NativeSU2Bundle.{u} S4) (a p : S4)
     (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E a).baseSet) :
@@ -277,7 +257,6 @@ private theorem columns_pointwise (E : NativeSU2Bundle.{u} S4) (a p : S4)
   · intro z
     simpa only [ho] using o.sum_repr' z
 
-run_cmd recordBoundary "POINTWISE_ORTHONORMAL_RECONSTRUCTION_END"
 
 private theorem projectionCoefficient_smooth (E : NativeSU2Bundle.{u} S4) (a : S4) :
     ContMDiffOn (𝓡 4) 𝓘(ℝ, ℂ) ∞ (projectionCoefficient E a)
@@ -327,7 +306,6 @@ private theorem columns_smooth (E : NativeSU2Bundle.{u} S4) (a : S4) (i : Fin 2)
       e.symmL ℂ p (‖e.symmL ℂ p (modelResidual E a p)‖⁻¹ • modelResidual E a p)
     rw [inverse_real_smul, inverse_modelResidual]
 
-run_cmd recordBoundary "CHART_BASE_SMOOTHNESS_END"
 
 theorem fundamentalUnitaryColumns_spec :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -343,6 +321,5 @@ theorem fundamentalUnitaryColumns_spec :
   intro E a e
   exact ⟨columns_smooth E a, columns_pointwise E a⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4FundamentalUnitaryColumns

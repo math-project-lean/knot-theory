@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4SameNormalPotentialInItsActualMovingMatrixFrame
 import KnotHolonomy.ProofExecution20261113.S4SameNativeRadialHeatTransportSplitsIntoActualSpinGauge
 import KnotHolonomy.ProofExecution20261113.S4SameRadialOperatorInItsActualCenterBasis
-import KnotHolonomy.ProofExecution20261113.S4ActualRadialSpinFiltrationKillsLinearIdentityHeatJets
 import KnotHolonomy.ProofExecution20261113.S4SameNormalCenterIdentityHeatTrace
 
 noncomputable section
@@ -26,18 +25,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameNormalLinearHeatJetTracesVan
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B760:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dee69c0e83f0_B760_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem first_slot_derivative {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (f : E4 × E4 → V) (x y : E4) (hf : DifferentiableAt ℝ f (x,y)) (v : E4) :
@@ -96,7 +83,6 @@ private theorem sphere_derivative_tangent {f : E4 → S4StereographicMetric.S4} 
   rw [two_nsmul] at hh
   linarith
 
-run_cmd recordBoundary "FIRST_SLOT_DERIVATIVES_CHECKED"
 
 private theorem smooth_complex_comp {X A B C : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -139,9 +125,7 @@ private theorem smooth_native_matrix {X : Type*} [NormedAddCommGroup X] [NormedS
   change m x = e.symm (f x)
   rw [he, e.symm_apply_apply]
 
-run_cmd recordBoundary "READ_OF_SMOOTH_NATIVE_MATRIX_CHECKED"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -286,7 +270,6 @@ let dLap := fun (T : Z → M₈) (z : Z) => ∑ i : Fin 4, d i (d i T) z;
     Matrix.trace (grade * readMat (dLap Vr (0,y))) = 0 ∧
     Matrix.trace (grade * readMat (dLap Lrad (0,y))) = 0
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro E
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -301,7 +284,6 @@ let dLap := fun (T : Z → M₈) (z : Z) => ∑ i : Fin 4, d i (d i T) z;
     Λmat Cmat pullGauge readP readMch curvP curvM potMatrix aN hγ hΛ haN haNNe hGi hLc
     Γ Rpar Vpot J Jinv hΓ hRpar hVpot hJ hJinv hJLeft hJRight hJy hFrameValue
     hRUnit hRZero hROde hFrame hPotValue d Ar Vr Lrad dLap hLrad
-  run_tac do liftM (recordBoundary "ORIGINAL_INPUTS_INTRODUCED")
   have hΩ : IsOpen Ω := Metric.isOpen_ball.prod hY
   have hReadPot : ∀ z ∈ Ω, ∀ v : F₈,
       J z (Vpot z v) = Matrix.toEuclideanLin (potMatrix z) (J z v) := by
@@ -309,7 +291,6 @@ let dLap := fun (T : Z → M₈) (z : Z) => ∑ i : Fin 4, d i (d i T) z;
     obtain ⟨Jz, hJz, _⟩ := hJy z hz
     have hValue (w : F₈) : Jz w = J z w := DFunLike.congr_fun hJz w
     have originalPotential := hPotValue z hz
-    run_tac do liftM (recordBoundary "ACTUAL_B754_POINTWISE_ARGUMENTS_READY")
     have h := S4SameNormalPotentialInItsActualMovingMatrixFrame.the_original_normal_potential_reads_the_actual_cartan_matrix_at_each_point
       E a b c N hN z (hBase z hz).1 (hBase z hz).2 A Jz.toLinearEquiv (Vpot z)
       (fun v w => by
@@ -319,7 +300,6 @@ let dLap := fun (T : Z → M₈) (z : Z) => ∑ i : Fin 4, d i (d i T) z;
       (by
         run_tac do
           Lean.Elab.Tactic.closeMainGoalUsing `useOriginalPotential fun expected _ => do
-            liftM (recordBoundary "ACTUAL_B754_ORIGINAL_POTENTIAL_COMPARED")
             let witness := Lean.mkFVar (← Lean.Meta.getLocalDeclFromUserName `originalPotential).fvarId
             let original ← Lean.Meta.inferType witness
             let started ← liftM IO.getNumHeartbeats
@@ -330,19 +310,15 @@ let dLap := fun (T : Z → M₈) (z : Z) => ∑ i : Fin 4, d i (d i T) z;
                 let e ← Lean.Meta.whnf expected
                 if a == e then pure true else Lean.Meta.isDefEq a e
             unless linked do throwError "B754's pointwise potential differs from the original potential"
-            liftM (recordBoundary "ACTUAL_B754_ORIGINAL_POTENTIAL_CHECKED")
             pure witness)
-    run_tac do liftM (recordBoundary "ACTUAL_B754_POINTWISE_THEOREM_APPLIED")
     have h' := h.1 v
     change Jz (Vpot z v) = Matrix.toEuclideanLin (potMatrix z) (Jz v) at h'
     simpa only [hValue] using h'
-  run_tac do liftM (recordBoundary "ACTUAL_B754_MOVING_READ_CHECKED")
   have hPotSmooth : ContDiffOn ℝ ∞ potMatrix Ω :=
     smooth_native_matrix (smooth_complex_comp hJ (smooth_complex_comp hVpot hJinv))
       (fun z hz v => by
         change J z (Vpot z (Jinv z v)) = Matrix.toEuclideanLin (potMatrix z) v
         rw [hReadPot z hz, hJRight z hz])
-  run_tac do liftM (recordBoundary "ACTUAL_MOVING_POTENTIAL_READ_AND_SMOOTHNESS")
   refine ⟨hReadPot, ?_⟩
   have hNFirst (z : Z) (hz : z ∈ Ω) (i : Fin 4) :
       fderiv ℝ (fun w : Z => (N w : E5)) z (bN i, (0 : E4)) = nD i z :=
@@ -378,7 +354,6 @@ let dLap := fun (T : Z → M₈) (z : Z) => ∑ i : Fin 4, d i (d i T) z;
       E A b c r Y hr hrHalf hY N hN hNSmooth hΓProd
       Γ Rpar J Jinv hΓ hRpar hJ hJLeft hJRight hRUnit hRZero hROde hFrameProd
   obtain ⟨hAc, hVc, hSpin, Bg, Bginv, hBg, _, _, hBgInv, _, hTransport⟩ := hSplit
-  run_tac do liftM (recordBoundary "ACTUAL_SPIN_GAUGE_TRANSPORT_LINKED")
   intro y hy Jy hJyValue readMat grade
   let O : Set E4 := Metric.ball (0 : E4) r
   have hO : IsOpen O := Metric.isOpen_ball
@@ -427,7 +402,6 @@ let dLap := fun (T : Z → M₈) (z : Z) => ∑ i : Fin 4, d i (d i T) z;
       (fun x => aN (x,y)) (fun i j x => giN i j (x,y)) (fun k i j x => lcN k i j (x,y))
       (first_slot_smooth haN hy) (fun x hx => haNNe (x,y) (hz x hx))
       (fun i j => first_slot_smooth (hGi i j) hy) (fun k i j => first_slot_smooth (hLc k i j) hy)
-  run_tac do liftM (recordBoundary "ACTUAL_FIXED_CENTER_MATRIX_JETS_LINKED")
   let Aₛ (i : Fin 4) (x : E4) : M₈ :=
     (Rpar (x,y)).adjoint * (fderiv ℝ (fun t : E4 => Rpar (t,y)) x (bN i) + Γ i (x,y) * Rpar (x,y))
   let Lₛ (x : E4) : M₈ := ∑ i : Fin 4, ∑ j : Fin 4, giN i j (x,y) •
@@ -458,7 +432,6 @@ let dLap := fun (T : Z → M₈) (z : Z) => ∑ i : Fin 4, d i (d i T) z;
     Finset.sum_congr rfl (fun i _ => second_first_slot_derivative hO hY hy hLrad hLeq h0 (bN i))
   have hLapReadVr := (congrArg readMat hLapVr.symm).trans hCoordJet.2.2.2.2.2.1
   have hLapReadL := (congrArg readMat hLapL.symm).trans hCoordJet.2.2.2.2.2.2
-  run_tac do liftM (recordBoundary "ORIGINAL_PRODUCT_LAPLACIANS_IDENTIFIED")
   have hOutward := S4NativeClifford.OutwardVolume.native_outward_volume (N (0,y)) centerBasis hOrient hRound
   have hTrace :=
     S4ActualRadialSpinFiltrationKillsLinearIdentityHeatJets.the_actual_radial_spin_gauge_linear_heat_jets_have_zero_supertrace
@@ -475,7 +448,5 @@ let dLap := fun (T : Z → M₈) (z : Z) => ∑ i : Fin 4, d i (d i T) z;
   rw [hLapReadVr, hLapReadL]
   simpa only [grade, hOutward] using hTrace.2 0 h0
 
-run_cmd recordBoundary "ORIGINAL_TRACE_THEOREM_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNormalLinearHeatJetTracesVanish

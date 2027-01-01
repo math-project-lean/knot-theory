@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeReferenceCommonDomain
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeSameHolonomyDomain
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollarReference
 
 /-! Common first minimal domain for the supplied actual native collar forms.
 The singular real-residue change is controlled by the proved reference

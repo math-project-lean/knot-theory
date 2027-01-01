@@ -26,23 +26,6 @@ private abbrev AmbientTensor := S4NativeSpinBundles.H4 ⊗[ℂ] ASDSectors.SU2Mo
 private abbrev TensorEnd := AmbientTensor →ₗ[ℂ] AmbientTensor
 private abbrev Curvature (p : S4) := V p →L[ℝ] V p →L[ℝ] GaugeMatrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B203:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_41b97211752c_B203_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B203" then
-    IO.FS.withFile "B203_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def ambientGammaLinear : E5 →ₗ[ℝ] SpinMatrix where
   toFun := S4AmbientClifford.G
@@ -97,7 +80,6 @@ private def tensorActionReal : SpinMatrix →ₗ[ℝ] GaugeMatrix →ₗ[ℝ] Te
 private def fourSlot (p : S4) (F : Curvature p) (u v u' v' : V p) : TensorEnd :=
   tensorAction (cliffordBilinear p u v) (gaugeBilinear p F u' v')
 
-run_cmd recordBoundary "FOUR_SLOT_LINEARITY_END"
 
 private theorem bilinear_trace_of_resolution
     {ι κ U R : Type*} [Fintype ι] [Fintype κ] [AddCommGroup U] [Module ℝ U]
@@ -184,7 +166,6 @@ private theorem fourSlot_projected_eq_round (p : S4) (F : Curvature p)
     _ = ∑ i : Fin 4, ∑ j : Fin 4, Q (b i) (b j) (b i) (b j) :=
       Finset.sum_congr rfl fun i _ => hSecond (b i)
 
-run_cmd recordBoundary "PAIRED_TRACE_END"
 
 private theorem fourSlot_diag_zero (p : S4) (F : Curvature p)
     (hF : ∀ v : V p, F v v = 0) (v : V p) : fourSlot p F v v v v = 0 := by
@@ -230,7 +211,6 @@ private theorem half_double_sum_eq_upper (q : Fin 4 → Fin 4 → TensorEnd)
   rw [hFull, hReverse]
   first | module
 
-run_cmd recordBoundary "UPPER_TRIANGLE_END"
 
 theorem projected_gauge_clifford_eq_orthonormal_upper_triangle :
   ∀ (p : S4StereographicMetric.S4)
@@ -262,6 +242,5 @@ theorem projected_gauge_clifford_eq_orthonormal_upper_triangle :
     apply fourSlot_swap p F hF (b i) (b j)
     rw [hb, if_neg (ne_of_lt hij)]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ProjectedGaugeCliffordFrame

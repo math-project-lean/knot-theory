@@ -2,7 +2,6 @@ import KnotHolonomy.ProofExecution20261113.S4TwistedPlusHermitianPairingSmooth
 import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
 import KnotHolonomy.ProofExecution20261113.S4ProjectedCoordinateCovariantDerivative
 import KnotHolonomy.ProofExecution20261113.S4RoundWeightedDivergence
-import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivativeRegularity
 
 noncomputable section
 
@@ -46,23 +45,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B218:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8e7f1a741ec6_B218_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B218" then
-    IO.FS.withFile "B218_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E5 := S4StereographicMetric.E5
@@ -131,7 +113,6 @@ theorem twistedPlusEnergyFlux_value :
   intro p
   rfl
 
-run_cmd recordBoundary "LITERAL_ENERGY_FLUX_DATA_END"
 
 private theorem mvfderiv_real_part (f : S4 → ℂ) (p : S4)
     (v : TangentSpace (𝓡 4) p) (hf : MDifferentiableAt (𝓡 4) 𝓘(ℝ, ℂ) f p) :
@@ -150,7 +131,6 @@ private theorem realInner_sum_left {F : Type*} [NormedAddCommGroup F] [InnerProd
   have h := sum_inner (𝕜 := ℂ) (Finset.univ : Finset (Fin 5)) a b
   exact (congrArg Complex.re h).trans (Complex.re_sum (s := Finset.univ) (fun i => inner ℂ (a i) b))
 
-run_cmd recordBoundary "REAL_PART_CHAIN_END"
 
 theorem twistedPlusEnergyFlux_exact :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -319,7 +299,5 @@ theorem twistedPlusEnergyFlux_exact :
   exact congrArg (fun r : ℝ => r + ∑ i : Fin 5, ‖η i p‖ ^ 2)
     (realInner_sum_left (F := TwistedPlus E p) (fun i => second i p) (σ p)).symm
 
-run_cmd recordBoundary "WHOLE_ENERGY_FLUX_IDENTITY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedPlusEnergyFlux

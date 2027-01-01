@@ -30,7 +30,6 @@ private def coeff (T : Form) : Fin 4 → ℂ :=
 private def recordBoundary (label : String) : IO Unit :=
   IO.eprintln ("B907:" ++ label ++ ":NOT_PASS")
 
-#eval recordBoundary "FINITE_TRIPLES_BEGIN"
 
 private def orders : Fin 6 → Equiv.Perm (Fin 3) :=
   ![1, Equiv.swap 0 1, Equiv.swap 0 2, Equiv.swap 1 2,
@@ -111,7 +110,6 @@ private theorem bounded_evaluation (T : Form) (A B : ℝ) (hA : 0 ≤ A)
       exact mul_le_mul hprod (all_basis_triples T A hA h k) (norm_nonneg _) (pow_nonneg hB _)
     _ = _ := by norm_num [Fintype.card_fun]
 
-#eval recordBoundary "RADIUS_AND_NEIGHBORHOODS_BEGIN"
 
 private theorem normal_radius (c : Bool) (x : E4) :
     ‖z5 (sphereMap c x)‖ ≤ 2 * ‖z4 x‖ := by
@@ -264,9 +262,7 @@ let σ := S4StereographicMetric.sphereMap;
   exact (hb a x hax i).trans <|
     mul_le_mul_of_nonneg_right (Finset.single_le_sum (fun a _ => hCn a) hat) (norm_nonneg _)
 
-#eval recordBoundary "PUBLIC_DECLARATION_END"
 
 end KnotHolonomy.ProofExecution20261113.OriginalTubeTransgressionBoundsTransferToStereographicBalls
 
-#eval IO.eprintln "B907:SOURCE_EOF:NOT_PASS"
 

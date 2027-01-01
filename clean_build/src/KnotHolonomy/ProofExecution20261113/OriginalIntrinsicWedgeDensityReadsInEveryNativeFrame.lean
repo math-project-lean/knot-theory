@@ -17,24 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalIntrinsicWedgeDensityReads
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B909:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6840cac51921_B909_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B909" then
-    IO.FS.withFile "B909_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev E4 := S4StereographicMetric.E4
@@ -219,7 +201,6 @@ private theorem gauge_keeps_wedge {D V : Set X} {C C' : OneForm} {g h : X → Ma
   refine (wedgeGerm hD hAgree hx).trans ?_
   simpa only [hd, one_smul, id_eq] using hW
 
-run_cmd recordBoundary "NATIVE_TANGENT_READ_AND_ORIGINAL_IDENTITY_COORDINATE_GAUGE"
 
 private abbrev ρ (c : Bool) : OpenPartialHomeomorph S4 X :=
   if c then RoundS4CyclicGeometry.chartInfinityOPH else RoundS4CyclicGeometry.chartZeroOPH
@@ -290,7 +271,6 @@ private theorem smoothDensityFromCharts (U : S4 → Set S4) (C : S4 → Bool →
   dsimp only [localDensity]
   rw [he p c (ρ c q) hqD, hR, smul_smul, inv_mul_cancel₀ (ne_of_gt (posWeight _)), one_smul]
 
-run_cmd recordBoundary "SAME_DENSITY_SMOOTH_AT_ALL_SPHERE_POINTS"
 
 
 theorem the_original_intrinsic_wedge_density_reads_in_every_native_frame :
@@ -421,7 +401,5 @@ ContMDiff (𝓡 4) 𝓘(ℝ,ℂ) ∞ density ∧ MeasureTheory.Integrable densit
   exact hValue.trans (hOriginal a c x (hDV hxD))
 
 
-run_cmd recordBoundary "EXACT_DENSITY_AND_EVERY_NATIVE_FRAME"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalIntrinsicWedgeDensityReadsInEveryNativeFrame

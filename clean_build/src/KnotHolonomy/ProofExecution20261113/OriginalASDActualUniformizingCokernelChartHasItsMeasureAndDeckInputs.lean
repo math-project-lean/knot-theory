@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSameNativeVolumeAndAllCompactL2Values
 import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelHasItsActualFullAxisDistribution
-import KnotHolonomy.ProofExecution20261113.OriginalASDAxisBodyPatchesHaveTheirSameActualNormalizedAtoms
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm MeasureTheory Function KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -20,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualUniformizingCoker
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1399:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_27a1c800d6ad_B1399_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev E4 := Model 4
@@ -76,7 +62,6 @@ private theorem compact_neighborhood_invariant_under_finite_cover
   obtain ⟨g,z,hz,rfl⟩ := mem_iUnion.mp hy
   exact mem_iUnion.mpr ⟨h*g,z,hz,rfl⟩
 
-run_cmd recordBoundary "FINITE_DECK_INVARIANT_COMPACT_NEIGHBORHOODS_AND_RESTRICTION"
 
 private theorem actual_local_scalar_lift_respects_deck
     {K : Representative} {d : ImmersedDisk K} {G : Completion.Geometry d}
@@ -119,7 +104,6 @@ private theorem actual_local_scalar_lift_respects_deck
     unfold ASDAdjoint.localLift
     rw [dite_eq_right hyZ,dite_eq_right hxZ,map_zero]
 
-run_cmd recordBoundary "ORIGINAL_LOCAL_LIFT_POINTWISE_DECK_FIBER_LAW"
 
 set_option linter.style.haveILetI false in
 theorem the_same_actual_cone_cover_preserves_the_native_measure_and_reciprocal_deck_read :
@@ -281,7 +265,6 @@ theorem the_same_actual_cone_cover_preserves_the_native_measure_and_reciprocal_d
       Subtype.ext (original_complement_adapted_chart_value G C.chart a (N z.val) hz)
     rw [← he]
     exact ec.map_source hz
-  run_tac liftM (recordBoundary "SAME_NATIVE_CONE_DENSITY_FULL_SUPPORT_AND_DECK_MEASURE")
   refine ⟨hPosZ,hPres,hQuasi,hDeck,?_,?_⟩
   · intro x hx
     obtain ⟨W,hW,hxW,hComp,hSub,hWInv⟩ :=
@@ -323,7 +306,5 @@ theorem the_same_actual_cone_cover_preserves_the_native_measure_and_reciprocal_d
       hInc.ae_map_iff.mpr hReadZ
     rwa [hInclusion.map_eq] at hReadMap
 
-run_cmd recordBoundary "SAME_PUNCTURED_MEASURE_AND_EXACT_RECIPROCAL_AE_READ"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualUniformizingCokernelChartHasItsMeasureAndDeckInputs

@@ -21,23 +21,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateDyadicGoodPart
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B336:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a1b204ab6c99_B336_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B336" then
-    IO.FS.withFile "B336_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ : Measure E4 := volume
 
@@ -138,7 +121,6 @@ private theorem outside_region_bound (f : E4 → ℝ) (hf : Integrable f μ) (t 
       (tendsto_const_nhds : Tendsto (fun _ : ℕ => t) atTop (𝓝 t)).add hOsc
   exact ge_of_tendsto' hLimit (fun n => nonhot_oscillation_bound f hf t (-(n : ℤ), k n) (hNo n) x)
 
-run_cmd recordBoundary "ACTUAL_DYADIC_LEBESGUE_POINTS_AND_OUTSIDE_BOUND_END"
 
 private def good (f : E4 → ℝ) (t : ℝ) (x : E4) : ℝ := by
   classical
@@ -234,7 +216,6 @@ private theorem good_l1 (f : E4 → ℝ) (hf : Integrable f μ) (t : ℝ)
       add_le_add hGInL1 hGOutL1.le
     _ = _ := integral_add_compl hRegion hf.abs
 
-run_cmd recordBoundary "ACTUAL_GOOD_PART_VALUES_AND_L1_COUNTABLE_DISJOINT_CUBES_END"
 
 private theorem good_ae_bound (f : E4 → ℝ) (hf : Integrable f μ) (t : ℝ) (ht : 0 < t)
     (hUnion : (⋃ q : {q : Index // hot f t q}, cube q.1) = region f t)
@@ -273,7 +254,6 @@ private theorem square_integrability_and_bound (g : E4 → ℝ) (hg : Integrable
     _ ≤ ∫ x : E4, (16 * t) * |g x| ∂μ := integral_mono_ae hSquareInt hMajor hSquareAE
     _ = _ := by rw [integral_const_mul]
 
-run_cmd recordBoundary "ACTUAL_GOOD_PART_L2_AND_EXACT_SQUARE_BOUND_END"
 
 theorem original_dyadic_good_part_l2_bound :
     let μ : Measure E4 := volume;
@@ -304,6 +284,5 @@ theorem original_dyadic_good_part_l2_bound :
     hIntegrable, hLp, hBound, hL1, ?_⟩
   exact hSquare.trans (mul_le_mul_of_nonneg_left hL1 (by positivity))
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateDyadicGoodPart

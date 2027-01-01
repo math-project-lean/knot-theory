@@ -17,23 +17,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open MeasureTheory Set
 open scoped BigOperators MeasureTheory
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B297:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_19d8823594c1_B297_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B297" then
-    IO.FS.withFile "B297_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def annulus (r R : ℝ) : Set E4 := {x : E4 | r < ‖x‖ ∧ ‖x‖ < R}
 
@@ -73,7 +56,6 @@ private theorem kernel_integrableOn (r R : ℝ) (hr : 0 < r) (i j : Fin 4) :
   intro x hx
   exact ⟨hx.1.le, hx.2.le⟩
 
-run_cmd recordBoundary "EXACT_KERNEL_ANNULUS_INTEGRABILITY_END"
 
 private theorem annulus_integral_comp (r R : ℝ) (e : E4 ≃ₗᵢ[ℝ] E4) (f : E4 → ℝ) :
     (∫ x : E4 in annulus r R, f (e x)) = ∫ x : E4 in annulus r R, f x := by
@@ -112,7 +94,6 @@ private theorem off_diagonal_integral (r R : ℝ) (i j : Fin 4) (hij : i ≠ j) 
       _ = _ := annulus_integral_comp r R (flipCoordinate i) (kernel i j)
   linarith
 
-run_cmd recordBoundary "OFF_DIAGONAL_SIGN_CANCELLATION_END"
 
 private def exchangeCoordinates (i j : Fin 4) : E4 ≃ₗᵢ[ℝ] E4 :=
   LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap i j)
@@ -166,7 +147,6 @@ private theorem diagonal_integral_zero (r R : ℝ) (hr : 0 < r) (i : Fin 4) :
     simpa [nsmul_eq_mul] using hTraceIntegral
   exact (mul_eq_zero.mp hFour).resolve_left (by norm_num)
 
-run_cmd recordBoundary "DIAGONAL_SWAP_AND_TRACE_CANCELLATION_END"
 
 theorem newton_hessian_kernel_exact_centered_annulus_cancellation :
     ∀ (r R : ℝ), 0 < r → r < R →
@@ -186,6 +166,5 @@ theorem newton_hessian_kernel_exact_centered_annulus_cancellation :
     exact diagonal_integral_zero r R hr i
   · exact off_diagonal_integral r R i j hij
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonHessianAnnulusCancellation

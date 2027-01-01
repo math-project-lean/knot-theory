@@ -6,7 +6,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisWeightHasAllItsExa
 import KnotHolonomy.ProofExecution20261113.OriginalASDRealAndAdjointTensorProductHasExactAllOrderOrderedLeibniz
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeAdjointJetsAreBoundedOnTheActualCompletedCompactBody
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedCompactBodyHasFiniteActualPhysicalVolume
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndAndBodyCutoffsPreserveEveryNativeScalarDomain
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndStripCutoffsMultiplyEveryNativeJetWithUniformLocalEnergy
 
@@ -31,18 +30,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDAmbientCompactNativeSca
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1503:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_fa37fef26e65_B1503_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -404,7 +391,6 @@ theorem the_actual_scalar_domain_has_dense_ambient_compact_cores_with_every_phys
       change S.weight q • a.val.val q = 0
       rw [hSpt q hq,smul_zero]
     exact ⟨a,H,ha,hSpt,hs,ho,fun j => (hCptJets (physical a.val.val) hs ho H hP j).2⟩
-  run_tac liftM (recordBoundary "SAME_ACTUAL_AMBIENT_COMPACT_CORES_HAVE_ALL_PHYSICAL_JETS_BOUNDED")
   have hCompactAdd {x y : X} (hx : x ∈ Compact) (hy : y ∈ Compact) : x + y ∈ Compact := by
     obtain ⟨a,H,ha,hSa⟩ := hx
     obtain ⟨b,L,hb,hSb⟩ := hy
@@ -502,7 +488,6 @@ theorem the_actual_scalar_domain_has_dense_ambient_compact_cores_with_every_phys
     have hRead := ((hCut e (1 : Fin 2) m).2 (ofCore a)).1
     filter_upwards [hRead,hCoreRead a] with q hq hr
     exact hq.trans ((congrArg (fun z => φ e m q • z) hr).trans (hScale (φ e m) T q).symm)
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_BODY_AND_END_CUTS_WITH_ACTUAL_COMPACT_STRIP_CORES")
   let strip (s : Bool × ℕ) := {q : P | q ∈ region s.1 ∧ readTime s.1 q ∈ B s.2}
   obtain ⟨hStripM,hOverlap,hRestrEnergy⟩ :=
     OriginalASDTranslatedEndStripsHaveTheirSameNativeJetEnergyBound.the_actual_two_end_strips_have_overlap_two_and_square_summable_native_jet_reads
@@ -566,7 +551,6 @@ theorem the_actual_scalar_domain_has_dense_ambient_compact_cores_with_every_phys
         S hGeom 0 k X hX (fun m => strip (e,m)) (fun m => hStripM (e,m))
         2 hCount (fun m => piece e m x) hZero hSummable
     exact ⟨y,hy,hRead 0⟩
-  run_tac liftM (recordBoundary "ACTUAL_STRIP_ENERGY_CONTROLS_BOTH_NATIVE_SERIES")
   have hEndSum (a : Core k) (e : Bool) :
       HasSum (fun m => piece e m (ofCore a)) (endSq e (ofCore a)) := by
     let x := ofCore a
@@ -631,7 +615,5 @@ theorem the_actual_scalar_domain_has_dense_ambient_compact_cores_with_every_phys
   intro x
   exact closure_minimal hCoreClose isClosed_closure (hDenseCore x)
 
-run_cmd recordBoundary "FINITE_NATIVE_BODY_AND_STRIP_SUMS_ARE_DENSE_IN_THE_SAME_CLOSED_DOMAIN"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAmbientCompactNativeScalarCoresAreDenseWithBoundedPhysicalJets

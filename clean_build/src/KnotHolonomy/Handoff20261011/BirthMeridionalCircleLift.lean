@@ -1,7 +1,6 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CoveringSection
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CoveringLiftedMonodromy
 import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveMeridionalMonodromy
-import KnotHolonomy.Topology.CircleFundamentalGroup
 
 /-!
 # The actual meridian constraint gives a genuine primitive-cover circle lift

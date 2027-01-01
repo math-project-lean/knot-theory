@@ -1,13 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularNativeH2EntersTheSameAffinePeriodicJetGraph
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicH2ReturnsByItsSamePhysicalCutoff
-import KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartRecoversItsActualFirstAndSecondJets
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise InnerProductSpace
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -17,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicEntrance
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1249:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6c3a21b1ee44_B1249_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -202,7 +188,6 @@ private theorem pull_actual_haar_slot {A F : Type*} [MeasurableSpace A]
   have hh := (hEmb.ae_map_iff (p := fun x => (f ∘ tau) x = g x)).mpr hp
   rwa [hMp.map_eq, Measure.ae_ennreal_smul_measure_eq hm] at hh
 
-run_cmd recordBoundary "AFFINE_DIRECTION_CANCELLATION_AND_ACTUAL_HAAR_RESTRICTION"
 
 section Directions
 variable {F C : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -389,7 +374,6 @@ private theorem ingress_cut_reads
 
 end Directions
 
-run_cmd recordBoundary "TWO_CUTOFF_PRODUCTS_ON_THE_SAME_MEASURED_DIRECTIONAL_JETS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -623,7 +607,6 @@ theorem the_same_regular_periodic_entrance_and_return_compose_to_the_literal_cut
       S hGeom hAdj hTan a Q hQ hQU r ads x0 Laff hjac hvol hBox chi hChi hChiQ J0 D T hJ hD hT
   obtain ⟨In, hIn⟩ := hPickIn r ads x0 Laff hjac hvol hBox chi hChi hChiQ J0 D T hJ hD hT
   refine ⟨hRight, jetRead, R, hR0, hR1, hR2, hCore, Rnative, hR, hImg, hSupport, In, hIn, ?_⟩
-  run_tac liftM (recordBoundary "ACTUAL_B1242_B1245_CHOSEN_MAPS_AND_ALL_EXACT_OUTPUTS")
   let C := EuclideanSpace ℝ (Fin r)
   let Tor := UnitAddTorus (Fin 4)
   let μT := (volume : Measure Tor)
@@ -693,7 +676,6 @@ theorem the_same_regular_periodic_entrance_and_return_compose_to_the_literal_cut
       (hp0.trans hEnterCore.1)
       (fun i => (hp1 i).trans (hEnterCore.2.1 _))
       (fun i j => (hp2 i j).trans (hEnterCore.2.2 _ _))
-  run_tac liftM (recordBoundary "EXACT_AFFINE_INVERSES_AND_TWO_CUTOFF_PRODUCT_JETS_ON_SAME_Q")
   have hRet0 : (fun z => (jetRead (In x)).val.1 z) =ᵐ[μQ] returned0 out chi p0 :=
     (hR0 (In x)).trans <| Filter.Eventually.of_forall fun z => by
       change chi z • out (p0 z) = out (chi z • p0 z)
@@ -720,7 +702,6 @@ theorem the_same_regular_periodic_entrance_and_return_compose_to_the_literal_cut
       fun i => (hRet1 i).trans (hRealJets.mono fun _ hz => hz.2.1 (direction i)),
       fun i j => (hRet2 i j).trans (hRealJets.mono fun _ hz => hz.2.2 (direction i) (direction j))⟩
   obtain ⟨sχ, hsχ, hJet⟩ := hCore (jetRead (In x)) square hGood hRel
-  run_tac liftM (recordBoundary "ACTUAL_B1245_CORE_RETURN_FOR_LITERAL_CHI_SQUARE")
   refine ⟨sχ, ?_, ?_⟩
   · intro p v
     rw [hsχ]
@@ -777,9 +758,6 @@ theorem the_same_regular_periodic_entrance_and_return_compose_to_the_literal_cut
   · change Rnative (In x) = _
     rw [hR]
     exact hJet
-  run_tac liftM (recordBoundary "EXACT_POINTWISE_PHYSICAL_CUTOFF_SQUARED_AND_NATIVE_COMPOSITE")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularPeriodicEntranceAndReturnGiveItsActualPhysicalCutoffSquare

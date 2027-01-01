@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalScalarHodgeHasItsActualCompactRestriction
-import KnotHolonomy.ProofExecution20261113.OriginalFullAxisOverlapRellich
 
 noncomputable section
 open Set Function Filter MeasureTheory

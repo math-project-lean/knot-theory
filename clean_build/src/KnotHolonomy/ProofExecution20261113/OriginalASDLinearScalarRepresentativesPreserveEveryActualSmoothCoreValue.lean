@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDLinearRankZeroPhysicalRepresentativesFeedItsSameEndGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDMetricVolumeHasFullSupport
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
@@ -15,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLinearScalarRepresentat
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1349:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_384d701f9fab_B1349_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem extend_smooth_read_choice
     {P H T Z : Type*} [MeasurableSpace P] (μ : Measure P)
@@ -111,7 +98,6 @@ private theorem extend_smooth_read_choice
     change old f + (pick fg - old f) = t
     rw [add_comm,sub_add_cancel,hp]
 
-run_cmd recordBoundary "LINEAR_CORRECTION_FROM_SMOOTH_CLASSES"
 
 set_option linter.style.haveILetI false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -225,7 +211,6 @@ theorem the_same_linear_scalar_representative_is_pointwise_exact_on_original_smo
     { toFun := Phys0
       map_add' := fun f h => by simpa using hPhys0 f h 1
       map_smul' := fun r f => by simpa [hPhys00] using hPhys0 0 f r }
-  run_tac liftM (recordBoundary "ACTUAL_LINEAR_PARENT_AND_FULL_SUPPORT")
   let Adj := ASDAdjoint.Fiber E
   let nCoeff := ASDDomains.coefficientDimension
   let Coeff := EuclideanSpace ℝ (Fin nCoeff)
@@ -382,7 +367,6 @@ theorem the_same_linear_scalar_representative_is_pointwise_exact_on_original_smo
     intro z
     rw [show z = 0 from Subsingleton.elim _ _]
     exact ((bundleChart p).continuousLinearEquivAt ℝ p hp.2).injective hPoint
-  run_tac liftM (recordBoundary "LOCAL_SMOOTH_READ_POINTWISE_UNIQUENESS")
   obtain ⟨Phys,hPhysAE,hPhysSmooth⟩ := extend_smooth_read_choice μ Read smooth hUnique old
   have hActual (f : H) : Read (Phys f) =ᵐ[μ] fun x => S.weight x • f x :=
     (hPhysAE f).trans (hOldAE f)
@@ -446,6 +430,5 @@ theorem the_same_linear_scalar_representative_is_pointwise_exact_on_original_smo
     filter_upwards [hReadCore] with x hx
     exact (hReadScale S.weight A x).trans (congrArg (S.weight x • ·) hx.symm)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLinearScalarRepresentativesPreserveEveryActualSmoothCoreValue

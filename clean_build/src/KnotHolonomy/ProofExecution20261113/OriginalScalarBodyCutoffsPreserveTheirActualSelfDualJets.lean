@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRealBodyCutoffsPreserveTheSameRankOneJets
-import KnotHolonomy.ProofExecution20261113.FirstCovariantTensor
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeConnection
 
 noncomputable section
 open Set Function MeasureTheory Manifold Bundle

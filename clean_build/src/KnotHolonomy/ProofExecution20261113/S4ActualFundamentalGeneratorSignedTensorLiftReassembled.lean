@@ -17,20 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualFundamentalGeneratorSigned
 
 universe u
 
-private def recordBoundary (stage : String) : Lean.Elab.Command.CommandElabM Unit := do
-  let message := s!"B596:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_acee3bd9fe07_B596_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B596" then
-    IO.FS.withFile "B596_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  Lean.logInfo m!"{message}"
-
-run_cmd recordBoundary "BEGIN"
 
 set_option maxHeartbeats 100000 in
 private theorem assemble_original_from_both_providers :
@@ -118,9 +104,7 @@ private theorem assemble_original_from_both_providers :
   obtain ⟨hInv, hISmooth⟩ := hReverse d hD
   exact ⟨d, hValue, hD, hInv, hPeriod, hDSmooth, hISmooth, hSigned⟩
 
-run_cmd recordBoundary "ACTUAL_BOTH_PROVIDERS_ASSEMBLER"
 
-run_cmd recordBoundary "EXACT_ORIGINAL_ASSEMBLY_BEGIN"
 
 set_option linter.unusedTactic false in
 set_option maxHeartbeats 260000 in
@@ -185,7 +169,5 @@ theorem actual_original_fundamental_cyclic_generator_supplies_signed_twisted_lif
   exact S4SameFundamentalLiteralInverseGenerator.same_original_fundamental_fiber_isometry_has_literal_group_inverse_and_smoothness
     E ν hν A hOne hMul d hD (hSmooth γ⁻¹)
 
-run_cmd recordBoundary "EXACT_ORIGINAL_ASSEMBLY_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualFundamentalGeneratorSignedTensorLiftReassembled

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.AdjointFirstTensorSmooth
 import KnotHolonomy.ProofExecution20261113.AdjointConnectionLocalRegularity
-import KnotHolonomy.ProofExecution20261113.LeviCivitaSmooth
 
 noncomputable section
 open Set Function Filter Bundle Manifold

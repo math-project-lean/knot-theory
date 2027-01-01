@@ -3,7 +3,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyCoefficientsNo
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRestoresItsActualCompactCores
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelSuppliesItsActualNormalizedGreenTests
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -25,18 +24,6 @@ set_option backward.isDefEq.respectTransparency false
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1393:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cc562a522b46_B1393_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -143,7 +130,6 @@ private def literalOriginalJudgment : Prop :=
             (∫ x : V, inner ℝ (uG x) (Pcover f x) ∂phys) = 0
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev E4 := Model 4
 private abbrev Matrix4 := Matrix (Fin 4) (Fin 4) ℝ
@@ -280,7 +266,6 @@ private theorem readPairedFrame_continuous {I F : Type*} [Fintype I] [NormedAddC
       (continuous_fst.prodMk hCol)
   exact ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : I => ℝ)).symm.continuous.comp hCoef)
 
-run_cmd recordBoundary "LOCAL_DIFFERENTIAL_AND_MEASURE_HELPERS"
 
 
 set_option linter.style.haveILetI false in
@@ -323,10 +308,8 @@ theorem the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_
   obtain ⟨hU,_,hWeight,hWeightPos,_,_,hNative,lower0,zero0,_,_,_,_,_,_,hSelect⟩ :=
     OriginalASDOrdinaryBodyCoefficientsNormalizeInTheirSameActualSmallCell.the_same_actual_regular_scalar_chart_selects_its_normalized_physical_cell
         S hGeom hφ hφpos a
-  run_tac liftM (recordBoundary "PARENT_CHART_COEFFICIENTS")
   obtain ⟨L,hLarge,_,hG0,hGS,hGP,hbS,hcS,hJac,hHaar,hAffine,Uhat,hOpen,h0,hCompact,hInside,
     _,hImageOpen,_,_,_⟩ := hSelect (1 / 32) (by norm_num) (by norm_num)
-  run_tac liftM (recordBoundary "PARENT_NORMALIZED_CHART")
   let coord := fun x : V => c a + L x
   let back := fun z : V => L.symm (z - c a)
   let jac := |LinearMap.det L.toLinearEquiv.toLinearMap|
@@ -363,7 +346,6 @@ theorem the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_
   have hPhatS : ContDiffOn ℝ ∞ phat Uhat :=
     hWeight.comp hCoordS.contDiffOn hUhatU
   have hPhatP (x : V) (hx : x ∈ Uhat) : 0 < phat x := hWeightPos (coord x) (hUhatU hx)
-  run_tac liftM (recordBoundary "SAME_ORDINARY_NORMALIZED_COEFFICIENTS")
   let Q := coord '' closure Uhat
   have hQC : IsCompact Q := hCompact.image hCoordS.continuous
   have hQU : Q ⊆ U := by
@@ -415,7 +397,6 @@ theorem the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_
     rw [← AEMeasurable.map_map_of_aemeasurable hc' hCoordAM, hMapAff, hMapInv]
   have hAEU : ∀ᵐ x ∂phys, x ∈ Uhat :=
     (withDensity_absolutelyContinuous _ _).ae_le (ae_restrict_mem hOpen.measurableSet)
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_RESTRICTED_MEASURE")
 
   let gram0 : V → Mat := fun z => CovariantSobolev.chartMetric g a z
   let gram : V → Mat := fun x i j =>
@@ -450,7 +431,6 @@ theorem the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_
       hAffine (read0 T) hReadS x (hUhatU hx)]
     rw [hNative T hT (coord x) (hUhatU hx), map_smul]
     rfl
-  run_tac liftM (recordBoundary "SAME_REFERENCE_OPERATOR_AFTER_LINEAR_READ")
   let preferred (p : P) : AAdj p ≃L[ℝ] ad := CovariantSobolev.fiberCoordinates ad p
   let modelIso := originalModelCFCCoefficientEquiv ASDDomains.coefficientDimension basis
   let pref : P → ad := fun p => modelIso.symm (rankZeroCoordinate.symm (coef uval p))
@@ -463,7 +443,6 @@ theorem the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_
         (uval p (fun j => CovariantSobolev.metricFrame g p (i.1 j))) i.2 =
       CovariantSobolev.metricFiberCoefficient ad basis p (uval p 0) i.2
     rw [show (fun j => CovariantSobolev.metricFrame g p (i.1 j)) = 0 from Subsingleton.elim _ _]
-  run_tac liftM (recordBoundary "RANK_ZERO_NATIVE_COEFFICIENT_REINDEXED")
   have hPref (p : P) : pref p = preferred p (uval p 0) := by
     dsimp only [pref]
     rw [hCoef p, rankZeroCoordinate.symm_apply_apply,
@@ -473,14 +452,12 @@ theorem the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_
   have hPrefSM : AEStronglyMeasurable pref μ :=
     modelIso.symm.continuous.comp_aestronglyMeasurable
       (rankZeroCoordinate.symm.continuous.comp_aestronglyMeasurable hu.aestronglyMeasurable)
-  run_tac liftM (recordBoundary "RANK_ZERO_PREFERRED_VALUE_MEASURABLE")
   letI : MeasurableSpace AdjMap := borel AdjMap
   letI : BorelSpace AdjMap := ⟨rfl⟩
   let ea := trivializationAt ad AAdj a
   let trn (p : P) : AdjMap :=
     ((trivializationAt ad AAdj p).continuousLinearMapAt ℝ p).comp (ea.symmL ℝ p)
   have hTrn : Measurable trn := hAdj a
-  run_tac liftM (recordBoundary "RANK_ZERO_FIXED_TO_PREFERRED_TRANSITION")
   let colors := fun i : I0 => bF i.2
   let rough (p : P) : W0 := readPairedFrame colors (pref p, trn p)
   have hRoughSM : AEStronglyMeasurable rough μ :=
@@ -488,7 +465,6 @@ theorem the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_
       (hPrefSM.prodMk hTrn.aestronglyMeasurable)
   have hRoughMap : AEStronglyMeasurable rough (Measure.map q phys) :=
     hMap.symm ▸ hRoughSM.mono_measure Measure.restrict_le_self
-  run_tac liftM (recordBoundary "RANK_ZERO_FIXED_COLOR_MEASURABLE")
   have hReadAE : (fun x => read0 uval (coord x)) =ᵐ[phys] (fun x => rough (q x)) := by
     filter_upwards [hAEU] with x hx
     have hZ := hUhatU hx
@@ -526,7 +502,6 @@ theorem the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_
       inner ℝ (pref (q x)) (trn (q x) (bF i.2))
     exact hL.trans ((congrArg₂ (inner ℝ) hE0 hE1.symm).trans
       (ha.trans (he.symm.trans (congrArg₂ (inner ℝ) hD.symm hE.symm))))
-  run_tac liftM (recordBoundary "RANK_ZERO_EXACT_UNITARY_TRANSITION")
   let uRead := fun x : V => R (read0 uval (coord x))
   have hMeasured : AEStronglyMeasurable uRead phys :=
     R.continuous.comp_aestronglyMeasurable
@@ -541,7 +516,6 @@ theorem the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_
       (coord x) (hUhatU hx)]
   let uG := hMem.toLp uRead
   have huG : (fun x : V => uG x) =ᵐ[phys] uRead := hMem.coeFn_toLp
-  run_tac liftM (recordBoundary "SAME_ROUGH_RANK_ZERO_READ_IN_L2")
 
   have hPair (T H : Tensor) {x : V} (hx : x ∈ Uhat) :
       inner ℝ (R (read0 T (coord x))) (R (read0 H (coord x))) =
@@ -632,7 +606,6 @@ theorem the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_
     _ = 0 := hMap.symm ▸ hResZero
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_ordinary_point
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelEntersItsActualOrdinaryEllipticChart

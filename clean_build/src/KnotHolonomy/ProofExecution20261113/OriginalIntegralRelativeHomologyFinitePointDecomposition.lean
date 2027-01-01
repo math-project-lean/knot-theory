@@ -16,12 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalIntegralRelativeHomologyFi
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B820:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ORIGINAL_RELATIVE_EXCISION_AND_FUNCTORIALITY"
 
 open CategoryTheory.Limits AlgebraicTopology
 
@@ -379,7 +373,6 @@ theorem the_original_integral_relative_homology_decomposes_over_its_finite_point
         exact (Set.disjoint_left.mp (hDis j.2)) hj hiy
     rw [hEq]
     exact isOpen_iUnion fun j => hOpen j.1
-  run_tac do liftM (recordBoundary "ACTUAL_DISJOINT_OPEN_FIBER_NEIGHBORHOODS")
   let B := subspaceIntersection A U
   let Q (i : Fin k) : Set (S i) := subspaceIntersection B (S i)
   have hPointU (i : Fin k) : p i ∈ U := hFU (Set.mem_range_self i)
@@ -432,7 +425,6 @@ theorem the_original_integral_relative_homology_decomposes_over_its_finite_point
     · intro j _ hji
       exact LinearMap.congr_fun (hOff hji) (v j)
     · exact fun h => False.elim (h (Finset.mem_univ i))
-  run_tac do liftM (recordBoundary "EXACT_POINT_RESTRICTIONS_ON_THE_RELATIVE_SUMMANDS")
   let excision := (integralRelativeOpenExcisionIso n A U hAOpen hU hCover).toLinearEquiv
   have hInX (i : Fin k) (v : integralRelativeHomology n (Q i)) :
       inX i v = excision (inU i v) := by
@@ -474,6 +466,5 @@ theorem the_original_integral_relative_homology_decomposes_over_its_finite_point
     funext i
     exact (hCoord v i).trans (hv i)
 
-run_cmd recordBoundary "ORIGINAL_POINT_RESTRICTIONS_BIJECTIVE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalIntegralRelativeHomologyFinitePointDecomposition

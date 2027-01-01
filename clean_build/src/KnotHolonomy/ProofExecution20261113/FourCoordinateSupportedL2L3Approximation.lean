@@ -20,23 +20,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSupportedL2L3Approximation
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B367:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2afb08cb0253_B367_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B367" then
-    IO.FS.withFile "B367_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev μ : Measure E4 := volume
@@ -64,7 +47,6 @@ private theorem compact_neighborhood_cutoff (K U : Set E4)
   exact ⟨J, hJ, hKint, hJU, χ, χ.contMDiff.contDiff,
     fun x hx => hχOne.self_of_nhdsSet x hx, hχZero, hχRange⟩
 
-run_cmd recordBoundary "ORIGINAL_FIXED_COMPACT_NEIGHBORHOOD_AND_CUTOFF_END"
 
 private theorem eLpNorm_restrict_of_ae_supported {J : Set E4} (hJ : MeasurableSet J)
     {f : E4 → ℝ} (hSupp : f =ᵐ[μ.restrict Jᶜ] (0 : E4 → ℝ)) (p : ENNReal) :
@@ -113,7 +95,6 @@ private theorem compact_support_l2_l3 {J : Set E4} (hJ : IsCompact J) {f : E4 �
   · rw [h2, h3]
     exact hComparison
 
-run_cmd recordBoundary "ACTUAL_SUPPORTED_L2_L3_RESTRICTION_AND_HOLDER_END"
 
 
 private theorem smooth_l3_approximation {f : E4 → ℝ} (hf : MemLp f 3 μ) {η : ℝ} (hη : 0 < η) :
@@ -156,7 +137,6 @@ private theorem cutoff_error_le {K : Set E4} (hK : MeasurableSet K) {f q χ : E4
     _ = χ x * ‖q x - f x‖ := by rw [norm_mul, Real.norm_of_nonneg (hχRange x).1]
     _ ≤ ‖q x - f x‖ := mul_le_of_le_one_left (norm_nonneg _) (hχRange x).2
 
-run_cmd recordBoundary "ACTUAL_L3_SMOOTH_DENSITY_AND_CUTOFF_CONTRACTION_END"
 
 private theorem simultaneous_tolerance {J : Set E4} (hJ : IsCompact J)
     {e : E4 → ℝ} (he3 : MemLp e 3 μ) (heSupp : e =ᵐ[μ.restrict Jᶜ] (0 : E4 → ℝ))
@@ -190,7 +170,6 @@ private theorem simultaneous_tolerance {J : Set E4} (hJ : IsCompact J)
   · rw [← ENNReal.ofReal_toReal he3.eLpNorm_ne_top]
     exact (ENNReal.ofReal_lt_ofReal_iff hε).mpr hE3Real
 
-run_cmd recordBoundary "ACTUAL_COMMON_TOLERANCE_IN_BOTH_NORMS_END"
 
 theorem original_compact_source_joint_smooth_l2_l3_density :
     let μ : Measure E4 := volume;
@@ -239,8 +218,6 @@ theorem original_compact_source_joint_smooth_l2_l3_density :
     (cutoff_error_le hK.isClosed.measurableSet hSupp hχOne hχRange he3.aestronglyMeasurable).trans_lt hApprox
   exact ⟨g, hgs, hgc, hgSupp, hg2, hg3, simultaneous_tolerance hJ he3 heSupp hε hSmall⟩
 
-run_cmd recordBoundary "ORIGINAL_WHOLE_JOINT_L2_L3_DENSITY_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSupportedL2L3Approximation

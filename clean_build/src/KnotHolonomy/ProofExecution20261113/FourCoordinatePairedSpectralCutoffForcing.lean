@@ -27,20 +27,6 @@ private abbrev WordTable := Word → Field
 private abbrev Term := (E4 → Operator) × Word
 private abbrev volume4 : Measure E4 := volume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B585:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6a1386e1e62c_B585_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B585" then
-    IO.FS.withFile "B585_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev direction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 4) (f : E4 → F) (x : E4) : F := fderiv ℝ f x (basis i)
@@ -218,7 +204,6 @@ private theorem controlled_apply {K : Set E4} (hK : IsCompact K) {u : Field} {L 
       exact hEstimate x
     exact hNorm.trans (mul_le_mul_of_nonneg_left huL (coefficientBound_nonneg a))
 
-run_cmd recordBoundary "QUANTITATIVE_LP_APPLICATION_READY"
 
 private def termsCost (terms : List Term) : ℝ :=
   (terms.map fun t => coefficientBound t.1).sum
@@ -282,7 +267,6 @@ private theorem termsCost_le_costsThrough (a : E4 → Operator) {w : Word} {r : 
   List.single_le_sum (fun _ hx => costsThrough_entry_nonneg a r hx) _
     (List.mem_map.mpr ⟨w, mem_wordsThrough hw, rfl⟩)
 
-run_cmd recordBoundary "FINITE_WORD_COSTS_READY"
 private abbrev cutoff (u : Field) (χ : E4 → ℝ) : Field :=
   fun x => χ x • u x
 
@@ -391,7 +375,6 @@ private theorem cutoff_spectral_equation {U : Set E4}
     rw [smul_comm (chi x) (lam : ℂ) (opposite x)]
   exact hSource ▸ hCut.2.2
 
-run_cmd recordBoundary "SAME_SPECTRAL_CUTOFF_EQUATIONS_READY"
 theorem original_paired_weak_spectral_cutoff_has_quantitative_commutator_words :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
     let F := C →L[ℂ] C;
@@ -508,6 +491,5 @@ theorem original_paired_weak_spectral_cutoff_has_quantitative_commutator_words :
     exact cutoff_spectral_equation (A s) (B s) (hA s) (hB s) lam (u s) (u (Bool.not s))
       (hLocal s) (hLocal (Bool.not s)) (hWeak s) chi hChi hChiC hChiU
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePairedSpectralCutoffForcing

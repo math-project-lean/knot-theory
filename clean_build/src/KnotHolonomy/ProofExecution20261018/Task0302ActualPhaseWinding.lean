@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261018.Task0302
-import KnotHolonomy.Handoff20261011.IntegralHurewiczCircle
 
 /-!
 # The actual trimmed pre-band relative phase

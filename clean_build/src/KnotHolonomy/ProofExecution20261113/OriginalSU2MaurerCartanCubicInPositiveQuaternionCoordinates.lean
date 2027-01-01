@@ -15,17 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalSU2MaurerCartanCubicInPosi
 private abbrev Q4 := EuclideanSpace ℝ (Fin 4)
 private abbrev QMat := Matrix (Fin 2) (Fin 2) ℂ
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B791:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ebe8b1d7c47d_B791_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def quaternion (x : Q4) : QMat :=
   !![(x 0 : ℂ) + (x 1 : ℂ) * Complex.I, (x 2 : ℂ) + (x 3 : ℂ) * Complex.I;
@@ -92,7 +81,6 @@ private theorem quaternion_smooth_and_deriv :
   rw [ContinuousLinearMap.fderiv]
   rfl
 
-run_cmd recordBoundary "LITERAL_QUATERNION_LINEAR_COORDINATES"
 
 private theorem conjugate_product (x v : Q4) :
     (quaternion x).conjTranspose * quaternion v = quaternion (leftApply x v) := by
@@ -143,7 +131,6 @@ private theorem original_su2_read_inverse (g : QMat) (hg : g ∈ Matrix.specialU
     simpa only [Complex.ofReal_re, Complex.one_re] using congrArg Complex.re hNorm
   exact ⟨by nlinarith [norm_nonneg (readQuaternion g)], hRead⟩
 
-run_cmd recordBoundary "ACTUAL_SU2_AND_INVERSE_READ"
 
 private theorem left_conjugate_det (x : Q4) : (leftConjugate x).det = (‖x‖ ^ 2)^2 := by
   let M := leftConjugate x
@@ -192,7 +179,6 @@ private theorem imaginary_orientation (x v w z : Q4) (hx : ‖x‖ = 1) :
   rw [← imaginary_columns_det, ← hAxis, left_apply_columns, Matrix.det_mul, left_conjugate_det, hx]
   norm_num
 
-run_cmd recordBoundary "CONJUGATE_LEFT_ACTION_PRESERVES_POSITIVE_UNIT_ORIENTATION"
 
 private theorem quaternion_trace_cube (v w z : Q4) :
     Matrix.trace (alternatingCube (quaternion v) (quaternion w) (quaternion z)) =
@@ -201,7 +187,6 @@ private theorem quaternion_trace_cube (v w z : Q4) :
     simp [alternatingCube, quaternion, imaginaryColumns, Matrix.det_fin_three, Matrix.trace,
       Fin.sum_univ_two, Complex.mul_re, Complex.mul_im] <;> ring
 
-run_cmd recordBoundary "SIX_TERM_ALTERNATING_TRACE"
 
 theorem the_original_SU2_maurer_cartan_cubic_is_negative_twelve_times_positive_volume :
 let E4 := EuclideanSpace ℝ (Fin 4);
@@ -233,6 +218,5 @@ ContDiff ℝ ∞ Q ∧ (∀ x v : E4, fderiv ℝ Q x v = Q v) ∧
   rw [conjugate_product, conjugate_product, conjugate_product, quaternion_trace_cube,
     imaginary_orientation x v w z hx]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSU2MaurerCartanCubicInPositiveQuaternionCoordinates

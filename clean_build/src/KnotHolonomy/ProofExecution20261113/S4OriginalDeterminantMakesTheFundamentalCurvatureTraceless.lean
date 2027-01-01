@@ -14,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4OriginalDeterminantMakesTheFunda
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B784:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B744_AND_B765_IMPORTS"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev KMat := Matrix (Fin 2) (Fin 2) ℂ
@@ -177,7 +171,6 @@ theorem the_original_determinant_makes_the_fundamental_curvature_traceless :
       simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two]
       rfl
     exact htrace.trans h.symm
-  run_tac do liftM (recordBoundary "ORIGINAL_DETERMINANT_GIVES_TRACELESS_GAMMA")
   intro p hp
   refine ⟨hGammaTrace p hp, ?_⟩
   intro v w
@@ -205,6 +198,5 @@ theorem the_original_determinant_makes_the_fundamental_curvature_traceless :
     Matrix.trace_mul_comm (γ X p) (γ Y p)]
   simp
 
-run_cmd recordBoundary "ORIGINAL_B210_CURVATURE_TRACE_ZERO"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalDeterminantMakesTheFundamentalCurvatureTraceless

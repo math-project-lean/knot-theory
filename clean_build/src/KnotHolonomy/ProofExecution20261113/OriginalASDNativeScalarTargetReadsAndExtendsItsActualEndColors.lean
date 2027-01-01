@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrderZeroScalarCompletionReadsTheEntireActualCoefficientL2
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndReadsItsSameSpectralColorsAndPairings
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension
 
@@ -7,7 +6,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 500000
@@ -19,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetReads
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1323:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ed65bc1df1eb_B1323_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem measurable_of_open_patches
     {X D J : Type*} [TopologicalSpace X] [SecondCountableTopology X]
@@ -237,7 +224,6 @@ private theorem localized_unitary_l2
         filter_upwards [hE h] with x hx
         rw [hx])
 
-run_cmd recordBoundary "MEASURED_RESTRICTION_EXTENSION_AND_PAIRING"
 
 
 private def zeroIndex :
@@ -529,6 +515,5 @@ theorem the_same_original_order_zero_target_has_exact_physical_end_color_restric
   refine ⟨E0, hE0, fun e h f => ⟨?_, ?_⟩⟩
   · rw [E0.apply_symm_apply, hRight]
   · simpa only [← hE0, E0.apply_symm_apply] using hLeft e f
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetReadsAndExtendsItsActualEndColors

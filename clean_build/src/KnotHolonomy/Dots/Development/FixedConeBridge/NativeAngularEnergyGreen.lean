@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeAngularHardy
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeHessianGreen
 
 /-!
 # Genuine compact-core square pairing for the original native Hessian

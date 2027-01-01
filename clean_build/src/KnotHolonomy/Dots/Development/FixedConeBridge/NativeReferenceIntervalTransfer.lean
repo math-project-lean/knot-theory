@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeReferenceMaximalTransfer
 import KnotHolonomy.Dots.Development.FixedConeBridge.IntervalSmallStepPropagation
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollarReference
 
 /-!
 # Original maximality throughout a fixed real interval from one proved point

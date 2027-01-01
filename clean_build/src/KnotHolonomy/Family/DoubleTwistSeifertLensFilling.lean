@@ -1,7 +1,6 @@
 import KnotHolonomy.Family.DoubleTwistSeifertLensRadialCoordinates
 import KnotHolonomy.Geometry.PositiveRadialDiskFilling
 import KnotHolonomy.Geometry.StandardDiskSpaceImmersion
-import KnotHolonomy.Geometry.OrientedSphereChart
 
 /-!
 # Actual radial fillings of the little double-twist Seifert circles

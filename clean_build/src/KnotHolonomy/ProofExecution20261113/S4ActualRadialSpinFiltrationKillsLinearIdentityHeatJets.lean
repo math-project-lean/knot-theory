@@ -16,17 +16,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4ActualRadialSpinFiltrationKillsLinearIdentityHeatJets
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B722:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_414f12fb4c52_B722_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -127,7 +116,6 @@ private theorem cliff_triple_trace (x y z : E5) : Matrix.trace (G x * G y * G z)
   simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm,
     Matrix.trace_sum, Matrix.trace_smul, triple_gamma_trace, smul_zero, Finset.sum_const_zero]
 
-run_cmd recordBoundary "ACTUAL_SINGLE_AND_TRIPLE_AMBIENT_CLIFFORD_TRACES"
 
 private def complexTrace (P : Full) : Full →ₗ[ℂ] ℂ :=
   (Matrix.traceLinearMap ((Fin 2 ⊕ Fin 2) × Fin 2) ℂ (α := ℂ)).comp (LinearMap.mulLeft ℂ P)
@@ -247,7 +235,6 @@ private theorem trace_spin_derivative (p : S4) (a : E4 → ℝ) (v : E4 → E5)
     Matrix.trace_smul, Matrix.trace_neg, hTraceP, hTraceX, hTraceY, hTraceProd, smul_zero,
     neg_zero, add_zero, sub_zero]
 
-run_cmd recordBoundary "ACTUAL_SPIN_DERIVATIVE_AND_GRADE_TRACE"
 
 private theorem trace_radial_connection (P : Spin) (S ds C : Spin)
     (B Bi db A : Gauge) (hS : Sᴴ * S = 1) (hB : Bi * B = 1)
@@ -314,7 +301,6 @@ private theorem trace_actual_potential (p : S4) (U : Fin 4 → E5)
   simp only [map_add, map_smul, map_sum, hReal, hOne, hSummand, smul_zero,
     Finset.sum_const_zero, add_zero]
 
-run_cmd recordBoundary "ACTUAL_KRONECKER_CONNECTION_AND_CURVATURE_LINEAR_TRACE"
 
 theorem the_actual_radial_spin_gauge_linear_heat_jets_have_zero_supertrace :
   let M := S4AmbientClifford.M;
@@ -403,7 +389,6 @@ theorem the_actual_radial_spin_gauge_linear_heat_jets_have_zero_supertrace :
     exact trace_radial_connection (G (p : E5)) (S x) (fslot i S x) C
       (B x) (Binv x) (fslot i B x) (Λg i x) (hSpin x hx).1 (hBInv x hx).1
       (cliff_trace _) (trace_spin_derivative p a v hO ha hv hOrth i x hx) hCS
-  run_tac do liftM (recordBoundary "ACTUAL_RADIAL_CONNECTION_LINEAR_TRACE_ZERO")
   have hVr (x : E4) (hx : x ∈ O) : T (Vr x) = 0 := by
     let Gq := kron (G (q x : E5)) (1 : Gauge)
     have hInter : Gq * R x = R x * grade := by
@@ -442,8 +427,6 @@ theorem the_actual_radial_spin_gauge_linear_heat_jets_have_zero_supertrace :
       simp only [map_sum, hdd, Finset.sum_const_zero]
     exact ⟨hLap Vr hVrSm hVr, hLap Lr hLrSm hLr⟩
 
-run_cmd recordBoundary "ACTUAL_RADIAL_LINEAR_JETS_TRACE_ZERO"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualRadialSpinFiltrationKillsLinearIdentityHeatJets

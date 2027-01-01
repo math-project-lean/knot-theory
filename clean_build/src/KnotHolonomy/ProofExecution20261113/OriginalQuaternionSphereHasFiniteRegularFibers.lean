@@ -16,24 +16,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereHasFiniteRegularFibers
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B797:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7b114fc11bf3_B797_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B797" then
-    IO.FS.withFile "B797_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open MeasureTheory
 open scoped _root_.Topology
@@ -155,7 +137,6 @@ private theorem coordinateEquiv_apply (f : S3 → S3) (s t : S3) (u : Q3)
     coordinateEquiv f s t u h v = fderiv ℝ (coordinates f s t) u v :=
   LinearMap.equivOfIsUnitDet_apply (isUnit_iff_ne_zero.mpr h) v
 
-run_cmd recordBoundary "ORIGINAL_QUATERNION_CHARTS_AND_CHAIN_RULE"
 
 private theorem localSheet (f : S3 → S3) (s t x : S3) (hf : ContMDiff (𝓡 3) (𝓡 3) ∞ f)
     (hx : x ∈ (sphereChart s).source) (hxf : f x ∈ (sphereChart t).source)
@@ -224,7 +205,6 @@ private theorem finiteFiberOfSheets (f : S3 → S3) (y : S3) (hf : Continuous f)
     rw [hqSpec.2.2 hqSpec.1, hqSpec.2.2 hqp, mem_singleton_iff.mp q.2, mem_singleton_iff.mp hp]
   exact ⟨q,hq,(sheet q).injOn hqSpec.1 hqp hpq⟩
 
-run_cmd recordBoundary "ACTUAL_OPEN_LOCAL_SHEETS_AND_COMPACT_FIBERS"
 
 
 
@@ -269,7 +249,6 @@ let S := ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (3 + 1))) 1);
     exact (not_lt_of_ge hm) (hT.measure_pos volume hTN)
   obtain ⟨z, hz, hGood⟩ := hGood
   obtain ⟨y, hy, rfl⟩ := hz
-  run_tac do liftM (recordBoundary "ACTUAL_CHART_SARD_AND_POSITIVE_OPEN_TARGET")
   have hEach (x : S3) (hx : f x = y) :
       Function.Bijective (mfderiv (𝓡 3) (𝓡 3) f x) ∧
       ∃ e : OpenPartialHomeomorph S3 S3, x ∈ e.source ∧ y ∈ e.target ∧ EqOn e f e.source := by
@@ -298,6 +277,5 @@ let S := ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (3 + 1))) 1);
   exact ⟨y, hy.1, finiteFiberOfSheets f y hf.continuous (fun x hx => (hEach x hx).2), hEach⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereHasFiniteRegularFibers

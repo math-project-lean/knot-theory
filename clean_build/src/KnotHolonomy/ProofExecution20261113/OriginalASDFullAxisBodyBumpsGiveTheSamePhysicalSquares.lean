@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisBodyBumpsGiveTh
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1202:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8001c38dfde8_B1202_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem normalized_sum {n : ℕ} (b : ℝ) (a : Fin n → ℝ)
     (h : 0 < ∑ i, (a i)^2) :
@@ -55,7 +43,6 @@ private theorem smooth_on_zero_extension
       exact hzero y hy
     exact contDiffAt_const.congr_of_eventuallyEq he
 
-run_cmd recordBoundary "NORMALIZATION_ALGEBRA_AND_COMPACT_EXTENSION"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -149,7 +136,6 @@ theorem the_same_full_axis_body_bumps_normalize_to_the_exact_original_square_par
     · have hpb : p.val ∉ B i := fun h => hp ⟨hpa,h⟩
       simp [χ, (hB i).2 p hpb]
     · simp [χ, hβZero p hpa]
-  run_tac liftM (recordBoundary "ACTUAL_PHYSICAL_SMOOTH_PARTITION_AND_SUPPORT")
   choose b hb hbZero using hβLift
   choose lv hlv hlvPos using hψLift
   let R (s : Completion.Surface disk) (x : V) : ℝ := ∑ j, (lv s j x)^2
@@ -201,7 +187,6 @@ theorem the_same_full_axis_body_bumps_normalize_to_the_exact_original_square_par
         β (ASDAdjoint.coverPoint ν (C s).chart z) * ψ i (ASDAdjoint.coverPoint ν (C s).chart z) /
           Real.sqrt (normSq (ASDAdjoint.coverPoint ν (C s).chart z))
       rw [(hb s).2.2 z, ha.2.2 z, hd]
-  run_tac liftM (recordBoundary "ACTUAL_FULL_AXIS_LIFTS_AND_DECK_INVARIANCE")
   refine ⟨fun i => ⟨hPhysical i, hRange i⟩, hSupp, ?_,
     fun i s => ⟨normalized s (lv s i), hLift i s (lv s i) (hlv s i)⟩, ?_⟩
   · intro p
@@ -232,6 +217,5 @@ theorem the_same_full_axis_body_bumps_normalize_to_the_exact_original_square_par
     intro x hx
     by_contra hh
     exact hx (hz x hh)
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisBodyBumpsGiveTheSamePhysicalSquares

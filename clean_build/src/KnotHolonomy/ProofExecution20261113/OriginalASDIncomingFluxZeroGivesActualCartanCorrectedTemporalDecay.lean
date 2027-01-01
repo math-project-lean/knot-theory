@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalIncomingCartanSlopeIsItsActualColorFlux
 import KnotHolonomy.ProofExecution20261113.OriginalASDConstantRemovedFourierTailReadsItsPhysicalNativeTemporalL2
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameReferenceCokernelHasBothActualPhysicalFourierTails
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndDataSuppliesTheSameNormalizedCartanSliceInputs
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone Topology KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -15,18 +14,6 @@ set_option maxHeartbeats 18000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDIncomingFluxZeroGivesActualCartanCorrectedTemporalDecay
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1388:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_64498abe416b_B1388_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 theorem the_same_incoming_zero_flux_kills_the_affine_mode_and_leaves_actual_cartan_corrected_temporal_decay :
@@ -109,7 +96,6 @@ theorem the_same_incoming_zero_flux_kills_the_affine_mode_and_leaves_actual_cart
       change xy.2 y = (0 : EndR) y
       exact hy.2.trans h0.symm
     exact ⟨hFirst,hSecond⟩
-  run_tac liftM (recordBoundary "ACTUAL_SUBTYPE_TIME_COLOR_PAIR_READ_IN_RESTRICTED_VOLUME")
   obtain ⟨_hMoments,haIm,_hkIm,_hFlux,hKill⟩ :=
     OriginalASDReciprocalIncomingCartanSlopeIsItsActualColorFlux.the_same_affine_incoming_cartan_slope_is_the_exact_physical_color_flux
       K ν hν b readScalar hRotate hc hfInv hb κ u a k hAff F dF hRead hMeas hLocal
@@ -143,7 +129,6 @@ theorem the_same_incoming_zero_flux_kills_the_affine_mode_and_leaves_actual_cart
     rw [map_smul,hb]
     change WithLp.toLp 2 (a.re • (‖f‖⁻¹ • f),a.re • (0 : EndR)) = _
     rw [smul_smul,smul_zero,show c = a.re * ‖f‖⁻¹ from div_eq_mul_inv _ _]
-  run_tac liftM (recordBoundary "SAME_SIGNED_ZERO_FLUX_KILLS_AFFINE_MODE_AND_READS_REAL_CARTAN_VALUE")
   let I₃ := Ioi (3 : ℝ)
   let mt₃ := dt.restrict I₃
   have hIncl : I₃ ⊆ I := fun t ht => (by norm_num : (1 : ℝ) < 3).trans ht
@@ -195,7 +180,5 @@ theorem the_same_incoming_zero_flux_kills_the_affine_mode_and_leaves_actual_cart
   refine ⟨hV.trans ?_,hD,hZero⟩
   exact haAE.mono fun y hy => congrArg (fun value : C => F (y,t) - value) hy
 
-run_cmd recordBoundary "ACTUAL_CARTAN_CORRECTION_RECOVERS_SAME_NATIVE_TEMPORAL_PRODUCT_L2"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDIncomingFluxZeroGivesActualCartanCorrectedTemporalDecay

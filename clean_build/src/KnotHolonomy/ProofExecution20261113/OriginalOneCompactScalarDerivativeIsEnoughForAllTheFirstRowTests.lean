@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEveryPulledChartUsesTheOneSelectedResidualWithoutAnyProjectionComparison
-import KnotHolonomy.ProofExecution20261113.OriginalEveryCompactCovariantProbeUsesTheSamePulledFirstRow
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
 noncomputable section

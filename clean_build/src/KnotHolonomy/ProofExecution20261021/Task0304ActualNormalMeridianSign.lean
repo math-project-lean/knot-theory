@@ -8,24 +8,17 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeNormalTransitions
 import KnotHolonomy.ProofExecution20261021.Task0304ActualPacketNormalPlanes
-import KnotHolonomy.ProofExecution20261021.Task0304ActualProductBallMeridianIso
-import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import KnotHolonomy.ProofExecution20261021.Task0304ActualOverlapMeridianEvaluation
-import KnotHolonomy.Handoff20261011.IntegralSingularLoopClass
 import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Topology.Instances.AddCircle.Defs
 import KnotHolonomy.ProofExecution20261021.Task0304ActualPacketNormalCircleAction
-import KnotHolonomy.Topology.ComplexLinearLocalWinding
 import Mathlib.LinearAlgebra.Complex.Module
 import Mathlib.Analysis.InnerProductSpace.Orientation
 import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Homotopy.Path
 import Batteries.Tactic.OpenPrivate
-import Mathlib.Tactic
 
 /-!
 SOURCE-ONLY M353 draft. Native/printer execution waits Root model gate and registration.

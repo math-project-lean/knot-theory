@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Function.L1Space.Integrable
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombPotentialLpDecay
@@ -18,23 +18,6 @@ open KnotHolonomy.ProofExecution20261113
 open MeasureTheory Set
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators Matrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B365:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_030bf33d5c32_B365_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B365" then
-    IO.FS.withFile "B365_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev EVolume : Measure E4 := volume
 
@@ -90,7 +73,6 @@ private theorem inverse_cube_moment_tail (R p : ℝ) (hR : 0 < R) (hp : 4 / 3 < 
   rw [hIndicator] at hFull
   exact (integrable_indicator_iff (exterior_measurable R)).1 hFull
 
-run_cmd recordBoundary "ACTUAL_HAAR_INVERSE_CUBE_MOMENT_END"
 
 private theorem memLp_of_inverse_cube_tail
     (f : E4 → ℝ) (hf : Continuous f) (R B p : ℝ)
@@ -130,7 +112,6 @@ private theorem memLp_of_inverse_cube_tail
     (by simp [hpPos]) ENNReal.ofReal_ne_top).1 ?_
   simpa only [ENNReal.toReal_ofReal hpPos.le] using hAll
 
-run_cmd recordBoundary "CONTINUOUS_INTERIOR_AND_INTEGRABLE_TAIL_END"
 
 theorem original_compact_source_coulomb_newton_potential_memLp :
   let μ : Measure E4 := volume;
@@ -190,8 +171,6 @@ theorem original_compact_source_coulomb_newton_potential_memLp :
         mul_le_mul (hCoeff k a) (hTail x hx k a) (abs_nonneg _) zero_le_one
     _ = _ := by simp only [B, Finset.sum_div]
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_COULOMB_POTENTIAL_LP_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombPotentialLpDecay
 

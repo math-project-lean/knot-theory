@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftPreservesEveryCompletedNativeScalarJetNorm
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedNativeTensorsHaveTheirActualFiniteFullCoverWeakCoordinateJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredWeakFirstJetsExtendAcrossTheActualDeletedAxis
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
-import KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisCoverReadsTheSameNativeVolumeAndAllCompactL2Values
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceWeakPairMovesToTheSameEndChart
 
 noncomputable section
@@ -27,14 +24,6 @@ universe u
 
 open scoped InnerProductSpace
 set_option linter.style.haveILetI false
-private def recordBoundary (label : String) : IO Unit := do
-  let path ← IO.Process.getCurrentDir
-  let dest := if path.fileName == some "s" then ".lake/build/log_79568a33eb0c_AGY69_BOUNDARIES.log" else "AGY69_BOUNDARIES.log"
-  IO.FS.withFile dest .append fun out => do
-    out.putStrLn label
-    out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev E4 := Model 4
@@ -835,7 +824,6 @@ theorem the_actual_end_shift_reads_the_same_higher_forcing_and_connection_in_the
       Lift T z.val v = C.fiberIsometry z
         (T (pc z) (fun i => ASDAdjoint.coverTangent ν C.chart z (v i))) :=
     original_actual_off_axis_cover_tensor_full_value E J C p T z v
-  run_tac liftM (recordBoundary "hWord")
   have hWord (w : List Dir) : ∃ M > (0 : ℝ), ∀ (T : TensorP)
       (hT : CovariantSobolev.SmoothTensor ad T), w.length ≤ k →
       ∀ z : Off, z.val ∈ Q →
@@ -926,7 +914,6 @@ theorem the_actual_end_shift_reads_the_same_higher_forcing_and_connection_in_the
     apply PiLp.ext
     intro j
     exact congrArg (fun v : ad => b.repr v j.2) (hLift (shifted T) z (fun i => dir (j.1 i)))
-  run_tac liftM (recordBoundary "hLocalize")
   have hLocalize (T : TensorP) (hT : CovariantSobolev.SmoothTensor ad T)
       (z : Off) (hz : z.val ∈ W) :
       ∃ (T₀ : TensorP) (hT₀ : CovariantSobolev.SmoothTensor ad T₀),
@@ -991,7 +978,6 @@ theorem the_actual_end_shift_reads_the_same_higher_forcing_and_connection_in_the
     exact h.trans_eq (congrArg (B₀ * ·) (Finset.sum_congr rfl fun j _ => he j.val))
 
 
-  run_tac liftM (recordBoundary "ACTUAL_SHIFTED_CORE_POINTWISE_BOUND")
   let At (q : P) :=
     ContinuousMultilinearMap ℝ (fun _ : Fin p => TangentSpace (𝓡 4) q) (ASDAdjoint.Fiber E q)
   let nativeRead (q : P) : At q →ₗ[ℝ] Zp0 :=
@@ -1083,7 +1069,6 @@ theorem the_actual_end_shift_reads_the_same_higher_forcing_and_connection_in_the
   have hEnergyNonneg (x : Jet) : 0 ≤ energy x := by
     rw [hEnergy]
     exact Finset.sum_nonneg fun j _ => sq_nonneg _
-  run_tac liftM (recordBoundary "hEnergyGlobal")
   have hEnergyGlobal (x : Jet) :
       energy x ≤ (Fintype.card (Fin (k+1)) : ℝ) * ‖x‖ ^ 2 := by
     calc
@@ -1112,7 +1097,6 @@ theorem the_actual_end_shift_reads_the_same_higher_forcing_and_connection_in_the
       ae_restrict_of_ae (s := target) (hCoreSlot c j)
     exact integral_congr_ae (hSlot.symm.mono fun q hq =>
       congrArg (fun y : Zslot j => ‖y‖ ^ 2) hq)
-  run_tac liftM (recordBoundary "hCoreMemEnergy")
   have hCoreMemEnergy (w : List Dir) (hw : w.length ≤ k) (c : Core) :
       ∃ hm : MemLp (jet w (θ (T c))) 2 flat,
         ‖hm.toLp (jet w (θ (T c)))‖ ^ 2 ≤ Cbound * energy (embed c) := by
@@ -1172,7 +1156,6 @@ theorem the_actual_end_shift_reads_the_same_higher_forcing_and_connection_in_the
   have aeWoff {a b : V → F} (h : EqOn a b Woff) : a =ᵐ[flat] b := by
     filter_upwards [ae_restrict_mem (μ := vol) hW.measurableSet,hFlatOff] with x hx ho
     exact h (hWo.symm ▸ ⟨hx,ho⟩)
-  run_tac liftM (recordBoundary "hReadExist")
   have hReadExist (w : List Dir) (hw : w.length ≤ k) :
       ∃ read : X →L[ℝ] Lp F 2 flat,
         ∀ (a : Core) (x : X), x.val = embed a →
@@ -1259,7 +1242,6 @@ theorem the_actual_end_shift_reads_the_same_higher_forcing_and_connection_in_the
     change ‖read word (xs n)‖ ^ 2 ≤ Cbound * energy (xs n).val
     rw [he n]
     exact hCoreBound word hw (a n) (read word (xs n)) (hCoreRead (a n) (xs n) (he n) word hw)
-  run_tac liftM (recordBoundary "hAway")
   have hAway (x : X) (word : List Dir) (i : Dir) (hw : word.length < k)
       (v : V → F) (hv : ContDiff ℝ ∞ v) (hc : HasCompactSupport v) (hs : tsupport v ⊆ Woff) :
       (∫ y : V, inner ℝ (read (i::word) x y) (v y) ∂flat) =
@@ -1304,7 +1286,6 @@ theorem the_actual_end_shift_reads_the_same_higher_forcing_and_connection_in_the
     rw [hl,hn,hr z hz,hChange,hθ]
   have hNativeContinuous : Continuous nativeZero :=
     (PiLp.continuous_apply 2 (fun j : Fin (k+1) => Lp (Zslot j) 2 μ) 0).comp continuous_subtype_val
-  run_tac liftM (recordBoundary "hZero")
   have hZero (x : X) : (fun z : Off => read [] x z.val) =ᵐ[mZ]
       fun z => Change z (nativeZero x (f (pc z))) := by
     obtain ⟨a,xs,he,hxs⟩ := hDense x
@@ -1326,6 +1307,5 @@ theorem the_actual_end_shift_reads_the_same_higher_forcing_and_connection_in_the
     exact ⟨hp.toLp _,hp.coeFn_toLp⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualEndShiftReadsHigherForcingAndConnectionOnItsAxisCover

@@ -31,23 +31,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4StereographicCliffordCoefficient
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B296:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_20a400c59df5_B296_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B296" then
-    IO.FS.withFile "B296_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
@@ -107,7 +90,6 @@ private theorem local_stereographic_direction_smooth (c : Bool) (O : Set E4)
     rw [hScale, (hValue y hy).1]
   exact (hReadout.contDiffAt (hW.mem_nhds hxW)).contDiffWithinAt
 
-run_cmd recordBoundary "NATIVE_TANGENT_LOCALIZATION_AND_REAL_SCALING_END"
 
 
 private abbrev plusColumn (E : ASDSectors.NativeSU2Bundle.{u} S4) (a b : S4)
@@ -181,7 +163,6 @@ private theorem plus_smoothed_axis_readout :
   change ContMDiffOn (𝓡 4) 𝓘(ℝ, Coordinates) ∞ (readout ∘ intoTarget) U
   exact hCoordinate.comp hApplied hMaps
 
-run_cmd recordBoundary "PLUS_ACTUAL_UNSCALED_AXIS_SMOOTH_END"
 
 private theorem minus_smoothed_axis_readout :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -236,7 +217,6 @@ private theorem minus_smoothed_axis_readout :
   change ContMDiffOn (𝓡 4) 𝓘(ℝ, Coordinates) ∞ (readout ∘ intoTarget) U
   exact hCoordinate.comp hApplied hMaps
 
-run_cmd recordBoundary "MINUS_ACTUAL_UNSCALED_AXIS_SMOOTH_END"
 
 theorem actual_chiral_stereographic_clifford_coefficients_smooth :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -329,8 +309,6 @@ theorem actual_chiral_stereographic_clifford_coefficients_smooth :
       have hMaps : MapsTo (sphereMap c) O U := fun _ hx => hx
       exact (hReadout.comp hChart.contMDiffOn hMaps).contDiffOn
 
-run_cmd recordBoundary "BOTH_ACTUAL_CLIFFORD_COEFFICIENT_COLUMNS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4StereographicCliffordCoefficientSmoothness
 

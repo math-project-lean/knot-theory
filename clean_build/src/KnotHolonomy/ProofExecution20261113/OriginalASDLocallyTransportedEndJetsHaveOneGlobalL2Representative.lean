@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocalEndWeakJetsGlueAcrossTheDeletedAxis
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndChartTransitionPreservesAllFourWeakFirstJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 
 noncomputable section
@@ -18,18 +17,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1304:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1ddc15b4d4b1_B1304_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -72,7 +59,6 @@ let v0 : Measure V := volume;
             ∀ i, (∫⁻ x, ENNReal.ofReal (‖du i x‖ ^ 2) ∂μ) ≤
               l⁻¹ * C * N * (∫⁻ y, energy y ∂v0)
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev X := Model 4
 
@@ -157,7 +143,6 @@ private theorem same_weak_direction_on_overlap {F : Type u} [NormedAddCommGroup 
     (hW.ae_eq_zero_of_integral_contDiff_smul_eq_zero hLocal hSeparate)
   exact hAe.mono fun x hx => sub_eq_zero.mp (show a x - b x = 0 from hx)
 
-run_cmd recordBoundary "ACTUAL_BOCHNER_WEAK_JET_UNIQUENESS_ON_EVERY_OVERLAP"
 
 private theorem weighted_piece_mass {P : Set X} (hP : MeasurableSet P)
     (e : X → X) (J f energy : X → ℝ≥0∞) (l C : ℝ≥0∞)
@@ -206,7 +191,6 @@ private theorem weighted_piece_mass {P : Set X} (hP : MeasurableSet P)
     _ ≤ l⁻¹ * ∫⁻ x, C * energy (P.indicator e x) ∂ρ := by gcongr
     _ = _ := by rw [hMap, ← mul_assoc]
 
-run_cmd recordBoundary "ACTUAL_WEIGHTED_INDICATOR_CHANGE_OF_VARIABLES"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -268,7 +252,6 @@ theorem the_same_local_end_jets_have_a_global_full_axis_weak_jet_and_bounded_mas
     intro k
     exact ((hV k i).mono_measure (Measure.restrict_mono (hP k).2 le_rfl)).aestronglyMeasurable.congr
       (hPieceAE k i).symm
-  run_tac liftM (recordBoundary "SAME_DISJOINT_PASTE_WITH_AE_READBACK_AND_NULL_AXIS")
   let square (i : Fin 4) (x : V) := ENNReal.ofReal (‖du i x‖ ^ 2)
   have hPieceBound (k : ℕ) (i : Fin 4) :
       (∫⁻ x, square i x ∂v0.restrict (P k)) ≤
@@ -298,7 +281,6 @@ theorem the_same_local_end_jets_have_a_global_full_axis_weak_jet_and_bounded_mas
     refine ⟨(hMeas i).norm.pow 2, ?_⟩
     exact (hasFiniteIntegral_iff_ofReal (ae_of_all μ fun x => sq_nonneg ‖du i x‖)).mpr
       ((hGlobalBound i).trans_lt hFinite)
-  run_tac liftM (recordBoundary "ACTUAL_GLOBAL_L2_ENERGY_FROM_SUM_OF_IMAGE_MEASURES")
   refine ⟨du,hRead,hLp,?_,hGlobalBound⟩
   have hLocal (x : V) (hx : x ∈ U \ AX) :
       ∃ O' : Set V, IsOpen O' ∧ x ∈ O' ∧ O' ⊆ U \ AX ∧ Weak O' u du := by
@@ -314,7 +296,6 @@ theorem the_same_local_end_jets_have_a_global_full_axis_weak_jet_and_bounded_mas
   exact (OriginalASDLocalEndWeakJetsGlueAcrossTheDeletedAxis.the_same_locally_read_end_weak_jets_glue_to_all_full_axis_tests
     F U hU u du hu hLp hLocal i f hf).2.2
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_local_end_jets_have_a_global_full_axis_weak_jet_and_bounded_mass
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLocallyTransportedEndJetsHaveOneGlobalL2Representative

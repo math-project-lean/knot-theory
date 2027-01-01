@@ -1,15 +1,13 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2EntersTheSameAffinePeriodicJetGraph
 import KnotHolonomy.ProofExecution20261113.OriginalASDLeftBodyCutoffCommutesModuloTheSameCompactFirstJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarOperatorIsTheSameLiteralLocalJetEvaluation
-import KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalChartNormalizesItsActualGramAndDeck
-import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedScalarChartSuppliesItsActualFivePeriodicMultipliers
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped Matrix.Norms.Elementwise _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise InnerProductSpace
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 340000
@@ -19,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLeftPhysicalScalarGraph
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1194:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_933abab9bae2_B1194_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev V := E4
@@ -186,7 +172,6 @@ private theorem lower_values {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
     simp [firstValue, dir, PiLp.single_apply]
   simpa only [hD (L (dir _)), hDb] using same_lower L b D
 
-run_cmd recordBoundary "SAME_INVERSE_GRAM_AND_ARBITRARY_ORDERED_VALUES"
 
 private def scalarMultiplier {B F : Type*} [MeasurableSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {μ : Measure B} (a : B → ℝ) (hm : AEStronglyMeasurable a μ)
@@ -402,7 +387,6 @@ private theorem masked_sum {I : Type*} [Fintype I] (f : I → Lp F 2 μ) (v : I 
 
 end Masks
 
-run_cmd recordBoundary "SAME_BOUNDED_HAAR_READS_AND_MASKED_SUMS"
 
 
 section OrdinaryRead
@@ -503,7 +487,6 @@ private theorem a0_form {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   simp_rw [hA, Finset.sum_sub_distrib, hDiag]
   abel
 
-run_cmd recordBoundary "POINTWISE_NATIVE_COEFFICIENT_COMPARISON_AND_DIAGONAL_FORM"
 
 
 set_option linter.unusedTactic false in
@@ -551,7 +534,6 @@ private theorem uncut_columns {X F C B : Type*}
       exact ordinary_sum _ _ (fun k => ordinary_sum _ _ (fun l => ordinary_smul _ EventuallyEq.rfl))
     exact hRet (pre2 i j x) hReadPre
 
-run_cmd recordBoundary "GENERIC_L2_UNCUT_COLUMNS_TYPED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -741,7 +723,6 @@ theorem same_physical_native_operator_and_periodic_graph_have_the_literal_compac
   let : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
   intro ads x0 Laff hJac hVol hBox χ η hχ hη hχQ hηQ hNear J0 D T _hJ _hD _hT hCJ hCD
     In Bigger hIn hBigger a b c hCoef Au Bu Cu M hAu hBu hCu hM
-  run_tac liftM (recordBoundary "LITERAL_NATIVE_GRAPH_INPUTS_INTRODUCED")
   let A := EuclideanSpace ℝ (Fin r)
   let Tor := UnitAddTorus (Fin 4)
   let μT := (volume : Measure Tor)
@@ -761,11 +742,9 @@ theorem same_physical_native_operator_and_periodic_graph_have_the_literal_compac
     intro x hx
     obtain ⟨z, hz, hEq⟩ := hBox hx
     exact ⟨z, (fun i => ⟨(hz i).1, (hz i).2.le⟩), hEq⟩
-  run_tac liftM (recordBoundary "EXACT_B1174_AFFINE_BOX_AND_MASS")
   obtain ⟨hEmb, hMap, _, _, _, ret, _, hRet, _, _, _, _, _, _, _⟩ :=
     OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing.actual_affine_return_and_read_preserve_the_same_restricted_weak_test_pairing
       A x0 Laff hJac hVol Q hQ hBox'
-  run_tac liftM (recordBoundary "ACTUAL_B1174_RETURN_APPLIED")
   have hEmb' : MeasurableEmbedding chart := hEmb
   have hMap' : MeasurePreserving chart (μT.restrict V₀)
       (ENNReal.ofReal m • (volume : Measure V).restrict Q) := hMap
@@ -773,12 +752,10 @@ theorem same_physical_native_operator_and_periodic_graph_have_the_literal_compac
   let retColor : KColor →L[ℝ] H := ret
   have hRetColor (g : KColor) : (fun z : Tor => retColor g z) =ᵐ[μT]
       V₀.indicator (fun z => g (chart z)) := hRet g
-  run_tac liftM (recordBoundary "B1174_AFFINE_EMBEDDING_RECIPES_TYPED")
   have hMeas : Measurable wave := by
     have he : (aff.symm : V → V) ∘ chart = wave := funext fun z => aff.symm_apply_apply (wave z)
     rw [← he]
     exact aff.symm.continuous.measurable.comp hEmb'.measurable
-  run_tac liftM (recordBoundary "EXACT_PERIODIC_COORDINATE_MEASURABLE")
   letI : NormedAddCommGroup A := inferInstance
   letI : NormedSpace ℝ A := inferInstance
   letI : NormedAddCommGroup Tensor := inferInstance
@@ -786,18 +763,15 @@ theorem same_physical_native_operator_and_periodic_graph_have_the_literal_compac
   let encode : Tensor →L[ℝ] A := rankZeroColor (C := A) ads
   let retA : L →L[ℝ] H :=
     postMeasure (A := Tor) (F := Tensor) (C := A) (μ := μT) (Q := Q) retColor encode
-  run_tac liftM (recordBoundary "EXACT_RANK_ZERO_AFFINE_RETURN_TYPED")
   let IY : Y →L[ℝ] H := retA.comp readY
   have hRetA (f : L) {g : V → Tensor} (hg : (fun y => f y) =ᵐ[(volume : Measure V).restrict Q] g) :
       (fun z => retA f z) =ᵐ[μT] V₀.indicator (encode ∘ g ∘ chart) :=
     postMeasure_read (A := Tor) (F := Tensor) (C := A) (μ := μT) (Q := Q)
       (chart := chart) hm0 hMap' retColor encode hRetColor hg
-  run_tac liftM (recordBoundary "EXACT_GENERAL_ENCODED_HAAR_READ")
   have hIY (y : Y) : (fun z => IY y z) =ᵐ[μT]
       V₀.indicator (fun z => ads.symm ((readY y) (chart z) (0 : Fin 0 → V))) := by
     have hr := hRetA (readY y) (g := fun x => readY y x) EventuallyEq.rfl
     exact hr
-  run_tac liftM (recordBoundary "ACTUAL_B1174_READ_AND_TARGET_RETURN_TYPED")
   obtain ⟨U0,U1,U2,hU₀,hU₁,hU₂⟩ :=
     uncut_columns (X := X) (F := Tensor) (C := A) (B := Tor) (μ := μT) (Q := Q)
       chart (fun i => Laff (dir i)) read retA encode hRetA
@@ -815,7 +789,6 @@ theorem same_physical_native_operator_and_periodic_graph_have_the_literal_compac
   have hU2 (x : X) (i j : Fin 4) : (fun z => U2 i j x z) =ᵐ[μT] V₀.indicator (rows2 x i j) :=
     (hU₂ x i j).trans (masked_congr fun z _ =>
       rankZero_second ads (Laff (dir i)) (Laff (dir j)) (fun k l => (read x).2.2 k l (chart z)))
-  run_tac liftM (recordBoundary "EXACT_B1174_UNCUT_NATIVE_SOURCE_AND_TARGET_READS")
   let χflat := χ ∘ coord
   let ηflat := η ∘ coord
   have hCoord : ContDiff ℝ ∞ coord := contDiff_const.add Laff.toContinuousLinearMap.contDiff
@@ -848,7 +821,6 @@ theorem same_physical_native_operator_and_periodic_graph_have_the_literal_compac
     bounded_cutoff_multiplier (F := A) (μ := μT) hMeas
       (derivative_smooth hηflat (dir i)).continuous (hηComp.fderiv_apply ℝ (dir i)))
   have hMχ (f : H) : (fun z => M f z) =ᵐ[μT] fun z => χflat (wave z) • f z := hM f
-  run_tac liftM (recordBoundary "ACTUAL_CUTOFF_DERIVATIVE_MULTIPLIERS_AND_LARGER_PLATEAU")
   let cut0 (κ : V → ℝ) (x : X) (z : Tor) := ads.symm (κ (chart z) • v0 x (chart z))
   let cut1 (κ : V → ℝ) (x : X) (i : Fin 4) (z : Tor) :=
     ads.symm (κ (chart z) • v1 x (chart z) (Laff (dir i)) +
@@ -912,7 +884,6 @@ theorem same_physical_native_operator_and_periodic_graph_have_the_literal_compac
     simp only [cut2, rows2, rows1, rows0, χflat, Function.comp_apply, ← hd, ← hdd,
       map_add, map_smul, add_assoc]
     rfl
-  run_tac liftM (recordBoundary "SAME_CHI_AND_ETA_GRAPH_PRODUCTS")
   let A0 (i j : Fin 4) := Au i j - if i = j then ContinuousLinearMap.id ℝ H else 0
   let PU := (∑ i : Fin 4, ∑ j : Fin 4, (A0 i j).comp (U2 i j)) +
     (∑ i : Fin 4, (Bu i).comp (U1 i)) + Cu.comp U0
@@ -961,7 +932,6 @@ theorem same_physical_native_operator_and_periodic_graph_have_the_literal_compac
       (fun i => lower i (chart z)) (zero (chart z)) ha hb hc (v0 x (chart z))
       (fun i => (read x).2.1 i (chart z) (0 : Fin 0 → V))
       (fun i j => (read x).2.2 i j (chart z) (0 : Fin 0 → V))
-  run_tac liftM (recordBoundary "PERIODIC_PU_IS_SAME_ACTUAL_IY_NATIVE_OPERATOR")
   let P := (∑ i : Fin 4, ∑ j : Fin 4, (A0 i j).comp (T i j)) +
     (∑ i : Fin 4, (Bu i).comp (D i)) + Cu.comp J0
   let K0 := (∑ i : Fin 4, ∑ j : Fin 4, (A0 i j).comp (M2 i j)) +
@@ -981,6 +951,5 @@ theorem same_physical_native_operator_and_periodic_graph_have_the_literal_compac
     rw [a0_form]
   simpa only [hP, hPU] using hOut.1
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLeftPhysicalScalarGraphHasTheSameCompactPeriodicComparison

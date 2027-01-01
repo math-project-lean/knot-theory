@@ -1,7 +1,5 @@
 import KnotHolonomy.FullContracts20261013.ASDSectors
 import KnotHolonomy.ProofExecution20261113.S4FundamentalConnectionCoordinates
-import KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.VectorBundle.Basic

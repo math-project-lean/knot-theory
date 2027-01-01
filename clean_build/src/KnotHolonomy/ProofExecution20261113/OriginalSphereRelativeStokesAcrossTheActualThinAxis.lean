@@ -17,18 +17,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalSphereRelativeStokesAcrossTheActualThinAxis
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B846:{stage}:NOT_PASS {stamp}"
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8a5ed22d4a8a_B846_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev Sphere := S4StereographicMetric.S4
@@ -211,7 +199,6 @@ private theorem chart_cut_integral (c : Bool) (g : Sphere → ℂ) (hg : Integra
       integral_withDensity_eq_integral_toReal_smul S4RoundVolume.density_measurable hfinite]
     simp only [density_toReal, G, cut]
 
-run_cmd recordBoundary "ACTUAL_SPHERE_CUTOFF_AND_TWO_ROUND_PUSHFORWARDS"
 
 private theorem transition_mem {x : X} (hx : x ∈ offAxis) : τ x ∈ offAxis := by
   have hx₀ := offAxis_nonzero hx
@@ -363,7 +350,6 @@ private theorem cross_integrals_cancel (T : Bool → X → Form3)
     setIntegral_univ, setIntegral_univ] at hEq
   exact hEq
 
-run_cmd recordBoundary "ACTUAL_POSITIVE_TRANSITION_CANCELS_EXTERIOR_CROSS_TERMS"
 
 private theorem continuous_coefficient (T : X → Form3) (i : Fin 4)
     (hs : ContDiffOn ℝ ∞ (fun x => coeff (T x) i) offAxis)
@@ -485,7 +471,6 @@ private theorem local_stokes (T : Bool → X → Form3) (g : Sphere → ℂ) (c 
   rw [← integral_add hi he]
   exact hI
 
-run_cmd recordBoundary "ACTUAL_B841_TWO_CHART_CUTOFF_STOKES"
 
 theorem the_original_sphere_relative_stokes_holds_across_the_actual_thin_axis :
 let E4 := S4StereographicMetric.E4;
@@ -544,6 +529,5 @@ let coeff := fun (T : E4 [⋀^Fin 3]→L[ℝ] ℂ) =>
       rw [← add_smul, sphere_cut_sum, one_smul]
     _ = _ := hSum
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereRelativeStokesAcrossTheActualThinAxis

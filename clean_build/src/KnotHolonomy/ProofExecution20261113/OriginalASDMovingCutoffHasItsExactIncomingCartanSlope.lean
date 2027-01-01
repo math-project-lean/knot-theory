@@ -13,18 +13,6 @@ set_option maxHeartbeats 8000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDMovingCutoffHasItsExactIncomingCartanSlope
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1360:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d3fb4779af91_B1360_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev cutoffDensity (a t : ℝ) : ℝ :=
   2 * (1 - Real.smoothTransition (t - a)) * deriv Real.smoothTransition (t - a)
@@ -105,7 +93,6 @@ private theorem cutoff_density_facts (a : ℝ) :
     setIntegral_eq_integral_of_forall_compl_eq_zero hOutside
   exact ⟨hContinuous,hNonnegative,hSupport,hInt,hRestriction.symm.trans hMass,hMass⟩
 
-run_cmd recordBoundary "ORIGINAL_NEGATIVE_CUTOFF_DERIVATIVE_AND_POSITIVE_UNIT_MASS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -161,7 +148,6 @@ let step := Real.smoothTransition;
       (∫ t : ℝ, flux n t ∂dt) = ∫ t : ℝ in shell n, flux n t ∂dt :=
     (setIntegral_eq_integral_of_forall_compl_eq_zero (hOutside n)).symm
   refine ⟨fun n => ⟨hIntegrable n,hRestrict n⟩,?_⟩
-  run_tac liftM (recordBoundary "ACTUAL_FLUX_INTEGRABLE_ON_ITS_TRANSLATED_SHELL")
   have hgLim : Tendsto (fun t => slope t - 2 * error t) atTop (𝓝 b) := by
     simpa only [mul_zero,sub_zero] using
       hsLim.sub (tendsto_const_nhds.mul heLim : Tendsto (fun t => 2 * error t) atTop (𝓝 (2 * (0 : ℝ))))
@@ -188,7 +174,5 @@ let step := Real.smoothTransition;
   rw [hRestrict n,Real.dist_eq,abs_lt]
   exact ⟨by linarith,by linarith⟩
 
-run_cmd recordBoundary "EXACT_UNIT_MASS_AND_INCOMING_CARTAN_SLOPE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDMovingCutoffHasItsExactIncomingCartanSlope

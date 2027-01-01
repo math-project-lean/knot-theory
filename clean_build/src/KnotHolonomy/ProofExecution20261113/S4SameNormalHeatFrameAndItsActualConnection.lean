@@ -40,16 +40,6 @@ private abbrev NormalPair := E4 × E4
 local instance gaugeChartedSpace : ChartedSpace (Matrix (Fin 2) (Fin 2) ℂ)
     (Matrix (Fin 2) (Fin 2) ℂ) := chartedSpaceSelf _
 
-private def logBoundary (label : String) : IO Unit := do
-  let msg := s!"B755:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn msg
-  err.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_78edeb22e938_B755_BOUNDARIES.log" .append (fun out => out.putStrLn msg)
-
-run_cmd logBoundary "BEGIN"
 
 private theorem original_ambient_pullback (c : Bool) {Ω : Set NormalPair} (hΩ : IsOpen Ω)
     (F : NormalPair → E4) (N : NormalPair → Sphere4)
@@ -110,7 +100,6 @@ private theorem tangent_total_value (c : Bool) (x v : E4) (q : Sphere4)
     (native_metric c x v v).1
   rw [← hCol, S4NativeProjectedConnection.projection_values.2]
 
-run_cmd logBoundary "EXACT_AMBIENT_AND_SLICED_TANGENT"
 
 private def cliffordCLM : E5 →L[ℝ] SpinMat :=
   (show E5 →ₗ[ℝ] SpinMat from
@@ -227,7 +216,6 @@ private theorem pair_coordinates {C F : Type*} [NormedAddCommGroup C] [NormedSpa
   change Xi (WithLp.toLp 2 (WithLp.ofLp (Xi.symm v))) = v
   rw [WithLp.toLp_ofLp, Xi.apply_symm_apply]
 
-run_cmd logBoundary "REAL_SMOOTH_MATRIX_FORM_AND_ORDERED_COLUMNS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -400,12 +388,10 @@ let γM := fun (i : Fin 4) (j : B) (x : E4) =>
   have hΛSmooth (i : Fin 4) : ContDiffOn ℝ ∞ (Λ i) Ω :=
     kron_form_smooth (fun z => S4GrassmannConnection.connectionForm (N z) (tN i z))
       (Γg i) (hSpinSmooth i) (hΓSmooth i)
-  run_tac do liftM (logBoundary "NORMAL_AMBIENT_TANGENT_AND_FORMS")
   refine ⟨hNSmooth, hSlice, hΓSmooth, hΛSmooth, ?_⟩
   obtain ⟨J₀, hJ₀, hJ₀Val, hJ₀Equation⟩ :=
     S4SameHeatFrameSplitsIntoAmbientSpinAndFundamentalConnection.the_original_two_chiral_heat_frames_have_the_same_ambient_connection
       E A hA hLeib a b c
-  run_tac do liftM (logBoundary "EXACT_B721_STEREOGRAPHIC_FRAME")
   let J : Z → F₈ →L[ℂ] H := J₀ ∘ F
   let Jinv : Z → H →L[ℂ] F₈ := fun z => (J z).inverse
   have hJSmooth : ContDiffOn ℝ ∞ J Ω :=
@@ -425,7 +411,6 @@ let γM := fun (i : Fin 4) (j : B) (x : E4) =>
     intro v
     obtain ⟨v₁, v₂, rfl⟩ := pair_coordinates Xi v
     exact (hVal v₁ v₂).trans (hJ₀Val x hx v₁ v₂).symm
-  run_tac do liftM (logBoundary "EXACT_B719_POINTWISE_FRAME")
   have hEquiv (z : Z) (hz : z ∈ Ω) :
       ∃ Jy : F₈ ≃L[ℂ] H, Jy.toContinuousLinearMap = J z ∧
         Jy.symm.toContinuousLinearMap = Jinv z := by
@@ -442,7 +427,6 @@ let γM := fun (i : Fin 4) (j : B) (x : E4) =>
       rw [← hJy]
       exact (contDiffAt_map_inverse (n := ∞) Jy).restrict_scalars ℝ
     exact hi.comp_contDiffWithinAt z (hJSmooth z hz)
-  run_tac do liftM (logBoundary "REAL_INVERSE_OF_SAME_COMPLEX_MAP")
   refine ⟨J, Jinv, hJSmooth, hInvSmooth, ?_, ?_, hEquiv, ?_, ?_⟩
   · intro z hz v
     obtain ⟨Jy, hJy, hInv⟩ := hEquiv z hz
@@ -456,14 +440,13 @@ let γM := fun (i : Fin 4) (j : B) (x : E4) =>
       _ = Jy (Jinv z v) := congrArg (fun L : F₈ →L[ℂ] H => L (Jinv z v)) hJy.symm
       _ = Jy (Jy.symm v) := congrArg (fun L : H →L[ℂ] F₈ => Jy (L v)) hInv.symm
       _ = v := Jy.apply_symm_apply v
-  · run_tac do liftM (logBoundary "EXACT_TWO_POINTWISE_INVERSE_IDENTITIES")
+  ·
     intro z hz v w
     let frameAt (q : Sphere4) : H :=
       rT (eP q (∑ j : B, v j • cp j q) + eM q (∑ j : B, w j • cm j q))
     have he : J z (Xi (WithLp.toLp 2 (v,w))) = frameAt (p (F z)) :=
       hJ₀Val (F z) (hImage z hz).1 v w
     exact he.trans (congrArg frameAt (hImage z hz).2)
-  run_tac do liftM (logBoundary "EXACT_FRAME_VALUE_AFTER_NORMAL_PULLBACK")
   intro z hz i v
   obtain ⟨v₁, v₂, rfl⟩ := pair_coordinates Xi v
   let x := F z
@@ -477,13 +460,10 @@ let γM := fun (i : Fin 4) (j : B) (x : E4) =>
   have hJDer : fderiv ℝ J z (b₀ i, (0 : E4)) = fderiv ℝ J₀ x d := by
     exact congrArg (fun L : Z →L[ℝ] (F₈ →L[ℂ] H) => L (b₀ i, (0 : E4)))
       (fderiv_comp z hJAt hFAt)
-  run_tac do liftM (logBoundary "EXACT_NORMAL_FRAME_DERIVATIVE_CHAIN")
   let T : TangentSpace (𝓡 4) (p x) := nativeTangent c x d
   let S : M := S4GrassmannConnection.connectionForm (p x) T
   let K₀ : K := S4FundamentalConnectionCoordinates.fundamentalGamma E A b (p x) T
-  run_tac do liftM (logBoundary "FIXED_STEREOGRAPHIC_GAUGE_AND_SPIN_FORMS")
   have hForm := same_tangent_matrix_form E A b (hTangent i z hz)
-  run_tac do liftM (logBoundary "ACTUAL_EQUAL_TANGENTS_GIVE_SAME_FORM")
   have hLambda : Λ i z = Matrix.kronecker S (1 : K) + Matrix.kronecker (1 : M) K₀ := by
     run_tac do
       Lean.Elab.Tactic.closeMainGoalUsing `exactNormalMatrixForm fun expected _ => do
@@ -496,12 +476,10 @@ let γM := fun (i : Fin 4) (j : B) (x : E4) =>
         unless compatible do
           throwError "The normal form expression differs from the same tangent form"
         pure proof
-  run_tac do liftM (logBoundary "LITERAL_NORMAL_TENSOR_MATRIX_FORM")
   have hKron : ∀ (S : M) (K₁ : K) (v : V),
       rT (TensorProduct.map (Matrix.toEuclideanLin S) (Matrix.toEuclideanLin K₁) v) =
         Matrix.toEuclideanLin (Matrix.kronecker S K₁) (rT v) :=
     (hPoint x hx).choose_spec.2
-  run_tac do liftM (logBoundary "NORMAL_AND_STEREOGRAPHIC_DIFFERENTIAL_VALUES")
   let LP (j : B) : E4 →ₗ[ℝ] C :=
     ((readColumns (fun k => cp k (p x))).restrictScalars ℝ).comp
       (((DP (cp j) (p x)).toLinearMap).comp (nativeDirection c x))
@@ -530,9 +508,7 @@ let γM := fun (i : Fin 4) (j : B) (x : E4) =>
          ∑ j : B, v₂ j • rdM (p x) (DM (cm j) (p x) T))) = Γ i z input := by
     rw [hPSum, hMSum]
     exact (hΓ i z hz (WithLp.toLp 2 (v₁,v₂))).symm
-  run_tac do liftM (logBoundary "ORIGINAL_GAMMA_FIRST_DIRECTION_COLUMNS")
   have hStereographic := hJ₀Equation x hx d v₁ v₂
-  run_tac do liftM (logBoundary "ORIGINAL_STEREOGRAPHIC_FRAME_EQUATION_APPLIED")
   have hLocal : (fderiv ℝ J₀ x d) input +
     (rT.toLinearMap.comp
       (((TensorProduct.map (Matrix.toEuclideanLin S) LinearMap.id) +
@@ -564,15 +540,11 @@ let γM := fun (i : Fin 4) (j : B) (x : E4) =>
                 Lean.logInfo m!"right actual: {source[2]!}; right target: {target[2]!}"
           throwError "The normalized expression differs from the actual B721 frame equation"
         pure proof
-  run_tac do liftM (logBoundary "EXACT_B721_FRAME_EQUATION_IN_ORIGINAL_NORMAL_DATA")
   have hJVal : J₀ x = J z := rfl
   simp only [LinearMap.comp_apply, hJVal] at hLocal
   rw [tensor_connection_action rT hKron S K₀ (J z input), hGamma] at hLocal
-  run_tac do liftM (logBoundary "EXACT_TENSOR_ACTION_AND_NORMAL_GAMMA")
   rw [hJDer, hLambda]
   exact hLocal
 
-run_cmd logBoundary "SAME_B721_FRAME_INVERSE_AND_NORMAL_CONNECTION_IDENTITY"
-run_cmd logBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNormalHeatFrameAndItsActualConnection

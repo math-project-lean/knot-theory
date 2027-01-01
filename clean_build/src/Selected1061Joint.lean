@@ -1,0 +1,8 @@
+import Original1053SameC0V4
+noncomputable section
+open KnotHolonomy.ContractRevision20261109
+#check SourcePositiveMetricGram.metricDensity_pos
+#check SourcePositiveMetricGram.metricGram_det_pos
+#check SourceSmoothMetricDensity.positive_det_density_smooth_on
+#check SourceSmoothMetricDensity.matrix_det_smooth_on
+#check KnotHolonomy.ContractRevision20261117.SourceForward0306.GG08Reentry1034.selected1034_full_metric

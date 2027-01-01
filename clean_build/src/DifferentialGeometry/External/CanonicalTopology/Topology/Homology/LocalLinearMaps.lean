@@ -16,17 +16,14 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyShift
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyOne
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
 import Mathlib.LinearAlgebra.Span.Basic
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalSphere
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointReducedZero

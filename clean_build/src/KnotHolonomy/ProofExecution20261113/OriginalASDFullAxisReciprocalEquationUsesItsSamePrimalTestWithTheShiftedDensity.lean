@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceInhomogeneousWeakEquationEntersEveryActualFullAxisCover
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
-import KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalCoverOperatorHasItsExactLocalPhysicalGreenPairing
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm MeasureTheory Function KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -18,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisReciprocalEquat
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1422:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c95baad5b40b_B1422_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev X4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -89,7 +75,6 @@ private theorem shifted_measure (U W : Set X4) (hW : IsOpen W)
   exact ⟨hr.contDiffOn.mul hSquare, fun x hx => mul_pos (hrPos x) (pow_pos (hwPos x hx) _),
     hEq,hSP,hPS,hSP.trans hPF,hFP.trans hPS,hqM',M,ENNReal.ofReal_ne_top,hUpper⟩
 
-run_cmd recordBoundary "SAME_SHIFTED_DENSITY_AND_NULL_CLASSES"
 
 private theorem support_weight_subset (a : X4 → ℝ) (f : X4 → Ad) :
     Function.support (fun x => a x • f x) ⊆ Function.support f := by
@@ -150,7 +135,6 @@ private theorem weighted_pairing (μ : Measure X4) (a : X4 → ℝ)
   exact ⟨(integrable_withDensity_iff_integrable_smul₀' hm hfinite).2 (hInt.congr hPair.symm),
     (integral_withDensity_eq_integral_toReal_smul₀ hm hfinite _).trans (integral_congr_ae hPair)⟩
 
-run_cmd recordBoundary "COMPACT_TEST_GERM_AND_EXACT_DENSITY_PAIRING"
 set_option linter.style.haveILetI false in
 set_option linter.unusedVariables false in
 theorem the_same_two_full_axis_representatives_solve_the_primal_test_equation_in_the_exact_weight_squared_density :
@@ -398,7 +382,5 @@ theorem the_same_two_full_axis_representatives_solve_the_primal_test_equation_in
   exact (integral_congr_ae hvPair).trans (hvI.trans (hEq.trans
     (hfI.symm.trans (integral_congr_ae hfPair.symm))))
 
-run_cmd recordBoundary "SAME_NATIVE_TWO_VALUES_AND_PRIMAL_GREEN_IDENTITY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisReciprocalEquationUsesItsSamePrimalTestWithTheShiftedDensity

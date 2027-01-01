@@ -1,6 +1,5 @@
 import KnotHolonomy.Family.OrientedDoubleTwistEmbedding
 import Mathlib.Analysis.InnerProductSpace.ProdL2
-import TauCeti.Geometry.Manifold.Instances.Sphere
 
 /-!
 # Genuine global sphere transport between the frozen and signed charts

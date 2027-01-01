@@ -12,18 +12,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyCutoffHasItsActualJetProductAndCompactCommutators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1158:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_15b7686b9d5a_B1158_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 local instance fixedUnitCircleMeasure : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 
@@ -208,7 +196,6 @@ private theorem compact_sum {ι V : Type} [NormedAddCommGroup V] [NormedSpace �
     rw [Finset.sum_insert hi]
     exact (h i (Finset.mem_insert_self i s)).add (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
-run_cmd recordBoundary "PHYSICAL_PERIODIC_JET_AND_COMPACT_OPERATOR_HELPERS"
 
 set_option linter.unusedTactic false in
 theorem same_body_cutoff_preserves_all_jets_and_has_both_exact_compact_commutators :
@@ -386,7 +373,6 @@ theorem same_body_cutoff_preserves_all_jets_and_has_both_exact_compact_commutato
     ContinuousLinearMap.ext fun f => (hJets f).2.1 i
   have hJet2 (i j : Fin 4) : (T i j).comp S = M.comp (T i j) + Ct i j :=
     ContinuousLinearMap.ext fun f => (hJets f).2.2 i j
-  run_tac liftM (recordBoundary "SAME_STRONG_GRAPH_PRODUCTS")
   refine ⟨hJet0, hJet1, hJet2, ?_⟩
   intro a b c Au Bu Cu hAu hBu hCu
   let P : H →L[ℝ] H := (-(∑ i, T i i)) + (∑ i, ∑ j, (Au i j).comp (T i j)) +
@@ -462,6 +448,5 @@ theorem same_body_cutoff_preserves_all_jets_and_has_both_exact_compact_commutato
   exact ((hL.comp_clm (S.comp R)).add ((hW.comp_clm R).clm_comp R)).sub
     ((hR.clm_comp M).clm_comp R)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyCutoffHasItsActualJetProductAndCompactCommutators

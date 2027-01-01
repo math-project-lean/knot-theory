@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.CFCMetricReadout
-import KnotHolonomy.ProofExecution20261113.TensorHSBasisChange
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 noncomputable section

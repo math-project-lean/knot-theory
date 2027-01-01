@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDWeakParallelGraphHasIts
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1089:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_15ee67a81323_B1089_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open CovariantSobolev
 open KnotHolonomy.Dots.Development.GaugeGeometry
@@ -165,7 +153,6 @@ private theorem chart_norm_limit {A F G : Type*} [MeasurableSpace A]
       simpa using tendsto_const_nhds.mul ((ha.add (b := b) tendsto_const_nhds).mul hc)
     exact squeeze_zero (fun n => integral_nonneg_of_ae ((hDer n).mono fun _ h => h.1)) hbnd ht
 
-run_cmd recordBoundary "LOCAL_HAAR_L2_TO_L1_ESTIMATES"
 
 open PhysicalTangentMetric PhysicalTangentMetric.PhysicalTangent
 
@@ -238,7 +225,6 @@ private theorem scalarCoordinate_chain :
 
 end FixedNativeChart
 
-run_cmd recordBoundary "ACTUAL_CHART_AND_ORTHONORMAL_COLUMN_ESTIMATES"
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
@@ -596,7 +582,6 @@ theorem same_weakly_parallel_original_graph_gives_local_L1_fiber_norm_limits :
     let args := fun j : Fin 0 => chartFrame p z (idx j)
     let e := (trivializationAt Adj AdjV p).continuousLinearEquivAt ℝ q hz.2
     exact map_add e (coreT (tN n) q args) ((c • cR) q args)
-  run_tac liftM (recordBoundary "ACTUAL_CORE_APPROXIMATION_FIXED_CARTAN_CANCELLED")
 
   intro a e center
   let ρ := AdjointCoordinateDensity.density S.completion g a
@@ -685,7 +670,6 @@ theorem same_weakly_parallel_original_graph_gives_local_L1_fiber_norm_limits :
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le
       (tendsto_const_nhds (x := (0 : ℝ≥0∞))) hBnd (fun _ => bot_le)
       (fun n => (hRH GradF (hGradM n)).2)
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_SCALAR_AND_GRADIENT_LOCAL_HAAR_L2")
 
   let sN := fun n (q : P) => (TN n) q 0
   let F := fun n (q : P) => ‖sN n q‖ ^ 2
@@ -807,7 +791,5 @@ theorem same_weakly_parallel_original_graph_gives_local_L1_fiber_norm_limits :
   · simpa only [f,Function.comp_apply,hZeroNorm,v] using hLimit.1
   · simpa only [f,fN,Function.comp_apply,hZeroNorm,v,vN] using hLimit.2.1
 
-run_cmd recordBoundary "ORIGINAL_PHYSICAL_NORM_AND_DERIVATIVE_LIMITS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeakParallelGraphHasItsActualLocalNormLimits

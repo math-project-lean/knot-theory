@@ -123,7 +123,7 @@ def ExpectedActualObservedNativeCurvatureFeedsItsSameInnerPlateau : Prop :=
             ∀ x ∈ Pinner, η x = 1 ∧ ∀ j : Fin 4, dχ η j x = 0
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
 import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalBallHomology
 
 noncomputable section

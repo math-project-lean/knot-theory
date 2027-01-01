@@ -23,18 +23,6 @@ open KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHa
 open KnotHolonomy.ProofExecution20261113.OriginalASDAtlasChartHasItsActualFiniteDeckAndAxisCenter
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarChartsGiveActualNestedBodySupports
 open KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisBodyBumpDescendsContinuouslyOnTheAmbient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1218:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4dcb5cb53206_B1218_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def normalizedAtomOutcome
@@ -121,7 +109,6 @@ private def normalizedAtomOutcome
                 ContDiffOn ℝ ∞ f Ut ∧
                 ∀ k : ℤ, Set.EqOn (f ∘ ASDAdjoint.deckCoordinates ν k) f Ut
 
-run_cmd recordBoundary "NAMED_EXACT_NORMALIZED_OUTCOME"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -215,7 +202,6 @@ private def literalOriginalJudgment : Prop :=
             (∑ i : Fin 4, lower i z.val (fderiv ℝ θ z.val (dir i))) + zero z.val (θ z.val)) ∧
       normalizedAtomOutcome S s gram lower zero
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -364,7 +350,6 @@ private theorem normalizedAtomTail :
   letI : ∀ q : P, NormedSpace ℝ (ASDAdjoint.Fiber S.bundle q) :=
     fun q => inferInstanceAs (NormedSpace ℝ (ASDAdjoint.AdjointFiber (S.bundle.Fiber q)))
   letI : MeasurableSpace P := borel P
-  run_tac liftM (recordBoundary "NATIVE_INSTANCES_BOUND")
   run_tac do
     let goal ← Lean.Elab.Tactic.getMainGoal
     goal.withContext do
@@ -381,20 +366,16 @@ private theorem normalizedAtomTail :
   have hDFixes (k : ℤ) : D k x₀ = x₀ := (hMoves (Classical.choose (hFromInt k))).1
   have hDRead (k : ℤ) (z : V) : D k z = ASDAdjoint.deckCoordinates ν k z :=
     (Classical.choose_spec (hFromInt k)).1 z
-  run_tac liftM (recordBoundary "SAME_B1204_AXIS_CENTER_AND_ACTUAL_INTEGER_DECK")
   let ad := ASDAdjoint.AdjointModel
   have hNorm :=
     same_normalized_body_chart_has_nested_physical_cutoffs_in_its_small_cell
       ad U x₀ C.uniformizing_open hx₀ gram lower zero hGram hGramPos hLower hZero D hDFixes
       ε hε hSmall
-  run_tac liftM (recordBoundary "B1205_APPLIED_TO_ABSTRACT_EXACT_FIELDS")
   obtain ⟨L, hUhat, hUhat0, hOne, hGhat, hGhatPos, hBhat, hChat, hJac, hHaar, hOp,
     _hDeckHat, hCell⟩ := hNorm
-  run_tac liftM (recordBoundary "B1205_EXACT_OUTPUT_DECOMPOSED")
   refine ⟨L, ?_⟩
   intro coord back Uhat Ghat bhat chat jac box
   refine ⟨hUhat, hUhat0, hOne, hGhat, hGhatPos, hBhat, hChat, hJac, hHaar, hOp, ?_⟩
-  run_tac liftM (recordBoundary "B1205_NORMALIZATION_LITERALLY_RETAINED")
   obtain ⟨Vsmall, hVO, hV0, hVC, hVIn, hError,
     r, R, hr, hrR, hQ, hQU, hBackQ, _hMapsQ, χ, η, hχ, hη, hRange, hBall, hχη,
     hηQ, hχQ, hDeckI⟩ := hCell
@@ -407,7 +388,6 @@ private theorem normalizedAtomTail :
       η (ASDAdjoint.deckCoordinates ν k z) = η z := by
     rw [← hDRead k z]
     exact hDeckI k z
-  run_tac liftM (recordBoundary "SAME_B1205_AFFINE_CELL_AND_SHARED_CLOSED_BALL_CUTOFFS")
   obtain ⟨v, _hv, _hFix, hAmbient⟩ :=
     same_full_axis_scalar_bump_has_the_literal_ambient_plateau_and_all_its_native_lifts S hGeom s
   have hAmbientExact := hAmbient Q hQ hQU χ hχ hχQ' (fun k z => (hCutDeck k z).1)
@@ -420,7 +400,6 @@ private theorem normalizedAtomTail :
     interior_maximal hBallPlate Metric.isOpen_ball (Metric.mem_ball_self hr)
   have hCenterPlate : Completion.surfaceMap disk s ∈ F '' (U ∩ interior {z : V | χ z = 1}) :=
     ⟨x₀, ⟨hx₀, hCenterInterior⟩, hCenter⟩
-  run_tac liftM (recordBoundary "SAME_B1210_ACTUAL_AMBIENT_OPEN_PLATEAU")
   refine ⟨χ, η, Φ, hχ, hη, hRange, hBall, hχη, hηQ, hχQ, hCutDeck, hAχ, hPlate,
     hCenterPlate, hΦ, hΦPos, hΦSupp, hΦSmooth, hPlateOne, hΦRead, ?_⟩
   intro t Ct Ut Ft f
@@ -446,7 +425,6 @@ private theorem normalizedAtomNamedTail
     normalizedAtomOutcome S s gram lower zero :=
   normalizedAtomTail S hGeom s gram lower zero hGram hGramPos hLower hZero
 
-run_cmd recordBoundary "NAMED_SUFFIX_CHECKED_ON_SYMBOLIC_FIELDS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -481,7 +459,6 @@ theorem each_original_axis_point_has_a_same_metric_normalized_body_atom_and_open
   letI : ∀ q : P, NormedSpace ℝ (ASDAdjoint.Fiber S.bundle q) :=
     fun q => inferInstanceAs (NormedSpace ℝ (ASDAdjoint.AdjointFiber (S.bundle.Fiber q)))
   letI : MeasurableSpace P := borel P
-  run_tac liftM (recordBoundary "NATIVE_INSTANCES_BOUND")
   run_tac do
     let goal ← Lean.Elab.Tactic.getMainGoal
     goal.withContext do
@@ -493,14 +470,11 @@ theorem each_original_axis_point_has_a_same_metric_normalized_body_atom_and_open
     the_actual_normalized_reference_scalar_laplacian_has_its_same_full_cover_principal_and_lower_fields
       S hGeom hwSmooth s w hw hwPos hwRead
   obtain ⟨gc, B, hConnect, hMetric, hGram, hGramPos, hLower, hZero, hPhysical⟩ := hCoefficient
-  run_tac liftM (recordBoundary "SAME_POSITIVE_WEIGHT_AND_ACTUAL_B1156_COEFFICIENTS")
   refine ⟨w, hw, hwPos, hwRead, gc, B, hConnect, hMetric, ?_⟩
   intro gram Γ I Bφ lower zero
   refine ⟨hGram, hGramPos, hLower, hZero, hPhysical, ?_⟩
-  run_tac liftM (recordBoundary "SAME_PUBLIC_B1156_NATIVE_DATA_FORWARDED")
   exact normalizedAtomNamedTail S s gram lower zero hGeom hGram hGramPos hLower hZero
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms each_original_axis_point_has_a_same_metric_normalized_body_atom_and_open_plateau
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAxisBodyPatchesHaveTheirSameActualNormalizedAtoms

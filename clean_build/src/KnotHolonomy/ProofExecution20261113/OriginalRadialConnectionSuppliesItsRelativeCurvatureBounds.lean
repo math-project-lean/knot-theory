@@ -13,12 +13,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalRadialConnectionSuppliesItsRelativeCurvatureBounds
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B895:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B837_B852_B853"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
@@ -173,7 +167,6 @@ private theorem angular_tangent (ν : ℕ) (hν : 0 < ν) (x : E4) (hx : z4 x �
       ν hν x hx
   exact ⟨fun v => ⟨(hCols v).1, (hCols v).2.1⟩, L, hL, hn⟩
 
-run_cmd recordBoundary "ACTUAL_QUOTIENT_AND_AXIS_RETRACTION_GEOMETRY"
 
 private theorem sum_basis_smul (a : Fin 4 → K) (i : Fin 4) (t : ℝ) :
     (∑ j : Fin 4, (t • b i) j • a j) = t • a i := by
@@ -261,7 +254,6 @@ private theorem compact_mean_bound {Y : Type} [NormedAddCommGroup Y] [NormedSpac
   exact hConv.norm_image_sub_le_of_norm_fderiv_le
     (fun z hz => diffAtOn hW (hf i) (hDW hz)) (hMBound i) hx hy
 
-run_cmd recordBoundary "SAME_RADIAL_COEFFICIENTS_AND_COMPACT_CAPACITY"
 
 
 theorem the_original_radial_connection_supplies_its_relative_curvature_bounds :
@@ -412,7 +404,6 @@ let radial := fun x : E4 => (!₂[0,0,x 2,x 3] : E4);
   · intro i j
     exact ⟨(hMA (i, j) x hxD).trans hMAC, (hMB (i, j) (q x) hqxD).trans hMBC⟩
 
-run_cmd recordBoundary "EXACT_ORIGINAL_RELATIVE_CURVATURE_BOUNDS"
 end KnotHolonomy.ProofExecution20261113.OriginalRadialConnectionSuppliesItsRelativeCurvatureBounds
 
 run_cmd do

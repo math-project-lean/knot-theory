@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivative
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4NativeSpinCovariantDerivative
-import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordSmooth
 import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 

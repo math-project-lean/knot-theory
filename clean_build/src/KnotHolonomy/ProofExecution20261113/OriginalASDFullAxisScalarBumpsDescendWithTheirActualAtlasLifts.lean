@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisScalarBumpsDesc
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1199:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_337ec956cd2f_B1199_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open KnotHolonomy.Analysis.SU2AngularConnection
@@ -139,7 +127,6 @@ private theorem unitCartan_fixed {K : Representative} {disk : ImmersedDisk K}
       _ = (c⁻¹ * c) * (-Complex.I * x 1) := by ring
       _ = _ := by rw [inv_mul_cancel₀ hc, one_mul]
 
-run_cmd recordBoundary "ACTUAL_DIAGONAL_DECK_FIXES_UNIT_CARTAN"
 
 private abbrev V4 := Model 4
 private abbrev Color := ASDAdjoint.AdjointModel
@@ -196,7 +183,6 @@ private theorem compact_tensor_bump_support (v : Color) (hv : v ≠ 0) (χ : V4 
     change χ z • v = 0 at he
     exact h ((smul_eq_zero.mp he).resolve_right hv)
 
-run_cmd recordBoundary "RANK_ZERO_NORM_AND_SUPPORT"
 
 set_option linter.style.haveILetI false in
 theorem same_original_full_axis_invariant_bump_has_its_actual_global_scalar_descendant :
@@ -288,27 +274,22 @@ theorem same_original_full_axis_invariant_bump_has_its_actual_global_scalar_desc
   letI : ∀ q : P, NormedSpace ℝ (ASDAdjoint.Fiber S.bundle q) :=
     fun q => inferInstanceAs (NormedSpace ℝ (ASDAdjoint.AdjointFiber (S.bundle.Fiber q)))
   letI : MeasurableSpace P := borel P
-  run_tac liftM (recordBoundary "ACTUAL_ADJOINT_AND_MANIFOLD_INSTANCES_TYPED")
   run_tac do
     let goal ← Lean.Elab.Tactic.getMainGoal
     goal.withContext do
       let target ← Lean.Meta.whnfR (← goal.getType)
       Lean.Elab.Tactic.replaceMainGoal [← goal.change target]
   intro hGeom s
-  run_tac liftM (recordBoundary "EXACT_LOCAL_CHART_ARGUMENTS_INTRODUCED")
   let C := S.atlas.charts s
   let U := ASDGeometry.uniformizingSource G ν C.chart
   let phys := ASDGeometry.uniformizingMap G ν C.chart
   let v : Color := unitCartan
   have hv : ‖v‖ = 1 := unitCartan_norm
   have hvDeck (k : ℤ) : C.isotropy k v = v := unitCartan_fixed C k
-  run_tac liftM (recordBoundary "SAME_CARTAN_DIRECTION_OF_THE_SELECTED_CHART")
   refine ⟨v, hv, hvDeck, ?_⟩
   intro Q hQ hQU χ hχ hχQ hχDeck
-  run_tac liftM (recordBoundary "FULL_INVARIANT_CHI_INPUT_TYPED")
   let θ : V4 → Tensor0 := fun z => uncurryZero (χ z • v)
   have hθ : ContDiff ℝ ∞ θ := tensor_bump_smooth v hχ
-  run_tac liftM (recordBoundary "SAME_CHI_TENSOR_SMOOTH")
   have hv0 : v ≠ 0 := by
     intro hz
     rw [hz, norm_zero] at hv
@@ -327,11 +308,9 @@ theorem same_original_full_axis_invariant_bump_has_its_actual_global_scalar_desc
       C.isotropy k (θ z w) := by
     change χ (ASDAdjoint.deckCoordinates ν k z) • v = C.isotropy k (χ z • v)
     rw [hχDeck, map_smul, hvDeck]
-  run_tac liftM (recordBoundary "SAME_COMPACT_TENSOR_BUMP_TYPED")
   obtain ⟨hAθ, hZeroθ, _hSmooth, hOrb, hRead⟩ :=
     OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas.the_same_full_axis_equivariant_scalar_cutoff_descends_and_is_smooth_in_the_actual_atlas
       S hGeom s θ hθ hComp hθU hDeck
-  run_tac liftM (recordBoundary "ACTUAL_B1148_DESCENT_AND_EVERY_ORBIFOLD_LIFT")
   let T := actualOriginalCoverTensorDescend S hGeom s 0 θ
   let φ : P → ℝ := fun q => ‖T q (0 : Fin 0 → TangentSpace (𝓡 4) q)‖ ^ 2
   let A := phys '' tsupport χ
@@ -352,7 +331,6 @@ theorem same_original_full_axis_invariant_bump_has_its_actual_global_scalar_desc
     rw [LinearIsometryEquiv.norm_map] at hrnorm
     change φ (ASDAdjoint.coverPoint ν C.chart z) = ‖χ z.val • v‖ ^ 2 at hrnorm
     exact hrnorm.trans (unit_smul_norm_sq v hv (χ z.val))
-  run_tac liftM (recordBoundary "LITERAL_SUPPORT_AND_SAME_PHYSICAL_NORM_SQUARE")
   have hχ₂ : ContDiff ℝ ∞ (fun z : V4 => (χ z) ^ 2) := hχ.pow 2
   have hφ : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ φ := by
     intro q
@@ -390,7 +368,6 @@ theorem same_original_full_axis_invariant_bump_has_its_actual_global_scalar_desc
       apply contMDiffAt_const.congr_of_eventuallyEq
       filter_upwards [hNoA] with y hy
       exact hZero y hy
-  run_tac liftM (recordBoundary "PHYSICAL_NORM_SQUARE_SMOOTH_ON_ORIGINAL_COMPLEMENT")
   refine ⟨hA, hφ, (fun q => sq_nonneg ‖T q 0‖), hZero, hReadSq, ?_⟩
   intro t
   let Ct := S.atlas.charts t
@@ -420,10 +397,8 @@ theorem same_original_full_axis_invariant_bump_has_its_actual_global_scalar_desc
     subst t
     have hEq : EqOn ft (fun z : V4 => (χ z) ^ 2) Rt :=
       fun z hz => (hftRead ⟨z, hz⟩).trans (hReadSq ⟨z, hz⟩)
-    run_tac liftM (recordBoundary "ALL_LITERAL_ATLAS_SCALAR_LIFTS")
     exact hEq.of_subset_closure hft.continuousOn hχ₂.continuous.continuousOn
       (fun _ hz => hz.1) (actual_full_source_subset_closure_off_axis ν C.chart)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisScalarBumpsDescendWithTheirActualAtlasLifts

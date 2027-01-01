@@ -8,24 +8,13 @@ noncomputable section
 open Set Function ContinuousLinearMap Topology Filter
 open scoped BigOperators Topology InnerProductSpace
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDParametrixGlobalGluing
 universe u v w z
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"AGY13:{stage}:NOT_PASS {stamp}"
-  IO.FS.withFile "AGY13_BOUNDARIES.log" .append fun out => do
-    out.putStrLn message
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 -- Same real Hilbert argument as the read-only CompactParametrix module.
 section HilbertParametrix
@@ -221,7 +210,6 @@ private theorem normalized_sum_sub {E : Type*} {Γ : Type*}
     ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, inv_mul_cancel₀ hn, one_smul]
 
 
-run_cmd recordBoundary "AGY13_DECL_0_BEGIN"
 
  theorem finite_localized_orbifold_average_preserves_both_actual_compact_defects :
 ∀ (X : Type u) (Y : Type v) (Γ : Type w)
@@ -276,7 +264,6 @@ run_cmd recordBoundary "AGY13_DECL_0_BEGIN"
     hX, hY, hX.symm ▸ average_compact ρX _ hA, hY.symm ▸ average_compact ρY _ hB⟩
 
 
-run_cmd recordBoundary "AGY13_DECL_1_BEGIN"
 
  theorem original_finite_body_and_two_end_parametrices_glue_with_exact_compact_errors :
 ∀ (X : Type u) (Y : Type v) (ι : Type w) [Fintype ι]
@@ -349,7 +336,6 @@ run_cmd recordBoundary "AGY13_DECL_1_BEGIN"
       ((hGH i).2.comp_clm ((B i).comp (tIn i))))).sub (hC.comp_clm B₀)
 
 
-run_cmd recordBoundary "AGY13_DECL_2_BEGIN"
 
  theorem same_global_real_asd_parametrices_supply_fredholm_and_weighted_index :
 ∀ (X : Type u) (Y : Type v) (Xw : Type w) (Yw : Type z)
@@ -384,6 +370,5 @@ run_cmd recordBoundary "AGY13_DECL_2_BEGIN"
 
 
 
-run_cmd recordBoundary "AGY13_SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDParametrixGlobalGluing

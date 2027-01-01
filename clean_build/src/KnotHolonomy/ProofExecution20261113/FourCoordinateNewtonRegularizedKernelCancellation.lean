@@ -17,23 +17,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open MeasureTheory Set
 open scoped BigOperators MeasureTheory
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B302:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6be323a7bda4_B302_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B302" then
-    IO.FS.withFile "B302_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev centeredBall (R : ℝ) : Set E4 := Metric.ball (0 : E4) R
 
@@ -65,7 +48,6 @@ private theorem kernel_integrableOn (ε R : ℝ) (hε : 0 < ε) (i j : Fin 4) :
   ((kernel_continuous ε hε i j).continuousOn.integrableOn_compact
     (isCompact_closedBall (0 : E4) R)).mono_set Metric.ball_subset_closedBall
 
-run_cmd recordBoundary "REGULARIZED_KERNEL_INTEGRABLE_ON_ORIGINAL_BALL_END"
 
 private theorem ball_integral_comp (R : ℝ) (e : E4 ≃ₗᵢ[ℝ] E4) (f : E4 → ℝ) :
     (∫ x : E4 in centeredBall R, f (e x)) = ∫ x : E4 in centeredBall R, f x := by
@@ -104,7 +86,6 @@ private theorem off_diagonal_integral (ε R : ℝ) (i j : Fin 4) (hij : i ≠ j)
       _ = _ := ball_integral_comp R (flipCoordinate i) (kernel ε i j)
   linarith
 
-run_cmd recordBoundary "REGULARIZED_OFF_DIAGONAL_SIGN_CANCELLATION_END"
 
 private def exchangeCoordinates (i j : Fin 4) : E4 ≃ₗᵢ[ℝ] E4 :=
   LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap i j)
@@ -156,7 +137,6 @@ private theorem diagonal_integral_zero (ε R : ℝ) (hε : 0 < ε) (i : Fin 4) :
     simpa [nsmul_eq_mul] using hTraceIntegral
   exact (mul_eq_zero.mp hFour).resolve_left (by norm_num)
 
-run_cmd recordBoundary "REGULARIZED_DIAGONAL_SWAP_AND_TRACE_END"
 
 theorem newton_regularized_canceling_kernel_integral_ball :
     ∀ (ε R : ℝ), 0 < ε → 0 < R →
@@ -176,6 +156,5 @@ theorem newton_regularized_canceling_kernel_integral_ball :
     exact diagonal_integral_zero ε R hε i
   · exact off_diagonal_integral ε R i j hij
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonRegularizedKernelCancellation

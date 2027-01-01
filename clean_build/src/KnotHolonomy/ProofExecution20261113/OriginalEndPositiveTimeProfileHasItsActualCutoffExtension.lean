@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.Completion
-import KnotHolonomy.Family.KnotComplement
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Analysis.Calculus.Deriv.Mul

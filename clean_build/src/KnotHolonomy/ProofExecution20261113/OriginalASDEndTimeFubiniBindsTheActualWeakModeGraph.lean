@@ -6,7 +6,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 260000
@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeFubiniBindsTheAc
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1108:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_286f17e8e009_B1108_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -137,7 +125,6 @@ private theorem time_ibp {C : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C]
   have hAlt := one_ibp hl hlr hd₁ hC₁ hT (tsupport_deriv_subset.trans hSupp)
   exact ⟨hOne,hTwo.trans (by rw [hAlt,neg_neg])⟩
 
-run_cmd recordBoundary "LOCAL_TIME_INTERVAL_INTEGRATION_BY_PARTS_WITH_BOTH_EXACT_SIGNS"
 
 
 private theorem actual_cylinder_ae_slices
@@ -227,7 +214,6 @@ private theorem fubini_ibp {Y C : Type*} [MeasurableSpace Y]
   · apply integral_congr_ae
     exact Eventually.of_forall fun y => (time_ibp (innerSL ℝ (ρ y)) (hF y) hψ).2
 
-run_cmd recordBoundary "JOINT_L2_PRODUCT_TEST_HOLDER_AND_FUBINI_WITHOUT_INDIVIDUAL_UNIFORM_BOUNDS"
 
 
 private def part (imag : Bool) : ℂ →L[ℝ] ℝ :=
@@ -319,7 +305,6 @@ private theorem timePair_part {Y C V : Type*} [MeasurableSpace Y]
   exact (integral_congr_ae he).trans
     (integral_add (timeMoment_integrable m ρ.1 hF hψ) (timeMoment_integrable m ρ.2 hG hψ))
 
-run_cmd recordBoundary "REAL_AND_IMAGINARY_HILBERT_COORDINATES_ARE_THE_SAME_ACTUAL_ANGULAR_PAIRINGS"
 
 
 private theorem eq_of_parts {z w : ℂ} (h : ∀ imag, part imag z = part imag w) : z = w :=
@@ -456,7 +441,6 @@ private theorem same_rhs
   rw [h₁,h₂]
   ring
 
-run_cmd recordBoundary "ORIGINAL_DRIFT_SIGN_AND_THE_SAME_COORDINATE_ZERO_EXTENSION"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -597,7 +581,6 @@ theorem same_actual_mode_graph_accepts_the_profile_from_fubini_time_integration 
   obtain ⟨cyl,hPoint,hRead,hMeasure,U,zeroExtend,hComplex,hSlice,hZero,pair,hPair,hGraph⟩ :=
     OriginalASDEndWeakModesAreClosedInTheirActualPhysicalRead.same_original_physical_end_modes_define_a_closed_weak_normal_graph
       S hGeom region readTime hOpen hRegion hTime V readScalar hI eb freq
-  run_tac liftM (recordBoundary "ORIGINAL_CYLINDER_COMPLEXIFICATION_AND_GRAPH_CHOSEN_ONCE")
   refine ⟨cyl,hPoint,hRead,hMeasure,U,zeroExtend,hComplex,hSlice,hZero,pair,hPair,?_⟩
   intro e weighted κ Test asC rhs
   obtain ⟨W,hW,hClosed,hComplete,hTests,hLimit⟩ := hGraph e weighted
@@ -620,7 +603,6 @@ theorem same_actual_mode_graph_accepts_the_profile_from_fubini_time_integration 
         ((cyl e).symm (cyl e (y,t))).2.val at hP
     rw [Homeomorph.symm_apply_apply] at hP
     exact ⟨hR.1.trans hP.1,hR.2.trans hP.2⟩
-  run_tac liftM (recordBoundary "THREE_ORIGINAL_PHYSICAL_COLOR_READS_TRANSFERRED_TO_ACTUAL_TIME_SLICES")
   let m (j : ℕ) (a₀ : Input e) (t : ℝ) := (eb.repr (zeroExtend (U e a₀) t)) j
   have hInt (j : ℕ) (a₀ : Input e) (ψ : ℝ → ℝ) (hψ : MemLp ψ 2 dt) :
       Integrable (fun t => m j a₀ t * (ψ t : ℂ)) dt :=
@@ -633,7 +615,6 @@ theorem same_actual_mode_graph_accepts_the_profile_from_fubini_time_integration 
       (fun y t ht => (hSmooth y t ht).1) (fun y t ht => (hSmooth y t ht).2)
       (fun k => (hLp k).1) (fun k => (hLp k).2) hValue
       (fun k φ hφ => hInt j (a k) φ hφ) ψ hψ
-  run_tac liftM (recordBoundary "FUBINI_PROVES_THE_FIRST_AND_SECOND_IDENTITIES_FOR_THE_LITERAL_MODE_VALUES")
   refine ⟨?_,hIBP⟩
   rw [← SetLike.mem_coe,hW]
   intro j ψ hψ
@@ -645,6 +626,5 @@ theorem same_actual_mode_graph_accepts_the_profile_from_fubini_time_integration 
     (hInt j (a 0) (deriv ψ) hψ1) (hInt j (a 0) (deriv (deriv ψ)) hψ2)
     (hIBP j ψ hψ).1 (hIBP j ψ hψ).2
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeFubiniBindsTheActualWeakModeGraph

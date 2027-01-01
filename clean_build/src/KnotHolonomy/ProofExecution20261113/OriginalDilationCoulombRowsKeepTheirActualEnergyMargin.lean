@@ -86,7 +86,7 @@ open private inverse_entries_continuous_on_closed_ball curvature_size_with_origi
   two_norm_sq_on_same_measure from
   KnotHolonomy.ProofExecution20261113.OriginalDilationCurvatureHasItsActualCriticalSlots
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 private lemma ae_actual_closed_ball : ∀ᵐ x ∂μ, x ∈ ClosedBall := by

@@ -22,23 +22,6 @@ open scoped ContDiff
 open scoped MeasureTheory
 open scoped Convolution
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B307:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_52c0ac0761d0_B307_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B307" then
-    IO.FS.withFile "B307_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev newton (x : E4) : ℝ := -(1 / (4 * Real.pi ^ 2)) * (‖x‖ ^ 2)⁻¹
 
@@ -94,7 +77,6 @@ private theorem potential_derivative {f : E4 → ℝ} (hf : ContDiff ℝ ∞ f)
       (hOne.continuous_fderiv one_ne_zero) x (basis i)]
   rfl
 
-run_cmd recordBoundary "ACTUAL_BOCHNER_CONVOLUTION_AND_FIRST_DERIVATIVE_END"
 
 private theorem potential_mixed {f : E4 → ℝ} (hf : ContDiff ℝ ∞ f)
     (hSupport : HasCompactSupport f) (x : E4) (i j : Fin 4) :
@@ -138,7 +120,6 @@ private theorem reflectedTest_mixed {f : E4 → ℝ} (hf : ContDiff ℝ ∞ f) (
   change -coordinateDerivative (reflectedTest (coordinateDerivative f j) x) i y = _
   rw [reflectedTest_derivative (coordinateDerivative_smooth hf j) x y i, neg_neg]
 
-run_cmd recordBoundary "TRUE_AFFINE_TEST_AND_REFLECTED_MIXED_DERIVATIVE_END"
 
 private theorem potential_laplacian {f : E4 → ℝ} (hf : ContDiff ℝ ∞ f)
     (hSupport : HasCompactSupport f) (x : E4) :
@@ -194,7 +175,5 @@ theorem actual_newton_convolution_smooth_and_solves_laplacian :
       (coordinateDerivative_compact (coordinateDerivative_compact hSupport j) i) x,
       potential_mixed hf hSupport x i j⟩
 
-run_cmd recordBoundary "ACTUAL_NEWTON_CONVOLUTION_SOLVES_ORIGINAL_LAPLACIAN_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonConvolution

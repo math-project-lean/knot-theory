@@ -24,17 +24,6 @@ private abbrev Matrix2 := Matrix (Fin 2) (Fin 2) ℂ
 private abbrev OneForm := Fin 4 → Coord → Matrix2
 private abbrev standard := EuclideanSpace.basisFun (Fin 2) ℂ
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B914:{label}:NOT_PASS {← IO.monoMsNow}"
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d33a5ab21065_B914_BOUNDARIES.log" .append fun log => do
-      log.putStrLn message
-      log.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem constant_column_smooth (E : ASDSectors.NativeSU2Bundle.{u} Sphere)
     (e : Trivialization Fiber (Bundle.TotalSpace.proj : Bundle.TotalSpace Fiber E.Fiber → Sphere))
@@ -75,9 +64,7 @@ private theorem square_eq_on_open {D : Set Coord} {C C' : OneForm} (hD : IsOpen 
     rw [hDeriv i, hDeriv j, hEq i hx, hEq j hx]
   simp only [squareValue, hCurv]
 
-run_cmd recordBoundary "ACTUAL_CONSTANT_COLUMNS_AND_CURVATURE_GERMS"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_original_reference_wedge_reads_its_exact_native_atlas_coefficients :
@@ -228,7 +215,6 @@ let weight := S4StereographicMetric.conformalDensity;
     change inner ℂ (frame i l p) (A (frame i j) p v) = (β i p v) l j
     rw [hReadVector i p hp]
     exact (congrArg (fun y : F => y l) hFormula).trans (standard_matrix_action (β i p v) l j)
-  run_tac liftM (recordBoundary "B892_SAME_CONSTANT_FRAME_CONNECTION_READS_LITERAL_BETA")
   refine ⟨fun i => ⟨hSmooth i, hFrame i, hΓ i⟩, ?_⟩
   obtain ⟨wedgeForm, density, hWedge, hDensity, _⟩ :=
     S4OriginalCurvatureHasItsIntrinsicOutwardHeatDensity.the_original_curvature_has_its_intrinsic_outward_heat_density
@@ -247,7 +233,6 @@ let weight := S4StereographicMetric.conformalDensity;
     refine ⟨hDom, fun j => (hCSmooth j).congr (hEq j), ?_⟩
     intro x hx
     exact (square_eq_on_open hDom hEq hx).trans (hValue x hx)
-  run_tac liftM (recordBoundary "B768_AND_B909_INTRINSIC_WEDGE_AND_LITERAL_STEREOGRAPHIC_DENSITY")
   refine ⟨wedgeForm, density, hWedge, hDensity, hDensitySmooth, hDensityInt, hStereo, ?_⟩
   obtain ⟨_, _, _, hInverse, _, hPhysical⟩ :=
     OriginalNativeConnectionReadbackInActualPhysicalCharts.the_original_native_connection_reads_in_its_actual_physical_charts
@@ -301,7 +286,6 @@ let weight := S4StereographicMetric.conformalDensity;
     change read N i j x = (1 : Mat) * P j x * 1 - fderiv ℝ (fun _ : E4 => (1 : Mat)) x (b j) * 1
     simpa only [one_mul, mul_one, fderiv_const_apply, zero_apply, sub_zero]
       using hPullEq j hx
-  run_tac liftM (recordBoundary "B905_TRUE_NATIVE_CHART_PULLBACK_AND_B845_SIGNED_DETERMINANT")
   intro x hx
   calc
     value (read N i) x = value C x := square_eq_on_open hL hSame hx
@@ -312,7 +296,5 @@ let weight := S4StereographicMetric.conformalDensity;
         Complex.ofReal_mul, mul_assoc]
 
 
-run_cmd recordBoundary "INTRINSIC_AND_SIGNED_NATIVE_ATLAS_DENSITY_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalReferenceWedgeReadsItsExactNativeAtlasCoefficients

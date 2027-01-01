@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameOpenReferenceKeepsItsActualBoundaryConnections
-import KnotHolonomy.ProofExecution20261113.OriginalASDTheSameOpenComplementHasItsLiteralIdentityDiffeomorphism
 
 noncomputable section
 set_option autoImplicit false

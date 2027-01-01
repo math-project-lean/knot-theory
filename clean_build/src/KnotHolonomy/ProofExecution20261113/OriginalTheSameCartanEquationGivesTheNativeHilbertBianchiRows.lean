@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.LocalCartanCurvatureHasItsActualClosedScalarTrace
-import KnotHolonomy.Dots.Development.SingularAnalysis.SU2HilbertBracket
 
 noncomputable section
 

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompactOrbifoldBumpActsOnTheSameNativeH2
-import KnotHolonomy.ProofExecution20261113.OriginalASDLocalBodyPlateausGiveTheActualFiniteNativeSquarePartition
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeCovariantJetSupportIsDeterminedByItsZeroRead
 
 noncomputable section
@@ -22,18 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFiniteLocalReturnsGlueO
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1331:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c2f0359be379_B1331_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open _root_.Topology
@@ -268,7 +255,6 @@ theorem the_same_actual_compact_end_strip_has_one_native_h2_return_from_its_loca
     · apply contMDiffAt_const.congr_of_eventuallyEq
       filter_upwards [offOpen.eventually_mem hq] with y hy
       exact ρZero i y.val hy
-  run_tac liftM (recordBoundary "FINITE_NATIVE_SQUARES_AND_SUPPORT")
   have ρLift (i : Fin n) : Lift (ρ i) := by
     intro s
     have hU : IsOpen (U s) := ASDGeometry.uniformizingSource_isOpen G ν (C s).chart
@@ -325,7 +311,6 @@ theorem the_same_actual_compact_end_strip_has_one_native_h2_return_from_its_loca
       simp only [R,sum_apply,ContinuousLinearMap.comp_apply,map_sum]
     rw [heq]
     exact measured_finite_sum (fun i => proj j (Mul i (Rloc (idx i) f)))
-  run_tac liftM (recordBoundary "SAME_NATIVE_MULTIPLIERS_AND_FINITE_RETURN")
   refine ⟨n,idx,ρ,R,hIdx,fun i => ⟨ρContinuous i,ρCompact i,ρSupport i,ρBound i,ρSmooth i,ρLift i⟩,
     fun p => ρSum p.val,?_,?_⟩
   · intro f
@@ -367,6 +352,5 @@ theorem the_same_actual_compact_end_strip_has_one_native_h2_return_from_its_loca
       _ = ∑ i : Fin n, proj j (Mul i (Rloc (idx i) f)) p := hs
       _ = 0 := Finset.sum_eq_zero fun i _ => he i
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFiniteLocalReturnsGlueOnTheSameNativeCompactEndStrip

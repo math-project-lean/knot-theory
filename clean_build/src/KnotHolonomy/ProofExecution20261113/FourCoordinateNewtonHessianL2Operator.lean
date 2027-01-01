@@ -11,7 +11,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 8192
@@ -30,23 +30,6 @@ open scoped MeasureTheory
 open scoped Topology
 open Filter
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B319:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b8a3be289c21_B319_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B319" then
-    IO.FS.withFile "B319_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev volume4 : Measure E4 := volume
 private abbrev L2Real := Lp ℝ 2 volume4
@@ -132,7 +115,6 @@ private theorem component_scale {f : E4 → ℝ}
   unfold hessianComponent
   rw [potential_scale f r, derivative_scale hs r i, derivative_scale (derivative_smooth hs i) r j]
 
-run_cmd recordBoundary "ACTUAL_NEWTON_HESSIAN_LINEARITY_END"
 
 private theorem add_rep (a b : L2Real) (f g : E4 → ℝ)
     (ha : (⇑a : E4 → ℝ) =ᵐ[volume4] f) (hb : (⇑b : E4 → ℝ) =ᵐ[volume4] g) :
@@ -196,7 +178,6 @@ private theorem coreValue_matches (i j : Fin 4) (a : smoothCore) {f : E4 → ℝ
   rw [← representative_eq a hf hRep]
   exact coreValue_ae i j a
 
-run_cmd recordBoundary "ACTUAL_DENSE_SMOOTH_CORE_AND_REPRESENTATIVE_END"
 
 private def coreLinear (i j : Fin 4) : smoothCore →ₗ[ℝ] L2Real where
   toFun := coreValue i j
@@ -259,7 +240,6 @@ private theorem coreContinuous_norm (i j : Fin 4) : ‖coreContinuous i j‖ ≤
   change ‖coreValue i j a‖ ≤ 1 * ‖a‖
   simpa only [one_mul] using coreValue_norm i j a
 
-run_cmd recordBoundary "ACTUAL_CORE_CONTRACTION_END"
 
 private theorem inclusion_dense : DenseRange (smoothCore.subtypeL : smoothCore → L2Real) := by
   have hRange : Set.range (smoothCore.subtypeL : smoothCore → L2Real) = (smoothCore : Set L2Real) := by
@@ -311,7 +291,5 @@ theorem original_newton_hessian_component_l2_operator :
     (isClosed_tsupport f).measurableSet.compl] with x hx hOutside
   exact hx.trans (hOff x hOutside i j).2
 
-run_cmd recordBoundary "ACTUAL_EXTENSION_DENSE_CORE_AND_OFF_SUPPORT_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonHessianL2Operator

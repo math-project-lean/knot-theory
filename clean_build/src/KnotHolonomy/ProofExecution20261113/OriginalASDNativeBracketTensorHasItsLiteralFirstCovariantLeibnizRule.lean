@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientNativeScalarSecondJet
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverGeometry
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverTensorJets
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -18,18 +16,6 @@ universe u
 
 set_option backward.isDefEq.respectTransparency false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1484:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5818e689eeb7_B1484_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS"
 
 section OrderedBlocks
 
@@ -179,7 +165,6 @@ private theorem block_leibniz_sub {F : Type*} [NormedAddCommGroup F] [NormedSpac
 
 end OrderedBlocks
 
-run_cmd recordBoundary "ORDERED_BLOCK_ALGEBRA"
 
 private theorem cover_bracket
     {K : Representative} {disk : ImmersedDisk K} {G : Completion.Geometry disk}
@@ -202,7 +187,6 @@ private theorem cover_bracket
       U (ASDAdjoint.AdjointFiber.toEnd _ b (U.symm (U (ASDAdjoint.AdjointFiber.toEnd _ a (U.symm x)))))
   simp only [map_sub, LinearIsometryEquiv.symm_apply_apply]
 
-run_cmd recordBoundary "COVER_FRAME_BRACKET"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -478,7 +462,6 @@ theorem the_actual_native_bracket_tensor_is_orbifold_smooth_and_has_the_exact_fi
     _ = _ := congrArg₂ (· + ·) (congrArg₂ (Br q) hResultA.symm hbq)
       (congrArg₂ (Br q) haq hResultB.symm)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_native_bracket_tensor_is_orbifold_smooth_and_has_the_exact_first_leibniz_rule
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeBracketTensorHasItsLiteralFirstCovariantLeibnizRule

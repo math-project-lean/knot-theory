@@ -9,31 +9,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalBoundedDifferenceQuotientsGiveAnActualWeakDerivative
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B959:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6e8edde68a14_B959_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B959" then
-    IO.FS.withFile "B959_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Coord := S4StereographicMetric.E4
 private abbrev ball (r : ℝ) : Set Coord := Metric.ball 0 r
@@ -171,7 +153,6 @@ private theorem back_limit (e : Coord) (f φ : Coord → ℝ) (hf : Integrable f
   · exact hf.norm.const_mul _
   · exact Eventually.of_forall (fun x => (back_tendsto e φ hS x).const_mul (f x))
 
-run_cmd recordBoundary "ACTUAL_HAAR_TRANSLATION_AND_DOMINATED_BACKWARD_TEST_LIMIT"
 
 private theorem limit_pair_bound {r M δ : ℝ} (hr : r ≤ 1) (hM : 0 ≤ M) (hδ : 0 < δ)
     (hδr : δ ≤ 1 - r) (e : Coord) (he : ‖e‖ = 1) (f φ : Coord → ℝ)
@@ -207,7 +188,6 @@ private theorem limit_pair_bound {r M δ : ℝ} (hr : r ≤ 1) (hM : 0 ≤ M) (h
   rw [← hPair, Real.norm_eq_abs]
   exact (abs_real_inner_le_norm Q P).trans (mul_le_mul_of_nonneg_right hQN (norm_nonneg P))
 
-run_cmd recordBoundary "ACTUAL_TEST_PAIR_BOUND_IN_THE_SMALLER_L2_NORM"
 
 private def smoothTests (U : Set Coord) : Submodule ℝ (Coord → ℝ) where
   carrier := {φ | ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ U}
@@ -311,7 +291,6 @@ private theorem unique_from_tests {r : ℝ} (g g' : Lp ℝ 2 (volBall r))
   filter_upwards [hZero, ae_restrict_mem hU.measurableSet] with x hx hxU
   exact sub_eq_zero.mp (hx hxU)
 
-run_cmd recordBoundary "ACTUAL_HAHN_BANACH_RIESZ_AND_DISTRIBUTIONAL_UNIQUENESS"
 
 set_option linter.unusedTactic false in
 theorem the_bounded_actual_difference_quotients_have_their_unique_weak_directional_derivative :
@@ -358,6 +337,5 @@ let E4 := S4StereographicMetric.E4;
   intro g' hW'
   exact unique_from_tests g g' (fun φ hS hK hφ => (hW' φ hS hK hφ).trans (hW φ hS hK hφ).symm)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalBoundedDifferenceQuotientsGiveAnActualWeakDerivative

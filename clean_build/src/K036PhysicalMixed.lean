@@ -1,0 +1,95 @@
+import K036IncomingMixed
+import K036PhysicalPairs
+import K036IncomingDeep
+import K036OutgoingDeep
+import K036OutgoingMixed
+set_option linter.unusedSectionVars false
+set_option synthInstance.maxHeartbeats 300000
+
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 3300000
+
+section K036ReusedSlice0
+
+/-! Original helper P043RotationMixedAlgebra; exact post-import bytes follow. -/
+section SourceAssemblyPart3
+
+/-! The remaining mixed equations are consequences of the actual branch
+diagonals and the two geometrically proved mixed equations. All maps are
+the unchanged original compact, cap and cylinder maps. -/
+noncomputable section
+set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option Elab.async false
+set_option debug.skipKernelTC false
+set_option warningAsError false
+set_option maxHeartbeats 3300000
+set_option maxRecDepth 8192
+open Set Function
+open scoped Topology ContDiff
+namespace KnotHolonomy.ContractRevision20261117.SourceForward0306.P043RotationMixedAlgebra
+open KnotHolonomy.Dots.SharedGeometry
+open KnotHolonomy.FullContracts20261013 FloerObjects ASDGeometry ASDAdjoint ASDCharacteristicNumbers
+open KnotHolonomy.FullContracts20261013.ASDNormalConventions
+open KnotHolonomy.ContractRevision20261109 SourceEndpointContracts
+open KnotHolonomy.ContractRevision20261110 SourceActualTwoCapGluing001 SourceActualIncomingUnknotCollar001 SourceActualCapAttachment
+open Geometry.GG02 Geometry.GG02.NormalizedFamily809 Geometry.GG26CanonicalFibre
+open P037SameWitness
+open KnotHolonomy.P002I02 KnotHolonomy.P036OriginalNativePhysicalCore
+universe u
+variable (x : TargetSpectralPoint) (d : SourceWorkingDisk x) (n : ℕ) [NeZero n]
+  (S : ASDSetup.Raw.{u} d.disk n x.omega) (hS : S.GeometryConditions)
+  (hAb : EndpointIndexContracts.AbelianBoundary S) (pos : PositiveNormalConvention S)
+  (anchor : Circle) (hR : ReductionEndCondition S.bundle S.normalReduction)
+  (tau : capAttachmentTimeOpen x d) (hn : 0<n) (w : Paired x d n S hn anchor)
+  (D26 : GG26Data x d S hS hAb anchor)
+  (R1 : NativeOrderedTensorData (originalNativeAtlas S) (OriginalNativeColour S) (originalNativeAdjoint S) 1)
+  (di mi dout mout : ℝ) (a0 : incomingCapBall)
+attribute [local instance] physicalPairTopology
+local notation "A" => OriginalCore S 1 R1
+local notation "B" => P043RotationCompactCaps.CapPair x d n S hS hAb anchor hn w D26
+local notation "Cf" => P043RotationCompactOriginal.linear x d n S hn anchor w hS hAb pos hR R1
+local notation "Cg" => P043RotationCompactCaps.linear x d n S hS hAb anchor hn w pos hR D26
+local notation "Af" => P043RotationCompactToOriginal.linear x d n S hS hAb anchor hn w pos hR R1
+local notation "A0" => P043OriginalIncomingPhysicalInverse.sourceLinear x d n S hS hAb pos anchor hR tau hn w D26 R1 di mi
+local notation "A1" => P043OriginalOutgoingPhysicalInverse.sourceLinear x d n S hS hAb pos anchor hn w D26 R1 dout mout
+local notation "F0" => P043CoreCapCylinderPhysicalSource.Incoming.toCylinder x d n hn S hS hAb anchor w.B D26 di mi di mi
+local notation "F1" => P043CoreCapCylinderPhysicalSource.Outgoing.toCylinder x d n hn S hS hAb anchor w.B D26 dout mout dout mout
+
+local notation "G" => toCylinders x d n S hS hAb pos anchor hR tau hn w D26 R1 di mi dout mout
+local notation "Gi" => fromCylinders x d n S hS hAb pos anchor hR tau hn w D26 R1 di mi dout mout
+local notation "F" => capsForward x d n S hS hAb anchor hn w D26 di mi dout mout
+local notation "Fi" => capsBackward x d n S hS hAb anchor hn w D26 di mi dout mout
+local notation "Bg" => compactBackward x d n S hS hAb pos anchor hR hn w D26 a0
+
+private theorem pair_read_mixed {I O : Type*} (b c : I × O)
+    (hi : b.1 = c.1) (ho : b.2 = c.2) : b = c :=
+  Prod.ext hi ho
+
+private theorem sum_from_caps {I O U : Type*}
+    [AddCommGroup I] [Module ℝ I] [AddCommGroup O] [Module ℝ O]
+    [AddCommGroup U] [Module ℝ U] (k : (I × O) →ₗ[ℝ] U) (b : I × O) (u v : U)
+    (hi : k (b.1,0)=u) (ho : k (0,b.2)=v) : k b = u+v := by
+  have hPair : b = (b.1,0)+(0,b.2) :=
+    Prod.ext (add_zero b.1).symm (zero_add b.2).symm
+  exact (congrArg k hPair).trans ((k.map_add _ _).trans (congrArg₂ (fun p q : U => p+q) hi ho))
+
+theorem caps_from_original (a : A) : Bg (Cf a)=Fi (G a) := by
+  p053_kernel_application (pair_read_mixed (Bg (Cf a)) (Fi (G a)))
+    [P043RotationIncomingMixed.cap_from_original x d n S hS hAb pos anchor hR tau hn w D26 R1 di mi a0 a,
+     P043RotationOutgoingMixed.cap_from_original x d n S hS hAb pos anchor hn w hR D26 R1 dout mout a]
+
+theorem original_from_caps (b : B) : Af (Cg b)=Gi (F b) := by
+  p053_kernel_application (sum_from_caps ((Af).comp Cg) b)
+    [(A0 (F0 b.1)), (A1 (F1 b.2)),
+     P043RotationIncomingMixed.original_from_cap x d n S hS hAb pos anchor hR tau hn w D26 R1 di mi b.1,
+     P043RotationOutgoingMixed.original_from_cap x d n S hS hAb pos anchor hn w hR D26 R1 dout mout b.2]
+
+end KnotHolonomy.ContractRevision20261117.SourceForward0306.P043RotationMixedAlgebra
+
+end
+end SourceAssemblyPart3
+
+end K036ReusedSlice0

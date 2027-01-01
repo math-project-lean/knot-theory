@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.ParameterDomain
-import KnotHolonomy.ConcretePhase
 import KnotHolonomy.Handoff20261011.BirthTargetParameterInterval
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Calculus.MeanValue

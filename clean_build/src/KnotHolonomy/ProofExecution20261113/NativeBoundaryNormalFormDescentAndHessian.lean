@@ -1,6 +1,4 @@
 import KnotHolonomy.FullContracts20261013.BoundaryModel
-import KnotHolonomy.Dots.Development.SphereIntegration.TubeSourceFrameRegularity
-import KnotHolonomy.Dots.Development.SphereIntegration.TubeSourceCoframe
 import KnotHolonomy.Dots.Development.SingularAnalysis.NativeRegularCollarResidual
 import KnotHolonomy.ProofExecution20261113.NativeDiagonalEndHessianGapAndWeight
 
@@ -19,17 +17,6 @@ attribute [local instance]
 
 namespace KnotHolonomy.ProofExecution20261113.NativeBoundaryNormalFormDescentAndHessian
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B697:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_697167f22577_B697_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -117,7 +104,6 @@ private theorem regular_matrix_from_cartesian
   congr 1
   ring
 
-run_cmd recordBoundary "ALL_TANGENTS_IN_ORIGINAL_CARTESIAN_FRAME"
 
 private theorem covered_matrix_before_killing_gauge
     (K : Representative) (ν ell : ℕ)
@@ -151,7 +137,6 @@ private theorem covered_matrix_before_killing_gauge
         ring
   exact undo_gauge_subtraction _ _ _ _ _ hG hTransformed
 
-run_cmd recordBoundary "SAME_KILLING_GAUGE_INVERTED"
 
 private theorem cover_preimage_at_same_radius (K : Representative) (ν : ℕ) (hν : ν ≠ 0)
     (y : nativeTubeSourceOpen K) (radius : ℝ) (hy : ‖y.val.2‖ < radius) :
@@ -189,7 +174,6 @@ private theorem cover_tangent_preimage (K : Representative) (ν : ℕ) (hν : ν
     nativeTubeSourceCover_mfderiv, tubeSourceCover_mfderiv ν x.property.2, hdu]
   exact Prod.ext rfl hu₂
 
-run_cmd recordBoundary "ACTUAL_COVER_POINT_AND_DIFFERENTIAL_ONTO"
 
 private theorem descend_covered_matrix_at_tangent
     (K : Representative) (ν ell : ℕ) (hν : ν ≠ 0) (omega : ℝ)
@@ -224,7 +208,6 @@ private theorem descend_covered_matrix_at_tangent
   congr 1
   ring
 
-run_cmd recordBoundary "SAME_ORIGINAL_ANGULAR_AND_LONGITUDINAL_FORM"
 
 theorem the_same_regular_boundary_coefficients_descend_to_the_original_collar :
   ∀ (K : Representative) (ν ell : ℕ), ν ≠ 0 →
@@ -283,7 +266,6 @@ theorem the_same_regular_boundary_coefficients_descend_to_the_original_collar :
     rw [hxy] at hDesc
     exact hDesc v
 
-run_cmd recordBoundary "ORIGINAL_COLLAR_AND_SMOOTH_LONGITUDE"
 
 theorem the_actual_boundary_normal_form_supplies_the_native_diagonal_hessian_gap :
   ∀ (K : Representative) {ν : ℕ} (hν : 0 < (ν : ℝ)) (ell : ℕ) (z₀ : Circle)
@@ -325,8 +307,6 @@ theorem the_actual_boundary_normal_form_supplies_the_native_diagonal_hessian_gap
     (fun s => (longitude (s, 0) * tubeLongitudinalSpeed K s) • tubeLongitudeForm s)
     hBeta radius hRadius hCollar
 
-run_cmd recordBoundary "ACTUAL_DIAGONAL_HESSIAN_GAP"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.NativeBoundaryNormalFormDescentAndHessian

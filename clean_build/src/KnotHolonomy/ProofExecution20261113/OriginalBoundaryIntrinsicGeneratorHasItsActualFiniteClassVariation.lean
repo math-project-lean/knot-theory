@@ -1,6 +1,4 @@
 import KnotHolonomy.FullContracts20261013.FloerPerturbations
-import KnotHolonomy.Dots.Development.HolonomyPerturbation.AffineTraceObservables
-import KnotHolonomy.Dots.Development.HolonomyPerturbation.SmoothVariation
 noncomputable section
 open Set Filter Function Bundle Manifold MeasureTheory KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Analysis.SU2BoundaryPlane KnotHolonomy.Dots.Development.BoundaryTransport KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.HolonomyPerturbation KnotHolonomy.Dots.Development.FlatCorrespondence KnotHolonomy.Family.KnotComplement KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013.FloerPerturbations
 open scoped Manifold ContDiff Matrix Matrix.Norms.Elementwise

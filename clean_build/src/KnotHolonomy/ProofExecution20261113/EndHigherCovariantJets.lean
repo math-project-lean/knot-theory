@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.NativeEndConnectionConstruction
 import KnotHolonomy.ProofExecution20261113.AdjointFirstCovariantTensor
-import KnotHolonomy.ProofExecution20261113.LeviCivitaSmooth
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 

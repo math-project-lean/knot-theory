@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEndSelfDualFieldHasItsActualSmoothCylinderProfile
 import KnotHolonomy.ProofExecution20261113.OriginalThreeNativeWeakCurvaturesSplitOverTheirActualUncutEnds
-import KnotHolonomy.ProofExecution20261113.ChartMetricCoefficients
-import KnotHolonomy.ProofExecution20261113.PhysicalTangentMetric
 
 noncomputable section
 open Set Filter Function Manifold Bundle

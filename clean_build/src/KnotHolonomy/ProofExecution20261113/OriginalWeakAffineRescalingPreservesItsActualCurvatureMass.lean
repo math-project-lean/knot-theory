@@ -11,18 +11,6 @@ set_option maxHeartbeats 9000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalWeakAffineRescalingPreservesItsActualCurvatureMass
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B936:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f817d4e4d7a3_B936_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Coordinates := S4StereographicMetric.E4
 
@@ -63,7 +51,6 @@ private theorem map_affine_volume (y : Coordinates) (ρ : ℝ) (hρ : 0 < ρ) :
   rw [← Measure.map_map hAdd.measurable hDilate, hMapDilate,
     Measure.map_smul _ hAdd.measurable.aemeasurable, hAdd.map_eq]
 
-run_cmd recordBoundary "ACTUAL_AFFINE_VOLUME_AND_INVERSE"
 
 set_option linter.unusedTactic false in
 theorem the_original_weak_derivatives_and_physical_energy_follow_the_same_rescaling :
@@ -189,7 +176,6 @@ let E4 := S4StereographicMetric.E4;
   have hWeakIntegral (f : E4 → ℝ) :
       (∫ x, ρ ^ 2 * f (ψ x) ∂(μ.restrict Kρ)) = (ρ ^ 2)⁻¹ * (∫ x, f x ∂(μ.restrict K)) := by
     rw [integral_const_mul, hIntegral Kρ, hImageK, ← mul_assoc, hWeakFactor]
-  run_tac liftM (recordBoundary "ACTUAL_RESTRICTED_MAP_AND_RHO_INVERSE_SQUARE")
 
   have hInv : (chart.symm : E4 → E4) = fun z => ρ⁻¹ • (z - y) :=
     funext (affine_inverse y ρ hρ.ne')
@@ -254,7 +240,6 @@ let E4 := S4StereographicMetric.E4;
     change (∫ x, (fun z => Jρ c j i z * φ z) x ∂(μ.restrict Kρ)) =
       -(∫ x, (fun z => uρ c i z * dφ φ j z) x ∂(μ.restrict Kρ))
     rw [hL, hR, hWeakIntegral left, hWeakIntegral right, hEq, mul_neg]
-  run_tac liftM (recordBoundary "SAME_WEAK_TEST_IDENTITY_AND_BOTH_INTEGRABILITIES")
 
   have hCurvature (x : E4) (c : Fin m) (k : Fin 6) : F uρ Jρ c k x = ρ ^ 2 * F u J c k (ψ x) := by
     have hBracket :
@@ -280,13 +265,10 @@ let E4 := S4StereographicMetric.E4;
       (∫ x in Q, energy uρ Jρ gρ x) = ∫ x in ψ '' Q, energy u J g x := by
     simp_rw [hDensity]
     rw [integral_const_mul, hIntegral Q, ← mul_assoc, mul_inv_cancel₀ hFour, one_mul]
-  run_tac liftM (recordBoundary "SAME_RHO_SQUARED_CURVATURE_AND_FINITE_REGION_MASS")
   refine ⟨hCompact,hOpen,hSubset,hWeakRescaled,hBalls,fun Q _ => hMap Q,hCurvature,hDensity,
     fun Q _ => hMass Q,?_⟩
   intro x r
   rw [hMass (Metric.closedBall x r), (hBalls x r).2]
 
-run_cmd recordBoundary "EXACT_WEAK_AFFINE_CURVATURE_AND_MASS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalWeakAffineRescalingPreservesItsActualCurvatureMass

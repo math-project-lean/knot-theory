@@ -1,9 +1,8 @@
 import KnotHolonomy.ProofExecution20261113.OriginalVanishingProjectedPairsGiveAllStrongOrdersOnTheActualCore
-import KnotHolonomy.ProofExecution20261113.OriginalChosenCoulombWindowRetainsItsActualGaugeAndOuterDerivatives
 
 noncomputable section
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 159000
 set_option synthInstance.maxHeartbeats 5000000

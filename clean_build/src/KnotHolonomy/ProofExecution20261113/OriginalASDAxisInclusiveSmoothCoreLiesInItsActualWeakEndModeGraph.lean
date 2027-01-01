@@ -2,15 +2,13 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeJetsHaveActualProdu
 import KnotHolonomy.ProofExecution20261113.OriginalASDFlatBoundaryScalarSquareHasItsActualFullL2Graph
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndSpatialJetHasActualProductL2Bounds
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeFubiniBindsTheActualWeakModeGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarLaplacianHasItsActualProductSplit
-import KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryScalarSquareHasItsActualComplexModeValues
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 260000
@@ -22,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDAxisInclusiveSmoothCore
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1109:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_263569471d2e_B1109_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -88,7 +74,6 @@ private theorem lp_from_actual_read {X C : Type*} [MeasurableSpace X] [NormedAdd
   let hf := (memLp_congr_ae hv).1 (Lp.memLp v)
   exact ⟨hf,Lp.ext (hf.coeFn_toLp.trans hv.symm)⟩
 
-run_cmd recordBoundary "MEASURE_PRESERVING_SUBTYPE_CHART_AND_EXACT_AE_L2_PUSHFORWARD"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -280,7 +265,6 @@ theorem same_actual_axis_inclusive_scalar_core_enters_the_original_closed_weak_e
   refine ⟨W,hW,hClosed,hComplete,hTests,hLimit,?_⟩
   intro hν z₀ fallback _hFallback Kb A hA hreg EndH H hSelf ι hι squared
     TB hReduce hBasis Tensor idColor χ Δ out read F G₀ hF hG hJets a hAread
-  run_tac liftM (recordBoundary "SAME_B1108_ORIGINAL_W_AND_INPUT_EQUIVALENCE")
   let tm (t : Time) : Completion.PositiveTime := ⟨t.val, by
     change 0 < t.val
     exact lt_trans (by norm_num : (0 : ℝ) < 1) (show 1 < t.val from t.property)⟩
@@ -324,7 +308,6 @@ theorem same_actual_axis_inclusive_scalar_core_enters_the_original_closed_weak_e
     intro s hs
     have h : 0 < s := hs
     simp only [cf,cfAt,dite_eq_left h]
-  run_tac liftM (recordBoundary "EXACT_TIME_COEFFICIENTS_AND_ALL_THREE_L2_RANKS")
 
 
   let cov := hilbertNativeAdjointConnection (𝓡 3) A hA
@@ -379,7 +362,6 @@ theorem same_actual_axis_inclusive_scalar_core_enters_the_original_closed_weak_e
       profile T 0 z = read (cyl e z).val (T (cyl e z).val 0) := by
     obtain ⟨sl,hValue,hCf,_⟩ := hSplit T hT z.2
     exact (hCf z.1).symm.trans (hValue z.1)
-  run_tac liftM (recordBoundary "ACTUAL_B1041_POINTWISE_ANGULAR_SQUARE_AND_LITERAL_TIME_DRIFT")
   have hMapTime : Measure.map (fun z : Cyl e => (c z).val) (cylVol e) =
       S.measure.restrict (region e) := by
     have hEq : (fun z : Cyl e => (c z).val) = fun z : Cyl e => (cTime e z).val :=
@@ -419,7 +401,6 @@ theorem same_actual_axis_inclusive_scalar_core_enters_the_original_closed_weak_e
       rw [hpF,hReadP.2.2.1,h2.1,h1.1,h0.1]
     · change (a.2.snd + (ranks 2).snd + (2*κ) • (ranks 1).snd + κ^2 • (ranks 0).snd) p = _
       rw [hpG,hReadP.2.2.2,h2.2,h1.2,h0.2]
-  run_tac liftM (recordBoundary "PUSHFORWARD_OF_RANKS_ONE_AND_TWO_AND_SAME_PHYSICAL_A0_AOUT")
 
 
   obtain ⟨cSpace,hCylSpace,_hReadTimeSpace,_hMeasureSpace,hSpatial⟩ :=
@@ -454,7 +435,6 @@ theorem same_actual_axis_inclusive_scalar_core_enters_the_original_closed_weak_e
       exact h1
     · rw [← hyt]
       exact h2
-  run_tac liftM (recordBoundary "ACTUAL_B1107_MIDDLE_L2_AND_B1106_GRAPH_ON_THE_GIVEN_H")
   have hPhysicalSlices : ∀ᵐ t : Time ∂timeVol, ∀ᵐ y : E e ∂baseVol e,
       a.1.fst (cyl e (y,t)) = slF t y ∧ a.1.snd (cyl e (y,t)) = slG t y :=
     (ae_time_slices hp hAread).mono fun t ht => ht.mono fun y hy =>
@@ -492,7 +472,6 @@ theorem same_actual_axis_inclusive_scalar_core_enters_the_original_closed_weak_e
         exact hr.2.trans hy.2
       · filter_upwards [hOut,hReadOut] with y hy hr
         exact hr.2.trans hy.2
-  run_tac liftM (recordBoundary "ACTUAL_ANGULAR_TO_LP_VALUES_GIVE_THE_IDENTICAL_TB_GRAPH_PAIR")
   have hModes :
       ∀ x y : V, (x,y) ∈ TB.graph → ∀ j : ℕ, (eb.repr y) j = (freq e j : ℂ)^2 * (eb.repr x) j :=
     (OriginalASDBoundaryScalarSquareHasItsActualComplexModeValues.same_original_minimal_hessian_square_has_exact_complex_eigenmode_readout
@@ -512,6 +491,5 @@ theorem same_actual_axis_inclusive_scalar_core_enters_the_original_closed_weak_e
   rw [hOut,hR0] at hMem
   exact hMem
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAxisInclusiveSmoothCoreLiesInItsActualWeakEndModeGraph

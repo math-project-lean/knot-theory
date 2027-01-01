@@ -21,24 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameSpectralHeatNormalOperatorLo
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B706:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_19dfc206964a_B706_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B706" then
-    IO.FS.withFile "B706_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 section LocalOperators
 
@@ -162,7 +144,6 @@ private theorem extend_normal_operator
 
 end LocalOperators
 
-run_cmd recordBoundary "EXACT_PHYSICAL_SQUARE_AND_NORMAL_LOCALITY"
 
 set_option maxRecDepth 8192 in
 set_option linter.style.haveILetI false in
@@ -543,7 +524,6 @@ theorem the_same_spectral_heat_has_a_local_normal_operator_on_its_actual_coeffic
   intro n C F H IP IM JP JM Xi J P hJP hJM hBlock hIPSmooth hIMSmooth hJPSmooth hJMSmooth hJRaw
     TP TM D D₂ hGraph hSquare hCoreP hCoreM readP readM Dnat
     band M Ker joint projected angle gauss
-  run_tac do liftM (recordBoundary "SAME_NATIVE_QUOTIENT_AND_AMBIENT_TELESCOPES")
   intro PP PM cPP bPP cPM bPM hPP hPM QP QM eP eM LP LM hLP hLM hJ hP hTangent
     ι _ eig ev e T hEigRead hEigProj hDiag hNorm hMult Ccount Aeval porder
     hCount0 hEval0 hCount hEval Heat m hm Camb XiAmb jointPos
@@ -555,7 +535,6 @@ theorem the_same_spectral_heat_has_a_local_normal_operator_on_its_actual_coeffic
       PP PM cPP bPP cPM bPM hPP hPM eP eM LP LM hLP hLM hJ hP hTangent
       ι eig ev e T hEigRead hEigProj hDiag hNorm hMult
       Ccount Aeval porder hCount0 hEval0 hCount hEval m hm
-  run_tac do liftM (recordBoundary "ACTUAL_B700_SINGLE_PHYSICAL_SPECTRAL_FAMILY")
   obtain ⟨ha, haHalf, hC₀, hC₁, hρSmooth, hρBounds, hWeights, hCoefficients, hLeading,
     hGeometry, hAnalytic⟩ := hPhysical
   refine ⟨k, a, ρ, Uloc, R, C₀, C₁, ?_, hSpectral⟩
@@ -598,6 +577,5 @@ theorem the_same_spectral_heat_has_a_local_normal_operator_on_its_actual_coeffic
     (physicalDirac_eqOn S4StereographicMetric.basis Ac Bc G Hloc) Pnorm hSquarePhysical
   exact extend_normal_operator Ω Pnorm U hUSmooth hLocal
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameSpectralHeatNormalOperatorLocality

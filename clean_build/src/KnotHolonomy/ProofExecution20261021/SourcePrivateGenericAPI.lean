@@ -38,11 +38,6 @@ open private actual_gradient_range_closed_of_compact_value from
 open private kphi_harmonic_project_one from
   KnotHolonomy.ProofExecution20261021.Task0608OriginalHarmonicProjection
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourcePrivateGenericAPI.LAST.txt" "PRIVATE_GENERIC_API_START_NOT_PASS")
-  Lean.logInfo "PRIVATE_GENERIC_API_START_NOT_PASS"
-
 /-- Exact original private scalar graph theorem, with the original fixed H and A. -/
 theorem scalarWeakGradient_mem_minimalGraph :
   ∀ (K : Representative) {nu : ℝ} (hnu : 0 < nu) (z0 : Circle)
@@ -56,10 +51,6 @@ theorem scalarWeakGradient_mem_minimalGraph :
   (hweak : kphi_actual_scalar_weak_gradient K hnu z0 A hA hreg xi eta),
   (xi, -eta) ∈ (minimalHessian K hnu z0 A hA hreg).graph :=
   @kphi_actual_scalar_graph_generic
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourcePrivateGenericAPI.LAST.txt" "PRIVATE_GENERIC_SCALAR_ALIAS_DECLARED_NOT_PASS")
-  Lean.logInfo "PRIVATE_GENERIC_SCALAR_ALIAS_DECLARED_NOT_PASS"
 
 /-- Exact original private closed-range theorem; its scalar graph premise can be
 supplied from the preceding alias and the SAME source self-adjointness proof. -/
@@ -77,10 +68,6 @@ theorem scalarWeakGradient_range_isClosed :
   IsClosed {eta : H K nu | ∃ xi : H K nu,
     kphi_actual_scalar_weak_gradient K hnu z0 A hA hreg xi eta} :=
   @actual_gradient_range_closed_of_compact_value
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourcePrivateGenericAPI.LAST.txt" "PRIVATE_GENERIC_RANGE_ALIAS_DECLARED_NOT_PASS")
-  Lean.logInfo "PRIVATE_GENERIC_RANGE_ALIAS_DECLARED_NOT_PASS"
 
 /-- Exact original private harmonic projection theorem, constructed in the SAME
 original source metric/measure; it never pulls a metric-dependent harmonic form. -/
@@ -104,9 +91,5 @@ theorem closedOneForm_harmonic_projection :
     kphi_actual_scalar_weak_gradient K hnu z0 A hA hreg xi (alpha - h) ∧
     (h, (0 : H K nu)) ∈ (minimalHessian K hnu z0 A hA hreg).graph :=
   @kphi_harmonic_project_one
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourcePrivateGenericAPI.LAST.txt" "SOURCE_EOF")
-  Lean.logInfo "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261021.SourcePrivateGenericAPI

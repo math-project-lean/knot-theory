@@ -178,7 +178,7 @@ open private window_rep_restrict window_ambient_tendsto from
 open private actual_base_cocycle from
   KnotHolonomy.ProofExecution20261113.OriginalObservedBubbleAtlasHasItsActualOpenCocycle
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 private theorem orbitBack_chart {ν : ℕ} {I : Type u}

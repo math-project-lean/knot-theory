@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNormalUniformizerIsTheS
 open _root_.Topology
 open KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone
 open KnotHolonomy.Dots.Development.SingularAnalysis.CompatibleCover
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1209:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_58e2d2fb4647_B1209_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -41,7 +29,6 @@ private def literalOriginalJudgment : Prop :=
       F x₀ = x₀ ∧ ∀ r : ℝ, F '' Metric.ball x₀ r = Metric.ball x₀ r
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem cover_zero (ν : ℕ) : coverMap ν (0 : Model 2) = 0 := by
   simp [coverMap]
@@ -73,7 +60,6 @@ private theorem uniformizer_open (ν : ℕ) (hν : ν ≠ 0) :
     rintro _ ⟨w, hw, rfl⟩
     exact ⟨w, hw.1, (hvalue w).symm⟩
 
-run_cmd recordBoundary "EXACT_OPEN_MAP"
 
 private theorem original_integer_phase_pow (ν : ℕ) (hν : ν ≠ 0) (k : ℤ) :
     ASDAdjoint.deckCircle ν k ^ ν = 1 := by
@@ -158,7 +144,6 @@ private theorem uniformizer_integer_fiber (ν : ℕ) (hν : ν ≠ 0) (x y : Mod
     · rw [hy.2, hx.2]
       exact (normal_integer_fiber ν hν _ _).2 ⟨k, hd.2⟩
 
-run_cmd recordBoundary "EXACT_INTEGER_DECK_FIBERS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -172,7 +157,6 @@ theorem the_actual_radius_preserving_normal_uniformizer_is_the_same_open_integer
   intro x₀ hx₀
   exact ⟨uniformizer_fixes_axis ν hx₀, original_normal_uniformizing_image_ball hν.ne' x₀ hx₀⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_radius_preserving_normal_uniformizer_is_the_same_open_integer_deck_quotient
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalUniformizerIsTheSameOpenDeckQuotient

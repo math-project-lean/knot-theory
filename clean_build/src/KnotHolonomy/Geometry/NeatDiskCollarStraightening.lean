@@ -1,7 +1,5 @@
 import KnotHolonomy.Geometry.NeatDiskCollarRegularity
 import KnotHolonomy.Geometry.NeatDiskNormalizingReparametrization
-import KnotHolonomy.Geometry.ImmersedDiskReparametrization
-import KnotHolonomy.Geometry.NeighborhoodImmersedDisk
 
 /-!
 # Actual collar straightening of neat immersed disks

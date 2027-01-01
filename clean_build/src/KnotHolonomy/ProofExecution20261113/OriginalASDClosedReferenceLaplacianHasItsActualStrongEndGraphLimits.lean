@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarCompletionHasItsActualStrongEndRestriction
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverGeometry
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -17,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDClosedReferenceLaplacia
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1110:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3fb5e006b1a6_B1110_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 
@@ -174,7 +160,6 @@ theorem original_weighted_reference_delta_has_simultaneous_actual_end_graph_limi
   have hCore (a : Core 2) : ∃ b : Core 0, represents N0 a b := hCoreRaw a
   refine ⟨N0,hCore,?_⟩
   intro x
-  run_tac liftM (recordBoundary "ACTUAL_BOUNDED_WEIGHTED_DELTA_AND_LITERAL_CORE_OUTPUT")
   let coreX : Core 2 → X := fun a => encX.symm (ofCore 2 a)
   have hDense : DenseRange coreX :=
     OriginalASDDataToCoulombQuotient.original_core_dense_in_carrier
@@ -187,7 +172,6 @@ theorem original_weighted_reference_delta_has_simultaneous_actual_end_graph_limi
   have hB : Tendsto (fun n => encY.symm (ofCore 0 (b n))) atTop (𝓝 (N0 x)) :=
     ((N0.continuous.tendsto x).comp hA).congr fun n => (hb n).2
   refine ⟨a,b,hb,hA,hB,?_⟩
-  run_tac liftM (recordBoundary "ONE_ORIGINAL_DENSE_SEQUENCE_AND_ITS_SAME_OPERATOR_IMAGE")
   let Z := EuclideanSpace ℝ ((Fin 0 → Fin 4) × Fin ASDDomains.coefficientDimension)
   let cfc : Tensor → P → Z := fun T =>
     CovariantWeakSobolev.weightedTensor ASDAdjoint.AdjointModel g ASDDomains.coefficientBasis
@@ -222,7 +206,6 @@ theorem original_weighted_reference_delta_has_simultaneous_actual_end_graph_limi
   have hzb : Tendsto zb atTop (𝓝 (zeroJet 0 (encY (N0 x)))) := by
     have h := (((hContZero 0).comp encY.continuous).tendsto (N0 x)).comp hB
     simpa only [Function.comp_def,Homeomorph.apply_symm_apply,zb] using h
-  run_tac liftM (recordBoundary "SAME_STRONG_GLOBAL_ZERO_JETS_AND_NORMALIZED_PHYSICAL_AE_LIMITS")
   intro e
   obtain ⟨uₙ,y,hU,_,hUt,hY,_,hYNorm⟩ :=
     OriginalASDScalarCompletionHasItsActualStrongEndRestriction.strong_limits_of_original_scalar_zero_jets_have_the_same_physical_end_values
@@ -237,6 +220,5 @@ theorem original_weighted_reference_delta_has_simultaneous_actual_end_graph_limi
       (hRealizedValue 0 (encY (N0 x)) (readY (N0 x)) (hPhysY (N0 x)))
   exact ⟨uₙ,vₙ,y,z,hU,hV,hUt.prodMk_nhds hVt,hY,hZ,hYNorm,hZNorm⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDClosedReferenceLaplacianHasItsActualStrongEndGraphLimits

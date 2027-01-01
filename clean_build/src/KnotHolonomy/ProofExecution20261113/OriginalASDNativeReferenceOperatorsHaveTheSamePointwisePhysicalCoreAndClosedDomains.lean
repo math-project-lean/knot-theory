@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeReadLoadAndTimeJetFeedTheSameEndEntrance
 import KnotHolonomy.ProofExecution20261113.OriginalASDLinearScalarRepresentativesPreserveEveryActualSmoothCoreValue
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -20,18 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeReferenceOperator
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1353:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f2a5531b19f3_B1353_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 
@@ -214,7 +201,6 @@ theorem the_original_native_scalar_reference_uses_one_closed_domain_and_its_same
   have hEncX (x : X) : (encX x).val = x.val := rfl
   have hEncY (y : Y) : (encY y).val = y.val := rfl
   refine ⟨X,Y,hX,hY,hXClosed,hYClosed,?_⟩
-  run_tac liftM (recordBoundary "SAME_CLOSED_DOMAINS_AND_ORIGINAL_WEIGHT")
   obtain ⟨N0,hCoreN,_⟩ :=
     OriginalASDNativeReadLoadAndTimeJetFeedTheSameEndEntrance.the_same_completed_native_scalar_has_its_three_bounded_physical_end_reads
       S hGeom hFlat hWeight hBorelT hFullLift region readTime hOpen hRegion hTime hTimeMeas
@@ -223,7 +209,6 @@ theorem the_original_native_scalar_reference_uses_one_closed_domain_and_its_same
       b.val.val = phiDelta a.val.val ∧
         N0 (encX.symm (ofCore 2 a)) = encY.symm (ofCore 0 b) :=
     hCoreN a
-  run_tac liftM (recordBoundary "SAME_ACTUAL_REFERENCE_OPERATOR_AND_CORE_GRAPH")
   obtain ⟨_,pRep,_,hLin,_,hPhys,_,hCoreRep⟩ :=
     OriginalASDLinearScalarRepresentativesPreserveEveryActualSmoothCoreValue.the_same_linear_scalar_representative_is_pointwise_exact_on_original_smooth_values
       S hGeom hRegular
@@ -285,6 +270,5 @@ theorem the_original_native_scalar_reference_uses_one_closed_domain_and_its_same
     change S.weight p • b.val.val p = _
     rw [hp,smul_smul,mul_inv_cancel₀ (hWeightPos p).1.ne',one_smul]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeReferenceOperatorsHaveTheSamePointwisePhysicalCoreAndClosedDomains

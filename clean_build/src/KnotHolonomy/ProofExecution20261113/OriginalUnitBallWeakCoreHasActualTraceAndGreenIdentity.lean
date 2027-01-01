@@ -17,12 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallWeakCoreHasActualT
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B951:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B947_AND_PINNED_HILBERT_MEASURES"
 
 open scoped InnerProductSpace
 
@@ -413,7 +407,6 @@ private theorem weak_green (H : Submodule ℝ A) (hH : (H : Set A) = closure Smo
     exact classical_green hU hK hu (testSmooth f)
   exact congrFun ((dense_jet_range H hH).equalizer hLeft hRight hCore) v
 
-run_cmd recordBoundary "SAME_SMOOTH_CORE_TRACE_AND_CLASSICAL_GREEN"
 
 theorem the_same_unit_ball_H1_core_has_actual_trace_and_first_green_identity :
 let E4 := S4StereographicMetric.E4;
@@ -453,6 +446,5 @@ let E4 := S4StereographicMetric.E4;
   exact ⟨trace H hH, trace_sq H hH, fun v f hf h0 hd => trace_read H hH v f hf ⟨h0,hd⟩,
     weak_green H hH⟩
 
-run_cmd recordBoundary "SAME_HILBERT_TRACE_AND_WEAK_GREEN"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallWeakCoreHasActualTraceAndGreenIdentity

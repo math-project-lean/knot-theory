@@ -12,7 +12,7 @@ open MeasureTheory Set Filter
 open scoped ContDiff MeasureTheory BigOperators InnerProductSpace
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1300000
@@ -20,23 +20,6 @@ set_option maxRecDepth 4096
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateWeakDiracCutoff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B315:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_02624d3180de_B315_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B315" then
-    IO.FS.withFile "B315_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev Operator := Coordinates →L[ℂ] Coordinates
@@ -123,7 +106,6 @@ private theorem integrable_pair (f g : E4 → Coordinates)
   filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with x hfx hgx
   exact congrArg₂ (inner ℂ) hfx hgx
 
-run_cmd recordBoundary "SUPPORTED_ACTUAL_L2_AND_PAIRINGS_END"
 
 private theorem adjoint_apply_smooth {T : E4 → Operator} {φ : E4 → Coordinates}
     (hT : ContDiff ℝ ∞ T) (hφ : ContDiff ℝ ∞ φ) :
@@ -195,7 +177,6 @@ private theorem cutoff_pairing (A : Fin 4 → Operator) (dχ : Fin 4 → ℝ)
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [inner_real_move, ContinuousLinearMap.adjoint_inner_left, ContinuousLinearMap.map_smul_of_tower]
 
-run_cmd recordBoundary "TRUE_FORMAL_ADJOINT_CUTOFF_LEIBNIZ_END"
 
 theorem original_weak_first_order_cutoff :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -281,7 +262,5 @@ theorem original_weak_first_order_cutoff :
       rw [hTest]
       abel
 
-run_cmd recordBoundary "ACTUAL_GLOBAL_WEAK_DIRAC_CUTOFF_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakDiracCutoff

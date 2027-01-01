@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmNativeDescent
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmCoverMetric
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -15,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1148:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_df81078e98ec_B1148_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem glue_smooth_reads
     (U regular : Set (Model 4)) (hreg : regular ⊆ U)
@@ -60,7 +47,6 @@ private theorem glue_smooth_reads
     let X : U := ⟨x, hreg hx⟩
     exact (dite_eq_left (hreg hx)).trans (hread X ⟨hxW X, hx⟩)
 
-run_cmd recordBoundary "SMOOTH_GERM_GLUE_CHECKED"
 
 set_option linter.style.haveILetI false in
 theorem the_same_full_axis_equivariant_scalar_cutoff_descends_and_is_smooth_in_the_actual_atlas :
@@ -306,6 +292,5 @@ theorem the_same_full_axis_equivariant_scalar_cutoff_descends_and_is_smooth_in_t
         exact (hfRead hDy).trans (hRaw.trans (congrArg (D.isotropy k) (hfRead hy).symm))
       exact (heq.of_subset_closure hLeft hRight hreg hdense) hx
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas

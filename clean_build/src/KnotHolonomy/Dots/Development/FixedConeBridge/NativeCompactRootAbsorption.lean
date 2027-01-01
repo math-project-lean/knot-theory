@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCompactRootHardy
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCompactEnergyBound
-import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeSmoothCore
 
 /-! Actual root-only absorption in the unchanged native compact core.
 The scalar Hardy input, finite Hilbert representatives, moving-frame rotation

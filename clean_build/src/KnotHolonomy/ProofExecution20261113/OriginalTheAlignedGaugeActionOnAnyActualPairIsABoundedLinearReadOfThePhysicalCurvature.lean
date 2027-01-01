@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalFullPerturbedBodyHasItsActualEnergyControl
-import KnotHolonomy.ProofExecution20261113.OriginalNativeCompactInteriorHolonomyEnergy
 
 noncomputable section
 set_option autoImplicit false

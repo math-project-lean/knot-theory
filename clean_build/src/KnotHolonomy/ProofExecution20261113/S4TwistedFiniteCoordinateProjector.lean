@@ -1,8 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedPatchedIsometrySmooth
-import KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts
-import KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle
-import KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory
-import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordSmooth
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
@@ -33,23 +29,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4TwistedFiniteCoordinateProjector
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B233:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_65b696f453b3_B233_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B233" then
-    IO.FS.withFile "B233_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev PatchIndex (r : ℕ) := Fin r × (Fin 2 × Fin 2)
 private abbrev ProductModel (r : ℕ) := EuclideanSpace ℂ (PatchIndex r)
@@ -84,7 +63,6 @@ private theorem operator_continuous_from_columns (n : ℕ) (P : S4 → Coordinat
   rw [show P = _ from funext hrepr]
   exact hsum
 
-run_cmd recordBoundary "OPERATOR_COLUMNS_END"
 
 section ChiralPair
 
@@ -140,7 +118,6 @@ private theorem projector_from_pair (n : ℕ)
       _ = I p (J p y) := by rw [hPJ p y]
       _ = P p y := (hP p y).symm
 
-run_cmd recordBoundary "POINTWISE_PROJECTOR_END"
 
 private theorem reindexed_pair (r : ℕ)
     (I₀ : (p : S4) → V p →ₗᵢ[ℂ] ProductModel r)
@@ -197,7 +174,6 @@ private theorem reindexed_pair (r : ℕ)
 
 end ChiralPair
 
-run_cmd recordBoundary "REINDEXED_REAL_TOTAL_MAPS_END"
 
 theorem exists_twisted_finite_coordinate_projectors :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -261,6 +237,5 @@ theorem exists_twisted_finite_coordinate_projectors :
     hLp, hAp, hIp, hJp, hPp, hValp, hNormp, hIdemp,
     hLm, hAm, hIm, hJm, hPm, hValm, hNormm, hIdemm⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedFiniteCoordinateProjector

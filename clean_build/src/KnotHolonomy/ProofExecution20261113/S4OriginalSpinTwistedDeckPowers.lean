@@ -14,23 +14,6 @@ open scoped Manifold TensorProduct InnerProductSpace
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B573:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ef7f68b2949d_B573_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B573" then
-    IO.FS.withFile "B573_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def orbit {B : Type*} (R : B → B) (p : B) : ℕ → B
   | 0 => p
@@ -162,7 +145,6 @@ private theorem tensor_total_signed_powers (FS FV FT : Type*) (R : B → B)
 
 end TensorCompositions
 
-run_cmd recordBoundary "ORIGINAL_ORDERED_TENSOR_POWERS"
 
 private theorem additive_action_iterate {T : Type*} (L : ℝ → T → T)
     (hGroup : ∀ a b, L a ∘ L b = L (a + b)) (hZero : L 0 = id)
@@ -202,7 +184,6 @@ private theorem minus_spin_two_pi
       -(z.snd : S4NativeSpinBundles.H4)
     exact (S4NativeSpinLift.fiber_central_signs.2 z.proj z.snd).1
 
-run_cmd recordBoundary "ORIGINAL_CENTRAL_SPIN_SIGN"
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 1400000 in
@@ -284,7 +265,5 @@ let S4 := RoundS4CyclicGeometry.S4;
       (fun p x => (congrFun hMinusPower (Bundle.TotalSpace.mk' S4NativeSpinBundles.H2 p x)).trans
         (minus_spin_two_pi (Bundle.TotalSpace.mk' S4NativeSpinBundles.H2 p x))) hFund
 
-run_cmd recordBoundary "ORIGINAL_BOTH_SIGNED_TOTAL_POWERS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalSpinTwistedDeckPowers

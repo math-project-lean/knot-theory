@@ -1,6 +1,4 @@
 import KnotHolonomy.Handoff20261011.BirthGlobalGauge
-import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarNativeDomain
-import KnotHolonomy.Dots.Development.ReferenceConnection.Pullback
 import KnotHolonomy.Dots.Development.SingularAnalysis.NativeRegularCollarResidual
 
 /-!

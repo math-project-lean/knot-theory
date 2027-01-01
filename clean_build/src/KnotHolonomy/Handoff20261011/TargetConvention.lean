@@ -1,5 +1,4 @@
 import KnotHolonomy.Family.DoubleTwistConwayIdentification
-import KnotHolonomy.Family.KnotComplement
 
 /-!
 # Fixed Tran target and its actual literal reflection adapter

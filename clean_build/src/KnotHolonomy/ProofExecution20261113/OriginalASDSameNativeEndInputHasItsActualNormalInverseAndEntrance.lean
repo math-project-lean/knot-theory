@@ -1,10 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRestoredNativeEndHasItsExactClosedScalarOutput
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeReadLoadAndTimeJetFeedTheSameEndEntrance
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndSpectralColorAndNativeEntranceAreTheSameRead
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndEntranceHasItsExactBufferedNormalGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarTargetReadsAndExtendsItsActualEndColors
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
-import KnotHolonomy.ProofExecution20261113.OriginalASDExactEndParametricesActOnTheirSameClosedTailGraph
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -25,18 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeEndInputHasIt
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1347:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_64f5a3b42341_B1347_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def zeroIndex :
     Fin ASDDomains.coefficientDimension ≃
@@ -69,7 +53,6 @@ private theorem basis_graph_mem {V : Type*} [NormedAddCommGroup V] [InnerProduct
       exact lp.single_apply_ne 2 j 1 hk
     simp only [hz,mul_zero]
 
-run_cmd recordBoundary "ZERO_INDEX_AND_MODAL_BASIS_GRAPH_HELPERS"
 
 set_option linter.style.haveILetI false in
 theorem the_actual_native_end_inputs_supply_the_same_buffered_graph_with_the_weighted_inverse :
@@ -373,7 +356,6 @@ theorem the_actual_native_end_inputs_supply_the_same_buffered_graph_with_the_wei
       xy.1 y = a.fst (cyl e (y,t)) ∧ xy.2 y = a.snd (cyl e (y,t)) := by
     rw [← hCylEq]
     exact hSliceg e a
-  run_tac liftM (recordBoundary "IDENTICAL_NATIVE_N0_AND_PHYSICAL_CYLINDER")
   let rank := ASDDomains.coefficientDimension
   let bCFC := ASDDomains.coefficientBasis
   let Q : EuclideanSpace ℝ (Fin rank) ≃ₗᵢ[ℝ] Z :=
@@ -427,7 +409,6 @@ theorem the_actual_native_end_inputs_supply_the_same_buffered_graph_with_the_wei
   have hLoadSame (x : X) :
       Load x = Into (WithLp.toLp 2 (ReadColor (E0 (N0 x)),0)) := by
     rw [hE0,hLoadX,hNgEq]
-  run_tac liftM (recordBoundary "SAME_RANK_ZERO_FRAME_ON_ALL_FIBERS_AND_NATIVE_WEAK_READS")
   let addZero : A0 →L[ℝ] Pair :=
     (WithLp.prodContinuousLinearEquiv 2 ℝ A0 A0).symm.toContinuousLinearMap.comp
       ((ContinuousLinearMap.id ℝ A0).prod (0 : A0 →L[ℝ] A0))
@@ -442,7 +423,6 @@ theorem the_actual_native_end_inputs_supply_the_same_buffered_graph_with_the_wei
   have hValueSame (h : H0) : (fun p : P => Value (Enter h) p) =ᵐ[μp]
       (region e).indicator (fun p => h p) := hValue h
   refine ⟨ReadColor,Into,ZeroExt,Enter,hRead,hInto,hZero,hEnter,hValueSame,?_⟩
-  run_tac liftM (recordBoundary "SAME_NATIVE_ENTER_AND_PHYSICAL_VALUE")
   have hParametrix :=
     OriginalASDExactEndParametricesActOnTheirSameClosedTailGraph.the_same_two_ended_parametrices_have_both_defects_on_the_closed_tail_graph.{0, 0}
       V b freq e TB hTB hFreq hFinite δ T0 Tt Ttt Tww Bop hT0 hTt hTtt hTww hBop γ hδ hγ hGap
@@ -457,7 +437,6 @@ theorem the_actual_native_end_inputs_supply_the_same_buffered_graph_with_the_wei
     change q a ≤ Cb * ‖normalSymbol δ freq e a‖ at hl
     rw [ha,norm_zero,mul_zero] at hl
     exact (not_le.mpr (normalWeight_pos freq e a)) hl
-  run_tac liftM (recordBoundary "ACTUAL_TWO_SIDED_WEIGHTED_INVERSES_AND_SINE_CUT")
   obtain ⟨EntranceGraph,hTRead,hBRead,hTCut,hBCut⟩ :=
     OriginalASDNativeEndEntranceHasItsExactBufferedNormalGraph.the_same_end_input_and_output_enter_one_bounded_normal_graph_before_the_far_cutoff
       V b freq e TB hTB hFreq hFinite δ T0 Tt Ttt Tww Bop hT0 hTt hTtt hTww hBop
@@ -478,7 +457,5 @@ theorem the_actual_native_end_inputs_supply_the_same_buffered_graph_with_the_wei
     rw [hEnter,← hLoadSame x]
     exact hBCut x
 
-run_cmd recordBoundary "SAME_BUFFERED_GRAPH_AND_EXACT_NATIVE_LOAD_WITH_TWO_SIDED_INVERSE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeEndInputHasItsActualNormalInverseAndEntrance

@@ -45,7 +45,7 @@ def ExpectedActualH1JetsHaveTheirSubcriticalStrongLimit : Prop :=
             Tendsto (fun n => u₃ (s n) j) atTop (nhds (v₃ j))) ∧
           (∀ᵐ x ∂μ, ∀ j, Tendsto (fun n => u (s n) j x) atTop (nhds (v₂ j x)))
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 open OriginalUnitBallBoundedFirstJetsHaveTheirActualL4Limits (V)

@@ -16,24 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOrderRestrictionCommute
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1046:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_643e699be336_B1046_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1046" then
-    IO.FS.withFile "B1046_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private def restrictSobolev
@@ -69,7 +51,6 @@ private theorem physicalRealization_restrictSobolev
   rw [hZero]
   exact h
 
-run_cmd recordBoundary "RESTRICTION_PRESERVES_THE_SAME_PHYSICAL_ZERO_JET"
 
 
 theorem the_same_physical_linearization_core_graph_and_its_closure_restrict_in_order :
@@ -120,7 +101,6 @@ theorem the_same_physical_linearization_core_graph_and_its_closure_restrict_in_o
       (ASDLinearization.ClosedGraph E J S.atlas g μ S.reference D k φ a)
       (ASDLinearization.ClosedGraph E J S.atlas g μ S.reference D l φ a) := by
   intro K disk ν omega S G P E J g μ D φ XT YT l k hlk a read
-  run_tac liftM (recordBoundary "ORIGINAL_CORE_GRAPH_BINDERS_INTRODUCED")
   let R := actualOriginalJetRestriction S 1 l k hlk
   let T := actualOriginalTargetJetRestriction S l k hlk
   have hContinuous : Continuous read := R.continuous.fst'.prodMk T.continuous.snd'
@@ -150,7 +130,6 @@ theorem the_same_physical_linearization_core_graph_and_its_closure_restrict_in_o
       exact hExterior
     · rw [hVariation]
       exact hNegativeCodifferential
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_CORE_WITH_ORIGINAL_EXTERIOR_AND_SELF_DUAL_DATA")
   exact ⟨hCore,hCore.closure hContinuous⟩
 
 
@@ -202,7 +181,6 @@ theorem the_same_actual_native_realizations_commute_with_literal_order_inclusion
       RY.comp Pk = Pl.comp RX := by
   intro K disk ν omega S G P E J g μ D φ XT YT l k hlk a
     SXl SXk TYl TYk Pl Pk hl hk RX RY
-  run_tac liftM (recordBoundary "ORIGINAL_HIGH_AND_LOW_REALIZATION_BINDERS_INTRODUCED")
   apply ContinuousLinearMap.ext
   intro x
   change RY (Pk x) = Pl (RX x)
@@ -221,9 +199,7 @@ theorem the_same_actual_native_realizations_commute_with_literal_order_inclusion
   apply Subtype.ext
   simpa only [hx] using (congrArg Prod.snd hz).symm
 
-run_cmd recordBoundary "THE_SAME_BOUNDED_NATIVE_REALIZATIONS_COMMUTE_WITH_RESTRICTION"
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOrderRestrictionCommutesWithTheActualNativeLinearization

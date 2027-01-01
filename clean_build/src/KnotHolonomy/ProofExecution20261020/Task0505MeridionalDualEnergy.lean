@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeHilbert
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframe
 
 /-! Pointwise evaluation against the actual native patched metric.
 The physical Fin4 coefficient norm and trace-Hilbert color norm are unchanged. -/

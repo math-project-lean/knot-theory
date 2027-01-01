@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeReferenceLaplacia
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1476:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c0db2252cd01_B1476_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in
@@ -148,7 +136,6 @@ theorem the_same_original_reference_laplacian_is_bounded_between_all_completed_n
     intro j
     apply Lp.ext
     exact (hOutputRead j).trans (hCoreRead k c j).symm
-  run_tac liftM (recordBoundary "EXACT_SMOOTH_CORE_AND_ALL_L2_TRACE_SLOTS")
   have hMaps (k : ℕ) (x : X (k+2)) : ambient k x.val ∈ X k := by
     have hx : x.val ∈ closure (range (coreJet (k+2))) := by
       change x.val ∈ Native (k+2)
@@ -184,7 +171,5 @@ theorem the_same_original_reference_laplacian_is_bounded_between_all_completed_n
     change (ambient k x.val).ofLp j q = trace j.val (x.val.ofLp (source k j) q) at hq
     rw [hq, hTrace]
 
-run_cmd recordBoundary "CLOSED_NATIVE_TRACE_BOUND_AND_ALL_AE_SLOTS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeReferenceLaplacianExtendsToEveryCompletedScalarDomain

@@ -15,17 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualDeckGeneratorHasItsIntrins
 
 universe u
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B774:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_391584eed74f_B774_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem ordered_exponentials_distinct (ν ell : ℕ) (hPos : 0 < 2 * ell) (hLt : 2 * ell < ν) :
     let θ := 2 * Real.pi / (ν : ℝ)
@@ -96,7 +85,6 @@ private theorem native_projector_first_eigenline {V : Type*} [AddCommGroup V] [M
   · rw [hRange]
     exact finrank_span_singleton (K := ℂ) (e.ne_zero 0)
 
-run_cmd recordBoundary "DISTINCT_ORIGINAL_EIGENVALUES_AND_TRUE_RANK_ONE_PROJECTOR"
 
 set_option linter.unusedTactic false in
 theorem the_actual_deck_generator_has_its_intrinsic_first_line_curvature :
@@ -191,7 +179,6 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
       rw [map_sub, map_smul, map_smul, hi, smul_sub, smul_smul]
     change mat (L.comp ((proj p).comp R)) = α • (mat (L.comp (D.comp R)) - eigOther • (1 : M))
     rw [hMap, map_smul, map_sub, map_smul, map_one]
-  run_tac do liftM (recordBoundary "SAME_TRANSPORTED_DECK_PROJECTOR_IN_EACH_CHART")
   refine ⟨hDistinct,hProjector,hRead,?_⟩
   let basisAt (p : Axis) : Basis (Fin 4) ℝ (V p) := Classical.choose (hAdapted p)
   have hBasis (p : Axis) : Adapted p (basisAt p) := Classical.choose_spec (hAdapted p)
@@ -210,7 +197,6 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
     exact (S4OriginalFixedAxisBivectorAndOrderedLineDensity.the_original_fixed_axis_bivector_and_line_density_agree
       E A hA hC (p : S4) (p : S4) (p : S4) (href p) (href p) (d p) p.property
         (basisAt p) b (hBasis p) hb).1
-  run_tac do liftM (recordBoundary "ORIGINAL_B769_COMMON_AXIS_BIVECTOR")
   intro a p hp F
   have hOverlap :=
     S4OriginalFixedAxisLineCurvatureOnChartOverlaps.the_original_ordered_line_curvature_agrees_on_chart_overlaps
@@ -225,7 +211,5 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
   rw [hRead (p : S4) p (href p), hRead a p hp]
   simpa only [smul_mul_assoc, Matrix.trace_smul] using hScaled
 
-run_cmd recordBoundary "ORIGINAL_CHART_INDEPENDENT_LINE_TRACE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualDeckGeneratorHasItsIntrinsicFirstLineCurvature

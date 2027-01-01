@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarHigherJetRestrict
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1409:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6bb741a70f6a_B1409_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private theorem dependent_piLp_selection_norm_le {I J : Type*} [Fintype I] [Fintype J]
@@ -53,7 +41,6 @@ private def dependentPiLpSelection {I J : Type*} [Fintype I] [Fintype J]
     rw [one_mul]
     exact dependent_piLp_selection_norm_le e F x)
 
-run_cmd recordBoundary "DEPENDENT_FINITE_PILP_COORDINATE_CONTRACTION"
 
 set_option linter.style.haveILetI false in
 theorem the_same_original_completed_scalar_jet_has_a_bounded_faithful_order_restriction :
@@ -180,7 +167,6 @@ theorem the_same_original_completed_scalar_jet_has_a_bounded_faithful_order_rest
       (restrict m k h x).val.ofLp i = x.val.ofLp (Fin.castLE (Nat.succ_le_succ h) i) := rfl
   have hZero (m k : ℕ) (h : m ≤ k) (x : X k) :
       (restrict m k h x).val.ofLp 0 = x.val.ofLp 0 := rfl
-  run_tac liftM (recordBoundary "SAME_ORBIFOLD_CORE_AND_CLOSED_PHYSICAL_SUBMODULE")
   refine ⟨restrict,hRead,?_,?_,?_,?_,?_,?_⟩
   · intro m k h x y hEq
     have hZeroEq : x.val.ofLp 0 = y.val.ofLp 0 := by
@@ -228,7 +214,5 @@ theorem the_same_original_completed_scalar_jet_has_a_bounded_faithful_order_rest
     rw [hZero m k h x]
     exact Iff.rfl
 
-run_cmd recordBoundary "FAITHFUL_RESTRICTION_COMPOSITION_AND_SAME_PHYSICAL_ZERO_READ"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarHigherJetRestrictsToTheSameLowerPhysicalDomain

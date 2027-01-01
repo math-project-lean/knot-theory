@@ -12,12 +12,6 @@ set_option maxHeartbeats 5500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalTraceFreeTransportPreservesSU2AndConjugation
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B859:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B836_B845"
 
 private abbrev K := Matrix (Fin 2) (Fin 2) ℂ
 private abbrev G := Matrix.specialUnitaryGroup (Fin 2) ℂ
@@ -73,7 +67,6 @@ private theorem determinant_derivative {U : ℝ → K} {C : K} {t : ℝ}
   simp only [Matrix.mul_apply, Fin.sum_univ_two]
   ring
 
-run_cmd recordBoundary "EXACT_ADJOINT_PRODUCT_AND_DETERMINANT_DERIVATIVES"
 
 private theorem zero_derivative_constant {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {f : ℝ → V} (hf : Continuous f) (hd : ∀ t ∈ openTime, HasDerivAt f 0 t) :
@@ -123,7 +116,6 @@ private theorem solution_unique
     _ = U t * ((U t).conjTranspose * W t) := mul_assoc _ _ _
     _ = U t := by rw [huw, mul_one]
 
-run_cmd recordBoundary "CLOSED_INTERVAL_CONSTANT_PAIRING_AND_UNIQUENESS"
 
 theorem original_trace_free_transport_preserves_SU2_and_conjugation :
 let K := Matrix (Fin 2) (Fin 2) ℂ;
@@ -201,7 +193,6 @@ let time := Set.Icc (0 : ℝ) 1;
     intro W hW hW0 hDW
     exact solution_unique hUτ hW h0 hW0 hskewτ hDUτ hDW
 
-run_cmd recordBoundary "EXACT_SU2_DETERMINANT_AND_FIXED_CONJUGATION"
 end KnotHolonomy.ProofExecution20261113.OriginalTraceFreeTransportPreservesSU2AndConjugation
 
 run_cmd do

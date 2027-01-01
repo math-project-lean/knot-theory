@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalIncomingReferenceHasItsActualZeroRealPreferredPeriod
-import KnotHolonomy.Dots.Development.ImmersedCobordism.AmbientCoordinates
 
 noncomputable section
 set_option autoImplicit false

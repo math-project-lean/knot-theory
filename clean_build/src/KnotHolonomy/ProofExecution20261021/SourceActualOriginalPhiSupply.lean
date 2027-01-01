@@ -3,7 +3,6 @@ import KnotHolonomy.ProofExecution20261021.SourcePrivateGenericAPI
 import KnotHolonomy.ProofExecution20261021.SourceOriginalPhiConstructorAPI
 import KnotHolonomy.ProofExecution20261021.SourceOriginalPrimitiveClassTransport
 import KnotHolonomy.ProofExecution20261021.SourceNormalizedBNativeConsumers
-import KnotHolonomy.ProofExecution20261021.Task0608OriginalCompactL2Representatives
 import KnotHolonomy.ProofExecution20261021.SourceActualOriginalPhiBaselineBinding
 
 /- Source-only exact endpoint consumer. P7 R2 is not yet a strict PASS parent.
@@ -11,7 +10,7 @@ import KnotHolonomy.ProofExecution20261021.SourceActualOriginalPhiBaselineBindin
 noncomputable section
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 2000000
@@ -39,11 +38,6 @@ namespace KnotHolonomy.ProofExecution20261021.SourceActualOriginalPhiSupply
 
 local instance complementLPC (K : Representative) : LocallyPathConnectedSpace (Complement K) :=
   complement_locallyPathConnected K
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceActualOriginalPhiSupply.LAST.txt" "PHIS:01:ORIGINAL_INPUTS_NOT_PASS")
-  Lean.logInfo "PHIS:01:ORIGINAL_INPUTS_NOT_PASS"
 
 private abbrev rho (K : Representative) (A : ChernSimonsFunctional.SmoothForm K)
     (hflat : ∀ p, complementCurvature K A.form p = 0) (b : Complement K) :=
@@ -225,10 +219,6 @@ private def kernelEquiv {E : Type} [AddCommGroup E] [Module ℝ E]
         apply Subtype.ext
         apply Subtype.ext
         simp only [kernelImage_val,Submodule.coe_smul,map_smul,RingHom.id_apply] }
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualOriginalPhiSupply.LAST.txt" "PHIS:02:KERNEL_RESTRICTION_NOT_PASS")
-  Lean.logInfo "PHIS:02:KERNEL_RESTRICTION_NOT_PASS"
 
 private theorem inverse_class_value (K : Representative) (A : ChernSimonsFunctional.SmoothForm K)
     (hflat : ∀ x, complementCurvature K A.form x = 0) (b : Complement K)
@@ -426,11 +416,6 @@ private theorem baselineB_originalCompact (m : ℕ) (hm : 2 ≤ m) (n : ℕ)
   exact ⟨BB,hcompactB,class_eq_of_value K B hB b p mu BB cB hvalueB⟩
 
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualOriginalPhiSupply.LAST.txt" "PHIS:03:ACTUAL_BASELINE_COMPACT_NOT_PASS")
-  Lean.logInfo "PHIS:03:ACTUAL_BASELINE_COMPACT_NOT_PASS"
-
-
 /- The strict endpoints have zero meridional image. This is transported through
    the actual native H1 equivalence, not inferred from a determinant or an
    unbased character. -/
@@ -519,10 +504,6 @@ private theorem residueB_originalCompact_strict (m : ℕ) (hm : 2 ≤ m)
   change meridionalH1Image (complementFlatHolonomy _ _ _ _ _ _) _ = ⊥
   rw [SourceNormalizedBHolonomyReadback.residueB_based_holonomy]
   exact residueSource_meridional_bot m hm lambda hlo
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualOriginalPhiSupply.LAST.txt" "PHIS:04:STRICT_ENDPOINTS_NOT_PASS")
-  Lean.logInfo "PHIS:04:STRICT_ENDPOINTS_NOT_PASS"
 
 /- All constructor inputs are the original ones. The canonical collar supplies
    eta and mu; the two analytic inputs below are discharged for the actual B.
@@ -691,10 +672,6 @@ private theorem referencePhi (m : ℕ) (hm : 2 ≤ m) (n : ℕ)
     (referenceB_phi m hm n hnu z0 hlarge lambda
       (referenceB_originalCompact_strict m hm lambda hlo))
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualOriginalPhiSupply.LAST.txt" "PHIS:05:ACTUAL_CONSTRUCTOR_AND_GRAPH_NOT_PASS")
-  Lean.logInfo "PHIS:05:ACTUAL_CONSTRUCTOR_AND_GRAPH_NOT_PASS"
-
 /- The sole public contract is the original target with the explicit P7 R2
    namespace binding. All compact/harmonic/collar/graph inputs are supplied
    above. This source has not been elaborated in a coherent first namespace. -/
@@ -730,9 +707,5 @@ theorem actual_source_original_phi :
   intro lambda hlo
   exact ⟨residuePhi m hm n hnu z0 hlarge lambda hlo,
     referencePhi m hm n hnu z0 hlarge lambda hlo⟩
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceActualOriginalPhiSupply.LAST.txt" "PHIS:SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "PHIS:SOURCE_EOF_NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261021.SourceActualOriginalPhiSupply

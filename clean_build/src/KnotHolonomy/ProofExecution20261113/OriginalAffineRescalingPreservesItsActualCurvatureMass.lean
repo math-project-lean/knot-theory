@@ -13,18 +13,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalAffineRescalingPreservesItsActualCurvatureMass
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B934:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2771e75aba1a_B934_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Coordinates := S4StereographicMetric.E4
 
@@ -62,7 +50,6 @@ private theorem affine_setIntegral (y : Coordinates) (ρ : ℝ) (hρ : 0 < ρ)
       congrArg ((ρ ^ 4)⁻¹ * ·) (hTranslate.setIntegral_image_emb τ.measurableEmbedding f (ρ • Q)).symm
     _ = _ := by rw [hImage]
 
-run_cmd recordBoundary "ACTUAL_AFFINE_HAAR_CHANGE_OF_VARIABLES"
 
 set_option linter.unusedTactic false in
 theorem the_same_original_curvature_mass_is_preserved_by_affine_rescaling :
@@ -156,7 +143,6 @@ let E4 := S4StereographicMetric.E4;
     unfold F
     rw [hDerivative x hx c j, hDerivative x hx c i, hBracket]
     ring
-  run_tac liftM (recordBoundary "ACTUAL_CURVATURE_SCALES_BY_RHO_SQUARED")
   have hDensity (x : E4) (hx : ψ x ∈ U) : e uρ gρ x = ρ ^ 4 * e u g (ψ x) := by
     unfold e
     simp only [gρ, hCurvature x hx, Finset.mul_sum]
@@ -164,7 +150,6 @@ let E4 := S4StereographicMetric.E4;
       Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun j _ =>
         Finset.sum_congr rfl fun k _ => ?_
     ring
-  run_tac liftM (recordBoundary "SAME_METRIC_AND_RHO_FOUR_ENERGY")
   have hMass (Q : Set E4) (hQ : MeasurableSet Q) (hImage : ψ '' Q ⊆ U) :
       (∫ x in Q, e uρ gρ x) = ∫ x in ψ '' Q, e u g x := by
     have hTransport :
@@ -183,7 +168,5 @@ let E4 := S4StereographicMetric.E4;
   have hIn : ψ '' Metric.closedBall x r ⊆ U := hImage.symm ▸ hBallInU
   rw [hMass (Metric.closedBall x r) measurableSet_closedBall hIn, hImage]
 
-run_cmd recordBoundary "EXACT_AFFINE_CURVATURE_AND_MASS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAffineRescalingPreservesItsActualCurvatureMass

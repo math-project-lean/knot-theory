@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0608OriginalScalarGraph
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeGraphDomain
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic

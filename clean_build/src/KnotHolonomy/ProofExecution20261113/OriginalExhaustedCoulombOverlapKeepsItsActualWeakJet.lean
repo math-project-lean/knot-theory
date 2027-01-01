@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalObservedBubbleAtlasHasItsActualOpenCocycle
-import KnotHolonomy.ProofExecution20261113.OriginalRelativeCoulombOverlapKeepsItsActualLimit
 
 noncomputable section
 open Set Filter MeasureTheory Matrix KnotHolonomy.FullContracts20261013

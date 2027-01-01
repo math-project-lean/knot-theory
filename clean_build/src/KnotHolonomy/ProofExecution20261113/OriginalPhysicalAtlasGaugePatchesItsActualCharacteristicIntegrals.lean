@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCoarseAtlasSuppliesItsActualCharacteristicGaugeReads
-import KnotHolonomy.ProofExecution20261113.OriginalCharacteristicPatchesKeepTheirActualOrientedChartValues
 
 noncomputable section
 

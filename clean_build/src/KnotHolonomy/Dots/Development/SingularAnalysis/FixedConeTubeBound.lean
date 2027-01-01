@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeSmoothCore
-import KnotHolonomy.Dots.Development.SphereIntegration.ComplementTubeBall
 
 /-! Actual local-to-global physical bounds use the compact true exterior and
 finite native cone volume. No completion or self-adjoint domain is assumed. -/

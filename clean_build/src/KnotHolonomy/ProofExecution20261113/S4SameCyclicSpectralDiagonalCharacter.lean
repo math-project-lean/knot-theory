@@ -18,20 +18,6 @@ set_option maxHeartbeats 1450000
 
 open scoped _root_.Topology
 
-private def b589Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B589:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_932d92ee1285_B589_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B589" then
-    IO.FS.withFile "B589_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b589Boundary "BEGIN"
 
 namespace KnotHolonomy.ProofExecution20261113.S4SameCyclicSpectralDiagonalCharacter
 
@@ -111,7 +97,6 @@ let S4 := S4StereographicMetric.S4;
     S4OriginalRotationPreservesRoundMeasure.original_sphere_rotation_preserves_exact_round_volume (-θ)
   have hRPres : MeasurePreserving R μ μ := hRMeasure
   have hRinvPres : MeasurePreserving Rinv μ μ := hRinvMeasure
-  run_tac do liftM (b589Boundary "ORIGINAL_ROTATION_AND_MEASURE")
   let Tpow : ℕ → S4 → V →L[ℂ] V :=
     Nat.rec (fun _ : S4 => ContinuousLinearMap.id ℂ V)
       (fun _ previous p => (T p).comp (previous (Rinv p)))
@@ -145,7 +130,6 @@ let S4 := S4StereographicMetric.S4;
         fun p : S4 => G (Tpow r p (J x ((Rinv^[r]) p))) := by
     filter_upwards [hΓ ((F^[r]) x), hIter r x] with p hg hr
     rw [hg, hr]
-  run_tac do liftM (b589Boundary "ORIGINAL_GRADED_COORDINATE_POWERS")
   refine ⟨Tpow, hZero, hSucc, hTpowCont, hGraded, ?_⟩
   intro r t ht tr twisted
   let Uc : H →L[ℂ] H := U.toLinearIsometry.toContinuousLinearMap
@@ -170,7 +154,6 @@ let S4 := S4StereographicMetric.S4;
       n ι ev C hC hCount e A m hA hContE hBound H J (fun i => b i) hNorm hRead
       (R^[r]) (Rinv^[r]) twisted B (hRCont.iterate r) (hRinvCont.iterate r)
       hTwistedCont (hLeft.iterate r) (hRPres.iterate r) hReadB (t : ℝ) htReal
-  run_tac do liftM (b589Boundary "EXACT_B575_DIAGONAL_AND_SWAP")
   have hTerm (i : ι) :
       (w (t : ℝ) i : ℂ) * inner ℂ (b i) (B (b i)) =
         inner ℂ (b i) (Γ ((F^[r]) (HT t (b i)))) := by
@@ -186,8 +169,6 @@ let S4 := S4StereographicMetric.S4;
       _ = _ := hCharacter r t ht
   exact ⟨hInt, hTraceValue, hSwap.symm.trans hTraceValue⟩
 
-run_cmd b589Boundary "DECLARATION_1"
 
-run_cmd b589Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameCyclicSpectralDiagonalCharacter

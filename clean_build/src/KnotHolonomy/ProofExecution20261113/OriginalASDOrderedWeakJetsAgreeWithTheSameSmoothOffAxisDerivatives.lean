@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualFullAxisOrderedJetsHaveCompactDeckEquivariantCores
-import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredOrderedJetsMultiplyByTheActualSmoothScalar
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedNativeTensorsHaveTheirActualFiniteFullCoverWeakCoordinateJets
 
 noncomputable section
@@ -12,18 +11,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsAgreeWithTheSameSmoothOffAxisDerivatives
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1436:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8218f648092a_B1436_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev Word := List (Fin 4)
@@ -81,7 +68,6 @@ private theorem compact_extension {F : Type*} [NormedAddCommGroup F] [NormedSpac
     change χ y • f y = f y
     rw [(hOne y).mp (Metric.thickening_subset_cthickening _ K hy),one_smul]
 
-run_cmd recordBoundary "COMPACT_CLASSICAL_EXTENSION_ON_THE_EXACT_TEST_SUPPORT"
 
 section Pairings
 
@@ -168,7 +154,6 @@ private theorem local_ibp {O : Set E4} (hO : IsOpen O) {f v : E4 → F}
   rw [← hL,← hR]
   exact compact_ibp hg hgc hv i
 
-run_cmd recordBoundary "CLASSICAL_IBP_WITHOUT_GLOBAL_SMOOTHNESS_OR_L2"
 
 private theorem ae_eq_of_local_pairings [CompleteSpace F] {O : Set E4} (hO : IsOpen O)
     {a b : E4 → F} (ha : MemLp a 2 ((volume : Measure E4).restrict O))
@@ -223,7 +208,6 @@ private theorem ae_eq_of_local_pairings [CompleteSpace F] {O : Set E4} (hO : IsO
 
 end Pairings
 
-run_cmd recordBoundary "SAME_LOCAL_L1_CLASSICAL_FIELDS_SEPARATED_BY_COMPACT_TESTS"
 set_option linter.unusedTactic false in
 theorem the_same_ordered_weak_jets_agree_with_every_classical_derivative_on_the_open_regular_part :
 ∀ r : ℕ,
@@ -270,7 +254,6 @@ theorem the_same_ordered_weak_jets_agree_with_every_classical_derivative_on_the_
         pair_congr_ae hPrev] at hWeak₀
       exact hWeak₀.trans (local_ibp hO hClass hv i).symm
   refine ⟨hSame,?_⟩
-  run_tac liftM (recordBoundary "ACTUAL_ORDERED_DERIVATIVES_ON_THE_SAME_OPEN_PART")
   intro hNull w hw
   have hOnB : ∀ᵐ x ∂μ, x ∈ B := ae_restrict_mem hB.measurableSet
   have hOutside : ∀ᵐ x ∂μ, x ∉ (B \ O) := by
@@ -286,7 +269,6 @@ theorem the_same_ordered_weak_jets_agree_with_every_classical_derivative_on_the_
       _ = μ := Measure.restrict_eq_self_of_ae_mem hOnO
   exact (congrArg (fun m : Measure E => (fun x : E => jets w x) =ᵐ[m] WD w f) hEq).mp (hSame w hw)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_ordered_weak_jets_agree_with_every_classical_derivative_on_the_open_regular_part
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsAgreeWithTheSameSmoothOffAxisDerivatives

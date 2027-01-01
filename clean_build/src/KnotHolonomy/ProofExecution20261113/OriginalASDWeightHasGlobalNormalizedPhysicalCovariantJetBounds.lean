@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompactBodyWeightHasAllItsNormalizedPhysicalJetBounds
 import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisWeightHasAllItsExactNormalizedCovariantJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientTensorTimeTransport
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -23,18 +21,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1486:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2d396e75f0b5_B1486_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.Dots.Development.GaugeGeometry
@@ -98,7 +84,6 @@ private theorem scalar_jet_const_mul
       a * (mvfderiv (𝓡 4) σ q (X 0 q) - ∑ i, J k q (corrections i))
     rw [hDerivative,hCorrection,mul_sub]
 
-run_cmd recordBoundary "THE_ORIGINAL_REAL_COVARIANT_JET_SCALES_BY_ONE_CONSTANT_AT_EVERY_ORDER"
 
 private theorem normalized_scalar_jet_transport
     (g : SmoothMetric (n := 4) M) (φ : M → ℝ) (hφ : ContMDiff (𝓡 4) 𝓘(ℝ,ℝ) ∞ φ)
@@ -122,7 +107,6 @@ private theorem normalized_scalar_jet_transport
     _ = (φ q)⁻¹ * (a⁻¹ * a) * r := by rw [mul_inv_rev]; ring
     _ = _ := by rw [inv_mul_cancel₀ ha,mul_one]
 
-run_cmd recordBoundary "THE_ACTUAL_METRIC_TIME_MAP_PRESERVES_NORMALIZED_NATIVE_SCALAR_JETS"
 
 end ConstantScaling
 
@@ -253,7 +237,6 @@ theorem the_actual_weight_and_reciprocal_have_all_global_normalized_physical_cov
     exact (hSmoothOn p hp).contMDiffAt ((hOpen side).mem_nhds hp)
   have hInv (p : P) (hp : p ∈ region side) : (mfderiv (𝓡 4) (𝓡 4) f p).IsInvertible :=
     original_native_metric_isometry_invertible g g p (f p) (mfderiv (𝓡 4) (𝓡 4) f p) (hMetric p hp)
-  run_tac liftM (recordBoundary "ACTUAL_TIME_TWO_POINT_AND_NATIVE_END_ISOMETRY")
 
   let δ := if reducible side then S.delta side else 0
   have hExpTail (z' : UnitS3 × Completion.PositiveTime) (ht : 1 < z'.2.val)
@@ -277,7 +260,6 @@ theorem the_actual_weight_and_reciprocal_have_all_global_normalized_physical_cov
     change (S.weight (f p))⁻¹ = c⁻¹ * (S.weight p)⁻¹
     have hh : S.weight (f p) = c * S.weight p := hScaled hp
     rw [hh,mul_inv_rev,mul_comm]
-  run_tac liftM (recordBoundary "SAME_NATIVE_WEIGHT_AND_RECIPROCAL_SCALE_ON_THE_ORIGINAL_END_GERM")
 
   have hAt : ∀ w : Fin (CovariantSobolev.tensorRank 0 j) → TangentSpace (𝓡 4) (f q₀),
       (∀ i, g.tensor (f q₀) (w i) (w i) ≤ 1) →
@@ -306,8 +288,6 @@ theorem the_actual_weight_and_reciprocal_have_all_global_normalized_physical_cov
   rw [hTarget] at hAt
   exact hAt v hv
 
-run_cmd recordBoundary "ORIGINAL_POSITIVE_WEIGHT_AND_RECIPROCAL_HAVE_GLOBAL_NORMALIZED_PHYSICAL_JETS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightHasGlobalNormalizedPhysicalCovariantJetBounds

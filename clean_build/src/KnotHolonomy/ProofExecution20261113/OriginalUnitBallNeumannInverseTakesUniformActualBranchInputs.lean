@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3HasItsActualPhysicalWeightedNeumannInverse
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3FirstJetsDescendToTheirActualP2Trace
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3HasItsActualCurvedNeumannInverse
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallMetricSuppliesItsActualBracketNoFlux
 
 noncomputable section
 open Set MeasureTheory Matrix
@@ -94,7 +92,7 @@ open OriginalUnitBallP3FirstJetsDescendToTheirActualP2Trace (smoothRead)
 local instance : Fact (1 ≤ (3 : ℝ≥0∞)) := ⟨by norm_num⟩
 local instance : Fact (1 ≤ (4 : ℝ≥0∞)) := ⟨by norm_num⟩
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option maxHeartbeats 14000000
 set_option synthInstance.maxHeartbeats 300000

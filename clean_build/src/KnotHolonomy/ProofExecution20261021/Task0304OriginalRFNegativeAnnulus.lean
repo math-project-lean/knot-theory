@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import KnotHolonomy.Unknotting.SphereChart
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Instances.AddCircle.Real
 import Mathlib.Topology.Order.IntermediateValue

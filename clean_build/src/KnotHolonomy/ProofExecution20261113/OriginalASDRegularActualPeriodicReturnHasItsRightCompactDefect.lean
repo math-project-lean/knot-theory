@@ -7,7 +7,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -19,18 +19,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1256:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7fade9219fe5_B1256_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -183,7 +171,6 @@ private def literalOriginalJudgment : Prop :=
                           (CutY y).val = coreJet aχ
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev V4 := Model 4
 
@@ -235,7 +222,6 @@ private theorem vanishesAE_sum {X F I : Type*}
   rw [hx, Finset.sum_apply]
   exact Finset.sum_eq_zero fun i _ => hxf i ho
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_JETS_VANISH_ON_THE_OPEN_COMPLEMENT"
 
 
 private theorem equal_reads_on_jet_closure {A E F : Type*}
@@ -339,7 +325,6 @@ theorem the_same_regular_physical_return_gives_the_exact_right_compact_defect : 
   have hCut (y : Y) : Outside (CutY y) ∧
       (fun x : V => readY (CutY y) x) =ᵐ[muHaar] fun x => (χ x)^2 • readY y x :=
     ⟨hRetχ (readY y),hReadχ (readY y)⟩
-  run_tac liftM (recordBoundary "B1239_TARGET_READ_EQUALS_THE_ACTUAL_DENSE_CORE_READ")
   have hBox' : Q ⊆ coord '' {x : V | ∀ i : Fin 4, x.ofLp i ∈ Ioc (-Real.pi) Real.pi} := by
     intro x hx
     obtain ⟨p,hp,he⟩ := hBox hx
@@ -358,7 +343,6 @@ theorem the_same_regular_physical_return_gives_the_exact_right_compact_defect : 
   let Back : H →L[ℝ] L := (out.compLpL 2 muHaar).comp read
   have hBack (f : H) : (fun x : V => Back f x) =ᵐ[muHaar] fun x => ads (f (chartInv x)) :=
     (out.coeFn_compLpL (read f)).trans ((hRead f).fun_comp out)
-  run_tac liftM (recordBoundary "EXACT_AFFINE_HAAR_READ_AND_ORIGINAL_RETURN_MAP")
   let offχ : Tor → Prop := fun z => chart z ∉ tsupport χ
   have hCoordCont : Continuous coord := continuous_const.add Laff.continuous
   have hZero (z : Tor) (hz : offχ z) :
@@ -428,7 +412,6 @@ theorem the_same_regular_physical_return_gives_the_exact_right_compact_defect : 
         exact hs
       have hBZ : Back (ER f) x = 0 := hb.trans ((congrArg ads (hz hh)).trans (map_zero ads))
       rw [hBZ,smul_zero]
-  run_tac liftM (recordBoundary "SAME_COMPACT_PERIODIC_DEFECT_IS_READ_WHERE_ETA_IS_ONE")
   let KY : Y →L[ℝ] Y := Retη.comp (Back.comp (ER.comp IY))
   have hBackDefect (y : Y) :
       (fun x : V => Back (ER (IY y)) x) =ᵐ[muHaar]
@@ -481,7 +464,6 @@ theorem the_same_regular_physical_return_gives_the_exact_right_compact_defect : 
   exact ⟨hDefect,hKYCompact,hCut,fun _ y _ θ hθ hRead => hCoreχ (readY y) θ hθ hRead⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_regular_physical_return_gives_the_exact_right_compact_defect
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularActualPeriodicReturnHasItsRightCompactDefect

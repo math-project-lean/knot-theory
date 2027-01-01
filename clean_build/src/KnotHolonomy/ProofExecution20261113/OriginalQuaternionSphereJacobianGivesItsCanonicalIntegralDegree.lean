@@ -14,24 +14,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereJacobianGivesItsCanonicalIntegralDegree
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B830:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_73cb5327e8bd_B830_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B830" then
-    IO.FS.withFile "B830_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := S4StereographicMetric.E4
@@ -82,7 +64,6 @@ private theorem unique_integral_scalar {H : Type} [AddCommGroup H] [Module ℤ H
   · rintro rfl
     exact h
 
-run_cmd recordBoundary "POINT_READ_AND_INTEGER_SCALAR_HELPERS"
 
 
 
@@ -224,6 +205,5 @@ let b := S4StereographicMetric.basis;
   exact unique_integral_scalar q d m hInduced
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalQuaternionSphereJacobianGivesItsCanonicalIntegralDegree

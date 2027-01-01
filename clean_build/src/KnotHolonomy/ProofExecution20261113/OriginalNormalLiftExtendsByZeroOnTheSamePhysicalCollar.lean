@@ -12,24 +12,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalLiftExtendsByZeroOnTheSamePhysicalCollar
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1057:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c3be6f7c5b3b_B1057_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1057" then
-    IO.FS.withFile "B1057_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Metric Function
@@ -251,7 +233,6 @@ private theorem join_integral_image (P : Set W) (hP : MeasurableSet P) (f : X �
   · rw [indicator_of_mem (mem_image_of_mem join hw),indicator_of_mem hw]
   · rw [indicator_of_notMem hw,indicator_of_notMem (fun he => hw (join_embedding.injective.mem_set_image.mp he))]
 
-run_cmd recordBoundary "LITERAL_READ_AND_HAAR_SPLIT_MATCH_THE_SAME_B1047_INCLUSION"
 
 
 private structure CollarFacts (O : OMap) : Prop where
@@ -424,7 +405,6 @@ private theorem physical_trace (O : OMap) (h : CollarFacts O) {r τ : ℝ}
     have hd : fderiv ℝ (physical O L) x = 0 := hG.fderiv_eq.trans ((hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x).fderiv)
     exact ⟨hG.self_of_nhds,fun hV => (hxV hV).elim,fun _ => by rw [hd,zero_apply]⟩
 
-run_cmd recordBoundary "SAME_B954_INVERSE_SMOOTH_ZERO_EXTENSION_AND_OUTWARD_TRACE"
 
 
 private abbrev e : Fin 4 → W := Fin.cases ((0:Y), (1:ℝ)) (fun j : Fin 3 => (B3 j,0))
@@ -481,7 +461,6 @@ private theorem physical_first (O : OMap) (h : CollarFacts O) {L : W → ℝ}
   (congrArg (fun A : X →L[ℝ] ℝ => A (b i)) (physical_germ_on O h L hx).fderiv_eq).trans
     (read_direction O h hL i hx)
 
-run_cmd recordBoundary "FIRST_PHYSICAL_CHAIN_RULE"
 
 private theorem physical_second (O : OMap) (h : CollarFacts O) {L : W → ℝ}
     (hL : ContDiff ℝ ∞ L) (i j : Fin 4) {x : X} (hx : x ∈ V O) :
@@ -525,7 +504,6 @@ private theorem physical_second (O : OMap) (h : CollarFacts O) {L : W → ℝ}
           exact (add_comm _ _).trans (congrArg (fun u : ℝ =>
             u + a k x * ∑ l, coeff O j l x * d (d L k) l (Q O x)) (mul_comm _ _))
 
-run_cmd recordBoundary "SECOND_PHYSICAL_CHAIN_RULE"
 
 private theorem physical_jets_zero (O : OMap) (h : CollarFacts O) {r τ : ℝ}
     (hF : IsCompact (Foot O r τ)) {L : W → ℝ} (hL : tsupport L ⊆ K₀ r τ)
@@ -561,7 +539,6 @@ private theorem within_second_eq {u : X → ℝ} (hu : ContDiff ℝ ∞ u) (i j 
   exact congrArg (fun A : X →L[ℝ] ℝ => A (b j))
     ((fderivWithin_of_mem_nhds (f := dc u i) hn).trans he.fderiv_eq)
 
-run_cmd recordBoundary "FIRST_SECOND_CHAIN_RULES_IN_THE_ACTUAL_FIXED_DIRECTIONS"
 
 
 private abbrev powAbs (p a : ℝ) : ℝ≥0∞ := ENNReal.ofReal (|a|^p)
@@ -759,7 +736,6 @@ private theorem point_integral (p : ℝ) {L : W → ℝ} (hL : ContDiff ℝ ∞ 
   funext i
   exact lintegral_finsetSum Finset.univ (fun j _ => h2 i j)
 
-run_cmd recordBoundary "FINITE_FIXED_CHAIN_COEFFICIENTS_CONTROL_ALL_ACTUAL_POINTWISE_JETS"
 
 
 private abbrev Strip : Set W := (univ : Set Y) ×ˢ Ioo (0:ℝ) 1
@@ -940,7 +916,6 @@ private theorem physical_W2 (O : OMap) (h : CollarFacts O) {r τ p : ℝ}
         (Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => h2 i j)))
     _ = _ := by simp [nsmul_eq_mul]; ring
 
-run_cmd recordBoundary "ACTUAL_JACOBIAN_AND_SLAB_MOMENTS_GIVE_THE_LITERAL_PHYSICAL_W2_BOUND"
 
 
 set_option linter.unusedTactic false in
@@ -1024,6 +999,5 @@ let E4 := S4StereographicMetric.E4;
     fun x hx => physical_trace O hc hK hV hL hSupport hL0 hu x hx,hBound L hL hSupport⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNormalLiftExtendsByZeroOnTheSamePhysicalCollar

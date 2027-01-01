@@ -18,23 +18,6 @@ open scoped Topology ContDiff Manifold Matrix.Norms.Operator
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B538:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_046e9c00e3e7_B538_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B538" then
-    IO.FS.withFile "B538_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Fiber := EuclideanSpace ℂ (Fin 2)
 private abbrev MatrixTwo := Matrix (Fin 2) (Fin 2) ℂ
@@ -136,7 +119,5 @@ let M := Matrix (Fin 2) (Fin 2) ℂ;
     rfl
   · exact ⟨hRealSmooth⟩
 
-run_cmd recordBoundary "SAME_REAL_COMPLEX_FIBER_CORE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameFundamentalSmoothComplexBundleCore

@@ -20,18 +20,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1502:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8c7be838aff1_B1502_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 open private ae_eq_of_forall_test_pairing_eq
   from KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsRestrictUniquelyToTheSameSmallerChart
@@ -213,7 +201,6 @@ private theorem compact_adjoint_pairing
       apply integral_congr_ae
       exact Eventually.of_forall fun z => by simp only [τ, inner_sub_right, inner_sum]
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_MATRIX_OPERATOR_HAS_COMPACT_ADJOINT_TESTS"
 
 private theorem norm_difference_relation_limit {A B : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -232,7 +219,6 @@ private theorem norm_difference_relation_limit {A B : Type*}
     (hB.sub tendsto_const_nhds).norm
   exact tendsto_nhds_unique hL (hR.congr (fun n => (hab (i (j n))).symm))
 
-run_cmd recordBoundary "DIFFERENCE_NORMS_PASS_TO_THE_SAME_MEASURED_LIMITS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -485,7 +471,6 @@ theorem the_same_smooth_representative_identifies_the_original_first_covariant_j
       apply sub_eq_zero.mp
       apply norm_eq_zero.mp
       rw [hn,hp,hz,sub_self,norm_zero]
-    run_tac liftM (recordBoundary "ORIGINAL_LOCAL_L2_LIMITS_AND_SAME_SMOOTH_ZERO_READ")
     let M (i : Dir) (z : E4) : W 0 →L[ℝ] W 1 :=
       matrixLift (AdjointTensorLocalOperator.principalMatrix G g p r degree i z)
     let Z (z : E4) : W 0 →L[ℝ] W 1 :=
@@ -552,7 +537,6 @@ theorem the_same_smooth_representative_identifies_the_original_first_covariant_j
         _ = ∫ z : E4, inner ℝ (charts a ha 0 z) (τ z) ∂flat :=
           integral_congr_ae (hChartZero.mono fun z hz => congrArg (fun t => inner ℝ t (τ z)) hz)
         _ = _ := (hFor a ha).symm
-    run_tac liftM (recordBoundary "B1442_COMPACT_TESTS_IDENTIFY_THE_SAME_FIRST_LOCAL_JET")
     have hFirst : ∀ᵐ z ∂flat, xSob.val.ofLp (slot 1) (c.symm z) = physical a 1 (c.symm z) := by
       filter_upwards [hNorm 1, hChartFirst, hNativeRead 1 xSob] with z hn h₁ hp
       apply sub_eq_zero.mp
@@ -588,8 +572,6 @@ theorem the_same_smooth_representative_identifies_the_original_first_covariant_j
   · exact hZero'
   · exact hFirst
 
-run_cmd recordBoundary "ACTUAL_FIRST_CFC_JET_IS_IDENTIFIED_ON_THE_COUNTABLE_PHYSICAL_COVER"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSmoothPhysicalRepresentativeIdentifiesItsActualFirstNativeJet

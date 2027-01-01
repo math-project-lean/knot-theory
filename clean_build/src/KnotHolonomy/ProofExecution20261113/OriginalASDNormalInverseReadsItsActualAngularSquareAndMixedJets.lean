@@ -1,11 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualEndDataSuppliesTheSameNormalizedCartanSliceInputs
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientFoundation
 
 noncomputable section
 open Filter MeasureTheory KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped ContDiff InnerProductSpace ENNReal
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 13000000
@@ -14,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseReadsItsAc
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1139:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2d6e7debc91e_B1139_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open Set Function
 open scoped FourierTransform BigOperators
@@ -87,7 +74,6 @@ private theorem five_symbol_bounds (t w : ℝ) :
     Real.norm_eq_abs,abs_of_pos hq,sq_abs,div_le_one hq]
   exact ⟨ht,ht',hw,htw,hw'⟩
 
-run_cmd recordBoundary "FIVE_EXACT_BOUNDED_PHYSICAL_MULTIPLIERS"
 
 section Slices
 
@@ -205,7 +191,6 @@ private theorem normal_symbol_as_sum (δ : ℝ) (freq : Bool → ℕ → ℝ) (e
   ring_nf
   norm_num [Complex.I_sq]
 
-run_cmd recordBoundary "ACTUAL_ANGULAR_SLICE_INVERSE_AND_PLANCHEREL"
 
 set_option linter.unusedTactic false in
 theorem the_same_normal_inverse_source_has_exact_angular_square_and_mixed_time_jets :
@@ -298,7 +283,6 @@ theorem the_same_normal_inverse_source_has_exact_angular_square_and_mixed_time_j
     ring
   refine ⟨Tt,Ttt,Tw,Ttw,Tww,hTtNorm,hTttNorm,hTwNorm,hTtwNorm,hTwwNorm,
     hTt,hTtt,hTw,hTtw,hTww,?_,?_,?_⟩
-  run_tac liftM (recordBoundary "SAME_NORMAL_FOURIER_MAP_AND_FIVE_CLMS")
   · intro f
     have hSquare (j : ℕ) := angular_slices_follow_constant_multiplier b
       (fun j => (freq e j : ℂ)^2) (hAngularSquare f) j
@@ -348,6 +332,5 @@ theorem the_same_normal_inverse_source_has_exact_angular_square_and_mixed_time_j
     simp only [mWW,mTT,mT,ang,τ,κ,div_eq_mul_inv]
     ring
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseReadsItsActualAngularSquareAndMixedJets

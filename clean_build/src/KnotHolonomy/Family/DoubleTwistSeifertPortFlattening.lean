@@ -1,6 +1,5 @@
 import KnotHolonomy.Family.DoubleTwistSeifertGlobalPortSeparation
 import KnotHolonomy.Geometry.SupportedGraphShear
-import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 
 /-!
 # Actual four-port flattening of the unchanged global filling disk

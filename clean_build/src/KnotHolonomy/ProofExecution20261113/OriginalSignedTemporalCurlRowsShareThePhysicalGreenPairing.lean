@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSignedTemporalRowsInheritThePhysicalScalarGapAndJetBound
-import KnotHolonomy.ProofExecution20261113.OriginalEndPhysicalSlicesShareTheSameScalarHilbertGapAndGreenPairing
 
 noncomputable section
 set_option autoImplicit false

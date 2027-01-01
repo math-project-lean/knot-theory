@@ -25,20 +25,6 @@ set_option linter.style.haveILetI false
 namespace KnotHolonomy.ProofExecution20261113.S4SameMeasuredChiralPairCoordinateReadout
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B580:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_52272b2446dc_B580_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B580" then
-    IO.FS.withFile "B580_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def coordinatePair (n : ℕ) :
     WithLp 2 (EuclideanSpace ℂ (Fin n) × EuclideanSpace ℂ (Fin n)) ≃ₗᵢ[ℂ]
@@ -62,7 +48,6 @@ private theorem coordinatePair_second (n : ℕ) (x y : EuclideanSpace ℂ (Fin n
   rw [finSumFinEquiv_symm_apply_natAdd]
   rfl
 
-run_cmd recordBoundary "EXACT_FIN_SUM_HALF_COORDINATES"
 
 private theorem measuredPair
     {α X Y C F : Type*} [MeasurableSpace α] (μ : Measure α)
@@ -116,7 +101,6 @@ private theorem measuredPair
     exact congrArg₂ (· + ·) (A.inner_map_map _ _) (B.inner_map_map _ _)
   exact ⟨T.isometryOfInner hInner, hT⟩
 
-run_cmd recordBoundary "EXACT_MEASURED_PAIR_INNER_AND_READOUT"
 
 set_option linter.unusedTactic false in
 theorem same_native_chiral_pair_has_exact_measured_coordinate_readout.{u} :
@@ -196,8 +180,6 @@ let μ := S4RoundVolume.roundVolume;
   obtain ⟨LM, hLM, _, hAddM, hSmulM⟩ :=
     S4ActualChosenL2EncodingAndRawArithmetic.original_same_chosen_native_hilbert_encoding_has_exact_raw_arithmetic
       VM gSM n IM encM hReadM hInnerM
-  run_tac do
-    liftM (recordBoundary "SAME_NATIVE_QUOTIENT_AND_RAW_ARITHMETIC")
   let Xi := coordinatePair n
   obtain ⟨J, hJ⟩ := measuredPair μ LP LM Xi
   refine ⟨LP, LM, Xi, J, hLP, hLM, coordinatePair_first n, coordinatePair_second n,
@@ -211,7 +193,5 @@ let μ := S4RoundVolume.roundVolume;
   rw [hj, hLP (qP s), hLM (qM t), show encP (qP s) p = IP p (s.1 p) from hp,
     show encM (qM t) p = IM p (t.1 p) from hm]
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_PAIR_RAW_READOUT"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameMeasuredChiralPairCoordinateReadout

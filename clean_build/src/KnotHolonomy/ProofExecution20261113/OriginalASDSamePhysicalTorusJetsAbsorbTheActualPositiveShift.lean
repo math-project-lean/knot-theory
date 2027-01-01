@@ -12,18 +12,6 @@ set_option maxHeartbeats 15000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDSamePhysicalTorusJetsAbsorbTheActualPositiveShift
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1154:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2abdeb339130_B1154_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private local instance fixedUnitCircleMeasure : MeasureSpace UnitAddCircle :=
   ⟨AddCircle.haarAddCircle⟩
@@ -105,7 +93,6 @@ private theorem shifted_multiplier_bounds {lambda : ℝ} (h : 0 < lambda) :
     nlinarith only [h, frequencySq k i, frequencySq k j,
       sq_nonneg (|(k i : ℝ)| - |(k j : ℝ)|)]
 
-run_cmd recordBoundary "SCALAR_MULTIPLIER_BOUNDS_CHECKED"
 
 private theorem modal_ext {r : ℕ} {f g : VectorLp r}
     (h : ∀ s k, modalRead s k f = modalRead s k g) : f = g := by
@@ -164,7 +151,6 @@ private theorem positiveShift_on_same_real_coordinates (r : ℕ) {lambda : ℝ} 
     (fourier1146% "onRealCoefficients_read") L hReal f s]
   exact hMult (coeff s f) k
 
-run_cmd recordBoundary "EXACT_REAL_SHIFT_MAP_AND_NORM_CHECKED"
 
 /-- The positive shift factors through the given real periodic value, first
 derivative and Hessian maps, with their exact physical Fourier reads. -/
@@ -283,7 +269,5 @@ theorem the_same_real_scalar_H2_graph_has_the_exact_shift_and_uniform_lower_esti
       change Jl f = u at hEq
       rw [← hEq, hReadJ, ← mul_assoc, mul_inv_cancel₀ (weight_ne_zero hPos k), one_mul]
 
-run_cmd recordBoundary "SAME_SHIFTED_VALUE_AND_DERIVATIVE_OPERATORS_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSamePhysicalTorusJetsAbsorbTheActualPositiveShift

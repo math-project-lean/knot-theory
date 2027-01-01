@@ -14,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalUnitaryDeterminantConnecti
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B872:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_01ceb67b4665_B872_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B872" then
-    IO.FS.withFile "B872_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev Model := ASDSectors.SU2Model
@@ -69,7 +51,6 @@ private theorem mvfderivConstantGerm {p : Sphere} {f : Sphere → ℂ} {a : ℂ}
   rw [he.mfderiv_eq (I := 𝓡 4) (I' := 𝓘(ℝ, ℂ)),mfderiv_const]
   simp
 
-run_cmd recordBoundary "ACTUAL_LOCAL_SECTIONS_AND_CONSTANT_DERIVATIVE_GERMS"
 
 private theorem pairOfFinTwo {V : Type u} (v : Fin 2 → V) : ![v 0,v 1] = v := by
   funext i
@@ -99,7 +80,6 @@ private theorem determinantColumnExpansion {V : Type u} [AddCommMonoid V] [Modul
   · rw [add0,smul0,smul0,h,repeated,mul_one,mul_zero,add_zero]
   · rw [add1,smul1,smul1,h,repeated,mul_one,mul_zero,zero_add]
 
-run_cmd recordBoundary "ORDERED_DETERMINANT_COLUMN_EXPANSION"
 
 theorem the_original_unitary_determinant_connection_has_its_trace_free_frame_coefficients :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -190,8 +170,6 @@ let push := fun (N : E4 → S) (x v : E4) =>
       exact h.symm
   exact ⟨hPoint,fun N x hx v => hPoint (N x) hx (push N x v)⟩
 
-run_cmd recordBoundary "PHYSICAL_PUSH_HAS_SAME_TRACE_FREE_COEFFICIENT"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitaryDeterminantConnectionHasItsTraceFreeFrameCoefficients

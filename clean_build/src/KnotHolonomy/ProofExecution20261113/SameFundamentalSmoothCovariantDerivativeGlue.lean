@@ -18,20 +18,6 @@ open scoped Topology
 open scoped Manifold
 open scoped ContDiff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B545:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a2c7a1021137_B545_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B545" then
-    IO.FS.withFile "B545_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem same_fundamental_smooth_covariant_derivative_glues :
     let F := EuclideanSpace ℂ (Fin 2);
@@ -77,8 +63,6 @@ theorem same_fundamental_smooth_covariant_derivative_glues :
   have gluedValue (i : ι) (σ : (x : X) → V x) (x : X)
       (hx : x ∈ U i) (hd : differentiable σ x) : glued σ x = C i σ x :=
     (normalizedOverlap (indexAt x) i σ x (hCover x) hx).trans (if_pos hd)
-  run_tac do
-    liftM (recordBoundary "COMPATIBLE_NORMALIZED_CONNECTIONS")
   have localLaw (i : ι) : IsCovariantDerivativeOn F glued (U i) := by
     constructor
     · intro σ τ x hσ hτ hx
@@ -116,11 +100,10 @@ theorem same_fundamental_smooth_covariant_derivative_glues :
           (gluedValue i σ q hq (globalDifferentiable q))
     exact ((localSmooth.contMDiffAt neighborhood).congr_of_eventuallyEq agreesNear).contMDiffWithinAt
   · run_tac do
-      liftM (recordBoundary "GLOBAL_SMOOTH_CONNECTION")
+      pure ()
     intro i σ x hx hd
     exact gluedValue i σ x hx hd
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameFundamentalSmoothCovariantDerivativeGlue
 

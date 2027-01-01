@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeAngularHardyBridge
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeCartesianFrame
-import KnotHolonomy.Dots.Development.SingularAnalysis.NormalConePolar
 
 /-! Exact angular derivative normalization on the genuine native meridian. -/
 noncomputable section

@@ -8,7 +8,7 @@ noncomputable section
 open Set Function Filter Topology Manifold MeasureTheory Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotComplement KnotHolonomy.Handoff20261011 ActualTargetBirthInputs TargetConvention KnotHolonomy.Dots.Development SphereIntegration GaugeGeometry ManifoldConnections ReferenceConnection FlatCorrespondence SingularAnalysis SingularAnalysis.FixedCone FixedConeBridge FixedConeFamilyBridge KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113 ChernSimonsFunctional SourceMarkedFamilyAlignment SourceGenericRealTimeInverse Task0606TimeConvolution
 open scoped Manifold ContDiff Matrix Matrix.Norms.Elementwise InnerProductSpace ENNReal BigOperators
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1200000
 set_option debug.skipKernelTC false
 
@@ -158,13 +158,6 @@ def original_rc_physical_dual_has_reference_cartan_limit_and_decaying_remainderE
 open OriginalASDEndHessianCylinderParametrix
 open scoped SchwartzMap
 
-private def mark (s : String) : IO Unit := do
-  let now ← IO.monoMsNow
-  IO.FS.withFile "AGY22_BOUNDARIES.log" .append fun f => do
-    f.putStrLn s!"{now}: {s}: NOT_PASS"
-    f.flush
-
-run_cmd mark "JET_FOUNDATION_BEGIN"
 
 section Jets
 variable (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
@@ -756,7 +749,6 @@ theorem liftJetRaw_derivative_values (T : E →ₗ.[ℝ] E) (σ shift : ℝ)
   exact ⟨Task0606GenericRegularity.weakTime_unique E ht (r.equation _).1,
     spatialGraph_output_unique E T _ _ _ hs (r.equation _).2.1⟩
 
-run_cmd mark "LIFT_JET_BUILT"
 
 def pullJetRaw (k di dj : ℕ) (h : di+dj ≤ 1) :
     JetArray E (k+1) →L[ℝ] JetArray E k :=
@@ -954,11 +946,9 @@ theorem allFiniteGraphInverse_of_shifted_bounds (T : E →ₗ.[ℝ] E)
   exact allFiniteGraphInverse_of_constantInverse E T Q σ (shift-a) (gap-|a|) hQ' hleft
     (constant_inverse_extra_shift E T hAdj σ shift gap hσ hb a ha)
 
-run_cmd mark "JET_FOUNDATION_END"
 
 end Jets
 
-run_cmd mark "FIRST_ORIGINAL_CONTRACT_BEGIN"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 300000 in
@@ -985,24 +975,18 @@ theorem actual_allFiniteData :
   AllFiniteGraphInverse E (T s) σ (shift - a) := by
   intro m hm n hnu hlarge z₀ lambda hlo
   dsimp only
-  run_tac (liftM (mark "FIRST_INPUTS_ENTERED") : Lean.Elab.Tactic.TacticM Unit)
   let K : Representative := sourceRepresentative m
   let E : Type := H K (n : ℝ)
-  run_tac (liftM (mark "FIRST_HILBERT_FIXED") : Lean.Elab.Tactic.TacticM Unit)
   let T : Bool → (E →ₗ.[ℝ] E) := fun s : Bool => minimalHessian K hnu z₀ (endConnection m hm lambda s).form
     (endConnection m hm lambda s).mem_su2 (endConnection m hm lambda s).smooth
-  run_tac (liftM (mark "FIRST_HESSIAN_FIXED") : Lean.Elab.Tactic.TacticM Unit)
   have hdata := actual_shifted_lower_bounds m hm n hnu hlarge z₀ lambda hlo
   let eta : ℝ := Classical.choose hdata
   have heta : 0 < eta := (Classical.choose_spec hdata).1
   have hb := (Classical.choose_spec hdata).2
-  run_tac (liftM (mark "FIRST_SHIFT_BOUNDS_SUPPLIED") : Lean.Elab.Tactic.TacticM Unit)
   refine ⟨eta,heta,?_⟩
   intro δ hδ hsmall s σ hσ
   intro a ha
-  run_tac (liftM (mark "FIRST_EXTRA_SHIFT_ENTERED") : Lean.Elab.Tactic.TacticM Unit)
   change AllFiniteGraphInverse E (T s) σ ((if s then 0 else -δ)-a)
-  run_tac (liftM (mark "FIRST_WHOLE_TARGET_IDENTIFIED") : Lean.Elab.Tactic.TacticM Unit)
   exact allFiniteGraphInverse_of_shifted_bounds E (T s)
     (end_adjoint_and_compact m hm n hnu hlarge z₀ lambda s).1
     σ (if s then 0 else -δ) (if s then eta else δ) hσ (hb δ hδ hsmall s) a ha
@@ -1013,7 +997,6 @@ theorem original_rc_shifted_cylinder_has_all_finite_graph_inverses :
     original_rc_shifted_cylinder_has_all_finite_graph_inversesExpected := by
   exact actual_allFiniteData
 
-run_cmd mark "FIRST_ORIGINAL_CONTRACT_END"
 
 /- Positive-half-line weak graphs and scalar multipliers, using the literal
 restricted measure and interior tests in the original public contracts. -/
@@ -2064,7 +2047,6 @@ theorem half_gain_of_constantInverse (T : E →ₗ.[ℝ] E) (σ b gap : ℝ)
 
 end HalfGain
 
-run_cmd mark "SECOND_ORIGINAL_BEGIN"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 300000 in
@@ -2126,7 +2108,6 @@ theorem original_rc_normalized_half_cylinders_gain_exponential_graph_weight :
     original_rc_normalized_half_cylinders_gain_exponential_graph_weightExpected := by
   exact actual_halfGainData
 
-run_cmd mark "SECOND_ORIGINAL_END"
 
 section BoundedPerturbation
 variable (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
@@ -2202,7 +2183,6 @@ end BoundedPerturbation
 pinned Task0608KernelResidueAndPrimitive source. Parent objects remain unchanged. -/
 namespace ScalarWeakPrimitive
 open scoped Convolution
-run_cmd mark "SCALAR_WEAK_PRIMITIVE_BEGIN"
 
 private theorem wrA_zeroExtend_integrable
     {a b : ℝ} {H : ℝ → ℝ}
@@ -2651,7 +2631,6 @@ private theorem wrWeakInterval_primitive
   simpa only [P] using (sub_eq_iff_eq_add.mp hpoint)
 
 
-run_cmd mark "SCALAR_WEAK_PRIMITIVE_END"
 end ScalarWeakPrimitive
 
 section CartanProjection
@@ -3692,7 +3671,6 @@ def PhysicalDecayConclusion (T : E →ₗ.[ℝ] E) (e : E) (s : Bool) (eta d ρ 
 
 end PhysicalConclusion
 
-run_cmd mark "THIRD_ORIGINAL_BEGIN"
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 400000 in
 theorem actual_physicalDecayData :
@@ -3764,6 +3742,5 @@ set_option maxHeartbeats 500000 in
 theorem original_rc_physical_dual_has_reference_cartan_limit_and_decaying_remainder :
     original_rc_physical_dual_has_reference_cartan_limit_and_decaying_remainderExpected := by
   exact actual_physicalDecayData
-run_cmd mark "THIRD_ORIGINAL_END"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndHigherGraphAndPhysicalDecay

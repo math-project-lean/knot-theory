@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDExistingFullAxisPairHasItsSameShiftedPrimalEquation
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualFullAxisInverseHasItsUniformHigherForcingStep
-import KnotHolonomy.ProofExecution20261113.OriginalASDClosedLowSolutionReadMatchesItsSamePhysicalCoverValue
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEquationReturnsTheSameOrderedJetsOnShrunkenPhysicalBalls
 
 noncomputable section
@@ -24,18 +23,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1466:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_16e24eff8c61_B1466_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem finite_level_bounds (P : ℕ → ℝ → Prop) (h : ℕ)
     (base : ∃ D > (0 : ℝ), P 0 D)
@@ -67,7 +54,6 @@ private theorem ordered_sum_bound {A : Type*} [Norm A]
         h (List.ofFn b) (by simpa only [List.length_ofFn] using Nat.le_of_lt_succ j.isLt)
     _ = orderedCount k * M := by simp only [orderedCount, Finset.sum_mul, one_mul]
 
-run_cmd recordBoundary "FINITE_LEVEL_AND_ORDERED_WORD_ESTIMATES_READY"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -324,7 +310,6 @@ theorem the_same_original_weighted_inverse_gains_every_required_order_on_one_sma
   have hB (n : ℕ) : B n ⊆ W := (Metric.ball_subset_closedBall.trans (hClosedR n)).trans hBallW
   have hHalfW (n : ℕ) : Metric.ball x₀ (r n / 2) ⊆ W :=
     (Metric.ball_subset_ball (half_le_self (hrPos n).le)).trans (hB n)
-  run_tac liftM (recordBoundary "SAME_SHIFTED_MEASURE_AND_ACTUAL_AGY60_RADII")
 
   let forcing := fun (n m : ℕ) (hm : m+1 ≤ S.order) =>
     OriginalASDActualFullAxisInverseHasItsUniformHigherForcingStep.the_same_original_full_axis_inverse_has_the_actual_base_and_one_higher_forcing_order
@@ -370,7 +355,6 @@ theorem the_same_original_weighted_inverse_gains_every_required_order_on_one_sma
         Weak (B n) (n+2) jets ∧
         (fun z : V => jets [] z) =ᵐ[vol.restrict (B n)] (e ∘ (fun z => u z)) ∧
         ∀ word, word.length ≤ n+2 → ‖jets word‖ ≤ D * mass y u f
-  run_tac liftM (recordBoundary "EXACT_ACTUAL_FORCING_SUPPLIER_AND_LEVEL_PROPOSITION")
 
   have base : ∃ D > (0 : ℝ), Level 0 D := by
     obtain ⟨D,hD,solve⟩ := forcing 0 0 (by omega)
@@ -389,7 +373,6 @@ theorem the_same_original_weighted_inverse_gains_every_required_order_on_one_sma
         exact (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (norm_nonneg y)).trans
           (mul_le_mul_of_nonneg_left (hYMass y u f) (add_nonneg (norm_nonneg State) zero_le_one))
       _ = D₀ * mass y u f := by simp only [D₀, mul_assoc]
-  run_tac liftM (recordBoundary "ACTUAL_ORDER_TWO_BASE_HAS_THE_SAME_PHYSICAL_U")
 
   have step : ∀ n < h, ∀ D > (0 : ℝ), Level n D → ∃ D' > (0 : ℝ), Level (n+1) D' := by
     intro n hnh D hD prev
@@ -450,7 +433,6 @@ theorem the_same_original_weighted_inverse_gains_every_required_order_on_one_sma
         mul_le_mul_of_nonneg_left (add_le_add hShiftBound
           (ordered_sum_bound src (n+1) (Msrc * mass y u f) hEachSrc)) hDgain.le
       _ = D' * mass y u f := by dsimp only [D']; ring
-  run_tac liftM (recordBoundary "EACH_ACTUAL_AGY60_RETURN_PRESERVES_U_AND_HAS_A_UNIFORM_NORM")
 
   obtain ⟨D,hD,final⟩ := finite_level_bounds Level h base step
   refine ⟨R₀,η,hR₀,hR₀Max,hη,hηlt,?_⟩
@@ -465,8 +447,6 @@ theorem the_same_original_weighted_inverse_gains_every_required_order_on_one_sma
     ⟨huFlat,hfFlat,huBound,hfBound,fun v hv => (hPrimal v hv).2.2⟩
   simpa only [hFinalOrder] using final y u f ⟨hu,hf⟩ uShift fShift hShift
 
-run_cmd recordBoundary "SAME_PHYSICAL_SOLUTION_HAS_ALL_REQUIRED_ORDERS_ON_THE_LITERAL_FINAL_BALL"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualFullAxisScalarInverseBootstrapsTheSameSolution

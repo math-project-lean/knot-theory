@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmPRO002LocalSlabRellich
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmPRO002Tail
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold ContinuousLinearMap

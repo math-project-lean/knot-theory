@@ -12,24 +12,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalTwoConnectionsHaveTheirRelativeCurvatureTransgression
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B831:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_914e86e1e1e2_B831_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B831" then
-    IO.FS.withFile "B831_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev KMat := Matrix (Fin 2) (Fin 2) ℂ
 
@@ -232,7 +214,6 @@ private theorem relative_trace_polynomial (P Q R p q r U V W u v w : KMat) :
     Matrix.add_apply, Matrix.sub_apply, Fin.sum_univ_two]
   ring
 
-run_cmd recordBoundary "EXACT_RELATIVE_TRACE_POLYNOMIAL"
 private theorem direction_add {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {f g : E4 → Y} {x : E4} (i : Fin 4)
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) :
@@ -376,7 +357,6 @@ private theorem chernSimons_difference {O : Set E4} {A B : OneForm} (hO : IsOpen
   rw [chernSimons_same, chernSimons_same, hCS, hRel, traceTwo_derivative hO hA hB x hx]
   exact relative_trace_polynomial _ _ _ _ _ _ _ _ _ _ _ _
 
-run_cmd recordBoundary "ACTUAL_CURVATURE_DIFFERENCE_AND_CHERN_SIMONS_EXACT_TERM"
 private theorem twoForm_closed {O : Set E4} {Q : Fin 4 → Fin 4 → E4 → ℂ}
     (hO : IsOpen O) (hQ : ∀ i j, ContDiffOn ℝ ∞ (Q i j) O) (x : E4) (hx : x ∈ O) :
     threeFormDerivative (twoFormDerivative Q) x = 0 := by
@@ -439,7 +419,6 @@ private theorem relative_derivative {O : Set E4} {A B : OneForm} (hO : IsOpen O)
   rw [hDer 0, hDer 1, hDer 2, hDer 3]
   linear_combination hDCA - hDCB + hDDQ
 
-run_cmd recordBoundary "ACTUAL_CLOSED_EXACT_TERM_AND_SIX_PAIR_CURVATURE_DIFFERENCE"
 
 private theorem relative_gauge {O : Set E4} {A B : OneForm} {g h : E4 → KMat}
     (hO : IsOpen O) (hA : ∀ i, ContDiffOn ℝ ∞ (A i) O) (hB : ∀ i, ContDiffOn ℝ ∞ (B i) O)
@@ -483,7 +462,6 @@ private theorem relative_gauge {O : Set E4} {A B : OneForm} {g h : E4 → KMat}
         abel
   simp only [relative, cyclic, hDiff, hBcurv, hSq, hCov, hMul, ← map_add, ← map_nsmul, ← map_smul, hTrace]
 
-run_cmd recordBoundary "SAME_COMMON_GAUGE_INVARIANCE"
 
 private theorem relative_calculus (O : Set E4) (A B : OneForm) (hO : IsOpen O)
     (h : ∀ i : Fin 4, ContDiffOn ℝ ∞ (A i) O ∧ ContDiffOn ℝ ∞ (B i) O) :
@@ -548,6 +526,5 @@ let wedge := fun (A : OneForm) (x : E4) => (2 : ℂ) * Matrix.trace
   intro E4 K OneForm b d dc da F cyc sq CS a Da T Q dQ dT wedge O A B hO hAB
   exact relative_calculus O A B hO hAB
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalTwoConnectionsHaveTheirRelativeCurvatureTransgression

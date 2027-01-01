@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOverlapBoundedLocalRetu
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1317:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4d92d1c2d9a1_B1317_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -101,7 +89,6 @@ private theorem finite_overlap_Lp {P F : Type*}
       rw [integral_const_mul,integral_finsetSum I (fun m _ => integrable_square (f m))]
       simp only [two_norm_square_integral μ]
 
-run_cmd recordBoundary "FINITE_OVERLAP_CAUCHY_SCHWARZ_IN_ACTUAL_L2_SLOTS"
 
 private theorem actual_summable_of_square_tail {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
     (f : ℕ → E) (N : ℕ) (h : Summable (fun m => ‖f m‖ ^ 2))
@@ -171,7 +158,6 @@ private theorem ae_hasSum_of_supported_Lp {P F : Type*} [MeasurableSpace P]
   apply hasSum_of_subseq_of_summable hsummable (tendsto_finset_range.comp hns.tendsto_atTop)
   simpa only [hs,Function.comp_def] using ht
 
-run_cmd recordBoundary "FINITE_SUM_NET_AND_AE_POINTWISE_IDENTIFICATION"
 
 set_option linter.style.haveILetI false in
 private theorem sum_supported_jets {P : Type a} [MeasurableSpace P] (μ : Measure P)
@@ -237,7 +223,6 @@ private theorem sum_supported_jets {P : Type a} [MeasurableSpace P] (μ : Measur
   exact ae_hasSum_of_supported_Lp U N hCount (fun m => proj j (Rloc m y))
     (proj j (R y)) ((proj j).hasSum (hR y)) (fun m => hZero m y j)
 
-run_cmd recordBoundary "SAME_CLOSED_JET_SUBMODULE_AND_BOUNDED_REAL_LINEAR_RETURN"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option linter.unusedVariables false in
@@ -311,7 +296,5 @@ theorem the_actual_countably_many_supported_native_H2_returns_sum_in_all_jet_slo
     (fun j : Fin 3 => CovariantSobolev.JetValue (n := 4) (r := ASDDomains.coefficientDimension) 0 j.val)
     X hClosed Y U Rloc N C hC hCount hZero hSquare
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOverlapBoundedLocalReturnsSummablyEnterTheNativeCompletion

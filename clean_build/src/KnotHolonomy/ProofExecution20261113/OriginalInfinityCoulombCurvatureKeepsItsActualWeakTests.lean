@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalFilledCoulombKeepsItsActualWeakEquation
-import KnotHolonomy.ProofExecution20261113.OriginalWeakGaugeRowsHaveTheirActualConjugateCurvature
 
 noncomputable section
 

@@ -12,24 +12,6 @@ set_option maxHeartbeats 10000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalZeroUnitBallFieldsHaveFullH1Control
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B948:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3ae050c5cdf4_B948_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B948" then
-    IO.FS.withFile "B948_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem integral_sq_from_centered {X : Type} [MeasurableSpace X]
     (μ : Measure X) [IsFiniteMeasure μ] (f : X → ℝ) (m : ℝ)
@@ -71,7 +53,6 @@ private theorem square_mean_le_integral_sq {X : Type} [MeasurableSpace X]
   have hQuadBound := mul_le_mul_of_nonneg_left hBound (sq_nonneg m)
   nlinarith only [hNonneg, hQuadBound]
 
-run_cmd recordBoundary "FINITE_MEASURE_VARIANCE_AND_MOMENT_INEQUALITIES"
 
 theorem the_same_original_normal_zero_field_has_full_H1_div_curl_control :
 let E4 := S4StereographicMetric.E4;
@@ -131,7 +112,6 @@ let E4 := S4StereographicMetric.E4;
   have hIntEd (i : Fin 4) : Integrable (ed i) μ :=
     hOnBall (continuousOn_finsetSum Finset.univ (fun j _ =>
       ((hDerivative.clm_apply continuousOn_const).inner continuousOn_const).pow 2))
-  run_tac liftM (recordBoundary "ACTUAL_DIV_CURL_AND_SCALAR_MEAN_COORDINATE_DERIVATIVES")
   have hCoord (i : Fin 4) :
       Integrable (fun x => (f i x) ^ 2) μ ∧
         (∫ x, (f i x) ^ 2 ∂μ) ≤ 64 * (∫ x, ed i x ∂μ) + ∫ x, (div v x) ^ 2 ∂μ := by
@@ -168,7 +148,6 @@ let E4 := S4StereographicMetric.E4;
     refine ⟨hF2Int, ?_⟩
     rw [hDecomp]
     exact add_le_add hVariance hM
-  run_tac liftM (recordBoundary "ORIGINAL_COMPONENT_MEANS_AND_VARIANCE_CONTROL")
   have hPointNorm (x : E4) : (∑ i : Fin 4, (f i x) ^ 2) = ‖v x‖ ^ 2 := by
     simpa only [f, EuclideanSpace.basisFun_apply, b, S4StereographicMetric.basis] using
       (EuclideanSpace.basisFun (Fin 4) ℝ).sum_sq_inner_left (v x)
@@ -205,6 +184,5 @@ let E4 := S4StereographicMetric.E4;
   change (∫ x, dn x ∂μ) ≤ rhs at hDn
   linarith only [hNorm, hDivLe, hDn, hRhsNonneg]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNormalZeroUnitBallFieldsHaveFullH1Control

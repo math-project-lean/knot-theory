@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
 import KnotHolonomy.ProofExecution20261113.S4RoundJetEnergyTrace
@@ -23,23 +22,6 @@ open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open scoped _root_.Topology Manifold MeasureTheory ENNReal BigOperators InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B272:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6550f728c4ab_B272_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B272" then
-    IO.FS.withFile "B272_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem exists_native_frame_basis (c : Bool) (x : E4) :
     ∃ b : Module.Basis (Fin 4) ℝ (TangentSpace (𝓡 4) (sphereMap c x)),
@@ -61,7 +43,6 @@ private theorem exists_native_frame_basis (c : Bool) (x : E4) :
   exact ⟨basisOfLinearIndependentOfCardEqFinrank hIndep hCard,
     coe_basisOfLinearIndependentOfCardEqFinrank hIndep hCard⟩
 
-run_cmd recordBoundary "ACTUAL_NORMALIZED_STEREOGRAPHIC_FRAME_END"
 
 theorem stereographic_projected_jet_energy_scale :
     ∀ (F : Type u) [NormedAddCommGroup F] [InnerProductSpace ℂ F]
@@ -89,7 +70,6 @@ theorem stereographic_projected_jet_energy_scale :
       rw [hv, L.map_smul, norm_smul, Real.norm_of_nonneg hPositive.le, mul_pow]
     _ = _ := (Finset.mul_sum ..).symm
 
-run_cmd recordBoundary "EXACT_FIVE_TO_FOUR_JET_TRACE_END"
 
 private abbrev μE := (volume : Measure E4)
 private abbrev μRound := S4RoundVolume.roundVolume
@@ -149,7 +129,6 @@ private theorem weighted_energy_bound (p : ℕ) (M : ℝ) (hM : (2 : ℝ) ^ p = 
   rw [← integral_const_mul M e]
   exact integral_mono hWeighted hMajor hBound
 
-run_cmd recordBoundary "ROUND_MEASURE_AND_WEIGHTED_COMPARISON_END"
 
 theorem round_energy_of_stereographic_l2_readouts :
     let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -210,8 +189,6 @@ theorem round_energy_of_stereographic_l2_readouts :
       integral_finsetSum Finset.univ (fun i _ => hDirections i)
     exact hJetBound.trans_eq (congrArg (fun t : ℝ => 4 * t) hSum)
 
-run_cmd recordBoundary "EXACT_ROUND_INTEGRAL_AND_BOTH_CONSTANTS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4StereographicSobolevEnergy
 

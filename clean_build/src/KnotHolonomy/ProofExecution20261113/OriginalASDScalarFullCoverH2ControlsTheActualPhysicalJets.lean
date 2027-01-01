@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverTensorJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverGeometry
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option linter.style.haveILetI false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 340000
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullCoverH2Contro
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1150:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_17e2ea0e825a_B1150_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 attribute [local instance] originalCoverAdjointNormedGroup originalCoverAdjointNormedSpace
@@ -68,7 +55,6 @@ private theorem clm_norm_le_coords {F : Type*} [NormedAddCommGroup F] [NormedSpa
       rw [norm_smul, mul_comm]
       exact mul_le_mul_of_nonneg_left (PiLp.norm_apply_le x i) (norm_nonneg _)
 
-run_cmd recordBoundary "FIRST_COORDINATE_NORM"
 
 private theorem clm_second_norm_le_coords {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : M4 → F) {x : M4} (hf : DifferentiableAt ℝ (fderiv ℝ f) x) :
@@ -86,7 +72,6 @@ private theorem clm_second_norm_le_coords {F : Type*} [NormedAddCommGroup F] [No
     zero_apply, map_zero, zero_add, ContinuousLinearMap.flip_apply] at heval
   exact ge_of_eq (congrArg norm heval)
 
-run_cmd recordBoundary "SECOND_COORDINATE_NORM"
 
 private theorem clm_deriv_norm {E F H : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -123,7 +108,6 @@ private theorem isometry_deriv_norm {E F H : Type*}
   rw [A.norm_map]
   exact (fderiv ℝ f x).le_opNorm v
 
-run_cmd recordBoundary "BILINEAR_PRODUCT_AND_POSTCOMPOSITION_NORMS"
 
 private theorem covariant_step_norm (p : ℕ) (F : M4 → V p)
     (B : M4 → BField) (Γ : M4 → GField) (z : M4) :
@@ -140,7 +124,6 @@ private theorem covariant_step_norm (p : ℕ) (F : M4 → V p)
     _ ≤ ‖D‖ + ‖L (F z)‖ := norm_add_le D (L (F z))
     _ ≤ _ := add_le_add (le_refl ‖D‖) hL
 
-run_cmd recordBoundary "COVARIANT_STEP_OPERATOR_NORM"
 
 private theorem step_one_derivative_norm (F : M4 → V 0) (B : M4 → BField) (Γ : M4 → GField)
     {z : M4} (hF : DifferentiableAt ℝ F z) (hdF : DifferentiableAt ℝ (fderiv ℝ F) z)
@@ -169,7 +152,6 @@ private theorem step_one_derivative_norm (F : M4 → V 0) (B : M4 → BField) (�
     _ = _ := (add_assoc _ _ _).symm
 
 end OperatorBounds
-run_cmd recordBoundary "ORDINARY_DERIVATIVE_OPERATOR_NORMS"
 
 
 
@@ -252,7 +234,6 @@ private theorem compact_three_jet_bound (U Q : Set M4) (hU : IsOpen U)
     exact hF₁.trans (mul_le_mul_of_nonneg_right hCK hW)
   · exact hF₂
 
-run_cmd recordBoundary "COMPACT_LOWER_AND_SECOND_JET_ESTIMATES"
 
 
 open PhysicalTangentMetric PhysicalTangentMetric.PhysicalTangent
@@ -386,7 +367,6 @@ private theorem actual_native_norm_from_cover
   nlinarith [norm_nonneg (CFCMetricReadout.originalTensorReadout (V := ASDAdjoint.Fiber S.bundle)
     ASDAdjoint.AdjointModel S.metricData.metric q ASDDomains.coefficientBasis (T q))]
 
-run_cmd recordBoundary "SAME_PHYSICAL_METRIC_FRAME_INVERSE_AND_CFC"
 
 
 set_option linter.unusedVariables false in
@@ -515,8 +495,6 @@ theorem actual_full_axis_scalar_cover_controls_the_same_three_physical_jets_on_c
     _ ≤ Mtot * ‖F z.val‖ := mul_le_mul_of_nonneg_right (hle j) (norm_nonneg _)
     _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hLθ hMtot.le
 
-run_cmd recordBoundary "ORIGINAL_PUBLIC_WEIGHTED_JET_BOUND"
 #print axioms actual_full_axis_scalar_cover_controls_the_same_three_physical_jets_on_compacts
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullCoverH2ControlsTheActualPhysicalJets

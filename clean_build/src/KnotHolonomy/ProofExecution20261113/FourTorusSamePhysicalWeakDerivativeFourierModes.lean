@@ -18,20 +18,6 @@ open MeasureTheory Set Complex Function UnitAddTorus
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open scoped BigOperators ENNReal _root_.Topology InnerProductSpace ContDiff ComplexConjugate
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B482:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_10eb15a51bfb_B482_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B482" then
-    IO.FS.withFile "B482_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def frequency (k : Fin 4 → ℤ) : E4 →L[ℝ] ℝ :=
   ∑ j : Fin 4, (k j : ℝ) • PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 4 => ℝ) j
@@ -105,7 +91,6 @@ private theorem cutoff_wave_derivative (χ : E4 → ℝ) (hχ : ContDiff ℝ ∞
   simp only [Complex.ofReal_one, Complex.ofReal_zero, one_mul, mul_zero, add_zero]
   exact mul_comm _ _
 
-run_cmd recordBoundary "ACTUAL_PHYSICAL_CUTOFF_WAVE"
 
 private theorem weak_mode_integral
     (C K : Set E4) (hKC : K ⊆ C) (χ : E4 → ℝ) (hχ : ContDiff ℝ ∞ χ)
@@ -153,7 +138,6 @@ private theorem weak_mode_integral
   rw [hG, hU]
   exact hEq
 
-run_cmd recordBoundary "PHYSICAL_HERMITIAN_WEAK_MODE"
 
 theorem original_four_torus_chart_weak_dirac_derivatives_fourier_modes :
   letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩;
@@ -243,6 +227,5 @@ theorem original_four_torus_chart_weak_dirac_derivatives_fourier_modes :
     _ = (Complex.I * (k j : ℂ)) * mFourierCoeff f k := by
       rw [hCoeffAE _ _ hfAE k]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourTorusSamePhysicalWeakDerivativeFourierModes

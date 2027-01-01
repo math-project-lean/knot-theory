@@ -2,9 +2,6 @@ import KnotHolonomy.ProofExecution20261113.CompletionAmbientSmoothAtlas
 import KnotHolonomy.ProofExecution20261113.CompletionSourceSmoothAtlas
 import KnotHolonomy.ProofExecution20261113.CompletionNativeImmersions
 import KnotHolonomy.ProofExecution20261113.PositiveTopFormGluing
-import KnotHolonomy.ProofExecution20261113.CompletionAttachTopology
-import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalOrientationCoefficients
-import KnotHolonomy.Dots.Development.ImmersedCobordism.PuncturedManifolds
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 /- B108 unverified source-orientation draft. The actual signed cover, local

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOnePointColumnIdentifiesTheFullNativeEndConnection
-import KnotHolonomy.ProofExecution20261113.OriginalNormalizedEndGermReadsItsNativeCartanCurvature
 
 noncomputable section
 

@@ -13,7 +13,7 @@ open MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal BigOperators
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
@@ -21,23 +21,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonStrongBelowTwo
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B345:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ebb040fae25d_B345_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B345" then
-    IO.FS.withFile "B345_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ : Measure E4 := volume
 
@@ -238,7 +221,6 @@ private theorem truncation_bound (T : L2Real →L[ℝ] L2Real)
         rw [l2_norm_sq b lo hb, hScale, ENNReal.ofReal_mul (by positivity), hLoMass]
   exact (measure_add_level T f a b hSum t).trans (add_le_add hHigh hLow)
 
-run_cmd recordBoundary "ACTUAL_L2_TRUNCATION_AND_SPLIT_END"
 
 
 private abbrev halfLine : Measure ℝ := (volume : Measure ℝ).restrict (Ioi 0)
@@ -323,7 +305,6 @@ private theorem power_weight_truncation (p t : ℝ) (hp : 0 < p) (ht : 0 < t) (v
   · rw [mul_right_comm, ← ENNReal.ofReal_mul (show 0 ≤ 4 / t ^ 2 by positivity), hLow,
       ENNReal.ofReal_mul (show 0 ≤ 4 * p by positivity), mul_assoc]
 
-run_cmd recordBoundary "ACTUAL_LAYER_CAKE_AND_POWER_WEIGHTS_END"
 
 private abbrev strongConstant (p : ℝ) : ℝ :=
   p * (2 * weakConstant / (p - 1) + 4 / (2 - p))
@@ -395,7 +376,6 @@ private theorem strong_memLp (T : L2Real →L[ℝ] L2Real) (hT : ‖T‖ ≤ 1) 
   apply (integrable_norm_rpow_iff (Lp.aestronglyMeasurable (T f)) hne hFin).mp
   simpa only [Real.norm_eq_abs, ENNReal.toReal_ofReal hp0.le] using hOutputInt
 
-run_cmd recordBoundary "ACTUAL_TONELLI_MOMENTS_AND_STRONG_LP_END"
 
 theorem original_newton_hessian_strong_below_two :
     let μ : Measure E4 := volume;
@@ -421,6 +401,5 @@ theorem original_newton_hessian_strong_below_two :
   intro p hp hp2 f hf
   exact strong_memLp T hNorm hWeak p hp hp2 f hf
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonStrongBelowTwo

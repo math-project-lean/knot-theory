@@ -3,7 +3,6 @@ import KnotHolonomy.Geometry.HalfSpace2Localization
 import KnotHolonomy.Geometry.HalfSpace2JetSeries
 import KnotHolonomy.Geometry.StandardDiskAmbientSmooth
 import KnotHolonomy.Geometry.StandardDiskChartGerm
-import KnotHolonomy.Unknotting.SphereChart
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Geometry.Manifold.ImmersionDiff
 import Mathlib.Analysis.InnerProductSpace.Orthogonal

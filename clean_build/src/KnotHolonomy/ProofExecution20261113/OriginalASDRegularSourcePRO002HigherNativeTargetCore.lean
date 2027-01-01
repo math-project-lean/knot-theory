@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002LowRealizations
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherNativeOrientation
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 
 noncomputable section

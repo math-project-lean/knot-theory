@@ -25,16 +25,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualChiralGaugeCliffordPotenti
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B710:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_67b4cc93de12_B710_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev S4 := S4StereographicMetric.S4
@@ -88,7 +78,6 @@ private theorem chart_embedding_and_gauge
       TensorProduct.map LinearMap.id act (TensorProduct.map P.subtype phi z)
     simp only [TensorProduct.map_map, LinearMap.comp_id, LinearMap.id_comp, hGauge]
 
-run_cmd recordBoundary "ORIGINAL_FUNDAMENTAL_CHART_INVERSE_AND_INJECTIVE_TENSOR_EMBEDDING"
 
 private theorem continuous_action_in_columns {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F]
@@ -119,7 +108,6 @@ private theorem continuous_action_in_columns {F : Type*}
   change U (R (act (U (R z)))) = act z
   rw [hUR, hUR]
 
-run_cmd recordBoundary "BOUNDED_ACTION_FROM_THE_LITERAL_UNITARY_READBACK"
 
 private theorem embed_doublePlus
     (E : ASDSectors.NativeSU2Bundle.{u} S4) (p : S4) (v w : TangentSpace (𝓡 4) p)
@@ -175,7 +163,6 @@ private theorem embed_doubleMinus
   | add s t hs ht =>
     simp only [map_add, hs, ht]
 
-run_cmd recordBoundary "LITERAL_DOUBLE_CLIFFORD_ON_THE_ACTUAL_TENSOR"
 
 set_option linter.unusedTactic false in
 theorem the_same_plus_gauge_clifford_action_is_read_in_its_actual_unitary_columns :
@@ -239,7 +226,6 @@ Function.Injective embed ∧
     rw [TensorProduct.map_map]
     simp only [LinearMap.comp_id, LinearMap.id_comp]
     rfl
-  run_tac do liftM (recordBoundary "ACTUAL_PLUS_EMBEDDED_GAUGE_AND_DOUBLE_CLIFFORD")
   let act : TwistedPlus E p →ₗ[ℂ] TwistedPlus E p :=
     (S4TwistedClifford.twistedCliffordMinus E p v).toLinearMap.comp
       ((S4TwistedClifford.twistedCliffordPlus E p w).toLinearMap.comp
@@ -249,7 +235,6 @@ Function.Injective embed ∧
       (∑ j : ColumnIndex, inner ℂ (col j) z • col j) = z := (hCols.2 z).1
   exact ⟨hEmbed.1, hAmbient, continuous_action_in_columns col act hRepr⟩
 
-run_cmd recordBoundary "ACTUAL_PLUS_UNITARY_READBACK_AND_RECONSTRUCTION"
 
 
 set_option linter.unusedTactic false in
@@ -314,7 +299,6 @@ Function.Injective embed ∧
     rw [TensorProduct.map_map]
     simp only [LinearMap.comp_id, LinearMap.id_comp]
     rfl
-  run_tac do liftM (recordBoundary "ACTUAL_MINUS_EMBEDDED_GAUGE_AND_DOUBLE_CLIFFORD")
   let act : TwistedMinus E p →ₗ[ℂ] TwistedMinus E p :=
     (S4TwistedClifford.twistedCliffordPlus E p v).toLinearMap.comp
       ((S4TwistedClifford.twistedCliffordMinus E p w).toLinearMap.comp
@@ -324,7 +308,5 @@ Function.Injective embed ∧
       (∑ j : ColumnIndex, inner ℂ (col j) z • col j) = z := (hCols.2 z).1
   exact ⟨hEmbed.1, hAmbient, continuous_action_in_columns col act hRepr⟩
 
-run_cmd recordBoundary "ACTUAL_MINUS_UNITARY_READBACK_AND_RECONSTRUCTION"
 
-run_cmd recordBoundary "SOURCE_EOF"
 end KnotHolonomy.ProofExecution20261113.S4ActualChiralGaugeCliffordPotentialInUnitaryColumns

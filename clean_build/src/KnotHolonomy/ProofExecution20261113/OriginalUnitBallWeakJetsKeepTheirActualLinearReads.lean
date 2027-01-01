@@ -60,7 +60,7 @@ open OriginalUnitBallSecondWeakJetsHaveTheirActualSymmetry
 open private weak_value_unique compact_test_bound test_mul_integrable test_derivative_smooth from
   KnotHolonomy.ProofExecution20261113.OriginalUnitBallSecondWeakJetsHaveTheirActualSymmetry
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2600000
 

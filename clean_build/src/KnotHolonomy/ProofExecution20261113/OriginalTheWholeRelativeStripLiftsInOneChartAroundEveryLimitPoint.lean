@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheMovingPhysicalSampleKeepsTheWholeMeasureAndTheSameMetric
-import KnotHolonomy.ProofExecution20261113.OriginalTheCompactEndStripPicksTheActualTranslatedWindow
 
 noncomputable section
 set_option autoImplicit false

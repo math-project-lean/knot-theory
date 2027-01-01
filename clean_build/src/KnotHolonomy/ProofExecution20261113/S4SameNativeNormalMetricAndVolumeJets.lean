@@ -11,21 +11,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4SameNativeNormalMetricAndVolumeJets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B691:{stage}:NOT_PASS {stamp}"
-  IO.eprintln message
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4bebbecd29a7_B691_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B691" then
-    IO.FS.withFile "B691_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def sincCoeff (n : ℕ) : ℝ := (-1 : ℝ) ^ n / ↑((2 * n + 1).factorial)
 
@@ -201,7 +186,6 @@ private theorem ray_jet {f : E4 → ℝ} {B : Set E4} (hB : IsOpen B) (h0 : (0 :
   refine ⟨hFirst, (hL.congr_of_eventuallyEq ?_).deriv⟩
   exact hNear.mono fun t ht => hFormula ht
 
-run_cmd recordBoundary "SAME_SINC_VOLUME_AND_AMPLITUDE_HESSIANS"
 
 private theorem determinant_smooth (G : E4 → Matrix (Fin 4) (Fin 4) ℝ)
     (hG : ∀ i j, ContDiff ℝ ∞ (fun x => G x i j)) :
@@ -385,7 +369,6 @@ theorem the_actual_normal_exponential_has_the_round_metric_and_volume_jets_used_
     refine ⟨contDiffOn_const.mul (ContDiffOn.sum fun l _ =>
       (hgiSm k l).mul (((hs i j l).add (hs j i l)).sub (hs l i j))), ?_⟩
     simp [Γ, hdg0]
-  run_tac do liftM (recordBoundary "ACTUAL_NORMAL_GRAM_INVERSE_AND_CHRISTOFFEL_JETS")
   obtain ⟨_, _, _, _, _, _, hJSm, haSm, hAmplitudeAtZero, _⟩ :=
     S4NativeRadialGaussianEikonal.original_radial_gaussian_has_exact_round_eikonal_and_leading_transport p e r hr hrπ
   have ha0 : a 0 = 1 := hAmplitudeAtZero
@@ -437,11 +420,9 @@ theorem the_actual_normal_exponential_has_the_round_metric_and_volume_jets_used_
       split_ifs <;> norm_num
     simp only [q, ha0, inv_one, one_mul, hEntry]
     norm_num [Fin.sum_univ_succ]
-  run_tac do liftM (recordBoundary "ACTUAL_AMPLITUDE_TRACE_AND_POTENTIAL_CENTER")
   exact ⟨hNSm, hD0, fun i j => ⟨hgSm i j, hgiSm i j⟩, hJac, hg0, hgi0, hdg0, hΓ,
     hJSm, haSm, hJ0, ha0, fun v => by simp only [hJd, had, zero_apply, and_self],
     hvw, hRay, hTrace, hqSm, hq0⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeNormalMetricAndVolumeJets

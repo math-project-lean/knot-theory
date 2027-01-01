@@ -15,18 +15,6 @@ set_option maxHeartbeats 10000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalReflectedNormalFactorsActOnTheActualWeakJet
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B980:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3a80de547194_B980_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -204,7 +192,6 @@ private theorem extend_smooth_coefficient {r R : ℝ} (hr : 0 < r) (hR : r < R)
     change η y * c y = c y
     rw [η.one_of_mem_closedBall (Metric.ball_subset_closedBall hy),one_mul]
 
-run_cmd recordBoundary "ACTUAL_SQRT_SIGNS_AND_SMOOTH_EXTENSION"
 
 private def weak (r : ℝ) (u : E → ℝ) (g : Fin 4 → E → ℝ) : Prop :=
   ∀ φ : E → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ ball r →
@@ -325,7 +312,6 @@ private theorem bounded_product_memLp {r : ℝ} {C : ℝ}
   rw [norm_mul,Real.norm_eq_abs (D x)]
   exact mul_le_mul_of_nonneg_right (hB x hx) (norm_nonneg _)
 
-run_cmd recordBoundary "ACTUAL_UNIFORM_COEFFICIENT_BOUNDS_AND_DOMINATED_LIMITS"
 
 private theorem weak_product_of_approximants {r C : ℝ} (hC : 0 ≤ C)
     (Mn : ℕ → E → ℝ) (An : ℕ → Fin 4 → E → ℝ) (M : E → ℝ) (A : Fin 4 → E → ℝ)
@@ -411,7 +397,6 @@ private theorem weak_product_of_approximants {r C : ℝ} (hC : 0 ≤ C)
   rw [hL,hR,integral_add hI₁ hI₃]
   linarith
 
-run_cmd recordBoundary "ACTUAL_BOUNDED_WEAK_PRODUCT_LIMIT"
 
 theorem the_reflected_normal_powers_have_their_exact_bounded_weak_product_rule :
 let E4 := S4StereographicMetric.E4;
@@ -477,7 +462,5 @@ let E4 := S4StereographicMetric.E4;
   refine ⟨C,hC,?_⟩
   exact weak_product_of_approximants (zero_le_one.trans hC) Mn An M₀ A₀ hMn hRead hBound hLim
 
-run_cmd recordBoundary "ACTUAL_REFLECTED_POWERS_WEAK_JET"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalReflectedNormalFactorsActOnTheActualWeakJet

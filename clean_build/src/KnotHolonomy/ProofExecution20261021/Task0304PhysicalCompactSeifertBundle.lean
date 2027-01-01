@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304PhysicalOutwardFirstBoundary
-import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 
 noncomputable section
 open scoped Manifold ContDiff

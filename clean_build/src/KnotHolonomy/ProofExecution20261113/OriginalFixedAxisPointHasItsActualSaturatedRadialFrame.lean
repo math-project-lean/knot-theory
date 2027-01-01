@@ -21,17 +21,6 @@ universe u
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev Coord := S4StereographicMetric.E4
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B885:{label}:NOT_PASS {← IO.monoMsNow}"
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5d1e33370a72_B885_BOUNDARIES.log" .append fun log => do
-      log.putStrLn message
-      log.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem rotation_preserves_axis_ball (θ : ℝ) (c : Coord) (r : ℝ)
     (h₂ : c 2 = 0) (h₃ : c 3 = 0) :
@@ -73,9 +62,7 @@ private theorem rotation_multiples_preserve {U : Set Sphere} (θ : ℝ)
       rw [Nat.cast_succ, add_mul, one_mul, ← RoundS4CyclicGeometry.sphereRotate_add]
       exact ih (hRot hp)
 
-run_cmd recordBoundary "ORIGINAL_AXIS_BALL_OPENNESS_AND_ROTATION_ITERATES"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_original_fixed_axis_point_has_its_actual_saturated_radial_frame :
@@ -173,7 +160,6 @@ let d : (p : Axis) → E.Fiber (p : S) ≃ₗᵢ[ℂ] E.Fiber (p : S) := fun p =
   have hNO : MapsTo N O U₀ := fun _ hx => (hBall hx).2
   have hRotO : MapsTo rotate O O := rotation_preserves_axis_ball θ (emb y₀) ρ rfl rfl
   have hEquivO : EqOn (R ∘ N) (N ∘ rotate) O := hEquiv.mono hOD
-  run_tac liftM (recordBoundary "B880_ACTUAL_DETERMINANT_ONE_FRAME_ON_INVARIANT_SMALL_BALL")
   let b := fun i : Fin 4 => (EuclideanSpace.single i (1 : ℝ) : E4)
   let a : Fin 4 → E4 → K := fun i x => Γ s₀ (N x) (push N x (b i))
   let δ : E4 → K := fun x => Matrix.of
@@ -194,7 +180,6 @@ let d : (p : Axis) → E.Fiber (p : S) ≃ₗᵢ[ℂ] E.Fiber (p : S) := fun p =
         ∀ i : Fin 2, (δ (emb y)).mulVec (e i) = phase i • e i := by
     let p : Axis := ⟨N (emb y), hAxis y (hOD hy)⟩
     exact (hSpectrum.2.2 p (hNO hy)).2.1
-  run_tac liftM (recordBoundary "B874_ACTUAL_DECK_COEFFICIENTS_AND_B875_ORDERED_EIGENPHASES")
   obtain ⟨r, H, V, hr, hπ, hWO, hScaleW, hRotW, _, _, _, _, hTSmooth, hTSU, _, hRad, hDeckT, hReadRad, _⟩ :=
     OriginalAxisAdaptedRadialFrameHasThePrescribedDeckMatrix.the_original_axis_adapted_radial_frame_has_the_prescribed_deck_matrix
       ν ell hEll hLt O hO hRotO a δ ha hLie hδ hδSU hDeckA hAtAxis y₀ hyO
@@ -213,7 +198,6 @@ let d : (p : Axis) → E.Fiber (p : S) ≃ₗᵢ[ℂ] E.Fiber (p : S) := fun p =
       E A hA hComplex θ τ lift U₀ s₀ hU₀ hs₀ hFrame₀
       N P W hOpenW (hNO.mono_left hWO) hN hOpenU (hP.mono hUW)
       (fun x hx => hLeft x (hWD hx)) hRotW (hEquiv.mono hWD) T hTSmooth hTSU hDeckT
-  run_tac liftM (recordBoundary "B876_GAUGE_REALIZED_IN_THE_SAME_B884_NATIVE_FRAME")
   have hSat (p : S) (hp : p ∈ U) (p' : S) (hq : q p = q p') : p' ∈ U := by
     obtain ⟨k, _, hk⟩ := (hFibres p p').mp hq
     rw [hk]
@@ -226,7 +210,5 @@ let d : (p : Axis) → E.Fiber (p : S) ≃ₗᵢ[ℂ] E.Fiber (p : S) := fun p =
   exact (hΓ x hx (radial x)).trans hZero.symm
 
 
-run_cmd recordBoundary "ACTUAL_SATURATED_RADIAL_FRAME_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFixedAxisPointHasItsActualSaturatedRadialFrame

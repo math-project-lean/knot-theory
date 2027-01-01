@@ -19,23 +19,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateLpCoreExtension
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B354:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_420fd19e0aca_B354_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B354" then
-    IO.FS.withFile "B354_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev μ : Measure E4 := volume
@@ -96,7 +79,6 @@ private theorem changeExponent_memLp {q r : ℝ≥0∞} (a : intersectionCore q 
     MemLp (fun x : E4 => changeExponent q r a x) q μ :=
   MemLp.ae_eq (changeExponent_ae a).symm (Lp.memLp a.val)
 
-run_cmd recordBoundary "ACTUAL_LINEAR_CHANGE_OF_EXPONENT_REPRESENTATIVES_END"
 
 
 private abbrev CoreBound (q : ℝ≥0∞) (K : ℝ) (T : L2Real →L[ℝ] L2Real) : Prop :=
@@ -156,7 +138,6 @@ private theorem coreContinuous_norm {K : ℝ} (hK : 0 ≤ K)
     ‖coreContinuous hK T hT‖ ≤ K :=
   ContinuousLinearMap.opNorm_le_bound _ hK (coreLinear_le hK T hT)
 
-run_cmd recordBoundary "EXACT_E_LP_NORM_TO_CORE_OPERATOR_BOUND_END"
 
 private theorem inclusion_dense (hq : q ≠ ⊤) :
     DenseRange ((intersectionCore q 2).subtypeL : intersectionCore q 2 → LpReal q) := by
@@ -194,7 +175,6 @@ private theorem extend_from_core {K : ℝ} (hq : q ≠ ⊤) (hK : 0 ≤ K)
 
 end NormedLp
 
-run_cmd recordBoundary "ACTUAL_DENSE_EXTENSION_AND_ORIGINAL_AE_ACTION_END"
 
 theorem original_lp_intersection_core_continuous_extension :
     let μ : Measure E4 := volume;
@@ -216,6 +196,5 @@ theorem original_lp_intersection_core_continuous_extension :
     (ENNReal.ofReal_le_ofReal hp.le)⟩
   exact extend_from_core (q := q) ENNReal.ofReal_ne_top hK T hT
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateLpCoreExtension

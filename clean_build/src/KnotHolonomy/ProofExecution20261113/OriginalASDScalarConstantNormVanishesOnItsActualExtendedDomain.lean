@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarConstantNormVanis
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1079:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_84b26bf77a95_B1079_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -197,7 +185,6 @@ theorem same_extended_original_scalar_with_constant_ae_fiber_norm_is_zero :
   have hExtendedZero : ∀ᵐ q ∂μ, readD x q 0 = 0 := by
     filter_upwards [hConst] with q hq
     exact norm_eq_zero.mp (hq.trans ha)
-  run_tac liftM (recordBoundary "ACTUAL_C_TAIL_FORCES_THE_CONSTANT_FIBER_NORM_ZERO")
   have hRBound : ∀ᵐ q ∂(μ.restrict R), |s| ≤ ‖z b q‖ := by
     filter_upwards [hExtendedZero.filter_mono Measure.restrict_le_self.absolutelyContinuous.ae_le,
       hReadBound.filter_mono Measure.restrict_le_self.absolutelyContinuous.ae_le,
@@ -208,7 +195,6 @@ theorem same_extended_original_scalar_with_constant_ae_fiber_norm_is_zero :
       rw [hRead, norm_neg, norm_smul, Real.norm_eq_abs, hζ q hq.1, mul_one]
     exact hNorm ▸ hBound
   have hs : s = 0 := scalarTail998Zero μ R hR.2 (z b) s hRBound
-  run_tac liftM (recordBoundary "ACTUAL_R_TAIL_FORCES_THE_SAME_CARTAN_COORDINATE_ZERO")
   have hReadAEZero : ∀ᵐ q ∂μ, read b q 0 = 0 := by
     filter_upwards [hExtendedZero] with q hq
     rwa [hFiberEval, hs, zero_mul, zero_smul, add_zero] at hq
@@ -239,6 +225,5 @@ theorem same_extended_original_scalar_with_constant_ae_fiber_norm_is_zero :
   have hb : b = 0 := enc.injective (hFaithful hJet)
   exact ⟨ha, hb, hs, hExtendedZero⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarConstantNormVanishesOnItsActualExtendedDomain

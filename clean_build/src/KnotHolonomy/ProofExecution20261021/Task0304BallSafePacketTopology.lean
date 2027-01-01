@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeDependentPacket
-import KnotHolonomy.ProofExecution20261021.Task0304OriginalSurfaceRetainedHomotopyEquivalence
-import KnotHolonomy.Geometry.SurfaceGenusUniverse
-import KnotHolonomy.Geometry.SurfaceClassificationGenus
 
 /-! Actual retained H1 maps on ONE supplied BallSafeChosenPacket.
 No packet is selected again. The original-F equivalence is fixed by the

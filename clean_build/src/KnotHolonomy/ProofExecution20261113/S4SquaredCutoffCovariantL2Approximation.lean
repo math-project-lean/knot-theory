@@ -19,23 +19,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.S4SquaredCutoffCovariantL2Approximation
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B276:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a94b2f4d0bc3_B276_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B276" then
-    IO.FS.withFile "B276_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev CoordinateIndex := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ CoordinateIndex
@@ -81,7 +64,6 @@ private theorem coordinateAction_smul (γ : CoordinateIndex → E4 → Coordinat
   change (r • z j) • γ j x = r • (z j • γ j x)
   exact smul_assoc r (z j) (γ j x)
 
-run_cmd recordBoundary "EXACT_FINITE_COORDINATE_ALGEBRA_END"
 
 private theorem squared_cutoff_multipliers (O : Set E4)
     (γ : Fin 4 → CoordinateIndex → E4 → Coordinates)
@@ -146,7 +128,6 @@ private theorem squared_cutoff_multipliers (O : Set E4)
   change (T b + R i a) x = _
   rw [hAdd, hValB, hValA]
 
-run_cmd recordBoundary "ACTUAL_COMPACT_L2_MULTIPLIERS_END"
 
 private theorem repeated_cutoff_product (r s : ℝ) (z b : Coordinates)
     (γ : CoordinateIndex → E4 → Coordinates) (x : E4) :
@@ -257,8 +238,6 @@ theorem four_coordinate_squared_cutoff_covariant_l2_approximation :
     exact (T.continuous.continuousAt.tendsto.comp (hBLimit i)).add
       ((R i).continuous.continuousAt.tendsto.comp hALimit)
 
-run_cmd recordBoundary "EXACT_COVARIANT_SQUARED_CUTOFF_APPROXIMATION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SquaredCutoffCovariantL2Approximation
 

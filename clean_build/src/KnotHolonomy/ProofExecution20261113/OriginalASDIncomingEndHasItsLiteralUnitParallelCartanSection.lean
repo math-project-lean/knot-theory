@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientEndAdjointGeometry
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientScalarFirstOrder
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarEndL2HasItsLiteralBoundaryColors
 
@@ -19,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDIncomingEndHasItsLitera
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1132:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ebea70de465d_B1132_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open KnotHolonomy.Analysis.SU2AngularConnection
@@ -69,7 +56,6 @@ private theorem scaled_model_matrix_apply (T : ASDAdjoint.AdjointModel) (c : ℝ
     (c : ℂ) * (ASDAdjoint.modelMatrix T i j * x j)
   exact mul_assoc _ _ _
 
-run_cmd recordBoundary "LITERAL_ADJOINT_MATRIX_AND_SCALE_ACTION"
 
 set_option linter.unusedTactic false in
 theorem the_actual_incoming_framing_supplies_its_unit_parallel_cartan :
@@ -189,7 +175,6 @@ theorem the_actual_incoming_framing_supplies_its_unit_parallel_cartan :
           KnotHolonomy.Analysis.SU2AngularConnection.H
       rw [ContinuousLinearEquiv.apply_symm_apply]
     exact hTargetMatrix.trans hColor
-  run_tac liftM (recordBoundary "ACTUAL_POINTWISE_INVERSE_AND_FIXED_CARTAN_COLOR")
 
   have hGerm (z : cyl) (hz : off z) (ht : 1 < z.2.val) :
       let q := ASDGeometry.endPoint G false z hz
@@ -226,7 +211,6 @@ theorem the_actual_incoming_framing_supplies_its_unit_parallel_cartan :
     obtain ⟨τ,hτ,hστ,_⟩ := hGerm z hz ht
     exact (hτ _).congr_of_eventuallyEq (hστ.mono fun p he =>
       congrArg (fun v => (⟨p,v⟩ : TotalSpace ASDAdjoint.AdjointModel (ASDAdjoint.Fiber E))) he)
-  run_tac liftM (recordBoundary "SAME_NATIVE_SECTION_AND_CONSTANT_CARTAN_GERM")
 
   have hParallel (z : cyl) (hz : off z) (ht : 1 < z.2.val) :
       let q := ASDGeometry.endPoint G false z hz
@@ -278,7 +262,6 @@ theorem the_actual_incoming_framing_supplies_its_unit_parallel_cartan :
     apply (hInv q hq).injective
     rw [hLinearValue,map_zero]
     exact hZero
-  run_tac liftM (recordBoundary "ORIGINAL_NATIVE_DERIVATIVE_ZERO_ON_ALL_PHYSICAL_TANGENTS")
 
   refine ⟨ζ,?_,?_,?_,?_⟩
   · intro q hq
@@ -332,6 +315,5 @@ theorem the_actual_incoming_framing_supplies_its_unit_parallel_cartan :
     intro i
     exact (model_end_matrix_apply target x i).trans (by rw [hTargetMatrix])
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDIncomingEndHasItsLiteralUnitParallelCartanSection

@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceActualSigmaCapRightHomotopies
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalSurfaceRetainedHomotopyEquivalence
 import KnotHolonomy.ProofExecution20261021.Task0304ActualH1CoverSurjection
-import KnotHolonomy.Geometry.SurfaceClassificationGenus
-import KnotHolonomy.Geometry.SurfaceHomology
 
 /-!
 Actual H1 cap-surjection caller on the SAME physical packet. The cap producer

@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.SourceMarkedFamilyAlignment
 import KnotHolonomy.ProofExecution20261021.SourceAnalyticTransport
-import KnotHolonomy.Handoff20261011.TargetActualMeridian
-import KnotHolonomy.Handoff20261011.TargetPeripheralTransport
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeVolumeForm
 import Mathlib.Tactic
 
 /-! The exact actual movie and literal reflection reverse the original SOURCE
@@ -30,11 +27,6 @@ open KnotHolonomy.ProofExecution20261021.SourceAnalyticTransport
 
 local instance sourceSphereDimension : Fact (Module.finrank ℝ SphereChart.E4 = 3 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceMovieOrientationTransport.LAST.txt" "SOURCE_ORIENTATION_START_O1_NOT_PASS")
-  Lean.logInfo "SOURCE_ORIENTATION_START_O1_NOT_PASS"
 
 private theorem embedding_ne_northPole (x : SphereChart.R3) :
     OrientedSphereChart.embedding x ≠ SphereChart.northPole := by
@@ -88,11 +80,6 @@ theorem actual_endpoint_pole_germ (m : ℕ) (hm : 2 ≤ m) :
       (1, OrientedSphereTransport.sphereTransport.symm q)) = q
   rw [hoff, OrientedSphereTransport.sphereTransport.apply_symm_apply]
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceMovieOrientationTransport.LAST.txt" "SOURCE_ORIENTATION_O1_SOURCE_BOUNDARY_NOT_PASS")
-  Lean.logInfo "SOURCE_ORIENTATION_O1_SOURCE_BOUNDARY_NOT_PASS"
-
 private theorem pole_derivative_apply (m : ℕ) (hm : 2 ≤ m)
     (v : TangentSpace (𝓡 3) SphereChart.northPole) :
     mfderiv (𝓡 3) (𝓡 3)
@@ -138,11 +125,6 @@ theorem actual_endpoint_outward_pos (m : ℕ) (hm : 2 ≤ m) (q : S3)
       TargetActualMeridian.NativeOrientation.pushedNativeVector,
       TargetActualMeridian.actualEndpointSphereDiffeomorph,
       TargetActualMeridian.Movie.actualChartSphereMovie] using h
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceMovieOrientationTransport.LAST.txt" "SOURCE_ORIENTATION_O2_SOURCE_BOUNDARY_NOT_PASS")
-  Lean.logInfo "SOURCE_ORIENTATION_O2_SOURCE_BOUNDARY_NOT_PASS"
 
 /-- O3: differentiate the whole-function equation of the SAME actual F.
 Every tangent inclusion is genuine; no intermediate complement invariance. -/
@@ -198,11 +180,6 @@ theorem sameF_ambient_tangent_chain (m : ℕ) (hm : 2 ≤ m)
   have hv := congrArg (fun L : TangentSpace (𝓡 3) p →L[ℝ] SphereChart.E4 => L v) h
   exact hv
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceMovieOrientationTransport.LAST.txt" "SOURCE_ORIENTATION_O3_SOURCE_BOUNDARY_NOT_PASS")
-  Lean.logInfo "SOURCE_ORIENTATION_O3_SOURCE_BOUNDARY_NOT_PASS"
-
 private theorem nativeRows_eq_rowFrame (K : Representative) (p : Complement K)
     (v : Fin 3 → TangentSpace (𝓡 3) p) :
     nativeOutwardFirstRows K p v = KnotNormalOrientation.rowFrame
@@ -254,15 +231,6 @@ theorem sameF_push_outward_negative (m : ℕ) (hm : 2 ≤ m)
     rfl
   rw [hrows, TargetPeripheralTransport.mirror_rowFrame_det]
   exact neg_neg_of_pos hmoving
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceMovieOrientationTransport.LAST.txt" "SOURCE_ORIENTATION_O4_SOURCE_BOUNDARY_NOT_PASS")
-  Lean.logInfo "SOURCE_ORIENTATION_O4_SOURCE_BOUNDARY_NOT_PASS"
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceMovieOrientationTransport.LAST.txt" "SOURCE_ORIENTATION_O5_COORDINATE_FACTOR_START_NOT_PASS")
-  Lean.logInfo "SOURCE_ORIENTATION_O5_COORDINATE_FACTOR_START_NOT_PASS"
 
 /-- O5: the literal inverse derivative of the positive target cone frame is
 negative in the original SOURCE outward-first orientation. No nondegeneracy
@@ -327,11 +295,6 @@ theorem actual_pulled_frame_outward_negative (m : ℕ) (hm : 2 ≤ m)
   rw [nativeOutwardFirstRows_det (sourceRepresentative m) (1 : Circle), hcoord]
   exact mul_neg_of_neg_of_pos hcneg (chartDensity_pos _)
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceMovieOrientationTransport.LAST.txt" "SOURCE_ORIENTATION_O5_SOURCE_BOUNDARY_NOT_PASS")
-  Lean.logInfo "SOURCE_ORIENTATION_O5_SOURCE_BOUNDARY_NOT_PASS"
-
 /-- O6: exactly one comparison tangent vector is negated. The physical SOURCE
 orientation stays the original outward-first orientation. -/
 theorem actual_pulled_frame_one_flip_positive (m : ℕ) (hm : 2 ≤ m)
@@ -348,12 +311,4 @@ theorem actual_pulled_frame_one_flip_positive (m : ℕ) (hm : 2 ≤ m)
     ite_eq_right (by decide : (1 : Fin 3) ≠ 0),
     ite_eq_right (by decide : (2 : Fin 3) ≠ 0), ite_true, map_neg] using hp
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceMovieOrientationTransport.LAST.txt" "SOURCE_ORIENTATION_O6_SOURCE_BOUNDARY_NOT_PASS")
-  Lean.logInfo "SOURCE_ORIENTATION_O6_SOURCE_BOUNDARY_NOT_PASS"
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceMovieOrientationTransport.LAST.txt" "SOURCE_EOF")
-  Lean.logInfo "SOURCE_EOF"
 end KnotHolonomy.ProofExecution20261021.SourceMovieOrientationTransport

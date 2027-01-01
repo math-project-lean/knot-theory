@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeakEndCutoffHasItsExactFullCylinderFourierGraph
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalizedIncomingCartanUsesEverySamePhysicalNormalJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalWeightedForcedCartanModeHasItsExactAffineSlope
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarWeakModeTails
 
 noncomputable section
 open Set Filter Function MeasureTheory
@@ -17,21 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalEndModesRecon
 
 universe v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1366:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1366_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_723e06af6389_B1366_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 
@@ -419,7 +403,6 @@ theorem the_same_reciprocal_end_modes_have_the_actual_affine_cartan_part_and_str
   obtain ⟨t₀, ht₀, hAt₀⟩ := Measure.exists_mem_of_measure_ne_zero_of_ae hSmall
     (hEvery.filter_mono (ae_mono ((volume : Measure ℝ).restrict_mono_set
       (show Ioo (1 : ℝ) 2 ⊆ I from fun _ hx => hx.1))))
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_MODE_EXPANSIONS")
   let x := b.repr (phys t₀)
   obtain ⟨T, D, hT, hD, hDeriv, hDC, hTNorm, hDNorm⟩ :=
     mode_tail_two_jets freq t₀ γ x hγ hNonneg hGap
@@ -442,7 +425,6 @@ theorem the_same_reciprocal_end_modes_have_the_actual_affine_cartan_part_and_str
   have hDN (t : ℝ) (ht : t₀ + 1 < t) :
       ‖dTail t‖ ≤ 2 * Real.exp (-(γ/2) * (t - t₀)) * ‖phys t₀‖ := by
     simpa only [dTail, x, LinearIsometryEquiv.norm_map] using hDNorm t ht.le
-  run_tac liftM (recordBoundary "STRONG_TAIL_AND_FIRST_JET")
   have hLate : Ioi (3 : ℝ) ⊆ Ioi (t₀ + 1) := Ioi_subset_Ioi (by linarith [ht₀.2])
   have hTC : ContinuousOn tail (Ioi (3 : ℝ)) :=
     fun t ht => (hStrong t (hLate ht)).continuousAt.continuousWithinAt
@@ -486,6 +468,5 @@ theorem the_same_reciprocal_end_modes_have_the_actual_affine_cartan_part_and_str
       rw [hHere, hCartan, zero_add, modeTail, ite_eq_right hj, hBase, ← mul_assoc,
         decay_transport]
 
-run_cmd recordBoundary "CARTAN_RECONSTRUCTION_AND_TAIL_L2"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReciprocalEndModesReconstructTheirPhysicalDecayingTail

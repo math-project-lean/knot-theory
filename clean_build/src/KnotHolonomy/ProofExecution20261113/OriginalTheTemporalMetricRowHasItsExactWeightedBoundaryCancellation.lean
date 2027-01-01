@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheQuaternionTimeRowControlsTheFullDirichletGraph
-import KnotHolonomy.ProofExecution20261113.OriginalTheActualTwoSidedQuaternionConnectionIsMetricInTheOriginalFrames
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 

@@ -16,7 +16,6 @@ set_option maxHeartbeats 12000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalReflectionPreservesTheWeakNeumannEquation
 
 
-#eval IO.eprintln "B964:START:NOT_PASS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev m : Measure X := volume
@@ -178,7 +177,6 @@ private theorem reflected_norm_l2 (r e : ℝ) (he : e = 1 ∨ e = -1)
   norm_num only [ENNReal.toReal_ofNat]
   exact ENNReal.mul_rpow_of_nonneg _ _ (by norm_num)
 
-#eval IO.eprintln "B964:EXACT_REFLECTION_NORM:NOT_PASS"
 
 private theorem pair_reflection (r e : ℝ) (he : e = 1 ∨ e = -1) {a ψ : X → ℝ}
     (ha : MemLp a 2 (ν r)) (hψ : MemLp ψ 2 (μ r)) :
@@ -271,7 +269,6 @@ private theorem d_reflect {φ : X → ℝ} (hφ : ContDiff ℝ ∞ φ) (i : Fin 
   rw [hk, ← reflect_clm, reflect_basis, map_smul]
   rfl
 
-#eval IO.eprintln "B964:PAIRING_AND_COORDINATE_CHAIN_RULE:NOT_PASS"
 
 private theorem test_cutoff {r : ℝ} (hr : 0 < r) {φ : X → ℝ}
     (hC : HasCompactSupport φ) (hS : tsupport φ ⊆ B r) :
@@ -392,7 +389,6 @@ private theorem reflected_first_jet {r : ℝ} (hr : 0 < r) {u g φ : X → ℝ} 
     pair_reflection r 1 (Or.inl rfl) hu (hDerLp (μ r))]
   simpa only [l, q, one_mul] using hBoth
 
-#eval IO.eprintln "B964:SAME_APPROXIMATING_WEAK_JETS:NOT_PASS"
 
 private theorem mul_coefficient_l2 {r M : ℝ} {c a : X → ℝ}
     (hc : ContinuousOn c (B r)) (ha : MemLp a 2 (ν r))
@@ -495,7 +491,6 @@ private theorem reflected_equation {r M : ℝ} {C : X → Mat}
   simp_rw [hRead, hRight]
   exact hEq ψ hψ hψC hψB
 
-#eval IO.eprintln "B964:SAME_COEFFICIENTS_AND_FORCING:NOT_PASS"
 
 theorem the_same_neumann_weak_jet_and_forcing_have_their_even_reflected_equation :
 let E4 := S4StereographicMetric.E4;
@@ -551,7 +546,6 @@ let E4 := S4StereographicMetric.E4;
   exact ⟨fun j => reflected_first_jet hr j hu (hg j) a ha huLim (hgLim j) hφ hφC hφB,
     reflected_equation hC hBound hBlock hf hg hEq hφ hφC hφB⟩
 
-#eval IO.eprintln "B964:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNormalReflectionPreservesTheWeakNeumannEquation
 

@@ -18,17 +18,6 @@ universe u
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev FiberModel := ASDSectors.SU2Model
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B880:{label}:NOT_PASS {← IO.monoMsNow}"
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e2e153e67b54_B880_BOUNDARIES.log" .append fun log => do
-      log.putStrLn message
-      log.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem extend_column_germ (E : ASDSectors.NativeSU2Bundle.{u} Sphere)
     {U : Set Sphere} (hU : IsOpen U) (s : (x : Sphere) → E.Fiber x)
@@ -70,7 +59,6 @@ private theorem determinant_smooth_on (E : ASDSectors.NativeSU2Bundle.{u} Sphere
   filter_upwards [hgσ, hgτ] with x hx hy
   rw [hx, hy]
 
-run_cmd recordBoundary "ACTUAL_COLUMN_GERMS_AND_NATIVE_DETERMINANT_SMOOTHNESS"
 
 private theorem complex_smul_section (E : ASDSectors.NativeSU2Bundle.{u} Sphere)
     (f : Sphere → ℂ) (s : (q : Sphere) → E.Fiber q) (p : Sphere)
@@ -98,9 +86,7 @@ private theorem determinant_scale_second (E : ASDSectors.NativeSU2Bundle.{u} Sph
     fin_cases i <;> simp
   simpa only [updateSecond, smul_eq_mul] using (E.determinant p).map_update_smul ![v, w] 1 c w
 
-run_cmd recordBoundary "COMPLEX_SCALAR_ACTION_ON_ACTUAL_SECTIONS_AND_DETERMINANT"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_original_fundamental_unitary_columns_give_its_determinant_one_frame :
@@ -142,7 +128,6 @@ let F := ASDSectors.SU2Model;
     simpa [hz] using hNorm p hp
   have hs₀ (p : S) : s 0 p = s₀ 0 p := ite_eq_left rfl
   have hs₁ (p : S) : s 1 p = (d p)⁻¹ • s₀ 1 p := ite_eq_right (by decide)
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_DETERMINANT_HAS_UNIT_MODULUS")
   refine ⟨hOpen, hCenter, hDet, ?_, ?_⟩
   · intro i
     fin_cases i
@@ -202,7 +187,5 @@ let F := ASDSectors.SU2Model;
       simpa only [Fin.sum_univ_two] using hReconstruct z
 
 
-run_cmd recordBoundary "UNIT_DETERMINANT_AND_ORTHONORMAL_RECONSTRUCTION_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFundamentalUnitaryColumnsGiveItsDeterminantOneFrame

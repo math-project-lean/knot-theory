@@ -1,9 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelEntersItsActualOrdinaryEllipticChart
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedScalarConnectionHasItsRegularCoordinateOperator
-import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyCoefficientsNormalizeInTheirSameActualSmallCell
-import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartL2HasItsActualReadAndZeroExtension
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRestoresItsActualCompactCores
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -29,12 +25,6 @@ set_option linter.style.haveILetI false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"AGY52_BOUNDARY {stage}"
-  out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := Model 4
 private abbrev Matrix4 := Matrix (Fin 4) (Fin 4) ℝ
@@ -202,7 +192,6 @@ private theorem integrableL2Pair {X F : Type*} [MeasurableSpace X]
   change inner ℝ ((hf.toLp f) x) ((hg.toLp g) x) = inner ℝ (f x) (g x)
   rw [hx, hy]
 
-run_cmd recordBoundary "TRANSPORT_HELPERS_CHECKED"
 
 theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normalized_regular_chart :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -367,7 +356,6 @@ theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normal
       W0 U (c a) hU hCenter gram0 lower0 zero0 hGramSmooth hGramPos hLower0 hZero0
       (fun _ : ℤ => LinearIsometryEquiv.refl ℝ V) (fun _ => rfl)
       (1 / 32) (by norm_num) (by norm_num)
-  run_tac liftM (recordBoundary "ACTUAL_CONNECTION_AND_NORMALIZER")
   let coord := fun x : V => c a + L x
   let back := fun z : V => L.symm (z - c a)
   let jac := |LinearMap.det L.toLinearEquiv.toLinearMap|
@@ -405,7 +393,6 @@ theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normal
   have hPhatS : ContDiffOn ℝ ∞ phat Uhat :=
     hWeight.comp hCoordS.contDiffOn hUhatU
   have hPhatP (x : V) (hx : x ∈ Uhat) : 0 < phat x := hWeightPos (coord x) (hUhatU hx)
-  run_tac liftM (recordBoundary "SAME_ORDINARY_NORMALIZED_COEFFICIENTS")
   let Q := coord '' closure Uhat
   have hQC : IsCompact Q := hCompact.image hCoordS.continuous
   have hQU : Q ⊆ U := by
@@ -457,7 +444,6 @@ theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normal
     rw [← AEMeasurable.map_map_of_aemeasurable hc' hCoordAM, hMapAff, hMapInv]
   have hAEU : ∀ᵐ x ∂phys, x ∈ Uhat :=
     (withDensity_absolutelyContinuous _ _).ae_le (ae_restrict_mem hOpen.measurableSet)
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_RESTRICTED_MEASURE")
 
   let gram : V → Mat := fun x i j =>
     ∑ m : Fin 4, ∑ n : Fin 4, (L (d i)).ofLp m * gram0 (coord x) m n * (L (d j)).ofLp n
@@ -521,7 +507,6 @@ theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normal
           (uval p (fun j => CovariantSobolev.metricFrame g p (i.1 j))) i.2 =
         CovariantSobolev.metricFiberCoefficient ad basis p (uval p 0) i.2
       rw [show (fun j => CovariantSobolev.metricFrame g p (i.1 j)) = 0 from Subsingleton.elim _ _]
-    run_tac liftM (recordBoundary "RANK_ZERO_NATIVE_COEFFICIENT_REINDEXED")
     have hPref (p : P) : pref p = preferred p (uval p 0) := by
       dsimp only [pref]
       rw [hCoef p, rankZeroCoordinate.symm_apply_apply,
@@ -531,14 +516,12 @@ theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normal
     have hPrefSM : AEStronglyMeasurable pref μ :=
       modelIso.symm.continuous.comp_aestronglyMeasurable
         (rankZeroCoordinate.symm.continuous.comp_aestronglyMeasurable hu.aestronglyMeasurable)
-    run_tac liftM (recordBoundary "RANK_ZERO_PREFERRED_VALUE_MEASURABLE")
     letI : MeasurableSpace AdjMap := borel AdjMap
     letI : BorelSpace AdjMap := ⟨rfl⟩
     let ea := trivializationAt ad AAdj a
     let trn (p : P) : AdjMap :=
       ((trivializationAt ad AAdj p).continuousLinearMapAt ℝ p).comp (ea.symmL ℝ p)
     have hTrn : Measurable trn := hAdj a
-    run_tac liftM (recordBoundary "RANK_ZERO_FIXED_TO_PREFERRED_TRANSITION")
     let colors := fun i : I0 => bF i.2
     let rough (p : P) : W0 := readPairedFrame colors (pref p, trn p)
     have hRoughSM : AEStronglyMeasurable rough μ :=
@@ -546,7 +529,6 @@ theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normal
         (hPrefSM.prodMk hTrn.aestronglyMeasurable)
     have hRoughMap : AEStronglyMeasurable rough (Measure.map q phys) :=
       hMap.symm ▸ hRoughSM.mono_measure Measure.restrict_le_self
-    run_tac liftM (recordBoundary "RANK_ZERO_FIXED_COLOR_MEASURABLE")
     have hReadAE : (fun x => read0 uval (coord x)) =ᵐ[phys] (fun x => rough (q x)) := by
       filter_upwards [hAEU] with x hx
       have hZ := hUhatU hx
@@ -584,7 +566,6 @@ theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normal
         inner ℝ (pref (q x)) (trn (q x) (bF i.2))
       exact hL.trans ((congrArg₂ (inner ℝ) hE0 hE1.symm).trans
         (ha.trans (he.symm.trans (congrArg₂ (inner ℝ) hD.symm hE.symm))))
-    run_tac liftM (recordBoundary "RANK_ZERO_EXACT_UNITARY_TRANSITION")
     let uRead := fun x : V => R (read0 uval (coord x))
     have hMeasured : AEStronglyMeasurable uRead phys :=
       R.continuous.comp_aestronglyMeasurable
@@ -644,7 +625,6 @@ theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normal
     change read0 (fun p => k p • H p) z i = k (c.symm z) * read0 H z i
     have hSmul : (k (c.symm z) • H (c.symm z)) w = k (c.symm z) • H (c.symm z) w := rfl
     rw [hLeft, hRight, hSmul, map_smul, real_inner_smul_left]
-  run_tac liftM (recordBoundary "SAME_SOLUTION_AND_SOURCE_READ_WITH_EXACT_NORMS")
   refine ⟨uG, fG, huG, hfG, huNorm, hfNorm, ?_⟩
   intro v hv _ hSupp
   let test := fun z : V => R.symm (v (back z))
@@ -711,7 +691,6 @@ theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normal
     change inner ℝ (fG x) (v x) = rhs (q x)
     rw [hfx, ← hTestEq hx]
     exact hPair fval T hx
-  run_tac liftM (recordBoundary "ACTUAL_TEST_AND_BOTH_PHYSICAL_PAIRINGS")
   refine ⟨(hLMap.comp_aemeasurable hqAM).congr hLPair.symm,
     (hRMap.comp_aemeasurable hqAM).congr hRPair.symm, ?_⟩
   calc
@@ -724,6 +703,5 @@ theorem the_same_original_scalar_solution_and_its_source_enter_the_actual_normal
     _ = ∫ x, (rhs ∘ q) x ∂phys := integral_map hqAM hRMap.aestronglyMeasurable
     _ = ∫ x, inner ℝ (fG x) (v x) ∂phys := integral_congr_ae hRPair.symm
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualInhomogeneousWeakEquationEntersItsNormalizedRegularChart

@@ -1,7 +1,5 @@
 import KnotHolonomy.Geometry.SurfaceGenus
 import KnotHolonomy.Geometry.SurfaceOuterCollar
-import KnotHolonomy.Geometry.SurfaceMorseCharts
-import KnotHolonomy.Geometry.StandardDiskImmersion
 import KnotHolonomy.Geometry.SurfaceRegularSublevelAtlas
 import Mathlib.Geometry.Manifold.Immersion
 import Mathlib.Geometry.Manifold.LocalDiffeomorph

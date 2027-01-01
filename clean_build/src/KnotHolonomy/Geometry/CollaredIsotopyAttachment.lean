@@ -1,6 +1,4 @@
 import KnotHolonomy.Geometry.CollaredCrossingAttachment
-import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
-import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 
 /-!
 # Actual zero-crossing annulus attachment under a sphere diffeotopy

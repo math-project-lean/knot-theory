@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofContracts20261013.ConeCylinder
 import KnotHolonomy.ProofContracts20261013.AnalyticCylinderDomain
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeLargeIntegerCone
 import KnotHolonomy.Analysis.FredholmIndexConstancy
 
 /-! Actual first-order domains, constant-end inverses and finite spectral blocks

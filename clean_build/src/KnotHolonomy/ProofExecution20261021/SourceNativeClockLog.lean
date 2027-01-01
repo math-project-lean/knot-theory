@@ -17,11 +17,6 @@ open KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family
 open KnotNormalTwoFrame KnotTubeMap KnotTubularNeighborhood
 open KnotHolonomy.ProofExecution20261021 SourceMarkedFamilyAlignment
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceNativeClockLog.LAST.txt" "CLOCK_LOG_START_NOT_PASS")
-  Lean.logInfo "CLOCK_LOG_START_NOT_PASS"
-
 /-- The actual first component of the same fixed tube transition. -/
 def clockSigma (m : ℕ) (hm : 2 ≤ m) (p : Source) : Circle :=
   (SourceNativeTubeTransition.transition m hm p).1
@@ -103,10 +98,6 @@ theorem clockArcRegion_axis (m : ℕ) (hm : 2 ≤ m) (s : Circle) :
   · rw [clockComplex_axis]
     norm_num
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeClockLog.LAST.txt" "CLOCK_LOG_ACTUAL_CLOCK_SMOOTH_NOT_PASS")
-  Lean.logInfo "CLOCK_LOG_ACTUAL_CLOCK_SMOOTH_NOT_PASS"
-
 /-- Actual compact-circle uniform radius, with no extra small-arc supplier hypothesis. -/
 theorem exists_uniform_clock_arc (m : ℕ) (hm : 2 ≤ m) :
     ∃ r : ℝ, 0 < r ∧ r ≤ tubeRadius (sourceRepresentative m) ∧
@@ -151,10 +142,6 @@ theorem clockSource_subset_arcRegion (m : ℕ) (hm : 2 ≤ m) :
   intro p hp
   exact (Classical.choose_spec (exists_uniform_clock_arc m hm)).2.2 p hp
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeClockLog.LAST.txt" "CLOCK_LOG_ACTUAL_UNIFORM_ARC_NOT_PASS")
-  Lean.logInfo "CLOCK_LOG_ACTUAL_UNIFORM_ARC_NOT_PASS"
-
 theorem clockLog_axis (m : ℕ) (hm : 2 ≤ m) (s : Circle) : clockLog m hm (s, 0) = 0 := by
   simp only [clockLog, clockComplex_axis, Complex.one_im, Complex.one_re,
     zero_div, Real.arctan_zero]
@@ -194,10 +181,6 @@ private theorem circle_exp_arctan (q : Circle) (hq : 0 < (q : ℂ).re) :
     rw [Complex.arg, if_pos hq.le, Circle.norm_coe, div_one]
     rw [Real.arcsin_eq_arctan hy, hroot]
   simpa only [harg] using Circle.exp_arg q
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeClockLog.LAST.txt" "CLOCK_LOG_AXIS_SMOOTH_REAL_LOG_NOT_PASS")
-  Lean.logInfo "CLOCK_LOG_AXIS_SMOOTH_REAL_LOG_NOT_PASS"
 
 /-- Exact reconstruction in the ORIGINAL Circle group, on the actual full source tube. -/
 theorem clockLog_reconstruct (m : ℕ) (hm : 2 ≤ m) (p : Source)
@@ -243,7 +226,4 @@ theorem actual_uniform_clock_log (m : ℕ) (hm : 2 ≤ m) :
 #check (@KnotHolonomy.ProofExecution20261021.SourceNativeClockLog.clockLog : ∀ (m : ℕ) (hm : 2 ≤ m) (p : Source),
   ℝ)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceNativeClockLog.LAST.txt" "CLOCK_LOG_ACTUAL_FULL_AXIS_LOG_SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "CLOCK_LOG_ACTUAL_FULL_AXIS_LOG_SOURCE_EOF_NOT_PASS"
 end KnotHolonomy.ProofExecution20261021.SourceNativeClockLog

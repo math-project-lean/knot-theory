@@ -13,17 +13,6 @@ set_option maxHeartbeats 4500000
 
 namespace KnotHolonomy.ProofExecution20261113.TwoOriginalFourBallStokesIntegralsHaveTheirCommonOrientedEquator
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B795:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8650eae3735d_B795_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 private abbrev E := S4StereographicMetric.E4
 private abbrev Ball := Metric.closedBall (0 : E) 1
 private abbrev Sphere := ↥(Metric.sphere (0 : E) 1)
@@ -143,7 +132,6 @@ private theorem complex_stokes {O : Set E} (C : Form4)
   · exact (Complex.imCLM.integral_comp_comm hd).symm.trans
       (hei.trans (Complex.imCLM.integral_comp_comm hf))
 
-run_cmd recordBoundary "REAL_AND_IMAGINARY_STOKES_ON_THE_ACTUAL_UNIT_BALL"
 
 private abbrev R : E ≃ₗᵢ[ℝ] E := RoundS4CyclicGeometry.reflectionIsometry
 
@@ -218,8 +206,6 @@ private theorem reflected_flux (C : Form4) (u : Sphere) :
   norm_num [reflectionSign, S4StereographicMetric.reflection, PiLp.toLp_apply, Complex.ofReal_neg]
   ring
 
-run_cmd recordBoundary "MEASURE_PRESERVING_EQUATOR_REFLECTION_AND_NEGATIVE_FLUX"
-run_cmd recordBoundary "ORIGINAL_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_two_original_four_ball_integrals_have_their_common_oriented_equator :
@@ -270,7 +256,5 @@ let dC := fun (C : Form) (x : E4) =>
   have hfReflected : Integrable (boundaryFlux (reflectedForm Cinfty)) area := hfPull
   rw [hEqZero,hEqInfty,integral_sub hfZero hfReflected,hPullIntegral,sub_neg_eq_add]
 
-run_cmd recordBoundary "ORIGINAL_TWO_BALLS_COMMON_ORIENTED_BOUNDARY_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.TwoOriginalFourBallStokesIntegralsHaveTheirCommonOrientedEquator

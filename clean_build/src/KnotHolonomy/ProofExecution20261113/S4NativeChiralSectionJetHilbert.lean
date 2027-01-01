@@ -3,9 +3,6 @@ import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
 import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Hilbert
 import KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetQuotient
 import KnotHolonomy.ProofExecution20261113.S4NativeMeasuredJetHilbert
-import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 
 noncomputable section
 
@@ -48,23 +45,6 @@ private abbrev fieldRange (n : ℕ) (P : S4 → Coordinates n →L[ℂ] Coordina
     (hP : Continuous P) (hNorm : ∀ p y, ‖P p y‖ ≤ ‖y‖) :=
   LinearMap.range (roundL2FieldOperator n P hP hNorm).toLinearMap
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B247:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_beb0d8d1bac4_B247_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B247" then
-    IO.FS.withFile "B247_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 set_option linter.style.haveILetI false in
 private theorem attach_jet_to_original_sections
@@ -246,7 +226,6 @@ private theorem attach_jet_to_original_sections
         change ‖eval i q‖ ^ 2 = ‖es (evalSection i q)‖ ^ 2
         rw [hCoupled i q]
 
-run_cmd recordBoundary "SAME_SECTION_HILBERT_TRANSPORT_END"
 
 
 set_option linter.style.haveILetI false in
@@ -593,8 +572,6 @@ theorem exists_native_chiral_section_jet_hilbert :
   · exact attach_jet_to_original_sections (V := TwistedMinus E)
       n Iminus Jminus Pminus cMinus bMinus eminus hSmIm.continuous hSmJm.continuous hLm hVm hFm hIm
 
-run_cmd recordBoundary "BOTH_ORIGINAL_CHIRAL_WITNESSES_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeChiralSectionJetHilbert
 

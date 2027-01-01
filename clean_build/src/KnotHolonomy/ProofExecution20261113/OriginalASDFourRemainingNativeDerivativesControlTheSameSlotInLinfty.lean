@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeOrbifoldTensorsHaveAllTheirNestedCovariantJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientGlobalSobolevBounds
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -15,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFourRemainingNativeDeri
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1480:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_70773549e654_B1480_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem rank_add (p j m : ℕ) :
     CovariantSobolev.tensorRank (CovariantSobolev.tensorRank p j) m =
@@ -134,7 +121,6 @@ private theorem bounded_read_from_core
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (norm_nonneg x)
   exact ⟨L.mkContinuous _ hNorm, L.mkContinuous_norm_le (by positivity) hNorm, hRead⟩
 
-run_cmd recordBoundary "EXACT_LINFTY_READ_FROM_THE_SAME_L2_CLOSURE"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -268,7 +254,6 @@ theorem the_actual_native_sobolev_slot_with_four_remaining_derivatives_has_a_bou
     exact (perm m.val).norm_map _
   have hNorm : ‖jet rank 4 c‖ ≤ ‖jet degree k a‖ :=
     norm_selected_slots shift (jet rank 4 c) (jet degree k a) hSlotNorm
-  run_tac liftM (recordBoundary "SAME_ORBIFOLD_TENSOR_AND_FOUR_REINDEXED_MEASURED_DERIVATIVES")
   rw [eLpNorm_exponent_top (Lp.aestronglyMeasurable (proj _))]
   apply eLpNormEssSup_le_of_ae_enorm_bound
   have hAE : (fun q : P => proj (jet degree k a) q) =ᵐ[μ] value T j :=
@@ -282,7 +267,5 @@ theorem the_actual_native_sobolev_slot_with_four_remaining_derivatives_has_a_bou
   rw [hq, ← hRead]
   exact (hPoint c q).trans (mul_le_mul_right (ENNReal.ofReal_le_ofReal hNorm) A)
 
-run_cmd recordBoundary "ACTUAL_NATIVE_SLOT_READ_IS_BOUNDED_UNIFORMLY_IN_DOMAIN_ORDER"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFourRemainingNativeDerivativesControlTheSameSlotInLinfty

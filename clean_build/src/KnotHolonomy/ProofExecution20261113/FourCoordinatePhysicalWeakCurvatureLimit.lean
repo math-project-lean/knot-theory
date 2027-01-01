@@ -15,23 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalWeakCurvatur
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric KnotHolonomy.FullContracts20261013 MeasureTheory Set Filter
 open scoped _root_.Topology ENNReal BigOperators BoundedContinuousFunction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B442:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5ed048670774_B442_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B442" then
-    IO.FS.withFile "B442_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev l6 {ν : Measure E4} (f : E4 → ℝ) : ℝ := (eLpNorm f 6 ν).toReal
 
@@ -76,7 +59,6 @@ private theorem bounded_raw_component {μ : Measure E4} {K : Set E4}
   filter_upwards [hMem, hRep] with x hx hMatch
   exact hMatch hx ▸ hBound ⟨x, hx⟩
 
-run_cmd recordBoundary "SAME_RAW_COMPACT_REPRESENTATIVES_READY"
 
 private abbrev weight {m : ℕ} (κ : Fin m → Fin m → Fin m → ℝ) (c : Fin m) : ℝ :=
   ∑ d : Fin m, ∑ e : Fin m, ‖κ c d e‖
@@ -183,7 +165,6 @@ private theorem curvature_bound {ν : Measure E4} {a b w : E4 → ℝ} {M D : �
   refine ⟨hSub.add hw.1, (l6_add_bound hSub hw.1).trans ?_⟩
   linarith only [ha.2, hb.2, hw.2, hSubBound]
 
-run_cmd recordBoundary "SAME_PHYSICAL_L6_CURVATURE_BOUNDS_READY"
 
 private theorem paired_uniform_limit {ν : Measure E4} {ψ : E4 → ℝ}
     (hψ : Integrable ψ ν) (a : ℕ → E4 → ℝ) (b : E4 → ℝ)
@@ -220,7 +201,6 @@ private theorem curvature_pairing {ν : Measure E4} {a b w ψ : E4 → ℝ}
       have hDiff : Integrable (fun x => a x * ψ x - b x * ψ x) ν := ha.sub hb
       rw [integral_add hDiff hw, integral_sub ha hb]
 
-run_cmd recordBoundary "UNIFORM_BRACKET_PAIRED_LIMIT_AND_CURVATURE_SPLIT_READY"
 
 theorem original_same_physical_four_coordinate_curvature_weak_limit :
 let μ : Measure E4 := volume;
@@ -360,6 +340,5 @@ let μ : Measure E4 := volume;
     curvature_pairing hILimitIJ hILimitJI hBracketIntLimit
   simpa only [hFn, hFLimit] using (hLimitIJ.sub hLimitJI).add hBracketLimit
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalWeakCurvatureLimit

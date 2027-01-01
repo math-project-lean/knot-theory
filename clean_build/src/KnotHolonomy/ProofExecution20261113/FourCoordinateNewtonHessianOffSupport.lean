@@ -18,23 +18,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open MeasureTheory Filter Set
 open scoped ContDiff MeasureTheory _root_.Topology
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B309:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_06a01ed16ae7_B309_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B309" then
-    IO.FS.withFile "B309_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def newtonPotential (x : E4) : ℝ := -(1 / (4 * Real.pi ^ 2)) * (‖x‖ ^ 2)⁻¹
 
@@ -87,7 +70,6 @@ private theorem reflect_test_eventually_zero (f : E4 → ℝ) (x : E4) (hx : x �
   exact (hTendsto.eventually hNear).mono fun y hy =>
     (image_eq_zero_of_notMem_tsupport hy : f (x - y) = 0)
 
-run_cmd recordBoundary "REFLECTED_TEST_DERIVATIVES_AND_ZERO_NEAR_ORIGIN_END"
 
 private theorem kernel_smooth_off_zero (i j : Fin 4) :
     ContDiffOn ℝ ∞ (kernel i j) ({0}ᶜ : Set E4) :=
@@ -169,7 +151,6 @@ private theorem principal_value_reflected (f : E4 → ℝ) (hf : ContDiff ℝ �
             (if i = j then 1 / 4 else 0) * ψ 0 := hGreen
       rw [hPVResult, hPVValue, hZero, mul_zero, add_zero]
 
-run_cmd recordBoundary "ACTUAL_B304_PRINCIPAL_VALUE_AND_B307_DERIVATIVE_END"
 
 private theorem kernel_off_support (f : E4 → ℝ) (hf : ContDiff ℝ ∞ f)
     (hCompact : HasCompactSupport f) (x : E4) (hx : x ∉ tsupport f) (i j : Fin 4) :
@@ -195,7 +176,6 @@ private theorem kernel_off_support (f : E4 → ℝ) (hf : ContDiff ℝ ∞ f)
   rw [hComp] at hIntegral
   exact hIntegral
 
-run_cmd recordBoundary "ORIGINAL_HAAR_REFLECTION_INTEGRAL_END"
 
 private theorem far_kernel_bound (f : E4 → ℝ) (hf : ContDiff ℝ ∞ f)
     (hCompact : HasCompactSupport f) (R : ℝ) (hR : 0 < R)
@@ -247,7 +227,6 @@ private theorem far_kernel_bound (f : E4 → ℝ) (hf : ContDiff ℝ ∞ f)
       unfold c
       ring
 
-run_cmd recordBoundary "EXACT_FAR_DECAY_BOUND_END"
 
 theorem original_newton_hessian_convolution_off_support :
     ∀ f : E4 → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →
@@ -266,6 +245,5 @@ theorem original_newton_hessian_convolution_off_support :
   intro f hf hCompact
   exact ⟨kernel_off_support f hf hCompact, far_kernel_bound f hf hCompact⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonHessianOffSupport

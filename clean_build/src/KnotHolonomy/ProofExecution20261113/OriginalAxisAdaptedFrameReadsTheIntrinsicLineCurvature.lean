@@ -18,24 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAxisAdaptedFrameReadsTheIn
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B917:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bdd40bcfc157_B917_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B917" then
-    IO.FS.withFile "B917_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev E4 := S4StereographicMetric.E4
@@ -269,7 +251,6 @@ private theorem curvature_gauge {D V : Set X} {C C' : OneForm} {g h : X → Mat}
   rw [hPull] at hG
   exact (curvature_local hD hRead x hx i j).trans hG
 
-run_cmd recordBoundary "ACTUAL_EMBEDDED_PLANE_DIRECTION_AND_CURVATURE_CONJUGACY"
 
 private abbrev NativeFrame (E : ASDSectors.NativeSU2Bundle.{u} S4) :=
   Fin 2 → (p : S4) → E.Fiber p
@@ -319,7 +300,6 @@ private theorem trace_projector_gauge (h g M : Mat) :
     _ = Matrix.trace (firstCoordinate * (g * M * h)) := by rw [mul_assoc]
     _ = _ := trace_firstCoordinate _
 
-run_cmd recordBoundary "ACTUAL_DECK_PROJECTOR_IN_THE_SUPPLIED_FRAME"
 
 
 set_option linter.unusedVariables false in
@@ -504,7 +484,5 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
     _ = _ := by rw [hpEq]
 
 
-run_cmd recordBoundary "EXACT_ADAPTED_AXIS_LINE_CURL"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAxisAdaptedFrameReadsTheIntrinsicLineCurvature

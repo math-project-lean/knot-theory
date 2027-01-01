@@ -1,6 +1,4 @@
 import KnotHolonomy.Family.DoubleTwistSeifertPositiveBandSurface
-import KnotHolonomy.Family.DoubleTwistSeifertCarrierEndTrimming
-import KnotHolonomy.Family.DoubleTwistSeifertNegativeBowl
 import KnotHolonomy.Geometry.FiniteMultigraphHomology
 import KnotHolonomy.Topology.SingularLoopNaturality
 import Mathlib.Topology.Homotopy.Contractible

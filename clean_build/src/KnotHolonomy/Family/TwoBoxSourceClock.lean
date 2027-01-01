@@ -1,5 +1,4 @@
 import KnotHolonomy.Family.TwoBoxFamilyCoordinates
-import KnotHolonomy.Family.PeriodicCircleCurve
 import KnotHolonomy.Geometry.RegularArcClock
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 

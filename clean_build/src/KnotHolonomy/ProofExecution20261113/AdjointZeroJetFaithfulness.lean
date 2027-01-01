@@ -2,7 +2,6 @@ import KnotHolonomy.ProofExecution20261113.AdjointLocalCompletionDistance
 import KnotHolonomy.ProofExecution20261113.AdjointLocalCompletionGreen
 import KnotHolonomy.ProofExecution20261113.LocalWeightedTestSeparation
 import KnotHolonomy.ProofExecution20261113.AdjointTensorPhysicalChartGreen
-import KnotHolonomy.ProofExecution20261113.CountableChartCover
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Measure.Restrict
 

@@ -1,7 +1,6 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CocycleCoverTransport
 import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementDeRhamReconstruction
 import KnotHolonomy.Dots.Development.FlatCorrespondence.CollarMeridianIdentification
-import KnotHolonomy.Unknotting.DiagramEquivalence.DiagramReparametrization
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import KnotHolonomy.ProofExecution20261020.Task0505MeridionalRadialLongitude
 

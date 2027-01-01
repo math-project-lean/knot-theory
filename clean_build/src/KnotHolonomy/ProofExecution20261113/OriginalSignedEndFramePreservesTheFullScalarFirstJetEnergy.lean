@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSignedEndFrameMeasuresTheActualSixScalarCoordinates
-import KnotHolonomy.ProofExecution20261113.FirstCovariantTensor
 
 noncomputable section
 set_option autoImplicit false

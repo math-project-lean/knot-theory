@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.EuclideanDirac.SpatialDistributionOperator
-import KnotHolonomy.Dots.Development.SingularAnalysis.CoulombASDEnergy
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 1800000

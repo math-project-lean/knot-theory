@@ -8,7 +8,6 @@ import ClassificationOfSurfaces.Moise.FineSubdivision
 import ClassificationOfSurfaces.Moise.GraphPolygonalization
 import ClassificationOfSurfaces.Moise.NoRetraction
 import ClassificationOfSurfaces.Moise.Anchors
-import ClassificationOfSurfaces.Moise.PolygonalArc
 import ClassificationOfSurfaces.Moise.PolygonalSchoenflies
 import Mathlib.Analysis.Complex.Tietze
 

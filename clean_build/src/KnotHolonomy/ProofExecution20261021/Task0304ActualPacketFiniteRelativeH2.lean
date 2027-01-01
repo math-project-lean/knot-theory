@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualArbitraryRelativeH1Zero
 import KnotHolonomy.ProofExecution20261021.Task0304ActualFiniteRelativeH2Generation
-import KnotHolonomy.ProofExecution20261021.Task0304ActualGeometricPathAvoidance
 
 /-!
 # Actual finite relative H2 generation with the H1 premises discharged

@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualScalarCokernelHasItsReciprocalWeightAndCartanPairing
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanExtensionPreservesTheReferenceScalarIndex
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelHasItsActualFullAxisDistribution
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeSmoothTensorAllPhysicalCFCJetsAreBorel
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -25,18 +24,6 @@ set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 250000
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1384:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_170db8db95d2_B1384_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -140,7 +127,6 @@ private def literalOriginalJudgment : Prop :=
       (∫ p : P, inner ℝ (v y p 0) (Δref cR p 0) ∂μ) = 0)
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem mem_orthogonal_range_iff {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -288,7 +274,6 @@ theorem the_actual_reference_cokernel_supplies_the_same_normalized_weak_equation
       (∫ p : P, pair y (Δref cR) p ∂μ) = inner ℝ y (gRef 1) :=
     hPairRead y (gRef 1) (Δref cR) (by simpa only [one_smul] using hColumn (1 : ℝ))
 
-  run_tac liftM (recordBoundary "ACTUAL_NORMALIZED_ZERO_READ_AND_RECIPROCAL_HILBERT_PAIRING")
   have hZeroComp : zeroY (0 : Y) = (0 : Lp Z 2 μ) := rfl
   have hDetect (y : Y) : (∀ᵐ p : P ∂μ, v y p 0 = 0) ↔ y = 0 := by
     constructor
@@ -330,7 +315,6 @@ theorem the_actual_reference_cokernel_supplies_the_same_normalized_weak_equation
       change inner ℝ (u y p 0) ((φ p)⁻¹ • T p 0) = inner ℝ (v y p 0) (T p 0)
       rw [hAt,real_inner_smul_left,real_inner_smul_right,← mul_assoc,mul_inv_cancel₀ (hNonzero p),one_mul]
     exact ⟨hPair.1.congr hId.symm, (integral_congr_ae hId).trans hPair.2⟩
-  run_tac liftM (recordBoundary "LITERAL_NORMALIZED_CORE_AND_CARTAN_TESTS")
   refine ⟨fun y => ⟨hUV y,hURead y,hUSize y,hDetect y⟩,hCorePair,hCartan,?_⟩
   intro y hy
   have ho := (mem_orthogonal_range_iff LrefExt y).mp hy
@@ -348,7 +332,6 @@ theorem the_actual_reference_cokernel_supplies_the_same_normalized_weak_equation
     (hCartan y).1,(hCartan y).2.trans hCartanZero⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_reference_cokernel_supplies_the_same_normalized_weak_equation_and_cartan_test
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelSuppliesItsActualNormalizedGreenTests

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOnePhysicalTurnOnCoefficientSlotsForcesTheExactNegativeHighRow
-import KnotHolonomy.ProofExecution20261113.OriginalFourNativeContractionsLeaveOnlyTheActualScalarHodgeLoad
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

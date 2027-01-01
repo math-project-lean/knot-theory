@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarOperatorPre
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1188:{stage}:NOT_PASS {← IO.monoMsNow}"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 section Restriction
 
@@ -45,7 +39,6 @@ private theorem restrictLp_continuous (μ : Measure M) (s : Set M) :
 
 end Restriction
 
-run_cmd recordBoundary "CONTINUOUS_RESTRICTION_OF_ACTUAL_COEFFICIENT_LP"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -194,7 +187,6 @@ theorem same_normalized_native_scalar_operator_preserves_support_of_the_actual_c
     rw [hTrace]
     exact smul_zero (A := TangentSpace (𝓡 4) q [×0]→L[ℝ] ASDAdjoint.Fiber E q)
       (S.weight q)⁻¹
-  run_tac liftM (recordBoundary "SAME_NATIVE_COVARIANT_JET_GERMS_AND_SCALAR_TRACE")
   refine ⟨hOp, ?_⟩
   intro X Y hX hY N0 hN0 x a ha hlim
   have hCoreCoeff (b : Core 0) (hb : ∀ q : P, q ∉ A → b.val.val q = 0) :
@@ -243,6 +235,5 @@ theorem same_normalized_native_scalar_operator_preserves_support_of_the_actual_c
   rw [hx0] at hr
   exact hr.symm.trans (Lp.coeFn_zero C0 2 (μ.restrict Aᶜ))
 
-run_cmd recordBoundary "SAME_PHYSICAL_SUPPORT_IN_COMPLETED_NATIVE_TARGET"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarOperatorPreservesTheActualPhysicalSupport

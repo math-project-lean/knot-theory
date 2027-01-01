@@ -1,13 +1,12 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3SecondJetsHaveTheirActualForwardGreenTrace
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3NeumannMapHasItsActualTwoSidedInverse
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3WeakJetsHaveTheirActualTraceExtension
 
 noncomputable section
 open Filter Set MeasureTheory Function Matrix
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Classical
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192

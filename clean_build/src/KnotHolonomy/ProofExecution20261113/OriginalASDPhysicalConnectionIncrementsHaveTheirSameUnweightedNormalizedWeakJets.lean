@@ -1,8 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalConnectionIncrementsHaveTheSameFullAxisWeakJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDCompletedNativeTensorsHaveTheirActualFiniteFullCoverWeakCoordinateJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDSmoothMatrixCoefficientsMultiplyTheSameOrderedWeakJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsAgreeWithTheSameSmoothOffAxisDerivatives
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -21,18 +17,6 @@ universe u
 
 open scoped InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1446:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9ffd58d2b789_B1446_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev E4 := Model 4
 private abbrev Word := List (Fin 4)
@@ -114,7 +98,6 @@ private def directionSlice (d : ℕ) (i : Fin 4) : TensorColor d →L[ℝ] Model
 private theorem directionSlice_coord (d : ℕ) (i : Fin 4) (v : TensorColor d) (l : Fin d) :
     (directionSlice d i v).ofLp l = v.ofLp ((fun _ => i),l) := rfl
 
-run_cmd recordBoundary "ACTUAL_RANK_ONE_DIRECTION_SLICE_AND_ISOMETRIC_WEAK_TESTS"
 
 private theorem off_measure {O B : Set E4} (hO : MeasurableSet O) (hB : MeasurableSet B)
     (hFull : ∀ᵐ x ∂((volume : Measure E4).restrict B), x ∈ O)
@@ -141,7 +124,6 @@ private theorem off_measure {O B : Set E4} (hO : MeasurableSet O) (hB : Measurab
       (hρ.measurable.comp hI.measurable).ennreal_ofReal.aemeasurable
       (Eventually.of_forall fun z => (ENNReal.ofReal_pos.mpr (hPos z.val)).ne')
 
-run_cmd recordBoundary "SAME_POSITIVE_CONE_DENSITY_AND_CONULL_FLAT_COVER"
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
 theorem the_normalized_four_actual_connection_increments_have_all_the_same_weak_jets :
@@ -282,13 +264,11 @@ theorem the_normalized_four_actual_connection_increments_have_all_the_same_weak_
     hρ.1.continuous hρ.2.1
   have hMap₀ : MeasurePreserving inc flatOff flat := hMap
   have hAC₀ : flatOff ≪ physOff := hAC
-  run_tac liftM (recordBoundary "SAME_CHART_BALL_AND_B1281_DENSITY")
 
   obtain ⟨Cread,hCread,read,hRead,_hCore,hReadWeak,hReadZero,_hReadPhys⟩ :=
     OriginalASDCompletedNativeTensorsHaveTheirActualFiniteFullCoverWeakCoordinateJets.the_same_completed_native_tensor_has_all_bounded_ordered_full_cover_weak_jets
       S hν hGeom s q₀ 1 k B hB hClosureB (hBClosed.trans hBU)
       (fun z hz => hTarget z (hBClosed hz)) X hX
-  run_tac liftM (recordBoundary "SAME_B1426_RANK_ONE_NATIVE_READ")
 
   let N := Fintype.card (TensorIndex d)
   let e : TensorColor d ≃ₗᵢ[ℝ] ModelColor N :=
@@ -312,7 +292,6 @@ theorem the_normalized_four_actual_connection_increments_have_all_the_same_weak_
     (Finset.single_le_sum (f := Cmult) (fun j _ => (hCmult j).le)
       (Finset.mem_univ j)).trans (by dsimp [Ctotal]; linarith)
   refine ⟨Ctotal * (1 + Budget),mul_pos (zero_lt_one.trans_le hT1) (by linarith),?_⟩
-  run_tac liftM (recordBoundary "SAME_B1433_MULTIPLIER_AND_COMMON_BOUND_BEFORE_INPUTS")
 
   intro aH aRef hPhysical α hα hαRead
   let xA : X := ⟨aH.val,by
@@ -348,7 +327,6 @@ theorem the_normalized_four_actual_connection_increments_have_all_the_same_weak_
   have hPull : (fun z : Off => read [] xA z.val) =ᵐ[physOff] pull :=
     hReadZero xA normalized hPhysical'
   have hPullFlat := hAC₀.ae_eq hPull
-  run_tac liftM (recordBoundary "EXACT_PHYSICAL_ZERO_SLOT_OF_THE_SAME_NORMALIZED_TENSOR")
 
   let oldJets (word : Word) : Lp (TensorColor d) 2 flat := read word xA
   let reindexed (word : Word) : Lp (ModelColor N) 2 flat := e.toLinearIsometry.toContinuousLinearMap.compLp (oldJets word)
@@ -396,7 +374,6 @@ theorem the_normalized_four_actual_connection_increments_have_all_the_same_weak_
     change bF.repr (C.fiberIsometry z
       (normalized (pc z) (fun _ => ASDAdjoint.coverTangent ν C.chart z (dir j)))) l = _
     simp only [normalized,_root_.smul_apply,map_smul] <;> rfl
-  run_tac liftM (recordBoundary "EXACT_NORMALIZED_AGY58_ALPHA_ZERO_SLOT_ON_THE_SAME_FLAT_BALL")
 
   let O := B ∩ Off
   have hO : IsOpen O := hB.inter hOff
@@ -431,7 +408,6 @@ theorem the_normalized_four_actual_connection_increments_have_all_the_same_weak_
           (mul_nonneg hBud (norm_nonneg _)) (zero_le_one.trans hT1)
       _ = Ctotal * (1 + Budget) * ‖aH.val‖ := by rw [mul_assoc]
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_normalized_four_actual_connection_increments_have_all_the_same_weak_jets
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalConnectionIncrementsHaveTheirSameUnweightedNormalizedWeakJets

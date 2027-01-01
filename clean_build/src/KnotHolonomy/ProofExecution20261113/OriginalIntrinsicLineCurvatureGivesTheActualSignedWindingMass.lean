@@ -15,24 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalIntrinsicLineCurvatureGive
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B918:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a43ee0f8b77c_B918_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B918" then
-    IO.FS.withFile "B918_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 
@@ -62,7 +44,6 @@ private theorem imaginary_winding_mass {P : Type*} [MeasurableSpace P] {μ : Mea
   simpa only [real_part_of_winding_multiplier, Complex.neg_re, Complex.intCast_re] using
     congrArg Complex.re hMass
 
-run_cmd recordBoundary "EXACT_IMAGINARY_CURL_AND_SIGNED_REAL_MASS"
 
 
 theorem the_original_intrinsic_line_curvature_gives_the_actual_signed_winding_mass :
@@ -267,7 +248,5 @@ let Adapted := fun (p : Axis) (b : Basis (Fin 4) ℝ (V p)) =>
       hLoop,hWindingInt,hMass,@imaginary_winding_mass Axis _ area lineCurvature k hInt hMass⟩
 
 
-run_cmd recordBoundary "EXACT_SAME_LINE_AND_ORDERED_WINDING_MASS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalIntrinsicLineCurvatureGivesTheActualSignedWindingMass

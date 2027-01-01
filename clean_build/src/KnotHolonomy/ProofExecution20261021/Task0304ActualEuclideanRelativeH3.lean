@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualSphereFullH2Generator
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSingularRelativePair
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Homotopy.Equiv

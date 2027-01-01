@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4NativeSmoothMeasuredCovariantJet
 import KnotHolonomy.ProofExecution20261113.S4NativeChartSupportedRawEnergy
@@ -71,7 +70,6 @@ private abbrev flatVolume : Measure E4 := volume
 private abbrev ChartL2 := Lp Coordinates 2 flatVolume
 private abbrev roundMeasure := S4RoundVolume.roundVolume
 
-#eval IO.eprintln "NOT_PASS B399 BEGIN"
 
 private theorem integral_lp_norm_sq (z : ChartL2) :
     (∫ x : E4, ‖z x‖ ^ 2 ∂flatVolume) = ‖z‖ ^ 2 := by
@@ -135,7 +133,6 @@ private theorem compact_coordinate_family {Sections : Type u}
     Real.sqrt_le_sqrt ((le_add_of_nonneg_left (sq_nonneg ‖w‖)).trans hTotal)
   exact ⟨f, hfLp, hfSmooth, hfSupport, hNorm, hDeriv, hEq⟩
 
-#eval IO.eprintln "NOT_PASS B399 FLAT_RELATIVE_COMPACTNESS"
 
 set_option linter.style.haveILetI false in
 theorem plus_compact_round_energy_chart_image :
@@ -364,7 +361,6 @@ theorem plus_compact_round_energy_chart_image :
     exact (hNativeEnergy (σ - τ) hDifference hDiffSupport
       (hJet (σ - τ) hDifference hDiffSupport).2.2.2.1 (z - z') hDiffRep).2.2
 
-#eval IO.eprintln "NOT_PASS B399 ACTUAL_PLUS_END"
 
 set_option linter.style.haveILetI false in
 theorem minus_compact_round_energy_chart_image :
@@ -593,6 +589,5 @@ theorem minus_compact_round_energy_chart_image :
     exact (hNativeEnergy (σ - τ) hDifference hDiffSupport
       (hJet (σ - τ) hDifference hDiffSupport).2.2.2.1 (z - z') hDiffRep).2.2
 
-#eval IO.eprintln "NOT_PASS B399 SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4CompactRoundEnergyChartImage

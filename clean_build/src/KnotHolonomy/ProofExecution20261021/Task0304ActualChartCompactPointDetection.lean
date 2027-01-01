@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualChartSupportH3Naturality
 import KnotHolonomy.ProofExecution20261021.Task0304ActualCompactSupportH3PointDetection
-import KnotHolonomy.ProofExecution20261021.Task0304ActualClosedSupportMVH4H3
 import Batteries.Tactic.OpenPrivate
 
 /-! Source-only draft: finite compact chart-ball support point detection.

@@ -25,20 +25,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameOriginalSmoothDiracCoreInvar
 
 universe u
 
-private def recordBoundary (stage : String) : Lean.Elab.Command.CommandElabM Unit := do
-  let message := s!"B579:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_df0acd498ad1_B579_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B579" then
-    IO.FS.withFile "B579_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  Lean.logInfo m!"{message}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev rotate := RoundS4CyclicGeometry.sphereRotate
@@ -55,7 +41,6 @@ private theorem round_inverse_preserving (θ : ℝ) :
     S4OriginalRotationPreservesRoundMeasure.original_sphere_rotation_preserves_exact_round_volume (-θ)
   exact h
 
-run_cmd recordBoundary "ACTUAL_ROUND_INVERSE"
 
 private theorem transformed_core_edge {B : Type} [MeasurableSpace B]
     {V W : B → Type u} {RV RW SV SW : Type u}
@@ -100,9 +85,7 @@ private theorem transformed_core_edge {B : Type} [MeasurableSpace B]
   · exact Prod.ext ((congrArg UV hCoordinates.1).trans hsQ)
       ((congrArg UW hCoordinates.2).trans htQ)
 
-run_cmd recordBoundary "GENERIC_ACTUAL_CORE_EDGE"
 
-run_cmd recordBoundary "EXACT_BOTH_CHIRAL_CORES_BEGIN"
 
 theorem same_native_quotient_action_preserves_both_original_smooth_dirac_cores :
   letI : InnerProductSpace ℂ S4NativeSpinBundles.H4 :=
@@ -228,7 +211,5 @@ theorem same_native_quotient_action_preserves_both_original_smooth_dirac_cores :
       (fun s : RM => s.1) (fun t : RP => t.1) qM qP UM UP smoothM
       (S4TwistedDirac.diracMinus E A) (fun p z => M p z) (fun p z => P p z) hRawM hUM hUP⟩
 
-run_cmd recordBoundary "EXACT_BOTH_CHIRAL_CORES_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameOriginalSmoothDiracCoreInvariant

@@ -13,22 +13,6 @@ open Set Function Filter Bundle Manifold Module Topology
 open scoped BigOperators Topology Manifold ContDiff Bundle TensorProduct InnerProductSpace
   Matrix Matrix.Norms.Elementwise ComplexConjugate
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B190:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8112217028dc_B190_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B190" then
-    IO.FS.withFile "B190_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 namespace KnotHolonomy.ProofExecution20261113.S4TwistedSmoothTensorFrameGerm
 
 open KnotHolonomy.FullContracts20261013 KnotHolonomy.FullContracts20261013.ASDSectors
@@ -48,7 +32,6 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-run_cmd recordBoundary "BEGIN"
 
 -- The columns are the original spin and fundamental chart lifts.
 private theorem plus_frame_column_smooth (a : S4) (j : Fin 2) :
@@ -113,7 +96,6 @@ private theorem fundamental_frame_column_smooth (E : ASDSectors.NativeSU2Bundle.
   congr 1
   rw [e.symmL_apply hx, e.symmL_apply hx]
 
-run_cmd recordBoundary "FRAME_COLUMNS_DONE"
 
 -- Smoothness uses the actual B147 bundle atlas, with the original B160 chart argument.
 private theorem plus_chart_coordinate_smooth_at (E : ASDSectors.NativeSU2Bundle.{u} S4) :
@@ -188,7 +170,6 @@ private theorem minus_chart_coordinate_smooth_at (E : ASDSectors.NativeSU2Bundle
   simpa [e, VectorPrebundle.trivializationOfMemPretrivializationAtlas,
     FiberPrebundle.trivializationOfMemPretrivializationAtlas] using h
 
-run_cmd recordBoundary "TENSOR_COORDINATES_DONE"
 
 -- Only the part of the chart coefficient on the support contributes.
 private theorem smooth_cutoff_coefficient
@@ -200,7 +181,6 @@ private theorem smooth_cutoff_coefficient
   have hq' : q ∈ U := hχU (tsupport_smul_subset_left (⇑χ) g hq)
   exact χ.contMDiffAt.smul ((hg q hq').contMDiffAt (hU.mem_nhds hq'))
 
-run_cmd recordBoundary "SCALAR_CUTOFF_DONE"
 
 -- The four coefficients use the original B159 tensor basis.
 private def tensorCoordinateBasis : Basis (Fin 2 × Fin 2) ℂ TensorModel :=
@@ -245,9 +225,7 @@ private theorem minus_tensor_frame_expansion (E : ASDSectors.NativeSU2Bundle.{u}
       simp only [map_sum, map_smul, e, minus_equiv_symm_tmul,
         (minusChart a).symmL_apply hp.1, (fundamentalChart E b).symmL_apply hp.2]
 
-run_cmd recordBoundary "TENSOR_BASIS_DONE"
 
-run_cmd recordBoundary "PLUS_WHOLE_BEGIN"
 
 theorem twistedPlusSmoothTensorFrameGerm :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -337,9 +315,7 @@ let b := (EuclideanSpace.basisFun (Fin 2) ℂ).toBasis.tensorProduct
     simp only [f, χ.eq_one, one_smul, coord, plusPretrivialization,
       Bundle.Pretrivialization.toFun', dif_pos (plus_base_cover E p), tensorCoordinateBasis]
 
-run_cmd recordBoundary "PLUS_WHOLE_DONE"
 
-run_cmd recordBoundary "MINUS_WHOLE_BEGIN"
 
 theorem twistedMinusSmoothTensorFrameGerm :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -429,7 +405,6 @@ let b := (EuclideanSpace.basisFun (Fin 2) ℂ).toBasis.tensorProduct
     simp only [f, χ.eq_one, one_smul, coord, minusPretrivialization,
       Bundle.Pretrivialization.toFun', dif_pos (minus_base_cover E p), tensorCoordinateBasis]
 
-run_cmd recordBoundary "MINUS_WHOLE_DONE"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedSmoothTensorFrameGerm
 
@@ -442,6 +417,4 @@ attribute [local instance] KnotHolonomy.ProofExecution20261113.S4TwistedClifford
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafePlusSMulCommClassComplexReal
   KnotHolonomy.ProofExecution20261113.S4TwistedClifford.importSafeMinusSMulCommClassComplexReal
 
-run_cmd recordBoundary "EXPECTED_DICTIONARIES_READY"
 
-run_cmd recordBoundary "SOURCE_EOF"

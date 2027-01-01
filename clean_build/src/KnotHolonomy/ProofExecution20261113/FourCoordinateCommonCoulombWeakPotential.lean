@@ -9,7 +9,7 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 local instance : Fact (1 ≤ (3 : ENNReal)) := ⟨by norm_num⟩
@@ -25,23 +25,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B372:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9cdd0a2bdab4_B372_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B372" then
-    IO.FS.withFile "B372_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev EVolume : Measure E4 := volume
 private abbrev Field := Fin 4 → E4 → ℝ
@@ -107,7 +90,6 @@ private theorem lp_double_sum_readout {r : ℝ≥0∞}
   rw [hxRow k]
   exact Finset.sum_congr rfl fun a _ => hTerm k a
 
-run_cmd recordBoundary "ACTUAL_DIFFERENTIATED_COEFFICIENTS_AND_LP_READOUT_END"
 
 private abbrev ScalarLp (r : ℝ≥0∞) := Lp ℝ r EVolume
 private abbrev V (r : ℝ≥0∞) := Fin 4 → ScalarLp r
@@ -196,7 +178,6 @@ private theorem compatible_core_gradient {r : ℝ≥0∞} [Fact (1 ≤ r)]
     (hSmooth a).continuous.memLp_of_hasCompactSupport (hCompact a)
   exact (hSame g h₂ hr j i).symm.trans (hCore₂ g hSmooth hCompact h₂ j i)
 
-run_cmd recordBoundary "ORIGINAL_COMMON_GRADIENT_AND_SMOOTH_CORE_TRANSFER_END"
 
 private def epsilon (n : ℕ) : ℝ := ((n : ℝ) + 1)⁻¹
 
@@ -254,7 +235,6 @@ private theorem compact_common_potential (Q : Field → Field)
     (TendstoInMeasure.congr (fun n => (hAgree n).symm) Filter.EventuallyEq.rfl
       (tendstoInMeasure_of_tendsto_Lp hOutput₃))
 
-run_cmd recordBoundary "ACTUAL_COMMON_COMPACT_POTENTIAL_FROM_BOTH_LP_LIMITS_END"
 
 theorem original_common_coulomb_weak_right_inverse :
   let μ : Measure E4 := volume;
@@ -384,8 +364,6 @@ theorem original_common_coulomb_weak_right_inverse :
     hPotential, hCore₂, hCore₃, hCore₆, hWeak₂, hWeak₃, hCommon₃, hCommon₆,
     compact_common_potential Q Q₂ Q₃ hPotential₂ hPotential₃⟩
 
-run_cmd recordBoundary "EXACT_ORIGINAL_COMMON_WEAK_RIGHT_INVERSE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCommonCoulombWeakPotential
 

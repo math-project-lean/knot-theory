@@ -19,24 +19,6 @@ set_option maxHeartbeats 6000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalMatrixTransportHasItsVolterraInverse
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B856:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bbbec0343e15_B856_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B856" then
-    IO.FS.withFile "B856_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev K := Matrix (Fin 2) (Fin 2) ℂ
 private abbrev Time := ↥(Set.Icc (0 : ℝ) 1)
@@ -159,7 +141,6 @@ private theorem volterra_value (c f : Path) (t : Time) :
 private theorem volterra_bound : ‖volterra‖ ≤ 2 :=
   ContinuousLinearMap.opNorm_le_bound _ (by norm_num) slice_bound
 
-run_cmd recordBoundary "ORIGINAL_CLIPPED_INTEGRAL_BOUNDED_TWICE"
 
 
 private def dividedPower (n : ℕ) (x y : ℝ) : ℝ :=
@@ -217,7 +198,6 @@ private theorem integral_monomial (n : ℕ) (t : ℝ) :
   have hN : ((n + 1 : ℕ) : ℝ) ≠ 0 := by exact_mod_cast (Nat.succ_ne_zero n)
   exact (eq_div_iff hN).mpr ((mul_comm _ _).trans hI)
 
-run_cmd recordBoundary "MONOMIAL_PRIMITIVE_ON_REAL_INTERVAL"
 
 private def powerCoeff (c : Path) (n : ℕ) : ℝ :=
   (2 * ‖c‖) ^ n / (Nat.factorial n : ℝ)
@@ -296,7 +276,6 @@ private theorem volterra_series_inverse (c : Path) :
   · rw [sub_mul, one_mul, hLeft]
     exact sub_eq_iff_eq_add.mpr hShift
 
-run_cmd recordBoundary "ACTUAL_FACTORIAL_POWERS_AND_TWO_SIDED_SERIES_INVERSE"
 
 
 theorem original_matrix_transport_has_its_Volterra_inverse :
@@ -377,8 +356,6 @@ let start := fun M : K => BoundedContinuousFunction.const (↥time) M;
     rw [hvPath] at h
     exact h.symm
 
-run_cmd recordBoundary "ORIGINAL_INTEGRAL_EQUATION_DERIVATIVE_AND_UNIQUENESS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalMatrixTransportHasItsVolterraInverse

@@ -16,20 +16,6 @@ set_option debug.skipKernelTC false
 namespace KnotHolonomy.ProofExecution20261113.S4NativeRadialGaussianEikonal
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B640:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_fa84c0451dee_B640_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B640" then
-    IO.FS.withFile "B640_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev coordBasis : OrthonormalBasis (Fin 4) ℝ E4 :=
   EuclideanSpace.basisFun (Fin 4) ℝ
@@ -61,7 +47,6 @@ private theorem phase_derivative (x v : E4) :
   simp only [smul_apply, smul_eq_mul, innerSL_apply_apply]
   ring
 
-run_cmd recordBoundary "EXACT_RADIAL_METRIC_AND_PHASE_DERIVATIVE"
 
 private theorem coordinate_divergence (J : E4 → ℝ) (x : E4)
     (hJ : DifferentiableAt ℝ J x) (hPos : 0 < J x) :
@@ -100,7 +85,6 @@ private theorem coordinate_divergence (J : E4 → ℝ) (x : E4)
   rw [hSum]
   field_simp [hPos.ne']
 
-run_cmd recordBoundary "EXACT_WEIGHTED_FOUR_COORDINATE_DIVERGENCE"
 
 private theorem half_density_transport (J : E4 → ℝ) (x : E4)
     (hJ : DifferentiableAt ℝ J x) (hPos : 0 < J x) :
@@ -119,7 +103,6 @@ private theorem half_density_transport (J : E4 → ℝ) (x : E4)
   field_simp [hPos.ne', hs]
   ring
 
-run_cmd recordBoundary "HALF_DENSITY_TRANSPORT_AND_NORMALIZATION"
 
 set_option linter.unusedTactic false in
 theorem original_radial_gaussian_has_exact_round_eikonal_and_leading_transport :
@@ -189,7 +172,6 @@ theorem original_radial_gaussian_has_exact_round_eikonal_and_leading_transport :
     (hJ.contDiffOn.sqrt (fun x hx => (hJPos x hx).ne')).inv
       (fun x hx => (Real.sqrt_pos.mpr (hJPos x hx)).ne')
   have hAZero : a 0 = 1 := by simp [a, J]
-  run_tac do liftM (recordBoundary "SAME_B635_B636_EXPONENTIAL_AND_ROUND_MEASURE")
   refine ⟨N, hNFormula, hNZero, hNAngle, hMeasure, hNSmooth, hJ, hASmooth, hAZero, ?_⟩
   intro D g x hx
   let L := fun q : V => fderiv ℝ (fun u : V => (expP u : E5)) q
@@ -221,7 +203,5 @@ theorem original_radial_gaussian_has_exact_round_eikonal_and_leading_transport :
   refine ⟨hJPos x hx, ?_, hGrad, hEnergy, hLap, hLead⟩
   exact inv_mul_cancel₀ (Real.sqrt_pos.mpr (hJPos x hx)).ne'
 
-run_cmd recordBoundary "EXACT_GAUSSIAN_WHOLE_THEOREM_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeRadialGaussianEikonal

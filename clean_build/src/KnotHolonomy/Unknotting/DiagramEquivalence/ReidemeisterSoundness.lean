@@ -2,7 +2,6 @@ import KnotHolonomy.Unknotting.DiagramEquivalence.DiagramMoves
 import KnotHolonomy.Unknotting.DiagramEquivalence.PlanarLift
 import KnotHolonomy.Unknotting.DiagramEquivalence.helperArcGluing
 import KnotHolonomy.Unknotting.DiagramEquivalence.HeightIndependence
-import KnotHolonomy.Unknotting.DiagramEquivalence.CurveImmersion
 
 /-!
 # Actual spatial geometry of the fixed Reidemeister models

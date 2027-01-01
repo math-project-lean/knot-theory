@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalObservedCurvatureConcentrationProducesTheSameSmallEnergyPlateau
-import KnotHolonomy.ProofExecution20261113.OriginalWeakAffineRescalingPreservesItsActualCurvatureMass
 
 noncomputable section
 open Filter Set MeasureTheory

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualCompactPageBoundaryAtlas
 import KnotHolonomy.ProofExecution20261021.Task0304ActualCompactConnectedPage
-import KnotHolonomy.ProofExecution20261021.Task0304ActualPacketSigmaConnected
 import Batteries.Tactic.OpenPrivate
 
 /-! M604 SOURCE ONLY. ONE original-P geometric bundle and ONE actual

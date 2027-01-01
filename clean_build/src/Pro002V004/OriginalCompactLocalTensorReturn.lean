@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002CompactSmoothNativeReturn
-import KnotHolonomy.ProofExecution20261113.AdjointTensorEvaluation
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
 noncomputable section

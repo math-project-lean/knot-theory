@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheSameTwoSpectralGapsAreFixedBeforeChoosingTheWeight
-import KnotHolonomy.ProofExecution20261113.OriginalASDHasItsActualSignedPhysicalEndCoordinates
 
 noncomputable section
 set_option autoImplicit false

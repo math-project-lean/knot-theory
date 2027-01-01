@@ -27,7 +27,6 @@ open scoped ENNReal
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 
-#eval IO.eprintln "NOT_PASS B388 BEGIN"
 
 private theorem opNormSq_le_sum_basis (L : E4 →L[ℝ] Coordinates) :
     ‖L‖ ^ 2 ≤ ∑ i : Fin 4, ‖L (basis i)‖ ^ 2 := by
@@ -59,7 +58,6 @@ private theorem opNormSq_le_sum_basis (L : E4 →L[ℝ] Coordinates) :
   rw [← Real.sq_sqrt hS]
   exact (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).mpr hL
 
-#eval IO.eprintln "NOT_PASS B388 OPERATOR_BOUND"
 
 private theorem direction_energy (v c w : Coordinates) (m a : ℝ)
     (hm : 0 ≤ m) (ha : 0 ≤ a) (hc : ‖c‖ ≤ m * a) (hw : w = v + c) :
@@ -94,7 +92,6 @@ private theorem conformal_lower_on_compact (K : Set E4) (hK : IsCompact K) :
   exact ⟨conformalFactor p, conformalFactor_positive p,
     fun x hx => hp (Set.mem_insert_of_mem _ hx)⟩
 
-#eval IO.eprintln "NOT_PASS B388 COMPACT_BOUND"
 
 theorem actual_standard_chart_first_jet_energy_controls_flat_energy :
     let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -220,6 +217,5 @@ theorem actual_standard_chart_first_jet_energy_controls_flat_energy :
   simpa only [Pi.add_apply, integral_add huint hDint, integral_const_mul,
     integral_add he₀ he₁] using hint
 
-#eval IO.eprintln "NOT_PASS B388 SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4StandardChartFirstJetEnergyComparison

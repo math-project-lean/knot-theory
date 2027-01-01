@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 4096
@@ -20,23 +20,6 @@ open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open scoped ContDiff MeasureTheory ENNReal Pointwise Convolution InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B266:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_440d02e40cdc_B266_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B266" then
-    IO.FS.withFile "B266_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coords := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev μ := (volume : Measure E4)
@@ -131,7 +114,6 @@ private theorem scaled_convolution (k : E4 → ℝ) (hk : ContDiff ℝ ∞ k)
     simpa only [q, dilatedKernel, smul_smul, inv_mul_cancel₀ hε.ne', one_smul] using
       hqInt.comp_smul hε.ne'
 
-run_cmd recordBoundary "SCALED_CONVOLUTION_SMOOTH_SUPPORT_END"
 
 private theorem integrable_weighted_inner (k : E4 → ℝ) (hk : Continuous k)
     (hkInt : Integrable k μ) (u : E4 → Coords) (hu : MemLp u 2 μ)
@@ -186,7 +168,6 @@ private theorem integrable_weighted_inner (k : E4 → ℝ) (hk : Continuous k)
   rw [Real.norm_of_nonneg hNonneg, ← hBoundIntegral z]
   exact integral_mono (hSlice z).norm (hBound z) (hLe z)
 
-run_cmd recordBoundary "PAIRING_JOINT_INTEGRABILITY_END"
 
 private theorem average_eq_toLp (k : E4 → ℝ) (hk : Continuous k) (hkCompact : HasCompactSupport k)
     (T : E4 → L2Coords →ₗᵢ[ℝ] L2Coords)
@@ -242,7 +223,6 @@ private theorem average_eq_toLp (k : E4 → ℝ) (hk : Continuous k) (hkCompact 
       rw [hx, inner_smul_right_eq_smul]
     _ = inner ℂ v (∫ z : E4, avg z ∂μ) := integral_inner hAvgInt v
 
-run_cmd recordBoundary "TRUE_LP_AVERAGE_REPRESENTATION_END"
 
 theorem four_coordinate_mollification_has_smooth_compact_representative :
     let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -269,8 +249,6 @@ theorem four_coordinate_mollification_has_smooth_compact_representative :
   exact ⟨hmSmooth, hmCompact, hmSupport, hm,
     average_eq_toLp k hk.continuous hkCompact T hT hTCont u hu ε hPoint hm⟩
 
-run_cmd recordBoundary "EXACT_NATIVE_COORDINATE_REPRESENTATION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4FourCoordinateL2MollifierRepresentation
 

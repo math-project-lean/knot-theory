@@ -20,17 +20,6 @@ private abbrev E4 := S4StereographicMetric.E4
 private abbrev Model := ASDSectors.SU2Model
 private abbrev Ambient (n : ℕ) := EuclideanSpace ℂ (Fin n)
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B803:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f0fe6473d766_B803_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private def physicalChart (c : Bool) : OpenPartialHomeomorph Sphere E4 :=
   if c then RoundS4CyclicGeometry.chartInfinityOPH else RoundS4CyclicGeometry.chartZeroOPH
@@ -71,7 +60,6 @@ private theorem sphereMap_mem_physical_source (c : Bool) (x : E4) :
   rw [← physicalChart_inverse c x]
   exact (physicalChart c).mapsTo_symm (by rw [physicalChart_target]; exact Set.mem_univ _)
 
-run_cmd recordBoundary "THE_ACTUAL_TWO_STEREOGRAPHIC_INVERSES"
 
 private theorem smooth_complex_composition (n : ℕ) :
     ContDiff ℝ ∞ (fun p : (Model →L[ℂ] Ambient n) × (Ambient n →L[ℂ] Model) =>
@@ -157,7 +145,6 @@ private theorem same_projection_rank_two (E : ASDSectors.NativeSU2Bundle.{u} Sph
     _ = Module.finrank ℂ Model := (t.linearEquivAt ℂ p hp).finrank_eq
     _ = 2 := finrank_euclideanSpace_fin
 
-run_cmd recordBoundary "SAME_J_R_PROJECTION_SMOOTH_RANK_TWO_AND_NATIVE_READBACK"
 
 set_option linter.unusedTactic false in
 theorem the_original_native_su2_has_the_same_frames_on_its_physical_four_balls :
@@ -242,7 +229,6 @@ theorem the_original_native_su2_has_the_same_frames_on_its_physical_four_balls :
         (fun p => Bundle.TotalSpace.mk' Model p (s i p)) V :=
     same_native_readback_smooth E n R (fun a => (hRead a).2) hV
       ((he i).contMDiffOn.comp ((physicalChart_on_source c).mono hVsource) hInvMaps)
-  run_tac do liftM (recordBoundary "B799_FRAME_AND_NATIVE_SECTIONS_ON_BOTH_ACTUAL_CHARTS")
   have hSRead (i : Fin 2) (x : X) : s i (q x) = R (q x) (e i x) := by
     dsimp only [s]
     rw [show physicalChart c (q x) = x from physicalChart_left_read c x]
@@ -279,6 +265,5 @@ theorem the_original_native_su2_has_the_same_frames_on_its_physical_four_balls :
           change J (q x) (R (q x) (J (q x) z)) = J (q x) z
           rw [hLeft]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeSU2HasTheSameFramesOnPhysicalFourBalls

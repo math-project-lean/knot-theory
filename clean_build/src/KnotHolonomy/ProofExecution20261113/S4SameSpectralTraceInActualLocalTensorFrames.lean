@@ -24,18 +24,6 @@ universe u
 
 set_option maxHeartbeats 2200000
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B725:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b26d05271782_B725_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem trace_in_two_frames
     {P F A H ι : Type*} [AddCommGroup P] [Module ℂ P] [FiniteDimensional ℂ P]
@@ -72,7 +60,6 @@ private theorem trace_in_two_frames
   change Matrix.trace (LinearMap.toMatrixAlgEquiv basis ((g * twisted) * matrixQ)) = _
   rw [map_mul, map_mul]
 
-run_cmd recordBoundary "TRACE_CYCLE_CONJUGATION_AND_MATRIX_PRODUCT"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedVariables false in
@@ -232,7 +219,6 @@ let grade := fun p : S4StereographicMetric.S4 =>
     apply (j y).injective
     rw [(j y).apply_symm_apply]
     exact (hJGrade (readP w.1) (readM w.2)).symm
-  run_tac do liftM (recordBoundary "ACTUAL_B719_FRAME_AND_FULL_B712_CHIRAL_READ")
   let liftQ (Q : F₈ →L[ℂ] F₈) : Fa →L[ℂ] Fa :=
     ((Gx.comp Xi.symm.toContinuousLinearEquiv.toContinuousLinearMap).comp Q).comp
       (Xi.toContinuousLinearEquiv.toContinuousLinearMap.comp Hy)
@@ -279,8 +265,6 @@ let grade := fun p : S4StereographicMetric.S4 =>
   rw [hId, LinearMap.id_comp, hReadId, mul_one] at h
   simpa only [readQ, hxy] using h
 
-run_cmd recordBoundary "ORIGINAL_GRADED_TWISTED_AND_DIAGONAL_TRACES"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameSpectralTraceInActualLocalTensorFrames

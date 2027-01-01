@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4ProjectedCoordinateCovariantDerivative
-import KnotHolonomy.ProofExecution20261113.S4ChiralCurvatureSelector
 
 noncomputable section
 
@@ -21,23 +20,6 @@ private abbrev S4 := S4StereographicMetric.S4
 private abbrev E5 := S4StereographicMetric.E5
 private abbrev M := S4ChiralCurvatureSelector.M
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B194:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5cf31a31a2a6_B194_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B194" then
-    IO.FS.withFile "B194_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def ambientBasis (i : Fin 5) : E5 := EuclideanSpace.single i (1 : ℝ)
 
@@ -87,7 +69,6 @@ private theorem projected_clifford_resolution (p : S4) (v : TangentSpace (𝓡 4
       simp_rw [← map_smul]
       rw [← map_sum, h]
 
-run_cmd recordBoundary "PROJECTED_CLIFFORD_RESOLUTION_END"
 
 private theorem projected_gram_diagonal (p : S4) (i : Fin 5) :
     S4StereographicMetric.roundInner p (projectedFrame p i) (projectedFrame p i) =
@@ -131,7 +112,6 @@ private theorem projection_gram_trace (p : S4) :
   rw [Finset.sum_sub_distrib, hUnit]
   norm_num
 
-run_cmd recordBoundary "PROJECTED_GRAM_TRACE_END"
 
 private theorem clifford_square (p : S4) (v : TangentSpace (𝓡 4) p) :
     S4NativeClifford.nativeClifford p v * S4NativeClifford.nativeClifford p v =
@@ -173,7 +153,6 @@ private theorem clifford_curvature_term (A B : M) (a b g : ℂ)
   rw [mul_smul_comm, mul_sub, hABAB, hABBA]
   first | module
 
-run_cmd recordBoundary "CLIFFORD_CURVATURE_ALGEBRA_END"
 
 theorem projected_finite_spin_curvature_contraction :
 ∀ (p : S4StereographicMetric.S4),
@@ -233,7 +212,5 @@ let c := fun j : Fin 5 => S4NativeClifford.nativeClifford p (X j);
   rw [hSum, hDiagonal, hGram]
   first | module
 
-run_cmd recordBoundary "PROJECTED_FINITE_CONTRACTION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ProjectedFiniteSpinCurvatureContraction

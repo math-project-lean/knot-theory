@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOffAxisAgreementAlreadyForcesDeckCovarianceOnTheWholeBall
-import KnotHolonomy.ProofExecution20261113.OriginalAxisBallScalarOneFormsHaveTheirActualLocalPrimitive
 
 noncomputable section
 open Set Filter Function Manifold

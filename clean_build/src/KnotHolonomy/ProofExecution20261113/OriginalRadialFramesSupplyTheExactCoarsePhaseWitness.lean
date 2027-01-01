@@ -15,24 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalRadialFramesSupplyTheExact
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B888:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f04dfaba3c9c_B888_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B888" then
-    IO.FS.withFile "B888_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 theorem the_original_radial_frames_supply_the_exact_coarse_phase_witness :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -155,8 +137,6 @@ let Q := fun (ν : ℕ) (x : E4) => (!₂[x 0,x 1,(power ν (z4 x)).re,(power ν
     ν q T hT axisProj hq D N₀ P₀ hOpenD hP₀ hLeftInv hRightInv hAxis hQ
     O₀ h phase hO₀ hO₀D hPhaseSmooth hPhaseValue y hy
 
-run_cmd recordBoundary "EXACT_PHYSICAL_PULLBACK_DIAGONAL_PHASE_AND_COARSE_GERM"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRadialFramesSupplyTheExactCoarsePhaseWitness

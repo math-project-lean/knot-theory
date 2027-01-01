@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.TargetActualMeridian
-import KnotHolonomy.Family.KnotExteriorPolarCoordinates
 import KnotHolonomy.ProofContracts20261013.RepresentationPreferredLongitude
 import KnotHolonomy.ProofExecution20261018.Task0204ReflectionPeripheral
 import Mathlib.Analysis.Convex.Contractible
@@ -29,12 +28,6 @@ open KnotHolonomy.Handoff20261011
 open KnotHolonomy.Handoff20261011.TargetActualMeridian
 open KnotHolonomy.Handoff20261011.TargetConvention
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_geometry_core"
-  IO.FS.writeFile "_tmp_boundary_geometry_core/stage_00.txt" "ELAB_STAGE_00_IMPORTS_AND_OPTIONS\n"
-  IO.println "ELAB_STAGE_00_IMPORTS_AND_OPTIONS"
-  (← IO.getStdout).flush
-
 /-- Abstract typed geometric step: the actual wrapper below supplies its core action.
 Keeping e abstract prevents unfolding the large movie while checking continuity. -/
 private theorem uniform_tube_radius_of_core_action
@@ -63,12 +56,6 @@ private theorem uniform_tube_radius_of_core_action
   intro z v hv
   exact hgood (mem_zeroSection_thickening (z, v) a (lt_of_le_of_lt hv hra))
 
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_geometry_core"
-  IO.FS.writeFile "_tmp_boundary_geometry_core/stage_01.txt" "ELAB_STAGE_01_TYPED_UNIFORM_GEOMETRY\n"
-  IO.println "ELAB_STAGE_01_TYPED_UNIFORM_GEOMETRY"
-  (← IO.getStdout).flush
-
 /-- The only core-action instance here is the original actual movie and clock. -/
 theorem exists_actual_movie_uniform_tube_radius (m : ℕ) (hm : 2 ≤ m) :
     ∃ r : ℝ, 0 < r ∧ r ≤ (actualComparisonSourceRadius m hm : ℝ) ∧
@@ -84,12 +71,6 @@ theorem exists_actual_movie_uniform_tube_radius (m : ℕ) (hm : 2 ≤ m) :
     (actualEndpointSphereDiffeomorph_pointwise m hm)
     (actualComparisonSourceRadius m hm) (actualComparisonSourceRadius m hm).property.1
     (actualComparisonSourceRadius m hm).property.2
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_geometry_core"
-  IO.FS.writeFile "_tmp_boundary_geometry_core/stage_02.txt" "ELAB_STAGE_02_ACTUAL_UNIFORM_WRAPPER\n"
-  IO.println "ELAB_STAGE_02_ACTUAL_UNIFORM_WRAPPER"
-  (← IO.getStdout).flush
 
 open KnotHolonomy.Family.KnotExteriorRetraction
 open KnotHolonomy.Family.KnotExteriorPolarCoordinates
@@ -129,12 +110,6 @@ theorem tubeDeformation_one_eq_boundary (K : KnotType.Representative)
     have h1 : ((1 : unitInterval) : ℝ) = 1 := rfl
     simp only [radialVector, radialLength, h1, sub_self, zero_mul, zero_add, one_mul,
       div_eq_mul_inv, smul_smul]
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_geometry_core"
-  IO.FS.writeFile "_tmp_boundary_geometry_core/stage_02A.txt" "ELAB_STAGE_02A_POLAR_CONVERTER\n"
-  IO.println "ELAB_STAGE_02A_POLAR_CONVERTER"
-  (← IO.getStdout).flush
 
 theorem actual_sourceDiffeomorph_one (m : ℕ) :
     TwoBoxSourceClock.sourceDiffeomorph m 1 = 1 := by
@@ -206,12 +181,6 @@ private theorem actualClockLoop_class (m : ℕ) :
   change Path.Homotopic.Quotient.mk (actualClockLoop m) =
     Path.Homotopic.Quotient.mk positiveLoop
   exact Path.Homotopic.Quotient.eq.mpr (actualClockLoop_homotopic m)
-
-#eval do
-  IO.FS.createDirAll "_tmp_boundary_geometry_core"
-  IO.FS.writeFile "_tmp_boundary_geometry_core/stage_02B.txt" "ELAB_STAGE_02B_ACTUAL_CLOCK_POSITIVE_LOOP\n"
-  IO.println "ELAB_STAGE_02B_ACTUAL_CLOCK_POSITIVE_LOOP"
-  (← IO.getStdout).flush
 
 #check exists_actual_movie_uniform_tube_radius
 #check tubeTorusMap

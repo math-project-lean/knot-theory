@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocallyFiniteNativeJetPatchesSumInTheSameClosedDomain
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientHigherJetL4Products
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientGlobalSobolevBounds
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -15,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeConnectionJetProd
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1477:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_90a2c2e2693f_B1477_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS"
 
 private theorem zero_bound_on_closure {P V H : Type*} [MeasurableSpace P]
     [NormedAddCommGroup V] [NormedAddCommGroup H] (μ : Measure P)
@@ -145,7 +131,6 @@ private theorem bounded_measured_bilinear
       simp only [ENNReal.toReal_mul, toReal_enorm, ENNReal.toReal_ofReal (norm_nonneg _)])
   exact ⟨P₀.mkContinuous₂ (C.toReal * ‖B‖) hNorm, hNorm, hq⟩
 
-run_cmd recordBoundary "MEASURED_LINEAR_AND_BILINEAR_MAPS"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -314,7 +299,6 @@ theorem the_actual_higher_connection_and_scalar_jet_products_are_bounded_includi
         B (a.val.ofLp iA q) (u.val.ofLp iU q)
       rfl
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_higher_connection_and_scalar_jet_products_are_bounded_including_the_highest_connection_slot
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeConnectionJetProductsIncludeTheirHighestOrderTerm

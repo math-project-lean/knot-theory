@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.NormalConeCover
-import KnotHolonomy.Dots.Development.ReferenceConnection.SourceForm
-import KnotHolonomy.Dots.Development.SmoothTorusDescent.LocalLift
 
 /-! The literal logarithmic-polar parametrization of the existing punctured
 tube source. The source circle, oriented normal plane and native model are kept.

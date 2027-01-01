@@ -18,20 +18,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4NativeRoundGaussianConvolution
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B634:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_70102e4b4771_B634_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B634" then
-    IO.FS.withFile "B634_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev roundAngle (x y : S4) : ℝ := InnerProductGeometry.angle (x : E5) (y : E5)
 
@@ -150,7 +136,6 @@ private theorem chord_controls_chart (c : Bool) {x y : E4}
     (mul_le_mul (hden hx) (hden hy) (denominator_positive y).le (by norm_num : (0 : ℝ) ≤ 2)).trans_eq (by norm_num)
   nlinarith only [mul_le_mul_of_nonneg_left hd (sq_nonneg (dist x y))]
 
-run_cmd recordBoundary "ANGLE_AND_EXACT_STEREOGRAPHIC_CHORD"
 
 private theorem shifted_gaussian4 (a : ℝ) (ha : 0 < a) (p : E4) :
     Integrable (fun q : E4 => Real.exp (-(‖q-p‖ ^ 2) / (4*a))) (volume : Measure E4) ∧
@@ -185,7 +170,6 @@ private theorem shifted_gaussian4 (a : ℝ) (ha : 0 < a) (p : E4) :
     field_simp [ha.ne']
   rw [hb', mul_pow]
 
-run_cmd recordBoundary "FOUR_DIMENSIONAL_SHIFTED_GAUSSIAN"
 
 private def hemisphere (c : Bool) : Set S4 :=
   if c then {p | (p : E5) 0 < 0} else {p | 0 ≤ (p : E5) 0}
@@ -309,7 +293,6 @@ private theorem mass_round_gaussian (a : ℝ) (ha : 0 < a) (p : S4) :
       add_le_add hA hB
     _ = _ := by ring
 
-run_cmd recordBoundary "SAME_B212_MEASURE_ONE_GAUSSIAN_MASS"
 
 private theorem weighted_angle_bound {c s t A B D : ℝ}
     (hc : 0 < c) (hs : 0 < s) (ht : 0 < t)
@@ -401,7 +384,6 @@ private theorem gaussian_convolution_bound (c s t : ℝ) (x y : S4)
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hScale hConst) hFactor
     _ = _ := by change centerFactor * _ = _ * centerFactor; ring
 
-run_cmd recordBoundary "WEIGHTED_TWO_TIME_CONVOLUTION"
 
 theorem original_round_volume_has_uniform_gaussian_mass_and_convolution :
     let d := fun (x y : S4) => InnerProductGeometry.angle (x : E5) (y : E5)
@@ -426,7 +408,5 @@ theorem original_round_volume_has_uniform_gaussian_mass_and_convolution :
   · intro x z y
     exact InnerProductGeometry.angle_le_angle_add_angle (x : E5) (z : E5) (y : E5)
 
-run_cmd recordBoundary "SAME_ROUND_GAUSSIAN_THEOREM_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeRoundGaussianConvolution

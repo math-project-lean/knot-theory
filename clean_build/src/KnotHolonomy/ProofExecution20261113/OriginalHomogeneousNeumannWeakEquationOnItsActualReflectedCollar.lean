@@ -12,14 +12,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalHomogeneousNeumannWeakEquationOnItsActualReflectedCollar
 
-#eval IO.eprintln "B970:START:NOT_PASS"
 
 -- The local pull and pairing estimates follow the published B963 proof.
 private abbrev X := S4StereographicMetric.E4
@@ -436,7 +435,6 @@ private theorem pull_test_finite_energy {r : ℝ} {O : OMap} (hK : K r ⊆ U)
         integrable_finsetSum _ (fun j _ => hInt i j))]
       exact Finset.sum_congr rfl (fun i _ => integral_finsetSum _ (fun j _ => hInt i j))
 
-#eval IO.eprintln "B970:PHYSICAL_SMOOTH_ENERGY_ON_THE_SAME_HALF:NOT_PASS"
 
 private theorem collar_weak_equation {r : ℝ} {O : OMap} (hr : 0 < r) (hK : K r ⊆ U)
     (hImage : F O '' P r ⊆ B)
@@ -518,7 +516,6 @@ private theorem collar_weak_equation {r : ℝ} {O : OMap} (hr : 0 < r) (hK : K r
       congrArg Neg.neg (integral_congr_ae (EventuallyEq.rfl.mul hVeq))
     _ = _ := congrArg Neg.neg (hForce f)
 
-#eval IO.eprintln "B970:WEAK_PULLBACK_AND_ORIGINAL_FORCING:NOT_PASS"
 
 theorem the_original_zero_flux_neumann_jet_obeys_the_same_reflected_collar_equation :
 let E4 := S4StereographicMetric.E4;
@@ -646,6 +643,5 @@ let E4 := S4StereographicMetric.E4;
   exact ⟨hW, hVe, hFe, hGe, fun φ hφ hφC hφQ => (hFull φ hφ hφC hφQ).1,
     fun φ hφ hφC hφQ => (hFull φ hφ hφC hφQ).2⟩
 
-#eval IO.eprintln "B970:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalHomogeneousNeumannWeakEquationOnItsActualReflectedCollar

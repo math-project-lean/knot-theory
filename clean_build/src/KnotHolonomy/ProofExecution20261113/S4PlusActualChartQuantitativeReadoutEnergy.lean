@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4NativeSmoothMeasuredCovariantJet
 import KnotHolonomy.ProofExecution20261113.S4NativeChartSupportedRawEnergy
@@ -72,20 +71,6 @@ private abbrev flatVolume : Measure E4 := volume
 private abbrev ChartL2 := Lp Coordinates 2 flatVolume
 private abbrev roundMeasure := S4RoundVolume.roundVolume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B498:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bc1d0072ac01_B498_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B498" then
-    IO.FS.withFile "B498_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem plus_actual_native_chart_readout_quantitative_first_jet_energy :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -199,8 +184,6 @@ theorem plus_actual_native_chart_readout_quantitative_first_jet_energy :
       ∀ i x, jetReadout σ i x = fderiv ℝ (readout σ) x (basis i) + conn i x (readout σ x) := by
     have h := hJets σ hsmooth.contMDiffOn hsupp
     exact ⟨h.1, h.2.1, h.2.2.1, fun i => (h.2.2.2.1 i).2.2, h.2.2.2.2⟩
-  run_tac do
-    liftM (recordBoundary "ORIGINAL_SMOOTH_JET")
   have hMeasured :=
     (S4NativeSmoothMeasuredCovariantJet.smooth_native_sections_and_covariant_jets_are_round_L2
       E A hA hC).1
@@ -244,13 +227,9 @@ theorem plus_actual_native_chart_readout_quantitative_first_jet_energy :
       exact (ae_all_iff.mpr hw).mono fun x hx => by
         have hxi (i : Fin 4) : w i x = jetReadout σ i x := hx i
         simp only [hxi]
-  run_tac do
-    liftM (recordBoundary "EXACT_NATIVE_WEIGHTED_ENERGY")
   obtain ⟨N, hN, hFlatEnergy⟩ :=
     S4StandardChartFirstJetEnergyComparison.actual_standard_chart_first_jet_energy_controls_flat_energy
       K M hK hM
-  run_tac do
-    liftM (recordBoundary "FIXED_CHART_ENERGY_CONSTANT")
   have hEnergyBound (σ : (p : S4) → V p) (hsmooth : smooth σ) (hsupp : supported σ) :
       ContDiff ℝ ∞ (readout σ) ∧ Function.support (readout σ) ⊆ K ∧
       MemLp (readout σ) 2 flatVolume ∧
@@ -276,6 +255,5 @@ theorem plus_actual_native_chart_readout_quantitative_first_jet_energy :
       _ = _ := by rw [← hRaw.1, hJetIntegral]
   exact ⟨N, hN, hEnergyBound⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4PlusActualChartQuantitativeReadoutEnergy

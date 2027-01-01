@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryColumns
 import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryCoordinateSmooth
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
-import KnotHolonomy.ProofExecution20261113.RoundS4CyclicGeometry
-import KnotHolonomy.ProofExecution20261113.S4StereographicTransitionPositive
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
 noncomputable section
@@ -59,23 +56,6 @@ private abbrev E4 := S4StereographicMetric.E4
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B254:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_00064525bc80_B254_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B254" then
-    IO.FS.withFile "B254_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def stereographicChart : Bool → OpenPartialHomeomorph S4 E4
   | false => RoundS4CyclicGeometry.chartZeroOPH
@@ -102,7 +82,6 @@ private theorem stereographicChart_smooth (chart : Bool) :
   · exact RoundS4CyclicGeometry.chartZeroOPH_smooth
   · exact RoundS4CyclicGeometry.chartInfinityOPH_smooth
 
-run_cmd recordBoundary "ORIGINAL_CHART_END"
 
 private theorem global_test_from_chart
     {V : S4 → Type u} [∀ p, NormedAddCommGroup (V p)]
@@ -190,7 +169,6 @@ private theorem global_test_from_chart
     · have hNot : x ∉ tsupport φ := fun hx => hmem ⟨mem_source x, hSupport hx⟩
       simp [τ, hmem, image_eq_zero_of_notMem_tsupport hNot]
 
-run_cmd recordBoundary "COMPACT_EXTENSION_END"
 
 theorem twistedPlus_global_compact_chart_test :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -237,7 +215,6 @@ theorem twistedPlus_global_compact_chart_test :
     (S4TwistedUnitaryCoordinateSmooth.twistedPlus_unitary_coordinate_smooth E a b).2 chart
 
 
-run_cmd recordBoundary "PLUS_NATIVE_TEST_END"
 
 theorem twistedMinus_global_compact_chart_test :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -284,7 +261,5 @@ theorem twistedMinus_global_compact_chart_test :
     (S4TwistedUnitaryCoordinateSmooth.twistedMinus_unitary_coordinate_smooth E a b).2 chart
 
 
-run_cmd recordBoundary "MINUS_NATIVE_TEST_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedChartCompactTests

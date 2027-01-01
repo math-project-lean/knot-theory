@@ -21,18 +21,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1327:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d76fbf011ea1_B1327_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -115,7 +103,6 @@ private def literalOriginalJudgment : Prop :=
               (((fun z : Off => (Read x).1 z.val 0) =ᵐ[mOff] fun z => Change z (v (pc z))) ↔
               ((fun p : P => x.val.ofLp 0 p) =ᵐ[μ.restrict Phys] v))
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 open scoped InnerProductSpace
 
@@ -183,7 +170,6 @@ private theorem ae_eq_from_two_lp_limits {P Q Z A B H : Type*}
     ((hC z).tendsto _).comp (hzB.comp hs.tendsto_atTop)
   exact tendsto_nhds_unique hLeft (hRight.congr fun i => (hz (r (s i))).symm)
 
-run_cmd recordBoundary "ACTUAL_RANK_ZERO_REINDEX_AND_AE_LIMIT_TRANSPORT"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -246,7 +232,6 @@ theorem the_same_full_cover_h2_read_identifies_the_exact_completed_physical_zero
     rw [hCFC]
     change C.fiberIsometry z ((cfc (pc z)).symm (cfc (pc z) (T (pc z) 0))) = _
     rw [LinearIsometryEquiv.symm_apply_apply]
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_FIBER_CFC_INVERSE_AND_COVER_ISOMETRY")
   refine ⟨Change,hChange,?_⟩
   let inc : Off → V := Subtype.val
   let fullOff := Measure.comap inc (volume : Measure V)
@@ -300,7 +285,6 @@ theorem the_same_full_cover_h2_read_identifies_the_exact_completed_physical_zero
     change Measure.map (Subtype.val : Off → V) (Measure.comap (Subtype.val : Off → V) mQ) ≪ mQ
     rw [map_comap_subtype_coe hOffOpen.measurableSet]
     exact Measure.restrict_le_self.absolutelyContinuous
-  run_tac liftM (recordBoundary "ACTUAL_B1175_SATURATED_RESTRICTED_PUSH_AND_B1281_POSITIVE_DENSITY")
   intro X hX Read hRead
   let embed : Core → Jnative := ASDDomains.jetMap E J S.atlas g μ Aref Dref 0 2
   let nativeZero (x : X) : Lp J0 2 μ := x.val.ofLp 0
@@ -339,7 +323,6 @@ theorem the_same_full_cover_h2_read_identifies_the_exact_completed_physical_zero
     have hTheta := hValue z (0 : Fin 0 → V)
     refine hTheta.trans (congrArg (fun v => C.fiberIsometry z (a.val.val (pc z) v)) ?_)
     exact Subsingleton.elim _ _
-  run_tac liftM (recordBoundary "SAME_ACTUAL_CORE_REPRESENTATIVES_IN_BOTH_READS")
   have hZero : ∀ x : X, (fun z : Off => coverZero x (inc z) 0) =ᵐ[mOff]
       fun z => Change z (nativeZero x (pc z)) := by
     intro x
@@ -377,7 +360,6 @@ theorem the_same_full_cover_h2_read_identifies_the_exact_completed_physical_zero
       (nativeZero x : P → J0) =ᵐ[μ.restrict Phys] v := by
     have hwt := ae_eq_iff_after_pushforward hMP hA hB
     exact ⟨fun ha => hwt.mp (hWeighted.ae_le ha),fun ha => hmOff.ae_le (hwt.mpr ha)⟩
-  run_tac liftM (recordBoundary "SAME_SIMULTANEOUS_CORE_LIMITS_AND_SATURATED_PHYSICAL_AE_IFF")
   constructor
   · intro h
     apply hIff.mp
@@ -390,7 +372,6 @@ theorem the_same_full_cover_h2_read_identifies_the_exact_completed_physical_zero
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_full_cover_h2_read_identifies_the_exact_completed_physical_zero_jet
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompletedFullCoverReadIdentifiesItsActualPhysicalZeroJet

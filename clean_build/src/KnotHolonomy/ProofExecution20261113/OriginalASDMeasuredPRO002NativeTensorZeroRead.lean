@@ -1,9 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002NativeSelectedCoverZeroRead
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmNativeSourceH1Read
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherWeightOperators
-import KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholmNativeHigherLocalRellich
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherActualCoverZeroIdentification
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherFullAxisNativeClosure
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle
@@ -140,7 +135,6 @@ def SameNativeTensorFlatFullCoverZeroReadExpected
               coord ∘ originalOrbifoldTensorLift S.bundle C p a.val.val (a.property s)) ∧
           SameActualNativeFlatZeroRead S hGeom s p k Q coord J
 
-#eval IO.eprintln "V004 native zero: full expected type elaborated"
 
 theorem same_native_tensor_has_the_actual_flat_full_cover_zero_read
     {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -201,6 +195,5 @@ theorem same_native_tensor_has_the_actual_flat_full_cover_zero_read
   filter_upwards [hLiteral x] with z hz
   exact hz.trans (hPoint z (J x z.val))
 
-#eval IO.eprintln "V004 native zero: original full-cover proof elaborated"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002NativeTensorZeroRead

@@ -12,18 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDLowLaplacianReadsEveryA
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1075:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_102063ef2ddf_B1075_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open OriginalASDScalarLaplacianPerturbationInActualCFCJets
 open OriginalASDSmoothScalarL2BelongsToItsLiteralOrderZeroTarget
@@ -106,7 +94,6 @@ private theorem weight_memLp
     rw [norm_smul]
     exact mul_le_mul_of_nonneg_right (hle q) (norm_nonneg _)
 
-run_cmd recordBoundary "ACTUAL_BOUNDED_FIRST_JET_SCALAR_PRODUCT_MAPS"
 
 set_option linter.style.haveILetI false in
 private theorem nativeOneFormJetProduct
@@ -171,7 +158,6 @@ private theorem nativeOneFormJetProduct
   rw [hv V hV,hv T hT,hTail,hXq,hYq] at hprod
   exact hprod
 
-run_cmd recordBoundary "ORIGINAL_NATIVE_ONEFORM_FIRST_JET_PRODUCT"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -338,7 +324,6 @@ theorem the_same_original_low_operator_reads_the_actual_laplacian_of_every_smoot
   obtain ⟨B, hB, hdφ, hdlog, hzeroth, hdφBound, hdlogBound, hzerothBound⟩ :=
     same_original_raw_supplies_actual_normalized_weight_coefficients S hS hW
       (fun q => (hFrames q).2.2.2) hLift region hOpen hRegion
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_WEIGHT_AND_BOUNDED_NORMALIZED_COEFFICIENTS")
   have hSmoothA : CovariantSobolev.SmoothTensor Adj aRef :=
     original_actual_adjoint_connection_difference_oneform_is_native_smooth E J model Aref Dref aRef DA
   let aNorm := normalize 1 aRef
@@ -417,7 +402,6 @@ theorem the_same_original_low_operator_reads_the_actual_laplacian_of_every_smoot
       weight_memLp φ hφ.continuous.measurable.aestronglyMeasurable hφBound aN1 hA1N
     exact (memLp_congr_ae (Eventually.of_forall hJetProduct)).mpr (hMain.add hMul)
   let a1Lp := hA1Bound.toLp a1
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_AREF_LINFTY_AND_PHYSICAL_FIRST_JET_L4")
   obtain ⟨Kmix, Kdiv, _, _, hPerturbation⟩ :=
     same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_value S
   obtain ⟨F, _, hF, _, _⟩ := original_carrier_full_jet_clm E J S.atlas g μ Aref Dref hS.volume
@@ -461,7 +445,6 @@ theorem the_same_original_low_operator_reads_the_actual_laplacian_of_every_smoot
   let pertM := Mix.comp Grad
   let pertQ := Mix.comp (QuadInner.comp Z0)
   let Npert := pertD + (2 : ℝ) • pertM + pertQ
-  run_tac liftM (recordBoundary "ACTUAL_BOUNDED_REFERENCE_AND_THREE_PERTURBATION_COMPONENT_MAPS")
   let qnorm (T : Tensor 0) := Jt 0 0 (normalize 0 T)
   let Difference (T : Tensor 0) : Tensor 0 := ΔA T - Δref T
   have hRefRead (x : X) (T : Tensor 0) (hT : CovariantSobolev.SmoothTensor Adj T)
@@ -555,10 +538,8 @@ theorem the_same_original_low_operator_reads_the_actual_laplacian_of_every_smoot
     exact he.symm.trans (congrArg (fun U₀ =>
       CovariantWeakSobolev.weightedTensor Adj g b (fun p => (φ p)⁻¹) (Difference U₀) q)
       (hRecover 0 T))
-  run_tac liftM (recordBoundary "EXACT_NORMALIZED_PHYSICAL_DELTA_VALUES_ON_ALL_SMOOTH_REALIZATIONS")
   let read0 (T : Tensor 0) : P → Jet r 0 0 :=
     CovariantWeakSobolev.weightedTensor Adj g b (fun _ : P => 1) T
-  run_tac liftM (recordBoundary "LITERAL_ORDER_ZERO_COEFFICIENT_READOUT_BOUND")
   have hScalarMult (d : P → ℝ) (T : Tensor 0) (q : P) :
       read0 (fun p => d p • T p) q = d q • read0 T q := by
     change CovariantWeakSobolev.weightedTensor Adj g b (fun _ : P => 1) (fun p => d p • T p) q =
@@ -587,7 +568,6 @@ theorem the_same_original_low_operator_reads_the_actual_laplacian_of_every_smoot
     have he := congrArg (fun x : Jet r 0 0 => x (0,j)) h
     change 1 * (R (T q 0)) j = 1 * (R (U q 0)) j at he
     simpa only [one_mul] using he
-  run_tac liftM (recordBoundary "UNSCALED_PHYSICAL_FIBER_READOUT_IDENTIFIES_VALUES")
   let InCore := ASDDomains.OrbifoldCore E J S.atlas g μ Aref Dref 0 2
   let core (c : InCore) := encX.symm (ASDDomains.ofCore E J S.atlas g μ Aref Dref 0 2 c)
   let corePhys (c : InCore) : Tensor 0 := fun q => φ q • c.val.val q
@@ -604,7 +584,6 @@ theorem the_same_original_low_operator_reads_the_actual_laplacian_of_every_smoot
       (ASDDomains.ofCore E J S.atlas g μ Aref Dref 0 2 c)) q) = Jt 0 0 c.val.val q at hq
     change read0 (fun p => φ p • c.val.val p) q = _
     rw [hScalarMult, hq, hJetRead0]
-  run_tac liftM (recordBoundary "PHYSICAL_SMOOTH_CORE_HAS_ACTUAL_SOURCE_REALIZATION")
   have hDense : DenseRange core := original_core_dense_in_carrier E J S.atlas g μ Aref Dref 0 2 X encX
   obtain ⟨Z, left, _, _, hZClosed, hZ, hLeft, _, _⟩ :=
     original_zero_order_carrier_has_coefficient_dual E J S.atlas g μ Aref Dref hS.volume
@@ -624,7 +603,6 @@ theorem the_same_original_low_operator_reads_the_actual_laplacian_of_every_smoot
     let args := fun j : Fin 0 => chartFrame q z (idx j)
     let Lin := (trivializationAt Adj AdjV q).continuousLinearEquivAt ℝ p hz.2
     exact map_sub Lin (ΔA T p args) (Δref T p args)
-  run_tac liftM (recordBoundary "ACTUAL_DENSE_INPUT_AND_CLOSED_ORDER_ZERO_TARGET")
   have hLiftMap (N : X →L[ℝ] Lp (Jet r 0 0) 2 μ) (D : Tensor 0 → Tensor 0)
       (hSmoothD : ∀ T, CovariantSobolev.SmoothTensor Adj T → CovariantSobolev.SmoothTensor Adj (D T))
       (hN : ∀ (x : X) (T : Tensor 0), CovariantSobolev.SmoothTensor Adj T →
@@ -664,7 +642,6 @@ theorem the_same_original_low_operator_reads_the_actual_laplacian_of_every_smoot
     rw [hy, he, hq, hUnscale]
   obtain ⟨Lref, hLref⟩ := hLiftMap Nref Δref hSmoothRef hRefRead
   obtain ⟨Pert, hPert⟩ := hLiftMap Npert Difference hSmoothPert hPertRead
-  run_tac liftM (recordBoundary "BOTH_ACTUAL_AMBIENT_MAPS_LIFTED_TO_THE_SAME_Y")
   refine ⟨Lref + Pert, Lref, Pert, rfl, ?_⟩
   intro x T hXT hx
   filter_upwards [hLref x T hXT hx, hPert x T hXT hx] with q hR hP
@@ -678,7 +655,5 @@ theorem the_same_original_low_operator_reads_the_actual_laplacian_of_every_smoot
   rw [hR, hP]
   abel
 
-run_cmd recordBoundary "EXACT_LOW_OPERATOR_READS_EVERY_SMOOTH_PHYSICAL_REPRESENTATIVE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLowLaplacianReadsEveryActualSmoothGraphRepresentative

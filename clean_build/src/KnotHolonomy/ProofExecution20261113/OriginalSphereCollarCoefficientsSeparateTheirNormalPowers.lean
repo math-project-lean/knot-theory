@@ -11,7 +11,6 @@ set_option maxHeartbeats 12000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalSphereCollarCoefficientsSeparateTheirNormalPowers
 
-#eval IO.eprintln "B979:START:NOT_PASS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -159,7 +158,6 @@ private theorem gram_entry (O : OMap) {z : X} (hz : z ∈ U) (i j : Fin 4) :
         (1 - t z) * (1 - t z) * G O (tang z) i j
       exact (mul_assoc _ _ _).symm
 
-#eval IO.eprintln "B979:SAME_TANGENTIAL_COLUMNS_AND_GRAM:NOT_PASS"
 
 private theorem scale_pos {a : ℝ} (ha : 0 < a) (i : Fin 4) : 0 < scale a i := by
   by_cases hi : i = n
@@ -223,7 +221,6 @@ private theorem gram_powers (O : OMap) {z : X} (hz : z ∈ U) :
   change Real.sqrt (G O z).det = a^3 * Real.sqrt (G O (tang z)).det
   rw [hD, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (pow_nonneg ha.le _)]
 
-#eval IO.eprintln "B979:TRUE_NONSINGULAR_INVERSE_AND_POSITIVE_VOLUME:NOT_PASS"
 
 private theorem inverse_normal_gram (O : OMap) {z : X} (hz : z ∈ U) :
     ((G O z)⁻¹) n n = 1 ∧
@@ -290,7 +287,6 @@ private theorem folded_weights (O : OMap) (z : X) (hz : fold z ∈ U) :
     simp only [A, (hInv.2 i hi).1, (hInv.2 i hi).2, mul_zero, and_self]
   · rw [A, hInv.1, mul_one, hV]
 
-#eval IO.eprintln "B979:ACTUAL_FOLD_WEIGHTS_AND_ZERO_MIXED_ENTRIES:NOT_PASS"
 
 theorem the_same_original_sphere_collar_metric_inverse_and_reflection_separate_their_exact_normal_powers :
 let E4 := S4StereographicMetric.E4;
@@ -329,6 +325,5 @@ let E4 := S4StereographicMetric.E4;
   intro E4 b₀ n₀ t₀ tang₀ U₀ θ₀ F₀ D₀ G₀ v₀ I₀ A₀ s₀ fold₀ O
   exact ⟨fun z hz => gram_powers O hz, fun z hz => folded_weights O z hz⟩
 
-#eval IO.eprintln "B979:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalSphereCollarCoefficientsSeparateTheirNormalPowers

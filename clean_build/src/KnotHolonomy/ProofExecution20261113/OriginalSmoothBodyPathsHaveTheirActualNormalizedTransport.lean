@@ -1,7 +1,6 @@
 import Lean
 import KnotHolonomy.ProofExecution20261113.OriginalCompactInteriorHolonomyNativeSupport
 import KnotHolonomy.ProofExecution20261113.OriginalAtlasRadialTransportGivesItsSameGlobalSU2Frame
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualRegularEndShiftConstructsTheSupportedNativeValue
 
 noncomputable section
 open Set Filter Function Manifold Bundle Module

@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularCovariantJetsAre
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1420:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_63e31a67180a_B1420_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 private abbrev coordD {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -187,7 +175,6 @@ private theorem next_ordered_coefficients {V F G H : Type*}
       sum_move_direction (fun a j w => A a x (coordD d a (coeff j w) x (read j w x)))]
     abel
 
-run_cmd recordBoundary "ORDERED_FULL_LEIBNIZ_AND_FIRST_DIRECTION_REINDEXING"
 
 private def rectangularMatrixOperator {I J : Type*} [Fintype I] [Fintype J] [DecidableEq J] :
     Matrix I J ℝ →L[ℝ] (EuclideanSpace ℝ J →L[ℝ] EuclideanSpace ℝ I) :=
@@ -240,7 +227,6 @@ private theorem coefficient_compact_bound {V F G : Type*}
           (mul_le_mul_of_nonneg_right (hC j w) (norm_nonneg _))
     _ = _ := by simp only [Finset.mul_sum]
 
-run_cmd recordBoundary "SMOOTH_RECTANGULAR_OPERATOR_AND_COMPACT_COEFFICIENT_BOUND"
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in
@@ -401,7 +387,5 @@ theorem the_same_original_regular_covariant_jets_are_finite_smooth_ordered_coord
   exact ⟨C,hSmooth,hRep,fun T hT z hz => hNative k T hT z hz,
     coefficient_compact_bound C hSmooth⟩
 
-run_cmd recordBoundary "LITERAL_NATIVE_RANK_AND_ORDERED_COMBINATION"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularCovariantJetsAreTheActualFiniteCoordinateOperators

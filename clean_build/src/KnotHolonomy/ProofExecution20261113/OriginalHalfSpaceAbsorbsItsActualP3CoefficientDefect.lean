@@ -34,7 +34,7 @@ def curlTransport (J R : Jets) (A : Coefficients) : Prop :=
   ∀ i j, ∀ᵐ x ∂halfVolume,
     curl J i j x = ∑ k : Fin 4, ∑ l : Fin 4, (A k i x * A l j x) • R k l x
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 100000

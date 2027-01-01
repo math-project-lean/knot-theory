@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSphereCollarReturnsTheActualPhysicalWeakHessian
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannSolutionHasItsPhysicalMixedBoundaryJets
-import KnotHolonomy.ProofExecution20261113.OriginalPositiveHalfWeakDirectionalJetHasFiniteSmoothProductRule
 
 noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -15,12 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNeumannBoundaryJetsReturnT
 
 open scoped BigOperators
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1007:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_THREE_PUBLISHED_CARTESIAN_JET_PARENTS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -612,7 +605,6 @@ private theorem weak_push_product {P Q K V : Set X} (hP : IsOpen P) (hQ : IsOpen
         simp only [d,hd,zero_apply,mul_zero])
   exact hl.symm.trans (hLimit.trans (congrArg Neg.neg hr))
 
-run_cmd recordBoundary "SAME_COMPACT_TEST_WEAK_PUSHFORWARD"
 
 private abbrev n : Fin 4 := 3
 private abbrev Dir := {i : Fin 4 // i ≠ n}
@@ -981,7 +973,6 @@ let E4 := S4StereographicMetric.E4;
     inv_map_bound hP.measurableSet hFm hJm (fun z hz => hLeft z (hPU hz))
       (fun z hz => (hWeight z (hPK hz)).2.1) hMeasure
   have hMapAC : Measure.map J ξ ≪ σ := Measure.absolutelyContinuous_of_le_smul hBound
-  run_tac liftM (recordBoundary "ACTUAL_COLLAR_INVERSE_AND_RESTRICTED_VOLUME")
 
   let first (j : Fin 4) (z : E4) :=
     ∑ i : Fin 4, H u₀ i (F O z) * inner ℝ (D O z (b₀ j)) (b₀ i)
@@ -1049,7 +1040,6 @@ let E4 := S4StereographicMetric.E4;
       (hZMword p.2 hSmall.le)
       (fun i => hZMword (p.2 ++ [i]) (by simp only [List.length_append, List.length_singleton]; omega))
       (hZWword p.2 hSmall)
-  run_tac liftM (recordBoundary "EXACT_FINITE_CARTESIAN_CHAIN_EXPANSION")
 
   refine ⟨hQ,hQB,fun y hy => hLeft y (hPU hy),fun x hx => hRight x (hQV hx),
     Z,vp,hZ0,hZM,hZW,?_,?_,fun w _ => EventuallyEq.rfl,hMem,hWeak⟩
@@ -1066,6 +1056,5 @@ let E4 := S4StereographicMetric.E4;
     rw [evaluate_single,hRead i x hQx]
     exact Finset.sum_congr rfl fun j _ => congrArg (c j i x * ·) (hx j)
 
-run_cmd recordBoundary "SAME_ORIGINAL_PHYSICAL_CARTESIAN_JETS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNeumannBoundaryJetsReturnToTheSamePhysicalCartesianChart

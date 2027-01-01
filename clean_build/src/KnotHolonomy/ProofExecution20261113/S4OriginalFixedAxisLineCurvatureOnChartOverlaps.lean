@@ -16,17 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4OriginalFixedAxisLineCurvatureOn
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B763:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0b89fd32a1c0_B763_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev Model := ASDSectors.SU2Model
@@ -74,7 +63,6 @@ private theorem smooth_tangent_with_value
   obtain ⟨X, hX, hv⟩ := smooth_section_with_value e p hp v
   exact ⟨⟨X, hX⟩, hv⟩
 
-run_cmd recordBoundary "TRUE_GLOBAL_SECTION_AND_TANGENT_EXTENSIONS"
 
 private theorem read_euclidean_matrix (A : Mat2) :
     LinearMap.toMatrixAlgEquiv (EuclideanSpace.basisFun (Fin 2) ℂ).toBasis
@@ -108,7 +96,6 @@ private theorem shifted_trace_of_diagonal (a b : ℂ) (F : Mat2) :
   rw [hShift]
   simp [Matrix.trace_fin_two, Matrix.diagonal_mul]
 
-run_cmd recordBoundary "MATRIX_TRACE_AND_ORDERED_DIAGONAL"
 
 set_option linter.unusedTactic false in
 theorem the_original_ordered_line_curvature_agrees_on_chart_overlaps :
@@ -186,7 +173,6 @@ T * U = 1 ∧ U * T = 1 ∧ Mb = T * Ma * U ∧
     intro z
     change br (g (bS z)) = br (aS (ar (g (aS (ar (bS z))))))
     simp only [haL]
-  run_tac do liftM (recordBoundary "SAME_DECK_ACTION_AND_INVERSE_FRAME_MAPS")
   refine ⟨hTU, hUT, hMb, ?_⟩
   intro v w Fa Fb
   obtain ⟨X, hX⟩ := smooth_tangent_with_value p v
@@ -226,7 +212,6 @@ T * U = 1 ∧ U * T = 1 ∧ Mb = T * Ma * U ∧
       _ = mat (br.comp aS) * mat (Matrix.toEuclideanLin Fa) * mat (ar.comp bS) := by
         rw [hComp, map_mul, map_mul]
       _ = T * Fa * U := by rw [show mat (Matrix.toEuclideanLin Fa) = Fa from read_euclidean_matrix Fa]
-  run_tac do liftM (recordBoundary "ONE_ORIGINAL_COMMUTATOR_IN_THE_TWO_CHARTS")
   have hTrace (eigOther : ℂ) :
       Matrix.trace ((Mb - eigOther • (1 : Mat2)) * Fb) =
         Matrix.trace ((Ma - eigOther • (1 : Mat2)) * Fa) :=
@@ -237,7 +222,5 @@ T * U = 1 ∧ U * T = 1 ∧ Mb = T * Ma * U ∧
   simp only [hMaDiag, hMbDiag, shifted_trace_of_diagonal] at h
   exact mul_left_cancel₀ (sub_ne_zero.mpr hne) h
 
-run_cmd recordBoundary "SAME_ORDERED_EIGENLINE_COMPONENT"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OriginalFixedAxisLineCurvatureOnChartOverlaps

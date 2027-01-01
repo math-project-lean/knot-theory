@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeArclengthCoverPullsBackTheSameBoundaryMetric
-import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthEndCoverHasItsActualLocalInverse
-import KnotHolonomy.ProofExecution20261113.OriginalASDOffAxisEndHasItsActualSmoothTimeFirstChartTransition
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameFullCoverHasItsActualReciprocalWeightCoefficients
 
 noncomputable section
@@ -22,18 +20,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1296:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7e9071545232_B1296_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -80,7 +66,6 @@ private def literalOriginalJudgment : Prop :=
               m z v w = inner ℝ (fderiv ℝ (fun q : V => e q) z v)
                 (fderiv ℝ (fun q : V => e q) z w)
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev V4 := Model 4
 private abbrev V3 := Model 3
@@ -130,7 +115,6 @@ private theorem cast_is_same_vector {M : Type u} [TopologicalSpace M] [ChartedSp
   subst y
   rfl
 
-run_cmd recordBoundary "ACTUAL_BOUNDARY_AND_DEPENDENT_TANGENT_INVERSE"
 
 set_option linter.style.haveILetI false in
 private theorem actual_product_at_cover {K : Representative} {disk : ImmersedDisk K}
@@ -216,7 +200,6 @@ private theorem actual_product_at_cover {K : Representative} {disk : ImmersedDis
           (ASDGeometry.endKnot (K := K) e) (ν : ℝ) y uS vS) hb
   rw [hA, add_comm]
 
-run_cmd recordBoundary "ACTUAL_PRODUCT_END_METRIC_ON_THE_SAME_COVER_TANGENTS"
 
 
 private def spatialPart : V4 →L[ℝ] V3 :=
@@ -248,7 +231,6 @@ private theorem boundary_derivative_of_spatial_branch {K : Representative}
   rw [mfderiv_comp x hP hM.mdifferentiableAt, hM.mfderiv] at hNative
   exact (congrArg (fun A => A ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm v)) hNative).symm
 
-run_cmd recordBoundary "TRUE_TIME_FIRST_INNER_AND_SPATIAL_GERM_DERIVATIVE"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -262,7 +244,6 @@ theorem the_real_time_first_arclength_branch_pulls_back_the_same_full_cover_metr
   refine ⟨gc, ?_⟩
   intro m
   refine ⟨hMetric, ?_⟩
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_COVER_TENSOR_METRIC")
   intro side Kb B em base c R hR Ω p x y t hx hy ht hPoint
   have hν : ν ≠ 0 := Nat.ne_of_gt hGeom.metric.1
   obtain ⟨O,b,τ,a,hO,hxO,hOZ,hbx,hτx,hRead,hb,_,_,hD,hTransition⟩ :=
@@ -302,7 +283,6 @@ theorem the_real_time_first_arclength_branch_pulls_back_the_same_full_cover_metr
     rw [hBoundary z hz]
     exact hr.2.1.symm
   refine ⟨e,τ,hxe,(fun _ hz => hOZ (heO hz)),hAtX,hτx,he,heInv,hValues,?_⟩
-  run_tac liftM (recordBoundary "SAME_B1285_TIME_BRANCH_AND_B1289_ARCLENGTH_INVERSE")
   obtain ⟨hΩ,hP,hArclengthMetric⟩ :=
     OriginalASDNativeArclengthCoverPullsBackTheSameBoundaryMetric.the_actual_arclength_cover_pulls_back_the_patched_end_metric_to_the_euclidean_metric
       Kb ν hν base c R hR
@@ -361,7 +341,6 @@ theorem the_real_time_first_arclength_branch_pulls_back_the_same_full_cover_metr
       congrArg₂ (· + ·) hSpace (congrArg₂ (· * ·) (hTime v).symm (hTime w).symm)
     _ = _ := (inner_split_time_first (D v) (D w)).symm
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_real_time_first_arclength_branch_pulls_back_the_same_full_cover_metric
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualTimeFirstArclengthTransitionIsALocalMetricIsometry

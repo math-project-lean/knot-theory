@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeHighPatchesReturn
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1472:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_83b233fa62ae_B1472_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem two_slot_norm_le {A B : Type} [NormedAddCommGroup A] [NormedAddCommGroup B]
     (z : WithLp 2 (A × B)) : ‖z‖ ≤ ‖z.ofLp.1‖ + ‖z.ofLp.2‖ := by
@@ -40,7 +28,6 @@ private theorem patch_bound_from_square {A : Type} [NormedAddCommGroup A]
   apply (sq_le_sq₀ (norm_nonneg v) (mul_nonneg (by norm_num) ha)).mp
   exact hv.trans ((mul_le_mul_of_nonneg_left hS (by norm_num)).trans (by nlinarith only [sq_nonneg a]))
 
-run_cmd recordBoundary "END_SQUARE_AND_PRODUCT_BOUND"
 
 set_option linter.unusedVariables false in
 set_option linter.unusedTactic false in
@@ -190,7 +177,6 @@ theorem the_same_native_body_and_two_end_high_returns_assemble_the_original_scal
   have hToXlow : Function.Injective toXlow := by
     intro x y hh
     exact hRestrictInj 2 k h2 ((hXlowCanon x).symm.trans (hh.trans (hXlowCanon y)))
-  run_tac liftM (recordBoundary "CANONICAL_ZERO_AND_LOW_SLOT_RESTRICTIONS")
   let Hd := WithLp 2 (X k × ℝ)
   let Ld := WithLp 2 (X 2 × ℝ)
   let low (y : X h) := (Rlow.symm (toLow y)).ofLp
@@ -245,7 +231,6 @@ theorem the_same_native_body_and_two_end_high_returns_assemble_the_original_scal
         _ = (β q + σ false q + σ true q) • z q := by rw [add_smul, add_smul]
         _ = _ := by rw [hOne q, one_smul]
     exact ⟨total,hZeroRead,hTotalNorm⟩
-  run_tac liftM (recordBoundary "SAME_TWO_END_SUMS_AND_BODY_RECOVER_NATIVE_ZERO")
   let C := 5 * D + ‖cart‖
   have hC : 0 < C := add_pos_of_pos_of_nonneg (mul_pos (by norm_num) hD) (norm_nonneg cart)
   have hCandidate (y : X h) :
@@ -293,7 +278,6 @@ theorem the_same_native_body_and_two_end_high_returns_assemble_the_original_scal
       (LinearMap.range_eq_top.mpr hHighSurj)
   have hRhigh : Rhigh.toContinuousLinearMap = Ghigh :=
     ContinuousLinearEquiv.coe_ofBijective _ _ _
-  run_tac liftM (recordBoundary "SAME_GHIGH_BIJECTIVE_ON_THE_NATIVE_DOMAINS")
   refine ⟨Rhigh,C,hRhigh,hC,?_⟩
   intro y ly hy
   obtain ⟨d,hd,hx,hb,hn,hzero⟩ := hCandidate y
@@ -312,7 +296,5 @@ theorem the_same_native_body_and_two_end_high_returns_assemble_the_original_scal
     (hXlowCanon hy.1).symm.trans hXmatch
   exact (hPhys 2 k h2 hy.1 T).mp (hLower.symm ▸ hT)
 
-run_cmd recordBoundary "EXACT_GLOBAL_HIGH_INVERSE_AND_PHYSICAL_REALIZATION"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeHighPatchesReturnTheSameGlobalScalarInverse

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedDirac
 import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivativeRegularity
-import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordSmooth
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Analysis.Calculus.ContDiff.Comp
@@ -9,18 +8,6 @@ noncomputable section
 set_option Elab.async false
 -- Append observable boundary rows in the queue work directory during batch runs.
 -- In resident mode the worker directory has its own Lean notification stream.
-private def b162Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B162:{stage}:NOT_PASS {stamp}"
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a094a42f7d49_B162_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd b162Boundary "AFTER_IMPORTS"
 
 open Set Function Bundle Manifold Topology Filter Module
 open scoped BigOperators InnerProductSpace Manifold ContDiff Topology TensorProduct
@@ -37,20 +24,17 @@ private abbrev E5 := S4StereographicMetric.E5
 private abbrev S4 := S4StereographicMetric.S4
 universe u
 
-run_cmd b162Boundary "OPEN_SCOPE_READY"
 
 -- The actual chart extension and orthogonal projection in the ambient model.
 private def chartExtension (p₀ : S4) : E5 → E4 :=
   fun x => (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) 4
     (ne_zero_of_mem_unit_sphere (-p₀))).repr (stereoToFun ((-p₀ : S4) : E5) x)
 
-run_cmd b162Boundary "CHART_EXTENSION_DEF_DONE"
 
 private theorem chartExtension_eq_chart (p₀ q : S4) :
     chartExtension p₀ (q : E5) = chartAt E4 p₀ q := by
   rfl
 
-run_cmd b162Boundary "CHART_EXTENSION_RFL_DONE"
 
 private theorem chartExtension_smooth_at (p₀ q : S4)
     (hq : q ∈ (chartAt E4 p₀).source) :
@@ -69,7 +53,6 @@ private theorem chartExtension_smooth_at (p₀ q : S4)
   exact ((OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) 4
     (ne_zero_of_mem_unit_sphere (-p₀))).repr.contDiff.contDiffAt.comp (q : E5) hs)
 
-run_cmd b162Boundary "CHART_EXTENSION_SMOOTH_DONE"
 
 private def ambientProjection (q : S4) : E5 →L[ℝ] E5 :=
   ContinuousLinearMap.id ℝ E5 - (innerSL ℝ (q : E5)).smulRight (q : E5)
@@ -78,7 +61,6 @@ private theorem ambientProjection_apply (q : S4) (z : E5) :
     ambientProjection q z = z - (inner ℝ (q : E5) z) • (q : E5) := by
   rfl
 
-run_cmd b162Boundary "AMBIENT_PROJECTION_VALUE_DONE"
 
 private theorem ambientProjection_smooth :
     ContMDiff (𝓡 4) 𝓘(ℝ, E5 →L[ℝ] E5) ∞ ambientProjection := by
@@ -95,7 +77,6 @@ private theorem ambientProjection_smooth :
     exact hb.contMDiff.comp hi
   exact contMDiff_const.sub hrank
 
-run_cmd b162Boundary "AMBIENT_PROJECTION_SMOOTH_DONE"
 
 -- Phase C: the native target trivialization is the derivative of the
 -- actual stereographic chart, and the projection is the B126 projection.
@@ -123,7 +104,6 @@ private theorem projection_in_chart (p₀ q : S4)
     KnotHolonomy.ProofExecution20261113.S4OutwardNativeOrientation.ambientColumn] using
     congrArg (fderiv ℝ (chartExtension p₀) (q : E5)) hp
 
-run_cmd b162Boundary "PROJECTED_FIELD"
 
 
 theorem projected_constant_field_smooth (z : E5) :
@@ -148,7 +128,6 @@ theorem projected_constant_field_smooth (z : E5) :
     (by simpa using hq)]
   exact projection_in_chart p₀ q hq z
 
-run_cmd b162Boundary "PROJECTED_FIELD_DONE"
 
 open S4NativeProjectedConnection S4TwistedClifford S4TwistedCliffordSmooth S4TwistedCovariantDerivative
 open S4TwistedDiracContraction S4TwistedDirac
@@ -169,7 +148,6 @@ attribute [local instance]
   KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction.plusConstContinuous
   KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction.minusConstContinuous
 
-run_cmd b162Boundary "SMOOTH_SECTIONS"
 
 theorem dirac_smooth_sections :
 (∀ (E : ASDSectors.NativeSU2Bundle.{u} S4) (A : CovariantDerivative (𝓡 4) ASDSectors.SU2Model E.Fiber),
@@ -276,7 +254,6 @@ ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ,TensorModel)) ∞ (fun p : S4 => Bund
       exact congrFun (congrFun (congrFun (contraction_data_values.2.2) E) p) _
     simpa only [heq] using hsum
 
-run_cmd b162Boundary "DATA_PLUS"
 
 def diracSmoothPlus :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4) (A : CovariantDerivative (𝓡 4) ASDSectors.SU2Model E.Fiber),
@@ -323,7 +300,6 @@ ContMDiffSection (𝓡 4) TensorModel ∞ (TwistedPlus E) →ₗ[ℝ] ContMDiffS
       exact (cliffordContractPlus E p).map_smul_of_tower r _
   }
 
-run_cmd b162Boundary "PLUS_RECORD_DEF_DONE"
 
 private theorem diracSmoothPlus_literal_record :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4) (A : CovariantDerivative (𝓡 4) ASDSectors.SU2Model E.Fiber),
@@ -361,7 +337,6 @@ diracSmoothPlus E A hA hC = {
   intro E A hA hC
   rfl
 
-run_cmd b162Boundary "DATA_MINUS"
 
 def diracSmoothMinus :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4) (A : CovariantDerivative (𝓡 4) ASDSectors.SU2Model E.Fiber),
@@ -408,7 +383,6 @@ ContMDiffSection (𝓡 4) TensorModel ∞ (TwistedMinus E) →ₗ[ℝ] ContMDiff
       exact (cliffordContractMinus E p).map_smul_of_tower r _
   }
 
-run_cmd b162Boundary "MINUS_RECORD_DEF_DONE"
 
 private theorem diracSmoothMinus_literal_record :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4) (A : CovariantDerivative (𝓡 4) ASDSectors.SU2Model E.Fiber),
@@ -446,7 +420,6 @@ diracSmoothMinus E A hA hC = {
   intro E A hA hC
   rfl
 
-run_cmd b162Boundary "DATA_VALUES"
 
 
 theorem dirac_smooth_data_values :
@@ -488,7 +461,6 @@ letI := S4TwistedComplexVectorBundle.minusComplexVectorBundle E;
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
 
-run_cmd b162Boundary "SOURCE_EOF"
 
 
 -- Restore the original proof-local dictionaries for the appended exact contract applications.
@@ -509,4 +481,3 @@ attribute [local instance]
   KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction.plusConstContinuous
   KnotHolonomy.ProofExecution20261113.S4TwistedDiracContraction.minusConstContinuous
 
-run_cmd b162Boundary "EXPECTED_DICTIONARIES_READY"

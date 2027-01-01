@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeProjectedConnection
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 import KnotHolonomy.ProofExecution20261113.S4NativeSmoothMeasuredCovariantJet
 import KnotHolonomy.ProofExecution20261113.S4SquaredPartitionInNativeCoordinateFrames
@@ -37,23 +36,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4NativeGlobalSmoothH1Approximatio
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B280:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a952fb944546_B280_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B280" then
-    IO.FS.withFile "B280_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ := S4RoundVolume.roundVolume
 
@@ -114,7 +96,6 @@ private theorem raw_subtraction {R H : Type*} [AddCommGroup H] {W : S4 → Type*
   filter_upwards [hva, hvn] with p hp hp'
   rw [hp, hp', sub_eq_add_neg]
 
-run_cmd recordBoundary "RAW_FINITE_SUM_AND_SUBTRACTION_END"
 
 section Gluing
 
@@ -173,7 +154,6 @@ private def PatchApproximation (D : CovariantDerivative (𝓡 4) TensorModel V)
     Tendsto (fun n : ℕ => ∫ p : S4, ∑ i : Fin 5, ‖(jₙ n).1 p (X p i) -
       j₀.1 p (X p i)‖ ^ 2 ∂μ) atTop (𝓝 (0 : ℝ))
 
-run_cmd recordBoundary "NATIVE_PATCH_AND_COVARIANT_SUM_END"
 
 private theorem glue_patches [∀ p, NormedSpace ℂ (V p)]
     [gS : NormedAddCommGroup (Sec V)] [gJ : NormedAddCommGroup (Jet V)]
@@ -324,7 +304,6 @@ private theorem glue_patches [∀ p, NormedSpace ℂ (V p)]
 
 end Gluing
 
-run_cmd recordBoundary "SAME_ROUND_GRAPH_NORM_GLUING_END"
 
 theorem twistedPlus_weak_graph_has_global_smooth_approximation :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -439,7 +418,6 @@ theorem twistedPlus_weak_graph_has_global_smooth_approximation :
   exact glue_patches D hRaw.1 s j ψ hψ hPartition hCancel hPatch
     hSAdd hSScale hSNorm hJAdd hJScale hJNorm
 
-run_cmd recordBoundary "PLUS_EXACT_GLOBAL_SMOOTH_H1_APPROXIMATION_END"
 
 theorem twistedMinus_weak_graph_has_global_smooth_approximation :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -554,8 +532,6 @@ theorem twistedMinus_weak_graph_has_global_smooth_approximation :
   exact glue_patches D hRaw.2 s j ψ hψ hPartition hCancel hPatch
     hSAdd hSScale hSNorm hJAdd hJScale hJNorm
 
-run_cmd recordBoundary "MINUS_EXACT_GLOBAL_SMOOTH_H1_APPROXIMATION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeGlobalSmoothH1Approximation
 

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002OrdinaryActualRowsAssembly
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002OrdinaryPeriodicRowIdentification
-import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002OrdinaryNativeBoundsAssembly
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredPRO002OrdinaryPhysicalSourceRead
 
 /- Exact ordinary source return, supported forward row, and Fourier germs. -/

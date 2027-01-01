@@ -25,18 +25,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SamePhysicalCutoffLeadingHeatHas
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B782:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2776ea32d0ca_B782_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "ORIGINAL_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -195,7 +183,6 @@ let b₀ := S4StereographicMetric.basis;
     W₀ = cutoff • L (U₀ ζ) →
     LinearMap.trace ℂ Fa (Ga.toLinearMap.comp ((Tpow r y).toLinearMap.comp W₀.toLinearMap)) = 0
 := by
-  run_tac do liftM (recordBoundary "ORIGINAL_PROOF_ENTER")
   intro S4 E θ
   letI := (plusRealPrebundle E).totalSpaceTopology
   letI := (minusRealPrebundle E).totalSpaceTopology
@@ -223,7 +210,6 @@ let b₀ := S4StereographicMetric.basis;
   have hFrameY (v w : C) : Jy (Xi (WithLp.toLp 2 (v,w))) = columns y v w :=
     (DFunLike.congr_fun hJy (Xi (WithLp.toLp 2 (v,w)))).trans
       ((hJValues (0,u₀) hOrigin v w).trans (congrArg (fun q => columns q v w) hNy))
-  run_tac do liftM (recordBoundary "EXACT_TWO_POINT_NATIVE_FRAME_VALUES")
   obtain ⟨_,_,dr,_,hTwoPoint⟩ :=
     S4SameCutHeatCoefficientsInTheActualTwoPointFrames.the_same_cut_radial_heat_coefficients_have_their_actual_two_point_traces.{u}
       E θ d P M hP hM n IP IM JP JM XiA hJP hJM T Tpow hT hZero hRec r hr
@@ -246,7 +232,6 @@ let b₀ := S4StereographicMetric.basis;
     change Jx.toContinuousLinearMap.comp ((cutoff • U₀ ζ).comp Jy.symm.toContinuousLinearMap) =
       (J ζ).comp ((cutoff • U₀ ζ).comp (Jinv (0,ζ.2)))
     rw [hJx, hInverse]
-  run_tac do liftM (recordBoundary "ACTUAL_B762_ORIGINAL_CUT_BLOCK_AND_GAUGE")
 
   obtain ⟨_,_,_,_,_,_,_,_,_,hVanishing⟩ :=
     S4SameRadialLeadingCoefficientInItsTwistedTrace.the_same_cutoff_leading_coefficient_has_zero_twisted_trace.{u}
@@ -263,11 +248,8 @@ let b₀ := S4StereographicMetric.basis;
       Matrix.trace (grade (p ζ.2) * Matrix.kronecker (S4AmbientClifford.U ang) gauge * matrixRead Q) = 0 :=
     hVanishing center Bcenter hAxis hOrient he₂ he₃ hOrtho ρ φ ang hρ hρHigh
       ζ hζ hPolarAtBase hRotAtBase gauge
-  run_tac do liftM (recordBoundary "ACTUAL_B748_SAME_PHYSICAL_RADIAL_TRACE_ZERO")
   rw [hTrace,hBlock,← hBase]
   exact hNative
 
-run_cmd recordBoundary "ORIGINAL_CUT_LEADING_CYCLIC_TRACE_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SamePhysicalCutoffLeadingHeatHasZeroCyclicTrace

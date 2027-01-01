@@ -4,7 +4,6 @@ import KnotHolonomy.ProofExecution20261021.Task0304CollarGermBoundaryNonzero
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeBoundaryH2Zero
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeH2Consequences
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalRFKernelSelfPairZero
-import KnotHolonomy.ProofExecution20261021.Task0304RetainedIntegralH1
 import Batteries.Tactic.OpenPrivate
 
 /-! SOURCE-ONLY terminal for the original genus-zero contradiction.

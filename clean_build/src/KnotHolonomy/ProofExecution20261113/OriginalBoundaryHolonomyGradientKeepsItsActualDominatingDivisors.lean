@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.CobordismPerturbationData
-import KnotHolonomy.FullContracts20261013.FloerPerturbations
 import Mathlib.Analysis.Normed.Lp.lpSpace
 
 /-!

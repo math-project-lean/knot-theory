@@ -1,6 +1,5 @@
 import KnotHolonomy.Geometry.SurfaceOuterCollarField
 import KnotHolonomy.Geometry.SurfaceNativeBandProduct
-import TauCeti.Geometry.Manifold.IntegralCurve.Flow
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv

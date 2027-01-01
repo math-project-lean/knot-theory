@@ -26,17 +26,6 @@ private abbrev Space := Lp ℂ 2 (volume : Measure Torus)
 private abbrev Seq := lp (fun _ : Mode => ℂ) 2
 private abbrev FB : HilbertBasis Mode ℂ Space := UnitAddTorus.mFourierBasis
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1141:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_33bd8a0d3c2e_B1141_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem diagonal_on_modes (m : Mode → ℂ) {C : ℝ} (hC : 0 ≤ C)
     (hBound : ∀ k, ‖m k‖ ≤ C) :
@@ -187,7 +176,6 @@ private theorem exact_normal_laplacian (J : Space →L[ℂ] Space)
       ring
     _ = _ := by rw [hJ,valueWeight,← mul_assoc,mul_inv_cancel₀ (modeWeight_ne_zero k),one_mul]
 
-run_cmd recordBoundary "LITERAL_FOURIER_DIAGONALS_AND_PERIODIC_INVERSE_CHECKED"
 
 private def spatialConj : Space →L[ℝ] Space :=
   (RCLike.conjLIE (K := ℂ)).toLinearIsometry.toContinuousLinearMap.compLpL 2
@@ -255,7 +243,6 @@ private theorem secondWeight_neg (i j : Fin 4) (k : Mode) :
     secondWeight i j (-k) = conj (secondWeight i j k) := by
   simp only [secondWeight,physicalFrequency_neg,valueWeight_neg,map_mul]
 
-run_cmd recordBoundary "ACTUAL_CONJUGATE_MODE_SYMMETRY_CHECKED"
 
 private theorem operator_tendsto_of_norm
     (C : ℕ → Space →L[ℂ] Space) (T : Space →L[ℂ] Space)
@@ -337,7 +324,6 @@ private theorem compact_from_fourier_derivatives (T : Space →L[ℂ] Space)
     operator_tendsto_of_norm U T _ (by simpa only [mul_zero] using tendsto_const_nhds.mul hRate) hEst
   exact isCompactOperator_of_tendsto hLim (.of_forall fun n => (hPC n).comp_clm T)
 
-run_cmd recordBoundary "ACTUAL_FOURIER_BOX_TAIL_AND_COMPACTNESS_CHECKED"
 
 theorem the_frozen_scalar_body_laplacian_has_the_literal_periodic_H2_inverse :
 letI : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩;
@@ -384,7 +370,5 @@ let q := fun k : Fin 4 → ℤ => 1 + ∑ i : Fin 4, (k i : ℝ)^2;
     fun i => diagonal_preserves_real (D i) (firstWeight i) (firstWeight_neg i) (hD i) f hf,
     fun i j => diagonal_preserves_real (H i j) (secondWeight i j) (secondWeight_neg i j) (hH i j) f hf⟩
 
-run_cmd recordBoundary "ACTUAL_FROZEN_SCALAR_BODY_RESOLVENT_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyFrozenPeriodicResolvent

@@ -1,8 +1,6 @@
 import KnotHolonomy.Geometry.SurfaceTopologicalClassification
 import KnotHolonomy.Geometry.SurfaceClassificationNativeBoundary
 import KnotHolonomy.Geometry.SurfaceTopologicalOrientation
-import KnotHolonomy.Geometry.SurfaceClassificationHomology
-import KnotHolonomy.Geometry.SurfaceGenusUniverse
 import Mathlib.Analysis.Complex.Circle
 import Mathlib.Topology.Connected.TotallyDisconnected
 

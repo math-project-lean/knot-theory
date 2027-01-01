@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalNormalChartOverlapHasItsActualCompactCurvatureDefect
-import KnotHolonomy.ProofExecution20261113.OriginalCompletedNormalConnectionHasItsActualCompactChartCurvature
-import KnotHolonomy.ProofExecution20261113.CompletionScalarNormalReadout
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas

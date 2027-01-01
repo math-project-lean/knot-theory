@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold MeasureTheory BigOperators InnerProductSpace ENNReal Matrix Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 320000
@@ -25,12 +25,6 @@ local instance fourLpNormedFact : Fact (1 ≤ (4 : ℝ≥0∞)) := ⟨by norm_nu
 
 private abbrev Jet (r p k : ℕ) := CovariantSobolev.JetValue (n := 4) (r := r) p k
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1142:{stage}:NOT_PASS {← IO.monoMsNow}"
-  err.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem ae_bound_of_memLp_top
     {P E : Type*} [MeasurableSpace P] [NormedAddCommGroup E]
@@ -283,7 +277,6 @@ theorem the_same_original_weighted_connection_perturbation_is_compact :
     (memLp_congr_ae (hAJet ⟨1, by omega⟩)).mp
       (same_original_raw_actual_Sobolev_higher_jet_memLp_four S hS 1 1 (S.order - 1)
         hAOrder A.val)
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_COEFFICIENTS_READY")
 
   obtain ⟨Kmix, Kdiv, _, _, hPerturbation⟩ :=
     same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_value S
@@ -341,7 +334,6 @@ theorem the_same_original_weighted_connection_perturbation_is_compact :
   let Pert : X →L[ℝ] Lp J0 2 μ := Div + (2 : ℝ) • Mix + (2 : ℝ) • Log + Quad
   have hPert : IsCompactOperator Pert :=
     ((hDivC.add (hMixC.smul (2 : ℝ))).add (hLogC.smul (2 : ℝ))).add hQuadC
-  run_tac liftM (recordBoundary "SAME_COMPACT_AMBIENT_DIFFERENCE")
   let qnorm (T : Tensor 0) : P → J0 :=
     CovariantWeakSobolev.weightedTensor Adj g b (fun q => (φ q)⁻¹) T
   let idx : Fin 2 → Fin 3 := fun j => ⟨j.val, Nat.lt_trans j.isLt (by decide)⟩
@@ -391,7 +383,6 @@ theorem the_same_original_weighted_connection_perturbation_is_compact :
       Kdiv (a1 q) (Jt 0 0 U q) + (2 : ℝ) • Kmix (a0 q) (gradNative q) +
         Kmix (a0 q) (C₁ (a0 q) (Jt 0 0 U q)) at hvalue
     rw [hvalue, ← hGradient q, map_add, smul_add, ← add_assoc]
-  run_tac liftM (recordBoundary "SAME_LITERAL_SMOOTH_CORE_PERTURBATION")
   obtain ⟨Z, left, _, _, _, hZ, hLeft, _, _⟩ :=
     original_zero_order_carrier_has_coefficient_dual E J S.atlas g μ Aref Dref hS.volume
       0 φ hNe Y encY readY hPhysY hLinearY
@@ -459,6 +450,5 @@ theorem the_same_original_weighted_connection_perturbation_is_compact :
   rw [← hLift]
   exact hPert.clm_comp left
 
-run_cmd recordBoundary "EXACT_ORIGINAL_DIFFERENCE_COMPACT"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarConnectionPerturbationIsCompactOnTheSameGraph

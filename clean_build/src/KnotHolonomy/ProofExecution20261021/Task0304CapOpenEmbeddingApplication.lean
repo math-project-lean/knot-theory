@@ -1,13 +1,10 @@
 import KnotHolonomy.ProofExecution20261021.Task0304SamePacketExistingGeometryReuse
-import KnotHolonomy.ProofExecution20261021.Task0304PhysicalCompactSeifertBundle
 import KnotHolonomy.ProofExecution20261021.Task0304SameSigmaControlledPhysicalChart
-import KnotHolonomy.Handoff20261011.ClassicalGenusComparison
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.LinearAlgebra.Determinant
-import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 
 open Set Function _root_.Topology
 open scoped _root_.Topology Manifold ContDiff

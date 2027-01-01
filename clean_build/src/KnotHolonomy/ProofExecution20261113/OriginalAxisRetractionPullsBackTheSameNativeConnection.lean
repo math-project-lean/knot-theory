@@ -18,12 +18,6 @@ universe u v
 open Filter
 open scoped _root_.Topology
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B896:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B804_B872_B850_PARENTS"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev E4 := S4StereographicMetric.E4
@@ -93,7 +87,6 @@ private theorem tangent_entry_smooth {V : Set Sphere} (hV : IsOpen V)
   rw [e.symmL_apply hq,← e.mk_symm hq w]
   rfl
 
-run_cmd recordBoundary "ACTUAL_REAL_CLM_SECTION_FROM_TANGENT_EVALUATION"
 
 theorem the_original_axis_retraction_pulls_back_the_same_native_connection :
 ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -223,6 +216,5 @@ let GlobalSmooth := fun (s : Sect) => ContMDiff (𝓡 4) ((𝓡 4).prod 𝓘(ℝ
     rw [hRight]
     abel
 
-run_cmd recordBoundary "SAME_AXIS_PULLBACK_AND_CONNECTION_TRANSITION"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAxisRetractionPullsBackTheSameNativeConnection

@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOrderedRimHasItsActualSuspensionBoundary
-import KnotHolonomy.ProofExecution20261113.OriginalGaussFillingHasItsActualGlobalIntersectionDegree
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
 
 noncomputable section
 set_option autoImplicit false

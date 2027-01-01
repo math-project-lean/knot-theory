@@ -20,17 +20,6 @@ private abbrev torusVolume := (volume : Measure Torus)
 private abbrev ScalarLp := Lp ℂ 2 torusVolume
 private abbrev VectorLp (r : ℕ) := Lp (EuclideanSpace ℝ (Fin r)) 2 torusVolume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1146:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2c2708e9ba3c_B1146_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev physicalCoeff {r : ℕ} (i : Fin r) : VectorLp r →L[ℝ] ScalarLp :=
   (Complex.ofRealCLM.comp (EuclideanSpace.proj (𝕜 := ℝ) i)).compLpL 2 torusVolume
@@ -84,7 +73,6 @@ private theorem read_insert {r : ℕ} (i s : Fin r) (g : ScalarLp)
       Complex.ofReal_zero]
     exact hZero.symm
 
-run_cmd recordBoundary "ACTUAL_REAL_COORDINATE_EXTRACTION_AND_INSERTION_CHECKED"
 
 private theorem lp2_norm_square {E : Type} [NormedAddCommGroup E] (f : Lp E 2 torusVolume) :
     ‖f‖ ^ 2 = ∫ p, ‖f p‖ ^ 2 ∂torusVolume := by
@@ -106,7 +94,6 @@ private theorem vector_norm_square {r : ℕ} (f : VectorLp r) :
   intro i _
   rw [hp i,Complex.norm_real]
 
-run_cmd recordBoundary "L2_NORM_IS_THE_SUM_OF_ACTUAL_COORDINATE_NORMS"
 
 private def onRealCoefficients (r : ℕ) (S : ScalarLp →L[ℂ] ScalarLp) :
     VectorLp r →L[ℝ] VectorLp r :=
@@ -151,7 +138,6 @@ private theorem onRealCoefficients_compact {r : ℕ} (S : ScalarLp →L[ℂ] Sca
   change IsCompactOperator ((insertCoeff i).comp ((S.restrictScalars ℝ).comp (physicalCoeff i)))
   exact (hS.comp_clm (physicalCoeff i)).clm_comp (insertCoeff i)
 
-run_cmd recordBoundary "ACTUAL_FINITE_COORDINATE_OPERATOR_ASSEMBLY_CHECKED"
 
 theorem periodic_scalar_H2_inverse_and_jets_act_on_the_same_real_coefficient_L2 :
 ∀ r : ℕ,
@@ -231,7 +217,5 @@ theorem periodic_scalar_H2_inverse_and_jets_act_on_the_same_real_coefficient_L2 
     simp_rw [hReadT]
     exact hLap (physicalCoeff s f)
 
-run_cmd recordBoundary "ACTUAL_REAL_COEFFICIENT_RESOLVENT_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarBodyPeriodicInversePreservesActualRealCoefficientJets

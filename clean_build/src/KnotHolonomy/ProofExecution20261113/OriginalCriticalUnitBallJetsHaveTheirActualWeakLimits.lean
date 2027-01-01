@@ -88,7 +88,7 @@ open OriginalUnitBallSecondWeakJetsHaveTheirActualSymmetry
 open private compact_test_bound test_mul_integrable test_derivative_smooth from
   KnotHolonomy.ProofExecution20261113.OriginalUnitBallSecondWeakJetsHaveTheirActualSymmetry
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 private instance finiteBallVolume : IsFiniteMeasure μ := by

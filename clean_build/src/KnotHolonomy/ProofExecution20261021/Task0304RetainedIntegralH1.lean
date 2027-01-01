@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalSurfaceRetainedHomotopyEquivalence
 import KnotHolonomy.ProofExecution20261021.Task0304IntegralRationalH1Comparison
-import KnotHolonomy.Geometry.SurfaceGenusUniverse
 import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Algebra.Group.Equiv.TypeTags
 import Mathlib.Algebra.Module.Equiv.Basic

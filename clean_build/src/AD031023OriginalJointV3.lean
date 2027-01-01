@@ -1,0 +1,12 @@
+import KnotHolonomy.ContractRevision20261117.SourceForward0306.Finitecap.AD02
+noncomputable section
+set_option autoImplicit false
+set_option debug.skipKernelTC false
+open KnotHolonomy.ContractRevision20261117.SourceForward0306
+example : AD02Data SC20.actual (AD01Data.actual) := AD02Data.actual
+#check TauCeti.exists_iterate_singularSubdivision_factor_small
+#check TauCeti.singularSubdivisionChainMap
+#check TauCeti.smallSingularChainHomotopyEquiv_hom
+#check TauCeti.AffineChain.exists_singularChain_small_factor
+#check ContinuousMap.exists_forall_mem_support_subdivision_iterate_range_subset
+#print TopCat.smallSingularSubcomplex

@@ -14,10 +14,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.S4LiteralRadialCoefficientReduction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  IO.eprintln s!"B695:{stage}:NOT_PASS {← IO.monoMsNow}"
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Coord := E4 × E4
 private abbrev Fiber := EuclideanSpace ℂ (Fin 8)
@@ -203,7 +199,6 @@ private theorem interval_id_half : (∫ t in (0 : ℝ)..1, t) = (1 / 2 : ℝ) :=
   rw [intervalIntegral.integral_add hLeft hRight, hReflection] at hOne
   linarith
 
-run_cmd recordBoundary "LOCAL_DIRECTIONAL_CALCULUS_AND_SAME_INTERVAL_HALF"
 
 private theorem amplitude_row {Ω : Set Coord} (hΩ : IsOpen Ω)
     (A : Fin 4 → Coord → Op) (a : Coord → ℝ)
@@ -292,7 +287,6 @@ private theorem operator_center {Ω : Set Coord} (hΩ : IsOpen Ω)
   unfold operatorForm
   rw [hSum]
 
-run_cmd recordBoundary "EXACT_AMPLITUDE_OPERATOR_AND_CENTER_CONTRACTION"
 
 set_option linter.unusedTactic false in
 theorem the_actual_normal_operator_reduces_the_same_first_and_second_radial_coefficients :
@@ -397,7 +391,6 @@ theorem the_actual_normal_operator_reduces_the_same_first_and_second_radial_coef
     change -((s ^ (0 : ℕ)) • ((a w)⁻¹ • P (W 0) w)) = f w
     rw [pow_zero, one_smul, hP0]
     exact amplitude_operator hΩ A a gInv LC V hA ha hw (hUn w hw).1
-  run_tac do liftM (recordBoundary "SAME_U_RECURRENCE_CONJUGATED_ON_ALL_NORMAL_RAYS")
   refine ⟨fun z hz => ⟨hW0 z hz, hW1 z hz⟩, ?_⟩
   intro y hy
   let z₀ : Z := (0,y)
@@ -449,6 +442,5 @@ theorem the_actual_normal_operator_reduces_the_same_first_and_second_radial_coef
         rw [hPW1, smul_add, smul_neg, neg_add, neg_neg, sub_eq_add_neg]
   exact ⟨hq, hL, hW1c, hW2⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4LiteralRadialCoefficientReduction

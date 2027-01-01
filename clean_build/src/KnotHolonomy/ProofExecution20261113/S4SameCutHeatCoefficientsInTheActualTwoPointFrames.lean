@@ -21,24 +21,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameCutHeatCoefficientsInTheActu
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B762:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_441b6701c47b_B762_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B762" then
-    IO.FS.withFile "B762_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem framesEqualOnPairs
     {C F H : Type*}
@@ -59,7 +41,6 @@ private theorem inverseRotationPower (θ : ℝ) (r : ℕ) (x : S4StereographicMe
   rw [RoundS4CyclicGeometry.sphereRotate_iterate, RoundS4CyclicGeometry.sphereRotate_add,
     mul_neg, neg_add_cancel, RoundS4CyclicGeometry.sphereRotate_zero]
 
-run_cmd recordBoundary "FRAME_EXT_AND_ORIGINAL_INVERSE_ROTATION"
 
 
 set_option linter.style.haveILetI false in
@@ -207,7 +188,6 @@ let grade := fun p : S4StereographicMetric.S4 =>
     apply framesEqualOnPairs Xi
     intro z w
     exact (hY z w).trans ((hJ y (Set.mem_insert_iff.mpr (Or.inr (Set.mem_singleton_iff.mpr rfl))) z w).symm)
-  run_tac do liftM (recordBoundary "SAME_NATIVE_POWER_AND_TWO_ACTUAL_FRAMES")
   refine ⟨hOrbit, inverseRotationPower θ r x, dr, hDeck, ?_⟩
   intro Ga hGa Gx Gy Hy hGx hGy hHyValue hHy cutoff U Uloc L hLoc gaugeMap gauge matrixBlock
   have hValues := hRead Ga hGa Gx Gy Hy hGx hGy hHyValue hHy
@@ -222,11 +202,9 @@ let grade := fun p : S4StereographicMetric.S4 =>
     dsimp only [matrixBlock]
     rw [hxFrame, hyFrame]
     rfl
-  run_tac do liftM (recordBoundary "ORIGINAL_CUTOFF_BLOCK_AND_INVERSE_FRAME")
   intro j
   rw [hLoc j, ← hCut (U j), hBlock j]
   exact hValues.2.2 (cutoff • U j)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameCutHeatCoefficientsInTheActualTwoPointFrames

@@ -13,23 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateFlatNonlinearCutoffS
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set Filter Function
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators Matrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B485:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5eab3fa5f044_B485_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B485" then
-    IO.FS.withFile "B485_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ₀ : Measure E4 := volume
 
@@ -88,7 +71,6 @@ private theorem cutoff_top {K : Set E4} (hK : MeasurableSet K)
   rw [← hForm]
   exact hρ.fun_mul hInd
 
-run_cmd recordBoundary "ACTUAL_RESTRICTED_TEST_TRANSFER_AND_COMPACT_L_INFINITY_READY"
 
 private structure SupportedWeakDerivative (K : Set E4) (k : Fin 4) (f fD : E4 → ℝ) : Prop where
   valueLp : MemLp f 6 μ₀
@@ -220,7 +202,6 @@ private theorem smooth_supported {K : Set E4} {f : E4 → ℝ}
     (subset_tsupport (directional f k)).trans ((tsupport_fderiv_apply_subset ℝ (basis k)).trans hfK),
     smooth_weakDerivative hf k⟩
 
-run_cmd recordBoundary "ORIGINAL_WEAK_PRODUCT_RULE_AND_FINITE_SIGNED_SUMS_READY"
 
 theorem original_same_flat_nonlinear_weak_limit_cutoff_has_second_derivatives :
   let μ : Measure E4 := volume;
@@ -392,8 +373,6 @@ theorem original_same_flat_nonlinear_weak_limit_cutoff_has_second_derivatives :
   choose T hT using hSecond
   exact ⟨T, hT⟩
 
-run_cmd recordBoundary "ACTUAL_SAME_CUTOFF_FIELD_AND_BOTH_MIXED_SECOND_WEAK_ORDERS_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateFlatNonlinearCutoffSecondWeakDerivatives

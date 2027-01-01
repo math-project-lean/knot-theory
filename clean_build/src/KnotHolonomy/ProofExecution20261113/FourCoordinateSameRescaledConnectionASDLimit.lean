@@ -23,23 +23,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateSameRescaledConnecti
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric KnotHolonomy.FullContracts20261013 MeasureTheory Set Filter
 open scoped _root_.Topology ContDiff ENNReal BigOperators Matrix Matrix.Norms.Elementwise BoundedContinuousFunction
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B448:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8835cfe2a698_B448_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B448" then
-    IO.FS.withFile "B448_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev coordinateCurvature {m : ℕ} (κ : Fin m → Fin m → Fin m → ℝ)
     (a : Fin m → Fin 4 → E4 → ℝ) (D : Fin m → Fin 4 → Fin 4 → E4 → ℝ)
@@ -63,7 +46,6 @@ private theorem integral_pairing_congr_left {ν : Measure E4} {a b : E4 → ℝ}
     (∫ x : E4, a x * φ x ∂ν) = ∫ x : E4, b x * φ x ∂ν :=
   integral_congr_ae (h.mono fun x hx => congrArg (fun t : ℝ => t * φ x) hx)
 
-run_cmd recordBoundary "RAW_CURVATURE_AE_AND_EXACT_TEST_PAIRING_BRIDGES_READY"
 
 theorem original_rescaled_physical_same_field_weak_asd_curvature_limit :
 let μ : Measure E4 := volume;
@@ -220,6 +202,5 @@ let μ : Measure E4 := volume;
     (fun c j i => ⟨(hGradientBound c j i).1, (hGradientBound c j i).2, hGradientWD c j i⟩),
     hRawBound, hCurvatureLimitBound, hRawWeak, hASD⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateSameRescaledConnectionASDLimit

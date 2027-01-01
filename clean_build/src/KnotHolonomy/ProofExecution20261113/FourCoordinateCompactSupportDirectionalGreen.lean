@@ -16,23 +16,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open MeasureTheory
 open scoped BigOperators ContDiff InnerProductSpace MeasureTheory
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B299:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cbc686dfe15f_B299_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B299" then
-    IO.FS.withFile "B299_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def directional (u : E4 → ℝ) (i : Fin 4) (x : E4) : ℝ :=
   fderiv ℝ u x (basis i)
@@ -56,7 +39,6 @@ private theorem chart_divergence_rank_one (f : E4 → ℝ) (i : Fin 4) (x : E4)
     simpa only [eq_comm] using (orthonormal_iff_ite.mp hOrthonormal) i k
   simp [fderiv_smul_const hf, real_inner_smul_left, hBasis, mul_ite, directional]
 
-run_cmd recordBoundary "ACTUAL_RANK_ONE_DIVERGENCE_END"
 
 private theorem first_directional_green (g φ : E4 → ℝ)
     (hg : ContDiff ℝ ∞ g) (hφ : ContDiff ℝ ∞ φ) (hφCompact : HasCompactSupport φ)
@@ -93,7 +75,6 @@ private theorem first_directional_green (g φ : E4 → ℝ)
   rw [integral_add hLeft hRight] at hZero
   linarith
 
-run_cmd recordBoundary "ACTUAL_FIRST_DIRECTIONAL_GREEN_END"
 
 theorem compact_test_directional_second_green :
     ∀ (g φ : E4 → ℝ), ContDiff ℝ ∞ g → ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -123,6 +104,5 @@ theorem compact_test_directional_second_green :
     _ = _ := by
       rw [first_directional_green (directional g i) φ hgi hφ hφCompact j, neg_neg]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactSupportDirectionalGreen

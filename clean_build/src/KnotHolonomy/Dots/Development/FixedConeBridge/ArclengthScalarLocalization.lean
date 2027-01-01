@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.ArclengthScalarSource
-import KnotHolonomy.Dots.Development.FixedConeBridge.SpatialRealCompactGraphApproximation
 import KnotHolonomy.Dots.Development.SingularAnalysis.OperatorFieldMultiplier
 
 /-! Literal scalar and Clifford coefficient multiplication under the actual

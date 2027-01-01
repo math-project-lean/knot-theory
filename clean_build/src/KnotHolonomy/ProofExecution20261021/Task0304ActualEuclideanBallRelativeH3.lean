@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualEuclideanRelativeH3
-import KnotHolonomy.ProofExecution20261021.Task0304ActualSingularRelativePair
 import Batteries.Tactic.OpenPrivate
 import Mathlib.Tactic.Linarith
 

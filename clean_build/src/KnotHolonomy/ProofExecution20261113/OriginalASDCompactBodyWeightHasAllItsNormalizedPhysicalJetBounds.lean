@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientCoverGeometry
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -20,18 +18,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1485:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5240be7a1f81_B1485_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.Dots.Development.GaugeGeometry
@@ -79,7 +65,6 @@ private theorem jet_evaluation_mdifferentiable
   exact ((contMDiffAt_trivial_section_iff (𝓡 4) ℝ σ q).mp
     ((hσ q (mem_univ q)).contMDiffAt univ_mem)).mdifferentiableAt (by simp)
 
-run_cmd recordBoundary "SAME_NATIVE_REAL_SCALAR_JET_STEP_AND_SMOOTH_EVALUATION"
 
 variable {N : Type*} [TopologicalSpace N] [T2Space N]
   [ChartedSpace (Model 4) N] [IsManifold (𝓡 4) ∞ N]
@@ -170,7 +155,6 @@ private theorem scalar_jets_pullback
     · rw [Function.update_of_ne hl,Function.update_of_ne hl]
       exact hPull q hq (Xt l)
 
-run_cmd recordBoundary "ALL_ORIGINAL_ORDERED_REAL_JETS_TRANSPORT_BY_THE_ACTUAL_LOCAL_METRIC_ISOMETRY"
 
 end NativeScalarTransport
 
@@ -227,7 +211,6 @@ private theorem compact_scalar_jet_bound
   rw [norm_mul]
   exact mul_le_mul (hScalar q hq) (hTensor q hq v hv) (norm_nonneg _) hW.le
 
-run_cmd recordBoundary "ACTUAL_SMOOTH_REPRESENTATIVE_NEAR_COMPACT_SOURCE_AND_METRIC_UNIT_BOUND"
 
 set_option linter.unusedTactic false in
 private theorem uniform_scalar_body_bound
@@ -314,7 +297,6 @@ private theorem uniform_scalar_body_bound
     rw [hqPoint] at hAt
     exact hAt
   choose bound hBound using hLocal
-  run_tac liftM (recordBoundary "SAME_ALL_ORDER_SCALAR_JETS_BOUNDED_ON_EACH_ACTUAL_COMPACT_AXIS_SOURCE")
   let N := ⋃ s ∈ t, V s
   have hN : IsOpen N := isOpen_iUnion (fun s => isOpen_iUnion (fun _ => (hSets s).2.2.1))
   have hAxis (p : Completion.Surface disk) (hp : Completion.surfaceMap disk p ∈ originalCompletionCompactBody disk T) :
@@ -337,7 +319,6 @@ private theorem uniform_scalar_body_bound
     exact ((hBound s).2 q hqs v hv).trans (hle.trans (le_add_of_nonneg_left hB.le))
   · exact (hRegular q ⟨hq,hqN⟩ v hv).trans (le_add_of_nonneg_right hSum)
 
-run_cmd recordBoundary "ACTUAL_FINITE_AXIS_COVER_AND_COMPACT_REGULAR_REMAINDER_GIVE_THE_WHOLE_BODY_BOUND"
 
 end CompactScalarBounds
 
@@ -438,7 +419,6 @@ theorem the_actual_positive_weight_and_reciprocal_have_all_normalized_physical_c
     obtain ⟨F,hF,hRead,hPos⟩ := hLift s
     exact ⟨fun z => (F z)⁻¹,hF.inv (fun z hz => (hPos z hz).ne'),
       fun z => congrArg Inv.inv (hRead z),fun z hz => inv_pos.mpr (hPos z hz)⟩
-  run_tac liftM (recordBoundary "SAME_POSITIVE_WEIGHT_AND_SAME_RECIPROCAL_ON_THE_ORIGINAL_COVERS")
   refine ⟨hEnd,hp,hw,hwi,?_⟩
   intro g J Ji T j
   obtain ⟨D,hD,hBound⟩ := uniform_scalar_body_bound S hGeom S.weight hw hp hLift T j
@@ -449,8 +429,6 @@ theorem the_actual_positive_weight_and_reciprocal_have_all_normalized_physical_c
   refine ⟨(hBound q hq v hv).trans (le_add_of_nonneg_right hDi.le),?_⟩
   simpa only [inv_inv] using (hBoundi q hq v hv).trans (le_add_of_nonneg_left hD.le)
 
-run_cmd recordBoundary "SAME_COMPACT_BODY_SUPPORTS_ALL_NORMALIZED_WEIGHT_AND_RECIPROCAL_JETS"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactBodyWeightHasAllItsNormalizedPhysicalJetBounds

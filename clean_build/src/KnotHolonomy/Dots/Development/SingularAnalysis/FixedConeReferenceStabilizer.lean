@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.FixedConeZeroFormL2
-import KnotHolonomy.Dots.Development.SingularAnalysis.SU2HilbertGauge
 import KnotHolonomy.Dots.Development.GaugeGeometry.NativeReferenceStabilizer
 
 /-! Fresh actual value-L2 admission for the original diagonal stabilizer and

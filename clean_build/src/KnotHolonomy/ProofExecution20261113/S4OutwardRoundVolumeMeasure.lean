@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolume
 import KnotHolonomy.ProofExecution20261113.S4RoundVolume
-import KnotHolonomy.ProofExecution20261113.S4OutwardNativeOrientation
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Measure.OpenPos
@@ -12,7 +11,7 @@ open KnotHolonomy.ProofExecution20261113
 open scoped Manifold ENNReal KnotHolonomy.ProofExecution20261113.S4RoundVolume
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
@@ -24,23 +23,6 @@ private abbrev E4 := S4StereographicMetric.E4
 private abbrev E5 := S4StereographicMetric.E5
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B212:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b0f58a0549ac_B212_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B212" then
-    IO.FS.withFile "B212_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def nativeTangentLinear (c : Bool) (x : E4) :
     E4 →ₗ[ℝ] TangentSpace (𝓡 4) (S4StereographicMetric.sphereMap c x) :=
@@ -70,7 +52,6 @@ theorem outwardRoundVolume_stereographic_value :
   have h := DFunLike.congr_fun (F.eq_smul_basis_det b) v
   simpa only [hF, AlternatingMap.smul_apply, smul_eq_mul] using h
 
-run_cmd recordBoundary "STEREOGRAPHIC_FORM_END"
 
 private theorem sphereMap_continuous (c : Bool) :
     Continuous (S4StereographicMetric.sphereMap c) :=
@@ -134,7 +115,6 @@ theorem roundVolume_stereographic_integral :
     f (S4StereographicMetric.sphereMap c x) = _
   rw [ENNReal.toReal_ofReal (pow_nonneg (S4StereographicMetric.conformalFactor_positive x).le 4)]
 
-run_cmd recordBoundary "PUSHFORWARD_AND_BOCHNER_END"
 
 private theorem chart_density_integrable :
     Integrable (fun x : E4 => S4StereographicMetric.conformalFactor x ^ 4)
@@ -158,7 +138,6 @@ private theorem roundVolume_finite : IsFiniteMeasure S4RoundVolume.roundVolume :
     Filter.Eventually.of_forall fun x => pow_nonneg (S4StereographicMetric.conformalFactor_positive x).le 4
   exact (hasFiniteIntegral_iff_ofReal hnonneg).mp chart_density_integrable.hasFiniteIntegral
 
-run_cmd recordBoundary "FINITE_MASS_END"
 
 private theorem sphereMap_cover (p : S4) : ∃ c : Bool, ∃ x : E4,
     S4StereographicMetric.sphereMap c x = p := by
@@ -205,6 +184,5 @@ theorem roundVolume_finite_open_positive :
   IsFiniteMeasure S4RoundVolume.roundVolume ∧ Measure.IsOpenPosMeasure S4RoundVolume.roundVolume :=
   ⟨roundVolume_finite, roundVolume_open_positive⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure

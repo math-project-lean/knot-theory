@@ -1,7 +1,6 @@
 import Pro002Resume.OriginalEndRankOneFirstJet
 import Pro002Resume.OriginalEndSmoothMap
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeEndSpatialTangent
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndScalarSpatialJetHasItsActualBoundaryConnection
 
 noncomputable section
 open Set Function Bundle Manifold Filter

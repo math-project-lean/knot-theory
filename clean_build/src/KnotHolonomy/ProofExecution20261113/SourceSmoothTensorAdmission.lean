@@ -1,5 +1,4 @@
 import KnotHolonomy.FullContracts20261013.BoundaryOrbifoldSobolev
-import KnotHolonomy.Dots.Development.GaugeGeometry.NativeChartFrame
 import KnotHolonomy.ProofExecution20261113.TrivialTensorChartSmoothness
 
 noncomputable section

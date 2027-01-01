@@ -17,23 +17,6 @@ set_option maxRecDepth 4096
 
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCompactDiracCoefficientExtension
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B328:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_19cb9e254e5f_B328_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B328" then
-    IO.FS.withFile "B328_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem compact_neighborhood_cutoff (K U : Set E4)
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
@@ -62,7 +45,6 @@ private theorem compact_neighborhood_cutoff (K U : Set E4)
   intro x hx
   exact hOneW hx.1
 
-run_cmd recordBoundary "COMMON_COMPACT_SMOOTH_CUTOFF_END"
 
 private abbrev Coordinates := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev Operator := Coordinates →L[ℂ] Coordinates
@@ -111,7 +93,6 @@ private theorem smooth_compact_coefficient {U J V : Set E4} (hU : IsOpen U)
     exact hEq hy
   exact hNear.fderiv_eq
 
-run_cmd recordBoundary "COMPACT_EXTENSION_AND_FULL_DERIVATIVE_END"
 
 theorem original_local_dirac_coefficients_compact_extension :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -135,8 +116,6 @@ theorem original_local_dirac_coefficients_compact_extension :
     exact smooth_compact_coefficient hU hJ hJU hV χ hχ hOne hZero (A i) (hA i)
   · exact smooth_compact_coefficient hU hJ hJU hV χ hχ hOne hZero B hB
 
-run_cmd recordBoundary "ALL_DIRAC_COEFFICIENTS_SAME_NEIGHBORHOOD_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactDiracCoefficientExtension
 

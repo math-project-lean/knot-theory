@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarLaplacianHasItsActualCartanColumn
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarConnectionPerturbationIsCompactOnTheSameGraph
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedScalarGaugeQuotient
 
 noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -16,18 +15,6 @@ universe u v
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1350:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_d750e244077b_B1350_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -188,7 +175,6 @@ private def literalOriginalJudgment : Prop :=
           L₀.IsFredholm ∧ L.IsFredholm
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private theorem fredholm_of_two_compact_errors {X Y : Type*}
     [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
@@ -254,7 +240,6 @@ theorem the_actual_connection_and_cartan_column_preserve_both_compact_parametrix
   obtain ⟨L₀,Lref,Pert,gR,L,hSmooth,hMem,hAdd,hCoreFormula,hSplit,hColumn,hActual⟩ := hFields
   refine ⟨L₀,Lref,Pert,gR,L,hSmooth,hMem,hAdd,hCoreFormula,hSplit,hColumn,hActual,?_⟩
   intro Kpert Qx Qy split PX PC IX IC Qext
-  run_tac liftM (recordBoundary "SAME_B1027_CUTOFF_CARTAN_COLUMN_AND_BOUNDED_NATIVE_OPERATORS")
   have hPairRead (a : Core2) : ∀ᵐ q ∂μ,
       readY (Nref (liftCore a)) q 0 = Δref (physicalCore a) q 0 ∧
       readY (L₀ (liftCore a)) q 0 = ΔA (physicalCore a) q 0 := by
@@ -271,7 +256,6 @@ theorem the_actual_connection_and_cartan_column_preserve_both_compact_parametrix
       S hGeom hFlat hW hFrames hLift region hOpen hRegion A aRef aH hAReal hAWeighted
       Aactual hAc DA model X Y encX encY readX readY hPhysX hPhysY hLinearX hLinearY
       L₀ Nref hPairRead
-  run_tac liftM (recordBoundary "SAME_B1142_COMPACT_CONNECTION_DIFFERENCE")
   have hPerturb (x : X) : L₀ x = Nref x + Kpert x := by
     change L₀ x = Nref x + (L₀ x - Nref x)
     abel
@@ -326,7 +310,6 @@ theorem the_actual_connection_and_cartan_column_preserve_both_compact_parametrix
     change y - L (IX (Qref y)) = (Qy - Kpert.comp Qref) y
     rw [hSum,hPXIX,hPCIX,map_zero,add_zero]
     exact congrArg (fun f : Y →L[ℝ] Y => f y) hRightLow
-  run_tac liftM (recordBoundary "LOW_AND_CARTAN_EXTENSION_EXACT_DEFECT_FORMULAS")
   have hRealColumn : IsCompactOperator ((IC - Qext.comp gR : ℝ →L[ℝ] D) : ℝ → D) :=
     isCompactOperator_of_locallyCompactSpace_rng (IC - Qext.comp gR)
   have hCColumn : IsCompactOperator ((IC - Qext.comp gR).comp PC : D →L[ℝ] D) :=
@@ -341,7 +324,6 @@ theorem the_actual_connection_and_cartan_column_preserve_both_compact_parametrix
   exact ⟨hLow,hCompactK,hLeftLow,hRightLow,hLeft,hRight,hCompactL,hCompactR,hL0Fredholm,hFredholm⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_connection_and_cartan_column_preserve_both_compact_parametrix_defects
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDReferenceParametrixSuppliesTheActualScalarFredholmWithItsCartanColumn

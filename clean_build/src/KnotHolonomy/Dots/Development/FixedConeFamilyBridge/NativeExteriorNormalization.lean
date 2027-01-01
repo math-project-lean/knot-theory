@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeExteriorTranspose
-import KnotHolonomy.Dots.Development.FixedConeBridge.SpatialLocalCutoff
 
 /-!
 # Actual frozen principal normalization on the native exterior

@@ -1,9 +1,7 @@
 import KnotHolonomy.ProofExecution20261113.OriginalNativeUnitaryFrameNormalizesItsOwnDeterminant
 import KnotHolonomy.ProofExecution20261113.OriginalNativeSU2HasTheSameFramesOnPhysicalFourBalls
 import KnotHolonomy.ProofExecution20261113.OriginalNativeFramesHaveTheirExactConnectionTransition
-import KnotHolonomy.ProofExecution20261113.S4SameOutwardCurvatureDensityHasItsActualLocalChernSimonsPrimitive
 import KnotHolonomy.ProofExecution20261113.S4OriginalRoundVolumeInItsTwoOrientedFourBalls
-import KnotHolonomy.ProofExecution20261113.OriginalFourDimensionalChernSimonsDifferential
 import KnotHolonomy.ProofExecution20261113.OriginalChernSimonsGaugeTransitionTransgression
 import KnotHolonomy.ProofExecution20261113.OriginalChernIntegralIsItsOrientedClutchCubic
 
@@ -20,24 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNativeConnectionHasItsPhys
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B808:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_5d28454fc7bf_B808_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B808" then
-    IO.FS.withFile "B808_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open S4StereographicMetric Filter
 open scoped _root_.Topology
@@ -264,7 +244,6 @@ private theorem pulled_chart_form (E : ASDSectors.NativeSU2Bundle.{u} M)
   exact congrArg (fun p : TangentBundle (𝓡 4) M => Γ A s p.proj p.snd)
     (phi_tangent (phi_nonzero hx) (b i))
 
-run_cmd recordBoundary "EXACT_CHART_TANGENTS_AND_KELVIN"
 
 private theorem normalize_frame (E : ASDSectors.NativeSU2Bundle.{u} M)
     (U : Set M) (hU : IsOpen U) (s : Frame E) (hs : SmoothFrame E U s)
@@ -348,7 +327,6 @@ private theorem actual_overlap_gauge (E : ASDSectors.NativeSU2Bundle.{u} M)
     rw [pulled_chart_form E A t x hx i, hd]
     exact (hgauge.2.2 (q true x) (overlap_maps_frame_sets hx)).2.2.2.2 (nativeTangent true x (b i))
 
-run_cmd recordBoundary "SAME_DETERMINANT_ONE_FRAMES_AND_OVERLAP_LAW"
 
 private theorem conjugate_mul (g h Z Y : Mat) (hinv : h * g = 1) :
     (g * Z * h) * (g * Y * h) = g * (Z * Y) * h := by
@@ -462,7 +440,6 @@ private theorem chart_form_same_density (E : ASDSectors.NativeSU2Bundle.{u} M)
     dcs (chartForm A s c) x = dcs A₀ x := dcs_same_gauge hOpen A₀ B g h hsA hsB hg hh hinv hGauge x hxU
     _ = _ := hprim.2.2.2 x ha
 
-run_cmd recordBoundary "SAME_B792_INTRINSIC_DENSITY_IN_BOTH_FRAMES"
 
 
 theorem the_original_native_connection_has_its_physical_clutch_chern_formula :
@@ -557,7 +534,6 @@ Integrable density μ →
       ball ball overlap Ai Ao g h Metric.isOpen_ball Metric.isOpen_ball overlap_open hD hD
       hEq overlap_subset_ball hNZ phi_maps_ball hsmooth hgauge.1 hgauge.2.1
       hgauge.2.2.2.1 hgauge.2.2.2.2
-  run_tac do liftM (recordBoundary "ACTUAL_CLUTCH_TRANSITION_AND_CUBIC")
   refine ⟨s, t, hs, ht, hgauge.1, hgauge.2.1, hgauge.2.2.1, hclutch.2.1, ?_⟩
   have hRound :=
     S4OriginalRoundVolumeInItsTwoOrientedFourBalls.the_original_round_volume_is_its_two_oriented_four_ball_measures.2.2.2.2.2.2.2
@@ -582,6 +558,5 @@ Integrable density μ →
   rw [hpartition]
   exact hclutch.2.2
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeConnectionHasItsPhysicalClutchChernFormula

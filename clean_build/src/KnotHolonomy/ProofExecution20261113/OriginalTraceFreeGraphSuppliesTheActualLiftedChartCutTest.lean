@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalLiftedCutLimitsAdmitOneSignedChartEstimate
-import KnotHolonomy.ProofExecution20261113.OriginalTraceFreeGraphRealizesItsCutLimitsByOneLiftedSequence
 
 noncomputable section
 set_option autoImplicit false

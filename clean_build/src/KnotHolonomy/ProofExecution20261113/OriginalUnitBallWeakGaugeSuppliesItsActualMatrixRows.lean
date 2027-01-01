@@ -81,7 +81,7 @@ open private memLp_three_of_continuous directional_continuous smooth_directional
 open private compact_test_bound from
   KnotHolonomy.ProofExecution20261113.OriginalUnitBallSecondWeakJetsHaveTheirActualSymmetry
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 4096

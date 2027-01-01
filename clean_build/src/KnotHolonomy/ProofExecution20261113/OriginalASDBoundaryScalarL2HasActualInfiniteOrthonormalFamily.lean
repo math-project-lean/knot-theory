@@ -9,17 +9,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryScalarL2HasActualInfiniteOrthonormalFamily
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1116:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_192cf9fdc9de_B1116_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem disjoint_open_regions_in_the_actual_complement (K : Representative) :
     ∃ U : ℕ → Set (Complement K),
@@ -83,7 +72,6 @@ private theorem disjoint_open_regions_in_the_actual_complement (K : Representati
       (lt_or_gt_of_ne hij).elim (hDisjOfLt i j) (fun h => (hDisjOfLt j i h).symm)
     exact Set.disjoint_left.mp hd hx.2 hx'.2
 
-run_cmd recordBoundary "ACTUAL_OPEN_REGIONS_IN_ONE_COMPLEMENT_CHART"
 
 theorem the_actual_cone_scalar_carrier_has_a_disjoint_infinite_orthonormal_family :
 ∀ (K : Representative) (ν : ℝ), 0 < ν →
@@ -133,7 +121,5 @@ theorem the_actual_cone_scalar_carrier_has_a_disjoint_infinite_orthonormal_famil
   intro hFinite
   exact (Module.Finite.not_linearIndependent_of_infinite f) hOrtho.linearIndependent
 
-run_cmd recordBoundary "NORMALIZED_ACTUAL_L2_FAMILY_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryScalarL2HasActualInfiniteOrthonormalFamily

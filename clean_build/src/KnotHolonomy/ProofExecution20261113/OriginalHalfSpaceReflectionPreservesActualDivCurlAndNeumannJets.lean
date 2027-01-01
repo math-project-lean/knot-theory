@@ -17,7 +17,6 @@ set_option maxHeartbeats 12000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalHalfSpaceReflectionPreservesActualDivCurlAndNeumannJets
 
 
-#eval IO.eprintln "B953:START:NOT_PASS"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev coords := Fin 4 → ℝ
@@ -173,7 +172,6 @@ private theorem norm_reflection (η : ℝ) (hη : η = 1 ∨ η = -1) (g : X →
     eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hpTop hg.aestronglyMeasurable, hPieces,
     one_div, ENNReal.mul_rpow_of_nonneg _ _ (inv_nonneg.mpr ENNReal.toReal_nonneg)]
 
-#eval IO.eprintln "B953:ACTUAL_REFLECTION_AND_LP:NOT_PASS"
 
 private abbrev dir (f : X → ℝ) (i : Fin 4) (x : X) : ℝ := fderiv ℝ f x (b i)
 
@@ -287,7 +285,6 @@ private theorem half_direction_zero (f : X → ℝ) (hf : ContDiff ℝ 1 f)
     simp only [hTop, hBottom, integral_zero, sub_self, Finset.sum_const_zero]
   simpa only [hDiv] using hGoal
 
-#eval IO.eprintln "B953:HALF_BOX_BOUNDARY:NOT_PASS"
 
 private theorem extend_support (η : ℝ) {f : X → ℝ} (hf : HasCompactSupport f) :
     HasCompactSupport (extend η f) := by
@@ -432,7 +429,6 @@ private theorem weak_extension (η : ℝ) (f : X → ℝ)
   change (∫ x in P, l x ∂vol) = -(∫ x in P, r x ∂vol)
   linarith only [hSum]
 
-#eval IO.eprintln "B953:WEAK_REFLECTION:NOT_PASS"
 
 private theorem sign_compatible {f : X → ℝ}
     (hNormal : ∀ x : X, height x = 0 → f x = 0) :
@@ -546,7 +542,6 @@ let E4 := S4StereographicMetric.E4;
   intro η _hη f hf hfC hB
   exact ⟨extend_support η hfC, weak_extension η f hf hfC hB⟩
 
-#eval IO.eprintln "B953:SOURCE_EOF:NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalHalfSpaceReflectionPreservesActualDivCurlAndNeumannJets
 

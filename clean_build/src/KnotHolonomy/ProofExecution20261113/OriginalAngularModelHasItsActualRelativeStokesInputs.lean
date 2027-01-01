@@ -19,24 +19,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAngularModelHasItsActualRe
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B910:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_30861a1c6770_B910_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B910" then
-    IO.FS.withFile "B910_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev E4 := S4StereographicMetric.E4
@@ -195,7 +177,6 @@ private theorem coordinate_expansion (w : E4) : ∑ j : Fin 4, w j • basis j =
   simpa only [basis,S4StereographicMetric.basis,EuclideanSpace.basisFun_apply,EuclideanSpace.basisFun_repr] using
     (EuclideanSpace.basisFun (Fin 4) ℝ).sum_repr w
 
-run_cmd recordBoundary "ACTUAL_TUBE_RADIUS_GAUGE_AND_TWO_NATIVE_CHAIN_RULES"
 
 private theorem base_emb (y : E2) : base (emb y) = y := by
   apply WithLp.ofLp_injective 2
@@ -423,7 +404,6 @@ private theorem fill_right_derivative {U : Set E4} (hU : IsOpen U)
   have hh := hC.symm.trans (hG.fderiv_eq.trans (fderiv_id (𝕜 := ℝ) (x := x)))
   exact DFunLike.congr_fun hh v
 
-run_cmd recordBoundary "EXACT_LOCAL_TRANSGRESSION_AND_NATIVE_INVERSE_TANGENT"
 
 
 set_option linter.unusedTactic false in
@@ -737,7 +717,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     hPreferred,hFar,hMSmooth,hMLie,hMOverlap⟩ :=
     OriginalCoarseConnectionHasItsActualAngularComparisonModel.the_original_coarse_connection_has_its_actual_angular_comparison_model
       E A hA hC hHerm hDet ν ell hPos hLt lift hLiftDet hTransport hSpec L hLDet hLSmooth hLOne hLStep
-  run_tac liftM (recordBoundary "SAME_B902_CONNECTION_AND_SIGNED_ANGULAR_MODEL")
   let N : Bool → E4 → Sphere := fun c x => tube (axisChart c (base x),(x 2,x 3))
   let D : Set E4 := {x | norm2 (x 2,x 3) < ε}
   let V : Sphere → Set Sphere := fun i => q '' U i
@@ -781,7 +760,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     have hlt : norm2 (x 2,x 3) < ε := hx
     rw [local_radius] at hlt
     exact hlt.trans hεHalf
-  run_tac liftM (recordBoundary "EXACT_B906_GLOBAL_DENSITIES_AND_B903_CUTOFF")
   have hLocal (c : Bool) (x₀ : E4) (hx₀ : x₀ ∉ reg4) :
       ∃ (Wloc : Set E4) (φ : E4 → E4) (Nloc : E4 → Sphere) (Tloc : E4 → Form) (C : ℝ),
         IsOpen Wloc ∧ x₀ ∈ Wloc ∧ ContDiffOn ℝ ∞ φ Wloc ∧ 0 ≤ C ∧
@@ -881,7 +859,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     have hUpMaps : MapsTo Nloc Up (V i ∩ regS) := by
       rw [← hDownIs]
       exact hDownMaps
-    run_tac liftM (recordBoundary "ACTUAL_RADIAL_FRAME_AND_B895_BOUNDS_IN_SAME_NATIVE_CHART")
     let G : E4 → Mat := fun x => Kill ell (z4 x)
     let k : Sphere → Mat := gauge ell
     have hKOn : EqOn (k ∘ Nloc) G Up := fun x hx =>
@@ -945,7 +922,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
         (fun j => ⟨(hAupSmooth j).mono (fun x hx => hSmallBig hx.1),hARead j,hBf j⟩) hDiagDown hGaugeLaw
         C hC hCBound
     obtain ⟨C',hC',hTBound⟩ := hTBounds
-    run_tac liftM (recordBoundary "SAME_B858_LOCAL_RELATIVE_FORM_FROM_ACTUAL_KILLING_DERIVATIVE")
     have hProject (y : E4) (hy : y ∈ Wbig) : projectAxis (Nloc y) = Nloc (emb (base y)) := by
       obtain ⟨hyT,hyEq⟩ := (hOn y hy).2.2.2.2
       exact (extendAxis_apply retract hyT).trans hyEq
@@ -1062,7 +1038,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
         Tg c (ψ (φ x)) (fun j => fderiv ℝ ψ (φ x) (w j)) at h
       rw [show ψ (φ x) = x from hψφ hx.1,hRight] at h
       exact ((hMatch (φ x) (hφMaps x hx) w).trans h).symm
-  run_tac liftM (recordBoundary "EVERY_ACTUAL_STEREOGRAPHIC_AXIS_CENTER_HAS_THE_B907_INPUT")
   have hBound := OriginalTubeTransgressionBoundsTransferToStereographicBalls.original_tube_transgression_bounds_transfer_to_stereographic_balls
     Tg hZeroT (fun c j => (hSignedSmooth c j).continuousOn) hLocal
   exact ⟨q,hT,retract,tube,axisChart,P,ε,U,s,hε,hεHalf,hD,hOpenQ,hSurj,hQVals,hQFix,hFiber,
@@ -1078,8 +1053,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     (fun c i x hx hp => (hGlobal c i x hx hp).2),
     (fun L₀ F₀ i c hopen hs hm x hx => (hPhysical L₀ F₀ i c hopen hs hm x hx 0).2)⟩
 
-run_cmd recordBoundary "EXACT_ORIGINAL_RELATIVE_STOKES_INPUTS_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAngularModelHasItsActualRelativeStokesInputs

@@ -1,9 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4FundamentalUnitaryColumns
 import KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryColumns
-import KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts
-import KnotHolonomy.ProofExecution20261113.S4TwistedComplexVectorBundle
-import KnotHolonomy.ProofExecution20261113.S4TwistedTensorPrebundleFactory
-import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordSmooth
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -37,23 +33,6 @@ universe u
 private abbrev Column := Fin 2 × Fin 2
 private abbrev UnitModel := EuclideanSpace ℂ Column
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B231:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e796bc6db7a7_B231_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B231" then
-    IO.FS.withFile "B231_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def tensorBasis : OrthonormalBasis Column ℂ TensorModel :=
   (EuclideanSpace.basisFun (Fin 2) ℂ).tensorProduct (EuclideanSpace.basisFun (Fin 2) ℂ)
@@ -116,7 +95,6 @@ private theorem mulVec_smooth
   let pack := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Column => ℂ)).symm
   exact pack.toContinuousLinearMap.contDiff.contMDiff.comp_contMDiffOn h
 
-run_cmd recordBoundary "FINITE_MATRIX_SMOOTH_END"
 
 private theorem original_chart_unitary_coordinates
     {V : S4 → Type u} [∀ p, NormedAddCommGroup (V p)] [∀ p, InnerProductSpace ℂ (V p)]
@@ -225,7 +203,6 @@ private theorem original_chart_unitary_coordinates
     change (e (f y)).2 = tensorBasis.repr.symm (WithLp.toLp 2 (A y.1 *ᵥ fun j => y.2 j))
     rw [hAct, LinearIsometryEquiv.symm_apply_apply]
 
-run_cmd recordBoundary "ORIGINAL_CHART_COORDINATES_END"
 
 
 set_option linter.style.haveILetI false in
@@ -277,7 +254,6 @@ theorem twistedPlus_unitary_coordinate_smooth :
   exact original_chart_unitary_coordinates t c h.1 (fun p hp =>
     ⟨(h.2 p hp).1, fun z => ((h.2 p hp).2 z).1⟩)
 
-run_cmd recordBoundary "PLUS_COORDINATES_END"
 
 
 set_option linter.style.haveILetI false in
@@ -329,8 +305,6 @@ theorem twistedMinus_unitary_coordinate_smooth :
   exact original_chart_unitary_coordinates t c h.1 (fun p hp =>
     ⟨(h.2 p hp).1, fun z => ((h.2 p hp).2 z).1⟩)
 
-run_cmd recordBoundary "MINUS_COORDINATES_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedUnitaryCoordinateSmooth

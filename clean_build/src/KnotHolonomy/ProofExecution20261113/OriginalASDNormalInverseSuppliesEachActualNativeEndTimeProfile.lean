@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseSuppliesEa
 
 universe u v w
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1273:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f5287724fe4c_B1273_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev timeVolume := (volume : Measure ℝ)
 private abbrev TimeLp (E : Type*) [NormedAddCommGroup E] := Lp E 2 timeVolume
@@ -74,7 +62,6 @@ private theorem pickPhysicalColor_norm {H : Type*} [NormedAddCommGroup H] [Norme
   · exact WithLp.norm_fst_le (α := H) (β := H) (p := 2) x
   · exact WithLp.norm_snd_le (α := H) (β := H) (p := 2) x
 
-run_cmd recordBoundary "ACTUAL_PHYSICAL_CONTRACTIONS_AND_BOCHNER_TRANSPORT"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -170,7 +157,6 @@ theorem the_same_normal_inverse_supplies_the_actual_two_native_time_profile_pair
     hTt,hTtt,hTw,hTtw,hTww,hWeak,hSymbol,A,At,hANorm,hAtNorm,hPair,hAngularWeak⟩ :=
     OriginalASDNormalInverseHasItsActualMeasuredAngularFirstAndMixedGraphs.the_same_normal_source_gives_the_actual_angular_Hessian_and_its_weak_time_derivative
       V S H b freq e C ι T hNonneg hI hClosed hSym hMode TB hTB T₀ hT₀
-  run_tac liftM (recordBoundary "SAME_ACTUAL_NORMAL_JETS_AND_ANGULAR_GRAPH")
   refine ⟨Tt,Ttt,Tw,Ttw,Tww,hTtNorm,hTttNorm,hTwNorm,hTtwNorm,hTwwNorm,
     hTt,hTtt,hTw,hTtw,hTww,hWeak,hSymbol,A,At,hANorm,hAtNorm,hPair,hAngularWeak,?_⟩
   let IncIso : V →ₗᵢ[ℝ] W := (ι.withLpProdMap 2 ι).comp C.toLinearIsometry
@@ -203,12 +189,10 @@ theorem the_same_normal_inverse_supplies_the_actual_two_native_time_profile_pair
     have hVtt : (∫ t, φ t • Ttt f t ∂dt) = -(∫ t, deriv φ t • Tt f t ∂dt) :=
       (sameAngularTime% "same_vector_weak_identity") b (Tt f) (Ttt f) φ (deriv φ)
         hφLp hdφLp (fun k => (hWeak f k φ hφ hc).2.1)
-    run_tac liftM (recordBoundary "SAME_FIRST_AND_SECOND_MODE_TESTS_LIFTED_TO_TIME")
     exact ⟨projected_time_identity Cj (T₀ f) (Tt f) φ (deriv φ) hφLp hdφLp hVt,
       projected_time_identity Cj (Tt f) (Ttt f) φ (deriv φ) hφLp hdφLp hVtt,
       projected_time_identity (Pick j) (A f) (At f) φ (deriv φ) hφLp hdφLp
         (hAngularWeak f φ hφ hc)⟩
 
-run_cmd recordBoundary "SAME_TWO_REAL_COLOR_PROFILES_AND_THREE_WEAK_TIMES"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseSuppliesEachActualNativeEndTimeProfile

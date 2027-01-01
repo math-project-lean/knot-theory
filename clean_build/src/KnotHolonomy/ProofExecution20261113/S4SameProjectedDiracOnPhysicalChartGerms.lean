@@ -24,24 +24,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameProjectedDiracOnPhysicalChar
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B713:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f4ce53ef28c5_B713_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B713" then
-    IO.FS.withFile "B713_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Sphere := S4StereographicMetric.S4
 
@@ -150,7 +132,6 @@ private theorem physicalDirac_eqOn
 
 end LocalOperators
 
-run_cmd recordBoundary "NATIVE_OPEN_CHART_SMOOTH_EXTENSION_AND_GERM_SQUARE"
 
 set_option linter.style.haveILetI false in
 theorem the_same_projected_dirac_square_reads_the_actual_physical_smooth_germ :
@@ -287,13 +268,11 @@ theorem the_same_projected_dirac_square_reads_the_actual_physical_smooth_germ :
   obtain ⟨fGlob, hGlob, hGerm⟩ :=
     global_smooth_extension_of_chart_germ (physicalChart c) p hTarget hInv hChart
       (sphereMap_smooth c ∞).continuous Uchart hUchart f hf x hxU
-  run_tac do liftM (recordBoundary "TRUE_GLOBAL_SMOOTH_COLUMN_WITH_SAME_STEREOGRAPHIC_GERM")
   obtain ⟨hDnatSmooth, _, _, _, hCompare⟩ :=
     S4ProjectedNativeDiracChartCompatibility.same_native_projected_dirac_has_exact_two_chart_applications_for_all_smooth_columns.{u}
       E A hA hC hMetric n IP IM JP JM XiAmb P
       hJP hJM hP hIPSm hIMSm hJPSm hJMSm a b c
       Ac Bc hAc hBc hAcValue hBcValue G H hG hH hHG hGH hGValue hHValue fGlob hGlob
-  run_tac do liftM (recordBoundary "ACTUAL_B661_SAME_GLOBAL_COLUMN_AND_BOTH_NATIVE_READS")
   have hLocal : ∀ V : Set E4, IsOpen V → ∀ g₁ g₂ : E4 → Famb,
       EqOn g₁ g₂ V → EqOn (Dp g₁) (Dp g₂) V :=
     physicalDirac_eqOn S4StereographicMetric.basis Ac Bc G H
@@ -301,6 +280,5 @@ theorem the_same_projected_dirac_square_reads_the_actual_physical_smooth_germ :
   have hNative := hCompare x hxO
   exact ⟨fGlob, hGlob, hGerm, hDnatSmooth, hNative.1.trans hPhysical.1, hNative.2.trans hPhysical.2⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameProjectedDiracOnPhysicalChartGerms

@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDArclengthSpaceTimeHasIt
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1267:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8622aaf8cc27_B1267_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev TimeSpatial := WithLp 2 (ℝ × Spatial)
 private abbrev Ambient4 := Model 4
@@ -101,7 +89,6 @@ private theorem normal_projection_values (x : Ambient4) :
   intro i
   fin_cases i <;> simp [EuclideanSpace.basisFun_apply]
 
-run_cmd recordBoundary "SAME_TIME_LONGITUDE_NORMAL_COORDINATES"
 
 private theorem test_pullback {X Y F : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -137,7 +124,6 @@ private theorem derivative_pullback {X Y F : Type*}
   have hE := E.toContinuousLinearEquiv.toContinuousLinearMap.hasFDerivAt (x := x)
   exact congrArg (fun D : X →L[ℝ] F => D d) (hf.comp x hE).fderiv
 
-run_cmd recordBoundary "SAME_TOPOLOGICAL_SUPPORT_AND_DIRECTIONAL_CHAIN_RULE"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -209,7 +195,6 @@ MeasurePreserving raw mz tz ∧
     (OriginalASDMeasuredWeakFirstJetsExtendAcrossTheActualDeletedAxis.the_actual_deleted_axis_does_not_change_the_measured_weak_first_chart_jets.{u}).1
   have hPreAxis : mz (E ⁻¹' AX) = 0 :=
     (hPres.measure_preimage hAX.nullMeasurableSet).trans hAxis
-  run_tac liftM (recordBoundary "ORIGINAL_AMBIENT_AND_PRODUCT_HAAR_AND_NULL_AXIS")
   refine ⟨hRaw,E,hCoordinate,hDir,hNormal,hPres,hPreAxis,?_⟩
   intro F iF jF kF U hU W m n SourceTest DestTest
   let em := E.toMeasurableEquiv
@@ -253,6 +238,5 @@ MeasurePreserving raw mz tz ∧
     rw [← hPair i θ, ← hPairD i θ hθ, hEq] at h
     exact h
 
-run_cmd recordBoundary "SAME_RESTRICTED_HAAR_AND_BIDIRECTIONAL_PAIRINGS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDArclengthSpaceTimeHasItsActualAmbientFourCoordinates

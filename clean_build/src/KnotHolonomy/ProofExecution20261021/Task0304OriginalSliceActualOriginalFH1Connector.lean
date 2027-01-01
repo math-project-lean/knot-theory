@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304OriginalSliceActualSigmaH1CapSurjection
-import KnotHolonomy.ProofExecution20261021.Task0304OriginalSurfaceRetainedHomotopyEquivalence
-import KnotHolonomy.Geometry.SurfaceGenusUniverse
 import KnotHolonomy.Handoff20261011.TargetSeifertPairing
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs

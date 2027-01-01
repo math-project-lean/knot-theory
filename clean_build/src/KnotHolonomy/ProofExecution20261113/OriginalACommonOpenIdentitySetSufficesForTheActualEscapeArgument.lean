@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEveryOpenIdentityPieceOfTheActualWeakGaugeKeepsTheField
-import KnotHolonomy.ProofExecution20261113.OriginalTheChosenGaugeNeedsOnlyItsIdentityAndOnePositiveSlotAtTheTail
 
 noncomputable section
 set_option autoImplicit false

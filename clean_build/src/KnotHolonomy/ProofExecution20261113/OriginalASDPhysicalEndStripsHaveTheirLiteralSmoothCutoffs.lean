@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEndSlabsHaveLiteralCompactFullAxisPlateaus
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndCutoffHasItsExactUniformTranslatedStrips
-import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSameParallelPhysicalDifferential
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndSquareCutoffsHaveTheirSameFullAxisFirstAndSecondJets
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -17,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndStripsHaveTh
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1470:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9e4d99ebc5f5_B1470_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev EndSource := UnitS3 × Completion.PositiveTime
 
@@ -162,7 +147,6 @@ theorem the_same_original_end_strip_profiles_have_actual_full_axis_cutoffs_and_s
         (if x ∈ R e then c p m (height x) else 0) ≤ 1
       rw [ite_eq_right hx]
       exact ⟨le_rfl,zero_le_one⟩
-  run_tac liftM (recordBoundary "SAME_COMPACT_AM_AND_LITERAL_SMOOTH_STRIP_PROFILES")
 
   have hEndZero (e : Bool) (x : M) (hx : x ∉ R e) : endWeight e x = 0 := by
     by_cases ho : x ∈ R (!e)
@@ -195,7 +179,6 @@ theorem the_same_original_end_strip_profiles_have_actual_full_axis_cutoffs_and_s
       (∑' m, w false (1 : Fin 2) m x) + (∑' m, w true (1 : Fin 2) m x) = 1 := by
     rw [(hSum false 1 x).tsum_eq,(hSum true 1 x).tsum_eq]
     exact hSquares x
-  run_tac liftM (recordBoundary "EXACT_POINTWISE_SUMS_OF_THE_SAME_END_AND_BODY_WEIGHTS")
 
   refine ⟨hBand,endWeight,bodyWeight,w,hEndSmooth,hBodySmooth,hBodyCompact,hAtEnd,hOutside,
     ?_,hSum,hSumSq,?_⟩
@@ -236,7 +219,6 @@ theorem the_same_original_end_strip_profiles_have_actual_full_axis_cutoffs_and_s
     · intro j x hx
       exact congrArg (w e p m) (C.deck_base j x hx)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_original_end_strip_profiles_have_actual_full_axis_cutoffs_and_sum_to_the_original_weights
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndStripsHaveTheirLiteralSmoothCutoffs

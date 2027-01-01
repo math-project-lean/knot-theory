@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheActualSelfDualAtomHasTheDerivativeOfItsSmoothAmbientReadWithTheSameGaugeAndCutoff
-import KnotHolonomy.ProofExecution20261113.OriginalNativeCompactInteriorHolonomyEnergy
 
 noncomputable section
 set_option autoImplicit false

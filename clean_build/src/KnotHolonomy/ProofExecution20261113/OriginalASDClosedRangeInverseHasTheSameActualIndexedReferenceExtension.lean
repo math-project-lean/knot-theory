@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameFredholmAndHarmonicGraphHasTheActualClosedRangeInverse
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameExtendedReferenceLaplacianHasTrivialKernel
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceExtendedScalarGraphHasItsActualCovariantGradient
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceExtendedDomainHasItsActualWeightedEnergyPairingRead
-import KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanExtensionPreservesTheReferenceScalarIndex
 
 noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module _root_.Topology KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.Unknotting.KnotType KnotHolonomy.ProofContracts20261013.ModuliFourGeometry KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -16,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDClosedRangeInverseHasTh
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1403:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f5069c379b58_B1403_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 
@@ -244,7 +229,6 @@ theorem the_same_actual_original_and_reference_extensions_share_one_cartan_colum
   obtain ⟨_dX,_dR,_dA,_hDA,_hDXCore,_hDR,_hDACore,hEnergy⟩ := hGradData
   obtain ⟨_ZY,_hZYCont,_hZY,_hGreen,_hZero,hInjectiveL,_hKer,R,hRValue,hRInverse,hRBound,
     _hRFull⟩ := hEnergy
-  run_tac liftM (recordBoundary "ACTUAL_CLOSED_RANGE_INVERSE_AND_ORIGINAL_EXTENSION_SELECTED")
 
   -- The indexed extension uses the reference column of B1361 on the same core.
   obtain ⟨χJ,_hχJ,_hχJSupp,_hχJBnd,hχJOff,_hχJPlat,hχJTime,hIndexData⟩ :=
@@ -260,7 +244,6 @@ theorem the_same_actual_original_and_reference_extensions_share_one_cartan_colum
   obtain ⟨gRef,LrefExt,hRefColumn,hRefOff,hRefTime,hRefSplit,_hDiffJ,hCmpJ,_hPathJ,
     hFredRef,hIndexJ,hRefEnergy⟩ := hRefData
   obtain ⟨_dRef,_Z,_hDRef,_hZ,_hForm,hInjectiveRef⟩ := hRefEnergy
-  run_tac liftM (recordBoundary "ACTUAL_INDEX_AND_INJECTIVE_REFERENCE_EXTENSION_SELECTED")
 
   have hStepOff (q : P) (hq : q ∉ region false) : step false 2 q = 0 := by
     simp [step,hq]
@@ -310,7 +293,6 @@ theorem the_same_actual_original_and_reference_extensions_share_one_cartan_colum
       (-deriv (deriv Real.smoothTransition) (z.2.val-2)) • ζ p 0 at h
     rw [hcJ] at h
     exact h
-  run_tac liftM (recordBoundary "BOTH_ACTUAL_CARTAN_COLUMNS_EQUAL_THE_SAME_LITERAL_TIME_CUT")
 
   let Z := CovariantSobolev.JetValue (n := 4) (r := ASDDomains.coefficientDimension) 0 0
   let zeroJet (y : Y) : Lp Z 2 μ :=
@@ -395,7 +377,6 @@ theorem the_same_actual_original_and_reference_extensions_share_one_cartan_colum
   have hIndex : L.index = LrefExt.index := by
     rw [← hSameExtension]
     exact hIndexJ
-  run_tac liftM (recordBoundary "SAME_DENSE_CORE_COLUMN_AND_EXTENDED_OPERATOR_IDENTIFIED")
 
   obtain ⟨hSmooth,_hJetOff,hGradLp,_hGradTop,_hGradMaps⟩ :=
     the_same_reference_extended_scalar_graph_supplies_its_native_covariant_gradient
@@ -413,6 +394,5 @@ theorem the_same_actual_original_and_reference_extensions_share_one_cartan_colum
     hSameOff,hSameTime,hLSplit,hRefSplit,hCompact,hFredL,hFredRef,hIndex,hInjectiveL,hInjectiveRef,
     R,hRValue,hRInverse,hRBound⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDClosedRangeInverseHasTheSameActualIndexedReferenceExtension

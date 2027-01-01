@@ -23,23 +23,6 @@ open scoped _root_.Topology ContDiff Manifold Matrix.Norms.Operator InnerProduct
 
 universe v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B556:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ee7649d28085_B556_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B556" then
-    IO.FS.withFile "B556_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 1800000 in
@@ -147,7 +130,5 @@ let M := Matrix (Fin 2) (Fin 2) ℂ;
   rw [hDetFamily]
   exact hDet
 
-run_cmd recordBoundary "SAME_NATIVE_CONNECTION_HERMITIAN_AND_DETERMINANT"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeFundamentalConnectionPreservesSU2

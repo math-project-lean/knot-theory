@@ -2,9 +2,7 @@ import KnotHolonomy.Dots.Development.SphereIntegration.TubeLongitudeForm
 import KnotHolonomy.ProofExecution20261020.Task0505MeridionalL2PeriodZero
 import KnotHolonomy.Dots.Development.HolonomyPerturbation.CurveHolonomy
 import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementMeridianConvention
-import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollarAdmission
 import KnotHolonomy.ProofExecution20261021.SourceOriginalCollarGaugeNormalization
-import KnotHolonomy.FullContracts20261013.FloerConstruction
 
 noncomputable section
 set_option autoImplicit false

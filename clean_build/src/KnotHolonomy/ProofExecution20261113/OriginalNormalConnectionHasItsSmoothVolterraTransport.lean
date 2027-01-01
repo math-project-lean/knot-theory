@@ -14,24 +14,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalNormalConnectionHasItsSmoothVolterraTransport
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B862:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_737fe0204bb2_B862_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B862" then
-    IO.FS.withFile "B862_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 universe u v w
 
@@ -78,7 +60,6 @@ private theorem coefficientPaths {F : Type u} [NormedAddCommGroup F] [NormedSpac
     _ = A₀ (t.val,y) := (hAgree t.val t.property y hy).symm
     _ = p y t := (hpRead y t).symm
 
-run_cmd recordBoundary "EXACT_COEFFICIENT_PATHS_SMOOTH_FROM_LOCAL_EXTENSIONS"
 
 private theorem inverseOfTwoSided {R : Type u} [MonoidWithZero R] {a b : R}
     (hab : a * b = 1) (hba : b * a = 1) : IsUnit a ∧ Ring.inverse a = b := by
@@ -104,7 +85,6 @@ private theorem smoothInverseEndpoint {X : Type u} {F : Type v} {T : Type w}
     (hInv.comp x hArg).clm_apply contDiffAt_const
   exact (BoundedContinuousFunction.evalCLM ℝ point).contDiff.contDiffAt.comp x hApply
 
-run_cmd recordBoundary "SMOOTH_INVERSE_AND_FIXED_PATH_EVALUATION"
 
 set_option linter.style.haveILetI false in
 theorem the_original_normal_connection_has_its_smooth_volterra_transport :
@@ -179,8 +159,6 @@ let start := BoundedContinuousFunction.const (↥time) (1 : K);
   · intro x hx
     exact (smoothInverseEndpoint (hcSmooth x hx) (hUnit x) start (point 1)).contDiffWithinAt
 
-run_cmd recordBoundary "ORIGINAL_VOLTERRA_TRANSPORT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNormalConnectionHasItsSmoothVolterraTransport

@@ -5,8 +5,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Pro002V004.OriginalEndNativeDualColumns
 import Pro002V004.OriginalCompactLocalTensorReturn
-import Pro002Resume.OriginalEndRegionSmoothFrame
-import KnotHolonomy.ProofExecution20261113.LeviCivitaSmooth
 import Pro002V004.OriginalBoundaryCompactStripCoefficients
 import Pro002V004.OriginalEndCompactTensorLift
 

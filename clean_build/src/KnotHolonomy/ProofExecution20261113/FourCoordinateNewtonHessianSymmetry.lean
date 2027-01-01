@@ -21,23 +21,6 @@ open KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonPotentialPairing
 open MeasureTheory Set Filter
 open scoped Topology MeasureTheory ContDiff ENNReal InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B344:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ef710ee7b0e8_B344_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B344" then
-    IO.FS.withFile "B344_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 
@@ -95,7 +78,6 @@ private theorem direction_ibp {a b : E4 → ℝ} (ha : ContDiff ℝ ∞ a)
     _ = -(-(∫ x : E4, D a i x * b x ∂μ)) := (neg_neg _).symm
     _ = _ := congrArg Neg.neg hParts.symm
 
-run_cmd recordBoundary "ACTUAL_SCALAR_IBP_AND_MIXED_DERIVATIVE_SYMMETRY_END"
 
 private theorem symmetric_on_tests (i j : Fin 4) {f g : E4 → ℝ}
     (hf : ContDiff ℝ ∞ f) (hfc : HasCompactSupport f)
@@ -128,7 +110,6 @@ private theorem symmetric_on_tests (i j : Fin 4) {f g : E4 → ℝ}
       apply integral_congr_ae
       exact Eventually.of_forall fun x => congrArg (fun a : ℝ => f x * a) (hComm x).symm
 
-run_cmd recordBoundary "ACTUAL_DOUBLE_IBP_AND_NEWTON_POTENTIAL_PAIRING_END"
 
 private theorem inner_eq_integral (a b : H) : inner ℝ a b = ∫ x : E4, a x * b x ∂μ := by
   rw [L2.inner_def]
@@ -193,7 +174,6 @@ private theorem inner_symmetric (i j : Fin 4) (T : H →L[ℝ] H)
     (continuous_const.inner continuous_id) (continuous_const.inner T.continuous)
     (fun z hz => hLeft z hz a) b
 
-run_cmd recordBoundary "ACTUAL_L2_PAIRING_AND_DENSE_EXTENSION_END"
 
 
 theorem original_newton_hessian_real_l2_symmetry :
@@ -214,7 +194,5 @@ theorem original_newton_hessian_real_l2_symmetry :
   rw [← inner_eq_integral, ← inner_eq_integral]
   exact inner_symmetric i j T hAction f g
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_NEWTON_HESSIAN_SYMMETRY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonHessianSymmetry

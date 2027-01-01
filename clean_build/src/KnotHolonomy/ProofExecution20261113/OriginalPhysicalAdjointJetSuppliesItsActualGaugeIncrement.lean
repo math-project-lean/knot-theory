@@ -94,7 +94,7 @@ def ExpectedActualPhysicalIncrementProvidesSameGaugeRows : Prop :=
               (fun i => (a i).val.1 x)
               (fun k i => (a i).val.2 k x)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 4096

@@ -52,7 +52,7 @@ def ExpectedActualDeckImagesKeepTheirSamePhysicalEnergyMass : Prop :=
       (∫ x in D '' S, e x) = (∫ x in S, e x) ∧ obs (D '' S) = obs S
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 open OriginalFiniteDeckKeepsItsActualSpatialAndAdjointActions

@@ -1,9 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeRoundHodgeTwo
 import KnotHolonomy.ProofExecution20261113.S4NativeGaugeCurvatureBivector
 import KnotHolonomy.ProofExecution20261113.S4PositiveDiracSquareRoundASD
-import KnotHolonomy.FullContracts20261013.ASDGeometry
-import KnotHolonomy.ProofExecution20261113.S4OutwardNativeOrientation
-import KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 
 noncomputable section
 
@@ -23,23 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4StereographicRoundASD
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B221:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1a9c953e90d2_B221_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B221" then
-    IO.FS.withFile "B221_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem roundInner_smul_both (p : S4StereographicMetric.S4) (r : ℝ)
     (v z : TangentSpace (𝓡 4) p) :
@@ -104,7 +84,6 @@ private theorem wedge_pair_smul {M : Type*} [AddCommGroup M] [Module ℝ M]
   simpa only [Fin.prod_univ_two, pow_two] using
     (exteriorPower.ιMulti ℝ 2 (M := M)).map_smul_univ (fun _ : Fin 2 => r) ![v, z]
 
-run_cmd recordBoundary "NORMALIZED_CHART_FRAME_END"
 
 theorem roundHodgeTwo_stereographic_pairs :
   ∀ (c : Bool) (x : S4StereographicMetric.E4),
@@ -126,7 +105,6 @@ theorem roundHodgeTwo_stereographic_pairs :
   have hinv := congrArg (fun y : ⋀[ℝ]^2 (TangentSpace (𝓡 4) p) => (scale ^ 2)⁻¹ • y) hh
   simpa only [smul_smul, inv_mul_cancel₀ (pow_ne_zero 2 hscale.ne'), one_smul] using hinv
 
-run_cmd recordBoundary "UNSCALED_HODGE_PAIRS_END"
 
 private theorem pair_labels_cover :
     ∀ i j : Fin 4, i ≠ j →
@@ -176,7 +154,6 @@ private theorem coordinate_pairs_determine {M N : Type*}
     simp only [E, exteriorPower.alternatingMapLinearEquiv_symm_apply,
       LinearMap.compAlternatingMap_apply, hz k, neg_zero]
 
-run_cmd recordBoundary "ALTERNATING_PAIR_SPAN_END"
 
 theorem nativeRoundGaugeSelfDualAt_stereographic_iff :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4)
@@ -224,6 +201,5 @@ theorem nativeRoundGaugeSelfDualAt_stereographic_iff :
         (hpair i).trans (h i)
     rw [coordinate_pairs_determine b G hz, smul_zero]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4StereographicRoundASD

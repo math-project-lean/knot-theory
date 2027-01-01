@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSameNativeWeakPairKeepsItsAnchoredAxisFlux
-import KnotHolonomy.ProofExecution20261113.LocalMetricFrame
-import KnotHolonomy.ProofExecution20261113.LocalTangentCalculus
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle Module

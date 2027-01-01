@@ -2,15 +2,12 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeReadAndHaarResto
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2CutoffIsTheSameActualCoverProduct
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2EntersTheSameAffinePeriodicJetGraph
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2ReadDeterminesItsActualCompactlySupportedCompletion
-import KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisDeckAveragingPreservesAllThreeMeasuredJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 520000
@@ -27,18 +24,6 @@ open KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2ReadDeterminesItsAct
 open KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisDeckAveragingPreservesAllThreeMeasuredJets
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1193:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e1cae25b60e1_B1193_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -218,7 +203,6 @@ private def literalOriginalJudgment : Prop :=
                   aχ.val.val = actualOriginalCoverTensorDescend S hGeom s 0 (crop θ) ∧
                   (CutSquare x).val = ASDDomains.jetMap E J S.atlas g μ Aref Dref 0 2 aχ
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 private abbrev V := Model 4
@@ -452,7 +436,6 @@ private theorem pull_actual_haar_slot {A F : Type*} [MeasurableSpace A]
   have hh := (hEmb.ae_map_iff (p := fun x => (f ∘ tau) x = g x)).mpr hp
   rwa [hMp.map_eq, Measure.ae_ennreal_smul_measure_eq hm] at hh
 
-run_cmd recordBoundary "AFFINE_DIRECTION_CANCELLATION_AND_ACTUAL_HAAR_RESTRICTION"
 
 
 
@@ -625,7 +608,6 @@ private theorem exact_averaged_slots {μ : Measure V}
       exact congrFun (fixed_deck_second h.val ha (hfix h) w v) x]
     exact normalized_constant_sum Gamma (along (along a v) w x)
 
-run_cmd recordBoundary "EXACT_RAW_RETURN_AND_DERIVATIVES_FIXED_BY_THE_ACTUAL_DECK_AVERAGE"
 
 
 
@@ -728,7 +710,6 @@ private theorem measured_jet_unique {μ : Measure V} {f : V → Tensor}
     (funext fun i => Lp.ext ((hx.2.1 i).trans (hy.2.1 i).symm))
     (funext fun i => funext fun j => Lp.ext ((hx.2.2 i j).trans (hy.2.2 i j).symm)))
 
-run_cmd recordBoundary "NATIVE_SMOOTH_CORE_GIVES_THE_EXACT_TWENTY_ONE_COLOR_INGRESS_SLOTS"
 
 
 set_option linter.style.haveILetI false in
@@ -815,7 +796,6 @@ theorem same_native_return_after_the_same_periodic_entrance_is_the_actual_cutoff
       change Tendsto (fun n => (entry (ap n)).val) atTop (𝓝 (R f).val)
       simpa only [hEntry] using ht
     · exact Filter.Eventually.of_forall fun n => ⟨ap n,hEntry _,hp n⟩
-  run_tac liftM (recordBoundary "ACTUAL_B1186_SQUARE_AND_B1192_SAME_SUPPORTED_CLOSURE")
   let Tor := UnitAddTorus (Fin 4)
   let muT := (volume : Measure Tor)
   let physRead : Tor → V := fun z => WithLp.toLp 2
@@ -836,7 +816,6 @@ theorem same_native_return_after_the_same_periodic_entrance_is_the_actual_cutoff
   have hLeft (z : Tor) : tau (chart z) = z := hLeft0 z
   have hm : 0 < mass :=
     mul_pos (inv_pos.mpr (pow_pos (mul_pos (by norm_num) Real.pi_pos) 4)) (inv_pos.mpr hjac)
-  run_tac liftM (recordBoundary "ACTUAL_B1174_RESTRICTED_HAAR_INVERSE_FOR_THE_IDENTICAL_AFFINE_CHART")
   have oneCore (a : Core) : R (In (entry a)) = Cut (entry a) := by
     obtain ⟨theta,hTheta,hThetaRead,hThetaDeck⟩ := a.property s
     let x := entry a
@@ -906,7 +885,6 @@ theorem same_native_return_after_the_same_periodic_entrance_is_the_actual_cutoff
       hRead aCut (Cut x) hCutJet square hSquare.contDiffOn (fun z v => by
         rw [hCutExact]
         exact (hDesc.2.2.2.2 z v).symm)
-    run_tac liftM (recordBoundary "SAME_NATIVE_CUT_CORE_HAS_ORIGINAL_DESCENT_AND_ALL_TWENTY_ONE_SLOTS")
     have hc := hRead a x (hEntry a) theta hTheta hThetaRead
     have hEnterCore := ingress_cut_reads hQ.measurableSet hQU hU ads hChi hChiU hTheta
       (v0 := c0) (v1 := c1) (v2 := c2) hc.1 hc.2.1 hc.2.2
@@ -942,7 +920,6 @@ theorem same_native_return_after_the_same_periodic_entrance_is_the_actual_cutoff
       ⟨hs.1.trans hAvg.1,fun i => (hs.2.1 i).trans (hAvg.2.1 (direction i)),
         fun i j => (hs.2.2.1 i j).trans (hAvg.2.2 (direction i) (direction j))⟩
     exact injective _ _ (hReturnSupported (In x)) hCutSupported (measured_jet_unique hReturnRead hCutRead)
-  run_tac liftM (recordBoundary "B1192_IDENTIFIES_BOTH_NATIVE_RETURNS_FROM_THE_SAME_TWENTY_ONE_SLOTS")
   have hEq : R.comp In = Cut := by
     apply ContinuousLinearMap.ext
     intro x
@@ -950,9 +927,7 @@ theorem same_native_return_after_the_same_periodic_entrance_is_the_actual_cutoff
       (isClosed_eq (R.continuous.comp In.continuous) Cut.continuous) oneCore
   exact ⟨Cut,hEq,hCut⟩
 
-  run_tac liftM (recordBoundary "THE_EXACT_NATIVE_LEFT_SQUARE_ON_THE_ORIGINAL_COMPLETION")
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms same_native_return_after_the_same_periodic_entrance_is_the_actual_cutoff_square
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeLeftReturnIsItsActualPhysicalCutoffSquare

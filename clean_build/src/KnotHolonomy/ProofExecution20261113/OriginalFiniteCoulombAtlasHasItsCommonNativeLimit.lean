@@ -127,7 +127,7 @@ def ExpectedActualFiniteCoulombAtlasHasItsCommonNativeLimit : Prop :=
         StrictMono r ∧ ∀ i, NativeCoulombLimitOf O P b (s i ∘ t ∘ r) (l i)
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 open OriginalGoodCoulombStagesYieldTheirNativeLimit

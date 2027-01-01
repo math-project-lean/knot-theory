@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalRadiusPreservingKillingGau
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B836:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B791_AND_TWO_MATHLIB_PARENTS"
 
 open Filter
 
@@ -170,7 +164,6 @@ private theorem angular_fibres {n : ℕ} {ζ : ℂ} (hn : 0 < n)
       rw [← pow_mul, Nat.mul_comm, pow_mul,hζ.pow_eq_one,one_pow]
     simp [angularPower,hζr,mul_normalUnit hζr,mul_pow,hroot]
 
-run_cmd recordBoundary "RADIAL_QUOTIENT_OPEN_SURJECTIVE_AND_EXACT_FIBRES"
 
 open scoped ComplexConjugate
 
@@ -361,7 +354,6 @@ private theorem gauged_rotation {X : Type u} (ell : ℕ) {a : ℂ} (ha : ‖a‖
     conv_lhs => rw [← mul_assoc (phase ell a).conjTranspose, h, one_mul]
     conv_lhs => rw [← mul_assoc (phase ell a).conjTranspose, h, one_mul]
 
-run_cmd recordBoundary "SAME_SU2_CONJUGATION_AND_AXIS_CONTINUITY"
 
 theorem the_original_radius_preserving_killing_gauge_descends_its_actual_clutch :
 let K := Matrix (Fin 2) (Fin 2) ℂ;
@@ -462,6 +454,5 @@ let unit := fun z : ℂ => z / (‖z‖ : ℂ);
     obtain ⟨y,rfl⟩ := hSurj p
     exact Subtype.ext ((hw.1 y).trans (hRead y).symm)
 
-run_cmd recordBoundary "UNIQUE_LITERAL_CONTINUOUS_DESCENT"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRadiusPreservingKillingGaugeDescendsItsActualClutch

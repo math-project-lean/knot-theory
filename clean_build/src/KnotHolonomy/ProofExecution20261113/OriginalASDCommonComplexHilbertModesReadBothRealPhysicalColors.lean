@@ -14,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCommonComplexHilbertMod
 
 universe v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1120:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8e172e732ee4_B1120_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev ComplexSequence := lp (fun _ : ℕ => ℂ) 2
 
@@ -114,7 +102,6 @@ private def splitParts : ComplexSequence ≃ₗᵢ[ℝ] WithLp 2 (RealSequence �
     rw [WithLp.prod_norm_sq_eq_of_L2]
     exact (norm_sq_eq_parts z).symm
 
-run_cmd recordBoundary "SEQUENCE_SPLIT_READY"
 
 theorem the_fixed_complex_sequence_basis_reads_each_actual_real_hilbert_basis :
 let Q := lp (fun _ : ℕ => ℂ) 2;
@@ -179,6 +166,5 @@ let Q := lp (fun _ : ℕ => ℂ) 2;
       WithLp.toLp 2 (b j, 0)
     rw [hRe, hIm, b.repr_symm_single, map_zero]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCommonComplexHilbertModesReadBothRealPhysicalColors

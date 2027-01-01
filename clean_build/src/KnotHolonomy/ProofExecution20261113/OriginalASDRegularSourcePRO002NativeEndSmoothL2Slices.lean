@@ -1,6 +1,5 @@
 import Pro002Resume.OriginalEndSmoothExtendedSlice
 import Pro002Resume.ProductL2Profile
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeFiniteVolume
 
 noncomputable section
 open Set Function Filter MeasureTheory

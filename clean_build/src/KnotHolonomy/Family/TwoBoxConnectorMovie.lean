@@ -1,7 +1,5 @@
 import KnotHolonomy.Family.TwoBoxConnectorMovieData
 import KnotHolonomy.Family.TwoBoxConnectorSourceCharts
-import KnotHolonomy.Geometry.PositiveDiagramRealization
-import KnotHolonomy.Unknotting.DiagramEquivalence.IsotopyExtension
 
 /-!
 # Actual whole connector movie

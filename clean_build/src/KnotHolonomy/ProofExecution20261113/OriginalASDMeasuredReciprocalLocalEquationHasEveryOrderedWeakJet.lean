@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredReciprocalLocalEquationHasItsPhysicalInnerH2
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocalReciprocalWeakDerivativesHaveTheirActualCommutatorSource
-import KnotHolonomy.ProofExecution20261113.OriginalASDTwoNestedPeriodicCutoffsRegularizeTheSameReciprocalDistribution
-import KnotHolonomy.ProofExecution20261113.OriginalASDSamePeriodicRealScalarJetsHaveSmoothPhysicalFourierCores
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalCellTestsMatchTheActualPeriodicWeakTests
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -15,21 +12,6 @@ set_option maxHeartbeats 22000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredReciprocalLocalEquationHasEveryOrderedWeakJet
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1386:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1386_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_f8322fd665b6_B1386_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 
 set_option linter.unusedSectionVars false
@@ -178,7 +160,6 @@ private theorem unique_weak_value {S : Set X} (hS : IsOpen S) {f g : X → F}
 
 end WeakLaws
 
-run_cmd recordBoundary "EXACT_WEAK_RESTRICTION_AND_UNIQUENESS"
 
 section SmoothSources
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
@@ -337,7 +318,6 @@ private theorem Source.eval_weak {S K : Set X} (hSK : S ⊆ K) (hK : IsCompact K
 
 end SmoothSources
 
-run_cmd recordBoundary "ORDINARY_SMOOTH_COEFFICIENT_SOURCES"
 
 section Commutator
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
@@ -783,6 +763,5 @@ theorem the_same_measured_reciprocal_equation_supplies_all_weak_orders_on_one_ph
     · intro w' i hw v hv
       exact weak_congr (hj w').symm (hj (i :: w')).symm (st.weakJ w' i hw.le) v hv
 
-run_cmd recordBoundary "ALL_ORDERED_WEAK_JETS_ON_FIXED_BALL"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredReciprocalLocalEquationHasEveryOrderedWeakJet

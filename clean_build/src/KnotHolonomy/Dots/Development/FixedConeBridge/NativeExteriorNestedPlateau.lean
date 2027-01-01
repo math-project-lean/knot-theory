@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeExteriorCoordinateCutoff
-import KnotHolonomy.Dots.Development.SingularAnalysis.NativeCutoffLimits
 
 /-! Actual nested exterior plateaux. A compact native set is separated from
 a genuine smaller tube by the already constructed smooth native cutoff family.

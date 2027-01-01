@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeAxisPatchReturnsTheExactPhysicalEndValue
 import KnotHolonomy.ProofExecution20261113.OriginalASDFarAxisHasItsLiteralRationalCollarAndPositiveWeight
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEndSlabsHaveLiteralCompactFullAxisPlateaus
 import KnotHolonomy.ProofExecution20261113.OriginalASDFiniteLocalReturnsGlueOnTheSameNativeCompactEndStrip
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndSpectralColorAndNativeEntranceAreTheSameRead
 
@@ -26,18 +25,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeAxisAndOrdinaryPa
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1355:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_03ecfce99092_B1355_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem product_value_from_time_slices {A B : Type*}
     [MeasurableSpace B] [NormedAddCommGroup A] [MeasurableSpace A] [BorelSpace A]
@@ -73,7 +60,6 @@ private theorem measure_equiv_ae_values {A B Z : Type*}
   simpa only [MeasurableEquiv.apply_symm_apply] using hb
 
 
-run_cmd recordBoundary "ORIGINAL_PRODUCT_READS_AND_CYLINDER_AE_HELPERS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -336,7 +322,6 @@ theorem the_original_axis_patches_and_same_ordinary_returns_supply_the_actual_na
   obtain ⟨FullAxis,LocalAxis,_hNormAxis,hFullAxis,hLocalAxis,_hGreenAxis,_hGreenLocal,hAxisReturns⟩ :=
     hAxis e hν z₀ b freq C ι hι hFreq hRot hClosed hSym hModes TB hTB hFinite
       T0 Tt Ttt Tww Bop hT0 hTt hTtt hTww hBop
-  run_tac liftM (recordBoundary "THE_ACTUAL_ORIGINAL_AXIS_RETURN_AND_COLLAR_HAVE_THE_FIXED_INPUTS")
   have hCylSame : cylAxis e = cyl e := by
     apply Homeomorph.ext
     intro z
@@ -359,7 +344,6 @@ theorem the_original_axis_patches_and_same_ordinary_returns_supply_the_actual_na
         fun z => FullAxis j f (z.1,z.2.val) := hLocalAxis j f
     rw [hCylSame,hFullSame j f] at hG
     exact hG.trans (hLocal j f).symm
-  run_tac liftM (recordBoundary "AXIS_PRODUCER_USES_THE_SAME_ACTUAL_CYLINDER_AND_BOTH_LOCAL_COLORS")
   let pt : P := ASDGeometry.endPoint G e p₀ hp₀
   let base : B := ASDGeometry.endBoundaryPoint G e p₀ hp₀
   have hAxisPatch (s : Completion.Surface disk) (p : UnitS3 × Completion.PositiveTime)
@@ -390,7 +374,6 @@ theorem the_original_axis_patches_and_same_ordinary_returns_supply_the_actual_na
       hBS,hBL,?_⟩
     intro j f
     simpa only [hLocalSame] using hRetWide j f
-  run_tac liftM (recordBoundary "ORIGINAL_AXIS_AND_ORDINARY_POINT_PATCH_RETURNS")
 
   obtain ⟨hBands,βAll,hβAll,hLiftAll⟩ :=
     OriginalASDReferenceEndSlabsHaveLiteralCompactFullAxisPlateaus.the_actual_original_reference_and_translated_end_slabs_have_compact_full_axis_plateaus
@@ -452,7 +435,6 @@ theorem the_original_axis_patches_and_same_ordinary_returns_supply_the_actual_na
         X hX L (Value j) (fun i => Rloc m i.down j) hRead
     exact ⟨R,hZero,hSupp⟩
   choose R hR using hGlue
-  run_tac liftM (recordBoundary "ACTUAL_COMPACT_STRIP_HAS_BOTH_FINITE_NATIVE_RETURNS")
   have hProfile (m : ℕ) (q : P) (hq : q ∈ region e) :
       β m q.val = σ (readTime e q - m) := by
     obtain ⟨p,hp,ht,he⟩ := (hRegion e q).mp hq
@@ -484,7 +466,5 @@ theorem the_original_axis_patches_and_same_ordinary_returns_supply_the_actual_na
     filter_upwards [hOut] with q hq hn
     exact hq (fun hs => hn (hSupportIn m q hs))
 
-run_cmd recordBoundary "ACTUAL_AXIS_AND_ORDINARY_PATCHES_GLUE_THE_SAME_NATIVE_STRIPS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeAxisAndOrdinaryPatchReturnsGlueEveryEndStrip

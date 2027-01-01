@@ -1,11 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryBodyCoefficientsNormalizeInTheirSameActualSmallCell
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2HasItsActualBoundedFullCoverOrdinaryJetRead
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -15,18 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartRecoversIt
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1232:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_40d9f73fd585_B1232_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open scoped Matrix InnerProductSpace
@@ -104,7 +91,6 @@ private theorem actual_inverse_frame {U : Set V4} (A g : V4 → Mat4)
       rw [← Matrix.mul_assoc, hFrame z hz]
     exact congrArg (fun M : Mat4 => M i j) (Matrix.inv_eq_right_inv hRight)
 
-run_cmd recordBoundary "ACTUAL_NATIVE_FRAME_INVERSE"
 
 private def rowSlice (r k : ℕ) (l : Fin 4) : W r (k + 1) →L[ℝ] W r k :=
   matrixLift (fun q γ => if γ = (Fin.cons l q.1, q.2) then 1 else 0)
@@ -201,7 +187,6 @@ private theorem recover_actual_first_derivative (r k : ℕ)
   simp only [hRow]
   exact inverse_frame_row_sum (A z) (B z) hInv i (fun j => fderiv ℝ f z (dir j) q)
 
-run_cmd recordBoundary "BOTH_RANKS_ACTUAL_COORDINATE_RECOVERY"
 
 section Hessian
 variable {X Y Z : Type*}
@@ -303,7 +288,6 @@ private theorem compact_recovery_bound {U Q : Set V4} (hQ : IsCompact Q) (hQU : 
 
 end Hessian
 
-run_cmd recordBoundary "DERIVATIVE_OF_THE_SAME_FIRST_RECOVERY_AND_COMPACT_BOUNDS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -459,7 +443,6 @@ theorem the_actual_regular_frame_recovers_the_same_first_and_second_coordinate_j
   have hInv : (∀ z ∈ U, (A z).det ≠ 0 ∧ AI z * A z = 1) ∧
       ∀ i j, ContDiffOn ℝ ∞ (fun z => AI z i j) U :=
     actual_inverse_frame A gram hRows hGram hAtA hFrame
-  run_tac liftM (recordBoundary "SAME_B1226_CHART_EXACT_INVERTIBLE_FRAME")
   let r := ASDDomains.coefficientDimension
   let D0 := recovery r 0 AI (Zero 0)
   let D1 := recovery r 1 AI (Zero 1)
@@ -495,7 +478,6 @@ theorem the_actual_regular_frame_recovers_the_same_first_and_second_coordinate_j
       AdjointTensorChartReadout.localReadout_smooth E J g a bF T1 hT1
     have hF2 : ContDiffOn ℝ ∞ f2 U :=
       AdjointTensorChartReadout.localReadout_smooth E J g a bF T2 hT2
-    run_tac liftM (recordBoundary "THREE_LITERAL_SMOOTH_JET_READS")
     have hO0 (z : V) (hz : z ∈ U) :
         AdjointTensorLocalOperator.tensorOperator E J g Aref Dref a bF 0 f0 z = f1 z := by
       have hO := AdjointTensorLocalOperator.tensorOperator_eq_firstTensor_readout
@@ -512,7 +494,6 @@ theorem the_actual_regular_frame_recovers_the_same_first_and_second_coordinate_j
       have hRead := congrArg (fun jet : ASDAdjoint.CovariantTensor E 2 =>
         AdjointTensorChartReadout.localReadout E J g a bF jet z) hNext
       exact hO.trans hRead.symm
-    run_tac liftM (recordBoundary "ACTUAL_CFC_SUCCESSOR_AT_FIXED_RANKS_ZERO_AND_ONE")
     have hRecover (k : ℕ) (z : V) (hz : z ∈ U) {f : V → Wd k} {fnext : V → Wd (k+1)}
         (hOp : AdjointTensorLocalOperator.tensorOperator E J g Aref Dref a bF k f z = fnext z)
         (i : Fin 4) :
@@ -521,24 +502,18 @@ theorem the_actual_regular_frame_recovers_the_same_first_and_second_coordinate_j
       rw [AdjointTensorLocalOperator.tensorOperator_full_value] at hOp
       simp only [EuclideanSpace.basisFun_apply] at hOp
       exact hOp
-    run_tac liftM (recordBoundary "SAME_PHYSICAL_OPERATOR_ROW_FORMULA")
     have hFirst (z : V) (hz : z ∈ U) (i : Fin 4) :
         D0 i z (f0 z,f1 z) = fderiv ℝ f0 z (d i) ∧
           D1 i z (f1 z,f2 z) = fderiv ℝ f1 z (d i) :=
       ⟨hRecover 0 z hz (f := f0) (fnext := f1) (hO0 z hz) i,
         hRecover 1 z hz (f := f1) (fnext := f2) (hO1 z hz) i⟩
-    run_tac liftM (recordBoundary "SAME_ORIGINAL_SMOOTH_CFC_AND_FIRST_JETS")
     have hSecond (z : V) (hz : z ∈ U) (i j : Fin 4) :
         H i j z (f0 z,(f1 z,f2 z)) = fderiv ℝ (fun x => fderiv ℝ f0 x (d j)) z (d i) :=
       first_derivative_chain (D0 := D0) (D1 := D1) hU hD0
         (f0 := f0) (f1 := f1) (f2 := f2) hF0 hF1 hFirst z hz i j
-    run_tac liftM (recordBoundary "LITERAL_SECOND_JET_FROM_SAME_FIRST_MAPS")
     exact ⟨hF0, hF1, hF2, fun z hz => ⟨hFirst z hz, hSecond z hz⟩⟩
   · intro Q hQ hQU
     exact compact_recovery_bound hQ hQU hD0 hD1 hH
-  run_tac liftM (recordBoundary "SAME_ACTUAL_21_JET_SLOTS_AND_UNIFORM_BOUNDS")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOrdinaryChartRecoversItsActualFirstAndSecondJets

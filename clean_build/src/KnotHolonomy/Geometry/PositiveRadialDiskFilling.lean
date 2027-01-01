@@ -1,6 +1,5 @@
 import KnotHolonomy.Geometry.RadialDiskReparametrization
 import KnotHolonomy.Geometry.StandardDiskImmersion
-import KnotHolonomy.Family.StandardUnknotDisk
 import Mathlib.Topology.Order.Compact
 
 /-!

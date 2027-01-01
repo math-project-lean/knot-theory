@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCountableTubeChartsPartitionBothTheSurfaceAndItsNormalFibers
-import KnotHolonomy.ProofExecution20261113.OriginalPhysicalChartNormalConnectionHasIntrinsicCoreStokes
 
 noncomputable section
 set_option autoImplicit false

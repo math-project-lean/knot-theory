@@ -33,23 +33,6 @@ open scoped MeasureTheory
 open scoped ENNReal
 open scoped Pointwise
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B269:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9195ea529349_B269_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B269" then
-    IO.FS.withFile "B269_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem compact_add_closedBall_subset
     {K O : Set E4} (hK : IsCompact K) (hO : IsOpen O) (hKO : K ⊆ O) :
@@ -70,7 +53,6 @@ private theorem compact_add_closedBall_subset
     _ ≤ ε := hzNorm
     _ < δ := hεδ
 
-run_cmd recordBoundary "SUPPORT_NEIGHBORHOOD_END"
 
 theorem four_coordinate_compact_localized_weak_graph_has_smooth_approximation :
     let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -146,7 +128,5 @@ theorem four_coordinate_compact_localized_weak_graph_has_smooth_approximation :
   · intro ε hε hεδ
     exact ((hRep u hu huSupport ε hε).2.2.1).trans (hSupport ε hεδ)
 
-run_cmd recordBoundary "FOUR_COORDINATE_GRAPH_APPROXIMATION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4FourCoordinateSmoothGraphApproximation

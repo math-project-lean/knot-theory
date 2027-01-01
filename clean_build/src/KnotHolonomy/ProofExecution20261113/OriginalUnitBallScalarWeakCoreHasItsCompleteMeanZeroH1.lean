@@ -16,18 +16,6 @@ set_option maxHeartbeats 10000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallScalarWeakCoreHasItsCompleteMeanZeroH1
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B949:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bd8db9d22c95_B949_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -143,7 +131,6 @@ private theorem weak_closed : IsClosed Weak := by
   have hSub : Weak ⊆ test := fun _ hz => hz φ hφ hφc hφs i
   exact closure_minimal hSub ht ha
 
-run_cmd recordBoundary "ACTUAL_L2_SMOOTH_CORE_AND_WEAK_CLOSED"
 
 private theorem inner_basis (i j : Fin 4) :
     inner ℝ (b i) (b j) = if i = j then 1 else 0 := by
@@ -258,7 +245,6 @@ private theorem weak_faithful {a c : A} (ha : a ∈ Weak) (hc : c ∈ Weak) (h0 
     exact (hx hb).trans hz.symm
   exact sub_eq_zero.mp hf0
 
-run_cmd recordBoundary "ACTUAL_COMPACT_DIVERGENCE_AND_WEAK_UNIQUENESS"
 
 private def one : F := (memLp_const (1 : ℝ)).toLp (fun _ => 1)
 
@@ -366,7 +352,6 @@ private theorem mean_zero_coercive (a : H) (ha : avg a = 0) :
   rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_succ]
   linarith
 
-run_cmd recordBoundary "ACTUAL_AVERAGE_AND_CLOSED_POINCARE"
 
 theorem the_original_unit_ball_smooth_core_has_its_complete_mean_zero_H1 :
 let E4 := S4StereographicMetric.E4;
@@ -403,7 +388,5 @@ let E4 := S4StereographicMetric.E4;
     exact Subtype.ext (weak_faithful (h_weak a.property) (h_weak c.property) h)
   · exact fun a => ⟨avgAmbient_read a.val,closed_poincare a,mean_zero_coercive a⟩
 
-run_cmd recordBoundary "ACTUAL_PUBLIC_DIVISION_AND_MEAN_ZERO_H1"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallScalarWeakCoreHasItsCompleteMeanZeroH1

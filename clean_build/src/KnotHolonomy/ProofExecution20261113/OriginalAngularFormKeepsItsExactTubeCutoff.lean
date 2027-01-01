@@ -13,12 +13,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalAngularFormKeepsItsExactTubeCutoff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B903:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B849_B887_B900"
 
 private def tubeCut (χ : ℝ → ℝ) (t : ℝ) : ℝ :=
   if t < 0 then 1 else if Real.pi / 2 ≤ t then 0 else χ (Real.sin t)
@@ -93,7 +87,6 @@ private theorem tubeCut_properties (ε : ℝ) (χ : ℝ → ℝ) (hε : 0 < ε) 
     · exact ⟨le_rfl, zero_le_one⟩
     · exact hRange _
 
-run_cmd recordBoundary "SAME_SINE_CUTOFF_AND_SMOOTH_ENDPOINTS"
 
 private abbrev S := S4StereographicMetric.S4
 private abbrev E4 := S4StereographicMetric.E4
@@ -217,7 +210,6 @@ private theorem chart_angular (N : E4 → S) (U : Set E4)
       field_simp [hk.ne', hr.ne']
     _ = ((-x 3) * v 2 + x 2 * v 3) / (x 2^2 + x 3^2) := angular_coordinates x v
 
-run_cmd recordBoundary "ACTUAL_MANIFOLD_TANGENT_CHAIN_AND_SINC_CANCELLATION"
 
 theorem the_original_angular_form_keeps_its_exact_tube_cutoff :
 let S := S4StereographicMetric.S4;
@@ -268,7 +260,6 @@ let push := fun (N : E4 → S) (x v : E4) =>
     tubeCut_inner χ (t := radius x) ⟨norm_nonneg _, hrπ⟩
   rw [hEta, hAngle v, hr, hCutX]
 
-run_cmd recordBoundary "EXACT_ORIGINAL_CUTOFF_AND_ANGULAR_ONEFORM_READOUT"
 end KnotHolonomy.ProofExecution20261113.OriginalAngularFormKeepsItsExactTubeCutoff
 
 run_cmd do

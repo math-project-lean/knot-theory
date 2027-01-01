@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalHermitianSphereSuppliesItsActualEnergyAndChartAnchors
-import KnotHolonomy.ProofExecution20261113.OriginalNativeChernNumberIsItsActualIntegralClutchDegree
 
 noncomputable section
 

@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalHolonomyForcingSeriesHaveTheirActualStrongLimits
-import KnotHolonomy.ProofExecution20261113.OriginalCoulombSameFieldHasItsActualHigherWeakJets
-import KnotHolonomy.ProofExecution20261113.OriginalCoulombForcingHasItsActualTwoWeakDerivatives
 
 noncomputable section
 open Set Filter MeasureTheory

@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4TwistedCovariantDerivative
-import KnotHolonomy.ProofExecution20261113.S4TwistedCliffordSmooth
-import KnotHolonomy.ProofExecution20261113.S4FundamentalConnectionCoordinates
-import KnotHolonomy.ProofExecution20261113.S4NativeSpinCovariantDerivativeSmooth
 import KnotHolonomy.ProofExecution20261113.S4NativeSpinHermitianCompatibility
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.BumpFunction

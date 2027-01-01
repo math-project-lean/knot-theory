@@ -22,12 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameCyclicHeatTraceInActualPower
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B756:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B752_AND_B749_IMPORTS"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -174,7 +168,6 @@ let grade := fun p : S4StereographicMetric.S4 =>
         XiA (WithLp.toLp 2 (IP y (Pr x (JP x v)), IM y (Mr x (JM x w)))) :=
     hPositive hr x v w
   refine ⟨hBase x, dr x, hDeck x, ?_⟩
-  run_tac do liftM (recordBoundary "ACTUAL_POSITIVE_POWER_AND_GAUGE_ITERATE")
   obtain ⟨J, hJ, hTrace⟩ :=
     S4ActualTwistedSpinGaugeActionReadInItsHeatFrame.the_same_actual_fibre_lift_is_the_twisted_heat_matrix
       E a b x ang hxP hxM hyP hyM
@@ -183,6 +176,5 @@ let grade := fun p : S4StereographicMetric.S4 =>
   exact hTrace n IP IM JP JM XiA Ga hGa Gx Gy Hy hGx hGy hHyValue hHy
     (dr x) (Pr x) (Mr x) (hPureP x) (hPureM x) (hJP x) (hJM x) (Tpow r y) hRead
 
-run_cmd recordBoundary "SAME_CHART_FRAME_GAUGE_AND_ORDERED_TRACE"
 
 end KnotHolonomy.ProofExecution20261113.S4SameCyclicHeatTraceInActualPowerFrames

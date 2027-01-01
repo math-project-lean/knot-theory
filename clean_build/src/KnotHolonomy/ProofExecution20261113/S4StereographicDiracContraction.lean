@@ -38,23 +38,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4StereographicDiracContraction
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B301:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f11ae58e6e85_B301_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B301" then
-    IO.FS.withFile "B301_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem native_normalized_stereographic_basis (c : Bool) (x : E4) :
     ∃ b : Basis (Fin 4) ℝ (TangentSpace (𝓡 4) (sphereMap c x)),
@@ -85,7 +68,6 @@ private theorem native_normalized_stereographic_basis (c : Bool) (x : E4) :
     exact Submodule.sum_mem W (fun i _ => Submodule.smul_mem W _ (hY i))
   exact ⟨Basis.mk hIndependent hSpan, Basis.coe_mk hIndependent hSpan⟩
 
-run_cmd recordBoundary "ORIGINAL_NORMALIZED_STEREOGRAPHIC_BASIS_END"
 
 private theorem contraction_term_double_scale {T F G : Type*}
     [TopologicalSpace T] [AddCommGroup T] [Module ℝ T]
@@ -108,7 +90,6 @@ private theorem contraction_term_double_scale {T F G : Type*}
     _ = (r * r) • D v (J v) := by rw [hScale, smul_smul]
     _ = _ := (hScale (r * r) v (J v)).symm
 
-run_cmd recordBoundary "EXACT_TANGENT_AND_SECTION_DOUBLE_SCALING_END"
 
 theorem actual_chiral_dirac_contraction_in_stereographic_directions :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4) (c : Bool) (x : E4),
@@ -163,7 +144,5 @@ theorem actual_chiral_dirac_contraction_in_stereographic_directions :
       (S4TwistedClifford.twistedCliffordMinus E p) hLinear J (conformalFactor x)⁻¹ (Y i)
     simpa only [hFactor] using hScaled
 
-run_cmd recordBoundary "BOTH_ACTUAL_STEREOGRAPHIC_JET_CONTRACTIONS_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4StereographicDiracContraction

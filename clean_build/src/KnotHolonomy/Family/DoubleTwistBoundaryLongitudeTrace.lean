@@ -1,6 +1,4 @@
 import KnotHolonomy.Family.DoubleTwistComplementPushout
-import KnotHolonomy.Family.KnotTubeInverseNormalDifferential
-import KnotHolonomy.Family.DoubleTwistProjectionRegular
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Calculus.MeanValue
 

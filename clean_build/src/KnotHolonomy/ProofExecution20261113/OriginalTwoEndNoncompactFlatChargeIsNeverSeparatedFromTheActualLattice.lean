@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalActualIncomingAndOutgoingFiniteFlatCubicsHaveOnlyTwoEnergyResidues
-import KnotHolonomy.FullContracts20261013.ASDReference
 
 noncomputable section
 set_option autoImplicit false

@@ -1,7 +1,5 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollarAdmission
 import KnotHolonomy.Handoff20261011.BirthOriginalPhysicalClosedness
-import KnotHolonomy.Dots.Development.GaugeGeometry.GlobalCurvatureLinearization
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeHodgeRegularity
 import KnotHolonomy.ProofExecution20261113.OriginalFullPerturbedBodyHasItsActualEnergyControl
 
 noncomputable section

@@ -19,23 +19,6 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace KnotHolonomy.ProofExecution20261113.S4RoundWedgeMetricVolume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B208:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f12d304ef3b5_B208_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B208" then
-    IO.FS.withFile "B208_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev E5 := S4StereographicMetric.E5
@@ -91,7 +74,6 @@ private theorem roundTangentBilinForm_bijective (p : S4) :
     Subspace.dual_finrank_eq.symm
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).1 hinj⟩
 
-run_cmd recordBoundary "BILINEAR_FORM_END"
 
 private theorem tangentDim_eq_four (p : S4) : tangentDim p = 4 := by
   obtain ⟨b, _, _⟩ := S4OrientedRoundBasis.oriented_round_orthonormal_basis_exists p
@@ -138,7 +120,6 @@ def outwardTopExteriorVolume :
     (⋀[ℝ]^(Module.finrank ℝ (TangentSpace (𝓡 4) p)) (TangentSpace (𝓡 4) p)) ≃ₗ[ℝ] ℝ :=
   fun p => LinearEquiv.ofBijective (outwardTopExteriorLinear p) (outwardTopExteriorLinear_bijective p)
 
-run_cmd recordBoundary "OUTWARD_TOP_VOLUME_END"
 
 theorem roundWedgeMetricVolume_exact :
   ∀ p : S4StereographicMetric.S4,
@@ -155,6 +136,5 @@ theorem roundWedgeMetricVolume_exact :
   intro v hn
   exact outwardTopExteriorLinear_ιMulti p v hn
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4RoundWedgeMetricVolume

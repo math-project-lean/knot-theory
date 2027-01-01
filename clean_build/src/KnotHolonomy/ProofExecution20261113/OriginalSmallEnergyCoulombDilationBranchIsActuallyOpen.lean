@@ -119,7 +119,7 @@ open private first_graph_value_unique from
 open private actual_trace_domain_is_first_rows from
   KnotHolonomy.ProofExecution20261113.OriginalCoulombBracketHasItsActualTraceAndLinearizedRows
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 

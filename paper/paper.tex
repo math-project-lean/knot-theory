@@ -2158,11 +2158,11 @@ one can follow the imports back from the named step.
 
 \subsection{Scope of the check}
 The build uses Lean \texttt{4.35.0-rc3} and the dependency
-revisions in \path{lake-manifest.json}. Some earlier proofs
-for the index argument are represented as Lean expressions
-for the declarations and their values. The source reconstructs
-those terms for kernel checking. These sections are best read
-through the interfaces just described. The entry file checks
+revisions in \path{lake-manifest.json}. The proof of the
+index calculation in \S3.6 is supplied as Lean source. Lake
+builds it together with the disk argument. A clean build needs
+no compiled project modules or separate file of proof terms.
+The entry file checks
 the full statement, the direct uses of the three inputs and
 the disk step in the proof values, and the recursive axiom set
 of the final theorem. That set consists of \path{propext},

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalRoundHermitianASDCurvatureSuppliesItsActualQuotientEnergyInput
-import KnotHolonomy.ProofExecution20261113.S4OriginalCurvatureHasItsIntrinsicOutwardHeatDensity
 
 noncomputable section
 set_option autoImplicit false

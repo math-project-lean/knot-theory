@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheOriginalLongSeamLeavesOnlyOneInteriorBadUnit
-import KnotHolonomy.ProofExecution20261113.OriginalFiveTailsPayForTheTwoActualResidualWindowsAtEverySingleDrop
 
 noncomputable section
 set_option autoImplicit false

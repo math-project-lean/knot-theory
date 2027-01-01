@@ -355,7 +355,7 @@ def ExpectedActualOriginalObservedBubbleAtlasHasItsSamePositiveNativeLimit : Pro
           (∀ᶠ n in atTop, (∫ x in Cpt, eStage n x) ≤ (centers.card : ℝ) * α))
 
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 open OriginalObservedBubbleRetainsItsPositiveCoulombCore

@@ -1,13 +1,12 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularNativeH2EntersTheSameAffinePeriodicJetGraph
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularNativeScalarOperatorIsItsActualChartJetEvaluation
-import KnotHolonomy.ProofExecution20261113.OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing
 import KnotHolonomy.ProofExecution20261113.OriginalASDLeftBodyCutoffCommutesModuloTheSameCompactFirstJets
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise InnerProductSpace
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDRegularActualPeriodicEn
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1254:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e6a1b3a01cdc_B1254_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev V := E4
@@ -178,7 +165,6 @@ private theorem lower_values {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
     simp [firstValue, dir, PiLp.single_apply]
   simpa only [hD (L (dir _)), hDb] using same_lower L b D
 
-run_cmd recordBoundary "EXACT_INVERSE_AFFINE_FINITE_CONTRACTIONS"
 
 private def scalarMultiplier {B F : Type*} [MeasurableSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {μ : Measure B} (a : B → ℝ) (hm : AEStronglyMeasurable a μ)
@@ -384,7 +370,6 @@ private theorem masked_sum {I : Type*} [Fintype I] (f : I → Lp F 2 μ) (v : I 
 
 end Masks
 
-run_cmd recordBoundary "SAME_BOUNDED_HAAR_READS_AND_MASKED_SUMS"
 
 
 section OrdinaryRead
@@ -465,7 +450,6 @@ private theorem a0_form {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   simp_rw [hA, Finset.sum_sub_distrib, hDiag]
   abel
 
-run_cmd recordBoundary "EXACT_NATIVE_LOWER_AND_DIAGONAL_COEFFICIENTS"
 
 
 set_option linter.unusedTactic false in
@@ -513,7 +497,6 @@ private theorem uncut_columns {X F C B : Type*}
       exact ordinary_sum _ _ (fun k => ordinary_sum _ _ (fun l => ordinary_smul _ EventuallyEq.rfl))
     exact hRet (pre2 i j x) hReadPre
 
-run_cmd recordBoundary "GENERIC_L2_UNCUT_COLUMNS_TYPED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -712,7 +695,6 @@ theorem the_same_regular_physical_ingress_gives_the_exact_left_compact_defect :
   intro ads x0 Laff hJac hVol hBox J0 D T _hJ _hD _hT hCJ hCD
     χ η hχ hη hχQ hηQ hNear In Bigger hIn hBigger a b c hCoef
     Au Bu Cu M M1 M2 hAu hBu hCu hM hM1 hM2
-  run_tac liftM (recordBoundary "LITERAL_NATIVE_GRAPH_INPUTS_INTRODUCED")
   let A := EuclideanSpace ℝ (Fin r)
   let Tor := UnitAddTorus (Fin 4)
   let μT := (volume : Measure Tor)
@@ -735,11 +717,9 @@ theorem the_same_regular_physical_ingress_gives_the_exact_left_compact_defect :
     intro x hx
     obtain ⟨z, hz, hEq⟩ := hBox hx
     exact ⟨z, (fun i => ⟨(hz i).1, (hz i).2.le⟩), hEq⟩
-  run_tac liftM (recordBoundary "EXACT_B1174_AFFINE_BOX_AND_MASS")
   obtain ⟨hEmb, hMap, _, _, _, ret, _, hRet, _, _, _, _, _, _, _⟩ :=
     OriginalASDAffineHaarReturnPreservesTheActualRestrictedWeakPairing.actual_affine_return_and_read_preserve_the_same_restricted_weak_test_pairing
       A x0 Laff hJac hVol Q hQ hBox'
-  run_tac liftM (recordBoundary "ACTUAL_B1174_RETURN_APPLIED")
   have hEmb' : MeasurableEmbedding chart := hEmb
   have hMap' : MeasurePreserving chart (μT.restrict V₀)
       (ENNReal.ofReal m • (volume : Measure V).restrict Q) := hMap
@@ -747,12 +727,10 @@ theorem the_same_regular_physical_ingress_gives_the_exact_left_compact_defect :
   let retColor : KColor →L[ℝ] H := ret
   have hRetColor (g : KColor) : (fun z : Tor => retColor g z) =ᵐ[μT]
       V₀.indicator (fun z => g (chart z)) := hRet g
-  run_tac liftM (recordBoundary "B1174_AFFINE_EMBEDDING_RECIPES_TYPED")
   have hMeas : Measurable wave := by
     have he : (aff.symm : V → V) ∘ chart = wave := funext fun z => aff.symm_apply_apply (wave z)
     rw [← he]
     exact aff.symm.continuous.measurable.comp hEmb'.measurable
-  run_tac liftM (recordBoundary "EXACT_PERIODIC_COORDINATE_MEASURABLE")
   letI : NormedAddCommGroup A := inferInstance
   letI : NormedSpace ℝ A := inferInstance
   letI : NormedAddCommGroup W0 := inferInstance
@@ -760,18 +738,15 @@ theorem the_same_regular_physical_ingress_gives_the_exact_left_compact_defect :
   let encode : W0 →L[ℝ] A := ads.symm.toLinearIsometry.toContinuousLinearMap
   let retA : L →L[ℝ] H :=
     postMeasure (A := Tor) (F := W0) (C := A) (μ := μT) (Q := Q) retColor encode
-  run_tac liftM (recordBoundary "EXACT_RANK_ZERO_AFFINE_RETURN_TYPED")
   let IY : Y →L[ℝ] H := retA.comp readY
   have hRetA (f : L) {g : V → W0} (hg : (fun y => f y) =ᵐ[(volume : Measure V).restrict Q] g) :
       (fun z => retA f z) =ᵐ[μT] V₀.indicator (encode ∘ g ∘ chart) :=
     postMeasure_read (A := Tor) (F := W0) (C := A) (μ := μT) (Q := Q)
       (chart := chart) hm0 hMap' retColor encode hRetColor hg
-  run_tac liftM (recordBoundary "EXACT_GENERAL_ENCODED_HAAR_READ")
   have hIY (y : Y) : (fun z => IY y z) =ᵐ[μT]
       V₀.indicator (fun z => ads.symm ((readY y) (chart z))) := by
     have hr := hRetA (readY y) (g := fun x => readY y x) EventuallyEq.rfl
     exact hr
-  run_tac liftM (recordBoundary "ACTUAL_B1174_READ_AND_TARGET_RETURN_TYPED")
   obtain ⟨U0,U1,U2,hU₀,hU₁,hU₂⟩ :=
     uncut_columns (X := X) (F := W0) (C := A) (B := Tor) (μ := μT) (Q := Q)
       chart (fun i => Laff (dir i)) R retA encode hRetA
@@ -787,7 +762,6 @@ theorem the_same_regular_physical_ingress_gives_the_exact_left_compact_defect :
     hU₁ x i
   have hU2 (x : X) (i j : Fin 4) : (fun z => U2 i j x z) =ᵐ[μT] V₀.indicator (rows2 x i j) :=
     hU₂ x i j
-  run_tac liftM (recordBoundary "EXACT_B1174_UNCUT_NATIVE_SOURCE_AND_TARGET_READS")
   let χflat := χ ∘ coord
   let ηflat := η ∘ coord
   have hCoord : ContDiff ℝ ∞ coord := contDiff_const.add Laff.toContinuousLinearMap.contDiff
@@ -820,7 +794,6 @@ theorem the_same_regular_physical_ingress_gives_the_exact_left_compact_defect :
       fderiv ℝ (part χflat j) (wave z) (dir i) • f z
     exact congrArg (fun t : ℝ => t • f z) (ddcomp x0 Laff hχ (wave z) (dir i) (dir j)).symm
 
-  run_tac liftM (recordBoundary "ACTUAL_CUTOFF_DERIVATIVE_MULTIPLIERS_AND_LARGER_PLATEAU")
   let cut0 (κ : V → ℝ) (x : X) (z : Tor) := ads.symm (κ (chart z) • v0 x (chart z))
   let cut1 (κ : V → ℝ) (x : X) (i : Fin 4) (z : Tor) :=
     ads.symm (κ (chart z) • v1 x (chart z) (Laff (dir i)) +
@@ -884,7 +857,6 @@ theorem the_same_regular_physical_ingress_gives_the_exact_left_compact_defect :
     simp only [cut2, rows2, rows1, rows0, χflat, Function.comp_apply, ← hd, ← hdd,
       map_add, map_smul, add_assoc]
     rfl
-  run_tac liftM (recordBoundary "SAME_CHI_AND_ETA_GRAPH_PRODUCTS")
   let A0 (i j : Fin 4) := Au i j - if i = j then ContinuousLinearMap.id ℝ H else 0
   let PU := (∑ i : Fin 4, ∑ j : Fin 4, (A0 i j).comp (U2 i j)) +
     (∑ i : Fin 4, (Bu i).comp (U1 i)) + Cu.comp U0
@@ -933,7 +905,6 @@ theorem the_same_regular_physical_ingress_gives_the_exact_left_compact_defect :
       (fun i => lower i (chart z)) (zero (chart z)) ha hb hc (v0 x (chart z))
       (fun i => (R x).2.1 i (chart z))
       (fun i j => (R x).2.2 i j (chart z))
-  run_tac liftM (recordBoundary "PERIODIC_PU_IS_SAME_ACTUAL_IY_NATIVE_OPERATOR")
   let P := (∑ i : Fin 4, ∑ j : Fin 4, (A0 i j).comp (T i j)) +
     (∑ i : Fin 4, (Bu i).comp (D i)) + Cu.comp J0
   let K0 := (∑ i : Fin 4, ∑ j : Fin 4, (A0 i j).comp (M2 i j)) +
@@ -953,7 +924,6 @@ theorem the_same_regular_physical_ingress_gives_the_exact_left_compact_defect :
     rw [a0_form]
   have hComp : Pper.comp In = M.comp (IY.comp N0) + W := by
     simpa only [hP, hPU] using hOut.1
-  run_tac liftM (recordBoundary "PERIODIC_PHYSICAL_EQUALITY_AND_SAME_COMPACT_W")
   refine ⟨IY, hIY, hComp, hOut.2, ?_⟩
   intro Ret CutSquare hCutSquare Inv hKL
   let I := ContinuousLinearMap.id ℝ H
@@ -974,9 +944,6 @@ theorem the_same_regular_physical_ingress_gives_the_exact_left_compact_defect :
     simp only [map_add, map_sub]
     abel
   · exact ((hKL.comp_clm In).add (hOut.2.clm_comp Inv)).clm_comp Ret
-  run_tac liftM (recordBoundary "ACTUAL_RET_IN_CUTSQUARE_AND_LEFT_GRAPH_DEFECT")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDRegularActualPeriodicEntranceHasItsLeftCompactDefect

@@ -1,5 +1,4 @@
 import KnotHolonomy.Unknotting.DiagramEquivalence.EventCoordinates
-import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 
 /-!
 # Extending a uniformly compactly supported chart diffeotopy to the sphere

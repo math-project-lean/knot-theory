@@ -1,9 +1,6 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelEntersItsActualOrdinaryEllipticChart
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredReciprocalLocalEquationHasEveryOrderedWeakJet
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeakDensityHasItsUniqueSmoothPhysicalLocalRepresentative
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceCokernelSuppliesItsActualNormalizedGreenTests
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularLocalFunctionRestoresItsActualCompactCores
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -25,18 +22,6 @@ set_option backward.isDefEq.respectTransparency false
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1402:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1d05fab40cf6_B1402_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -124,7 +109,6 @@ private def literalOriginalJudgment : Prop :=
       (∀ᵐ p : P ∂(μ.restrict U), vU p 0 = v₀ p 0)
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev E4 := Model 4
 private abbrev Matrix4 := Matrix (Fin 4) (Fin 4) ℝ
@@ -201,7 +185,6 @@ private theorem reciprocal_density_smul {F : Type*} [AddCommGroup F] [Module ℝ
   congr 1
   field_simp [hρ.ne', hφ.ne']
 
-run_cmd recordBoundary "LOCALITY_AND_ACTUAL_RANK_ZERO_COLOR"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -250,12 +233,10 @@ theorem the_same_measured_reference_cokernel_yields_an_original_smooth_section_n
     change (φ p)⁻¹ • coef (readY y) p = _
     rw [hp, smul_smul, inv_mul_cancel₀ (hφ p).ne', one_smul]
   have hu0 : MemLp (coef u0) 2 μ := (memLp_congr_ae hCFC).2 (Lp.memLp (zeroY y))
-  run_tac liftM (recordBoundary "SAME_RECIPROCAL_COEFFICIENT_AND_PHYSICAL_WEIGHT")
   obtain ⟨L,R,Uhat,hUhat,hU0,hCompact,hInside,hDensityS,hDensityP,hLocalWeightS,hLocalWeightP,
     hNativeMap,gram,lower,zero,hGramS,hGramP,hGram0,hLower,hZero,hNativeOp,uG,hRead,hWeak⟩ :=
     OriginalASDReferenceCokernelEntersItsActualOrdinaryEllipticChart.the_same_actual_reference_cokernel_has_a_measured_weak_equation_at_each_ordinary_point
       S hGeom hWeightS hφ hAdj hTan u0 hu0 hGreen a
-  run_tac liftM (recordBoundary "SAME_PUBLISHED_ORDINARY_CHART_AND_RECIPROCAL_EQUATION")
   let c := extChartAt (𝓡 4) a
   let Uchart := AdjointTensorChartReadout.chartDomain E J a
   let bF := stdOrthonormalBasis ℝ ad
@@ -292,7 +273,6 @@ theorem the_same_measured_reference_cokernel_yields_an_original_smooth_section_n
     OriginalASDMeasuredReciprocalLocalEquationHasEveryOrderedWeakJet.the_same_measured_reciprocal_equation_supplies_all_weak_orders_on_one_physical_ball
       r Uhat (0 : V) hUhat hU0 hSmallBox gram lower zero ρ
         hGramS hGramP hGram0 hLower hZero hDensityS hDensityP
-  run_tac liftM (recordBoundary "B1386_SAME_ACTUAL_CENTERED_RADIUS")
   let radius := outerMax / 2
   have hRadius : 0 < radius := half_pos hMax
   have hRadiusMax : radius < outerMax := half_lt_self hMax
@@ -328,14 +308,12 @@ theorem the_same_measured_reference_cokernel_yields_an_original_smooth_section_n
         (hWeak f hf.1 hf.2.1 (hf.2.2.trans hOuter)).2
     exact (integral_congr_ae hAgree).trans hRest
   obtain ⟨W,hW,_,hJets⟩ := allOuter radius hRadius hRadiusMax uOuter hOuterWeak
-  run_tac liftM (recordBoundary "B1386_SAME_WEIGHTED_RESTRICTION_AND_ALL_WEAK_JETS")
   let Rphys : A ≃ₗᵢ[ℝ] ad := R.symm.trans localColor
   obtain ⟨s,hsS,hsRead,_,_⟩ :=
     OriginalASDWeakDensityHasItsUniqueSmoothPhysicalLocalRepresentative.the_actual_weak_density_and_native_weight_recover_the_unique_smooth_physical_local_value
       r Rphys innerBall Metric.isOpen_ball W hJets ρ phat
         (hDensityS.mono hInner) (fun x hx => hDensityP x (hInner hx))
         (hLocalWeightS.mono hInner) (fun x hx => hLocalWeightP x (hInner hx))
-  run_tac liftM (recordBoundary "SAME_DENSITY_ALL_WEAK_JETS_AND_SMOOTH_RECIPROCAL_COLOR")
   let χ : ContDiffBump (0 : V) := ⟨radius / 4,radius * 3 / 8,by positivity,by linarith⟩
   let small := Metric.ball (0 : V) (radius / 4)
   let thick := Metric.closedBall (0 : V) χ.rOut
@@ -376,7 +354,6 @@ theorem the_same_measured_reference_cokernel_yields_an_original_smooth_section_n
   obtain ⟨T,_,_,hLocalRead,_,_,_⟩ :=
     OriginalASDRegularLocalFunctionRestoresItsActualCompactCores.the_same_regular_local_function_zero_extends_to_the_actual_two_native_cores
       S hGeom a Q hQC hQU test hTest hTestSupp
-  run_tac liftM (recordBoundary "B1233_SAME_NATIVE_TENSOR_AND_CHART_READ")
   let tr := trivializationAt ad Adj a
   have hFrameRead (F : Tensor) (z : V) :
       localColor (read0 F z) = tr.continuousLinearMapAt ℝ (c.symm z) (F (c.symm z) 0) := by
@@ -426,7 +403,6 @@ theorem the_same_measured_reference_cokernel_yields_an_original_smooth_section_n
     change (tr ⟨w,T w 0⟩).2 = localColor (test (c w))
     exact ((tr.continuousLinearMapAt_apply_of_mem ℝ (hBase w hw) (T w 0)).symm.trans hReadAt.symm).trans
       (congrArg localColor he)
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_BUNDLE_RESTORATION_AND_SMOOTH_SECTION")
   let physSmall := phys.restrict small
   have hSmallMeasure : physSmall = weightedOn vol small ρ :=
     restrict_weightedOn vol ρ Metric.isOpen_ball.measurableSet hSmallHat
@@ -480,7 +456,6 @@ theorem the_same_measured_reference_cokernel_yields_an_original_smooth_section_n
         change (phat x)⁻¹ • localColor (R.symm (R (read0 u0 (coord x)))) = _
         rw [R.symm_apply_apply]
       _ = color (v0 (cp x) 0) := by rw [hScalar, map_smul, hFrameRead]
-  run_tac liftM (recordBoundary "SAME_ROUGH_PHYSICAL_FIBER_ON_THE_NORMALIZED_BALL")
   have hPhysAE : ∀ᵐ x ∂phys, x ∈ Uhat :=
     (withDensity_absolutelyContinuous _ _).ae_le (ae_restrict_mem hUhat.measurableSet)
   have hcpAM : AEMeasurable cp phys := by
@@ -539,7 +514,6 @@ theorem the_same_measured_reference_cokernel_yields_an_original_smooth_section_n
 
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_measured_reference_cokernel_yields_an_original_smooth_section_near_every_regular_point
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameReferenceCokernelHasEveryActualOrdinaryLocalSection

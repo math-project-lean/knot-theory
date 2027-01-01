@@ -7,7 +7,7 @@ open MeasureTheory Filter Set Function
 open scoped BigOperators ENNReal NNReal Topology
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192

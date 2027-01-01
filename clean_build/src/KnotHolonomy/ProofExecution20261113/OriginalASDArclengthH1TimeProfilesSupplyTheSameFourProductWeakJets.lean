@@ -1,13 +1,12 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDArclengthTimeProfilesHaveTheirJointMeasuredL2Values
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualAngularGraphHasBoundedArclengthH1TimeProfiles
-import KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseHasItsActualMeasuredAngularFirstAndMixedGraphs
 
 noncomputable section
 open KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open Set Function Filter Topology Manifold MeasureTheory Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence
 open scoped Manifold ContDiff InnerProductSpace Matrix Matrix.Norms.Elementwise BigOperators Topology ENNReal
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 open KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry
@@ -15,18 +14,6 @@ open KnotHolonomy.Dots.Development.EuclideanDirac KnotHolonomy.Dots.Development.
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDArclengthH1TimeProfilesSupplyTheSameFourProductWeakJets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1268:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ece2f71ca6c2_B1268_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 section Internal
 
@@ -103,7 +90,6 @@ private theorem pairingLp_integrable {A F : Type*} [MeasurableSpace A]
     (hf.aestronglyMeasurable.inner hg.aestronglyMeasurable)
     (ae_of_all _ fun a => norm_inner_le_norm (f a) (g a))
 
-run_cmd recordBoundary "EXACT_COMPACT_SUPPORT_AND_DIRECTIONAL_SLICE_RULES"
 
 private theorem spatial_weak_inner (u : SpatialH1) (m : Spatial) (ψ : Spatial → ComplexForm)
     (hψ : ContDiff ℝ ∞ ψ) (hK : HasCompactSupport ψ) :
@@ -174,7 +160,6 @@ private theorem spatial_weak_inner (u : SpatialH1) (m : Spatial) (ψ : Spatial �
     rw [Finset.sum_neg_distrib]
   simpa only [← integral_conj, map_neg, inner_conj_symm] using congrArg (starRingEnd ℂ) he
 
-run_cmd recordBoundary "ORIGINAL_SPATIAL_COMPLEX_SCHWARTZ_WEAK_PAIRING"
 private def timeCoefficient (b : SpaceLp) (U : ℝ × Spatial → ComplexForm) (t : ℝ) : ℂ :=
   ∫ x, inner ℂ (b x) (U (t,x)) ∂spaceVol
 
@@ -263,7 +248,6 @@ private theorem timeCoefficient_contDiff (b : SpaceLp) {U : ℝ × Spatial → C
       exact ih _ (contDiff_direction W hW (1,0)) (hWc.fderiv_apply ℝ (1,0))
   exact contDiff_iff_forall_nat_le.mpr (fun n _ => hNat n U hU hK)
 
-run_cmd recordBoundary "SAME_SPATIAL_TEST_COEFFICIENTS_SMOOTH_AND_EXACT_TIME_DERIVATIVE"
 private abbrev TimeLp (V : Type*) [NormedAddCommGroup V] := Lp V 2 timeVol
 
 private def modeEval {V ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -335,7 +319,6 @@ private theorem finite_modes_pairing_limit {V ι : Type*} [NormedAddCommGroup V]
     exact integral_finsetSum _ (fun j _ => hInt j)
   simpa only [hRead] using hLim
 
-run_cmd recordBoundary "ACTUAL_FINITE_HILBERT_TESTS_CONVERGE_IN_PAIRING"
 
 private theorem deriv_of_linear_read {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (A : E →L[ℝ] F) {f : ℝ → E}
@@ -477,7 +460,6 @@ private theorem weak_time_pairing_for_slices {V ι : Type*} [NormedAddCommGroup 
   rw [hEq] at hLeft
   exact tendsto_nhds_unique hLeft hRight
 
-run_cmd recordBoundary "FINITE_HILBERT_TIME_TESTS_AND_DOMINATED_PAIRING"
 private theorem lp_comp_norm {A B : Type*}
     [NormedAddCommGroup A] [NormedSpace ℂ A] [NormedAddCommGroup B] [NormedSpace ℂ B]
     (D : A →L[ℂ] B) (h : ℝ → A) (hh : MemLp h 2 timeVol)
@@ -513,7 +495,6 @@ private theorem joint_derivative_profile_norm
     _ ≤ ‖D‖ * ‖hh.toLp h‖ := lp_comp_norm D h hh hd
     _ ≤ _ := mul_le_mul_of_nonneg_right hD (norm_nonneg _)
 
-run_cmd recordBoundary "EXACT_ORIGINAL_ANGULAR_PROFILE_NORM_BOUND"
 
 private theorem given_profile_slices
     (J : TimeLp SpaceLp ≃ₗᵢ[ℂ] ProductLp)
@@ -585,12 +566,10 @@ private theorem same_product_weak_tests
   let M := dt.prod dx
   let X := SpaceLp
   let Time := TimeLp X
-  run_tac liftM (recordBoundary "TYPED_JOINT_TEST_INPUTS")
   intro ψ hψ hK Φ Dt Dx
   let equiv := (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ Spatial).symm
   have hΦ : ContDiff ℝ ∞ Φ := hψ.comp equiv.contDiff
   have hΦK : HasCompactSupport Φ := hK.comp_homeomorph equiv.toHomeomorph
-  run_tac liftM (recordBoundary "EXACT_WITHLP_TEST_PULLBACK")
   have hDir (p v : ℝ × Spatial) : fderiv ℝ Φ p v = fderiv ℝ ψ (pack p) (pack v) := by
     have hφ := ((hψ.differentiable (by simp) (pack p)).hasFDerivAt).comp p
       equiv.toContinuousLinearMap.hasFDerivAt
@@ -606,7 +585,6 @@ private theorem same_product_weak_tests
   have hΦLp : MemLp Φ 2 M := compact_joint_memLp Φ hΦ.continuous hΦK
   have hΦtLp : MemLp Φt 2 M := compact_joint_memLp Φt hΦt.continuous hΦtK
   have hΦxLp (i : Fin 3) : MemLp (Φx i) 2 M := compact_joint_memLp _ (hΦx i).continuous (hΦxK i)
-  run_tac liftM (recordBoundary "EXACT_TEST_SUPPORT_AND_SPACETIME_L2")
   have hTestMem (U : ℝ × Spatial → ComplexForm) (hU : Continuous U)
       (hK : HasCompactSupport U) (hL : MemLp U 2 M) :
       MemLp (timeSliceLp U hU hK) 2 dt := by
@@ -629,9 +607,8 @@ private theorem same_product_weak_tests
         apply integral_congr_ae
         filter_upwards [joint_test_slices J hI U hU hK hL] with t ht
         exact congrArg (fun x => inner ℂ (f t) x) ht
-  run_tac liftM (recordBoundary "EXACT_SAME_PRODUCT_TEST_PAIRINGS")
   refine ⟨hΦLp, hDt.symm ▸ hΦtLp, fun i => (hDx i).symm ▸ hΦxLp i, ?_, ?_⟩
-  · run_tac liftM (recordBoundary "EXACT_PRODUCT_COMPACT_TESTS_AND_ALL_DIRECTIONS")
+  ·
     rw [hDt, hPair (hTime.toLp ht) Φ hΦ.continuous hΦK hΦLp,
       hPair (hv.toLp val) Φt hΦt.continuous hΦtK hΦtLp]
     letI : Fact ((2 : ℝ≥0∞) ≠ ⊤) := ⟨by simp⟩
@@ -659,7 +636,7 @@ private theorem same_product_weak_tests
       rw [hCoeff j, hCoeffT j]
       funext t
       exact (timeCoefficient_hasDerivAt (basis j) hΦ hΦK t).deriv
-    · run_tac liftM (recordBoundary "EXACT_HILBERT_TIME_CUTOFF_MODE_TESTS")
+    ·
       intro a ha hAc
       calc
         _ = ∫ t, a t • ht t ∂dt := by
@@ -672,7 +649,7 @@ private theorem same_product_weak_tests
           apply integral_congr_ae
           filter_upwards [hv.coeFn_toLp] with t h
           rw [h]
-  · run_tac liftM (recordBoundary "EXACT_SPATIAL_PRODUCT_TESTS")
+  ·
     intro i
     rw [hDx i, hPair ((hd i).toLp (spatialJet i)) Φ hΦ.continuous hΦK hΦLp,
       hPair (hv.toLp val) (Φx i) (hΦx i).continuous (hΦxK i) (hΦxLp i)]
@@ -700,11 +677,9 @@ private theorem same_product_weak_tests
         filter_upwards [hv.coeFn_toLp] with t h
         rw [h]
 
-run_cmd recordBoundary "CHECKED_ALL_SAME_JOINT_TESTS"
 
 end Internal
 
-run_cmd recordBoundary "EXACT_B1264_SLICE_TRANSPORT_AND_PROFILE_BOUND"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -764,21 +739,16 @@ let Joint := Lp ComplexForm 2 M;
     OriginalASDArclengthTimeProfilesHaveTheirJointMeasuredL2Values.the_actual_arclength_time_L2_is_joint_L2_with_exact_slices
   refine ⟨J,hF,hI,hUnique,hInner,?_⟩
   intro Z pack d dtDir dxDir h ht hh hTime hWeak val spatialJet
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_COMPLEX_FUBINI_ISOMETRY")
   have hv : MemLp val 2 dt := hh.continuousLinearMap_comp EuclideanDerivatives.value
   have hd (i : Fin 3) : MemLp (spatialJet i) 2 dt :=
     hh.continuousLinearMap_comp (EuclideanDerivatives.derivative (d i))
   refine ⟨hv,hd,?_⟩
   intro u ut ux
-  run_tac liftM (recordBoundary "SAME_VALUE_AND_THREE_L2_PROFILES")
   have hNorm (i : Fin 3) : ‖ux i‖ ≤ (2 * Real.pi) * ‖hh.toLp h‖ :=
     joint_derivative_profile_norm J (d i) (unit_euclidean_direction i) h hh (hd i)
-  run_tac liftM (recordBoundary "SAME_EXACT_PROFILE_NORM")
   refine ⟨given_profile_slices J hF val hv, given_profile_slices J hF ht hTime,
     fun i => given_profile_slices J hF (spatialJet i) (hd i), hNorm, ?_⟩
   exact same_product_weak_tests J hI hInner d h ht hTime hWeak hv hd
 
-run_cmd recordBoundary "SAME_THREE_SPATIAL_AND_ONE_TEMPORAL_WEAK_PRODUCT_JETS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDArclengthH1TimeProfilesSupplyTheSameFourProductWeakJets

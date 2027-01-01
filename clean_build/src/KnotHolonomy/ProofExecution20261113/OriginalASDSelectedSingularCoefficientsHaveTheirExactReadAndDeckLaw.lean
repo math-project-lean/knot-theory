@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDFiniteBodyAtlasUsesItsSameChosenRegularCells
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarOperatorIsTheSameLiteralLocalJetEvaluation
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -18,18 +17,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1272:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_eb6ca044833f_B1272_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -146,7 +133,6 @@ private def literalOriginalJudgment : Prop :=
               ∀ x : X, x.val = coreJet 2 a → (N0 x).val = coreJet 0 b) →
             readY.comp N0 = Eval.comp readX
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 private abbrev M4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -262,7 +248,6 @@ private theorem ae_lp_sum {ι F : Type*} [Fintype ι] [NormedAddCommGroup F] {μ
   filter_upwards [Lp.coeFn_fun_finsetSum Finset.univ f, ae_all_iff.mpr h] with x hx hax
   simpa only [hax] using hx
 
-run_cmd recordBoundary "EXACT_CONTINUOUS_L2_SLOT_MULTIPLIERS"
 
 private theorem eval_first {U : Set M4} (hU : IsOpen U)
     {f : M4 → Cf0} (hf : ContDiffOn ℝ ∞ f U) (x : M4) (hx : x ∈ U) (v : M4) :
@@ -306,7 +291,6 @@ private theorem bounded_evaluation {X A : Type*} [NormedAddCommGroup X] [NormedS
     coefficient_multiplier (F := A) hQ _ (hA2 i j))
   choose M1 hM1 using (fun i : Fin 4 => coefficient_multiplier (F := A) hQ (b i) (hb i))
   obtain ⟨M0, hM0⟩ := coefficient_multiplier (F := A) hQ c hc
-  run_tac liftM (recordBoundary "SAME_COMPACT_COEFFICIENT_MULTIPLIERS_TYPED")
   let toAd : Lp X 2 μ →L[ℝ] Lp A 2 μ := liftToLp μ read
   let toTensor : Lp A 2 μ →L[ℝ] Lp X 2 μ := liftToLp μ write
   let tail : Slots X μ →L[ℝ] ((Fin 4 → Lp X 2 μ) × (Fin 4 → Fin 4 → Lp X 2 μ)) :=
@@ -320,7 +304,6 @@ private theorem bounded_evaluation {X A : Type*} [NormedAddCommGroup X] [NormedS
     -(∑ i : Fin 4, ∑ j : Fin 4, (M2 i j).comp (toAd.comp (read2 i j))) +
       (∑ i : Fin 4, (M1 i).comp (toAd.comp (read1 i))) +
       M0.comp (toAd.comp (ContinuousLinearMap.fst ℝ _ _))
-  run_tac liftM (recordBoundary "RANK_ZERO_LP_COMPOSITIONS_TYPED")
   refine ⟨toTensor.comp F, ?_⟩
   intro v
   change (fun x => read (toTensor (F v) x)) =ᵐ[μ] _
@@ -333,7 +316,6 @@ private theorem bounded_evaluation {X A : Type*} [NormedAddCommGroup X] [NormedS
   let second := ∑ i : Fin 4, ∑ j : Fin 4, M2 i j (toAd (v.2.2 i j))
   let first := ∑ i : Fin 4, M1 i (toAd (v.2.1 i))
   let zeroth := M0 (toAd v.1)
-  run_tac liftM (recordBoundary "RANK_ZERO_LP_RETURN_READ")
   have hE : F v = -second + first + zeroth := by
     simp only [F, second, first, zeroth, add_apply, neg_apply, sum_apply,
       ContinuousLinearMap.comp_apply]
@@ -363,7 +345,6 @@ private theorem bounded_evaluation {X A : Type*} [NormedAddCommGroup X] [NormedS
     show (-second + first) x = (-second) x + first x from hsum,
     show (-second) x = -(second x) from hneg, h2x, h1x, h0x]
 
-run_cmd recordBoundary "SAME_TWENTY_ONE_SLOTS_BOUNDED_EVALUATION"
 
 
 set_option linter.style.haveILetI false in
@@ -405,7 +386,6 @@ theorem the_same_selected_singular_coefficients_have_the_actual_native_evaluatio
       S hGeom s Gamma hMaps hFromDeck hToDeck hFree gram lower zero hGram hPos hLower hZero
       (fun T θ hT hθ hRead z => (hOp T θ hT hθ hRead z).symm) f hf
   · intro Q hQ hQU Core Native Jet coreJet Cf muQ L Z lifts eval0
-    run_tac liftM (recordBoundary "ACTUAL_SELECTED_COEFFICIENTS_AND_SAME_B1170_DECK_BRANCH")
     let invGram (i j : Fin 4) (x : M4) := (@Inv.inv Mat4 Matrix.inv (gram x)) i j
     have hInv (i j : Fin 4) : ContDiffOn ℝ ∞ (invGram i j) U := by
       apply inverse_entry_smooth (fun i j => (contDiffOn_pi.mp (contDiffOn_pi.mp hGram i)) j)
@@ -416,7 +396,6 @@ theorem the_same_selected_singular_coefficients_have_the_actual_native_evaluatio
       (fun i j => (hInv i j).continuousOn.mono hQU)
       (fun i => (hLower i).continuousOn.mono hQU) (hZero.continuousOn.mono hQU)
     refine ⟨Eval, hEval, ?_⟩
-    run_tac liftM (recordBoundary "SELECTED_COMPACT_COEFFICIENTS_MEASURED_EVAL")
     intro X Y hX _hY readX readY N0 hXRead hYRead hN0
     let embed (a : Core 2) : X := ⟨coreJet 2 a, by
       change coreJet 2 a ∈ (X : Set (Jet 2))
@@ -447,7 +426,6 @@ theorem the_same_selected_singular_coefficients_have_the_actual_native_evaluatio
       change x ∈ ASDAdjoint.OffAxisSource (G := G) ν C.chart
       rw [original_off_axis_source_eq]
       exact ⟨hQU hx, hnormal⟩
-    run_tac liftM (recordBoundary "ORIGINAL_DENSE_CORE_AND_EXACT_NULL_AXIS")
     have hOnCore : ((readY.comp N0 : X →L[ℝ] L) : X → L) ∘ embed =
         ((Eval.comp readX : X →L[ℝ] L) : X → L) ∘ embed := by
       funext a
@@ -487,11 +465,9 @@ theorem the_same_selected_singular_coefficients_have_the_actual_native_evaluatio
       refine (hVal z).trans ?_
       rw [hEy]
       simp only [z, hVy, hFy, hSy, eval_first hU hθ.1 y hz, eval_second hU hθ.1 y hz] <;> rfl
-    run_tac liftM (recordBoundary "ACTUAL_21_SLOT_CORE_READBACK")
     apply ContinuousLinearMap.ext
     exact congrFun (hd.equalizer (readY.comp N0).continuous (Eval.comp readX).continuous hOnCore)
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_selected_singular_coefficients_have_the_actual_native_evaluation_and_deck_law
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSelectedSingularCoefficientsHaveTheirExactReadAndDeckLaw

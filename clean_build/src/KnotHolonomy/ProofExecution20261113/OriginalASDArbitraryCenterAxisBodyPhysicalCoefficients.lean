@@ -10,8 +10,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDExistingFullAxisPairHasIts
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualFullAxisInverseHasItsUniformHigherForcingStep
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualFullAxisScalarInverseBootstrapsTheSameSolution
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightConjugatedConnectionDifferenceHasItsSameHigherClosedAction
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedInverseSuppliesItsFullAxisReferencePair
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEquationReturnsTheSameOrderedJetsOnShrunkenPhysicalBalls
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocalizedEquivariantHighSolutionReturnsItsActualNativePatch
 
 noncomputable section
@@ -40,12 +38,6 @@ set_option linter.style.haveILetI false
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDArbitraryCenterAxisBodyPhysicalCoefficients
 universe u
 
-private def recordWindowBoundary (stage : String) : IO Unit := do
-  let stderr ← IO.getStderr
-  stderr.putStrLn ("B1530:" ++ stage ++ ":NOT_PASS")
-  stderr.flush
-
-run_cmd recordWindowBoundary "BEGIN"
 
 private abbrev Coord := EuclideanSpace ℝ (Fin 4)
 private abbrev Field (d : ℕ) := EuclideanSpace ℝ (Fin d)
@@ -166,7 +158,6 @@ private theorem translate_ordered_jets (d : ℕ) (x₀ : Coord) (O : Set Coord) 
     rw [hWord (fun w => pull.symm (v w)) (i :: word), hWord (fun w => pull.symm (v w)) word] at h
     exact h
 
-run_cmd recordWindowBoundary "ACTUAL_TRANSLATION_OF_ORDERED_JETS"
 
 private theorem shift_back_preserves_ball (x₀ : Coord) (r : ℝ) :
     MeasurePreserving (fun x : Coord => x - x₀)
@@ -284,7 +275,6 @@ private theorem recentered_hessian_product
     rw [hPutNorm]
     simpa only [ac, uc, hNorm, mass] using hb
 
-run_cmd recordWindowBoundary "CENTERED_HESSIAN_PRODUCTS"
 private theorem recentered_cartan_product
     (d : ℕ) (U : Set Coord) (x₀ : Coord) (R r₁ r₂ : ℝ)
     (hU : IsOpen U) (hr₂ : 0 < r₂) (hr₂₁ : r₂ < r₁) (hr₁R : r₁ < R)
@@ -390,7 +380,6 @@ private theorem recentered_cartan_product
     rw [hPutNorm]
     simpa only [ac, hNorm, mass] using hb
 
-run_cmd recordWindowBoundary "CENTERED_CARTAN_PRODUCTS"
 
 /-! The ordinary full-axis regularity stages use the published physical
 coefficient and weak-read proofs. Only the two periodic product calls and the
@@ -400,18 +389,6 @@ namespace ClosedPhysicalDifference
 
 open scoped InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1530_ClosedPhysicalDifference:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f63b92b0c3c0_B1443_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev E4 := Model 4
 private abbrev Word := List (Fin 4)
@@ -505,7 +482,6 @@ private theorem off_measure {O B : Set E4} (hO : MeasurableSet O) (hB : Measurab
       (hρ.measurable.comp hI.measurable).ennreal_ofReal.aemeasurable
       (Eventually.of_forall fun z => (ENNReal.ofReal_pos.mpr (hPos z.val)).ne')
 
-run_cmd recordBoundary "SAME_L2_REINDEXED_TESTS_AND_OFF_AXIS_MEASURE"
 
 private abbrev RankZeroIndex (d : ℕ) := TensorHSReadout.Index 4 d 0
 private abbrev RankZeroColor (d : ℕ) := EuclideanSpace ℝ (RankZeroIndex d)
@@ -537,7 +513,6 @@ private theorem lp_comp_read {A F : Type*} [NormedAddCommGroup A] [NormedAddComm
     (fun x => (e.toLinearIsometry.toContinuousLinearMap.compLpL 2 μ v) x) =ᵐ[μ] fun x => e (v x) :=
   e.toLinearIsometry.toContinuousLinearMap.coeFn_compLpL v
 
-run_cmd recordBoundary "RANK_ZERO_TENSOR_COORDINATES_AND_EXACT_ORDERED_ISOMETRY"
 
 private theorem dense_original_core {A B : Type*} [TopologicalSpace B]
     {S : Set B} (lift : A → S) (embed : A → B) (h : ∀ a, (lift a).val = embed a)
@@ -630,7 +605,6 @@ private theorem bounded_lower {X F : Type*} [NormedAddCommGroup X] [NormedSpace 
           ((map_smul _ _ _).trans (hval.trans (congrArg (c • ·) hx)).symm)) }
   exact ⟨L.mkContinuous C hNorm,hRead⟩
 
-run_cmd recordBoundary "SAME_POINTWISE_LINEAR_LOWER_EXPRESSION_CLOSES_IN_L2"
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
 theorem the_actual_closed_weighted_connection_difference_has_the_same_local_higher_jets :
@@ -814,7 +788,6 @@ theorem the_actual_closed_weighted_connection_difference_has_the_same_local_high
   have hBoundRX (word : Word) (hw : word.length ≤ 2) (x : X) :
       ‖RX word x‖ ≤ CX * ‖x‖ :=
     (reindex_bound iso (RXraw word x)).trans (hRXBound word hw x)
-  run_tac liftM (recordBoundary "ACTUAL_B1426_RANK_ZERO_CLM_READS")
 
   let curry : (V [×0]→L[ℝ] ad) ≃ₗᵢ[ℝ] ad := continuousMultilinearCurryFin0 ℝ V ad
   have hCoreVal (a : Core2) :
@@ -867,7 +840,6 @@ theorem the_actual_closed_weighted_connection_difference_has_the_same_local_high
       filter_upwards [hRaw] with z hz
       exact (congrArg (fun v : RankZeroColor d => iso v) hz).trans (congrFun hJet z)
     exact (lp_comp_read iso (RXraw word (coreIn a))).trans hReindexed
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_CORE_RX_AND_ITS_LITERAL_COLOR_READ")
 
   let inc : Off → V := Subtype.val
   have hInc : MeasurableEmbedding inc := MeasurableEmbedding.subtype_coe hOff.measurableSet
@@ -952,7 +924,6 @@ theorem the_actual_closed_weighted_connection_difference_has_the_same_local_high
     rw [hpull,rankZeroIso_coeff]
     change e (C.fiberIsometry z ((S.weight (pc z))⁻¹ • readY y (pc z) 0)) = _
     rw [hwRead z,map_smul]
-  run_tac liftM (recordBoundary "SAME_RY_PHYSICAL_READ_AND_ORIGINAL_CORE_MEASURE_TRANSFER")
   obtain ⟨Bconn,gc,hCover,hMetric,hCoef⟩ :=
     OriginalASDActualHessianDifferenceUsesItsSmoothRealCoordinateCoefficients.the_same_original_hessian_difference_is_the_literal_real_coordinate_formula_with_smooth_fixed_coefficients
       S hGeom hWeightSmooth s
@@ -971,7 +942,6 @@ theorem the_actual_closed_weighted_connection_difference_has_the_same_local_high
       S hν hGeom hWeightPos s w hw hwRead q₀ x₀ R (hr₂.trans hr₂R) hClosedU hTarget
       S.order A1 hA1
   obtain ⟨aJets,hAWeak,hARead,hABound⟩ := applyA aH aRef hPhysA α hα hαRead
-  run_tac liftM (recordBoundary "SAME_B1440_COEFFICIENTS_AND_B1439_CONNECTION_JETS")
 
   let αF (j : Fin 4) (p : V) : F := e (α j p)
   let low (p : V) : (F × (Fin 4 → F)) →ₗ[ℝ] F :=
@@ -1055,7 +1025,6 @@ theorem the_actual_closed_weighted_connection_difference_has_the_same_local_high
     have hcoef : 0 ≤ D0 * (aMass + aMass ^ 2) := mul_nonneg hD0.le (add_nonneg haMass (sq_nonneg _))
     exact h0.trans ((mul_le_mul_of_nonneg_left (hBudget x) hcoef).trans_eq (by ring))
   obtain ⟨P0,hP0⟩ := bounded_lower hνμ RX low _ hZeroCandidate
-  run_tac liftM (recordBoundary "ACTUAL_ZERO_ORDER_EXPRESSION_IS_BOUNDED_LINEAR_ON_NATIVE_X")
   let closed : X →L[ℝ] Lp F 2 innerFlat := RY.comp (L₀ - Nref)
   have hOnCore (a : Core2) : P0 (coreIn a) = closed (coreIn a) := by
     obtain ⟨lift,hLift,hLiftVal,_⟩ := a.property s
@@ -1112,11 +1081,9 @@ theorem the_actual_closed_weighted_connection_difference_has_the_same_local_high
       _ = low z.val ((e ∘ θ) z.val,fun i => δ i (e ∘ θ) z.val) :=
         congrArg (low z.val) (Prod.ext hRead0 (funext hRead1))
       _ = closed (coreIn a) z.val := hExactValue.symm.trans hYvalue.symm
-  run_tac liftM (recordBoundary "ACTUAL_CORE_WEIGHTED_DELTA_DIFFERENCE_MATCHES_THE_SAME_CLOSED_VALUE")
   have hDense : DenseRange coreIn :=
     dense_original_core coreIn (ASDDomains.jetMap E J S.atlas g μ Aref Dref 0 2)
       hCoreVal hX
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_CORE_IS_DENSE")
   have hEqual : (P0 : X → Lp F 2 innerFlat) = closed :=
     hDense.equalizer P0.continuous closed.continuous (funext hOnCore)
   have hClosedRead (x : X) :
@@ -1124,7 +1091,6 @@ theorem the_actual_closed_weighted_connection_difference_has_the_same_local_high
     congrArg (fun M : X → Lp F 2 innerFlat =>
       (fun p : V => M x p) =ᵐ[innerFlat] fun p => low p (RX [] x p,fun i => RX [i] x p)) hEqual
       |>.mp (hP0 x)
-  run_tac liftM (recordBoundary "SAME_NATIVE_CLOSED_OPERATOR_ON_ALL_X")
   obtain ⟨restrictSame,_hC,hS,_hRWeak,hUniq⟩ :=
     OriginalASDOrderedWeakJetsRestrictUniquelyToTheSameSmallerChart.the_same_ordered_weak_jets_restrict_contractively_and_are_determined_by_the_same_zero_slot
       d outer outer ho ho Subset.rfl
@@ -1142,7 +1108,6 @@ theorem the_actual_closed_weighted_connection_difference_has_the_same_local_high
     have hSame := hUniq (m + 1) 2 u (fun w => RX w x) hu (hWeakRX x) hzero
       [i] (by simp) (by simp)
     exact (hId _).symm.trans hSame
-  run_tac liftM (recordBoundary "SAME_FIRST_SLOTS_FOR_EVERY_HIGHER_INPUT")
   obtain ⟨out,hOut,hLow,hOutNorm⟩ := hApply u hu
   have hTrue (p : V) : low p (u [] p,fun i => u [i] p) =
       low p (RX [] x p,fun i => RX [i] x p) := by
@@ -1162,24 +1127,11 @@ theorem the_actual_closed_weighted_connection_difference_has_the_same_local_high
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left haQuad hDm.le) hMass
     _ = D * (‖aH.val‖ + ‖aH.val‖ ^ 2) * mass (m+1) u := by dsimp only [D]; ring
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end ClosedPhysicalDifference
 
 namespace CartanPhysicalDifference
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1530_CartanPhysicalDifference:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f63b92b0c3c0_B1453_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem massEstimate {m t K D : ℝ} (hm : 0 ≤ m) (ht : 0 ≤ t)
     (hK : 0 ≤ K) (hD : 0 ≤ D) (hle : m ≤ K * t) :
@@ -1215,7 +1167,6 @@ private def conjugateOperators {A F : Type} [NormedAddCommGroup A] [NormedSpace 
     ContinuousLinearMap.compL ℝ F A F forward
   exact post.comp pre
 
-run_cmd recordBoundary "BASIC_ESTIMATES_READY"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -1556,10 +1507,7 @@ theorem the_actual_cartan_column_difference_has_its_exact_normalized_high_weak_j
     exact (hOutBound k i hk).trans
       (massEstimate hmass (norm_nonneg _) hK.le hDweak.le hUpper)
 
-run_cmd recordBoundary "EXACT_HIGH_JET_ASSEMBLED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end CartanPhysicalDifference
 
-run_cmd recordWindowBoundary "PHYSICAL_COEFFICIENTS_SOURCE_EOF"
 end KnotHolonomy.ProofExecution20261113.OriginalASDArbitraryCenterAxisBodyPhysicalCoefficients

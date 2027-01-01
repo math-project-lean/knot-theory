@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4NativeWeakDiracWeightedCoordinateTest
-import KnotHolonomy.ProofExecution20261113.S4NativeRoundL2Quotient
-import KnotHolonomy.ProofExecution20261113.S4OutwardRoundVolumeMeasure
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.MeasureTheory.Measure.WithDensity
 
@@ -28,20 +26,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameNativeSpectralWeightedChartE
 
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B590:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e805953f9665_B590_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B590" then
-    IO.FS.withFile "B590_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Sphere := S4StereographicMetric.S4
 private abbrev Fiber := EuclideanSpace ℂ (Fin 2 × Fin 2)
@@ -94,7 +78,6 @@ private theorem coordinate_smul {V : Type*} [NormedAddCommGroup V] [InnerProduct
   funext j
   simp only [inner_smul_right, Pi.smul_apply, smul_eq_mul]
 
-run_cmd recordBoundary "EXACT_ROUND_MEASURE_AND_QUOTIENT_TRANSPORT"
 
 set_option linter.unusedTactic false in
 theorem same_native_closed_dirac_eigen_graph_gives_both_weighted_chart_equations.{u} :
@@ -272,8 +255,6 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
     S4NativeWeakDiracWeightedCoordinateTest.native_original_weak_dirac_weighted_coordinate_test
       E A hA hC hHermitian a b c
   refine ⟨P, Q, L, N, hP, hQ, hL, hN, hPQ, hLN, hSymbol, hOperatorP, hOperatorM, hGreen, ?_⟩
-  run_tac do
-    liftM (recordBoundary "ACTUAL_B350_WEIGHTED_CHART_DATA")
   intro ν μ w VP VM RP RM sP sM SP SM qp qm WeakP WeakM MaxP MaxM actP actM WEqn gSP gSM
   letI : NormedAddCommGroup SP := gSP
   letI : NormedAddCommGroup SM := gSM
@@ -319,8 +300,6 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
       (htAE.mono fun y hy => congrArg
         (fun z : VM y => inner ℂ (S4TwistedDirac.diracPlus E A η y) z) hy)
       (hWeakM η hη)
-  run_tac do
-    liftM (recordBoundary "SAME_EIGENVECTOR_AND_SCALAR_RAW_SECTIONS")
   have hChartP := hRaw.1 s dt hWp
   have hChartM := hRaw.2 t ds hWm
   let outP : E4 → C := fun x => coordP (p x) (ds.1 (p x))
@@ -351,7 +330,5 @@ CovariantDerivative.ContMDiffCovariantDerivative A ∞ →
       (hOutP.mono fun x hx => congrArg (fun z : C => w x • inner ℂ (φ x) z) hx)
       (Filter.EventuallyEq.rfl) (hEqn φ hφ hCompact hSupport)
 
-run_cmd recordBoundary "BOTH_ORIGINAL_WEIGHTED_CHART_EQUATIONS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeSpectralWeightedChartEquations

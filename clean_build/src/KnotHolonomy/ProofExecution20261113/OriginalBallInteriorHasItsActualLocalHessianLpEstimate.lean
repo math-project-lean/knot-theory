@@ -13,12 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalBallInteriorHasItsActualLo
 
 open scoped BigOperators InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1037:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B355"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -276,7 +270,6 @@ private theorem norm_mul_coeff {p : ℝ} {a f : X → ℝ} {K : ℝ}
   have ht := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hf.eLpNorm_ne_top) h
   simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal hK] using ht
 
-run_cmd recordBoundary "SAME_PHYSICAL_CUTOFF_PRODUCT_AND_JETS"
 
 private abbrev cross (a : X → ℝ) (i : Fin 4) (x : X) := 2 * d a i x
 
@@ -438,6 +431,5 @@ let E4 := S4StereographicMetric.E4;
     (mul_assoc (kappa p) K (normP p μ (lapC u) + normP p μ u +
       ∑ i : Fin 4, normP p μ (dc u i))).symm))
 
-run_cmd recordBoundary "SAME_ACTUAL_SMALL_BALL_HESSIAN_ESTIMATE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalBallInteriorHasItsActualLocalHessianLpEstimate

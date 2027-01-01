@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalEndGraphPrimitiveRecoversItsPhysicalCurl
-import KnotHolonomy.ProofExecution20261113.FirstCovariantTensor
-import KnotHolonomy.ProofExecution20261113.ChartLeviCivita
 import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import Mathlib.Tactic.FinCases
 

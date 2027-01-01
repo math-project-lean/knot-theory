@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4SameAmbientTwistedHeatInActualFixedTube
-import KnotHolonomy.ProofExecution20261113.S4FixedSurfaceNormalHeatLocalization
 import KnotHolonomy.ProofExecution20261113.S4SameCyclicSpectralDiagonalCharacter
 
 noncomputable section
@@ -15,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SamePhysicalFixedTubeSuppliesIts
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B759:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_67f5482b988c_B759_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B759" then
-    IO.FS.withFile "B759_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem sineHalfNonzero {r ν : ℕ} (hr : 0 < r) (hrν : r < ν) :
     Real.sin ((2 * Real.pi * (r : ℝ) / (ν : ℝ)) / 2) ≠ 0 := by
@@ -54,7 +35,6 @@ private theorem sumWithoutZero (N : ℕ) (f : ℕ → ℂ) (hf : f 0 = 0) :
     omega
   rw [hIndices, Finset.sum_insert hNotMem, hf, zero_add]
 
-run_cmd recordBoundary "HALF_ANGLE_AND_ZERO_INDEX"
 
 
 set_option linter.unusedTactic false in
@@ -153,7 +133,6 @@ let emb := fun u : E2 => (!₂[u 0,u 1,0,0] : E4);
   have nativeExpansion (t : ℝ) (ht : t ∈ Set.Ioc (0 : ℝ) 1) :
       physicalTrace t = remainder t + ∑ j ∈ Finset.Icc 0 (m+2), coeff t j * weighted t (A j) :=
     hExpansion t ht
-  run_tac do liftM (recordBoundary "SAME_B731_TUBE_AND_AXIS_AREA")
   have hAZero (q : Axis × W) : A 0 q = 0 := by
     change (if radius q.2 < ε then (jac q.2 : ℂ) * a 0 (F q) else 0) = 0
     split
@@ -185,7 +164,6 @@ let emb := fun u : E2 => (!₂[u 0,u 1,0,0] : E4);
     S4FixedSurfaceNormalHeatLocalization.round_nonidentity_fixed_surface_coefficient
       Axis area θ ε ell (m+2) hs hε hHalf (by omega) A lineCurvature charge remainder
       hAnalytic hCurvature hCharge hFirst hRemainder
-  run_tac do liftM (recordBoundary "SAME_AGY04_FIRST_COEFFICIENT_LIMIT")
   have hBand : ∀ᶠ t : ℝ in 𝓝[Set.Ioi 0] 0, t ∈ Set.Ioc (0 : ℝ) 1 :=
     Ioc_mem_nhdsGT zero_lt_one
   have hPhysical : Tendsto physicalTrace (𝓝[Set.Ioi 0] 0)
@@ -203,6 +181,5 @@ let emb := fun u : E2 => (!₂[u 0,u 1,0,0] : E4);
   simpa only [neg_mul, mul_div_assoc] using tendsto_nhds_unique hFromSpectral hPhysical
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SamePhysicalFixedTubeSuppliesItsCyclicCharacter

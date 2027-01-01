@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeReadAndHaarRestoreAgreeInAllTwentyOneSlots
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeH2HasItsActualBoundedFullCoverOrdinaryJetRead
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
 import KnotHolonomy.ProofExecution20261113.OriginalASDOneArclengthProfilePastesItsActualFourPhysicalWeakJets
 
@@ -7,7 +6,7 @@ noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 520000
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeCovariantJetSuppo
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1319:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_9aaf59fc69a6_B1319_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113
 open scoped InnerProductSpace
@@ -81,7 +68,6 @@ private theorem compact_test_integral_restriction {F : Type*}
   have hz : ψ x = 0 := image_eq_zero_of_notMem_tsupport (fun hs => hx (hψ hs))
   rw [hz,inner_zero_right]
 
-run_cmd recordBoundary "RESTRICTED_L2_AND_COMPACT_TEST_LOCALITY"
 
 private theorem dense_subtype_of_core_range {C H : Type*} [TopologicalSpace C] [TopologicalSpace H]
     (f : C → H) :
@@ -157,7 +143,6 @@ private theorem same_restricted_native_slot_norm
   let ofCore := ASDDomains.ofCore E J S.atlas g μ A D 0 k
   have hDense : DenseRange ofCore :=
     dense_subtype_of_core_range (ASDDomains.jetMap E J S.atlas g μ A D 0 k)
-  run_tac liftM (recordBoundary "DENSE_ACTUAL_CORE_IN_THE_SAME_CLOSURE")
   have hF : Continuous F :=
     (AdjointLocalCoreCompletion.sobolevLocalLp_lipschitz E J S.atlas g μ A D 0 k
       hGeom.volume r bF a j).continuous
@@ -171,36 +156,26 @@ private theorem same_restricted_native_slot_norm
   have hChartMap : Measure.map e (μP.restrict Psmall) = μV :=
     MetricVolumeChartRestriction.metricVolume_map_restrict_open g a μ hGeom.volume V hV hSub
   have hWV : μW.restrict V = μV := localWeightedVolume_restrict ρ hV.measurableSet hVsub
-  run_tac liftM (recordBoundary "ORIGINAL_METRIC_MEASURE_ON_THE_SMALLER_CHART")
   let left (y : H) : ℝ := ‖restrictLp μW V (F y)‖
   let right (y : H) : ℝ := ‖restrictLp μP Psmall (y.val.ofLp j)‖
   have hLeftCont : Continuous left := ((restrictLp μW V).continuous.comp hF).norm
-  run_tac liftM (recordBoundary "RESTRICTED_LOCAL_NORM_CONTINUOUS")
   have hRightCont : Continuous right := ((restrictLp μP Psmall).continuous.comp hP).norm
-  run_tac liftM (recordBoundary "RESTRICTED_NATIVE_NORM_CONTINUOUS")
   let good (y : H) : Prop := left y = right y
   have hGood : IsClosed {y | good y} := isClosed_eq hLeftCont hRightCont
-  run_tac liftM (recordBoundary "RESTRICTED_NORM_EQUALITY_IS_CLOSED_ON_THE_SAME_NATIVE_SPACE")
   have hCore (c : Core) : good (ofCore c) := by
     let n := CovariantSobolev.tensorRank 0 j.val
     let LocalSlot := EuclideanSpace ℝ (TensorHSReadout.Index 4 r n)
     let NativeSlot := CovariantSobolev.JetValue (n := 4) (r := ASDDomains.coefficientDimension) 0 j.val
     let tensor := AdjointHigherCovariantJets.smoothJetTensor E J g A D c.val.val c.val.property.1 j.val
-    run_tac liftM (recordBoundary "ACTUAL_SMOOTH_CORE_TENSOR_DEFINED")
     let f : Model 4 → LocalSlot := AdjointTensorChartReadout.localReadout E J g a bF tensor
-    run_tac liftM (recordBoundary "ACTUAL_LOCAL_CORE_READOUT_DEFINED")
     let p : Lp NativeSlot 2 μP := (ofCore c).val.ofLp j
-    run_tac liftM (recordBoundary "ACTUAL_NATIVE_CORE_SLOT_SELECTED")
     have hf0 := AdjointLocalCoreCompletion.coreLocal_memLp E J S.atlas g μ A D 0 k hGeom.volume r bF a j c
     have hf : MemLp f 2 μW := hf0
-    run_tac liftM (recordBoundary "ACTUAL_LOCAL_CORE_READOUT_IS_L2")
     have hp : MemLp (fun q => p q) 2 μP := Lp.memLp p
     have hPCoe := ae_restrict_of_ae (s := Psmall) (MemLp.coeFn_toLp (c.val.property.2 j))
-    run_tac liftM (recordBoundary "SAME_CORE_REPRESENTATIVES_HAVE_L2")
     have hCore0 := AdjointLocalCoreCompletion.sobolevLocalLp_ofCore E J S.atlas g μ A D 0 k
       hGeom.volume r bF a j c
     have hFRead : F (ofCore c) = hf.toLp f := hCore0
-    run_tac liftM (recordBoundary "LITERAL_SMOOTH_CORE_SLOT_AND_CHART_SLOT")
     have hSameNorm : ∀ᵐ q ∂μP.restrict Psmall, ‖f (e q)‖ = ‖p q‖ := by
       have hEcont : ContinuousOn e e.source := continuousOn_extChartAt a
       obtain ⟨O,hO,hOeq⟩ := (continuousOn_iff'.mp hEcont) V hV
@@ -223,7 +198,6 @@ private theorem same_restricted_native_slot_norm
         exact hqRead.trans (by simpa only [one_smul] using hid)
       exact hLocal.trans ((congrArg (fun q => ‖old q‖) (e.left_inv hq.1)).trans
         (congrArg norm hOld.symm))
-    run_tac liftM (recordBoundary "EXACT_CFC_COEFFICIENT_NORM_AT_EACH_PHYSICAL_POINT")
     have hfV : AEStronglyMeasurable f μV := by
       rw [← hWV]
       exact (hf.restrict V).aestronglyMeasurable
@@ -237,7 +211,6 @@ private theorem same_restricted_native_slot_norm
           exact eLpNorm_map_measure hfMap he
         _ = _ := eLpNorm_congr_norm_ae (hfMap.comp_aemeasurable he)
           (hp.restrict Psmall).aestronglyMeasurable hSameNorm
-    run_tac liftM (recordBoundary "WEIGHTED_CHART_PUSHFORWARD_PRESERVES_THE_CFC_NORM")
     have hLocalAe : eLpNorm (fun v => hf.toLp f v) 2 (μW.restrict V) = eLpNorm f 2 (μW.restrict V) :=
       eLpNorm_congr_ae (ae_restrict_of_ae (MemLp.coeFn_toLp hf))
     have hLN : ‖restrictLp μW V (F (ofCore c))‖ = (eLpNorm f 2 μV).toReal := by
@@ -252,7 +225,6 @@ private theorem same_restricted_native_slot_norm
     exact hLN.trans ((congrArg ENNReal.toReal hNorm).trans hGN.symm)
   exact hDense.induction_on (p := good) x hGood hCore
 
-run_cmd recordBoundary "SAME_RESTRICTED_CFC_NORM_ON_THE_ORIGINAL_CLOSURE"
 
 set_option linter.style.haveILetI false in
 private theorem zero_jet_on_the_same_smaller_chart
@@ -347,7 +319,6 @@ private theorem zero_jet_on_the_same_smaller_chart
     rw [← hNorm j,hL,norm_zero])
   exact (restrictLp_zero_iff Psmall _).mp hGlobal
 
-run_cmd recordBoundary "SAME_SMALLER_CHART_GREEN_TEST_AND_ALL_NATIVE_JET_ORDERS"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -500,7 +471,6 @@ theorem native_covariant_jets_agree_on_each_open_set_where_their_actual_zero_rea
       (fun q => x.val.ofLp j q = 0)).2 hPatch
     rw [hCover] at hUnion
     exact hUnion
-  run_tac liftM (recordBoundary "ACTUAL_COUNTABLE_PREFERRED_COVER_INTERSECTED_WITH_THE_GIVEN_OPEN_SET")
   refine ⟨?_,?_⟩
   · intro U hU x y hxy j
     let z : X := x - y
@@ -518,7 +488,5 @@ theorem native_covariant_jets_agree_on_each_open_set_where_their_actual_zero_rea
     exact (ae_restrict_iff' hU.measurableSet).mp
       (hAllZero Aᶜ hU x ((ae_restrict_iff' hU.measurableSet).mpr hZero) j)
 
-run_cmd recordBoundary "OPEN_LOCALITY_AND_CLOSED_SUPPORT_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeCovariantJetSupportIsDeterminedByItsZeroRead

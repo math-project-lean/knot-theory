@@ -26,20 +26,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameNativeChiralCyclicQuotientLi
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B667:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_879504a339a4_B667_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B667" then
-    IO.FS.withFile "B667_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private def checkedPublishedType (name : Lean.Name) : Lean.CoreM Lean.Expr := do
   let .thmInfo info ← Lean.getConstInfo name
@@ -258,7 +244,6 @@ private def assembleNativeProof (deck positive negative : Lean.Expr) : Lean.Meta
   withOriginalInputs type #[] #[] none fun a binders hR target => do
     let contin := Lean.mkAppN deck (a.extract 0 8 ++ #[hR] ++ a.extract 8 12)
     let continType ← Lean.Meta.inferType contin
-    liftM (recordBoundary "ACTUAL_B664_APPLIED_TO_ORIGINAL_HR_TERM")
     Lean.Meta.withLetDecl `continuity continType contin fun c => do
       let hForwardP ← Lean.Meta.mkAppM ``And.left #[c]
       let tail ← Lean.Meta.mkAppM ``And.right #[c]
@@ -268,31 +253,23 @@ private def assembleNativeProof (deck positive negative : Lean.Expr) : Lean.Meta
       let hInverseM ← Lean.Meta.mkAppM ``And.right #[minusContinuities]
       let plusInitial := Lean.mkAppN positive #[a[0]!, a[1]!, a[3]!, a[12]!, a[14]!]
       let plusForward ← transportNativeContinuity hForwardP (← nextContinuityPremise plusInitial)
-      liftM (recordBoundary "ORIGINAL_PLUS_FORWARD_CONTINUITY_TOPOLOGY")
       let plusPrefix := Lean.mkApp plusInitial plusForward
       let plusInverse ← transportNativeContinuity hInverseP (← nextContinuityPremise plusPrefix)
-      liftM (recordBoundary "ORIGINAL_PLUS_CAST_PROOF_TRANSPORT")
       let plusResult := Lean.mkAppN plusPrefix #[plusInverse, a[16]!, a[17]!, a[20]!]
       let plusType ← Lean.Meta.inferType plusResult
-      liftM (recordBoundary "ACTUAL_B638_ORIGINAL_PLUS_RESULT_TERM")
       Lean.Meta.withLetDecl `plusResult plusType plusResult fun plus => do
         let minusInitial := Lean.mkAppN negative #[a[0]!, a[1]!, a[4]!, a[13]!, a[15]!]
         let minusForward ← transportNativeContinuity hForwardM (← nextContinuityPremise minusInitial)
-        liftM (recordBoundary "ORIGINAL_MINUS_FORWARD_CONTINUITY_TOPOLOGY")
         let minusPrefix := Lean.mkApp minusInitial minusForward
         let minusInverse ← transportNativeContinuity hInverseM (← nextContinuityPremise minusPrefix)
-        liftM (recordBoundary "ORIGINAL_MINUS_CAST_PROOF_TRANSPORT")
         let minusResult := Lean.mkAppN minusPrefix #[minusInverse, a[18]!, a[19]!, a[21]!]
         let minusType ← Lean.Meta.inferType minusResult
-        liftM (recordBoundary "ACTUAL_B658_ORIGINAL_MINUS_RESULT_TERM")
         Lean.Meta.withLetDecl `minusResult minusType minusResult fun minus => do
           let (expectedP, targetTail) ← unpackBinaryProp ``And target
           let (expectedM, _) ← unpackBinaryProp ``And targetTail
           let exactP ← transportNativeContinuity hInverseP expectedP
           let exactM ← transportNativeContinuity hInverseM expectedM
-          liftM (recordBoundary "EXACT_ORIGINAL_B586_CAST_CONTINUITY_TRANSPORTS")
           let proof ← packageOriginalFields target exactP exactM plus minus
-          liftM (recordBoundary "LITERAL_ORIGINAL_WITNESS_AND_CONTINUITY_FIELDS")
           let proof ← Lean.Meta.mkLetFVars #[c, plus, minus] proof
           Lean.Meta.mkLambdaFVars binders proof (usedLetOnly := false)
 
@@ -308,14 +285,11 @@ local elab "b667OriginalProof" : term => do
   let proof ← liftM <| assembleNativeProof proofs[0]! proofs[1]! proofs[2]!
   if proof.hasSorry || proof.hasMVar || proof.hasFVar then
     throwError "B667 unresolved exact original proof term"
-  liftM (recordBoundary "EXACT_NATIVE_TOPOLOGY_AND_CAST_CERTIFICATES_SUBMITTED_TO_KERNEL")
   pure proof
 
 theorem finite_original_chiral_deck_lifts_descend_with_exact_inverses :
     originalCyclicQuotientJudgment.{u} :=
   b667OriginalProof
 
-run_cmd recordBoundary "EXACT_ORIGINAL_B586_PROOF_DECLARATION_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeChiralCyclicQuotientLiftFromPublishedJudgments

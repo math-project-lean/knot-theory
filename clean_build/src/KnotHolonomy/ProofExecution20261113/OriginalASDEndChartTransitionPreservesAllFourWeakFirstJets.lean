@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDAffineNormalizationTransportsItsActualPhysicalWeakTests
 import KnotHolonomy.ProofExecution20261113.OriginalASDMeasuredWeakFirstJetsExtendAcrossTheActualDeletedAxis
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalAdjointAndHigherBodyGraph
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -20,18 +19,6 @@ universe u v
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1284:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8876bfb293e8_B1284_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -77,7 +64,6 @@ private def literalOriginalJudgment : Prop :=
             (∫ x : E, inner ℝ (dq i x) (v x) ∂dx) =
               -(∫ x : E, inner ℝ (q x) (DG i v x) ∂dx)
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 private abbrev E4 := Model 4
@@ -197,7 +183,6 @@ private theorem chart_integral (e : OpenPartialHomeomorph E4 E4) {W : Set E4}
       change (ENNReal.ofReal (jacobian e x)).toReal • f (W.indicator (fun y : E4 => e y) x) = _
       rw [Set.indicator_of_mem hx, ENNReal.toReal_ofReal (abs_nonneg _), smul_eq_mul]
 
-run_cmd recordBoundary "LITERAL_JACOBIAN_DENSITY_AND_RESTRICTED_CHANGE"
 
 
 private abbrev TestOn {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -378,7 +363,6 @@ private theorem chain_direction (e : OpenPartialHomeomorph E4 E4) {W : Set E4}
   rw [hDer.fderiv, ContinuousLinearMap.comp_apply, ← hb (chartDerivative e x (axis i))]
   simp only [map_sum, map_smul, stretch, dcoord]
 
-run_cmd recordBoundary "COMPACT_PUSH_PULL_CHAIN_AND_ORDINARY_IBP"
 
 
 private theorem chart_test_pair {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -503,7 +487,6 @@ private theorem chart_piola {F : Type*} [NormedAddCommGroup F] [InnerProductSpac
   have hz : err y = 0 := inner_self_eq_zero.mp hy
   exact sub_eq_zero.mp hz
 
-run_cmd recordBoundary "PIOLA_FROM_ORDINARY_IBP_AND_SQUARED_DIVERGENCE_TEST"
 
 
 private theorem plain_weak_transfer {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -646,7 +629,6 @@ private theorem common_coefficient_bound {I F G : Type*} [Fintype I]
   exact (hc i x (subset_closure hx)).trans ((le_max_right 0 (c i)).trans
     ((Finset.single_le_sum (fun j _ => le_max_left 0 (c j)) (Finset.mem_univ i)).trans (by dsimp only [K]; linarith)))
 
-run_cmd recordBoundary "BOTH_ORIGINAL_L2_MEASURE_BOUNDS_AND_SAME_ROUGH_WEAK_TEST"
 
 
 private def adjointCLM {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
@@ -669,7 +651,6 @@ private theorem adjoint_frame_jet {F G : Type*}
   rw [hDiff]
   rfl
 
-run_cmd recordBoundary "ACTUAL_MOVING_FRAME_ADJOINT_JET"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -754,7 +735,7 @@ theorem the_actual_nonlinear_chart_and_frame_transport_the_same_four_weak_jets :
     calc
       _ ≤ B * Total + ∑ _ : Fin 4, B * Total := add_le_add hqEst (Finset.sum_le_sum fun i _ => hdEst i)
       _ = C * Total := by simp [C,Finset.sum_const,nsmul_eq_mul]; ring
-  · run_tac liftM (recordBoundary "ACTUAL_UNIFORM_PULL_AND_FRAME_MEASURED_NORM")
+  ·
     intro i v hv
     have hv' : TestOn W v := hv
     have hVd := dcoord_test hv' i
@@ -804,7 +785,6 @@ theorem the_actual_nonlinear_chart_and_frame_transport_the_same_four_weak_jets :
     rw [hLeft]
     linarith
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_nonlinear_chart_and_frame_transport_the_same_four_weak_jets
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndChartTransitionPreservesAllFourWeakFirstJets

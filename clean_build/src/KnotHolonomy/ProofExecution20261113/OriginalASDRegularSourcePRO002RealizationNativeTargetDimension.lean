@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherNativeOrientation
-import KnotHolonomy.ProofExecution20261113.FourCoordinatePhysicalHodgeCoefficients
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

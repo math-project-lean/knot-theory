@@ -1,9 +1,7 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameReferenceCokernelHasBothActualPhysicalFourierTails
 import KnotHolonomy.ProofExecution20261113.OriginalASDConstantRemovedFourierTailReadsItsPhysicalNativeTemporalL2
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameMovingFullAxisCutoffSuppliesEveryActualGreenTest
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualSmoothFullAxisTestsEnterTheCompactPhysicalStripCore
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceExtendedDomainHasItsActualWeightedEnergyPairingRead
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
 import KnotHolonomy.ProofExecution20261113.OriginalHomogeneousNeumannHasItsActualGlobalW2pEstimate
 
 noncomputable section
@@ -22,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanCorrectedEndT
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1390:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b9d94be3e8ae_B1390_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open CovariantSobolev
 
@@ -83,7 +69,6 @@ private theorem transfer_memLp_through_embedding {B P F : Type*} [MeasurableSpac
   rw [← hmap,hp.memLp_map_measure_iff]
   exact hg.ae_eq hRead
 
-run_cmd recordBoundary "EXACT_PHYSICAL_PRODUCT_MEASURE_ON_EVERY_MEASURABLE_TIME_SLICE"
 
 set_option linter.unusedVariables false in
 set_option linter.style.haveILetI false in
@@ -340,7 +325,6 @@ theorem the_actual_two_end_tails_and_compact_middle_supply_the_global_corrected_
       exact (hCorrected e z.1 z.2 hz).symm
     apply hZ.of_le (hZeroMeas.mono_measure Measure.restrict_le_self)
     exact ae_of_all _ fun q => by rw [Real.norm_of_nonneg (norm_nonneg (zero V q))]
-  run_tac liftM (recordBoundary "ACTUAL_TWO_CORRECTED_PHYSICAL_TAILS_HAVE_NATIVE_ZEROTH_L2")
   obtain ⟨Λ,_hAnchor,_hΛ,hCut,hχ,_hEventually,_hUniform,hAmbient,_hCartan⟩ :=
     OriginalASDSameMovingFullAxisCutoffSuppliesEveryActualGreenTest.the_same_original_moving_two_end_cutoff_has_compact_full_cover_green_data
       S hTan hGeom region r hOpen hDisj hRegion hTime
@@ -476,7 +460,6 @@ theorem the_actual_two_end_tails_and_compact_middle_supply_the_global_corrected_
         rw [indicator_of_notMem hF,indicator_of_mem hT,indicator_of_notMem hM,add_zero,zero_add]
       · have hM : q ∈ mid := fun h => h.elim hF hT
         rw [indicator_of_notMem hF,indicator_of_notMem hT,indicator_of_mem hM,zero_add,zero_add]
-  run_tac liftM (recordBoundary "SAME_FULL_AXIS_COMPACT_MIDDLE_AND_FINITE_CARTAN_TRANSITION")
   refine ⟨hZall,?_⟩
   let speedAt (e : Bool) (q : P) : ℝ := if hq : q ∈ tailSet e then
     ‖dF e (nativeSide e ((cylRead e).symm ⟨q,hq.1⟩))‖ else 0
@@ -537,7 +520,5 @@ theorem the_actual_two_end_tails_and_compact_middle_supply_the_global_corrected_
     change speedAt false q + speedAt true q = 0
     rw [hf,ht,zero_add]
 
-run_cmd recordBoundary "SAME_GLOBAL_CORRECTED_NATIVE_DATA_AND_EXACT_PHYSICAL_TIME_SPEED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameCartanCorrectedEndTailsGiveGlobalNativeEnergyInputs

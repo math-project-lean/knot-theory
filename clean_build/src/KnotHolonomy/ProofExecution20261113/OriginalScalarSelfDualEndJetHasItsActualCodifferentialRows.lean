@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalScalarSelfDualEndHasItsActualSignedProductRows
 import KnotHolonomy.ProofExecution20261113.OriginalASDAllCovariantJetsHaveTheirActualSelfDualReadout
-import KnotHolonomy.ProofExecution20261113.FirstCovariantTensor
-import KnotHolonomy.ProofExecution20261113.ChartLeviCivita
 
 noncomputable section
 

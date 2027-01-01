@@ -1,6 +1,5 @@
 import KnotHolonomy.Geometry.OrientedSphereChart
 import KnotHolonomy.Unknotting.KnotType
-import TauCeti.Geometry.Sphere.LinearIsometry
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 

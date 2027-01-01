@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDAffineNormalizationTransportsItsActualPhysicalWeakTests
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalChartNormalizesItsActualGramAndDeck
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocalInhomogeneousEquationReturnsTheSameUnweightedScalarJet
 
 noncomputable section
@@ -12,18 +11,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDAffineChartTransportsAllItsActualOrderedWeakJets
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1424:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_7133a619fc1a_B1424_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev Direction := Fin 4
@@ -138,7 +125,6 @@ private theorem affine_l2 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     exact hx.trans (hy.trans (congrArg (fun y => f y) (e.symm_apply_apply x)))
   exact ⟨ContinuousLinearEquiv.equivOfInverse P Q hLeft hRight,hP,hQ⟩
 
-run_cmd recordBoundary "ACTUAL_AFFINE_L2_PULLBACK_AND_INVERSE"
 
 private theorem sum_cons_words {F : Type*} [AddCommMonoid F] (n : ℕ)
     (f : (Fin (n+1) → Direction) → F) :
@@ -231,7 +217,6 @@ private theorem transform_inverse {F G : Type*} [AddCommGroup F] [Module ℝ F]
     simp only [← Finset.sum_smul, hMat]
     simp
 
-run_cmd recordBoundary "ORDERED_WORD_TRANSFORM_AND_EXACT_INVERSE_MATRICES"
 private abbrev CellTest {C : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C]
     (U : Set E4) (v : E4 → C) : Prop :=
   ContDiff ℝ ∞ v ∧ HasCompactSupport v ∧ tsupport v ⊆ U
@@ -348,7 +333,6 @@ private theorem ordered_transport {C : Type*} [NormedAddCommGroup C] [InnerProdu
     _ = _ := congrArg Neg.neg (integral_congr_ae
       (hF.mono fun x hx => congrArg (fun z : C => inner ℝ z (fderiv ℝ v x (dir i))) hx)).symm
 
-run_cmd recordBoundary "SAME_B1182_ONE_STEP_ON_EACH_ORDERED_TAIL"
 
 private def rowSize (a : Row) : ℝ := ∑ i : Direction, ∑ j : Direction, |a i j|
 
@@ -380,7 +364,6 @@ private theorem transform_bound {F G : Type*} [NormedAddCommGroup F] [NormedSpac
   rw [norm_smul, Real.norm_eq_abs, mul_assoc]
   exact mul_le_mul (hC p) (P.le_opNorm _) (norm_nonneg _) hb
 
-run_cmd recordBoundary "FINITE_ORDER_OPERATOR_NORM_BOUNDS"
 theorem the_same_affine_pullback_transports_the_whole_finite_ordered_weak_jet_in_both_directions :
 ∀ r : ℕ,
   let E := EuclideanSpace ℝ (Fin 4);
@@ -539,7 +522,5 @@ theorem the_same_affine_pullback_transports_the_whole_finite_ordered_weak_jet_in
         Finset.sum_nonneg fun _ _ => norm_nonneg _)
     exact mul_le_mul_of_nonneg_left (by linarith [norm_nonneg p]) hM.le
 
-run_cmd recordBoundary "LITERAL_BIDIRECTIONAL_AFFINE_WEAK_JETS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAffineChartTransportsAllItsActualOrderedWeakJets

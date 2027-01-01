@@ -1,14 +1,10 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSameParallelPhysicalDifferential
-import KnotHolonomy.ProofExecution20261113.OriginalASDUniformizingEndHasTheActualOffAxisProductCoordinates
-import KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryMetricHasTheSameSmoothModelChartGerm
-import KnotHolonomy.ProofExecution20261113.OriginalASDProductEndTimeHasParallelDifferentialInTheSameCover
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -18,13 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndHasItsActual
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1219:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev V4 := Model 4
 private abbrev V3 := Model 3
@@ -138,7 +127,6 @@ private theorem smooth_metric_dual (g : SmoothMetric (n := 4) V4)
       frame.ext fun i => hframe i
     exact DFunLike.congr_fun hMaps w
 
-run_cmd recordBoundary "SMOOTH_NATIVE_GRAM_DUAL"
 
 open Lean in
 local macro "original_koszul" : term => do
@@ -339,7 +327,6 @@ theorem the_same_original_outward_time_has_its_unit_parallel_full_axis_direction
   let dt := fderiv ℝ time
   have hdt : ContDiffOn ℝ ∞ dt O := hSmooth.fderiv_of_isOpen hO (by simp)
   obtain ⟨T,hT,hDual⟩ := smooth_metric_dual gc dt O hdt
-  run_tac liftM (recordBoundary "ACTUAL_TIME_AND_SMOOTH_DUAL")
   have hOff (z : ASDAdjoint.OffAxisSource (G := G) ν C.chart) (hzO : z.val ∈ O)
       (p₀ : UnitS3 × Completion.PositiveTime) (hpTime : 1 < p₀.2.val) (hEq : em p₀ = F z.val)
       (hp : em p₀ ∉ range (Completion.surfaceMap disk)) :
@@ -430,7 +417,6 @@ theorem the_same_original_outward_time_has_its_unit_parallel_full_axis_direction
               (ASDGeometry.endPoint G e p₀ hp) y)) hOut
           _ = _ := congrArg (fun q : P => (show V4 from ASDGeometry.inclusionDerivativeInverse G q w)) hpoint
       exact (old_same_cast hpoint _).trans (hEqT ▸ hVal)
-  run_tac liftM (recordBoundary "ACTUAL_OFF_AXIS_TIME_DIRECTION")
   let Ω := ASDAdjoint.OffAxisSource (G := G) ν C.chart
   have hDense : O ⊆ closure (Ω ∩ O) := by
     intro x hx
@@ -456,6 +442,5 @@ theorem the_same_original_outward_time_has_its_unit_parallel_full_axis_direction
   · intro z hz p hpTime hEq hp
     exact (hOff z hz p hpTime hEq hp).2
 
-run_cmd recordBoundary "ACTUAL_FULL_AXIS_UNIT_PARALLEL_TIME"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndHasItsActualUnitParallelTimeDirection

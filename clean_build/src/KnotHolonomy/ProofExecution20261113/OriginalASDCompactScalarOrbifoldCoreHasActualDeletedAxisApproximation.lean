@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientFullAxisSobolev
-import KnotHolonomy.ProofExecution20261113.OriginalCodimensionTwoSobolevExtension
 import KnotHolonomy.ProofExecution20261113.OriginalASDExtendedScalarGraphHasItsActualCovariantGradient
 
 noncomputable section
@@ -7,7 +6,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactScalarOrbifoldCo
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1043:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_fec5d6f107cd_B1043_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := Model 4
 private abbrev T2 := Model 2
@@ -254,7 +241,6 @@ private theorem cutoff_patch_model_energy
   exact (setLIntegral_mono' hQ.measurableSet (hbound n)).trans_eq
     (lintegral_add_left (hR n) _)
 
-run_cmd recordBoundary "EXACT_LOG_PROFILE_AND_MODEL_CAPACITY_DECL_DONE"
 
 private def radialPlateau (a : E4) (r : ℝ) (z : E4) : ℝ :=
   Real.smoothTransition ((r^2 - ‖z-a‖^2) / (r^2 - (r/2)^2))
@@ -339,7 +325,6 @@ private theorem gradDensity_zero_of_germ
   simp only [mvfderiv,mfderiv_const,ContinuousLinearMap.comp_zero,zero_apply,
     zero_pow (by decide : (2 : ℕ) ≠ 0),Finset.sum_const_zero,ENNReal.ofReal_zero]
 
-run_cmd recordBoundary "LITERAL_RADIAL_PLATEAU_AND_NATIVE_GRADIENT_ENERGY_DECL_DONE"
 
 set_option linter.style.haveILetI false in
 private theorem single_axis_capacity_patch
@@ -623,7 +608,6 @@ private theorem single_axis_capacity_patch
   rw [mul_zero] at hT
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hT (fun _ => zero_le) hInt
 
-run_cmd recordBoundary "SINGLE_ORIGINAL_AXIS_PATCH_CAPACITY_DECL_DONE"
 
 private theorem gradDensity_complement
     {P : Type*} [TopologicalSpace P] [ChartedSpace E4 P] [IsManifold (𝓡 4) ∞ P]
@@ -800,7 +784,6 @@ private theorem actual_compact_axis_capacity
     (fun i => (hc i).2.2.2.2.2.2)
   exact ⟨χ,fun n => ⟨hχS n,hχB n⟩,hχZero,hχEv,hfin,hlim⟩
 
-run_cmd recordBoundary "FINITE_ORIGINAL_AMBIENT_AXIS_PATCH_PRODUCT_DECL_DONE"
 
 set_option linter.style.haveILetI false in
 private theorem same_scalar_fiber_value_bounded_on_ambient_compact
@@ -959,7 +942,6 @@ private theorem scalar_cut_tends_in_original_L2
   simp only [ENNReal.toReal_ofNat, ← ofReal_norm,
     ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num : (0:ℝ) ≤ 2),Real.rpow_two]
 
-run_cmd recordBoundary "SAME_SCALAR_FIBER_BOUND_AND_NATIVE_L2_DOMINATED_LIMIT_DECL_DONE"
 
 set_option linter.style.haveILetI false in
 private theorem actual_scalar_cut_has_same_smooth_full_axis_extension
@@ -1130,7 +1112,6 @@ private theorem product_jet_coefficients_tendsto
   simpa only [Function.comp_def,ENNReal.zero_rpow_of_pos (by norm_num : (0:ℝ) < 1/2)] using
     ((ENNReal.continuous_rpow_const (y := (1/2:ℝ))).tendsto 0).comp hL
 
-run_cmd recordBoundary "SAME_CUTOFF_TENSOR_ORBIFOLD_LIFT_AND_PHYSICAL_COEFFICIENT_PRODUCT_DECL_DONE"
 
 set_option linter.style.haveILetI false in
 theorem the_same_original_compact_orbifold_scalar_core_is_a_limit_of_actual_deleted_axis_tests :
@@ -1269,7 +1250,6 @@ theorem the_same_original_compact_orbifold_scalar_core_is_a_limit_of_actual_dele
       ASDAdjoint.OrbifoldSmoothTensor E S.atlas 0 (Tn n) :=
     actual_scalar_cut_has_same_smooth_full_axis_extension S T (φ n) hT hOrb (hφ n).1
       (Q n) (hQCompact n).isClosed (hQAxis n) (hTnZero n)
-  run_tac liftM (recordBoundary "ACTUAL_COMPACT_SMOOTH_OFF_AXIS_PRODUCT_PREPARED")
   let J0 := CovariantSobolev.JetValue (n := 4) (r := ASDDomains.coefficientDimension) 0 0
   let J1 := CovariantSobolev.JetValue (n := 4) (r := ASDDomains.coefficientDimension) 0 1
   let Jv := fun (U : ASDAdjoint.CovariantTensor E 0) (k : ℕ) =>
@@ -1360,7 +1340,6 @@ theorem the_same_original_compact_orbifold_scalar_core_is_a_limit_of_actual_dele
     · exact (h1 n).symm ▸ (hdfM n).add (he n)
   let Core := ASDDomains.OrbifoldCore E J S.atlas g μ A.val.val DA 0 1
   let V (n : ℕ) : Core := ⟨⟨Tn n,(hTn n).1,hTMem n⟩,(hTn n).2⟩
-  run_tac liftM (recordBoundary "ACTUAL_CORE_MEMLP_FIRST_JET_NATIVE_PRODUCT_PROVED")
   have hΔ0 (n : ℕ) :
       Jv (Tn n) 0 - Jv T 0 = fun p => (χ n p - 1) • f p := by
     rw [h0 n]
@@ -1412,7 +1391,5 @@ theorem the_same_original_compact_orbifold_scalar_core_is_a_limit_of_actual_dele
     by_contra hn
     exact hp (hTnZero n p (fun h => hn h.1))
 
-run_cmd recordBoundary "ORIGINAL_EXACT_COMPACT_SCALAR_DELETED_AXIS_THEOREM_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactScalarOrbifoldCoreHasActualDeletedAxisApproximation

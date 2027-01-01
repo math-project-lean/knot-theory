@@ -13,20 +13,6 @@ set_option debug.skipKernelTC false
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 8192
 
-private def b650Boundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B650:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_40404a12c66a_B650_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B650" then
-    IO.FS.withFile "B650_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd b650Boundary "BEGIN"
 
 
 
@@ -140,7 +126,6 @@ private theorem endpoint_from_rescaling {D : Set Z} (hD : IsOpen D)
 
 end SameVolterraPath
 
-run_cmd b650Boundary "VOL_TERRA_RESCALING_AND_ENDPOINT_WITHIN_DERIVATIVE"
 
 section CovariantMoment
 
@@ -248,7 +233,6 @@ private theorem covariant_moment (ρ : ℝ) (hρ : 0 < ρ) (Y : Set E4) (hY : Is
 
 end CovariantMoment
 
-run_cmd b650Boundary "ACTUAL_B639_MOMENT_CONJUGATED_BY_SAME_RADIAL_PATH"
 
 private def originalCovariantRadialClaim : Prop :=
     let E4 := EuclideanSpace ℝ (Fin 4)
@@ -344,7 +328,6 @@ theorem actual_radial_transport_and_all_inhomogeneous_covariant_moments : origin
     change R ((0 : ℝ) • (0 : E4), y) = U (0, y) timeZero at h
     rw [zero_smul] at h
     exact h.trans (hUData (0, y) hz).1
-  run_tac do liftM (b650Boundary "ACTUAL_B647_COEFFICIENT_AND_B646_RESCALED_SAME_PATH")
   have hRadialDeriv (z : Z) (hz : z ∈ Ω) : euler R z = -(radial z * R z) := by
     have hVol : HasDerivWithinAt (zeroExtend (U z)) (-(A z timeOne * U z timeOne)) Time 1 :=
       (hUData z hz).2.2.1 timeOne
@@ -376,6 +359,5 @@ theorem actual_radial_transport_and_all_inhomogeneous_covariant_moments : origin
   exact covariant_moment ρ hρ Y hY radial R hRSmooth hRzero hRadialDeriv hKSkew
     (fun z hz => (hRUnit z hz).2) j hj F hF
 
-run_cmd b650Boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.NativeCovariantRadialHeatTransport

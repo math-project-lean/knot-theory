@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualSmallRelativeComparison
 import KnotHolonomy.Family.KnotTubularNeighborhood
 import KnotHolonomy.Family.KnotBoundaryTorus
-import KnotHolonomy.Family.KnotComplement
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Geometry.Manifold.Instances.Sphere
 

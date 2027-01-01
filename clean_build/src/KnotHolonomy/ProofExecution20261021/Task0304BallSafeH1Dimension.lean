@@ -3,7 +3,6 @@ import KnotHolonomy.ProofExecution20261021.Task0304BallSafeOpenCapRetractions
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeRetainedBoundaryFill
 import KnotHolonomy.ProofExecution20261021.Task0304BallSafeCapNullhomotopy
 import KnotHolonomy.ProofExecution20261021.Task0304RetainedIntegralH1
-import KnotHolonomy.Family.DoubleTwistSeifertPositiveSurfaceSpine
 import Batteries.Tactic.OpenPrivate
 
 /-! Actual H1 of the ONE supplied rounded surface.  The actual overlap inclusion

@@ -11,18 +11,6 @@ set_option debug.skipKernelTC false
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalTwoDiskCurvatureIntegralIsNegativeEquatorWinding
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B781:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_314730b67860_B781_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Point := ℝ × ℝ
 private def circle (t : ℝ) : Point := (Real.cos t, Real.sin t)
@@ -110,9 +98,7 @@ private theorem reflected_boundary_integral
   rw [← hG, ← hF, hLo, hHi]
   abel
 
-run_cmd recordBoundary "ORIGINAL_REFLECTED_BOUNDARY_ORIENTATION_CHECKED"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -144,7 +130,6 @@ let curl := fun (A : X → X →L[ℝ] ℂ) (x : X) =>
   ∀ m : ℤ, phase Real.pi - phase (-Real.pi) = 2 * Real.pi * (m : ℝ) →
     (Complex.I / (2 * (Real.pi : ℂ))) * total = -(m : ℂ)
 := by
-  run_tac do liftM (recordBoundary "EXACT_PUBLIC_PROOF_ENTER")
   intro X disk e v reflect J curl Ozero Oinfty Azero Ainfty hOz hDz hDfz hCz hOi hDi hDfi hCi
     T z phase hT hJT hDzFun hCzFun hPhase hExp hTransition total
   have hStokesZ := OriginalPlanarDiskBoundaryIntegral.original_planar_disk_curl_is_its_positive_boundary_integral
@@ -161,7 +146,6 @@ let curl := fun (A : X → X →L[ℝ] ℂ) (x : X) =>
   have hDiskI : (∫ x in disk, curl Ainfty x ∂(volume : Measure X)) =
       ∫ t in (-Real.pi)..Real.pi, Ainfty (e t) (v t) := by
     simpa only [one_pow, one_mul, neg_one_mul] using hStokesI.2.2
-  run_tac do liftM (recordBoundary "ACTUAL_TWO_DISK_STOKES_LINKED")
   have hZ : Continuous (fun t => Azero (e t) (v t)) :=
     continuous_pullback Azero Ozero hDfz circle velocity continuous_circle continuous_velocity
       (fun t => hDz (circle_in_disk t))
@@ -191,7 +175,6 @@ let curl := fun (A : X → X →L[ℝ] ℂ) (x : X) =>
           hReflection, sub_neg_eq_add]
       _ = _ := intervalIntegral.integral_congr
         (fun t ht => hTransition t (by simpa only [uIcc_of_le hab.le] using ht))
-  run_tac do liftM (recordBoundary "ACTUAL_EQUATOR_LOG_DERIVATIVE_LINKED")
   have hLift := OriginalPhaseLiftLogarithmicBoundaryIntegral.the_original_phase_lift_gives_its_logarithmic_boundary_integral
     (-Real.pi) Real.pi hab T z phase hT hJT hDzFun hCzFun hPhase hExp
   refine ⟨hIntegrableZ, hIntegrableI, hSum, ?_⟩
@@ -199,7 +182,5 @@ let curl := fun (A : X → X →L[ℝ] ℂ) (x : X) =>
   rw [hSum]
   exact hLift.2.2.2 m hm
 
-run_cmd recordBoundary "ORIGINAL_NEGATIVE_WINDING_THEOREM_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalTwoDiskCurvatureIntegralIsNegativeEquatorWinding

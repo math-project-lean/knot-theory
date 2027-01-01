@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDLocallyTransportedEndJetsHaveOneGlobalL2Representative
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndChartTransitionPreservesAllFourWeakFirstJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameSpectralColorsHaveRealEndJetsOnEveryTimePlateau
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndChartMetricControlsTheSameOffAxisTransition
 
@@ -17,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDOneArclengthProfilePast
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1314:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4f5a010f337e_B1314_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open scoped InnerProductSpace
 
@@ -99,7 +86,6 @@ private theorem moving_product_jet_energy {F G : Type u}
       have hq := mul_nonneg (sq_nonneg M) (sq_nonneg ‖v‖)
       nlinarith only [hp,hq]
 
-run_cmd recordBoundary "ORIGINAL_TEST_RESTRICTION_AND_FINITE_SQUARE_ENERGY"
 
 set_option backward.isDefEq.respectTransparency false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -205,7 +191,6 @@ let dv := (volume : Measure V);
     · have hOn := ENNReal.continuous_ofReal.comp_continuousOn
         (hJac.continuousOn.mono ((hP k).2.trans (hSource k)))
       exact hOn.aemeasurable (hP k).1
-  run_tac liftM (recordBoundary "ACTUAL_LOCAL_CHAIN_RULE_AND_SAME_AE_PHYSICAL_VALUE")
   have hSq (f : H) : Integrable (fun x : V => ‖f x‖ ^ 2) dv :=
     (hMem f).integrable_norm_pow (p := 2) (by norm_num)
   have hEpos (x : V) : 0 ≤ ‖uArc x‖^2 + ∑ j : Fin 4, ‖duArc j x‖^2 := by
@@ -245,7 +230,6 @@ let dv := (volume : Measure V);
   have hLower (k : ℕ) : ∀ᵐ x ∂dv.restrict (P k), ENNReal.ofReal lo ≤ J k x := by
     filter_upwards [ae_restrict_mem (hP k).1] with x hx
     exact (hNorm k x ((hP k).2 hx)).1
-  run_tac liftM (recordBoundary "ONE_COMMON_FINITE_ENERGY_AND_EXACT_LOWER_JACOBIAN")
   exact
     OriginalASDLocallyTransportedEndJetsHaveOneGlobalL2Representative.the_same_local_end_jets_have_a_global_full_axis_weak_jet_and_bounded_mass
       G U hU u hu O loc (fun k => ⟨(hData k).1,hInU k⟩) hOcover (fun k => (hLoc k).1)
@@ -254,7 +238,5 @@ let dv := (volume : Measure V);
       (ENNReal.ofReal_pos.mpr hlo) ENNReal.ofReal_ne_top hN ENNReal.ofReal_ne_top
       hLower hOverlap energy hEMeas hEfin hEN
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOneArclengthProfilePastesItsActualFourPhysicalWeakJets

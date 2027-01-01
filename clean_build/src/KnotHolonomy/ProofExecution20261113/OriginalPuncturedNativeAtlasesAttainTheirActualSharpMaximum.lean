@@ -9,7 +9,7 @@ open Module (Basis)
 open scoped _root_.Topology ENNReal NNReal BigOperators Classical Manifold ContDiff Matrix InnerProductSpace
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 set_option linter.unusedVariables false
 namespace KnotHolonomy.ProofExecution20261113.OriginalPuncturedNativeAtlasesAttainTheirActualSharpMaximum

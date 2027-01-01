@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOneReadingOnEachIndividualWindowGivesTheSameContinuousGauge
-import KnotHolonomy.ProofExecution20261113.OriginalTheTrueEscapingSlotKeepsTheVerySameGlobalActingGaugeAtBothPhysicalEnds
 
 noncomputable section
 set_option autoImplicit false

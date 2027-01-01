@@ -14,12 +14,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalAxisBallOverlapsAreRadiallyStableAndQuotientSaturated
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B883:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B837_B865_B876_B878_PARENTS"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E5 := S4StereographicMetric.E5
@@ -95,7 +89,6 @@ private theorem small_chart_open (G : E4 → S4) (R : S4 → E4) {D X : Set E4}
   rw [heq]
   exact hRSmooth.continuousOn.isOpen_inter_preimage hDOpen hOpen
 
-run_cmd recordBoundary "SAME_QUOTIENT_FIBRES_ROTATION_AND_OPEN_CHART"
 
 theorem the_original_axis_ball_overlaps_are_radially_stable_and_quotient_saturated :
 let E2 := EuclideanSpace ℝ (Fin 2);
@@ -272,6 +265,5 @@ let radial := fun x : E4 => (!₂[0,0,x 2,x 3] : E4);
   exact ⟨scale t (Φ x),hScale₁ (Φ x) (hΦ hx) t ht,
     (congrArg (G d) hComm).symm.trans ((hLarge c d).2.2.1 _ hStep).2.1⟩
 
-run_cmd recordBoundary "SAME_SATURATED_OVERLAP_AND_RADIAL_RESTRICTION"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAxisBallOverlapsAreRadiallyStableAndQuotientSaturated

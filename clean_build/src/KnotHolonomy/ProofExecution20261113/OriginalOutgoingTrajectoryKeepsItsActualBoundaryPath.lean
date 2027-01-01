@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalPhysicalCoreEndCutReadsItsLiteralBoundary
-import KnotHolonomy.FullContracts20261013.FloerCriticalContracts
-import KnotHolonomy.FullContracts20261013.HonestLift
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Homotopy.Path
 import Mathlib.Tactic.FieldSimp

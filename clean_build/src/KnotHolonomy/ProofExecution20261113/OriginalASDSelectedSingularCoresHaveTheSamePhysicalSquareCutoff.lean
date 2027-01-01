@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDFiniteBodyAtlasSuppliesEveryActualOrdinaryDefect
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameNativeLeftReturnIsItsActualPhysicalCutoffSquare
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianCommutesWithItsActualFullAxisDeck
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -17,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSelectedSingularCoresHa
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1274:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c2102deaacdb_B1274_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem dependent_value_transport {P : Type*} {F : P → Type*}
     (f : ∀ p, F p) {p q : P} (h : p = q) : (h ▸ f p) = f q := by
@@ -73,7 +59,6 @@ private theorem compact_smooth_square_crop {V F : Type*}
     have hLocal : crop =ᶠ[𝓝 x] (fun _ => (0 : F)) := hNear.mono fun _ hy => hZero hy
     exact (contDiffAt_const : ContDiffAt ℝ ∞ (fun _ : V => (0 : F)) x).congr_of_eventuallyEq hLocal
 
-run_cmd recordBoundary "GENERIC_SMOOTH_COMPACT_SQUARE_ZERO_EXTENSION"
 
 set_option linter.tacticAnalysis.introMerge false in
 set_option linter.style.haveILetI false in
@@ -548,7 +533,6 @@ theorem the_same_finite_atlas_singular_cutoff_square_is_the_original_physical_co
     hWeightSquares, hBodySupport, hEndSupport, hAxisJets, hFinite⟩ := hWeights
   obtain ⟨n, center, plates, bumps, wides, sites, smallQs, seeds, hCover, hAtoms,
     hChiSmooth, hChiSupport, hSquares, hAllLifts, hAxisCuts⟩ := hFinite
-  run_tac liftM (recordBoundary "SAME_ACTUAL_B1266_ATLAS_AND_ALL_ORDINARY_DEFECTS")
   refine ⟨Ureg, hActual, hEndConditions, hWeightSmooth, hWeightBounds, weightLift, hWeightLift,
     hSin, hCos, hSinBounds, hCosBounds, hLow, hHigh, hSinSupport, hDerivSupport, hDerivCompact,
     endWeight, bodyWeight, hEndSmooth, hBodySmooth, hBodyCompact, hEndBounds, hBodyBounds,
@@ -609,7 +593,6 @@ theorem the_same_finite_atlas_singular_cutoff_square_is_the_original_physical_co
           (0 : Fin 0 → TangentSpace (𝓡 4) (pc z)) := Subsingleton.elim _ _
       rw [hv] at he
       exact he
-    run_tac liftM (recordBoundary "SAME_CUTOFF_CROP_IS_SMOOTH_COMPACT_AND_ORIGINAL_READ")
     have hOffAxis (j : ℤ) : EqOn
         (fun x => crop (ASDAdjoint.deckCoordinates ν j x) 0)
         (fun x => C.isotropy j (crop x 0)) Z := by
@@ -657,7 +640,6 @@ theorem the_same_finite_atlas_singular_cutoff_square_is_the_original_physical_co
       have hv : v = 0 := Subsingleton.elim _ _
       rw [hw, hv]
       exact hDeckZero j x
-    run_tac liftM (recordBoundary "ACTUAL_DECK_EQUIVARIANCE_ALL_POINTS_VIA_ORIGINAL_OFF_AXIS")
     have native :=
       OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas.the_same_full_axis_equivariant_scalar_cutoff_descends_and_is_smooth_in_the_actual_atlas
         S hGeom s crop hCropSmooth hCropCompact hCropU hDeck
@@ -691,9 +673,6 @@ theorem the_same_finite_atlas_singular_cutoff_square_is_the_original_physical_co
       rw [hZero, hχOutside q hOffCover]
       simp
   · exact Or.inr hOrd
-  run_tac liftM (recordBoundary "SAME_B1148_NATIVE_DESCENT_AND_ALL_CORE_ORDERS_SQUARE")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSelectedSingularCoresHaveTheSamePhysicalSquareCutoff

@@ -22,24 +22,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualSpectralHeatWithItsPhysica
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B700:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_423adf3c8879_B700_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B700" then
-    IO.FS.withFile "B700_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option maxRecDepth 8192 in
 set_option linter.style.haveILetI false in
@@ -416,7 +398,6 @@ theorem the_original_spectral_heat_retains_the_very_same_physical_radial_witness
   intro n C F H IP IM JP JM Xi J P hJP hJM hBlock hIPSmooth hIMSmooth hJPSmooth hJMSmooth hJRaw
     TP TM D D₂ hGraph hSquare hCoreP hCoreM readP readM Dnat
     band M Ker joint projected angle gauss
-  run_tac do liftM (recordBoundary "SAME_NATIVE_QUOTIENT_AND_AMBIENT_TELESCOPES")
   intro PP PM cPP bPP cPM bPM hPP hPM QP QM eP eM LP LM hLP hLM hJ hP hTangent
     ι _ eig ev e T hEigRead hEigProj hDiag hNorm hMult Ccount Aeval porder
     hCount0 hEval0 hCount hEval Heat m hm Camb XiAmb jointPos
@@ -424,7 +405,6 @@ theorem the_original_spectral_heat_retains_the_very_same_physical_radial_witness
     S4NativeRadialHeatFamilyWithPhysicalJets.the_same_finite_heat_family_retains_its_actual_normal_frames_and_radial_coefficients.{u}
       E A hA hLeib hHerm n IP IM JP JM XiAmb P hJP hJM hBlock
       hIPSmooth hIMSmooth hJPSmooth hJMSmooth m hm
-  run_tac do liftM (recordBoundary "ACTUAL_B693_SAME_PHYSICAL_RADIAL_WITNESSES")
   have hSpectralForTuple :=
     S4SpectralHeatOfSuppliedFiniteNativeCoefficients.the_original_spectral_heat_uses_the_fixed_finite_physical_coefficients.{u,v}
       E A hA hLeib hHerm gSP gSM iSP iSM completeSP completeSM n
@@ -437,9 +417,7 @@ theorem the_original_spectral_heat_retains_the_very_same_physical_radial_witness
     obtain ⟨ha, haHalf, hC₀, hC₁, hρSmooth, hρBounds, hWeights, hCoefficients, hLeading,
       _, hAnalytic⟩ := hPhysical
     exact ⟨ha, haHalf, hC₀, hC₁, hρSmooth, hρBounds, hWeights, hCoefficients, hLeading, hAnalytic⟩)
-  run_tac do liftM (recordBoundary "ACTUAL_B696_ON_THE_VERY_SAME_COEFFICIENT_TUPLE")
   exact ⟨k, a, ρ, Uloc, R, C₀, C₁, hPhysical, hSpectral⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualSpectralHeatWithItsPhysicalRadialWitnesses

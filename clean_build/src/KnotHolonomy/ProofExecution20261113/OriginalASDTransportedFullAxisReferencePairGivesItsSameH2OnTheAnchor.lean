@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsRestrictUniquelyToTheSameSmallerChart
-import KnotHolonomy.ProofExecution20261113.OriginalASDConeDensityPreservesTheActualDeckTestsAndOffAxisMeasure
 import KnotHolonomy.ProofExecution20261113.OriginalASDTransportedReferenceEquationCrossesItsActualDeletedAxis
-import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceEquationReturnsTheSameOrderedJetsOnShrunkenPhysicalBalls
 
 noncomputable section
 open Filter Set Manifold KnotHolonomy.Unknotting.KnotType KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry KnotHolonomy.ProofContracts20261013.ModuliFourGeometry Bundle KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm MeasureTheory Function KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -27,15 +25,6 @@ private abbrev A := ASDAdjoint.AdjointModel
 private abbrev Color := EuclideanSpace ℝ (Fin (Module.finrank ℝ A))
 private abbrev Fvol (W : Set E4) : Measure E4 := (volume : Measure E4).restrict W
 
-private def boundary (stage : String) : IO Unit := do
-  let line := s!"B1508:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let dir ← IO.Process.getCurrentDir
-  if dir.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c8372be03d76_B1508_BOUNDARIES.log" .append fun f => do
-      f.putStrLn line
-      f.flush
-
-run_cmd boundary "IMPORTS_READY"
 
 private theorem flat_le_actual_density {W : Set E4} (hW : IsOpen W)
     {ρ : E4 → ℝ} {c : ℝ} (hc : 0 < c) (hFloor : ∀ x ∈ W, c ≤ ρ x) :
@@ -146,7 +135,6 @@ private theorem first_array_is_same_weak_jet {W : Set E4} (I : A ≃ₗᵢ[ℝ] 
   rw [integral_congr_ae hl, integral_congr_ae hr]
   exact hWeak i vA hTest
 
-run_cmd boundary "FLAT_DENSITY_AND_SAME_FIRST_ORDER_ARRAY"
 
 private def originalJudgment : Prop :=
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -259,7 +247,6 @@ private def originalJudgment : Prop :=
                     ‖jets word‖ ≤ D * (‖u‖ + ‖f‖)
 
 
-run_cmd boundary "EXACT_CONTRACT_TYPE"
 
 set_option linter.style.haveILetI false in
 theorem the_actual_transported_full_axis_pair_supplies_the_same_two_order_anchor_seed : originalJudgment.{u} := by
@@ -328,12 +315,10 @@ theorem the_actual_transported_full_axis_pair_supplies_the_same_two_order_anchor
   have hfD : Cf ≤ D := by dsimp [D]; nlinarith
   have hhD : Dh * (Cs+Cf) ≤ D := by dsimp [D]; linarith
   refine ⟨R,η,D,hR,hη,hη1,hD,hInside,?_⟩
-  run_tac liftM (boundary "FIXED_ANCHOR_RADII_AND_ACTUAL_DENSITY")
   intro outer innerBall u f du hu hf
   have hData := hAllData u f du hu hf
   have hFirst := hData.2.2.1
   obtain ⟨us,fs,huSame,hfSame,huNorm,hfNorm,hShift⟩ := hData.2.2.2.2.2
-  run_tac liftM (boundary "SAME_SHIFTED_L2_PAIR_AND_FULL_AXIS_TESTS")
   obtain ⟨uW,huRead,_⟩ := hRead u
   obtain ⟨fW,hfRead,hfBound⟩ := hRead f
   have hOmeasure : Fvol O ≤ Fvol W := Measure.restrict_mono hO le_rfl
@@ -353,7 +338,6 @@ theorem the_actual_transported_full_axis_pair_supplies_the_same_two_order_anchor
   have hRhsWeak : Weak O 0 rhs := by
     intro word i hlen
     omega
-  run_tac liftM (boundary "SAME_MEASURED_RECTILINEAR_SOURCE_ZERO")
   obtain ⟨jets,hjZero,hjWeak,hjBound⟩ :=
     hH2 us fs (fun v h1 h2 h3 => hShift v ⟨h1,h2,h3⟩) rhs hRhs hRhsWeak
   have huRestrict : (fun x : E4 => us x) =ᵐ[Fvol B] fun x => u x :=
@@ -373,7 +357,6 @@ theorem the_actual_transported_full_axis_pair_supplies_the_same_two_order_anchor
     have he := hUnique 1 2 j1 jets hj1 hjWeak hZeroEq [i] (by simp) (by simp)
     rw [← he]
     exact (hRBread (duW i)).trans (hBmeasure.absolutelyContinuous.ae_le (hduRead i))
-  run_tac liftM (boundary "SAME_FORCING_ZERO_AND_ORIGINAL_FOUR_FIRST_SLOTS")
   refine ⟨us,fs,huSame,hfSame,huNorm.trans (mul_le_mul_of_nonneg_right hsD (norm_nonneg _)),
     hfNorm.trans (mul_le_mul_of_nonneg_right hsD (norm_nonneg _)),hShift,
     f₀,hf₀,hf₀Bound.trans (mul_le_mul_of_nonneg_right hfD (norm_nonneg _)),
@@ -402,6 +385,5 @@ theorem the_actual_transported_full_axis_pair_supplies_the_same_two_order_anchor
     _ = (Dh*(Cs+Cf)) * (‖u‖+‖f‖) := by ring
     _ ≤ D * (‖u‖+‖f‖) := mul_le_mul_of_nonneg_right hhD (by positivity)
 
-run_cmd boundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDTransportedFullAxisReferencePairGivesItsSameH2OnTheAnchor

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.LocalMetricFrame
-import KnotHolonomy.ProofExecution20261113.LocalTangentCalculus
 import KnotHolonomy.ProofExecution20261113.CFCMetricReadout
 
 noncomputable section

@@ -1,7 +1,5 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementMeridionalBoundary
-import KnotHolonomy.Dots.Development.ReferenceConnection.RadialComplement
 import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeMetric
-import KnotHolonomy.Unknotting.DiagramEquivalence.DiagramReparametrization
 
 /-! Squared length of the actual positively oriented radial-meridian tangent.
 The inverse derivative is derived from the literal radial map and tube inverse. -/

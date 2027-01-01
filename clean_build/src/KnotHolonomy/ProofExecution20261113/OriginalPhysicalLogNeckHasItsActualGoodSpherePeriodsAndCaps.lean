@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSamePhysicalResidualHasItsActualLogShellAlternative
 import KnotHolonomy.ProofExecution20261113.OriginalFixedRoundSphereSmallCurvatureHasItsTrueGlobalGaugeAndSignedChernSimons
-import KnotHolonomy.ProofExecution20261113.OriginalSamePhysicalLogAnnulusHasItsActualSignedChernSimonsStokes
 
 noncomputable section
 open Set Filter MeasureTheory Matrix Manifold CategoryTheory DifferentialGeometry.Topology
@@ -29,7 +28,7 @@ open B2812ActualWeakMixedSphereAlgebra
 open scoped ENNReal NNReal ContDiff Manifold BigOperators InnerProductSpace Matrix.Norms.Elementwise _root_.Topology
 set_option autoImplicit false
 set_option debug.skipKernelTC false
-set_option Elab.async false
+set_option Elab.async true
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalPhysicalLogNeckHasItsActualGoodSpherePeriodsAndCaps
 

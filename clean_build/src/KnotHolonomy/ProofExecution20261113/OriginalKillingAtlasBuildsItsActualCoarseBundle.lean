@@ -16,24 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalKillingAtlasBuildsItsActua
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B890:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6c066b908d1b_B890_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B890" then
-    IO.FS.withFile "B890_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev S := S4StereographicMetric.S4
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
@@ -133,7 +115,6 @@ private theorem angular_ball (ν : ℕ) (Q4 : E4 → E4) (hSurj : Surjective Q4)
       rw [← hDist v,hv]
       exact hx, (hQ v).symm.trans hv⟩
 
-run_cmd recordBoundary "ACTUAL_AMBIENT_COORDINATES_AND_EXACT_CENTERED_BALL"
 
 private def killing (ell : ℕ) (z : ℂ) : K :=
   if z = 0 then 1 else Matrix.diagonal ![(z / (‖z‖ : ℂ)) ^ (-(ell : ℤ)),
@@ -180,7 +161,6 @@ private theorem conjugate_diagonal (ell : ℕ) (z : ℂ) (a : K) (hk : killing e
       exact mul_comm _ _
   rw [conjugate,mul_assoc,hComm,← mul_assoc,star_mul _ hk,one_mul]
 
-run_cmd recordBoundary "SAME_PHYSICAL_KILLING_CONJUGATION_AND_DIAGONAL_AXIS"
 
 
 theorem the_original_killing_atlas_builds_its_actual_coarse_bundle :
@@ -367,7 +347,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
   obtain ⟨g0,E₀,e,hG0Smooth,hG0Formula,hG0Axis,hTriv,hUnitDet,hRead⟩ :=
     hDescend S U g (fun i => (hU i).1) (fun p => ⟨p,(hU p).2.1⟩)
       (fun i x y hx heq => (hU i).2.2.1 x hx y heq) hGSmooth hGSU hGId hGMul hGDeck hPhase
-  run_tac liftM (recordBoundary "SAME_B889_QUOTIENT_AXIS_PROJECTION_AND_B854_BUNDLE")
   obtain ⟨_qKill,_hoKill,_hsKill,_hvKill,_hnKill,_heKill,hKill,_⟩ :=
     OriginalRadiusPreservingKillingGaugeDescendsItsActualClutch.the_original_radius_preserving_killing_gauge_descends_its_actual_clutch.{0}
       ν ell hPos hLt PUnit
@@ -397,7 +376,6 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     have hxj := hLiftMem j x y hxy hy.2
     rw [← hxy,hPull i j x ⟨hxi,hxj⟩]
     exact conjugate_mem _ _ (hKillSU _) (hGSU i j x ⟨hxi,hxj⟩)
-  run_tac liftM (recordBoundary "COMMON_ORIGINAL_PREIMAGE_AND_EXACT_COARSE_SU2_COCYCLE")
   obtain ⟨Q4,_Q5,_q3,_q4,_hOpenQ4,hSurjQ4,_hOpenQ5,_hSurjQ5,hQ4Vals,_⟩ :=
     OriginalSphereAngularQuotientCommutesWithItsTwoNativeCharts.the_original_sphere_angular_quotient_commutes_with_its_two_native_charts
       ν ell hPos hLt
@@ -437,14 +415,11 @@ let next := fun (j : Fin ν) => (⟨(j.val + 1) % ν, Nat.mod_lt _ (by omega)⟩
     exact ⟨hProj.symm ▸ hAxisMem,hValue.trans (congrArg (g i j) hProj.symm),
       (congrArg (fun k : K => k 0 1) hValue).trans h01,
       (congrArg (fun k : K => k 1 0) hValue).trans h10⟩
-  run_tac liftM (recordBoundary "SAME_B837_AXIS_BALL_AND_LITERAL_DOWNSTAIRS_AXIS_TRANSITION")
   exact ⟨q,hT,axisProj,tube,axisChart,P,ε,U,s,hε,hεHalf,hD,hOpenQ,hSurj,hQVals,hQFix,hFiber,
     hProjSmooth,hProjVals,hProjQ,hTubeVals,hAxisChartVals,hCoordinates,hU,hAxisU,hOffAxis,
     hGSmooth,hGSU,hGId,hGMul,hGDeck,hPhase,hFullAxis,
     g0,E₀,e,hG0Smooth,hG0Formula,hG0Axis,hTriv,hUnitDet,hRead,hG0Id,hG0Mul,hG0SU,hAxisV,hAxisPull⟩
 
-run_cmd recordBoundary "EXACT_ORIGINAL_COARSE_BUNDLE_CONTRACT_ASSEMBLED"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalKillingAtlasBuildsItsActualCoarseBundle

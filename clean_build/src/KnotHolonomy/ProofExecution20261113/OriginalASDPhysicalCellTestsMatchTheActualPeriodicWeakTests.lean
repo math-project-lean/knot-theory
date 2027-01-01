@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalVolumeAdjointTransfersToTheSameFlatChart
-import KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix
-import KnotHolonomy.ProofExecution20261113.FourTorusPhysicalChartScalingAndFourier
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -14,18 +12,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalCellTestsMatchT
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1171:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b8e8e7812e43_B1171_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev LatticeIndex := Fin 4 → ℤ
@@ -71,7 +57,6 @@ private theorem translated_locallyFinite {K : Set E4} (hK : IsCompact K) :
   rw [indicator_of_mem hyK] at hv
   exact one_ne_zero hv
 
-run_cmd recordBoundary "ACTUAL_COMPACT_TRANSLATES_LOCALLY_FINITE"
 
 private theorem periodized_support_and_germ {C : Type u} [NormedAddCommGroup C]
     {U : Set E4} (hBox : U ⊆ {x | ∀ i : Fin 4, x.ofLp i ∈ Ioo (-Real.pi) Real.pi})
@@ -110,7 +95,6 @@ private theorem periodized_support_and_germ {C : Type u} [NormedAddCommGroup C]
     change (∑' n : LatticeIndex, f (x + latticeShift n)) = f x
     simpa only [latticeShift_zero, add_zero] using (tsum_eq_single 0 hZero)
 
-run_cmd recordBoundary "EXACT_PERIODIZED_SUPPORT_AND_CLOSED_CELL_GERM"
 
 private theorem compact_test_of_closed_cell_germ {C : Type u} [NormedAddCommGroup C]
     [NormedSpace ℝ C] {U : Set E4} (hU : IsOpen U) {f : E4 → C} (hf : ContDiff ℝ ∞ f)
@@ -136,7 +120,6 @@ private theorem compact_test_of_closed_cell_germ {C : Type u} [NormedAddCommGrou
       rw [show χ x = 1 from hχx, one_smul]
     · rw [image_eq_zero_of_notMem_tsupport hx, smul_zero]
 
-run_cmd recordBoundary "ACTUAL_REVERSE_COMPACT_TEST_GERM"
 
 /-- Genuine compact and periodic smooth tests agree on an open neighborhood
 of the entire physical closed cell in both directions. -/
@@ -196,7 +179,5 @@ theorem actual_compact_cell_and_periodic_tests_agree_near_the_same_physical_read
     rw [← hWU]
     exact inter_subset_inter hφW Subset.rfl
 
-run_cmd recordBoundary "EXACT_PHYSICAL_TEST_CORRESPONDENCE_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalCellTestsMatchTheActualPeriodicWeakTests

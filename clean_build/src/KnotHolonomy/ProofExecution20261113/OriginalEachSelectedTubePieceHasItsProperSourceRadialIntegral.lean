@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCompletedEndDataGiveTheProperSourceFormulaForCorrectedPhysicalTubes
-import KnotHolonomy.ProofExecution20261113.OriginalCorrectedChartCurlHasItsSignedProperSourceCoefficient
 
 noncomputable section
 set_option autoImplicit false

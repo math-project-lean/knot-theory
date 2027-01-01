@@ -16,21 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualProjectedColumnSpectralDuh
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B677:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_da58e80f1cb1_B677_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B677" then
-    IO.FS.withFile "B677_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 universe a c
 
@@ -133,7 +118,6 @@ private theorem test_kernel_action
       exact ((innerSL ℂ (e p)).integral_comp_comm (hRead p).1).symm
     _ = _ := (integral_prod _ (testedKernel_integrable μ e hq hK ht)).symm
 
-run_cmd recordBoundary "SAME_L2_COORDINATES_AND_PRODUCT_READOUT"
 
 omit [CompleteSpace V] in
 private theorem tested_kernel_derivative
@@ -222,7 +206,6 @@ private theorem integrate_actual_column_equation
       rw [integral_sub hr.integral_prod_right (hk.integral_prod_right.const_mul eigenSquare),
         integral_const_mul, ← integral_prod_symm r hr, ← integral_prod_symm k hk]
 
-run_cmd recordBoundary "POSITIVE_TIME_DOMINATION_AND_ACTUAL_COLUMN_GRAPH"
 
 private theorem tested_flow_coordinates
     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -275,7 +258,6 @@ private theorem tested_flow_coordinates
   exact hDer
 end
 
-run_cmd recordBoundary "SAME_BASIS_COORDINATE_ODE"
 
 theorem same_original_projected_column_equation_gives_actual_native_spectral_duhamel :
     letI : MeasurableSpace S4 := S4RoundVolume.borelMeasurableSpace;
@@ -334,7 +316,5 @@ theorem same_original_projected_column_equation_gives_actual_native_spectral_duh
     S4SameSpectralDuhamelAndKernelUniqueness.actual_spectral_multiplier_gives_the_exact_inhomogeneous_duhamel_formula
       H ι b ev T hBound hStrong hMult u r f hu hr hZero hTest⟩
 
-run_cmd recordBoundary "ACTUAL_B670_SAME_SPECTRAL_DUHAMEL_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualProjectedColumnSpectralDuhamel

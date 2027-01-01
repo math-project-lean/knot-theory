@@ -12,7 +12,6 @@ set_option backward.isDefEq.respectTransparency false
 namespace KnotHolonomy.ProofExecution20261113.S4NativeSpinHermitianCompatibility
 open S4NativeSpinCovariantDerivative
 
-#eval IO.eprintln "B140_SOURCE_BEGIN"
 private theorem act_inner_adjoint (A : S4GrassmannConnection.M) (x y : H4) :
     inner ℂ (S4GrassmannConnection.act A x) y =
       inner ℂ x (S4GrassmannConnection.act Aᴴ y) := by
@@ -127,5 +126,4 @@ private theorem native_spin_smooth_metric :
       (σ.contMDiff.mdifferentiableAt (x := p) (by simp))
       (τ.contMDiff.mdifferentiableAt (x := p) (by simp)) u
 
-#eval IO.eprintln "B140_SOURCE_EOF"
 end KnotHolonomy.ProofExecution20261113.S4NativeSpinHermitianCompatibility

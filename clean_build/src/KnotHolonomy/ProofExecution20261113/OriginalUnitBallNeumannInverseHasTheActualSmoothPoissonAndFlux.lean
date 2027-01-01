@@ -6,7 +6,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -15,12 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseHasT
 
 open scoped BigOperators InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1026:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B967_B1023_B1025"
 
 private abbrev X := S4StereographicMetric.E4
 private abbrev B := Metric.ball (0 : X) 1
@@ -142,7 +136,6 @@ private theorem zero_boundary_pair (q : M) :
       ((Lp.coeFn_zero ℝ 2 σ).mono fun θ h => by rw [h]; simp)
     _ = 0 := integral_zero S ℝ
 
-run_cmd recordBoundary "SAME_CLOSED_BALL_DERIVATIVE_AND_LIFT_LEMMAS"
 
 theorem same_original_neumann_inverse_has_smooth_value_and_pointwise_poisson_and_flux :
 let E4 := S4StereographicMetric.E4;
@@ -331,6 +324,5 @@ let E4 := S4StereographicMetric.E4;
   exact ⟨uSmooth, approximants, hSmooth, hValue, hGrad, hLap, hActualNormal, hActualTrace,
     hMean, hApprox, hApproxValue, hApproxGrad, hApproxLap⟩
 
-run_cmd recordBoundary "SAME_INVERSE_LIFT_TRACE_AND_POINTWISE_FLUX"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseHasTheActualSmoothPoissonAndFlux

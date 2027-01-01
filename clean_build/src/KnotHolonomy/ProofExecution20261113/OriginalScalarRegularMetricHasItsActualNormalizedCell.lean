@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherHodgeLocalFrame
-import KnotHolonomy.ProofExecution20261113.AdjointCoordinateDensity
 
 noncomputable section
 open Set Function MeasureTheory Manifold Bundle Filter

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4ActualGreatCircleSpinAndTangentTransport
-import KnotHolonomy.ProofExecution20261113.S4SameNormalProjectedConnectionTrace
 import KnotHolonomy.ProofExecution20261113.S4FundamentalGaugeCoordinateCurvature
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
@@ -17,24 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4ActualNormalHeatCurvatureInAmbie
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B724:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bd7ec0c78943_B724_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B724" then
-    IO.FS.withFile "B724_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem diffAtOn {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -155,7 +136,6 @@ private theorem transport_curvature {X U V : Type*}
           (J x (Γ i x (Γ j x z)) - L i x (J x (Γ j x z))))) := by abel
     _ = 0 := by rw [h1, h2]; simp
 
-run_cmd recordBoundary "ACTUAL_MIXED_DERIVATIVE_AND_FRAME_PRODUCT_RULE"
 
 private abbrev CMat (ι : Type*) := Matrix ι ι ℂ
 
@@ -353,7 +333,6 @@ private theorem tangent_to_unit_sphere {X Y : Type*}
     simpa only [zero_apply, ContinuousLinearMap.comp_apply, two_smul, add_apply, innerSL_apply_apply] using hv
   linarith
 
-run_cmd recordBoundary "KRONECKER_SLOTS_AND_COMPLEX_CLM_REAL_DIFFERENTIATION"
 
 private def gammaLinear : E5 →ₗ[ℝ] S4AmbientClifford.M where
   toFun := S4AmbientClifford.G
@@ -375,7 +354,6 @@ private theorem polar_clifford (x y : E5) :
   have h := S4AmbientClifford.ambient_clifford.1 x y
   simpa [PiLp.inner_apply, Real.inner_apply, map_sum, mul_comm] using h
 
-run_cmd recordBoundary "ORIGINAL_AMBIENT_CLIFFORD_LINEAR_VALUES"
 
 theorem the_same_actual_normal_curvature_has_its_spin_and_fundamental_blocks :
   let F₈ := EuclideanSpace ℂ (Fin 8);
@@ -439,7 +417,6 @@ theorem the_same_actual_normal_curvature_has_its_spin_and_fundamental_blocks :
     change S4OutwardNativeOrientation.ambientColumn (q x)
       (S4NativeProjectedConnection.tangentProjection (q x) (u i x)) = u i x
     rw [S4NativeProjectedConnection.projection_values.1, hOrth i x hx, zero_smul, sub_zero]
-  run_tac do liftM (recordBoundary "ACTUAL_TANGENT_PROJECTION_OF_THE_UNIT_SPHERE_JET")
   let Q : E4 → M := fun x => gammaCLM (q x : E5)
   have hQ : ContDiffOn ℝ ∞ Q O := gammaCLM.contDiff.comp_contDiffOn hq
   have hDQ (i : Fin 4) (x : E4) (hx : x ∈ O) :
@@ -473,7 +450,6 @@ theorem the_same_actual_normal_curvature_has_its_spin_and_fundamental_blocks :
       (Q x * fderiv ℝ Q x (b j)) - (Q x * fderiv ℝ Q x (b j)) * (Q x * fderiv ℝ Q x (b i))) at hs
     rw [← hC i x hx, ← hC j x hx] at hs
     exact hs
-  run_tac do liftM (recordBoundary "HALF_GRASSMANN_AND_THE_ACTUAL_SPIN_CURVATURE")
   have hGaugeSkew (x : E4) (i j : Fin 4) : F i j x = -F j i x := by
     change dG i (lambdaG j) x - dG j (lambdaG i) x +
         lambdaG i x * lambdaG j x - lambdaG j x * lambdaG i x =
@@ -486,11 +462,9 @@ theorem the_same_actual_normal_curvature_has_its_spin_and_fundamental_blocks :
       OmegaLambda i j x = Matrix.kronecker (Ωs i j x) (1 : K) +
         Matrix.kronecker (1 : M) (F i j x) :=
     hSplit.2 x hx i j
-  run_tac do liftM (recordBoundary "ACTUAL_CARTAN_BLOCK_AND_KRONECKER_SUM")
   have hTransport (x : E4) (hx : x ∈ O) (i j : Fin 4) (z : F₈) :
       J x (ΩΓ i j x z) = Matrix.toEuclideanLin (OmegaLambda i j x) (J x z) :=
     matrix_transport_curvature hOpen (fun i : Fin 4 => b i) Γ Lambda J hΓ hLambda hJ hEq hx i j z
-  run_tac do liftM (recordBoundary "SAME_J_INTERTWINES_THE_TWO_CURVATURES")
   refine ⟨fun x hx i j => ⟨hColumn i x hx, hSpin x hx i j, hGaugeSkew x i j,
     hSum x hx i j, hTransport x hx i j⟩, ?_⟩
   intro x hx hOrtho i j
@@ -516,6 +490,5 @@ theorem the_same_actual_normal_curvature_has_its_spin_and_fundamental_blocks :
       exact Matrix.smul_kronecker (-1 / 2 : ℂ) (c i x * c j x) (1 : K)
   exact congrArg (fun T : W => T + Matrix.kronecker (1 : M) (F i j x)) hEntry
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4ActualNormalHeatCurvatureInAmbientSpinGaugeFrame

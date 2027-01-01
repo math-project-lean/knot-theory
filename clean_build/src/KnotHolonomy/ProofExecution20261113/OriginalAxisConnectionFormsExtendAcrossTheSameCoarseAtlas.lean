@@ -14,24 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAxisConnectionFormsExtendA
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B894:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f588e4ae84c7_B894_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B894" then
-    IO.FS.withFile "B894_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open Filter Function
 open scoped BigOperators
@@ -107,7 +89,6 @@ private theorem smoothWeightedSection {U V : Set Sphere}
     have hZero : w q • s q = (0 : Covector q) := hz ▸ zero_smul ℝ (s q)
     exact congrArg (fun L : Covector q => (⟨q,L⟩ : SectionBundle)) hZero
 
-run_cmd recordBoundary "EXACT_COTANGENT_DERIVATIVE_AND_WEIGHTED_SECTIONS"
 
 private def value (a : Form) (p : Sphere) (v : TangentSpace (𝓡 4) p) : Mat :=
   Matrix.of (fun j k : Fin 2 => a j k p v)
@@ -168,7 +149,6 @@ private theorem sumFormValue {ι : Type u} (F : Finset ι) (w : ι → Sphere �
   simp only [value,Matrix.of_apply,sum_apply,smul_apply,
     Matrix.sum_apply,Matrix.smul_apply]
 
-run_cmd recordBoundary "ENTRYWISE_SMOOTH_AFFINE_TRANSPORT_AND_FINITE_VALUE"
 
 private theorem axisPartition {ι : Type u} (U : ι → Set Sphere)
     (hOpen : ∀ i, IsOpen (U i)) (hCover : ∀ p : Sphere, ∃ i, p ∈ U i)
@@ -213,7 +193,6 @@ private theorem axisPartition {ι : Type u} (U : ι → Set Sphere)
     have hj' : j ∈ F₀ := Finset.mem_filter.mpr ⟨hj,hn⟩
     exact image_eq_zero_of_notMem_tsupport (fun h => hp (mem_iUnion₂.mpr ⟨j,hj',h⟩))
 
-run_cmd recordBoundary "FINITE_SUBORDINATE_PARTITION_AVOIDING_THE_CLOSED_AXIS"
 
 theorem the_original_axis_connection_forms_extend_across_the_same_coarse_atlas :
 let S := S4StereographicMetric.S4;
@@ -376,8 +355,6 @@ let G := Matrix.specialUnitaryGroup (Fin 2) ℂ;
       _ = (∑ k ∈ F, ρ k p) • val (a i) p v := Finset.sum_smul.symm
       _ = _ := by rw [hSum,one_smul]
 
-run_cmd recordBoundary "SAME_ATLAS_GLOBAL_LAWS_AND_EXACT_AXIS_VALUES"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAxisConnectionFormsExtendAcrossTheSameCoarseAtlas

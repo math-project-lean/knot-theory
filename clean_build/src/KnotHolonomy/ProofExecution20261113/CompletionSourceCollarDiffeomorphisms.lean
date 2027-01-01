@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.ImmersedCobordism.GlobalCollarEnds
-import KnotHolonomy.Dots.Development.ImmersedCobordism.SourceCollarDiffeomorphisms
 
 set_option autoImplicit false
 set_option Elab.async false

@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.SphereIntegration.ConeGaugeGreenIntegral
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeCoframeRegularity
 import KnotHolonomy.ProofExecution20261113.LocalTangentCalculus
 import KnotHolonomy.ProofExecution20261113.SourceTensorBorelReadout
 import Mathlib.Geometry.Manifold.PartitionOfUnity

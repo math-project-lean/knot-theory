@@ -7,7 +7,7 @@ import Mathlib.MeasureTheory.Function.LpSpace.Complete
 noncomputable section
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 
@@ -19,23 +19,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B375:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ae7bfd71635f_B375_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B375" then
-    IO.FS.withFile "B375_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev EVolume : Measure E4 := volume
 private abbrev ScalarLp (p : ENNReal) := Lp ℝ p EVolume
@@ -76,7 +59,6 @@ private theorem test_product_integrable {φ : E4 → ℝ} (hφ : MemLp φ p' EVo
 
 end Pairing
 
-run_cmd recordBoundary "ACTUAL_HOLDER_TEST_PAIRINGS_END"
 
 private structure WeakTest where
   component : Fin 4
@@ -122,7 +104,6 @@ private theorem testResidual_apply (t : WeakTest) (z : Ambient p r) :
 
 end AmbientGraph
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_WITHLP_PROJECTED_TEST_RESIDUAL_END"
 
 def originalFourCoordinateWeakSobolevGraph :
   let μ : Measure E4 := volume;
@@ -171,7 +152,6 @@ theorem originalFourCoordinateWeakSobolevGraph_value :
       -(∫ x : E4, (WithLp.ofLp z).1 t.component x * directional t.fn t.direction x ∂EVolume) at h
     rw [h, neg_add_cancel]
 
-run_cmd recordBoundary "ACTUAL_WEAK_GRAPH_DATA_AND_LITERAL_ALL_POINT_MEMBERSHIP_END"
 
 theorem originalFourCoordinateWeakSobolevGraph_closed_complete_unique :
   let μ : Measure E4 := volume;
@@ -230,8 +210,6 @@ theorem originalFourCoordinateWeakSobolevGraph_closed_complete_unique :
     filter_upwards [hSub, hZero] with z hDiff hz
     exact sub_eq_zero.mp (hDiff.symm.trans hz)
 
-run_cmd recordBoundary "ACTUAL_CLOSED_COMPLETE_SUM_NORM_AND_UNIQUE_DERIVATIVE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakSobolevGraph
 

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndReadsItsSameSpectralColorsAndPairings
 import KnotHolonomy.ProofExecution20261113.OriginalASDCompactEndTestsHaveTheirActualJointAngularTimeGraphs
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalColorAndAngularJetsGiveTheSameSpectralGreenPairing
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism
@@ -9,7 +8,7 @@ open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 240000
@@ -19,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualPhysicalEndHasIts
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1259:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_10d33590a5f6_B1259_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem product_memLp_of_bounded_time_support {X A : Type*} [MeasurableSpace X]
     [NormedAddCommGroup A] (μ : Measure X) [IsFiniteMeasure μ]
@@ -122,7 +109,6 @@ private theorem pairedColor_integral
       unfold re im
       rw [integral_add h00 h11, integral_sub h01 h10]
 
-run_cmd recordBoundary "PHYSICAL_CYLINDER_COMAP_AND_PAIRED_INTEGRAL"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -318,7 +304,6 @@ theorem the_same_original_physical_end_obeys_its_exact_weighted_spectral_green_i
   · intro j w
     exact (hForward e (Local j w)).symm.trans (hLocal j w)
   intro read u ustar a b ha hab s₀ s₁ hCut
-  run_tac liftM (recordBoundary "SAME_ACTUAL_CHART_AND_SPECTRAL_COLOR_MAPS")
   let emb (p : Cyl e) : B × ℝ := (p.1,p.2.val)
   let c := (cyl e).toMeasurableEquiv
   have hc : MeasurePreserving c (cylVol e) (physVol e) :=
@@ -393,7 +378,6 @@ theorem the_same_original_physical_end_obeys_its_exact_weighted_spectral_green_i
     hProfiles s₀ (fun z hz => (hCut z hz).1)
   obtain ⟨M₁,f₁,ww₁,hM₁,hm₁,hd₁,hc₁,hb₁,hz₁,hww₁,hg₁,hu₁,hs₁⟩ :=
     hProfiles s₁ (fun z hz => (hCut z hz).2)
-  run_tac liftM (recordBoundary "ORIGINAL_TWO_NATIVE_CORES_AND_SAME_ANGULAR_TESTS")
   have hG : ∀ᵐ t ∂dt, ∃ (s0 s1 a0 a1 : EndR) (mid : W),
       ((fun y : B => s0 y) =ᵐ[μ] fun y => f₀ 0 (y,t)) ∧
       ((fun y : B => s1 y) =ᵐ[μ] fun y => f₁ 0 (y,t)) ∧
@@ -443,7 +427,6 @@ theorem the_same_original_physical_end_obeys_its_exact_weighted_spectral_green_i
   obtain ⟨huL₁,huRead₁⟩ := hTransport (u s₁) (f₁ 0) hF₁ hu₁
   obtain ⟨hsL₀,hsRead₀⟩ := hTransport (ustar s₀) test₀ hTest₀ hs₀
   obtain ⟨hsL₁,hsRead₁⟩ := hTransport (ustar s₁) test₁ hTest₁ hs₁
-  run_tac liftM (recordBoundary "SAME_SPECTRAL_GREEN_AND_CYLINDER_TESTS")
   have hReal (j : Fin 2) (f : L) (w : ↥(region e) → Color) (v : B × ℝ → Color)
       (hw : MemLp w 2 (physVol e)) (hv : MemLp v 2 (μ.prod dt))
       (hz : ∀ p : B × ℝ, p.2 ≤ 1 → v p = 0)
@@ -492,7 +475,5 @@ theorem the_same_original_physical_end_obeys_its_exact_weighted_spectral_green_i
     (hReadFull (Bop f)) (hReadFull (T0 f))
   exact ⟨hIₗ,hIᵣ,heₗ.trans (he.trans heᵣ.symm)⟩
 
-run_cmd recordBoundary "SAME_SPECTRAL_GREEN_ON_LITERAL_PHYSICAL_VOLUME"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualPhysicalEndHasItsSpectralGreenIdentity

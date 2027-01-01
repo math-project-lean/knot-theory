@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.SharedGeometry
 import KnotHolonomy.Dots.Development.ReferenceConnection.SourceForm
-import KnotHolonomy.Analysis.SU2BoundaryAngular
 
 /-!
 # The actual singular reference on punctured Euclidean four-space

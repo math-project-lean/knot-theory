@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCartanEnergyVanishesFro
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1063:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_46dc426604c2_B1063_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 -- Same checked helper declarations from the fixed B1055 proof object.
 elab "cartan1055% " key:str : term => do
@@ -215,7 +203,6 @@ theorem the_same_original_cartan_energy_vanishes_from_its_signed_finite_cutoff_i
   have hStepRange (p : P) : 0 ≤ step false 2 p ∧ step false 2 p ≤ 1 := by
     rw [← hStep false 2 (by norm_num) p]
     exact (hLcut false 2 (by norm_num)).2.2.1 p
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_CUTOFFS_AND_UNIT_DERIVATIVE")
   have hZeroLin (p : P) :
       zero T p = zero V p + (c * step false 2 p) • zero ζ p := by
     have ht := congrArg (fun Z : ASDAdjoint.CovariantTensor E 0 => Z p 0) hTValue
@@ -308,7 +295,6 @@ theorem the_same_original_cartan_energy_vanishes_from_its_signed_finite_cutoff_i
       · exact le_max_left _ _
       · exact le_max_right _ _
     linarith
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_SHELL_COVER_AND_FLUX_BOUND")
   have hFluxLim := (cartan1055% "shell_integrals_tend_to_zero") shell hShellMeas hOff (M + M)
     (ENNReal.add_ne_top.mpr ⟨hM.ne, hM.ne⟩) hShellBound
     (fun p => ‖grad T p‖) (fun p => ‖zero V p‖) hGrad₂.norm hV₂.norm
@@ -328,7 +314,5 @@ theorem the_same_original_cartan_energy_vanishes_from_its_signed_finite_cutoff_i
   filter_upwards [hz] with p hp
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp hp)
 
-run_cmd recordBoundary "EXACT_ORIGINAL_SIGNED_CUTOFF_LIMIT_AND_ENERGY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCartanEnergyVanishesFromItsActualSignedCutoffIdentities

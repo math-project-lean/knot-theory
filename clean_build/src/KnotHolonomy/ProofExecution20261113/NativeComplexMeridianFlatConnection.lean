@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofContracts20261013.ModuliSmoothComplement
-import KnotHolonomy.Dots.Development.ReferenceConnection.Pullback
-import KnotHolonomy.Dots.Development.ManifoldConnections.Pullback
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
 noncomputable section
@@ -22,16 +20,6 @@ attribute [local instance]
 
 namespace KnotHolonomy.ProofExecution20261113.NativeComplexMeridianFlatConnection
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B702:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4b53772a37ab_B702_BOUNDARIES.log" .append (fun out => out.putStrLn message)
-
-run_cmd recordBoundary "BEGIN"
 
 
 private def diagonalCoefficient (omega : ℝ) : ℂ →L[ℝ] (ℂ →L[ℝ] Matrix2) :=
@@ -94,7 +82,6 @@ private theorem complement_pullback_flat
     matrixFormCurvature_pullback φ M x _ _ (hFlat (φ x) hAt).1 hφ]
   exact (hFlat (φ x) hAt).2 _ _
 
-run_cmd recordBoundary "ACTUAL_COMPLEMENT_CHART_GERM_AND_CURVATURE_NATURALITY"
 
 set_option linter.unusedTactic false in
 theorem the_native_meridian_argument_constructs_the_original_diagonal_flat_connection :
@@ -141,7 +128,6 @@ theorem the_native_meridian_argument_constructs_the_original_diagonal_flat_conne
       simp only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul]
       rw [mul_comm (-omega * (z⁻¹ * u).im) (-omega * (z⁻¹ * v).im)]
     simp only [matrixFormCurvature, hSymm, hComm, sub_self, add_zero]
-  run_tac do liftM (recordBoundary "PUNCTURED_COMPLEX_FORM_SMOOTH_AND_CURVATURE_ZERO")
   refine ⟨hFlat, ?_⟩
   have hMSmooth : ContDiffOn ℝ ∞ M ({0}ᶜ : Set ℂ) := by
     rw [hM]
@@ -161,9 +147,7 @@ theorem the_native_meridian_argument_constructs_the_original_diagonal_flat_conne
     exact contMDiffOn_univ.mp (by simpa only [Set.mem_univ, Set.ofPred_true] using hPullback)
   let A : KnotHolonomy.ProofContracts20261013.ModuliSmoothComplement.Connection K :=
     ⟨A₀, hSU₂, hSmooth⟩
-  run_tac do liftM (recordBoundary "ACTUAL_SMOOTH_SU2_CONNECTION_AND_EXACT_VALUE")
   exact ⟨A, rfl, hActualValue, complement_pullback_flat K zeta hzeta hNonzero M hFlat⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.NativeComplexMeridianFlatConnection

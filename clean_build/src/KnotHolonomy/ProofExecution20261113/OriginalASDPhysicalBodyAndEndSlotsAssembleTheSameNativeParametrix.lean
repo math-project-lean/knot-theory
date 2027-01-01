@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDSameFiniteBodyAtlasHasItsActualSingularAndOrdinaryDefects
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalSquarePartitionAssemblesTheSameNativeParametrix
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -15,21 +14,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBodyAndEndSlots
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1293:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  let path ← IO.getEnv "B1293_AUTHOR_BOUNDARIES"
-  let path := path.orElse fun _ =>
-    if cwd.fileName == some "s" then some ".lake/build/log_eee0a709905e_B1293_BOUNDARIES.log" else none
-  if let some path := path then
-    IO.FS.withFile path .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem sum_body_and_ends {A : Type*} [AddCommMonoid A] {n : ℕ}
     (f : Fin n → A) (g : Bool → A) :
@@ -38,7 +22,6 @@ private theorem sum_body_and_ends {A : Type*} [AddCommMonoid A] {n : ℕ}
   simp only [Sum.elim_inl, Sum.elim_inr, Fintype.sum_bool]
   ac_rfl
 
-run_cmd recordBoundary "FINITE_SUM_OF_BODY_AND_TWO_ENDS"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -549,7 +532,6 @@ theorem the_same_actual_body_atlas_and_two_end_defects_supply_the_native_paramet
   have atlas :=
     OriginalASDSameFiniteBodyAtlasHasItsActualSingularAndOrdinaryDefects.the_same_finite_body_atlas_has_both_actual_native_defects_at_every_slot
       S hGeom reducible hRegular ε hε hεSmall W hW hAdj hTan X Y hX hY N0 hNative
-  run_tac liftM (recordBoundary "SAME_B1275_WITNESS_APPLIED_ONCE")
   obtain ⟨Ureg,hActual,hEndConditions,hWeightSmooth,hWeightBounds,weightLift,hWeightLift,hAngles⟩ := atlas
   obtain ⟨hSin,hCos,hSinBounds,hCosBounds,hLow,hHigh,hSinSupport,hDerivSupport,hDerivCompact,
     endWeight,bodyWeight,hWeights⟩ := hAngles
@@ -557,7 +539,6 @@ theorem the_same_actual_body_atlas_and_two_end_defects_supply_the_native_paramet
     hWeightSquares,hBodySupport,hEndSupport,hAxisJets,hFinite⟩ := hWeights
   obtain ⟨n,center,plates,bumps,wides,sites,smallQs,seeds,hCover,hAtoms,
     hChiSmooth,hChiSupport,hSquares,hAllLifts,hAxisCuts⟩ := hFinite
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_END_WEIGHT_AND_FINITE_ATLAS_SELECTED")
   refine ⟨Ureg,hActual,hEndConditions,hWeightSmooth,hWeightBounds,weightLift,hWeightLift,?_⟩
   refine ⟨hSin,hCos,hSinBounds,hCosBounds,hLow,hHigh,hSinSupport,hDerivSupport,hDerivCompact,
     endWeight,bodyWeight,hEndSmooth,hBodySmooth,hBodyCompact,hEndBounds,hBodyBounds,
@@ -566,7 +547,6 @@ theorem the_same_actual_body_atlas_and_two_end_defects_supply_the_native_paramet
   refine ⟨n,center,plates,bumps,wides,sites,smallQs,seeds,?_⟩
   intro β ψ normSq χ
   refine ⟨hCover,hAtoms,hChiSmooth,hChiSupport,hSquares,hAllLifts,hAxisCuts,?_⟩
-  run_tac liftM (recordBoundary "SAME_ATLAS_AND_EVERY_ORIGINAL_OUTPUT_REATTACHED")
   have hSlot (i : Fin n) :
       ∃ (B : Y →L[ℝ] X) (CutX EX : X →L[ℝ] X) (CutY EY : Y →L[ℝ] Y),
         CutX - B.comp N0 = EX ∧ CutY - N0.comp B = EY ∧
@@ -583,7 +563,6 @@ theorem the_same_actual_body_atlas_and_two_end_defects_supply_the_native_paramet
         _hAt,_hNormal,_hBase,hDeckData⟩ := hScalarData
       obtain ⟨_Gamma,_hFinGamma,_hFromDeck,_hToDeck,_hFree,_Laff,_hUhat,_hUhatZero,_hUnit,
         _hGhat,_hGhatPos,_hBhat,_hChat,_hJac,_hMap,_hNormalized,hSmallData⟩ := hDeckData
-      run_tac liftM (recordBoundary "SAME_SINGULAR_SLOT_NORMALIZATION_PROJECTED")
       obtain ⟨_Vsmall,hSmall⟩ := hSmallData
       have hRadii := hSmall.2.2.2.2.2
       obtain ⟨_r,_R,hNormalBall⟩ := hRadii
@@ -597,7 +576,6 @@ theorem the_same_actual_body_atlas_and_two_end_defects_supply_the_native_paramet
       have hCutData := hChart.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
       obtain ⟨_cut,hCut⟩ := hCutData
       exact hCut.2.2.2.2.2.2.2
-  run_tac liftM (recordBoundary "BOTH_ACTUAL_BODY_BRANCH_DEFECTS_PROJECTED")
   choose B CutX EX CutY EY hSlotData using hSlot
   have hBody (i : Fin n) :
       CutX i - (B i).comp N0 = EX i ∧ CutY i - N0.comp (B i) = EY i ∧
@@ -644,13 +622,11 @@ theorem the_same_actual_body_atlas_and_two_end_defects_supply_the_native_paramet
     cases s with
     | inl i => exact ⟨(hBody i).2.1,(hBody i).2.2.2⟩
     | inr e => exact ⟨(hEnds e).2.1,(hEnds e).2.2.2⟩
-  run_tac liftM (recordBoundary "ORIGINAL_BODY_AND_END_CUTS_SHARE_ONE_SQUARE_PARTITION")
   have hAssembly :=
     OriginalASDPhysicalSquarePartitionAssemblesTheSameNativeParametrix.same_original_physical_square_partition_assembles_the_actual_native_left_and_right_defects
       S I χAll hAllSquares
   have hGlobal := hAssembly.2 X Y hX hY N0 CutAllX CutAllY hCoreX hCoreY
     BAll ErrAllX ErrAllY hLeft hRight
-  run_tac liftM (recordBoundary "SAME_B1196_ACTUAL_COMPACT_DEFECTS")
   have hSumB : (∑ i : I, BAll i) = Q := sum_body_and_ends B Bend
   have hSumX : (∑ i : I, ErrAllX i) = (∑ i : Fin n, EX i) + DX false + DX true :=
     sum_body_and_ends EX DX
@@ -664,6 +640,5 @@ theorem the_same_actual_body_atlas_and_two_end_defects_supply_the_native_paramet
   rw [hSumB,hSumX,hSumY] at hGlobal
   exact hGlobal
 
-run_cmd recordBoundary "SAME_NATIVE_PARAMETRIX_WITH_TWO_COMPACT_DEFECTS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalBodyAndEndSlotsAssembleTheSameNativeParametrix

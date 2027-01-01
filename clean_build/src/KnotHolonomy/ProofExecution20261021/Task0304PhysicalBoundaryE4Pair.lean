@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0304PhysicalBoundaryNativePair
 import KnotHolonomy.ProofExecution20261021.Task0304PhysicalSeifertDerivativeInjective
-import KnotHolonomy.ProofExecution20261021.Task0304PhysicalSeifertBoundaryChart
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle

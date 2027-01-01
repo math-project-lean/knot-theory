@@ -14,23 +14,6 @@ open KnotHolonomy.ProofExecution20261113.S4StereographicMetric MeasureTheory Set
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal Pointwise BigOperators
   BoundedContinuousFunction InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B493:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_938c2535c220_B493_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B493" then
-    IO.FS.withFile "B493_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev μ : Measure E4 := volume
 private abbrev C4 := EuclideanSpace ℂ (Fin 2 × Fin 2)
@@ -156,7 +139,6 @@ private theorem real_directional_mollification (k : E4 → ℝ)
     _ = _ := hAct
 
 
-run_cmd recordBoundary "ORIGINAL_REAL_EMBEDDING_AND_SIGNED_WEAK_TEST_TRANSFER_READY"
 
 theorem original_actual_real_mollification_commutes_with_all_weak_gradient_coordinates :
   let μ : Measure E4 := volume;
@@ -191,8 +173,6 @@ theorem original_actual_real_mollification_commutes_with_all_weak_gradient_coord
     (compact_supported_l2 K hK (g i) (hg i).1 (hg i).2.1)
     (hg i).2.2 ε hε hUSmooth x
 
-run_cmd recordBoundary "SAME_ACTUAL_REAL_MOLLIFIER_AND_ALL_CLASSICAL_GRADIENT_COORDINATES_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateActualRealMollifierWeakGradient

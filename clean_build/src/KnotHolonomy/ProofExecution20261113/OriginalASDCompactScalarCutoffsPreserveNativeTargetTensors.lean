@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCompactScalarCutoffsPre
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B992:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_80dad091c756_B992_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem compact_smooth_zero_extension {K : Representative} {disk : ImmersedDisk K}
     (G : Completion.Geometry disk) :
@@ -73,7 +61,6 @@ private theorem compact_smooth_zero_extension {K : Representative} {disk : Immer
     by_contra hn
     exact (mem_support.mp hx) (hzero x hn)
 
-run_cmd recordBoundary "ZERO_EXTENSION_DECL_DONE"
 
 private theorem uniformizing_cutoff_smooth {K : Representative} {disk : ImmersedDisk K}
     (G : Completion.Geometry disk) (ν : ℕ) (C : ASDGeometry.AdaptedNormalChart G) :
@@ -112,7 +99,6 @@ private theorem uniformizing_cutoff_smooth {K : Representative} {disk : Immersed
     exact (contDiffAt_const.congr_of_eventuallyEq heq).contDiffWithinAt
   · exact ((hf (cover z)).comp z (ASDGeometry.uniformizingMap_contMDiffAt G ν C hz hn)).contDiffAt.contDiffWithinAt
 
-run_cmd recordBoundary "UNIFORMIZING_SMOOTH_DECL_DONE"
 
 theorem the_same_original_scalar_cutoff_preserves_compact_native_target_tensors :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -278,7 +264,5 @@ theorem the_same_original_scalar_cutoff_preserves_compact_native_target_tensors 
       ring
     rw [hLinear, hF q]
 
-run_cmd recordBoundary "ORIGINAL_TENSOR_CUTOFF_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCompactScalarCutoffsPreserveNativeTargetTensors

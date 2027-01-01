@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3FirstJetsDescendToTheirActualP2Trace
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3WeakFirstJetsHaveTheirActualGreenAndBracketFlux
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3TraceHasItsActualNormalBoundaryRow
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallP3SphereTraceHasItsActualChordCapKernel
 
 noncomputable section
 open Set Filter MeasureTheory Matrix
@@ -147,7 +144,7 @@ open OriginalUnitBallP3TraceHasItsActualNormalBoundaryRow
 open OriginalUnitBallP3SphereTraceHasItsActualChordCapKernel
   (the_same_original_sphere_trace_has_its_actual_chord_cap_kernel)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 8192
 
 private abbrev entry (G : MetricField) (i j : Fin 4) : E4 → ℝ := fun x => G x i j

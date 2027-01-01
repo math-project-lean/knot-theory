@@ -7,25 +7,13 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 10000000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallFullWeakDomainHasItsActualNeumannInverse
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B955:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bb3b8b8d913b_B955_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev B : Set E := Metric.ball 0 1
@@ -65,7 +53,6 @@ private theorem integral_mul_of_ae_right_one
   filter_upwards [hg] with x hx
   rw [hx, mul_one]
 
-run_cmd recordBoundary "ACTUAL_LAPLACIAN_AND_NORMAL_L2"
 
 theorem the_actual_unit_ball_weak_domain_and_its_compatible_data_have_a_neumann_inverse :
 let E4 := S4StereographicMetric.E4;
@@ -223,7 +210,5 @@ let E4 := S4StereographicMetric.E4;
   simp only [hGrad,hBdry,hInterior]
   exact (hGreen v).2.2.2
 
-run_cmd recordBoundary "ACTUAL_FULL_WEAK_DOMAIN_AND_SMOOTH_RECOVERY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallFullWeakDomainHasItsActualNeumannInverse

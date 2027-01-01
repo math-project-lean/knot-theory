@@ -8,24 +8,13 @@ noncomputable section
 open Set Function MeasureTheory Filter ContinuousLinearMap
 open scoped Topology ContDiff MeasureTheory ENNReal InnerProductSpace BigOperators
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDWeightedCarrierEquivalences
 universe u v w z
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"AGY15:{stage}:NOT_PASS {stamp}"
-  IO.FS.withFile "AGY15_BOUNDARIES.log" .append fun out => do
-    out.putStrLn message
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem rescale_eLpNorm {E : Type*} [MeasurableSpace E] (μ : Measure E)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -101,7 +90,6 @@ private theorem bounded_mul_norm {E : Type*} [MeasurableSpace E] {μ : Measure E
   exact hp x
 
 
-run_cmd recordBoundary "AGY15_DECL_0_BEGIN"
 
  theorem two_end_weighted_l2_rescaling_is_actual_linear_isometry :
   ∀ (E : Type u) [MeasurableSpace E] (μ : Measure E)
@@ -168,7 +156,6 @@ run_cmd recordBoundary "AGY15_DECL_0_BEGIN"
   rw [hx,smul_smul,inv_mul_cancel₀ (hp x).ne',one_smul]
 
 
-run_cmd recordBoundary "AGY15_DECL_1_BEGIN"
 
  theorem physical_first_order_graph_rescaling_is_actual_closed_isometric_transport :
   ∀ (E : Type u) [MeasurableSpace E] (μ : Measure E)
@@ -217,7 +204,6 @@ run_cmd recordBoundary "AGY15_DECL_1_BEGIN"
     rw [R.apply_symm_apply,M.apply_symm_apply]
 
 
-run_cmd recordBoundary "AGY15_DECL_2_BEGIN"
 
  theorem same_weight_rescaling_has_concrete_ordered_smooth_derivatives_and_norms :
   let E := EuclideanSpace ℝ (Fin 4);
@@ -290,6 +276,5 @@ run_cmd recordBoundary "AGY15_DECL_2_BEGIN"
 
 
 
-run_cmd recordBoundary "AGY15_SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDWeightedCarrierEquivalences

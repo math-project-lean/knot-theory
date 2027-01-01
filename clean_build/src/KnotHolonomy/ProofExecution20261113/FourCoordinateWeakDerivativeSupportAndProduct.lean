@@ -13,7 +13,7 @@ open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators InnerPro
 open scoped BoundedContinuousFunction NNReal Pointwise
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
@@ -26,20 +26,6 @@ private abbrev Coordinates := EuclideanSpace ℂ Column
 private abbrev Operator := Coordinates →L[ℂ] Coordinates
 private abbrev volume4 : Measure E4 := volume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B414:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e28774879b5b_B414_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B414" then
-    IO.FS.withFile "B414_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev direction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 4) (f : E4 → F) (x : E4) : F := fderiv ℝ f x (basis i)
@@ -156,7 +142,6 @@ private theorem weak_unique (i : Fin 4) {u g g' : E4 → Coordinates}
   intro k
   simpa only [EuclideanSpace.basisFun_inner] using hx k
 
-run_cmd recordBoundary "EXACT_WEAK_DERIVATIVE_SUPPORT_AND_UNIQUENESS_READY"
 
 private def adjointReal : Operator →L[ℝ] (Coordinates →L[ℝ] Coordinates) :=
   (ContinuousLinearMap.restrictScalarsL ℂ Coordinates Coordinates ℝ ℝ).comp
@@ -214,7 +199,6 @@ private theorem inner_integrable {v u : E4 → Coordinates} (hv : MemLp v 2 volu
   change inner ℂ ((hv.toLp v) x) ((hu.toLp u) x) = _
   rw [hx, hy]
 
-run_cmd recordBoundary "EXACT_ADJOINT_TEST_AND_L2_PRODUCT_ESTIMATES_READY"
 
 private theorem weak_product (i : Fin 4) (a : E4 → Operator) (u g : E4 → Coordinates)
     (ha : ContDiff ℝ ∞ a) (haC : HasCompactSupport a)
@@ -281,7 +265,6 @@ private theorem weak_product (i : Fin 4) (a : E4 → Operator) (u g : E4 → Coo
         change direction i a x (u x) + a x (g x) = 0
         rw [hZeroU, hZeroG, map_zero, map_zero, add_zero])
 
-run_cmd recordBoundary "EXACT_ORIGINAL_WEAK_PRODUCT_AND_SUPPORT_READY"
 
 theorem original_weak_direction_representative_support_and_unique :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -331,6 +314,5 @@ theorem original_weak_direction_smooth_coefficient_product :
   intro C F μ d dF WD i a u g ha haC hu hg hw
   exact weak_product i a u g ha haC hu hg hw
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateWeakDerivativeSupportAndProduct

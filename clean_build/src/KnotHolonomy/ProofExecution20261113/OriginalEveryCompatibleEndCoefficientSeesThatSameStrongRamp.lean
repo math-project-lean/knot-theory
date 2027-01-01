@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheRawQuaternionReadingSuppliesTheEntireFixedNormalizedRamp
-import KnotHolonomy.ProofExecution20261113.OriginalTheEndReadingIsOntoInTheSameUnitaryFrameAndEveryActualDirection
 
 noncomputable section
 set_option autoImplicit false

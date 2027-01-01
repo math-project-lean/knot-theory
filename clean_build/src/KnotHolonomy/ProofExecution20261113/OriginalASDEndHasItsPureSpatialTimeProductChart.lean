@@ -16,18 +16,6 @@ open KnotHolonomy.Family.KnotComplement
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndHasItsPureSpatialTimeProductChart
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let text := s!"B1068_BOUNDARY {stage} {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn text
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_39175664adc0_B1068_LIVE.log" .append fun log => do
-      log.putStrLn text
-      log.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.style.haveILetI false in
 private theorem original_end_chart_inverse_derivative
@@ -57,9 +45,7 @@ private theorem original_end_chart_inverse_derivative
     exact (hEinv y hoj).trans (Subtype.ext (hF y hy.2).symm)
   exact (DFunLike.congr_fun (hm.mfderiv_eq (I := Completion.ambientEndModel) (I' := 𝓡 4)) v).trans (hFD v)
 
-run_cmd recordBoundary "ORIGINAL_END_INVERSE_DERIVATIVE_CHECKED"
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.style.haveILetI false in
 theorem the_actual_end_slice_has_its_literal_forward_and_inverse_product_chart_reads :
@@ -212,7 +198,5 @@ theorem the_actual_end_slice_has_its_literal_forward_and_inverse_product_chart_r
       rw [hv]
       rfl
   exact ⟨hA,hAi,hReadQ,hDom,hSymmRead,hAinvVal⟩
-run_cmd recordBoundary "ACTUAL_PRODUCT_CHART_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndHasItsPureSpatialTimeProductChart

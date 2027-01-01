@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollarL2
-import KnotHolonomy.Dots.Development.SingularAnalysis.SU2ConnectionBlock
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeOneFormPairing
 
 /-!
 # Literal variation of the actual native connection and spatial Hessian

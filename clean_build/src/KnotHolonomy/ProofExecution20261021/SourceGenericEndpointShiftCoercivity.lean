@@ -28,11 +28,6 @@ open scoped InnerProductSpace
 
 namespace KnotHolonomy.ProofExecution20261021.SourceGenericEndpointShiftCoercivity
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceGenericEndpointShiftCoercivity.LAST.txt"
-    "ESC:01:SOURCE_BEGIN_NOT_PASS")
-  Lean.logInfo "ESC:01:SOURCE_BEGIN_NOT_PASS"
 
 /-- The H-image kernel is closed in the original Hilbert norm. -/
 private theorem kernel_H_image_closed
@@ -59,17 +54,9 @@ private theorem kernel_H_image_closed
   rw [heq]
   exact hg.preimage (continuous_id.prodMk continuous_const)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceGenericEndpointShiftCoercivity.LAST.txt"
-    "ESC:02:KERNEL_H_IMAGE_CLOSED_NOT_PASS")
-  Lean.logInfo "ESC:02:KERNEL_H_IMAGE_CLOSED_NOT_PASS"
 
 set_option maxHeartbeats 600000
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceGenericEndpointShiftCoercivity.LAST.txt"
-    "ESC:03:SHIFTED_SPATIAL_PROOF_BEGIN_NOT_PASS")
-  Lean.logInfo "ESC:03:SHIFTED_SPATIAL_PROOF_BEGIN_NOT_PASS"
 
 /-- Both small shifts of the same self-adjoint partial map obey the lower bound
 on every vector of its original domain. -/
@@ -227,10 +214,6 @@ theorem endpoint_shift_coercivity :
       exact Real.norm_of_nonneg (le_of_lt hepsilon)
   exact hshift c hcNorm
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceGenericEndpointShiftCoercivity.LAST.txt"
-    "ESC:04:SPATIAL_THEOREM_END_SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "ESC:04:SPATIAL_THEOREM_END_SOURCE_EOF_NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261021.SourceGenericEndpointShiftCoercivity
 
@@ -245,7 +228,3 @@ end KnotHolonomy.ProofExecution20261021.SourceGenericEndpointShiftCoercivity
     ∀ c : ℝ, (c = epsilon ∨ c = -epsilon) →
       ∀ x : S.domain, epsilon * ‖(x : H)‖ ≤ ‖S x + c • (x : H)‖)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceGenericEndpointShiftCoercivity.LAST.txt"
-    "ESC:05:WHOLE_TYPED_CHECK_END_NOT_PASS")
-  Lean.logInfo "ESC:05:WHOLE_TYPED_CHECK_END_NOT_PASS"

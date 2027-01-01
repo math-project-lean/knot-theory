@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDTranslatedEndStripsHaveTheirSameNativeJetEnergyBound
-import KnotHolonomy.ProofExecution20261113.OriginalASDLocallyFiniteNativeJetPatchesSumInTheSameClosedDomain
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
@@ -18,18 +17,6 @@ open _root_.Topology
 open scoped InnerProductSpace
 open KnotHolonomy.ProofExecution20261113
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1471:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_75b2aceae39f_B1471_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem finite_shell_sum {Ixs : Type*} [DecidableEq Ixs] (I shell : Finset Ixs) :
     (∑ s ∈ I, if s ∈ shell then (1 : ℝ) else 0) ≤ (shell.card : ℝ) := by
@@ -37,7 +24,6 @@ private theorem finite_shell_sum {Ixs : Type*} [DecidableEq Ixs] (I shell : Fins
   exact_mod_cast Finset.card_le_card (show I.filter (· ∈ shell) ⊆ shell from
     fun _ hs => (Finset.mem_filter.mp hs).2)
 
-run_cmd recordBoundary "FINITE_SHELL_INDICATOR_COUNT"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -159,7 +145,6 @@ theorem the_actual_high_scalar_end_pieces_have_a_joint_square_energy_bound :
   obtain ⟨Yr,hYr,hYEnergy⟩ := restrictFamily 0 h y
   obtain ⟨Xr,hXr,hXEnergy⟩ := restrictFamily 0 2 x
   obtain ⟨Ar,hAr,hAEnergy⟩ := restrictFamily 1 K a
-  run_tac liftM (recordBoundary "THREE_SAME_DEPENDENT_RESTRICTED_JET_FAMILIES_AND_PILP_BOUNDS")
   refine ⟨Yr,Xr,Ar,hYr,hXr,hAr,?_⟩
   intro c C hC energy piece hPiece
   have hCard : shell.card = 2 := by dsimp only [shell]; decide
@@ -178,13 +163,10 @@ theorem the_actual_high_scalar_end_pieces_have_a_joint_square_energy_bound :
     _ ≤ ∑ s ∈ I, C * energy s := Finset.sum_le_sum fun s _ => hPiece s
     _ = C * (∑ s ∈ I, energy s) := (Finset.mul_sum ..).symm
     _ ≤ _ := mul_le_mul_of_nonneg_left (hEnergy I) hC
-  run_tac liftM (recordBoundary "EXACT_TWO_SHELL_TERMS_AND_UNIFORM_FINITE_PIECE_ENERGY")
   have hSum : Summable (fun s => ‖piece s‖^2) :=
     summable_of_sum_le (fun s => sq_nonneg ‖piece s‖) hFinite
   exact ⟨hSum,hSum.tsum_le_of_sum_le hFinite⟩
 
-run_cmd recordBoundary "ACTUAL_HIGH_RETURN_ENERGIES_SUM_WITH_THE_LITERAL_JET_NORM_BOUND"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDLocalHighEndReturnEnergiesSumAgainstTheActualInputJets

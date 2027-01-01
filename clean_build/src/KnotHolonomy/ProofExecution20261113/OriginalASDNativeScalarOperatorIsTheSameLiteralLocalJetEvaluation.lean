@@ -1,12 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisMeasuredJetClosureReturnsToItsActualH2Domain
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisDeckAveragingPreservesAllThreeMeasuredJets
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -16,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarOperatorIsT
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1185:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_bffa3218079d_B1185_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev M4 := Model 4
 private abbrev Ad := ASDAdjoint.AdjointModel
@@ -143,7 +130,6 @@ private theorem ae_lp_sum {ι F : Type*} [Fintype ι] [NormedAddCommGroup F] {μ
   filter_upwards [Lp.coeFn_fun_finsetSum Finset.univ f, ae_all_iff.mpr h] with x hx hax
   simpa only [hax] using hx
 
-run_cmd recordBoundary "EXACT_CONTINUOUS_L2_SLOT_MULTIPLIERS"
 
 private theorem eval_first {U : Set M4} (hU : IsOpen U)
     {f : M4 → Cf0} (hf : ContDiffOn ℝ ∞ f U) (x : M4) (hx : x ∈ U) (v : M4) :
@@ -187,7 +173,6 @@ private theorem bounded_evaluation {X A : Type*} [NormedAddCommGroup X] [NormedS
     coefficient_multiplier (F := A) hQ _ (hA2 i j))
   choose M1 hM1 using (fun i : Fin 4 => coefficient_multiplier (F := A) hQ (b i) (hb i))
   obtain ⟨M0, hM0⟩ := coefficient_multiplier (F := A) hQ c hc
-  run_tac liftM (recordBoundary "SAME_COMPACT_COEFFICIENT_MULTIPLIERS_TYPED")
   let toAd : Lp X 2 μ →L[ℝ] Lp A 2 μ := liftToLp μ read
   let toTensor : Lp A 2 μ →L[ℝ] Lp X 2 μ := liftToLp μ write
   let tail : Slots X μ →L[ℝ] ((Fin 4 → Lp X 2 μ) × (Fin 4 → Fin 4 → Lp X 2 μ)) :=
@@ -201,7 +186,6 @@ private theorem bounded_evaluation {X A : Type*} [NormedAddCommGroup X] [NormedS
     -(∑ i : Fin 4, ∑ j : Fin 4, (M2 i j).comp (toAd.comp (read2 i j))) +
       (∑ i : Fin 4, (M1 i).comp (toAd.comp (read1 i))) +
       M0.comp (toAd.comp (ContinuousLinearMap.fst ℝ _ _))
-  run_tac liftM (recordBoundary "RANK_ZERO_LP_COMPOSITIONS_TYPED")
   refine ⟨toTensor.comp F, ?_⟩
   intro v
   change (fun x => read (toTensor (F v) x)) =ᵐ[μ] _
@@ -214,7 +198,6 @@ private theorem bounded_evaluation {X A : Type*} [NormedAddCommGroup X] [NormedS
   let second := ∑ i : Fin 4, ∑ j : Fin 4, M2 i j (toAd (v.2.2 i j))
   let first := ∑ i : Fin 4, M1 i (toAd (v.2.1 i))
   let zeroth := M0 (toAd v.1)
-  run_tac liftM (recordBoundary "RANK_ZERO_LP_RETURN_READ")
   have hE : F v = -second + first + zeroth := by
     simp only [F, second, first, zeroth, add_apply, neg_apply, sum_apply,
       ContinuousLinearMap.comp_apply]
@@ -244,7 +227,6 @@ private theorem bounded_evaluation {X A : Type*} [NormedAddCommGroup X] [NormedS
     show (-second + first) x = (-second) x + first x from hsum,
     show (-second) x = -(second x) from hneg, h2x, h1x, h0x]
 
-run_cmd recordBoundary "SAME_TWENTY_ONE_SLOTS_BOUNDED_EVALUATION"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -405,7 +387,6 @@ theorem same_native_reference_scalar_operator_intertwines_with_its_actual_local_
   obtain ⟨hGram, hPos, hLower, hZero, hOp⟩ := hFields
   refine ⟨hGram, hPos, hLower, hZero, hOp, ?_⟩
   intro Q hQ hQU Core Native Jet coreJet Cf muQ L Z lifts eval0
-  run_tac liftM (recordBoundary "ACTUAL_B1156_WEIGHTED_PHYSICAL_COEFFICIENTS")
   let invGram (i j : Fin 4) (x : M4) := (@Inv.inv Mat4 Matrix.inv (gram x)) i j
   have hInv (i j : Fin 4) : ContDiffOn ℝ ∞ (invGram i j) U := by
     apply inverse_entry_smooth (fun i j => (contDiffOn_pi.mp (contDiffOn_pi.mp hGram i)) j)
@@ -446,7 +427,6 @@ theorem same_native_reference_scalar_operator_intertwines_with_its_actual_local_
     change x ∈ ASDAdjoint.OffAxisSource (G := G) ν C.chart
     rw [original_off_axis_source_eq]
     exact ⟨hQU hx, hnormal⟩
-  run_tac liftM (recordBoundary "ORIGINAL_DENSE_CORE_AND_EXACT_NULL_AXIS")
   have hOnCore : ((readY.comp N0 : X →L[ℝ] L) : X → L) ∘ embed =
       ((Eval.comp readX : X →L[ℝ] L) : X → L) ∘ embed := by
     funext a
@@ -489,6 +469,5 @@ theorem same_native_reference_scalar_operator_intertwines_with_its_actual_local_
   apply ContinuousLinearMap.ext
   exact congrFun (hd.equalizer (readY.comp N0).continuous (Eval.comp readX).continuous hOnCore)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeScalarOperatorIsTheSameLiteralLocalJetEvaluation

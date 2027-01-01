@@ -1,0 +1,12 @@
+import P043SourceLocalInverseCapsLinearPrefixAssembly
+import P043SourceLocalInverseFullDataLinearityPrefixAssembly
+import P043SourceLocalInverseCompactReadbacksPrefixAssembly
+import P043SourceLocalInverseIncomingLinearPrefixAssembly
+import P043SourceLocalInverseIncomingReadbacksPrefixAssembly
+import P043SourceLocalInverseIncomingReadbacksTailAssembly
+import P043SourceLocalInverseIncomingLinearMapAssembly
+
+
+/-! Exact original Local Parts7–11 are available through the necessary narrow
+parent chain. Every mathematical declaration remains normally compiled and all
+original callers and final source-free/kernel/recursive-axiom gates remain required. -/

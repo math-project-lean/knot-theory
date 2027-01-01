@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheActualLocalChartCovectorsGiveOnePhysicalOneForm
-import KnotHolonomy.ProofExecution20261113.OriginalTheSamePhysicalNullSetsInEveryRegularChart
 
 noncomputable section
 

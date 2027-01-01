@@ -1,8 +1,6 @@
 import KnotHolonomy.ProofExecution20261021.SourceAdjointH1Transport
 import KnotHolonomy.ProofExecution20261021.SourcePhysicalDifferentialTransport
 import KnotHolonomy.Handoff20261011.BirthOriginalPhysicalClosedness
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveClassIndependence
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrincipalReconstruction
 import KnotHolonomy.ProofExecution20261021.SourceOriginalClosedPullback
 import Mathlib.Tactic
 
@@ -38,11 +36,6 @@ local instance originalDeRhamAdjointModule : Module ℝ su2 :=
   (inferInstance : NormedSpace ℝ su2).toModule
 attribute [local instance] coreFiber_topologicalAddGroup coreFiber_continuousSMul
 
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_START_NOT_PASS")
-  Lean.logInfo "GERM_START_NOT_PASS"
 
 structure PrimitiveData (K : Representative) (b : Complement K) where
   A : ChernSimonsFunctional.SmoothForm K
@@ -93,10 +86,6 @@ def physical (z : P.core.TotalSpace) : su2 :=
 
 
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_FRAME_LAWS_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_FRAME_LAWS_BEGIN_NOT_PASS"
-
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
 private theorem frame_mdifferentiable (i : Complement K) {x : Complement K}
@@ -119,14 +108,6 @@ private theorem frame_transition (i j : Complement K) (x : Complement K) :
       (P.frame j x)⁻¹ * P.frame i x :=
   transportedLocalFrame_representationTransition _ _ _ _ _ _ _ i j x
 
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_FRAME_LAWS_END_NOT_PASS")
-  Lean.logInfo "GERM_FRAME_LAWS_END_NOT_PASS"
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_Q_LAWS_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_Q_LAWS_BEGIN_NOT_PASS"
 
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
@@ -182,10 +163,6 @@ private theorem q_derivative (i : Complement K) {x : Complement K}
   change P.linearCore.coordChange (P.linearCore.indexAt x) i x (P.alpha.val x v) =
     adjointLinear (P.frame i x)⁻¹ (P.B.val x v)
   rw [← P.alpha_readback i x v, adjointLinear_inv_apply_cancel]
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_Q_LAWS_END_NOT_PASS")
-  Lean.logInfo "GERM_Q_LAWS_END_NOT_PASS"
 
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
@@ -344,14 +321,6 @@ private theorem actual_source_premises :
   · exact hBS
 
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_ACTUAL_DATA_READBACK_NOT_PASS")
-  Lean.logInfo "GERM_ACTUAL_DATA_READBACK_NOT_PASS"
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_GENERIC_FRAME_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_GENERIC_FRAME_BEGIN_NOT_PASS"
-
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
 
@@ -366,14 +335,6 @@ private theorem generic_pulledFrame_mdifferentiable
     (fun y => (g : Matrix2) * (Pt.frame j (e y) : Matrix2)) x
   exact matrix_mdifferentiableAt_mul (𝓡 3) mdifferentiableAt_const
     ((Pt.frame_mdifferentiable j hx).comp x (e.contMDiff.mdifferentiable (by simp) x))
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_GENERIC_FRAME_END_NOT_PASS")
-  Lean.logInfo "GERM_GENERIC_FRAME_END_NOT_PASS"
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_GENERIC_PDE_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_GENERIC_PDE_BEGIN_NOT_PASS"
 
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
@@ -416,14 +377,6 @@ private theorem generic_pulledFrame_pde
     simp
   simp only [mul_assoc, ← mul_assoc ((g⁻¹ : SU2) : Matrix2) (g : Matrix2), hg, one_mul]
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_GENERIC_PDE_END_NOT_PASS")
-  Lean.logInfo "GERM_GENERIC_PDE_END_NOT_PASS"
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_COEFFICIENT_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_COEFFICIENT_BEGIN_NOT_PASS"
-
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
 
@@ -454,14 +407,6 @@ private theorem generic_coefficient_germ :
   rw [hS.nhdsWithin_eq hx] at hh
   exact hh
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_COEFFICIENT_END_NOT_PASS")
-  Lean.logInfo "GERM_COEFFICIENT_END_NOT_PASS"
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_OFFSET_DIFF_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_OFFSET_DIFF_BEGIN_NOT_PASS"
-
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
 private theorem generic_offset_mdifferentiable
@@ -483,14 +428,6 @@ private theorem generic_offset_mdifferentiable
   apply hc.congr_of_eventuallyEq
   filter_upwards [generic_coefficient_germ e g Ps Pt hA i j hy] with z hz
   simp only [mixedOffset, hz]
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_OFFSET_DIFF_END_NOT_PASS")
-  Lean.logInfo "GERM_OFFSET_DIFF_END_NOT_PASS"
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_CONSTANT_DIFF_RULE_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_CONSTANT_DIFF_RULE_BEGIN_NOT_PASS"
 
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
@@ -520,14 +457,6 @@ private theorem constant_difference_mvfderiv
       mvfderiv (𝓡 3) f (e y) (mfderiv (𝓡 3) (𝓡 3) e y v) := by
     exact mvfderiv_comp_apply y hf he v
   rw [hsub, hclm, ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply, hchain]
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_CONSTANT_DIFF_RULE_END_NOT_PASS")
-  Lean.logInfo "GERM_CONSTANT_DIFF_RULE_END_NOT_PASS"
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_OFFSET_ZERO_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_OFFSET_ZERO_BEGIN_NOT_PASS"
 
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
@@ -570,14 +499,6 @@ private theorem generic_offset_mvfderiv_zero
     adjointLinear_apply_inv_cancel, adjointLinear_inv_apply_cancel,
     zero_apply, sub_self]
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_OFFSET_ZERO_END_NOT_PASS")
-  Lean.logInfo "GERM_OFFSET_ZERO_END_NOT_PASS"
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_OFFSET_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_OFFSET_BEGIN_NOT_PASS"
-
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
 
@@ -610,14 +531,6 @@ private theorem generic_offset_germ :
   rw [hS.nhdsWithin_eq hx] at hh
   exact hh
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_OFFSET_END_NOT_PASS")
-  Lean.logInfo "GERM_OFFSET_END_NOT_PASS"
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_ACTUAL_0_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_ACTUAL_0_BEGIN_NOT_PASS"
-
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
 theorem actual_mixedCoefficient_germ :
@@ -641,14 +554,6 @@ theorem actual_mixedCoefficient_germ :
   exact generic_coefficient_germ (fixedMap m hm) SourceExistingFamilyTransport.sourceWeyl
     (sourceData m hm A hflat pS BS) (targetData m hm A hflat pT BT)
     (by intro y v; rfl) i j hx
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_ACTUAL_0_END_NOT_PASS")
-  Lean.logInfo "GERM_ACTUAL_0_END_NOT_PASS"
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_ACTUAL_1_BEGIN_NOT_PASS")
-  Lean.logInfo "GERM_ACTUAL_1_BEGIN_NOT_PASS"
 
 set_option maxHeartbeats 200000 in
 set_option Elab.async false in
@@ -676,11 +581,6 @@ theorem actual_mixedOffset_germ :
   exact generic_offset_germ (fixedMap m hm) SourceExistingFamilyTransport.sourceWeyl
     (sourceData m hm A hflat pS BS) (targetData m hm A hflat pT BT)
     (by intro y v; rfl) hPB i j hx
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_ACTUAL_1_END_NOT_PASS")
-  Lean.logInfo "GERM_ACTUAL_1_END_NOT_PASS"
-
 
 -- Full function-type ascriptions for actual Data; none are expected Prop contracts.
 
@@ -771,6 +671,3 @@ attribute [local instance]
   KnotHolonomy.ProofExecution20261021.SourceOriginalPrimitiveGermTransport.originalDeRhamAdjointModule
 attribute [local instance] coreFiber_topologicalAddGroup coreFiber_continuousSMul
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceOriginalPrimitiveGermTransport.LAST.txt" "GERM_SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "GERM_SOURCE_EOF_NOT_PASS"

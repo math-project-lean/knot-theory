@@ -5,7 +5,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -14,24 +14,6 @@ open KnotHolonomy.ProofContracts20261013.ModuliFourGeometry
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseSuppliesActualAdjointCoulombData
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1094:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_48590571bd71_B1094_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1094" then
-    IO.FS.withFile "B1094_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open Function Metric
@@ -123,7 +105,6 @@ private theorem pack_integral {α : Type*} [MeasurableSpace α] {ν : Measure α
 private theorem pow_two_le {p : ℝ} (hp : 2 < p) : (2 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
   simpa only [ENNReal.ofReal_ofNat] using ENNReal.ofReal_le_ofReal hp.le
 
-run_cmd recordBoundary "ORIGINAL_ADJOINT_ORTHONORMAL_COORDINATES_AND_THEIR_BOCHNER_INTEGRALS"
 
 
 private abbrev ep (p : ℝ) := ENNReal.ofReal p
@@ -196,7 +177,6 @@ private theorem make_data {P : Submodule ℝ G} (hP : (P : Set G) = compatibilit
     rw [eq_neg_of_add_eq_zero_left hBalance, map_neg]
   exact ⟨fun a => ⟨pair a,hMem a⟩,hF,hH⟩
 
-run_cmd recordBoundary "ACTUAL_SIGNED_SCALAR_DATA_FOR_EACH_COORDINATE_IN_THE_SAME_COMPATIBILITY_SPACE"
 
 
 private abbrev J {H : Submodule ℝ A} (v : I → H) (k : Fin 5) (x : X) : C₀ :=
@@ -322,7 +302,6 @@ private theorem packed_mean_zero {H : Submodule ℝ A} {avg : H →L[ℝ] ℝ}
     exact (div_eq_zero_iff.1 he).resolve_right hV.ne'
   simp only [pack,hZero,zero_smul,Finset.sum_const_zero]
 
-run_cmd recordBoundary "EQUIVALENT_EXACT_VECTOR_GREEN_TESTS_AND_MEAN_ZERO_ON_THE_SAME_INVERSE"
 
 
 private abbrev JP (p : ℝ) := Lp ℝ (ep p) μ
@@ -486,7 +465,6 @@ private theorem vector_jets {p K : ℝ} (hp : 2 < p) (hK : 0 < K)
     simpa only [coordL_apply,coord_pack] using hx a
   · exact jets_estimate hp v₀ v₁ v₂ (fun a => (hv a).2.2.2.2)
 
-run_cmd recordBoundary "VECTOR_WEAK_HESSIAN_POISSON_AND_THE_ACTUAL_FINRANK_TIMES_SCALAR_BOUND"
 
 
 set_option linter.unusedTactic false in
@@ -683,6 +661,5 @@ let E4 := S4StereographicMetric.E4;
   · exact vector_jets hp hK hRough hfₚ hh hB hDatumF hDatumH
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalUnitBallNeumannInverseSuppliesActualAdjointCoulombData

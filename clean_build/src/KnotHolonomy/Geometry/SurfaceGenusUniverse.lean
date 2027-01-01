@@ -6,7 +6,6 @@ import Mathlib.Topology.Separation.Basic
 import Mathlib.Algebra.Category.ModuleCat.Ulift
 import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 

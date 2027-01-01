@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.SourceMovieOrientationTransport
-import KnotHolonomy.Family.KnotTubeInverseNormalDifferential
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Topology.MetricSpace.Thickening
@@ -30,11 +29,6 @@ open KnotHolonomy.ProofExecution20261021.SourceAnalyticTransport
 local instance sourceSphereDimension : Fact (Module.finrank ℝ SphereChart.E4 = 3 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 open KnotHolonomy.ProofExecution20261021.SourceMarkedFamilyAlignment
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceNativeTubeTransition.LAST.txt" "SOURCE_TUBE_START_ACTUAL_NOT_PASS")
-  Lean.logInfo "SOURCE_TUBE_START_ACTUAL_NOT_PASS"
 
 /-- Same chosen whole movie followed by the literal sphere reflection. -/
 def actualAmbient (m : ℕ) (hm : 2 ≤ m) : S3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ S3 :=
@@ -96,11 +90,6 @@ theorem transition_contMDiffOn (m : ℕ) (hm : 2 ≤ m) :
       ((tubularHomeomorph (targetRepresentative m)).open_target.mem_nhds hp)
   exact (hi.comp p ((actualAmbient m hm).contMDiff.contMDiffAt.comp p
     (tubeMap_contMDiff (sourceRepresentative m)).contMDiffAt)).contMDiffWithinAt
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceNativeTubeTransition.LAST.txt" "SOURCE_TUBE_ACTUAL_AXIS_SMOOTH_NOT_PASS")
-  Lean.logInfo "SOURCE_TUBE_ACTUAL_AXIS_SMOOTH_NOT_PASS"
 
 /-- Compactness of the actual entire axis supplies one closed-radius margin. -/
 theorem exists_uniform_transition_radius (m : ℕ) (hm : 2 ≤ m) :
@@ -304,11 +293,6 @@ theorem normalDerivative_det_neg (m : ℕ) (hm : 2 ≤ m) (s : Circle) :
   have hh := mul_nonneg hfactor.le (le_of_not_gt hd)
   linarith
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceNativeTubeTransition.LAST.txt" "SOURCE_TUBE_ACTUAL_NORMAL_DET_NEG_NOT_PASS")
-  Lean.logInfo "SOURCE_TUBE_ACTUAL_NORMAL_DET_NEG_NOT_PASS"
-
 /-- Fixed real-coordinate identification of the ORIGINAL normal plane. -/
 def normalComplex : E2 →L[ℝ] ℂ :=
   Complex.ofRealCLM.comp (PiLp.proj (𝕜 := ℝ) (p := 2) (β := fun _ : Fin 2 => ℝ) 0) +
@@ -464,11 +448,6 @@ theorem exists_uniform_coefficient_gap (m : ℕ) (hm : 2 ≤ m) :
     (fun s _ => coefficient_gap_pos m hm s)
   exact ⟨η, hη, fun s => hgap s (mem_univ s)⟩
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceNativeTubeTransition.LAST.txt" "SOURCE_TUBE_ACTUAL_COEFFICIENT_PHASE_GAP_NOT_PASS")
-  Lean.logInfo "SOURCE_TUBE_ACTUAL_COEFFICIENT_PHASE_GAP_NOT_PASS"
-
 /-- Actual C1 remainder, uniform over the complete source circle.
 The tolerance is arbitrary; the derivative bound is proved from the actual map. -/
 theorem exists_uniform_first_order_radius (m : ℕ) (hm : 2 ≤ m)
@@ -618,11 +597,6 @@ theorem actual_uniform_principal_half_plane (m : ℕ) (hm : 2 ≤ m) :
     exact ⟨normalDerivative_det_neg m hm s, hgap s, phase_norm m hm s⟩
   · intro s z hz hzr
     exact principal_half_plane_of_remainder m hm η s z hz (hgap s) (herr s z hzr).2
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceNativeTubeTransition.LAST.txt" "SOURCE_TUBE_ACTUAL_FULL_R1_BODY_EOF_NOT_KERNEL_PASS")
-  Lean.logInfo "SOURCE_TUBE_ACTUAL_FULL_R1_BODY_EOF_NOT_KERNEL_PASS"
 
 /- Compile-time Data ascriptions: actual values, not Prop expectations. -/
 #check (@KnotHolonomy.ProofExecution20261021.SourceNativeTubeTransition.actualAmbient :

@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofExecution20261018.Task0302ActualZeroZeroNumericValue
 import KnotHolonomy.ProofExecution20261018.Task0302ActualElevenNumericValue
 import KnotHolonomy.ProofExecution20261018.Task0302NorthAvoidance
-import KnotHolonomy.ProofExecution20261018.Task0302ActualTenNumericValue
 
 /-!
 # The original four-entry actual integral Gauss contract

@@ -15,18 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDAmbientScalarCutoffsGiv
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1056:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_3f87174bcf72_B1056_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem memLp_bounded_real_smul
     {P V : Type*} [MeasurableSpace P] {μ : Measure P}
@@ -70,7 +58,6 @@ private theorem memLp_of_zero_off {P V : Type*} [MeasurableSpace P]
   · exact indicator_of_mem hp _
   · rw [indicator_of_notMem hp, hzero p hp]
 
-run_cmd recordBoundary "LOCAL_L2_HELPERS_CHECKED"
 
 set_option linter.style.haveILetI false in
 private theorem actual_scalar_zero_and_first_jet_coordinates
@@ -174,7 +161,6 @@ private theorem same_smooth_scalar_square_differential
   simp only [add_apply,smul_apply,smul_eq_mul]
   ring
 
-run_cmd recordBoundary "ACTUAL_ZERO_AND_FIRST_CFC_GERM_AND_SCALAR_SQUARE_DECL_DONE"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -316,7 +302,6 @@ theorem the_actual_ambient_scalar_cutoff_squared_is_an_original_compact_full_axi
       rw [C.deck_base k z hz]
   have hUOrb : ASDAdjoint.OrbifoldSmoothTensor E S.atlas 0 U :=
     original_orbifold_scalar_mul_tensor E S.atlas χ₂ hχOrb 0 T hTOrb
-  run_tac liftM (recordBoundary "ACTUAL_FULL_AXIS_CUTOFF_LIFT")
   change MemLp (zero T) 2 μK at hZeroK
   change MemLp (grad T) 2 μK at hGradK
   change ∀ i, AEStronglyMeasurable (dχ i) μK at hdMeas
@@ -396,7 +381,6 @@ theorem the_actual_ambient_scalar_cutoff_squared_is_an_original_compact_full_axi
       linarith [(hχBound p).2]
     exact (memLp_bounded_real_smul hχ₂Meas hχ₂Bound hFirstK).add
       (memLp_bounded_real_smul hMeas hBound hCutK)
-  run_tac liftM (recordBoundary "ACTUAL_ZERO_AND_FIRST_JETS_L2_ON_COMPACT_SUPPORT")
   have hSupportClosed : IsClosed support := isClosed_closure.preimage continuous_subtype_val
   have hCutZero (q : P) (hq : q ∉ support) : χ q = 0 := by
     change χA (ambient q) = 0
@@ -424,6 +408,5 @@ theorem the_actual_ambient_scalar_cutoff_squared_is_an_original_compact_full_axi
     exact hq (hUZero q hn)
   exact hComp.of_isClosed_subset isClosed_closure (closure_minimal hAmbient isClosed_closure)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDAmbientScalarCutoffsGiveTheirFullAxisGreenTests

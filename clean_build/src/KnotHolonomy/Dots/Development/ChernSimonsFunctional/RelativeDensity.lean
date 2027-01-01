@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.ChernSimonsFunctional.CoefficientDifferential
 import KnotHolonomy.Dots.Development.ChernSimonsFunctional.OrientedIntegral
-import KnotHolonomy.Analysis.ChernSimonsJet
 import KnotHolonomy.Dots.Development.GaugeGeometry.ManifoldMatrixCalculus
 
 /-! Newly reconstructed actual relative trace/wedge density. Subtraction occurs

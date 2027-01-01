@@ -16,19 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.SameSmoothBundleAtlasBorelPreferre
 
 universe u v w
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B735:{stage}:NOT_PASS {stamp}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1214031e7daa_B735_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem fixed_transition_borel
     {X : Type u} [TopologicalSpace X] {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -67,7 +54,6 @@ private theorem fixed_transition_borel
   rw [hEq]
   exact measurable_const
 
-run_cmd recordBoundary "ACTUAL_FIXED_COORDINATE_CHANGES_ARE_BOREL"
 
 private theorem original_atlas_membership
     {X : Type u} [TopologicalSpace X] {F : Type v} [TopologicalSpace F]
@@ -148,7 +134,6 @@ theorem same_smooth_bundle_atlas_has_actual_borel_preferred_frame_transitions :
       ((trivializationAt F V a).symmL ℝ q)
   have hFixed (a b : X) : Measurable (transition a b) :=
     fixed_transition_borel (trivializationAt F V a) (trivializationAt F V b)
-  run_tac do liftM (recordBoundary "ACTUAL_COUNTABLE_FIRST_INDEX_SELECTOR")
   let selected : FiberBundle F V :=
     { totalSpaceMk_isInducing' := original.totalSpaceMk_isInducing'
       trivializationAtlas' := originalAtlas
@@ -174,7 +159,6 @@ theorem same_smooth_bundle_atlas_has_actual_borel_preferred_frame_transitions :
     exact @ContMDiffVectorBundle.contMDiffOn_coordChangeL
       ∞ ℝ X F V _ _ _ _ _ _ (𝓡 4) _ _ _ _ _ _ _ _
       original originalVector hSmooth e e' (originalMem e he) (originalMem e' he')
-  run_tac do liftM (recordBoundary "SAME_TOTAL_SPACE_AND_FULL_SMOOTH_ATLAS")
   refine ⟨selected, anchor, cover, rfl, fun _ => rfl, selectedVector, selectedSmooth, ?_⟩
   intro a
   constructor
@@ -185,6 +169,5 @@ theorem same_smooth_bundle_atlas_has_actual_borel_preferred_frame_transitions :
       (fun i => transition (anchor i) (pick a)) (fun i =>
         (hFixed (anchor i) (pick a)).comp measurable_subtype_coe)
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameSmoothBundleAtlasBorelPreferredFrames

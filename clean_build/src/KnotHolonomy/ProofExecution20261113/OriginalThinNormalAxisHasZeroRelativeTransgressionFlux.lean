@@ -18,17 +18,6 @@ private abbrev X := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
 private abbrev μ := (volume : Measure X)
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B841:{label}:NOT_PASS {← IO.monoMsNow}"
-  let e ← IO.getStderr
-  e.putStrLn message
-  e.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_f3c7b868c3d8_B841_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev coord (i : Fin 4) : X →L[ℝ] ℝ := EuclideanSpace.proj i
 private abbrev normal (x : X) : ℂ := (x 2 : ℂ) + (x 3 : ℂ) * Complex.I
@@ -156,7 +145,6 @@ private theorem derivative_masked (j : ℕ) (v : X) (a : X → ℂ)
     filter_upwards [hc.eventually (gt_mem_nhds (low_on_axis j hx))] with y hy
     exact derivative_of_constant_germ (germ_low j hy) v
 
-run_cmd recordBoundary "FIXED_AXIS_NULL_AND_SMOOTH_COMPACT_MASKS"
 
 private theorem zero_directional_integral (a : X → ℂ) (ha : ContDiff ℝ ∞ a)
     (hs : HasCompactSupport a) (v : X) :
@@ -215,7 +203,6 @@ private theorem exact_integral_identity {K : Set X} (hK : IsCompact K) (T : Fin 
   rw [integral_add (masked_density_integrable density hd j) hErr] at hI
   exact ⟨hErr, eq_neg_of_add_eq_zero_left hI⟩
 
-run_cmd recordBoundary "LITERAL_MASK_ERROR_IDENTITY_BY_DERIVATIVE_INTEGRALS"
 
 private abbrev normalSlope (x v : X) : ℝ := 2 * x 2 * v 2 + 2 * x 3 * v 3
 
@@ -312,7 +299,6 @@ private theorem dominated_error {K : Set X} (T : Fin 4 → X → ℂ) (C M : ℝ
       exact hx (hK i hh)
     simp [errorTerm, h0, Set.indicator_of_notMem hx]
 
-run_cmd recordBoundary "ORIGINAL_NORMAL_ANNULUS_GIVES_UNIFORM_COMPACT_DOMINATOR"
 
 private theorem error_tends_zero {K : Set X} (hK : IsCompact K) (T : Fin 4 → X → ℂ)
     (hSupp : ∀ i, support (T i) ⊆ K) (C : ℝ) (hC : 0 ≤ C)
@@ -350,10 +336,8 @@ private theorem masked_density_tends (density : X → ℂ) (hd : Integrable dens
     filter_upwards [eventual_high hx] with j hj
     rw [(germ_high j hj).eq_of_nhds, one_smul]
 
-run_cmd recordBoundary "BOTH_ORIGINAL_DOMINATED_CONVERGENCE_LIMITS"
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_original_thin_normal_axis_has_zero_relative_transgression_flux :
@@ -389,7 +373,5 @@ let chi := fun (j : ℕ) (x : E4) =>
     simpa using hErr.neg
   exact tendsto_nhds_unique (masked_density_tends density hd) hZero
 
-run_cmd recordBoundary "ORIGINAL_AXIS_FLUX_AND_TWO_LIMITS_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalThinNormalAxisHasZeroRelativeTransgressionFlux

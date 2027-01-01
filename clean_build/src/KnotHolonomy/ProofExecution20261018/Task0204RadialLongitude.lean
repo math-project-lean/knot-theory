@@ -1,6 +1,5 @@
 import KnotHolonomy.Handoff20261011.CanonicalCollarMeridian
 import KnotHolonomy.ProofContracts20261013.RepresentationPreferredLongitude
-import KnotHolonomy.Dots.Development.FlatCorrespondence.RadialPeripheralMeridian
 
 noncomputable section
 set_option autoImplicit false

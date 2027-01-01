@@ -2,7 +2,7 @@ import KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionDataR1
 
 noncomputable section
 
-set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option debug.skipKernelTC false
 set_option maxHeartbeats 2000000
@@ -44,10 +44,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.createDirAll "temp"
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_BEFORE_06_fixed_geometry_exists\n"
-
 #n6cc_no_info in
 theorem fixed_geometry_exists :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -367,9 +363,6 @@ let ExpectedGlobalLocalPotential (K : Representative) (nu : ℝ) (z0 : Circle)
       Expected_cp133_ActualFixedGeometry
         K z0 Rgeom S D
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.fixed_geometry_exists
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_AFTER_06_fixed_geometry_exists\n"
-
 end PQ_Contract_0
 
 section PQ_Contract_1
@@ -403,9 +396,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_BEFORE_07_fixed_frames_exists\n"
-
 #n6cc_no_info in
 theorem fixed_frames_exists :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -734,9 +724,6 @@ let ExpectedGlobalLocalPotential (K : Representative) (nu : ℝ) (z0 : Circle)
       Expected_cp133_ActualFixedFrames
         K A hA hreg hflat b S D Bframe
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.fixed_frames_exists
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_AFTER_07_fixed_frames_exists\n"
-
 end PQ_Contract_1
 
 section PQ_Contract_2
@@ -770,9 +757,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_BEFORE_08_fixed_native_witness\n"
-
 #n6cc_no_info in
 theorem fixed_native_witness :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -1102,9 +1086,6 @@ let ExpectedGlobalLocalPotential (K : Representative) (nu : ℝ) (z0 : Circle)
       Expected_cp133_ActualGlobalNativeWitness
         K nu z0 A hA hreg hflat b Rgeom S Nq hNq u
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.fixed_native_witness
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_AFTER_08_fixed_native_witness\n"
-
 end PQ_Contract_2
 
 section PQ_Contract_3
@@ -1138,9 +1119,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_BEFORE_09_actual_physical_weak_gradient_localPotential\n"
-
 #n6cc_no_info in
 theorem actual_physical_weak_gradient_localPotential :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -1479,9 +1457,6 @@ let Z := adjointBundleCore D P0 rho
  K hnu z0 A hA hAr f (fun p => (Neta p).2) →
  ExpectedGlobalLocalPotential K nu z0 A hA hreg hflat b Rgeom S D Bframe Neta f
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_physical_weak_gradient_localPotential
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_AFTER_09_actual_physical_weak_gradient_localPotential\n"
-
 end PQ_Contract_3
 
 section PQ_Contract_4
@@ -1515,9 +1490,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_BEFORE_10_actual_smooth_fixed_cover_family\n"
-
 #n6cc_no_info in
 theorem actual_smooth_fixed_cover_family :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -1875,9 +1847,6 @@ let ExpectedGlobalLocalPotential (K : Representative) (nu : ℝ) (z0 : Circle)
               (_root_.KnotHolonomy.Dots.Development.FlatCorrespondence.primitiveMonodromyCocycle
                 D P0 rho qhat hshift)
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_smooth_fixed_cover_family
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_AFTER_10_actual_smooth_fixed_cover_family\n"
-
 end PQ_Contract_4
 
 section PQ_Contract_5
@@ -1911,9 +1880,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_BEFORE_11_actual_original_forward_class\n"
-
 #n6cc_no_info in
 theorem actual_original_forward_class :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -2229,9 +2195,6 @@ let ExpectedGlobalLocalPotential (K : Representative) (nu : ℝ) (z0 : Circle)
  (f (_root_.KnotHolonomy.ProofExecution20261021.Task0608OriginalKernelNativeInput.kphiNativePsi K z0 i.val x)))
 Expected_cp133_ClosedActualForwardClassGoal
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_original_forward_class
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_AFTER_11_actual_original_forward_class\n"
-
 end PQ_Contract_5
 
 section PQ_Contract_6
@@ -2265,9 +2228,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_BEFORE_12_actual_weak_exact_correction_preserves_original_class\n"
-
 #n6cc_no_info in
 theorem actual_weak_exact_correction_preserves_original_class :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -2642,9 +2602,6 @@ let ExpectedGlobalLocalPotential (K : Representative) (nu : ℝ) (z0 : Circle)
                   K nu (u : _root_.KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone.H K nu))) →
           L u = (_root_.KnotHolonomy.Dots.Development.FlatCorrespondence.complementOriginalExactOneForms K A hA hAr).mkQ B
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_weak_exact_correction_preserves_original_class
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_AFTER_12_actual_weak_exact_correction_preserves_original_class\n"
-
 end PQ_Contract_6
 
 section PQ_Contract_7
@@ -2676,9 +2633,6 @@ open scoped ContDiff
 open scoped InnerProductSpace
 open scoped Matrix
 open scoped Matrix.Norms.Elementwise
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_BEFORE_13_actual_local_weak_primitive\n"
-
 #n6cc_no_info in
 theorem actual_local_weak_primitive :
 letI : AddCommGroup Matrix2 := boundaryMatrixAddCommGroup
@@ -2713,37 +2667,8 @@ letI := @coreFiber_continuousSMul
       (∫ x, inner ℝ (u x) v * (fderiv ℝ φ x (e i)) ∂μr) =
         -(∫ x, inner ℝ (a i x) v * φ x ∂μr)
  := @KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstructionImplementation.actual_local_weak_primitive
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_AFTER_13_actual_local_weak_primitive\n"
-
 end PQ_Contract_7
 
 
-meta section
-private def n6ccQ6APostSourceCommandObserver (ownerName : Lean.Name) :
-    Lean.Elab.Command.Linter where
-  name := `n6ccQ6APostSourceCommandObserver
-  run := fun stx => do
-    let currentOwner := (← Lean.getEnv).header.mainModule
-    if currentOwner != ownerName then
-      return
-    let phase ← liftM <| IO.FS.readFile "temp/Task0608CCQ6A_COMMAND_LAST.txt"
-    if phase != "N6CCQ6A_SOURCE_EOF_BEFORE_EXPECTED\n" then
-      return
-    let preview := String.ofList ((stx.reprint.getD "").toList.take 120)
-    liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_POST_SOURCE_LAST.txt"
-      (toString stx.getKind ++ "\n" ++ reprStr (stx.getPos?) ++ "\n" ++ preview ++ "\n")
-run_cmd do
-  let ownerName := (← Lean.getEnv).header.mainModule
-  let phase ← liftM <| IO.FS.readFile "temp/Task0608CCQ6A_COMMAND_LAST.txt"
-  let phaseByteCount : Nat := phase.toUTF8.size
-  liftM <| Lean.Elab.Command.addLinter (n6ccQ6APostSourceCommandObserver ownerName)
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_POST_SOURCE_REGISTRATION.txt"
-    ("ownerName=" ++ toString ownerName ++ "\nphase_utf8_bytes=" ++
-      toString phaseByteCount ++ "\nphase_begin\n" ++ phase ++ "phase_end\n")
-end
-
-run_cmd do
-  liftM <| IO.FS.writeFile "temp/Task0608CCQ6A_COMMAND_LAST.txt" "N6CCQ6A_SOURCE_EOF_BEFORE_EXPECTED\n"
 
 end KnotHolonomy.ProofExecution20261021.Task0608KernelClassConstruction

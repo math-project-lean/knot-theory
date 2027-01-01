@@ -19,20 +19,6 @@ set_option maxRecDepth 8192
 
 namespace KnotHolonomy.ProofExecution20261113.S4NativeHeatPhaseGradientAndDivergence
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B645:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_e2f766367dbe_B645_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B645" then
-    IO.FS.withFile "B645_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev NativeField := S4NativeProjectedConnection.NativeVectorField
@@ -196,7 +182,6 @@ private theorem lift_ambient_smooth_field
       tangentMap 𝓘(ℝ, E4) (𝓡 4) (sphereMap c) (lift (physicalChart c q))
   rw [hMapEq, hInverse q hq]
 
-run_cmd recordBoundary "ACTUAL_CHART_AND_NATIVE_TANGENT_LIFT"
 
 private theorem round_connection_of_radial_field (p q : S4)
     (hA : MDifferentiableAt (𝓡 4) 𝓘(ℝ, ℝ) (amplitude p) q)
@@ -408,7 +393,6 @@ private theorem radial_divergence_from_trace (p q : S4)
     field_simp [hS.ne', hr.ne']
     ring
 
-run_cmd recordBoundary "ACTUAL_SYMMETRIC_PROJECTED_HESSIAN_AND_FIN5_TRACE"
 
 
 private theorem density_radial_derivative (x : E4)
@@ -493,7 +477,6 @@ private theorem radial_line_derivative
   have hV := hDeriv.unique (hVelocity (e x))
   rw [map_smul, hV, e.norm_map]
 
-run_cmd recordBoundary "ACTUAL_NORMAL_RADIAL_DENSITY_AND_VELOCITY"
 
 
 private theorem native_chart_surjective (c : Bool) (y : E4) :
@@ -557,7 +540,6 @@ private theorem physical_phase_gradient
   rw [hField, hCol, hGrad, ← hPhaseChart]
   exact congrArg (fun C : E4 →L[ℝ] ℝ => C w) hChain.symm
 
-run_cmd recordBoundary "NATIVE_GRADIENT_VIA_EXACT_NORMAL_AND_PHYSICAL_CHAIN_RULE"
 
 
 set_option linter.unusedTactic false in
@@ -689,7 +671,6 @@ theorem actual_round_heat_phase_has_its_symmetric_radial_gradient_and_exact_dive
   have hW : ContMDiffOn (𝓡 4) (𝓡 4).tangent ∞
       (fun q : S4 => Bundle.TotalSpace.mk' E4 q (W q)) C :=
     lift_ambient_smooth_field W c hCover hWAmbient
-  run_tac do liftM (recordBoundary "SAME_CAP_SMOOTH_PHASE_AND_SMOOTH_NATIVE_FIELD")
   have hNativeA (q : S4) (hq : q ∈ C) :
       MDifferentiableAt (𝓡 4) 𝓘(ℝ, ℝ) (amplitude p) q :=
     (hASmooth.contMDiffAt (hOpenC.mem_nhds hq)).mdifferentiableAt (by simp)
@@ -744,8 +725,6 @@ theorem actual_round_heat_phase_has_its_symmetric_radial_gradient_and_exact_dive
   congr 1
   exact (density_radial_derivative x ((hS.differentiable (by simp)).differentiableAt) (hSPos x hx)).symm
 
-run_cmd recordBoundary "EXACT_NATIVE_HEAT_GRADIENT_DIVERGENCE_WHOLE_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4NativeHeatPhaseGradientAndDivergence
 

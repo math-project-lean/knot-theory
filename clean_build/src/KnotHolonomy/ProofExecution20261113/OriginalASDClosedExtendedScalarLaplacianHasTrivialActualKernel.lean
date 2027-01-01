@@ -17,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDClosedExtendedScalarLap
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1093:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8bae5b4b2686_B1093_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 /-- Equality on the actual product of the dense smooth core and the Cartan
@@ -100,7 +88,6 @@ private theorem pull_ball_ae_const_to_actual_volume
   filter_upwards [hPull, ae_restrict_mem (μ := μ) hU.measurableSet] with q hq hqU
   rwa [e.left_inv hqU.1] at hq
 
-run_cmd recordBoundary "DENSE_CORE_PRODUCT_AND_ACTUAL_CHART_AE_TRANSPORT"
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
@@ -336,7 +323,6 @@ theorem same_original_extended_scalar_laplacian_is_injective :
   intro ambient ZF ZL iso zero
   obtain ⟨ZY,hZY,hZYRead,hGreen,hEnergy⟩ := hPair
   refine ⟨ZY,hZY,hZYRead,hGreen,hEnergy,?_⟩
-  run_tac liftM (recordBoundary "RETAINED_SAME_GREEN_AND_ENERGY_GRAPH")
 
   obtain ⟨χP,_,_,_,hχPOff,_,hχPTime,hParallel⟩ :=
     OriginalASDWeakParallelGraphHasItsActualLocalNormLimits.same_weakly_parallel_original_graph_gives_local_L1_fiber_norm_limits
@@ -359,7 +345,6 @@ theorem same_original_extended_scalar_laplacian_is_injective :
     intro t c
     apply Lp.ext
     exact (hDPCore t c).trans (hdCore t c).symm
-  run_tac liftM (recordBoundary "SAME_CUTOFF_AND_SAME_COMPLETED_NATIVE_GRADIENT")
 
   have hKernel : ∀ x : D, L x = 0 → x = 0 := by
     intro x hx
@@ -390,7 +375,6 @@ theorem same_original_extended_scalar_laplacian_is_injective :
       obtain ⟨U,hU,ha,hq⟩ := pull_ball_ae_const_to_actual_volume S.completion g μ hGeom.volume f a radius
         (Real.sqrt avg) hr (Metric.ball_subset_closedBall.trans hC) hNorm
       exact ⟨U,Real.sqrt avg,hU,ha,hq⟩
-    run_tac liftM (recordBoundary "SAME_CHART_L1_MEAN_IN_ORIGINAL_PHYSICAL_MEASURE")
     have hZero :=
       OriginalASDExtendedScalarVanishesFromItsActualLocalConstantNorms.same_original_locally_constant_ae_fiber_norm_forces_both_coordinates_to_vanish
         S hConn hGeom hW region r hOpen hRegion hTime hTimeMeas hDisj 2
@@ -404,7 +388,5 @@ theorem same_original_extended_scalar_laplacian_is_injective :
   apply hKernel
   rw [map_sub,hxy,sub_self]
 
-run_cmd recordBoundary "SAME_EXTENDED_SCALAR_LAPLACIAN_INJECTIVE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDClosedExtendedScalarLaplacianHasTrivialActualKernel

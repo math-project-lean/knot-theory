@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarPeriodicFormalAdjointHasItsActualPrincipalPart
 import KnotHolonomy.ProofExecution20261113.OriginalASDSmoothPhysicalReadoutDeterminesAllItsActualJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDBodyChartParametrix
-import KnotHolonomy.ProofExecution20261113.FourTorusPhysicalChartScalingAndFourier
 
 noncomputable section
 open Set Filter MeasureTheory Function
@@ -13,18 +11,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 25000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalVolumeAdjointTransfersToTheSameFlatChart
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1165:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2f7d516d90fd_B1165_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 local instance fixedUnitCircleMeasure : MeasureSpace UnitAddCircle :=
   ⟨AddCircle.haarAddCircle⟩
@@ -114,7 +100,6 @@ private theorem compact_test_smul {F : Type} [NormedAddCommGroup F] [NormedSpace
       simp only [image_eq_zero_of_notMem_tsupport hy, smul_zero]
     exact contDiffAt_const.congr_of_eventuallyEq he
 
-run_cmd recordBoundary "EXACT_COMPACT_TEST_GERMS_AND_OPERATOR_LOCALITY_CHECKED"
 
 private theorem physical_cell_integral (f : E4 → ℝ) :
     (∫ z : Torus, f (readPhysical z) ∂volume) =
@@ -206,7 +191,6 @@ private theorem compact_flat_green {r : ℕ} (a : Fin 4 → Fin 4 → E4 → ℝ
     rw [image_eq_zero_of_notMem_tsupport (fun hx' => hx (hf.2.2 hx')), inner_zero_left]
   exact hOne.trans (hEq.trans hTwo.symm)
 
-run_cmd recordBoundary "EXACT_PHYSICAL_HAAR_GREEN_ON_COMPACT_TESTS_CHECKED"
 
 private theorem flat_compact_pairing_separates {r : ℕ} {U : Set E4} (hU : IsOpen U)
     {F G : E4 → Color r} (hF : ContinuousOn F U) (hG : ContinuousOn G U)
@@ -305,7 +289,6 @@ private theorem compact_measure_domination {U K : Set E4} {rho : E4 → ℝ}
       gcongr
       simpa only [Measure.smul_apply, smul_eq_mul] using hBound s
 
-run_cmd recordBoundary "SAME_DENSITY_INTEGRAL_AND_COMPACT_COMPARISON_CHECKED"
 
 /-- The genuine physical adjoint is conjugate to the same flat local adjoint
 by the original positive density on its chart. -/
@@ -427,7 +410,5 @@ theorem the_same_positive_physical_volume_weak_test_is_the_actual_flat_adjoint_t
     intro u hu
     exact ⟨hu.of_measure_le_smul hc hdom, eLpNorm_le_of_measure_le_smul hdom⟩
 
-run_cmd recordBoundary "ACTUAL_FLAT_WEAK_EQUIVALENCE_AND_NORM_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarPhysicalVolumeAdjointTransfersToTheSameFlatChart

@@ -23,17 +23,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SamePhysicalCutoffFirstHeatReads
 
 universe u
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B783:{label}:NOT_PASS {← IO.monoMsNow}"
-  let err ← IO.getStderr
-  err.putStrLn message
-  err.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_8ccaf6348966_B783_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 /-- Move the target of a deck map from a fixed base point back to that point's fibre. -/
 private def fixedFiberEnd (E : ASDSectors.NativeSU2Bundle.{u} S4StereographicMetric.S4) {x y : S4StereographicMetric.S4}
@@ -74,7 +63,6 @@ private theorem chart_map_at_fixed_end (E : ASDSectors.NativeSU2Bundle.{u} S4Ste
   subst y
   rfl
 
-run_cmd recordBoundary "DEPENDENT_FIBRE_ITERATION"
 
 -- Specialize the actual B770 law at a separately named centre; only the base equality is eliminated.
 set_option linter.style.haveILetI false in
@@ -204,7 +192,6 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
   subst x
   exact S4ActualFixedAxisHeatTraceUsesItsSpectralLine.the_actual_fixed_axis_heat_trace_uses_its_original_spectral_line E a b c y N hN hAxis
 
-run_cmd recordBoundary "EXACT_B770_AT_NAMED_CENTRE"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedVariables false in
@@ -400,7 +387,6 @@ let grade := fun p : S4StereographicMetric.S4 =>
       E θ d P M hP hM n IP IM JP JM XiA hJP hJM T Tpow hT hZero hRec r hr
       a b x hxP hxM hyP hyM Jc Jc hJc hJcy
   obtain ⟨_, _, dr, hDeck, hRead⟩ := hTwoPoint
-  run_tac do liftM (recordBoundary "SAME_B762_TWO_PHYSICAL_FRAMES")
   let drx := fixedFiberEnd E hy dr
   have hIter (s : E.Fiber x) : drx s = (dx^[r]) s := by
     apply Bundle.TotalSpace.mk_injective (F := Fund) x
@@ -429,7 +415,6 @@ let grade := fun p : S4StereographicMetric.S4 =>
   have hBlock : block = readM Jc.toLinearEquiv U₁ := by
     dsimp only [block]
     rw [one_smul] <;> rfl
-  run_tac do liftM (recordBoundary "EXACT_B762_CUT_ONE_AND_SAME_ORIGINAL_DECK_POWER")
   have hCentre : N (0,u₀) = x := by
     apply Subtype.ext
     calc
@@ -438,15 +423,12 @@ let grade := fun p : S4StereographicMetric.S4 =>
   have hAxisCentre : sphereMap c u₀ ∈ RoundS4CyclicGeometry.axis := by
     rw [hPhysicalCentre]
     exact hAxis
-  run_tac do liftM (recordBoundary "ORIGINAL_NORMAL_CENTRE_EQUALS_FIXED_AXIS_POINT")
   have hFrameAtCentre :=
     fixed_axis_heat_at_centre E a b c u₀ N hN hAxisCentre x hCentre hxP hxM A Jc Vpot U₁ hJc
-  run_tac do liftM (recordBoundary "B770_EXACT_FRAME_AT_SAME_CENTRE")
   have hHeat := hFrameAtCentre
     (by
       run_tac do
         Lean.Elab.Tactic.closeMainGoalUsing `useNativePotential fun expected _ => do
-          liftM (recordBoundary "B770_COMPARE_ORIGINAL_NATIVE_POTENTIAL")
           let witness := Lean.mkFVar (← Lean.Meta.getLocalDeclFromUserName `hPot).fvarId
           let original ← Lean.Meta.inferType witness
           let linked ← Lean.Meta.withReducible do
@@ -454,10 +436,8 @@ let grade := fun p : S4StereographicMetric.S4 =>
             let expected ← Lean.Meta.whnf expected
             if original == expected then pure true else Lean.Meta.isDefEq original expected
           unless linked do throwError "B770 potential input differs from the original native action"
-          liftM (recordBoundary "B770_ORIGINAL_NATIVE_POTENTIAL_MATCHED")
           pure witness)
     hU₁ hTraceF eigFirst eigOther hDistinct dx eigBasis hFirst hOther
-  run_tac do liftM (recordBoundary "SAME_B770_CURVATURE_AND_FIRST_HEAT_COEFFICIENT")
   calc
     _ = Matrix.trace (grade y * Matrix.kronecker (S4AmbientClifford.U ang) gauge * block) :=
       hReadB762
@@ -466,6 +446,5 @@ let grade := fun p : S4StereographicMetric.S4 =>
       rw [congrArg grade hy, hGauge, hBlock]
     _ = _ := (hHeat.2.2 r ang drx hIter).2.2
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SamePhysicalCutoffFirstHeatReadsItsCyclicLineTrace

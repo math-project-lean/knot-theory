@@ -1,13 +1,11 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientNativeScalarSecondJet
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientScalarFirstOrder
-import KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotientReferenceOperator
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix MatrixOrder InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 220000
@@ -17,24 +15,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarLaplacianPerturba
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1000:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_534cbc976d09_B1000_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B1000" then
-    IO.FS.withFile "B1000_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev ScalarJet (r k : ℕ) := CovariantSobolev.JetValue (n := 4) (r := r) 0 k
 private abbrev Coefficients (r : ℕ) := EuclideanSpace ℝ (Fin r)
@@ -101,7 +81,6 @@ private theorem nestedCommutator_slot (r : ℕ)
       originalModelCFCCommutator r b (originalCFCCoefficientSlot r 1 ![i] a)
         (originalCFCCoefficientSlot r 0 0 z) := rfl
 
-run_cmd recordBoundary "FIXED_CONTINUOUS_BILINEAR_CONTRACTIONS_AND_COMPONENT_VALUES"
 
 set_option linter.style.haveILetI false in
 private theorem actualBracket_read
@@ -136,7 +115,6 @@ private theorem actualBracket_read
   exact original_actual_fixed_native_adjoint_coordinates_preserve_commutator E J q q
     (mem_baseSet_trivializationAt _ _ q) x y
 
-run_cmd recordBoundary "NATIVE_UNITARY_COORDINATES_READ_THE_LITERAL_CFC_BRACKET"
 
 section OriginalMetricSlotReadout
 
@@ -169,7 +147,6 @@ private theorem zeroJet_native_value (g : SmoothMetric (n := 4) M)
 
 end OriginalMetricSlotReadout
 
-run_cmd recordBoundary "EXACT_GENERIC_WEIGHTED_SLOT_AND_ZERO_JET_READS"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -277,7 +254,6 @@ theorem same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_v
   refine ⟨mixContraction r C, divergenceContraction r C, mixContraction_value r C,
     divergenceContraction_value r C, ?_⟩
   intro eModel a DA T hT φ hφ hNonzero U z₀ z₁ a₀ a₁ zφ dlog L_A L_ref out q
-  run_tac liftM (recordBoundary "SAME_ORIGINAL_POINT_AND_COEFFICIENT_WITNESSES")
   let frame : Fin 4 → TangentSpace (𝓡 4) q := CovariantSobolev.metricFrame g q
   let R := CFCMetricReadout.originalFiberIsometry (V := ASDAdjoint.Fiber E) ad q b
   let val : ASDAdjoint.Fiber E q := T q 0
@@ -287,12 +263,10 @@ theorem same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_v
   let da (i : Fin 4) : ASDAdjoint.Fiber E q :=
     CovariantSobolev.jetAt ad g Dref.val a 1 q ![frame i,frame i]
   have hValue : U q 0 = φ q • val := rfl
-  run_tac liftM (recordBoundary "NATIVE_LOCAL_VALUES_DEFINED")
   have hScalar : originalCFCCoefficientSlot r 0 0 (z₀ q) = R val := by
     have h := weightedJet_slot_read ad g Dref.val b T 0 (fun _ => 1) q 0
     rw [one_smul, zeroJet_native_value] at h
     exact h.trans (congrArg (fun v => R (T q v)) (Subsingleton.elim _ _))
-  run_tac liftM (recordBoundary "ORIGINAL_ZERO_SCALAR_READ")
   have hargs (i : Fin 4) : (fun j : Fin 1 => frame (![i] j)) = fun _ => frame i := by
     funext j
     fin_cases j
@@ -301,7 +275,6 @@ theorem same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_v
     have h := weightedJet_slot_read ad g Dref.val b a 0 (fun _ => 1) q ![i]
     rw [one_smul, zeroJet_native_value] at h
     exact h.trans (congrArg (fun v => R (a q v)) (hargs i))
-  run_tac liftM (recordBoundary "ORIGINAL_ZERO_CONNECTION_READ")
   have hCoeffDeriv (i : Fin 4) :
       originalCFCCoefficientSlot r 2 ![i,i] (a₁ q) = R (da i) := by
     have hargs₂ : (fun j : Fin 2 => frame (![i,i] j)) = ![frame i,frame i] := by
@@ -310,7 +283,6 @@ theorem same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_v
     have h := weightedJet_slot_read ad g Dref.val b a 1 (fun _ => 1) q ![i,i]
     rw [one_smul] at h
     exact h.trans (congrArg (fun v => R (CovariantSobolev.jetAt ad g Dref.val a 1 q v)) hargs₂)
-  run_tac liftM (recordBoundary "ORIGINAL_FIRST_CONNECTION_READ")
   have hFirst (i : Fin 4) : originalCFCCoefficientSlot r 1 ![i] (z₁ q) = R (dT i) := by
     have h := weightedJet_slot_read ad g Dref.val b T 1 (fun _ => 1) q ![i]
     rw [one_smul] at h
@@ -323,7 +295,6 @@ theorem same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_v
     refine h.trans (congrArg (fun v => (φ q)⁻¹ • R v) ?_)
     exact (congrArg (CovariantSobolev.jetAt ad g Dref.val U 1 q) (hargs i)).trans
       (original_adjoint_scalar_first_native_jet_value E J g Dref.val U q (frame i))
-  run_tac liftM (recordBoundary "ACTUAL_CFC_SLOTS_REDUCED_TO_SAME_NATIVE_VALUES")
   have hGradient (i : Fin 4) :
       (φ q)⁻¹ • R (dU i) = R (dT i) + dlog q i • R val := by
     let v : Fin 1 → TangentSpace (𝓡 4) q := fun _ => frame i
@@ -353,7 +324,6 @@ theorem same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_v
       z₁ q (![idx.1 (0 : Fin 1)],idx.2) + dlog q (idx.1 (0 : Fin 1)) * z₀ q (0,idx.2) at hcoord
     rw [← hidx] at hcoord
     exact hcoord
-  run_tac liftM (recordBoundary "ORIGINAL_PHI_WEIGHT_FIRST_PRODUCT_NORMALIZED")
   have hSmoothU : CovariantSobolev.SmoothTensor ad U :=
     original_smooth_scalar_mul_tensor E J φ hφ 0 T hT
   let diagonalA (i : Fin 4) : ASDAdjoint.Fiber E q :=
@@ -385,7 +355,6 @@ theorem same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_v
       E J g Aref Dref a ha 1 q) ![X q,X q]
     rw [hda, hXq] at hDiff
     exact hDiff
-  run_tac liftM (recordBoundary "ACTUAL_NATIVE_SECOND_JET_PRODUCT_ON_IDENTICAL_DIAGONALS")
   let aRead (i : Fin 4) := originalCFCCoefficientSlot r 1 ![i] (a₀ q)
   let derivRead (i : Fin 4) := originalCFCCoefficientSlot r 2 ![i,i] (a₁ q)
   let zRead := originalCFCCoefficientSlot r 0 0 (z₀ q)
@@ -404,7 +373,6 @@ theorem same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_v
         (C (originalCFCCoefficientSlot r 1 ![i] (a₀ q)) (originalCFCCoefficientSlot r 0 0 (z₀ q)))
     rw [hCoeffDeriv, hScalar, hCoeff, hWeightedFirst, hDiagonal]
     simp only [R.map_add, hBracket, hValue, R.map_smul, map_smul, smul_add, hNormalize]
-  run_tac liftM (recordBoundary "SAME_CFC_DIAGONAL_WITH_TWO_MIXED_TERMS")
   have hOut (idx : CovariantSobolev.JetIndex (n := 4) (r := r) 0 0) :
       out q idx = (-(∑ i : Fin 4, (φ q)⁻¹ • R (diagonalA i - diagonalRef i))) idx.2 := by
     have hArgs : (fun i : Fin 0 => frame (idx.1 i)) =
@@ -438,6 +406,5 @@ theorem same_actual_weighted_scalar_perturbation_is_the_literal_three_term_CFC_v
     PiLp.add_apply, Finset.sum_add_distrib]
   ring
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarLaplacianPerturbationInActualCFCJets

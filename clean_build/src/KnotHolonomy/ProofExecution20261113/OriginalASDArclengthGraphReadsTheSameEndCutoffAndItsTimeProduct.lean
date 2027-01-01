@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualAngularGraphHasBoundedArclengthH1TimeProfiles
-import KnotHolonomy.ProofExecution20261113.OriginalASDNormalInverseHasItsActualMeasuredAngularFirstAndMixedGraphs
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightedEndUsesItsActualTimeCutoffAndDrift
 
 noncomputable section
@@ -7,7 +6,7 @@ open KnotHolonomy.ProofExecution20261021 KnotHolonomy.ProofExecution20261113.Ori
 open Set Function Filter Topology Manifold MeasureTheory Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Family.KnotComplement KnotHolonomy.Dots.Development KnotHolonomy.Dots.Development.GaugeGeometry KnotHolonomy.Dots.Development.ManifoldConnections KnotHolonomy.Dots.Development.ReferenceConnection KnotHolonomy.Dots.Development.SingularAnalysis KnotHolonomy.Dots.Development.SingularAnalysis.FixedCone KnotHolonomy.Dots.Development.FixedConeBridge KnotHolonomy.Dots.Development.FixedConeFamilyBridge KnotHolonomy.Analysis.SU2AngularConnection KnotHolonomy.Family.KnotTubeMap KnotHolonomy.Family.KnotTubularNeighborhood KnotHolonomy.Dots.Development.SphereIntegration KnotHolonomy.Dots.Development.SingularAnalysis.NormalCone KnotHolonomy.Unknotting.DiagramEquivalence
 open scoped Manifold ContDiff InnerProductSpace Matrix Matrix.Norms.Elementwise BigOperators Topology ENNReal
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 
 open KnotHolonomy.FullContracts20261013 KnotHolonomy.Dots.SharedGeometry
@@ -16,18 +15,6 @@ open scoped SchwartzMap LineDeriv
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDArclengthGraphReadsTheSameEndCutoffAndItsTimeProduct
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1269:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_124f98134fa4_B1269_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private theorem exact_cutoff_profiles (bodySlot : Bool) :
     let angle := fun t : ℝ => (Real.pi / 2) * Real.smoothTransition (t - 2);
@@ -97,7 +84,6 @@ private theorem compact_test_integrable {X : Type*} [NormedAddCommGroup X] [Norm
   have hφLp : MemLp φ 2 volume := hφ.memLp_of_hasCompactSupport hc
   exact memLp_one_iff_integrable.mp (hφLp.smul hf)
 
-run_cmd recordBoundary "ACTUAL_CUTOFF_SMOOTHNESS_AND_SCALAR_L2_BOUNDS"
 
 private theorem temporal_cutoff_product {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
@@ -151,7 +137,6 @@ private theorem temporal_identity_read {X Y : Type*}
   simp only [map_smul] at h1 h2
   rw [h1, h, map_neg, h2]
 
-run_cmd recordBoundary "ACTUAL_BOCHNER_TIME_PRODUCT_AND_BOUNDED_READ"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -239,7 +224,6 @@ theorem the_same_end_cutoff_arclength_H1_profile_has_its_actual_time_product :
   have hOperatorSmul (r : ℝ) (x : SpatialH1) :
       spatialH1Operator (r • x) = r • spatialH1Operator x :=
     (spatialH1Operator.restrictScalars ℝ).map_smul r x
-  run_tac liftM (recordBoundary "SAME_NATIVE_H1_LIFT_AND_LITERAL_READ")
   refine ⟨Read,hRead,?_⟩
   intro u g ut hu hg hut hGraph hWeak angle far body bodySlot θ ht
   obtain ⟨hθ,hθRange,M,hθDeriv⟩ := exact_cutoff_profiles bodySlot
@@ -281,7 +265,6 @@ theorem the_same_end_cutoff_arclength_H1_profile_has_its_actual_time_product :
       schwartzL2Product L (G (u t) (g t)) + cutoffCommutator L (Rloc (u t)) at hTwo
     rw [hZt,hValueSmul,hOperatorSmul,hOne,hTwo,← hRead]
     exact ⟨rfl,rfl⟩
-  run_tac liftM (recordBoundary "SAME_TWO_ANGULAR_CUT_PROFILES")
   refine ⟨h,hh,hReadCut,hNormCut,hExact,?_⟩
   intro φ hφ hφc
   have hProd : (∫ t : ℝ, φ t • derivativeCut t ∂dt) = -(∫ t : ℝ, deriv φ t • uCut t ∂dt) :=
@@ -296,6 +279,5 @@ theorem the_same_end_cutoff_arclength_H1_profile_has_its_actual_time_product :
   rw [hIntegral] at hReadProd
   exact hReadProd
 
-run_cmd recordBoundary "SAME_CUT_H1_AND_EXACT_WEAK_TIME_DERIVATIVE"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDArclengthGraphReadsTheSameEndCutoffAndItsTimeProduct

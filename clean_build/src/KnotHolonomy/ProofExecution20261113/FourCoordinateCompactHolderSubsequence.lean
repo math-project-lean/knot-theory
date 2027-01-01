@@ -13,23 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.FourCoordinateCompactHolderSubsequ
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric Set Filter
 open scoped Topology ContDiff ENNReal NNReal Pointwise BigOperators BoundedContinuousFunction InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B427:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a22bd4f95ccc_B427_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B427" then
-    IO.FS.withFile "B427_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem radius_for_power {a ε α : ℝ} (ha : 0 ≤ a) (hε : 0 < ε) (hα : 0 < α) :
     ∃ δ : ℝ, 0 < δ ∧ a * δ ^ α < ε := by
@@ -79,7 +62,6 @@ private theorem compact_subsequence {K : Set E4} (hK : IsCompact K)
   obtain ⟨v, _, s, hs, hLimit⟩ := hClosure.tendsto_subseq hMem
   exact ⟨s, v, hs, hLimit⟩
 
-run_cmd recordBoundary "ACTUAL_ARZELA_ASCOLI_COMPACT_SUBSEQUENCE_READY"
 
 private theorem subcritical_difference {K : Set E4} {H : ℝ}
     (hH0 : 0 ≤ H) (u : ℕ → (K →ᵇ ℝ)) (v : K →ᵇ ℝ)
@@ -120,7 +102,6 @@ private theorem subcritical_difference {K : Set E4} {H : ℝ}
       _ ≤ _ := mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow hδ.le (lt_of_not_ge hxy).le hβ.le) hε.le
 
-run_cmd recordBoundary "TWO_DISTANCE_SCALES_SUBCRITICAL_DIFFERENCE_READY"
 
 theorem original_four_coordinate_compact_holder_subsequence :
 ∀ (K : Set E4), IsCompact K →
@@ -147,6 +128,5 @@ theorem original_four_coordinate_compact_holder_subsequence :
     subcritical_difference hH0 (fun n => u (s n)) v hLimit
       (fun n x y => hHolder (s n) x y) hvHolder⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCompactHolderSubsequence

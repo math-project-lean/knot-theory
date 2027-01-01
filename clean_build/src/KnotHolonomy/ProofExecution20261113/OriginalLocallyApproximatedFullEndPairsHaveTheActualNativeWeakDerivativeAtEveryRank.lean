@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCompactLocalScalarApproximationsGiveAllTestsOnTheWholePhysicalGaugeChart
-import KnotHolonomy.ProofExecution20261113.PositiveWeakJetLimits
-import KnotHolonomy.ProofExecution20261113.EndTensorChartWeakGreen
-import KnotHolonomy.ProofExecution20261113.EndHigherCovariantJets
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum

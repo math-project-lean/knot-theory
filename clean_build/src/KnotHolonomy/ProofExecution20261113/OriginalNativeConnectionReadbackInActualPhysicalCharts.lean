@@ -16,12 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalNativeConnectionReadbackIn
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B905:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B831_B851_B893_B897_PARENTS"
 
 private abbrev E4 := S4StereographicMetric.E4
 private abbrev E5 := S4StereographicMetric.E5
@@ -234,7 +228,6 @@ private theorem coordinate_expansion (w : E4) : ∑ j : Fin 4, w j • basis j =
     EuclideanSpace.basisFun_apply,EuclideanSpace.basisFun_repr] using
     (EuclideanSpace.basisFun (Fin 4) ℝ).sum_repr w
 
-run_cmd recordBoundary "ACTUAL_STEREOGRAPHIC_DENSITY_AND_TANGENT_READS"
 
 theorem the_original_native_connection_reads_in_its_actual_physical_charts :
 let S := S4StereographicMetric.S4;
@@ -367,6 +360,5 @@ IsOpen O₄ ∧ IsOpen O ∧
           change L (∑ j : Fin 4, w j • b j) = ∑ j : Fin 4, w j • L (b j)
           simp only [map_sum,map_smul]
 
-run_cmd recordBoundary "SAME_PHYSICAL_CONNECTION_AND_PULLBACK_LAWS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalNativeConnectionReadbackInActualPhysicalCharts

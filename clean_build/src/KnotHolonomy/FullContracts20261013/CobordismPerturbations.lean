@@ -1,6 +1,5 @@
 import KnotHolonomy.FullContracts20261013.ASDSetup
 import KnotHolonomy.FullContracts20261013.CobordismPerturbationData
-import KnotHolonomy.FullContracts20261013.BoundaryOrbifoldSobolev
 
 /-!
 Concrete fixed-end cobordism perturbations on the ORIGINAL completed pair.

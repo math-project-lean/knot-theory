@@ -19,18 +19,6 @@ universe u
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDLinearizationToNativeFredholm
 open _root_.Topology
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1198:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4a1e51c34e1d_B1198_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -68,7 +56,6 @@ private def literalOriginalJudgment : Prop :=
     tsupport bodyWeight ⊆ {x : M | height x ≤ 3} ∧
     ∀ e, tsupport (endWeight e) ⊆ actualFarAmbient disk e 2
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 private abbrev sourceEnd := UnitS3 × Completion.PositiveTime
@@ -137,7 +124,6 @@ private theorem completed_height_smooth_on_original_end {K : Representative} {d 
     rwa [hRight hy] at hh
   exact ((htime (inv x)).comp x hInv |>.congr_of_eventuallyEq hr).contMDiffWithinAt
 
-run_cmd recordBoundary "SAME_OPEN_END_CHART_HAS_ITS_ACTUAL_SMOOTH_OUTWARD_TIME"
 
 private def extendEnd {M : Type*} (R : Set M) (h : M → ℝ)
     (v : ℝ → ℝ) (off : ℝ) (x : M) : ℝ :=
@@ -248,7 +234,6 @@ theorem same_actual_ambient_square_partition_has_exact_separated_end_time_profil
   have hDerCompact : HasCompactSupport (deriv chi) :=
     isCompact_Icc.of_isClosed_subset (isClosed_tsupport _) hDer
   refine ⟨hc,hz,hChi,hZeta,hStart,hFar,hChiSupp,hDer,hDerCompact,?_⟩
-  run_tac liftM (recordBoundary "SAME_SIN_COS_PROFILES_AND_CLOSED_DERIVATIVE_SHELL")
   let E : Bool → sourceEnd → M := fun e => ASDGeometry.openEndMap (d := disk) e
   let region : Bool → Set M := fun e => Set.range (E e)
   let height : M → ℝ := actualCompletedHeight disk
@@ -341,7 +326,6 @@ theorem same_actual_ambient_square_partition_has_exact_separated_end_time_profil
       · obtain ⟨hh,he⟩ := hOut x (fun h => h.elim h0 h1)
         rw [hh,he false,he true]
         norm_num
-  run_tac liftM (recordBoundary "ACTUAL_END_ZERO_ONE_EXTENSIONS_AND_NATIVE_SQUARE_SUM")
   have hBodySupp : tsupport body ⊆ {x : M | height x ≤ 3} := by
     apply closure_minimal _ (isClosed_le (actualCompletedHeight_continuous disk) continuous_const)
     intro x hx
@@ -366,7 +350,6 @@ theorem same_actual_ambient_square_partition_has_exact_separated_end_time_profil
   exact ⟨w,body,hw,hb,hBodyCompact,hwBound,hbBound,hEnd,hOut,hNorm,hBodySupp,hEndSupp⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms same_actual_ambient_square_partition_has_exact_separated_end_time_profiles
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndSquareWeightsHaveTheSameExactTimeProfiles

@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollarReference
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeReferenceDerivative
-import KnotHolonomy.Dots.Development.SphereIntegration.TubeLongitudeCover
 import KnotHolonomy.Dots.Development.SphereIntegration.ConeInnerPolarDensity
 
 /-!

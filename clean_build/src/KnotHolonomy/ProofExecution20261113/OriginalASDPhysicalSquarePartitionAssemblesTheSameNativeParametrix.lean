@@ -17,12 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalSquarePartition
 
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1196:{stage}:NOT_PASS {← IO.monoMsNow}"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private def nativeCoreLinearName (leaf : String) : Lean.Name :=
   (Lean.Name.mkNum `_private.KnotHolonomy.ProofExecution20261113.AdjointCoreSubspace 0).append
@@ -35,7 +29,6 @@ local macro "nativeCoreAdd" : term =>
 local macro "nativeCoreJetAdd" : term =>
   pure (Lean.mkIdent (nativeCoreLinearName "jetMap_add"))
 
-run_cmd recordBoundary "ACTUAL_CORE_ADDITIVITY_AVAILABLE"
 
 set_option linter.unusedVariables false in
 set_option linter.tacticAnalysis.introMerge false in
@@ -194,7 +187,6 @@ theorem same_original_physical_square_partition_assembles_the_actual_native_left
     have hTotal : (fun x : X => total x) = fun x => x :=
       hDense.equalizer total.continuous continuous_id (funext hOnCore)
     exact congrFun hTotal
-  run_tac liftM (recordBoundary "SAME_PHYSICAL_SQUARE_SUM_ON_BOTH_NATIVE_SPACES")
   refine ⟨hPartition, ?_⟩
   intro X Y hX hY N0 CutX CutY hCutX hCutY B ErrX ErrY hErrX hErrY W
   have hLeft : ContinuousLinearMap.id ℝ X - W.comp N0 = ∑ i : ι, ErrX i := calc
@@ -217,6 +209,5 @@ theorem same_original_physical_square_partition_assembles_the_actual_native_left
     change (∑ i : ι, ErrY i) ∈ compactOperator (RingHom.id ℝ) Y Y
     exact (compactOperator (RingHom.id ℝ) Y Y).sum_mem (fun i _ => (hErrY i).2)
 
-run_cmd recordBoundary "SAME_ACTUAL_TWO_COMPACT_DEFECT_SUMS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalSquarePartitionAssemblesTheSameNativeParametrix

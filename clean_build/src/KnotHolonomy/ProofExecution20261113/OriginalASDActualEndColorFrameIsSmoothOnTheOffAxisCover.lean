@@ -20,18 +20,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDActualEndColorFrameIsSm
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1292:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_aaf437605598_B1292_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev packZero (f : Model 4 → ASDAdjoint.AdjointModel) :
     Model 4 → ContinuousMultilinearMap ℝ (fun _ : Fin 0 => Model 4) ASDAdjoint.AdjointModel :=
@@ -177,7 +165,6 @@ theorem the_same_native_end_color_frame_is_a_smooth_operator_on_the_actual_off_a
     if hx : x ∈ W then (L (lift x hx)).toContinuousLinearMap else 0
   let inv (x : V) : ad →L[ℝ] Color :=
     if hx : x ∈ W then (L (lift x hx)).symm.toContinuousLinearMap else 0
-  run_tac liftM (recordBoundary "SAME_ACTUAL_OFF_AXIS_OPEN_SET_AND_B1278_SELECTED_FIBER_READ")
   have hBase (q : P) (hq : q ∈ R) :
       q.val ∈ (if side then E.outer else E.inner).baseSet := by
     obtain ⟨z, hz, _, rfl⟩ := hEnd q hq
@@ -236,7 +223,6 @@ theorem the_same_native_end_color_frame_is_a_smooth_operator_on_the_actual_off_a
     have hCoefEq : readCoef (pc (lift y hyW).val) = cRead y :=
       congrArg readCoef (hLiftPC y hyW)
     exact (hRead.trans hy).symm.trans (congrArg (L (lift y hyW)) hCoefEq)
-  run_tac liftM (recordBoundary "INVERSE_FIBER_COLUMNS_SMOOTH_FROM_THE_SAME_ACTUAL_DECK_GERMS")
   have hForwardAdjoint (x : V) (hx : x ∈ W) : A x = (inv x).adjoint := by
     rw [show inv x = (L (lift x hx)).symm.toContinuousLinearMap from dite_eq_left hx]
     exact (show A x = (L (lift x hx)).toContinuousLinearMap from dite_eq_left hx).trans
@@ -259,10 +245,7 @@ theorem the_same_native_end_color_frame_is_a_smooth_operator_on_the_actual_off_a
     have hl : lift z.val hx = (⟨z, hz⟩ : ZR) := Subtype.ext (Subtype.ext rfl)
     rw [show A z.val = (L (lift z.val hx)).toContinuousLinearMap from dite_eq_left hx, hl]
     exact hExact ⟨z, hz⟩ a
-  run_tac liftM (recordBoundary "SAME_FORWARD_NATIVE_FIBER_VALUE_FROM_THE_REAL_ADJOINT")
 
-run_cmd recordBoundary "DECLARATION_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDActualEndColorFrameIsSmoothOnTheOffAxisCover
 

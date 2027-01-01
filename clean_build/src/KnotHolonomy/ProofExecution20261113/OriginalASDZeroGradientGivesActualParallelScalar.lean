@@ -24,12 +24,6 @@ universe u
 
 open CovariantSobolev PhysicalTangentMetric
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let err ← IO.getStderr
-  err.putStrLn s!"B1070:{stage}:NOT_PASS"
-  err.flush
-
-run_cmd recordBoundary "EXACT_B1035_AND_B1050"
 
 private theorem locally_constant_of_zero_native_derivative
     {M : Type u} [TopologicalSpace M] [ChartedSpace (Model 4) M]
@@ -76,7 +70,6 @@ private theorem locally_constant_of_zero_native_derivative
     (Metric.mem_ball_self ha)
   simpa only [F, Function.comp_apply, e.left_inv hp', e.left_inv hsource] using heq
 
-run_cmd recordBoundary "LOCAL_ZERO_FROM_OPEN_POSITIVE_MEASURE"
 
 set_option linter.style.haveILetI false in
 theorem the_same_native_scalar_with_ae_zero_gradient_is_parallel_and_has_locally_constant_norm :
@@ -240,6 +233,5 @@ theorem the_same_native_scalar_with_ae_zero_gradient_is_parallel_and_has_locally
   exact locally_constant_of_zero_native_derivative _ hPair
     (fun p v => by rw [hDPair p v, hParallel p v, inner_zero_left, inner_zero_right, zero_add])
 
-run_cmd recordBoundary "NATIVE_PARALLELISM_AND_LOCAL_CONSTANT_SQUARED_NORM"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDZeroGradientGivesActualParallelScalar

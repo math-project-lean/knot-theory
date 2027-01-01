@@ -56,7 +56,7 @@ def ExpectedActualClosedWeakSecondGraph : Prop :=
         (∀ i j, weak (a.2.1 i) (a.2.2 j i) j) →
         a ∈ X
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 3900000
 set_option maxRecDepth 4096
 

@@ -30,23 +30,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4TwistedStereographicDiracSymbol
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B291:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6d780534e7ab_B291_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B291" then
-    IO.FS.withFile "B291_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Column := Fin 2 × Fin 2
 private abbrev Coordinates := EuclideanSpace ℂ Column
@@ -71,7 +54,6 @@ private theorem coordinates_of_columns {F : Type*}
   · intro y
     simpa only [hCol] using (b.sum_repr_symm y).symm
 
-run_cmd recordBoundary "ACTUAL_UNITARY_COORDINATE_CONSTRUCTION_END"
 
 private theorem coordinate_symbol_norm_square {T : Type*} [AddCommGroup T] [Module ℝ T]
     {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
@@ -106,7 +88,6 @@ private theorem coordinate_symbol_norm_square {T : Type*} [AddCommGroup T] [Modu
   change _ * ‖I.symm v‖ ^ 2 = _
   rw [I.symm.norm_map]
 
-run_cmd recordBoundary "LINEAR_CLIFFORD_SYMBOL_NORM_TRANSPORT_END"
 
 theorem exists_actual_paired_unitary_stereographic_dirac_symbol :
     ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4),
@@ -202,8 +183,6 @@ theorem exists_actual_paired_unitary_stereographic_dirac_symbol :
       (S4TwistedClifford.twistedCliffordMinus E p) (fun t => roundInner p t t)
       hLineMinus (S4TwistedClifford.twisted_clifford_norm_square.2 E p) dual ξ v
 
-run_cmd recordBoundary "ACTUAL_PAIRED_STEREOGRAPHIC_DIRAC_SYMBOL_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4TwistedStereographicDiracSymbol
 

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallMetricCarriesItsActualWeightedNeumannData
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallMetricPreservesItsActualWeightedLpSlots
 
 noncomputable section
 open Set Filter Function MeasureTheory

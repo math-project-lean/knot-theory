@@ -1,16 +1,13 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDUniformizingEndHasTheActualOffAxisProductCoordinates
 import KnotHolonomy.ProofExecution20261113.OriginalASDBoundaryMetricHasTheSameSmoothModelChartGerm
-import KnotHolonomy.ProofExecution20261113.OriginalASDProductEndTimeHasParallelDifferentialInTheSameCover
 import KnotHolonomy.ProofExecution20261113.OriginalASDParallelTimeFunctionIsSmoothAcrossTheActualFullAxis
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedReferenceLaplacianHasItsLiteralFullCoverCoefficients
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndSquareWeightsHaveTheSameExactTimeProfiles
 import KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise Matrix.Norms.Elementwise
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -20,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSa
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1211:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6772286d28d6_B1211_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev V4 := Model 4
 private abbrev V3 := Model 3
@@ -91,7 +76,6 @@ private theorem cast_is_same_vector {M : Type u} [TopologicalSpace M] [ChartedSp
   subst y
   rfl
 
-run_cmd recordBoundary "ACTUAL_BOUNDARY_AND_DEPENDENT_TANGENT_INVERSE"
 
 set_option linter.style.haveILetI false in
 private theorem actual_product_at_cover {K : Representative} {disk : ImmersedDisk K}
@@ -177,7 +161,6 @@ private theorem actual_product_at_cover {K : Representative} {disk : ImmersedDis
           (ASDGeometry.endKnot (K := K) e) (ν : ℝ) y uS vS) hb
   rw [hA, add_comm]
 
-run_cmd recordBoundary "ACTUAL_PRODUCT_END_METRIC_ON_THE_SAME_COVER_TANGENTS"
 
 private theorem gradient_bound_near
     (gc : SmoothMetric (n := 4) V4) (O AX : Set V4) (hO : IsOpen O) (f : V4 → ℝ)
@@ -225,7 +208,6 @@ private theorem extend_metric_bound (gc : SmoothMetric (n := 4) V4) (O A : Set V
     (hM.continuousAt.continuousWithinAt.tendsto)
     (hMem.mono fun y hy => h y hy v)
 
-run_cmd recordBoundary "LOCAL_OPERATOR_NORM_AND_DENSE_PHYSICAL_BOUND"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -347,7 +329,6 @@ theorem the_same_original_outward_end_time_is_parallel_and_smooth_across_its_axi
       exact ⟨hxO,((Set.ext_iff.mp (original_off_axis_source_eq ν C.chart) x).mp hx).2⟩
     · intro hx
       exact ⟨hΩ x hx,hx.1⟩
-  run_tac liftM (recordBoundary "SAME_GC_OUTWARD_TIME_OPEN_END_AND_DECK_VALUES")
   have hOff (x : V) (hx : x ∈ O \ AX) :
       ContDiffAt ℝ ∞ time x ∧
       ∀ u v : V,
@@ -438,7 +419,6 @@ theorem the_same_original_outward_end_time_is_parallel_and_smooth_across_its_axi
     intro u v
     rw [h2,h1]
     exact ⟨hH x hxN' u v, hSq x hxN' v⟩
-  run_tac liftM (recordBoundary "OFF_AXIS_PRODUCT_HESSIAN_WITH_ORIGINAL_METRIC_PROVED")
   have hOffSm : ContDiffOn ℝ ∞ time (O \ AX) := fun x hx => (hOff x hx).1.contDiffWithinAt
   have hSqOff (x : V) (hx : x ∈ O \ AX) (v : V) :
       (fderiv ℝ time x v)^2 ≤ originalCoverMetricLinear gc x v v := (hOff x hx).2 0 v |>.2
@@ -457,6 +437,5 @@ theorem the_same_original_outward_end_time_is_parallel_and_smooth_across_its_axi
   refine ⟨gc,?_⟩
   intro g m
   exact ⟨hg,hO,hSm,hDeck,fun x hx u v => ⟨hH x hx u v,hSq x hx v⟩⟩
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDFullAxisEndTimeHasTheSameParallelPhysicalDifferential

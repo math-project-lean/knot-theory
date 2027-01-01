@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalMetricNormalZeroGraphHasItsActualCriticalValues
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallNormalZeroGraphHasItsActualSmoothCore
 
 noncomputable section
 
@@ -54,7 +53,7 @@ def ExpectedActualP3FirstJetDescendsToSameP2Trace : Prop :=
         (fun θ : Sphere => ∑ j : Fin 4, n θ j • tr₂ (I (a j)) θ) =ᵐ[σ]
           fun θ => ∑ j : Fin 4, n θ j • tr₃ (a j) θ
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 4096
 

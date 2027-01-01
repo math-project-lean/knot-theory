@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualCupFillingRankBound
-import KnotHolonomy.Topology.SingularLoopClass
 
 noncomputable section
 open CategoryTheory AlgebraicTopology

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0304ActualDegreeOneChainSplit
-import KnotHolonomy.ProofExecution20261021.Task0304ActualC0InclusionIntersection
 import KnotHolonomy.ProofExecution20261021.Task0304ActualH0BoundaryLift
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.Algebra.Category.ModuleCat.EpiMono

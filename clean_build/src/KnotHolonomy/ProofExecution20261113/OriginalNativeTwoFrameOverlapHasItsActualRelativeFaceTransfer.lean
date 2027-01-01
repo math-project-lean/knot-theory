@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalNativeTwoFrameOverlapHasItsActualRelativeFaceTransfer.OverlapSupport
-import KnotHolonomy.ProofExecution20261113.OriginalWeightedRelativeIntegralsKeepTheirActualOrientedChartValues
 
 noncomputable section
 open Set Filter Function MeasureTheory Bundle Manifold Module

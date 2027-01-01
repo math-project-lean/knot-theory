@@ -12,12 +12,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalTubeChartHasItsPositiveOrientedJacobian
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B912:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B728_PARENT"
 
 open Filter
 
@@ -245,7 +239,6 @@ private theorem det_positive_on {ε : ℝ} {chart : E4 → E4}
   obtain ⟨t, ht, ht0⟩ := intermediate_value_Icc' zero_le_one hJ hZero
   exact hNe (t • x) (hSegment ht) ht0
 
-run_cmd recordBoundary "ORIGIN_DERIVATIVE_AND_POSITIVE_SIGN"
 
 theorem the_original_tube_chart_has_its_positive_oriented_jacobian :
 let E2 := EuclideanSpace ℝ (Fin 2);
@@ -359,6 +352,5 @@ let hole := {p : S4 | (p : E5) 1 = 0 ∧ (p : E5) 2 = 0 ∧ (p : E5) 0 ≤ 0};
   obtain ⟨hGramDet, hSqrt, hAbs⟩ := hJac x hx
   exact ⟨hGramDet, hSqrt, hAbs, hDetPos, by rwa [abs_of_pos hDetPos] at hAbs⟩
 
-run_cmd recordBoundary "SAME_TUBE_SIGNED_AND_ABSOLUTE_JACOBIAN"
 
 end KnotHolonomy.ProofExecution20261113.OriginalTubeChartHasItsPositiveOrientedJacobian

@@ -16,12 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDCoreEstimatesConstructT
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stderr ← IO.getStderr
-  stderr.putStrLn s!"B1053:{stage}:NOT_PASS"
-  stderr.flush
-
-run_cmd recordBoundary "ACTUAL_FROZEN_PREDECESSOR"
 
 private theorem closed_operator_from_dense_bounded_core
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -142,7 +136,6 @@ private theorem closed_operator_from_dense_bounded_core
   rw [he] at hv
   exact Subtype.ext hv.symm
 
-run_cmd recordBoundary "DENSE_BOUNDED_CORE_EXTENDS_AND_ITS_AMBIENT_GRAPH_IS_THE_EXACT_CLOSURE"
 
 theorem the_same_actual_native_core_rows_and_finite_estimate_construct_the_unique_closed_operator :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -230,7 +223,6 @@ theorem the_same_actual_native_core_rows_and_finite_estimate_construct_the_uniqu
   intro L' hL'
   exact hUniq L' ⟨hL'.1,hL'.2.2.2.2.2⟩
 
-run_cmd recordBoundary "ACTUAL_NATIVE_OPERATOR_HAS_THE_SAME_CLOSED_GRAPH"
 
 set_option linter.unusedVariables false in
 theorem the_same_original_native_core_and_closed_graph_are_independent_of_the_ae_background :
@@ -307,6 +299,5 @@ theorem the_same_original_native_core_and_closed_graph_are_independent_of_the_ae
     (hAux a' a (hAE.mono (fun q hq => hq.symm)))
   exact ⟨hEq,congrArg closure hEq⟩
 
-run_cmd recordBoundary "AE_BACKGROUND_PRESERVES_ALL_ORIGINAL_GRAPH_ROWS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDCoreEstimatesConstructTheActualClosedLinearization

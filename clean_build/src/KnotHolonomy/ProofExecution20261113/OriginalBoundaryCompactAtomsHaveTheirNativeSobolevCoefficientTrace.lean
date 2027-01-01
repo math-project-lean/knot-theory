@@ -9,16 +9,11 @@ import Mathlib.Tactic.NormNum
 import KnotHolonomy.ProofExecution20261113.NativeTensorComponents
 import KnotHolonomy.ProofExecution20261113.SourceNativeJetReadout
 import KnotHolonomy.FullContracts20261013.FloerGeometricContracts
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeVolumeCoordinates
-import KnotHolonomy.Dots.Development.SphereIntegration.FrameRegularity
-import KnotHolonomy.ProofExecution20261113.LiteralJetReadout
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.MeasureTheory.Measure.WithDensity
-import KnotHolonomy.Dots.Development.SphereIntegration.ComplementChart
-import KnotHolonomy.Dots.Development.GaugeGeometry.ManifoldMatrixCalculus
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM

@@ -1,7 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalInnerPatchedTubeUsesTheSamePolarCoefficients
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeCollarReference
-import KnotHolonomy.Dots.Development.SphereIntegration.ComplementTubeBall
-import KnotHolonomy.Dots.Development.SphereIntegration.NativeTubeReferenceCoefficients
 
 noncomputable section
 set_option autoImplicit false

@@ -6,7 +6,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 240000
@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeProfileHasItsExa
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1009:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_739f29cba0c4_B1009_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
 
@@ -140,7 +128,6 @@ private theorem metric_time_direction_derivative_zero
 
 end ProductCoordinateCalculus
 
-run_cmd recordBoundary "COORDINATE_CALCULUS_DECLS_DONE"
 
 private theorem same_spatial_end_metric {K : Representative} {disk : ImmersedDisk K}
     (G : Completion.Geometry disk) (D : ASDGeometry.MetricData G) (ν : ℕ)
@@ -188,7 +175,6 @@ private theorem end_vector_pair_with_time {K : Representative} {disk : ImmersedD
   rw [h0, map_zero, mul_one, add_zero] at h
   exact h
 
-run_cmd recordBoundary "ACTUAL_PRODUCT_METRIC_DECLS_DONE"
 
 theorem actual_end_time_profile_has_its_native_product_hessian_and_negative_trace :
 ∀ {K : Representative} {disk : ImmersedDisk K} {ν : ℕ} {omega : ℝ}
@@ -518,7 +504,5 @@ theorem actual_end_time_profile_has_its_native_product_hessian_and_negative_trac
         ring
       _ = _ := by rw [← Finset.mul_sum, hS, mul_one]
 
-run_cmd recordBoundary "ORIGINAL_PRODUCT_HESSIAN_AND_TRACE_DECL_DONE"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndTimeProfileHasItsExactProductHessian

@@ -46,7 +46,7 @@ open OriginalUnitBallHasItsActualInteriorAndCapPartition (radial)
 open OriginalUnitBallCapHasItsActualPaddedReturn (uncollar)
 open OriginalUnitBallCapReturnsItsActualCovariantSlots (flatComponent)
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2500000
 

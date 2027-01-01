@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalAnEqualOrderNativeBracketHasItsActualTwoHigherTargetRows
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherWeightOperators
 
 noncomputable section
 open Set Function Filter MeasureTheory Manifold Bundle

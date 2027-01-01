@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalTheTwoUnitAdjointDirectionsGiveTheSameExactExteriorCancellation
-import KnotHolonomy.FullContracts20261013.ASDSetup
-import KnotHolonomy.ProofExecution20261113.AdjointModelIdentification
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

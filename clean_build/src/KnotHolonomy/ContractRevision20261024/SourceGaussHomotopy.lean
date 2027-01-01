@@ -30,11 +30,6 @@ open SourcePairingContract
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceGaussHomotopy.LAST.txt" "SourceGaussHomotopy_DATA_BEGIN_NOT_PASS")
-  Lean.logInfo "SourceGaussHomotopy_DATA_BEGIN_NOT_PASS"
-
 def torusSwap : C(Torus, Torus) := ⟨Prod.swap, continuous_swap⟩
 
 theorem torusSwap_simplexA : mappedTorusSimplexA torusSwap = torusSimplexB := rfl
@@ -99,11 +94,6 @@ theorem gaussCoordinate_homotopy {f g : C(Torus, Sphere2)} (H : f.Homotopy g) :
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceGaussHomotopy.LAST.txt" "SourceGaussHomotopy_TORUS_DEGREE_DONE_NOT_PASS")
-  Lean.logInfo "SourceGaussHomotopy_TORUS_DEGREE_DONE_NOT_PASS"
-
 variable (m : ℕ) (hm : 0 < m)
 local instance : ChartedSpace NativeHalfSpace (PositiveCarrier m hm) := positiveChartedSpace m hm
 local instance : IsManifold (𝓡∂ 2) ∞ (PositiveCarrier m hm) := positive_isManifold m hm
@@ -134,11 +124,6 @@ theorem sourceParameterDifference_ne_zero
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceGaussHomotopy.LAST.txt" "SourceGaussHomotopy_PARAMETER_HOMOTOPY_BEGIN_NOT_PASS")
-  Lean.logInfo "SourceGaussHomotopy_PARAMETER_HOMOTOPY_BEGIN_NOT_PASS"
-
 /-- Constructed for every original loop pair and every two allowed positive sizes. -/
 def sourceParameterHomotopy
     {a b : PositiveCarrier m hm} (α : Path a a) (β : Path b b) (ε δ : ℝ)
@@ -244,17 +229,5 @@ private theorem data_sourceParameterHomotopy_value :
 
 
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceGaussHomotopy.LAST.txt" "SourceGaussHomotopy_DATA_READBACKS_DONE_NOT_PASS")
-  Lean.logInfo "SourceGaussHomotopy_DATA_READBACKS_DONE_NOT_PASS"
-
-
-
 /- Current-context boundary only; marker is not proof PASS. -/
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceGaussHomotopy.LAST.txt" "SourceGaussHomotopy_SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "SourceGaussHomotopy_SOURCE_EOF_NOT_PASS"
-
 end KnotHolonomy.ContractRevision20261024.SourceGaussHomotopy

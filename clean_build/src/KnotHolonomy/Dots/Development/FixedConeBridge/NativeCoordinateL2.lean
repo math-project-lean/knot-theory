@@ -1,6 +1,4 @@
 import KnotHolonomy.Dots.Development.FixedConeBridge.NativeExteriorCoefficientExtension
-import KnotHolonomy.Dots.Development.SphereIntegration.PatchedConeVolumeCoordinates
-import KnotHolonomy.Dots.Development.SphereIntegration.ConeDivergenceGeometry
 
 /-! The genuine global-coordinate L2 identification and compact density
 comparisons for the unchanged patched cone measure. -/

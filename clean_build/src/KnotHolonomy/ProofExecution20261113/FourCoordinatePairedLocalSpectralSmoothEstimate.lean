@@ -19,20 +19,6 @@ set_option linter.unusedVariables false
 namespace KnotHolonomy.ProofExecution20261113.FourCoordinatePairedLocalSpectralSmoothEstimate
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B594:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1d1934de2f70_B594_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B594" then
-    IO.FS.withFile "B594_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Fiber := EuclideanSpace ℂ (Fin 2 × Fin 2)
 private abbrev volume4 : Measure E4 := volume
@@ -61,7 +47,6 @@ private theorem compact_cutoff_on_inner_ball (c : E4) {r R : ℝ}
   · intro x hx
     exact χ.one_of_mem_closedBall (Metric.ball_subset_closedBall hx)
 
-run_cmd recordBoundary "COMMON_FIXED_CUTOFF_PLATEAU"
 
 set_option linter.unusedTactic false in
 theorem original_paired_local_spectral_equations_have_quantitative_smooth_representatives :
@@ -146,8 +131,6 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
         (∀ (w : List (Fin 4)) (i : Fin 4), w.length < 6 →
           WeakDirection i (V w) (V (i :: w))) :=
     ⟨W s, hWbase s, hWbound s, hWdiff s⟩
-  run_tac do
-    liftM (recordBoundary "ACTUAL_B587_BOTH_WORD_TABLES_FROM_SAME_CUTOFF")
   intro s
   obtain ⟨hVsmooth, hVeq, hVsupport, hVbound⟩ :=
     hFourier Lsix (cut s) hLsix (allOrders s) (sixthOrder s)
@@ -166,7 +149,5 @@ let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
       ‖v s x‖ ≤ Cfold * Lsix := hVbound x
       _ = (C₀ * (1 + |lam|)^m) * L := by dsimp only [C₀, Lsix]; ring
 
-run_cmd recordBoundary "BOTH_EXACT_SMOOTH_CUTOFF_REPRESENTATIVES_AND_POLYNOMIAL_BOUND"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinatePairedLocalSpectralSmoothEstimate

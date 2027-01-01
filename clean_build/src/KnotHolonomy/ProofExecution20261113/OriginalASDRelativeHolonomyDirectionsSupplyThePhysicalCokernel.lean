@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRelativeFiniteHolonomyPerturbationsSpanTheDifferential
-import KnotHolonomy.ProofExecution20261113.OriginalASDRelativeNonlinearObstructionReduction
 
 noncomputable section
 open Set Function Filter

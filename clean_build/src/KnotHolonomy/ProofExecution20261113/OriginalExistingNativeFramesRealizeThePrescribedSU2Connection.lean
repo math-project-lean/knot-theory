@@ -18,12 +18,6 @@ universe u v
 
 open Filter
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B892:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B545_B546_B548_B842_PARENTS"
 
 private abbrev S4 := S4StereographicMetric.S4
 private abbrev Model := EuclideanSpace ℝ (Fin 4)
@@ -207,7 +201,6 @@ private theorem chartScalarProductDerivative (p : S4) (f : S4 → ℂ) (s : S4 �
   rw [hFC,hSC] at hProduct
   exact (derivativeInChart p).mpr ⟨hf.continuousAt.smul hs.continuousAt,hProduct⟩
 
-run_cmd recordBoundary "REAL_CHART_DIFFERENTIATION_AND_UNITARY_ALGEBRA"
 
 theorem the_original_existing_native_frames_realize_the_prescribed_SU2_connection :
 let S := S4StereographicMetric.S4;
@@ -455,6 +448,5 @@ let K := Matrix (Fin 2) (Fin 2) ℂ;
           congrArg₂ (fun x y : ℂ => x + y) (hReadPair p hp (B σ p w) (τ p)).2.symm
             (hReadPair p hp (σ p) (B τ p w)).2.symm
 
-run_cmd recordBoundary "SAME_NATIVE_CONNECTION_AND_THREE_COMPATIBILITY_LAWS"
 
 end KnotHolonomy.ProofExecution20261113.OriginalExistingNativeFramesRealizeThePrescribedSU2Connection

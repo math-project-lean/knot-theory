@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.HigherCovariantJets
-import KnotHolonomy.ProofExecution20261113.LocalNativeConnectionRegularity
-import KnotHolonomy.ProofExecution20261113.SourceTensorBorelReadout
-import KnotHolonomy.ProofExecution20261113.LiteralJetReadout
 
 noncomputable section
 set_option autoImplicit false

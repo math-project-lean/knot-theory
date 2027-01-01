@@ -23,23 +23,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B384:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_1f45f3364821_B384_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B384" then
-    IO.FS.withFile "B384_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 
 private abbrev μ₀ : Measure E4 := volume
@@ -169,7 +152,6 @@ private theorem memLp_six_from_four_twelve {f : E4 → ℝ}
   apply (integrable_norm_rpow_iff h4.aestronglyMeasurable (by norm_num) (by simp)).mp
   simpa only [e6, Real.rpow_natCast] using hI6
 
-run_cmd recordBoundary "ACTUAL_REPRESENTATIVE_SUPPORT_AND_L4_L12_INTERPOLATION_END"
 
 
 private abbrev Graph (p p' r r' : ENNReal)
@@ -267,7 +249,6 @@ private theorem graph_six_of_agreeing_readouts (p₃' r₁₂' p₆' : ENNReal)
       hOldIntegral.trans (congrArg Neg.neg (integral_congr_ae hi))
   exact ⟨⟨z, hGraph⟩, rfl⟩
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_SOLVERS_INJECTIVITY_AND_GRAPH_SIX_TESTS_END"
 
 
 private def colorwiseCLM {F H : Type}
@@ -344,7 +325,6 @@ private theorem compact_gradient_fixed_points {m : ℕ}
   · exact hSource.trans (congrArg (fun w => f₃ + P₃ w) hSame)
   · exact hSame ▸ hAgree₃₆
 
-run_cmd recordBoundary "ACTUAL_COMPACT_AFFINE_GRADIENT_FIXED_POINTS_END"
 
 set_option linter.unusedVariables false in
 theorem original_weak_coulomb_improves_from_three_to_six :
@@ -515,9 +495,7 @@ theorem original_weak_coulomb_improves_from_three_to_six :
       rw [hf, hp]
     exact hLeft.symm.trans ((hOriginal c a).trans hRight)
 
-run_cmd recordBoundary "EXACT_ORIGINAL_GRADIENT_IMPROVEMENT_AND_WHOLE_PHYSICAL_READOUT_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateOriginalWeakCoulombGradientImprovement
 

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSeamSupportedSurfaceFormKeepsTheSameSignedFlux
 import KnotHolonomy.ProofExecution20261113.OriginalTheAmbientBaselineRestrictsToItsActualSurfaceLongitudes
-import KnotHolonomy.Family.DoubleTwistCanonicalPeripheral
 
 noncomputable section
 set_option autoImplicit false

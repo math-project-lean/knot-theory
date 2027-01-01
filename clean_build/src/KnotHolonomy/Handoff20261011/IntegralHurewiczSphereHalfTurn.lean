@@ -1,5 +1,4 @@
 import KnotHolonomy.Handoff20261011.IntegralHurewiczSphereChartCoherence
-import KnotHolonomy.Handoff20261011.IntegralHurewiczSphereLocalization
 import KnotHolonomy.Handoff20261011.IntegralHurewiczSphereSigns
 
 /-!

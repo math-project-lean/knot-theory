@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndCutoffHasItsEx
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1316:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_53964e3d3c47_B1316_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev endCut (t : ℝ) : ℝ :=
   Real.sin ((Real.pi / 2) * Real.smoothTransition (t - 2))
@@ -189,7 +177,6 @@ private theorem stripOverlap (I : Finset ℕ) (t : ℝ) :
     exact (Finset.card_le_card hsub).trans (by rw [Finset.card_pair (by omega : n ≠ n + 1)])
   · simp [Finset.not_nonempty_iff_eq_empty.mp hJ]
 
-run_cmd recordBoundary "PARTITION"
 
 private theorem cutPowerDerivCompact (p : Fin 2) : HasCompactSupport (deriv (cutPower p)) := by
   apply (isCompact_Icc : IsCompact (Icc (2 : ℝ) 3)).of_isClosed_subset (isClosed_tsupport _)
@@ -290,7 +277,6 @@ private theorem uniformStripBound : ∃ C : ℝ, 0 < C ∧ ∀ p m t,
       (hN1 _).trans ((le_max_left _ _).trans (le_max_right 1 _)),
       (hN2 _).trans ((le_max_left _ _).trans ((le_max_right N1 _).trans (le_max_right 1 _)))⟩
 
-run_cmd recordBoundary "UNIFORM_JETS"
 
 private theorem timeMeasureBound :
     Measure.sum (fun m => (volume : Measure ℝ).restrict (openStrip m)) ≤
@@ -345,7 +331,6 @@ private theorem productStripBound (P : Type u) [MeasurableSpace P] (μ : Measure
       lintegral_mono' hbound le_rfl
     _ = (2 : ℝ≥0∞) * (∫⁻ z, h z ∂cyl) := lintegral_smul_measure _ _
 
-run_cmd recordBoundary "PRODUCT_MEASURE"
 
 theorem the_same_original_end_cutoff_and_square_have_uniform_translated_strip_partition :
 let dt := (volume : Measure ℝ);
@@ -381,6 +366,5 @@ Measure.sum (fun m => dt.restrict (B m)) ≤ (2 : ℝ≥0∞) • dt ∧
   exact ⟨stripBounds, stripTranslation, stripTelescope, bumpProperties,
     stripSmoothSupport, stripSum, stripOverlap, uniformStripBound, timeMeasureBound,
     productStripBound⟩
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndCutoffHasItsExactUniformTranslatedStrips

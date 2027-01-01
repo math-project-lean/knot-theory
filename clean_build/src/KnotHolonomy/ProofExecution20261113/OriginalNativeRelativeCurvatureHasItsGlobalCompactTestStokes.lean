@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalSameNativeRelativeThreeFormGluesOnTheRawComplement
-import KnotHolonomy.ProofExecution20261113.OriginalRelativeCutoffFluxSuppliesItsActualCollaredBoundary
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 noncomputable section

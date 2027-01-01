@@ -16,18 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalAmbientCutoffTestHasActual
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1059:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_36b3cb73bb02_B1059_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 -- The five uses below refer to the exact declarations in the audited B1043 object.
 elab "scalar1043% " key:str : term => do
@@ -101,7 +89,6 @@ private theorem memLp_from_fixed_isometry
   have h := memLp_of_fixed_isometry L.symm (fun p => L (f p)) hf
   exact (memLp_congr_ae (Eventually.of_forall fun p => L.symm_apply_apply (f p))).mp h
 
-run_cmd recordBoundary "COEFFICIENT_PRODUCTS_AND_ISOMETRY_READY"
 
 
 private theorem same_smooth_scalar_square_differential
@@ -380,7 +367,6 @@ theorem the_same_ambient_cutoff_test_has_actual_deleted_axis_approximation_in_bo
     change d θ p (k.1 ⟨0, by decide⟩) * Jv T 0 p (0,k.2) = 0
     rw [hdOff,zero_mul]
   have hGradU : MemLp (grad U) 2 μ := memLp_of_fixed_isometry iso (Jv U 1) hdfU
-  run_tac liftM (recordBoundary "LITERAL_AMBIENT_SQUARE_TEST_NATIVE_SMOOTH_MEMLP")
   obtain ⟨φ,hφ,hφZero,hφOne,hEnergyFin,hEnergy⟩ :=
     (scalar1043% "actual_compact_axis_capacity") S hS hB K₀ hK
   let η (n : ℕ) (p : P) := φ n p.val
@@ -423,7 +409,6 @@ theorem the_same_ambient_cutoff_test_has_actual_deleted_axis_approximation_in_bo
     have h := (scalar1043% "actual_scalar_cut_has_same_smooth_full_axis_extension")
       S T (ψA n) hT hOrb (hψA n) (Q n) (hQCompact n).isClosed (hQAxis n) hOff
     exact hZEq n ▸ h
-  run_tac liftM (recordBoundary "ACTUAL_DELETED_AXIS_MULTIPLIER_FULL_LIFT")
   let f : P → J0 := Jv U 0
   let df : P → J1 := Jv U 1
   obtain ⟨B,hB0,hBbound⟩ := (scalar1043% "same_scalar_fiber_value_bounded_on_ambient_compact")
@@ -488,7 +473,6 @@ theorem the_same_ambient_cutoff_test_has_actual_deleted_axis_approximation_in_bo
     intro p
     change ‖Jv (Z n) 1 p - Jv U 1 p‖ = ‖iso (Jv (Z n) 1 p) - iso (Jv U 1 p)‖
     rw [← map_sub,iso.norm_map]
-  run_tac liftM (recordBoundary "SAME_CORE_CONSTRUCTION_AND_TWO_ELPNORM_LIMITS")
   refine ⟨hU,hfU,hGradU,W,?_,?_,?_,hFirstIsoLim⟩
   · intro n
     let Kn := closure ((Subtype.val : P → X) '' {p : P | Z n p 0 ≠ 0})
@@ -504,7 +488,5 @@ theorem the_same_ambient_cutoff_test_has_actual_deleted_axis_approximation_in_bo
   · exact hfLim.congr' (Eventually.of_forall fun n =>
       congrArg (fun h : P → J0 => eLpNorm h 2 μ) (hDiff0 n).symm)
 
-run_cmd recordBoundary "EXACT_PUBLIC_DELETED_AXIS_BOTH_JETS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalAmbientCutoffTestHasActualDeletedAxisH1Approximants

@@ -20,20 +20,6 @@ open scoped _root_.Topology InnerProductSpace ENNReal
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B452:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_0619ff11e7ec_B452_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B452" then
-    IO.FS.withFile "B452_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Direct (P M : Type u) := WithLp 2 (P × M)
 
@@ -104,7 +90,6 @@ private theorem block_domain_dense {TP : P →ₗ.[ℂ] M} {TM : M →ₗ.[ℂ] 
   change Dense ((WithLp.ofLp : Direct P M → P × M) ⁻¹' ((TP.domain : Set P) ×ˢ (TM.domain : Set M)))
   exact (hP.prod hM).preimage (WithLp.homeomorphProd 2 P M).isOpenMap
 
-run_cmd recordBoundary "BLOCK_DOMAIN_AND_GRAPH"
 
 private theorem block_adjoint_graph {TP : P →ₗ.[ℂ] M} {TM : M →ₗ.[ℂ] P}
     (hAdjP : TP.graph.adjoint = TM.graph) (hAdjM : TM.graph.adjoint = TP.graph) :
@@ -141,7 +126,6 @@ private theorem block_adjoint_graph {TP : P →ₗ.[ℂ] M} {TM : M →ₗ.[ℂ]
       sub_eq_zero.mp (hm _ _ hap)
     rw [WithLp.prod_inner_apply, WithLp.prod_inner_apply, hP, hM, add_comm, sub_self]
 
-run_cmd recordBoundary "ADJOINT_GRAPH"
 
 omit [InnerProductSpace ℂ P] [InnerProductSpace ℂ M] in
 private def splitGraphs : (Direct P M × Direct P M) ≃ₜ (P × M) × (M × P) where
@@ -179,7 +163,6 @@ private theorem block_graph_preimage (TP : P →ₗ.[ℂ] M) (TM : M →ₗ.[ℂ
 
 end Hilbert
 
-run_cmd recordBoundary "CROSSED_GRAPH_HOMEOMORPHISM"
 
 theorem original_dense_closed_chiral_adjoint_pair_has_same_self_adjoint_block :
   ∀ (SP SM : Type u)
@@ -223,6 +206,5 @@ theorem original_dense_closed_chiral_adjoint_pair_has_same_self_adjoint_block :
   rw [← splitGraphs.preimage_closure, closure_prod_eq, hCoreP, hCoreM,
     block_graph_preimage TP TM]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OffDiagonalBlockOfSameActualChiralAdjoints

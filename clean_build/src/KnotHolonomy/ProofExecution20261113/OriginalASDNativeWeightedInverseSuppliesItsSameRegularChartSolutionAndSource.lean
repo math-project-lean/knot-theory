@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNativeWeightedFullInverseHasTheSameInhomogeneousPhysicalWeakEquation
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualInhomogeneousWeakEquationEntersItsNormalizedRegularChart
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularWeightSuppliesItsSamePositiveAxisLiftAndExactEndDrift
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -18,18 +17,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDNativeWeightedInverseSu
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1418:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_93d141f0cadd_B1418_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open scoped InnerProductSpace
@@ -65,7 +52,6 @@ private theorem restricted_pairing_eq_of_first_ae {P F : Type*} [MeasurableSpace
   filter_upwards [h.filter_mono (ae_mono Measure.restrict_le_self)] with p hp
   exact congrArg (fun v => inner ℝ v (g p)) hp
 
-run_cmd recordBoundary "ACTUAL_CONNECTION_TRANSPORT_AND_RESTRICTED_PAIRING"
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in
@@ -356,7 +342,6 @@ theorem the_actual_inverse_and_cartan_corrected_source_enter_one_original_normal
         hCore Nref Qref hNref hQx hQy ζ hζ hPar hUnit hζValue
         hν z₀ b freq readScalar ι TB hRot hι hNativeGraph hDiag
         γ hγ hδ hGap hFreqZero hFreqGap hc hfInv hb
-  run_tac liftM (recordBoundary "EXACT_ORIGINAL_WEIGHTED_INVERSE_AND_CARTAN_SOURCE")
   refine ⟨L₀,gR,gRef,L,LrefExt,hCartanSmooth,hL₀Core,hgRCore,hgRefCore,hL,hLref,hCompact,
     hFred,hRefFred,hRefCoker,hRange,hRefRange,hIndex,hRefIndex,
     R,Rfull,hR,hRfull,hInverse,hRight,hLeft,bound,hBound,hBoundRange,hBoundFull,?_⟩
@@ -387,13 +372,11 @@ theorem the_actual_inverse_and_cartan_corrected_source_enter_one_original_normal
     have hScalar : val (fun q => (S.weight q)⁻¹ • T q) p = (S.weight p)⁻¹ • val T p :=
       (CFCMetricReadout.originalTensorReadout (V := AdjV) (p := 0) ad g p coeff).map_smul _ _
     exact hScalar.trans (by rw [hp, smul_smul, inv_mul_cancel₀ (hPos p).ne', one_smul])
-  run_tac liftM (recordBoundary "SAME_WEIGHTED_PHYSICAL_REALIZATION_AND_NORMALIZED_ZERO_SLOTS")
   intro a Vc Mat I0 W0 r0 A0 chart U read0 dir box
   obtain ⟨Lc,Rc,Uhat,hUhat,h0,hCompactChart,hInside,hρSmooth,hρPos,hφSmooth,hφPos,
       hMap,gram,lower,zero,hGramSmooth,hGramPos,hGram0,hLower,hZero,hOp,hΩ,hChartSolution⟩ :=
     OriginalASDActualInhomogeneousWeakEquationEntersItsNormalizedRegularChart.the_same_original_scalar_solution_and_its_source_enter_the_actual_normalized_regular_chart
       S hGeom hWeight hPos (fun p => (hFrames p).1) (fun p => (hFrames p).2.2.2) Aactual DAactual a
-  run_tac liftM (recordBoundary "ONE_ORIGINAL_NORMALIZED_CHART_FOR_ALL_INVERSE_DATA")
   let coord (x : Vc) := chart a + Lc x
   let phat (x : Vc) := S.weight (chart.symm (coord x))
   let Ω := chart.source ∩ chart ⁻¹' (coord '' Uhat)
@@ -405,7 +388,6 @@ theorem the_actual_inverse_and_cartan_corrected_source_enter_one_original_normal
       (fun Δ => phat x • Rc (read0 (Δ (fun q => (S.weight q)⁻¹ • T q)) (coord x))) hDelta
     exact hPrimal.trans hComparison
   · intro y inv x cartan uval fval
-    run_tac liftM (recordBoundary "ACTUAL_CHART_WITNESSES_AND_POINTWISE_OPERATOR")
     have hu : (fun p : P => val uval p) =ᵐ[μ] (fun p => (encX x).val.ofLp 0 p) :=
       hNormalize 2 (encX x) (readX x) (hPhysX x)
     have hf : (fun p : P => val fval p) =ᵐ[μ] (fun p => (y - gR cartan).val.ofLp 0 p) := by
@@ -414,7 +396,6 @@ theorem the_actual_inverse_and_cartan_corrected_source_enter_one_original_normal
       exact h
     have huMem : MemLp (val uval) 2 μ := (Lp.memLp ((encX x).val.ofLp 0)).ae_eq hu.symm
     have hfMem : MemLp (val fval) 2 μ := (Lp.memLp ((y - gR cartan).val.ofLp 0)).ae_eq hf.symm
-    run_tac liftM (recordBoundary "SAME_CHART_SOLVE_AND_CARTAN_SOURCE_L2_READS")
     refine ⟨hu,hf,?_⟩
     have hNativeWeak (v : Tensor 0) (hv : Test Ω v) :
         MemLp (val v) 2 μ ∧
@@ -427,10 +408,7 @@ theorem the_actual_inverse_and_cartan_corrected_source_enter_one_original_normal
       refine ⟨hvMem,hAdjMem,?_⟩
       exact (restricted_pairing_eq_of_first_ae Ω (val (testAdj v)) hu).trans
         ((hIntegral y).trans (restricted_pairing_eq_of_first_ae Ω (val v) hf).symm)
-    run_tac liftM (recordBoundary "SAME_MEASURED_INHOMOGENEOUS_PAIRING")
     exact hChartSolution uval fval huMem hfMem hNativeWeak
 
-run_cmd recordBoundary "EXACT_CHART_MEMLP_AND_INHOMOGENEOUS_WEAK_PAIRING"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDNativeWeightedInverseSuppliesItsSameRegularChartSolutionAndSource

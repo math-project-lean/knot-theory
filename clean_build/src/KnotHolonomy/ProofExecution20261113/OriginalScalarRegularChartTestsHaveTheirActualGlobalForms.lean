@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalScalarSelfDualNativeGraphHasItsActualCodifferential
-import KnotHolonomy.ProofExecution20261113.FirstCovariantTensor
 
 noncomputable section
 open Set Function MeasureTheory Manifold Bundle

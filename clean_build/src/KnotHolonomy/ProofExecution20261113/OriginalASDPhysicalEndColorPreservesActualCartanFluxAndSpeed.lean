@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceHarmonicColorsHaveTheirActualNativeTimeDerivative
-import KnotHolonomy.ProofExecution20261113.OriginalASDIncomingEndHasItsLiteralUnitParallelCartanSection
-import KnotHolonomy.ProofExecution20261113.OriginalASDScalarEndL2HasItsLiteralBoundaryColors
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndMetricVolumeIsTheLiteralCylinderProduct
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceGreenFluxIsItsPhysicalIncomingCartanTimeAverage
 
 noncomputable section
@@ -22,18 +19,6 @@ universe u
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1389:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_093c610ba655_B1389_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -133,7 +118,6 @@ private def literalOriginalJudgment : Prop :=
           ∫ y : B false, inner ℝ (dF false (y,t.val)) color ∂(μb false)
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -205,7 +189,6 @@ theorem the_same_native_end_time_derivative_has_its_actual_color_norm_and_cartan
       · change ‖F true (y,t.val) - (0 : ℝ) • color‖ =
           ‖v (p true y t) 0 - (0 : ℝ) • ζ (p true y t) 0‖
         simp only [zero_smul,sub_zero,hF,hVal,U.norm_map]
-  run_tac liftM (recordBoundary "ACTUAL_COLOR_ISOMETRY_GIVES_BOTH_POINTWISE_NORM_FORMULAS")
 
   let σ : P → ℝ := fun q =>
     if hq : q ∈ region false then
@@ -253,7 +236,6 @@ theorem the_same_native_end_time_derivative_has_its_actual_color_norm_and_cartan
     exact integral_congr_ae (Eventually.of_forall fun y => hSigmaChart y t)
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_native_end_time_derivative_has_its_actual_color_norm_and_cartan_pairing
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalEndColorPreservesActualCartanFluxAndSpeed

@@ -19,23 +19,6 @@ open scoped BigOperators InnerProductSpace Topology
 
 universe v u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B575:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_77ff5ff89293_B575_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B575" then
-    IO.FS.withFile "B575_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem rankOne_continuous {X V : Type*} [TopologicalSpace X]
     [NormedAddCommGroup V] [InnerProductSpace ℂ V] {x y : X → V}
@@ -146,7 +129,6 @@ theorem original_coordinate_spectral_kernel_has_locally_uniform_majorant :
         (fun q hq => show τ ≤ q.1 from le_of_lt (show τ < q.1 from hq))
     exact ((hLocal z hzτ.le).continuousAt hNeighbor).continuousWithinAt
 
-run_cmd recordBoundary "ACTUAL_LOCALLY_UNIFORM_RANK_ONE_SERIES"
 
 theorem original_spectral_kernel_respects_same_pointwise_range :
   let S4 := S4StereographicMetric.S4;
@@ -184,7 +166,6 @@ theorem original_spectral_kernel_respects_same_pointwise_range :
   rw [sandwich.map_tsum hSum]
   exact tsum_congr hTerm
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_POINTWISE_RANGE"
 
 set_option maxHeartbeats 450000 in
 theorem original_spectral_kernel_integrates_same_heat_operator :
@@ -322,7 +303,6 @@ theorem original_spectral_kernel_integrates_same_heat_operator :
       _ = J (HT t f) := congrArg J (hHeat t ht f).symm
   exact ⟨F, hReads, hToLpF⟩
 
-run_cmd recordBoundary "ACTUAL_NATIVE_L2_HEAT_FROM_SAME_SERIES"
 
 set_option maxHeartbeats 450000 in
 theorem original_twisted_diagonal_integral_is_same_weighted_trace :
@@ -465,8 +445,6 @@ theorem original_twisted_diagonal_integral_is_same_weighted_trace :
         rw [hInv p]
         exact LinearMap.trace_comp_comm' (K t p (g p)).toLinearMap (T (g p)).toLinearMap
 
-run_cmd recordBoundary "ACTUAL_SAME_TWISTED_DIAGONAL_AND_MEASURE_CHANGE"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameCoordinateSpectralHeatKernel

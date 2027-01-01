@@ -1,6 +1,5 @@
 import KnotHolonomy.Dots.Development.SingularAnalysis.CompatibleCoverGaugeDerivative
 import KnotHolonomy.Dots.Development.SingularAnalysis.NormalConeNativeExterior
-import KnotHolonomy.Dots.Development.GaugeGeometry.ManifoldGauge
 
 /-! The genuine full-SU2 gauge transformation of the pulled-back original
 normal reference. The auxiliary holonomy is arbitrary real on the same cover;

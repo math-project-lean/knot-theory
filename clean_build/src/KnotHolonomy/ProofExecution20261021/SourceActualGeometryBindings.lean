@@ -31,11 +31,6 @@ attribute [local instance] BoundaryTransport.boundaryMatrixAddCommGroup
 private abbrev birthTargetResidueInterval (m : ℕ) : Set ℝ :=
   KnotHolonomy.Handoff20261011.birthTargetResidueInterval m
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceActualGeometryBindings.LAST.txt" "SOURCE_ACTUAL_GEOMETRY_START_FIXED_MOVIE_NOT_A_PASS")
-  Lean.logInfo "SOURCE_ACTUAL_GEOMETRY_START_FIXED_MOVIE_NOT_A_PASS"
-
 abbrev sourceK (m : ℕ) : Representative := OrientedDoubleTwistEmbedding.actualRepresentative m
 abbrev targetK (m : ℕ) : Representative := targetRepresentative m
 abbrev actualF (m : ℕ) (hm : 2 ≤ m) :=
@@ -62,11 +57,6 @@ theorem actualMeasure_coordinate_density (m : ℕ) (hm : 2 ≤ m) (nu : ℝ) (z0
     Measure.map (pulledCoordinates (actualF m hm) z0) (actualMeasure m hm nu) =
       (volume : Measure R3).withDensity (pulledCoordinateVolumeDensity (actualF m hm) nu z0) :=
   pulledConeMeasure_map_coordinates (actualF m hm) nu z0
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceActualGeometryBindings.LAST.txt" "SOURCE_ACTUAL_GEOMETRY_MEASURE_DENSITY_DEFINED")
-  Lean.logInfo "SOURCE_ACTUAL_GEOMETRY_MEASURE_DENSITY_DEFINED"
 
 /-- Source and target are real point spaces with their displayed positive measures. -/
 theorem actualF_measurePreserving (m : ℕ) (hm : 2 ≤ m) (nu : ℝ) :
@@ -99,11 +89,6 @@ abbrev actualCoreU (m : ℕ) (hm : 2 ≤ m) (nu : ℝ) (z0 : Circle) :=
 abbrev actualCoreV (m : ℕ) (hm : 2 ≤ m) (nu : ℝ) (z0 : Circle) :=
   compactCoreV (actualF m hm) nu z0
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceActualGeometryBindings.LAST.txt" "SOURCE_ACTUAL_GEOMETRY_WHOLE_NATIVE_CORE")
-  Lean.logInfo "SOURCE_ACTUAL_GEOMETRY_WHOLE_NATIVE_CORE"
-
 /-- The linear carrier is tied below to every actual native SOURCE core value. -/
 def actualCoreToH (m : ℕ) (hm : 2 ≤ m) {nu : ℝ} (hnu : 0 < nu) (z0 : Circle) :
     actualCore m hm nu z0 →ₗ[ℝ] actualH m hm nu :=
@@ -133,11 +118,6 @@ theorem actualCoreV_L2 (m : ℕ) (hm : 2 ≤ m) {nu : ℝ} (hnu : 0 < nu) (z0 : 
   rw [actualCoreToH_native]
   exact compactCoreV_L2 (actualF m hm) hnu z0 u
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceActualGeometryBindings.LAST.txt" "SOURCE_ACTUAL_GEOMETRY_WHOLE_COMPACT_CORE_NATIVE_READBACK_DECLARED")
-  Lean.logInfo "SOURCE_ACTUAL_GEOMETRY_WHOLE_COMPACT_CORE_NATIVE_READBACK_DECLARED"
-
 /-- Exactly the same smooth full endpoint as the fixed marked-model provider. -/
 abbrev actualFull (m : ℕ) (hm : 2 ≤ m) (lam : birthTargetResidueInterval m) :=
   SourceMarkedFamilyAlignment.fixedFull m hm lam
@@ -160,8 +140,4 @@ theorem actualReference_flat (m : ℕ) (hm : 2 ≤ m) (lam : birthTargetResidueI
       (KnotHolonomy.FullContracts20261013.HonestLift.retainedReference m hm lam)).form p = 0
   exact SourceNativePullbackNaturality.framedPullback_retainedReference_flat m hm lam (actualF m hm) sourceWeyl p
 
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceActualGeometryBindings.LAST.txt" "SOURCE_ACTUAL_GEOMETRY_EOF_NOT_HESSIAN_OR_DOMAIN_PASS")
-  Lean.logInfo "SOURCE_ACTUAL_GEOMETRY_EOF_NOT_HESSIAN_OR_DOMAIN_PASS"
 end KnotHolonomy.ProofExecution20261021.SourceActualGeometryBindings

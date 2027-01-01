@@ -13,18 +13,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDScalarFixedBodyCellSuppliesTheSamePeriodicCoefficientsAndCutoff
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1215:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_cbbf1c9f88f6_B1215_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarPeriodicFormalAdjointHasItsActualPrincipalPart
 
@@ -108,7 +96,6 @@ private theorem diagonal_subtraction {A : Type*} [AddCommGroup A] [Module ℝ A]
     -(∑ i : Fin 4, ∑ j : Fin 4, g i j • v i j) :=
   (bodyHaarLemma% "diagonal_subtraction") g v
 
-run_cmd recordBoundary "EXACT_PUBLISHED_PERIODIZATION_AND_HAAR_HELPERS"
 
 private theorem bodyOpenBox_open : IsOpen bodyOpenBox := by
   have hEq : bodyOpenBox =
@@ -138,7 +125,6 @@ private theorem periodize_fixed_cutoff {K U : Set Physical} (hK : IsCompact K)
   filter_upwards [bodyOpenBox_open.mem_nhds hx] with y hy
   exact hClosed y (bodyOpenBox_subset_closedBox hy)
 
-run_cmd recordBoundary "SAME_FIXED_CUTOFF_PERIODIZATION_AND_OPEN_GERM"
 
 set_option linter.unusedTactic false in
 theorem the_same_selected_body_cell_has_its_actual_periodic_coefficients_multipliers_and_cutoff :
@@ -213,7 +199,6 @@ theorem the_same_selected_body_cell_has_its_actual_periodic_coefficients_multipl
     U hU hUBox g lower zero hg hPos hLower hZero principalError ε hε _hSmall hError K hK hKU
   constructor
   · exact periodize_fixed_cutoff hK hKU hUBox
-  run_tac liftM (recordBoundary "EVERY_GIVEN_CUTOFF_PERIODIZED_ON_SAME_CELL")
   obtain ⟨θ, hθ, hθC, hθU, hθRange, hPlateau⟩ := same_actual_cutoff hU hK hKU
   have hInv := same_inverse_is_smooth hg hPos
   have hPrincipal (i j : Fin 4) : ContDiffOn ℝ ∞ (principalError i j) U :=
@@ -251,7 +236,6 @@ theorem the_same_selected_body_cell_has_its_actual_periodic_coefficients_multipl
         _ = ε := one_mul ε
     · have hθzero : θ p = 0 := image_eq_zero_of_notMem_tsupport (fun hp => h (hθU hp))
       simpa [hθzero] using hε.le
-  run_tac liftM (recordBoundary "SAME_SELECTED_OPEN_CELL_AND_UNCHANGED_PRINCIPAL_EPSILON")
   have hLowerBounds (i : Fin 4) :=
     (hb0 i).1.continuous.bounded_above_of_compact_support (hb0 i).2.1
   choose lowerBound hLowerBound using hLowerBounds
@@ -287,14 +271,12 @@ theorem the_same_selected_body_cell_has_its_actual_periodic_coefficients_multipl
       simpa only [hOne, one_smul] using hCx
     simp only [haValue,hbValue,hcValue]
     rw [diagonal_subtraction (fun i j => (g x)⁻¹ i j) (fun i j => delta i (delta j f) x)]
-  run_tac liftM (recordBoundary "EXACT_PRIMAL_OPERATOR_ON_THE_GIVEN_K")
   have hStar :=
     the_actual_periodic_scalar_operator_and_formal_adjoint_have_the_same_second_order_coefficients
       r a b c ha hb hc hPeriodic
   have hBsSmooth (i : Fin 4) : ContDiff ℝ ∞ (bstar i) := hStar.1 i
   have hCsSmooth : ContDiff ℝ ∞ cstar := hStar.2.1
   obtain ⟨M,hM,hBstar,hCstar⟩ := hStar.2.2.2.1
-  run_tac liftM (recordBoundary "SAME_ACTUAL_FORMAL_ADJOINT_COEFFICIENTS")
   choose Au hAuBound hAuRead using fun i j : Fin 4 =>
     bounded_physical_scalar_multiplier r (a i j) (ha i j).continuous ε hε.le (hSmallA i j)
   choose Bu _hBuBound hBuRead using fun i : Fin 4 =>
@@ -303,10 +285,8 @@ theorem the_same_selected_body_cell_has_its_actual_periodic_coefficients_multipl
     bounded_physical_multiplier (bstar i) (hBsSmooth i).continuous M hM (hBstar i)
   obtain ⟨Cu,_,hCuRead⟩ := bounded_physical_multiplier c hc.continuous N hN hBoundC
   obtain ⟨Cs,_,hCsRead⟩ := bounded_physical_multiplier cstar hCsSmooth.continuous M hM hCstar
-  run_tac liftM (recordBoundary "SAME_FIVE_REAL_HAAR_MULTIPLIERS")
   exact ⟨Au,Bu,Bs,Cu,Cs,hAuBound,fun f i j => hAuRead i j f,
     fun f i => hBuRead i f,fun f i => hBsRead i f,hCuRead,hCsRead⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDScalarFixedBodyCellSuppliesTheSamePeriodicCoefficientsAndCutoff

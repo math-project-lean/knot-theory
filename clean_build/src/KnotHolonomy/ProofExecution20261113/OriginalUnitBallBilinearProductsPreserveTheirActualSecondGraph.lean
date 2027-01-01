@@ -54,7 +54,7 @@ def ExpectedActualBilinearMapOfSecondGraphs : Prop :=
             m (p.2.2 i j a) (q.1 a) + m (p.2.1 i a) (q.2.1 j a) +
             (m (p.2.1 j a) (q.2.1 i a) + m (p.1 a) (q.2.2 i j a))
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 4500000
 set_option maxRecDepth 4096
 

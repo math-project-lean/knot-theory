@@ -18,23 +18,6 @@ open MeasureTheory Set Filter
 open scoped _root_.Topology MeasureTheory ContDiff ENNReal NNReal BigOperators Matrix
 
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B383:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a52f62e34440_B383_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B383" then
-    IO.FS.withFile "B383_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev EVolume : Measure E4 := volume
 private abbrev ScalarLp (p : ENNReal) := Lp ℝ p EVolume
@@ -80,7 +63,6 @@ private theorem gradientReadout_norm {m : ℕ} {p : ENNReal} [Fact (1 ≤ p)]
   exact (norm_le_pi_norm (w d j) i).trans
     ((norm_le_pi_norm (w d) j).trans (norm_le_pi_norm w d))
 
-run_cmd recordBoundary "ACTUAL_HOLDER_MULTIPLICATION_AND_GRADIENT_TENSOR_PROJECTIONS_END"
 
 private theorem sum_norm_le_uniform {ι F : Type} [Fintype ι] [SeminormedAddCommGroup F]
     (f : ι → F) (B : ℝ) (hB : ∀ i, ‖f i‖ ≤ B) :
@@ -163,9 +145,7 @@ theorem original_finite_color_coulomb_gradient_perturbation :
     filter_upwards [hCoefficientsZero] with x hx
     simp only [f, hx, zero_mul, Finset.sum_const_zero, Pi.zero_apply]
 
-run_cmd recordBoundary "EXACT_FINITE_COLOR_GRADIENT_OPERATOR_NORM_AND_AE_SUPPORT_END"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateCoulombGradientPerturbation
 

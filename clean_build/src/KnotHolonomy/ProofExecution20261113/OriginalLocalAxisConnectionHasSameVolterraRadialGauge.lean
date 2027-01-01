@@ -11,24 +11,6 @@ set_option maxHeartbeats 6500000
 
 namespace KnotHolonomy.ProofExecution20261113.OriginalLocalAxisConnectionHasSameVolterraRadialGauge
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B867:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_dc82dda8e7ae_B867_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B867" then
-    IO.FS.withFile "B867_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev Domain := S4StereographicMetric.E4
 private abbrev Matrix2 := Matrix (Fin 2) (Fin 2) ℂ
@@ -85,7 +67,6 @@ private theorem rotatedDistance_eq {p : Domain} (hp : normalZ p = 0) (x : Domain
     fin_cases i <;> simp [RoundS4CyclicGeometry.normalRotate, PiLp.sub_apply, hp2, hp3]
   rw [dist_eq_norm,hSub,RoundS4CyclicGeometry.normalRotate_norm,←dist_eq_norm]
 
-run_cmd recordBoundary "ORIGINAL_AXIS_BALL_GEOMETRY"
 
 private theorem smoothMasked {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {O : Set Domain} (hO : IsOpen O) {χ : Domain → ℝ} (hχ : ContDiff ℝ ∞ χ)
@@ -103,7 +84,6 @@ private theorem smoothMasked {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ 
       notMem_support.mp (fun hs => (show y ∉ tsupport χ from hy) (subset_closure hs))
     rw [hzero,zero_smul]
 
-run_cmd recordBoundary "SMOOTH_EXTENSION_BY_EXACT_CUTOFF"
 
 set_option linter.style.haveILetI false in
 theorem the_original_local_axis_connection_has_same_volterra_radial_gauge :
@@ -259,8 +239,6 @@ let start := BoundedContinuousFunction.const (↥time) (1 : K);
     rw [hGauge 1 x hx,hAgree 1 x hx] at h1
     exact ⟨hAxisId,h0,h1⟩
 
-run_cmd recordBoundary "SAME_VOLTERRA_GAUGE_RESTRICTS_TO_ACTUAL_AXIS_BALL"
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalLocalAxisConnectionHasSameVolterraRadialGauge

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalBodyProductH2HasItsActualStrongL2Trace
 import Pro002Resume.ProductL2LinearRead
-import Pro002Resume.ProductL2Profile
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 noncomputable section

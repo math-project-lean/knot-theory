@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalOneTwoEndBoundaryKeepsItsLiteralNativeCollarsAndCubicLattice
-import KnotHolonomy.ProofExecution20261113.CompletionNormalMetricSeam
 
 noncomputable section
 set_option autoImplicit false

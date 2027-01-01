@@ -9,24 +9,13 @@ open Set Function MeasureTheory Filter ContinuousLinearMap
 open KnotHolonomy.ProofExecution20261113.S4StereographicMetric
 open scoped Topology ContDiff MeasureTheory ENNReal InnerProductSpace BigOperators
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalFullAxisOverlapRellich
 universe u v w z
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"AGY14:{stage}:NOT_PASS {stamp}"
-  IO.FS.withFile "AGY14_BOUNDARIES.log" .append fun out => do
-    out.putStrLn message
-    out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private theorem eLpNorm_two_add_le {G : Type*} [NormedAddCommGroup G] {μ : Measure E4}
     {f g : E4 → G} (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
@@ -303,7 +292,6 @@ private structure SmoothPacket (L : Set E4) (μ : Measure E4) (R₀ R₁ : ℝ) 
   deriv : Real.sqrt (∫ x : E4, ‖fderiv ℝ fn x‖ ^ 2 ∂volume) ≤ R₁
 
 
-run_cmd recordBoundary "AGY14_DECL_0_BEGIN"
 
  theorem bounded_compact_full_axis_weak_graph_has_weighted_rellich :
 ∀ (I : Type u),
@@ -454,7 +442,6 @@ run_cmd recordBoundary "AGY14_DECL_0_BEGIN"
   exact ⟨hTot,(totallyBounded_closure.mpr hTot).isCompact_of_isClosed isClosed_closure⟩
 
 
-run_cmd recordBoundary "AGY14_DECL_1_BEGIN"
 
  theorem original_full_axis_graph_cutoff_readout_is_compact :
 ∀ (X : Type u) [NormedAddCommGroup X] [NormedSpace ℝ X],
@@ -500,7 +487,6 @@ run_cmd recordBoundary "AGY14_DECL_1_BEGIN"
   exact ⟨hJcompact, fun Y _ _ R => hJcompact.clm_comp R⟩
 
 
-run_cmd recordBoundary "AGY14_DECL_2_BEGIN"
 
  theorem actual_finite_overlap_read_multiply_return_remainder_is_compact :
 ∀ (X : Type u) (Y : Type v) (I : Type w) [Fintype I]
@@ -529,6 +515,5 @@ run_cmd recordBoundary "AGY14_DECL_2_BEGIN"
 
 
 
-run_cmd recordBoundary "AGY14_SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalFullAxisOverlapRellich

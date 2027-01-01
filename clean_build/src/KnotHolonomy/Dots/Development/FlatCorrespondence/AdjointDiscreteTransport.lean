@@ -1,5 +1,4 @@
 import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveLinearTransport
-import KnotHolonomy.Dots.Development.FlatCorrespondence.AdjointBundle
 import KnotHolonomy.Dots.Development.FlatCorrespondence.ParallelPathLift
 
 /-!

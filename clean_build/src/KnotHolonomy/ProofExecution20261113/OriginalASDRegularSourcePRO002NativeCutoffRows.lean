@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002NativeCutoffs
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002LowRealizations
-import KnotHolonomy.ProofExecution20261113.OriginalASDActualWeightedAtlasAndFredholm
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle

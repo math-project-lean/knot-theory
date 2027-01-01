@@ -1,8 +1,5 @@
 import KnotHolonomy.ProofExecution20261021.Task0608OriginalKernelNativeInput
 import KnotHolonomy.ProofExecution20261021.Task0608LocalWeakPrimitive
-import KnotHolonomy.Dots.Development.FlatCorrespondence.ComplementBasedGauge
-import KnotHolonomy.Dots.Development.FlatCorrespondence.PrimitiveMonodromyCohomology
-import KnotHolonomy.Dots.Development.FlatCorrespondence.OriginalDeRhamEquivalence
 import Mathlib.MeasureTheory.Function.L2Space
 import Batteries.Tactic.OpenPrivate
 

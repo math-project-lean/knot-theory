@@ -1,7 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalGraphLocalizesOnItsExactEndSquareStripPartition
-import KnotHolonomy.ProofExecution20261113.OriginalASDNativeEndCutoffHasItsExactUniformTranslatedStrips
-import KnotHolonomy.ProofExecution20261113.OriginalASDEndSquareCutoffsHaveTheirSameFullAxisFirstAndSecondJets
-import KnotHolonomy.ProofExecution20261113.OriginalASDWeightedScalarCylinderHasCompactLocalizedFirstTimeJets
 import KnotHolonomy.ProofExecution20261113.OriginalASDNormalGraphCommutesWithItsActualTimeTranslation
 
 noncomputable section
@@ -16,18 +13,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDExhaustedEndStripsGiveT
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1340:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c7cbe4cfccc5_B1340_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private abbrev endCut (t : ℝ) : ℝ :=
   Real.sin ((Real.pi / 2) * Real.smoothTransition (t - 2))
@@ -187,7 +172,6 @@ private theorem finite_profile_bound
     _ = (I.card : ℝ) * C := by simp [nsmul_eq_mul]
     _ ≤ 2 * C := mul_le_mul_of_nonneg_right (by exact_mod_cast hOverlap (Finset.range n) t) hC
 
-run_cmd recordBoundary "ORIGINAL_FINITE_STRIP_TELESCOPES_AND_OVERLAP_DOMINATION"
 
 private abbrev Cylinder (V : Type u) [NormedAddCommGroup V] :=
   Lp (α := ℝ) V 2 (volume : Measure ℝ)
@@ -327,7 +311,6 @@ private theorem scalar_multiplier_limit {V : Type u}
   refine hNorm.congr (fun n => ?_)
   exact eLpNorm_congr_ae ((finite_sum_multiplier_read a M hM f n).sub (hMlim f)).symm
 
-run_cmd recordBoundary "ACTUAL_MULTIPLIER_FINITE_SUMS_CONVERGE_STRONGLY_IN_L2"
 private abbrev ZeroBeforeCut {V : Type u} [NormedAddCommGroup V]
     (f : Cylinder V) : Prop :=
   ∀ᵐ t : ℝ ∂(volume : Measure ℝ), t < 2 → f t = 0
@@ -494,7 +477,6 @@ theorem the_same_normal_end_strips_sum_to_their_actual_sine_cutoff_and_compact_c
     simp_rw [hGin p]
     simp only [sub_apply, smul_apply,
       ContinuousLinearMap.comp_apply,Finset.sum_sub_distrib,Finset.smul_sum]
-  run_tac liftM (recordBoundary "STRONG_L2_LIMIT_OF_THE_SAME_GSTRIP")
 
   have hLimit (p : Fin 2) (P : L →L[ℂ] L) (f y : L) (w : ℕ → L)
       (hW : Tendsto w atTop (𝓝 y)) (hEq : ∀ n, P (G p f n) = w n) :
@@ -574,7 +556,6 @@ theorem the_same_normal_end_strips_sum_to_their_actual_sine_cutoff_and_compact_c
       exact (hGout p m).2.2.2.2.2)
     rw [hNeg] at h
     exact h
-  run_tac liftM (recordBoundary "ALL_SAME_GLOBAL_GRAPH_SLOTS_AND_BOTH_DRIFT_SIGNS")
 
   have hZero (p : Fin 2) (j : Fin 3) (f : L) : ZeroBeforeCut (M p j f) := by
     filter_upwards [hM p j f] with t ht ht2
@@ -643,7 +624,5 @@ theorem the_same_normal_end_strips_sum_to_their_actual_sine_cutoff_and_compact_c
       (cutoff_derivs_compact p).2 (C2 p) (hRead2 p)
     exact ⟨h1.2,h1.1,h2.1⟩
 
-run_cmd recordBoundary "ACTUAL_GLOBAL_CUTOFF_STRONG_LIMIT_GRAPH_AND_COMPACTNESS"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDExhaustedEndStripsGiveTheirExactGlobalCutoffGraph

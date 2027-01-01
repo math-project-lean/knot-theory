@@ -27,23 +27,6 @@ attribute [local instance]
 namespace KnotHolonomy.ProofExecution20261113.S4SameNativeDiracGradedCoordinateHeatKernel
 universe u v
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B612:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_129db5efa0c8_B612_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B612" then
-    IO.FS.withFile "B612_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Half (n : ℕ) := EuclideanSpace ℂ (Fin n)
 private abbrev Joined (n : ℕ) := EuclideanSpace ℂ (Fin (n + n))
@@ -104,7 +87,6 @@ private theorem coordinateGrade_readout {B : Type*} [MeasurableSpace B] (μ : Me
       rw [LM.map_neg, hNeg]
     _ = coordinateGrade n Xi (J z p) := by rw [hRight, coordinateGrade_apply]
 
-run_cmd recordBoundary "FINITE_GRADE_AND_L2_NEGATION_READY"
 
 theorem same_native_dirac_heat_kernel_has_literal_coordinate_grading :
   let S4 := S4StereographicMetric.S4;
@@ -310,12 +292,10 @@ theorem same_native_dirac_heat_kernel_has_literal_coordinate_grading :
   letI : BorelSpace S4 := S4RoundVolume.borelSpace
   letI : IsFiniteMeasure ν := S4OutwardRoundVolumeMeasure.roundVolume_finite_open_positive.1
   classical
-  run_tac do liftM (recordBoundary "ORIGINAL_NATIVE_GRADED_INPUTS_READY")
   have hOriginal :=
     S4SameNativeDiracContinuousSpectralHeatKernel.same_native_dirac_heat_has_continuous_pointwise_range_kernel
       E A hA hC hHermitian gSP gSM iSP iSM TP TM D hMaxP hMaxM hSplit
       hNormP hNormM hInnerP hInnerM hComplete ι b ev Ccount HT hGraph hCcount hCount hHeatCoeff
-  run_tac do liftM (recordBoundary "ACTUAL_B606_SAME_HEAT_WITNESS_READY")
   obtain ⟨n, IP, IM, JP, JM, PP, PM, cP, bP, cM, bM, eP, eM, LP, LM, Xi, J, P, hCoordinates⟩ :=
     hOriginal
   obtain ⟨hJP, hJM, hPP, hPM, hIP, hIM, hSmoothJP, hSmoothJM,
@@ -323,7 +303,6 @@ theorem same_native_dirac_heat_kernel_has_literal_coordinate_grading :
       hJ, hJRaw, hAddP, hScalarP, hAddM, hScalarM, hBasisHeat⟩ := hCoordinates
   obtain ⟨σP, σM, C₀, m, hC₀, hσP, hσM, hSmooth, hContinuous, hAE, hSize, hBasisFixed,
       hMajorant, hKernelContinuous, hRange, hIntegral⟩ := hBasisHeat
-  run_tac do liftM (recordBoundary "ACTUAL_B606_COORDINATE_AND_KERNEL_FIELDS_READY")
   have hGradeRead := coordinateGrade_readout ν n Xi LP LM J Γ hΓ hJ
   exact ⟨n, IP, IM, JP, JM, PP, PM, cP, bP, cM, bM, eP, eM, LP, LM, Xi, J, P,
     hJP, hJM, hPP, hPM, hIP, hIM, hSmoothJP, hSmoothJM, hEncP, hEncM, hBlock, hSelf,
@@ -334,7 +313,5 @@ theorem same_native_dirac_heat_kernel_has_literal_coordinate_grading :
     fun p => coordinateGrade_commutes n Xi (P p) (PP p) (PM p) (hBlock p),
     hGradeRead⟩
 
-run_cmd recordBoundary "SAME_NATIVE_HEAT_AND_LITERAL_GRADING_READY"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameNativeDiracGradedCoordinateHeatKernel

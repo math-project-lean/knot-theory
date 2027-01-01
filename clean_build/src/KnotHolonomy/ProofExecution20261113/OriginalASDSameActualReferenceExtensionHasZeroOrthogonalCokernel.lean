@@ -6,7 +6,6 @@ import KnotHolonomy.ProofExecution20261113.OriginalASDSameSmoothReferenceCokerne
 import KnotHolonomy.ProofExecution20261113.OriginalASDActualReferenceCokernelEndModesSupplyGlobalEnergyInputs
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceHarmonicEnergyVanishesFromActualTemporalDecay
 import KnotHolonomy.ProofExecution20261113.OriginalASDReferenceParallelScalarVanishesOnTheActualComplement
-import KnotHolonomy.ProofExecution20261113.OriginalASDBothActualEndsHaveInfiniteVolumeTails
 
 noncomputable section
 open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.KnotType KnotHolonomy.Dots.SharedGeometry KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofContracts20261013.ModuliFourGeometry ASDSectors KnotHolonomy.Dots.Development.ImmersedCobordism KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
@@ -30,18 +29,6 @@ set_option backward.isDefEq.respectTransparency false
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1404:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_a12db7cbfaf2_B1404_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -192,7 +179,6 @@ private def literalOriginalJudgment : Prop :=
         LrefExt.rangeᗮ = ⊥ ∧ ∀ y : Y, y ∈ LrefExt.rangeᗮ → y = 0
 
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -241,7 +227,6 @@ theorem the_actual_extended_reference_scalar_operator_has_trivial_orthogonal_cok
     have hEmpty : tail = ∅ := Set.not_nonempty_iff_eq_empty.mp h
     simp [hEmpty] at hInfinite
   obtain ⟨a0,_⟩ := hNonempty
-  run_tac liftM (recordBoundary "ACTUAL_OUTGOING_TAIL_SUPPLIES_A_COMPLEMENT_POINT")
   have hNormalized :=
     OriginalASDReferenceCokernelSuppliesItsActualNormalizedGreenTests.the_actual_reference_cokernel_supplies_the_same_normalized_weak_equation_and_cartan_test
       S hGeom hRegular hAdj hTan Y hY X liftCore readY cR Nref gRef LrefExt
@@ -249,7 +234,6 @@ theorem the_actual_extended_reference_scalar_operator_has_trivial_orthogonal_cok
   have hKill (y : Y) (hy : y ∈ LrefExt.rangeᗮ) : y = 0 := by
     let v₀ : Tensor := fun p => ((φ p)^2)⁻¹ • readY y p
     have hTests := (hNormalized.2.2.2 y hy).1
-    run_tac liftM (recordBoundary "SAME_ORTHOGONAL_Y_AND_NORMALIZED_NATIVE_TESTS")
     have hAxisLifts :=
       OriginalASDSameReferenceCokernelHasEveryActualFullAxisLocalLift.the_same_measured_reference_cokernel_supplies_every_original_uniformizing_local_lift
         S hGeom hRegular hAdj hTan Y hY a0 readY y (hReadY y) hTests
@@ -259,13 +243,11 @@ theorem the_actual_extended_reference_scalar_operator_has_trivial_orthogonal_cok
     obtain ⟨T,hSmooth,hOrbifold,hValue,_⟩ :=
       OriginalASDSameLocalCokernelRepresentativesGlueAcrossTheActualAtlas.the_actual_local_smooth_representatives_glue_to_one_native_full_axis_scalar
         S hGeom v₀ hOrdinarySections hAxisLifts
-    run_tac liftM (recordBoundary "SAME_RECIPROCAL_FIELD_GLUED_ON_ENTIRE_ATLAS")
     obtain ⟨_,hWeightedT,_,hHarmonic,_,hCartan,hDetect⟩ :=
       OriginalASDSameSmoothReferenceCokernelSuppliesHarmonicAndZeroCartanData.the_same_native_smooth_representative_has_the_original_harmonic_equation_and_zero_cartan_pairing
         S hGeom hRegular hAdj hTan Y hY X liftCore readY cR Nref gRef LrefExt
           hReadY hReadRef hReadCartan hLref y hy T hSmooth hValue
     have hHarmonicAE : ∀ᵐ p ∂μ, Δ T p 0 = 0 := Filter.Eventually.of_forall hHarmonic
-    run_tac liftM (recordBoundary "SAME_GLOBAL_T_HARMONIC_WEIGHTED_AND_ZERO_CARTAN_PAIRING")
     obtain ⟨c,speed,hDecomposition,hZetaBound,hCorrectedL2,hSpeedNonnegative,hSpeedL2,hSpeedAtEnd,_,_⟩ :=
       OriginalASDActualReferenceCokernelEndModesSupplyGlobalEnergyInputs.the_same_reference_harmonic_field_and_zero_cartan_pairing_supply_the_actual_global_energy_inputs
         S hAdj hTan hGeom hFlat hRegular region r hOpen hDisj hRegion hTime hTimeMeas hν z0
@@ -273,14 +255,12 @@ theorem the_actual_extended_reference_scalar_operator_has_trivial_orthogonal_cok
           γ hγ hδ hGap hFreqZero hGapAll T hSmooth hOrbifold hHarmonicAE hWeightedT
           hc hNormR hLead ζ hζSmooth hζGrad hζValue hcRZero hcRGrad hcROff hcROn hCartan
     let corrected : Tensor := T - c • cR
-    run_tac liftM (recordBoundary "SAME_END_MODES_SELECT_CORRECTION_AND_SPEED")
     have hEnergy :=
       OriginalASDReferenceHarmonicEnergyVanishesFromActualTemporalDecay.the_same_harmonic_reference_scalar_has_zero_native_energy_from_temporal_shell_decay
         S hTan hAdj hGeom region r hOpen hDisj hRegion hTime hTimeMeas
           T corrected ζ c hDecomposition hZetaBound hSmooth hOrbifold
           hCorrectedL2 hHarmonicAE speed hSpeedNonnegative hSpeedL2 hSpeedAtEnd
     have hGradZero := hEnergy.2.2.2.2
-    run_tac liftM (recordBoundary "SAME_NATIVE_REFERENCE_ENERGY_ZERO")
     have hTzero :=
       (OriginalASDReferenceParallelScalarVanishesOnTheActualComplement.the_same_zero_energy_reference_scalar_vanishes_using_the_actual_outgoing_infinite_tail
         S hGeom region r hOpen hDisj hRegion hTime hTimeMeas T corrected ζ c
@@ -289,7 +269,6 @@ theorem the_actual_extended_reference_scalar_operator_has_trivial_orthogonal_cok
   exact ⟨(Submodule.eq_bot_iff _).mpr hKill, hKill⟩
 
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_actual_extended_reference_scalar_operator_has_trivial_orthogonal_cokernel
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameActualReferenceExtensionHasZeroOrthogonalCokernel

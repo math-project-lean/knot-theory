@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261018.Task0302UniformPhaseBowlAvoidance
-import KnotHolonomy.ProofExecution20261018.Task0302CollaredPhaseHomotopy
 
 /-!
 # Actual finite-width raw phase to the collared standard phase

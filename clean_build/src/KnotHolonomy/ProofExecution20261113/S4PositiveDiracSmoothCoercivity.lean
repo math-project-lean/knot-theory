@@ -1,9 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.S4PositiveDiracIntegratedEnergy
 import KnotHolonomy.ProofExecution20261113.S4DiracGreenFlux
-import KnotHolonomy.ProofExecution20261113.S4TwistedDiracSmooth
-import KnotHolonomy.ProofExecution20261113.S4PositiveDiracSquareRoundASD
-import KnotHolonomy.ProofExecution20261113.S4ClosedRoundDivergenceIntegral
-import KnotHolonomy.ProofExecution20261113.S4RoundVolume
 
 noncomputable section
 
@@ -50,23 +46,6 @@ universe u
 
 private abbrev S4 := S4StereographicMetric.S4
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B223:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_ffd668b54e8a_B223_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B223" then
-    IO.FS.withFile "B223_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 theorem twistedPlus_smooth_energy_and_coercive_of_roundASD :
   ∀ (E : ASDSectors.NativeSU2Bundle.{u} S4)
@@ -173,7 +152,5 @@ theorem twistedPlus_smooth_energy_and_coercive_of_roundASD :
   rw [hExact]
   exact le_add_of_nonneg_left hNonnegative
 
-run_cmd recordBoundary "SMOOTH_COERCIVE_ESTIMATE_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4PositiveDiracSmoothCoercivity

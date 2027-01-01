@@ -8,7 +8,7 @@ open Set Filter Function MeasureTheory Manifold Bundle KnotHolonomy.Unknotting.K
 open scoped _root_.Topology ContDiff Manifold BigOperators ENNReal Pointwise
 set_option autoImplicit false
 set_option linter.style.haveILetI false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 380000
@@ -18,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDSameFullAxisScalarDesce
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1151:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2a3db715bbee_B1151_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 
 open KnotHolonomy.ProofExecution20261113.OriginalASDScalarFullAxisCutoffsDescendAcrossTheActualAtlas
@@ -100,7 +88,6 @@ private theorem weighted_jets_zero_on_open
 
 end Locality
 
-run_cmd recordBoundary "ORIGINAL_NATIVE_JETS_ZERO_ON_OPEN_ZERO_GERM"
 
 attribute [local instance] originalCoverAdjointNormedGroup originalCoverAdjointNormedSpace
   originalCoverTensorNormedGroup originalCoverTensorNormedSpace
@@ -118,7 +105,6 @@ private def ordinaryJetNorm (θ : M4 → V0) (z : M4) : ℝ :=
   ‖θ z‖ + (∑ i : Fin 4, ‖fderiv ℝ θ z (dir i)‖) +
     ∑ i : Fin 4, ∑ k : Fin 4, ‖fderiv ℝ (fun x => fderiv ℝ θ x (dir k)) z (dir i)‖
 
-run_cmd recordBoundary "ORDINARY_JET_NORM_DEFINED"
 
 private theorem ordinaryJetNorm_nonneg (θ : M4 → V0) (z : M4) :
     0 ≤ ordinaryJetNorm θ z := by
@@ -141,7 +127,6 @@ private theorem ordinaryJetNorm_zero_off {θ : M4 → V0} {Q : Set M4}
     rw [h₂ k, zero_apply, norm_zero]
   simp only [ordinaryJetNorm, h₀, norm_zero, hx, hxx, Finset.sum_const_zero, add_zero]
 
-run_cmd recordBoundary "ORDINARY_JET_NORM_ZERO_OFF_COMPACT"
 
 private theorem lp_sum_le {ι : Type*} [Fintype ι] {μ : Measure M4}
     (f : ι → M4 → ℝ) : eLpNorm (fun z => ∑ i, f i z) 2 μ ≤ ∑ i, eLpNorm (f i) 2 μ := by
@@ -196,7 +181,6 @@ private theorem continuous_jet_sum_lp {E : Type*} [NormedAddCommGroup E]
     eLpNorm_add_le (by norm_num)
   exact h012.trans (add_le_add (h01.trans (add_le_add hLp₀.le hLp₁)) hLp₂)
 
-run_cmd recordBoundary "LP_SUM_OF_ACTUAL_NORMS"
 
 set_option maxHeartbeats 900000 in
 private theorem ordinary_jet_lp (θ : M4 → V0) (hθ : ContDiff ℝ ∞ θ)
@@ -217,7 +201,6 @@ private theorem ordinary_jet_lp (θ : M4 → V0) (hθ : ContDiff ℝ ∞ θ)
   exact continuous_jet_sum_lp hQ θ D DD hθ.continuous
     (fun i => (d₁ i).continuous) (fun i k => (d₂ i k).continuous)
 
-run_cmd recordBoundary "ORDINARY_COVER_SUPPORT_AND_L2_TRIANGLE"
 
 set_option maxHeartbeats 500000 in
 private theorem squared_lintegral_eq {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E]
@@ -262,7 +245,6 @@ private theorem squared_cover_integral_controls_norm
     _ = _ := lintegral_const_mul' _ _ (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
 
 end ScalarAnalysis
-run_cmd recordBoundary "L2_FROM_LITERAL_SQUARED_INTEGRAL"
 
 
 
@@ -321,7 +303,6 @@ private theorem original_volume_transfer_on_chart
     rw [hz, lintegral_zero_measure]
     exact zero_le
 
-run_cmd recordBoundary "ORIGINAL_GLOBAL_VOLUME_FROM_SAME_ADAPTED_CHART"
 
 
 theorem the_actual_smooth_full_axis_scalar_value_has_its_same_native_H2_core_and_norm_bound :
@@ -517,8 +498,6 @@ theorem the_actual_smooth_full_axis_scalar_value_has_its_same_native_H2_core_and
   intro j
   exact (hJ j).2.trans (mul_le_mul' le_rfl hWnorm)
 
-run_cmd recordBoundary "SAME_ORIGINAL_H2_CORE_AND_ITS_THREE_NORMS"
 #print axioms the_actual_smooth_full_axis_scalar_value_has_its_same_native_H2_core_and_norm_bound
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDSameFullAxisScalarDescentsEnterTheMeasuredH2Core

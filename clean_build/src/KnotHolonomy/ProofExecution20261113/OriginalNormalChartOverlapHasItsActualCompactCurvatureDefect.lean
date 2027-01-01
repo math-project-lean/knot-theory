@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalCompletedNormalConnectionHasItsActualCompactChartCurvature
-import KnotHolonomy.ProofExecution20261113.CompletionScalarNormalReadout
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 

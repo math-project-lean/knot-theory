@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDEndFrobeniusHasItsSmoothEquivariantSU2Retraction
-import KnotHolonomy.ProofExecution20261113.OriginalASDPhysicalGaugeWeightedCore
 
 noncomputable section
 open Set Function MeasureTheory Filter ContinuousLinearMap KnotHolonomy.FullContracts20261013 KnotHolonomy.ProofExecution20261113

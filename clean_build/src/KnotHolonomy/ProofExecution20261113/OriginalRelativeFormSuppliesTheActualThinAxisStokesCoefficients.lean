@@ -22,17 +22,6 @@ private abbrev ThreeForm := X [⋀^Fin 3]→L[ℝ] ℂ
 private abbrev b (i : Fin 4) : X := EuclideanSpace.single i (1 : ℝ)
 private abbrev coord (i : Fin 4) : X →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 4 => ℝ) i
 
-private def recordBoundary (label : String) : IO Unit := do
-  let message := s!"B858:{label}:NOT_PASS {← IO.monoMsNow}"
-  let e ← IO.getStderr
-  e.putStrLn message
-  e.flush
-  if (← IO.Process.getCurrentDir).fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_b294d5bed6b6_B858_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev normal (x : X) : ℂ := (x 2 : ℂ) + (x 3 : ℂ) * Complex.I
 private abbrev radius (x : X) : ℝ := ‖normal x‖
@@ -153,7 +142,6 @@ private theorem relative_swap12 (a M : OneForm) (x : X) (i j k : Fin 4) :
   simp only [smul_neg]
   abel
 
-run_cmd recordBoundary "LITERAL_RELATIVE_COEFFICIENTS_ARE_ANTISYMMETRIC"
 
 private abbrev Triple := Fin 4 → Fin 4 → Fin 4 → ℂ
 
@@ -247,7 +235,6 @@ private theorem bundle_basis (P : Triple) (h01 : ∀ i j k, P i j k = -P j i k)
         simp only [tripleSum, Finset.smul_sum, smul_smul, mul_assoc]
     _ = _ := by simp only [basis_sum]
 
-run_cmd recordBoundary "ACTUAL_CONTINUOUS_ALTERNATING_TRILINEAR_FORM_AND_ORDERED_BASIS"
 
 private abbrev flatCurvature (A : OneForm) (i j : Fin 4) (x : X) : KMat :=
   dir i (A j) x - dir j (A i) x + A i x * A j x - A j x * A i x
@@ -343,10 +330,8 @@ private theorem original_divergence {V : Set X} (hV : IsOpen V) (A M : OneForm)
   rw [signed_divergence]
   simpa only [flat_relative, flat_wedge] using hd
 
-run_cmd recordBoundary "B831_DIVERGENCE_HAS_THE_ACTUAL_B846_SIGNS"
 
 
-run_cmd recordBoundary "EXACT_PUBLIC_TYPE_BEGIN"
 
 theorem the_original_relative_form_supplies_the_actual_thin_axis_stokes_coefficients :
 let E4 := S4StereographicMetric.E4;
@@ -462,7 +447,5 @@ let wedge := fun (A : OneForm) (x : E4) => (2 : ℂ) * Matrix.trace
         Finset.sum_congr rfl fun i _ => congrArg (fun f : X → ℂ => dir i f y) (hSign i)
       _ = _ := original_divergence hV A M (fun i => (hSmooth i).2.1) hM y hy
 
-run_cmd recordBoundary "ORIGINAL_ALTERNATING_FORM_AND_SIGNED_DIVERGENCE_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.OriginalRelativeFormSuppliesTheActualThinAxisStokesCoefficients

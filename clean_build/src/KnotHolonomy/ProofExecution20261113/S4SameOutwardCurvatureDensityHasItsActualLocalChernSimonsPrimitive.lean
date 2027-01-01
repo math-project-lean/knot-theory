@@ -17,17 +17,6 @@ universe u
 
 open Module S4StereographicMetric
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B792:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_6d594514beaa_B792_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
 private theorem projected_ambient_chart (c : Bool) (x v : E4) :
     S4NativeProjectedConnection.tangentProjection (sphereMap c x) (ambientDerivative c x v) =
       nativeTangent c x v := by
@@ -90,8 +79,6 @@ private theorem original_volume_on_chart_columns (c : Bool) (x : E4) :
     B.det_self]
   simp
 
-run_cmd recordBoundary "ORIGINAL_OUTWARD_VOLUME_ON_THE_NATIVE_COLUMNS"
-run_cmd recordBoundary "ORIGINAL_PUBLIC_TYPE_BEGIN"
 
 set_option linter.unusedTactic false in
 theorem the_same_outward_curvature_density_has_its_actual_local_chern_simons_primitive :
@@ -146,7 +133,6 @@ let wedge := fun (a p : S4) (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E
   ∀ x ∈ O,
     dCS x = ((S4StereographicMetric.conformalFactor x ^ 4 : ℝ) : ℂ) * density (q x)
 := by
-  run_tac do liftM (recordBoundary "ORIGINAL_PROOF_ENTER")
   intro E A hA hC S4 V K wedge wedgeForm density hWedge hDensity a c E4 Mat b q O col Γ d dc da cubic CS dCS
   have hO : IsOpen O :=
     (S4LocalTwistedCharts.fundamentalChart E a).open_baseSet.preimage (sphereMap_smooth c ∞).continuous
@@ -173,7 +159,6 @@ let wedge := fun (a p : S4) (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E
     have hRawSmooth : ContDiffOn ℝ ∞ (gammaRaw i) O :=
       (hBivector.1 i).comp hSliceSmooth.contDiffOn hSlice
     rwa [hRaw i] at hRawSmooth
-  run_tac do liftM (recordBoundary "ACTUAL_B765_AND_SAME_NATIVE_CONNECTION")
 
   let F (i j : Fin 4) (x : E4) : Mat := da i j x + Γ i x * Γ j x - Γ j x * Γ i x
   have hCurvature (x : E4) (hx : x ∈ O) (i j : Fin 4) :
@@ -184,7 +169,6 @@ let wedge := fun (a p : S4) (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E
         gammaRaw j x * gammaRaw i x at hg
     rw [hTangent i, hTangent j, hRaw i, hRaw j] at hg
     exact hg
-  run_tac do liftM (recordBoundary "SAME_B210_CURVATURE_IN_ALL_COORDINATE_DIRECTIONS")
   have hCS :=
     OriginalFourDimensionalChernSimonsDifferential.the_original_chern_simons_differential_is_the_curvature_square
       O Γ hO hGamma
@@ -205,7 +189,5 @@ let wedge := fun (a p : S4) (hp : p ∈ (S4LocalTwistedCharts.fundamentalChart E
         density (q x) := hDensity (q x) (fun i => col i x)
     _ = _ := congrArg (fun t : ℝ => (t : ℂ) * density (q x)) (original_volume_on_chart_columns c x)
 
-run_cmd recordBoundary "SAME_LOCAL_CHERN_SIMONS_AND_OUTWARD_DENSITY_KERNEL_CHECKED"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameOutwardCurvatureDensityHasItsActualLocalChernSimonsPrimitive

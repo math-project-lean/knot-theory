@@ -2,7 +2,6 @@ import KnotHolonomy.ProofContracts20261013.ClassicalPairing
 import KnotHolonomy.ProofContracts20261013.ClassicalGenus
 import KnotHolonomy.ProofContracts20261013.ClassicalSpectral
 import KnotHolonomy.Handoff20261011.IntegralHurewiczSphereOutwardAtlas
-import KnotHolonomy.Handoff20261011.IntegralHurewiczGaussParameter
 import KnotHolonomy.Handoff20261011.IntegralHurewiczGaussSigns
 
 /-! Numbered, transparent conditional theorem contracts for 03.01--03.06.

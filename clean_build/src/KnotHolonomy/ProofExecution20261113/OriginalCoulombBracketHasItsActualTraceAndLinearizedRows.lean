@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.OriginalFirstWeakGraphHasItsActualMixedGaugeMultiplications
-import KnotHolonomy.ProofExecution20261113.OriginalUnitBallSecondWeakJetsHaveTheirActualContinuousRepresentative
 import KnotHolonomy.ProofExecution20261113.OriginalUnitBallGaugeResidualHasItsActualSignedRows
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
@@ -78,7 +77,7 @@ open private memLp_of_continuous tendsto_toLp smooth_weak from
 open private directional_product from
   KnotHolonomy.ProofExecution20261113.OriginalUnitBallStrongWeakJetsHaveTheirActualBilinearRows
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 
 private theorem actual_trace_domain_is_first_rows

@@ -12,18 +12,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 22000000
 namespace KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsRestrictUniquelyToTheSameSmallerChart
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let msg := s!"B1442:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn msg
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_34aeee7acb24_B1442_BOUNDARIES.log" .append fun out => do
-      out.putStrLn msg
-      out.flush
-
-run_cmd recordBoundary "ACTUAL_IMPORTS_READY"
 
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev Word := List (Fin 4)
@@ -47,7 +35,6 @@ private theorem restrict_read_clm {F : Type*} [NormedAddCommGroup F] [NormedSpac
   refine ⟨R,fun f => Lp.coeFn_LpToLpOfMeasureLeSMul (by simp) h' f,fun f => ?_⟩
   exact (R.le_opNorm f).trans (by simpa only [one_mul] using (mul_le_mul_of_nonneg_right hR (norm_nonneg f)))
 
-run_cmd recordBoundary "ACTUAL_CONTRACTIVE_RESTRICTION_OF_THE_SAME_L2_FUNCTION"
 
 section Pairings
 
@@ -82,7 +69,6 @@ private theorem test_derivative {O : Set E4} {v : E4 → F} (hv : Test O v) (i :
   have hs : tsupport (D i v) ⊆ tsupport v := tsupport_fderiv_apply_subset ℝ (dir i)
   exact ⟨d_smooth hv.1 i,hv.2.1.of_isClosed_subset (isClosed_tsupport _) hs,hs.trans hv.2.2⟩
 
-run_cmd recordBoundary "SAME_COMPACT_TEST_AND_DERIVATIVE_IN_THE_RESTRICTED_MEASURE"
 
 private theorem ae_eq_of_forall_test_pairing_eq [CompleteSpace F] {B : Set E4} (hB : IsOpen B)
     {a b : E4 → F} (ha : MemLp a 2 ((volume : Measure E4).restrict B))
@@ -128,7 +114,6 @@ private theorem ae_eq_of_forall_test_pairing_eq [CompleteSpace F] {B : Set E4} (
 
 end Pairings
 
-run_cmd recordBoundary "EQUALITY_OF_SAME_L2_SLOTS_FROM_ALL_COMPACT_TESTS"
 
 set_option linter.unusedTactic false in
 theorem the_same_ordered_weak_jets_restrict_contractively_and_are_determined_by_the_same_zero_slot :
@@ -171,7 +156,6 @@ theorem the_same_ordered_weak_jets_restrict_contractively_and_are_determined_by_
       ← pair_restrict hSub hTest.2.2, ← pair_restrict hSub (test_derivative hTest i).2.2]
     exact hWeak
   refine ⟨R,hBound,hRead,hRestricted,?_⟩
-  run_tac liftM (recordBoundary "SAME_CONTRACTIVE_MAP_PRESERVES_THE_WHOLE_WEAK_GRAPH")
   intro m n x y hx hy hZero w hm hn
   have hSmaller := hRestricted m x hx
   induction w with
@@ -190,7 +174,6 @@ theorem the_same_ordered_weak_jets_restrict_contractively_and_are_determined_by_
     rw [hPrev] at hxWeak
     exact hxWeak.trans hyWeak.symm
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_ordered_weak_jets_restrict_contractively_and_are_determined_by_the_same_zero_slot
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDOrderedWeakJetsRestrictUniquelyToTheSameSmallerChart

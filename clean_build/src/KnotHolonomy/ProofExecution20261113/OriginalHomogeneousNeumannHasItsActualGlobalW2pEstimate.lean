@@ -7,7 +7,7 @@ noncomputable section
 open Filter Set MeasureTheory
 open scoped _root_.Topology MeasureTheory ContDiff BigOperators ENNReal NNReal InnerProductSpace Matrix
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 12000000
@@ -16,12 +16,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalHomogeneousNeumannHasItsAc
 
 open scoped BigOperators InnerProductSpace
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let out ← IO.getStderr
-  out.putStrLn s!"B1044:{stage}:NOT_PASS"
-  out.flush
-
-run_cmd recordBoundary "ACTUAL_B1034_B1037_B973_B1033"
 
 private abbrev E := S4StereographicMetric.E4
 private abbrev b := S4StereographicMetric.basis
@@ -583,7 +577,6 @@ private theorem lower_order {p : ℝ} (hp : 2 < p) (ε : ℝ) (hε : 0 < ε) :
       rw [← mul_assoc, add_comm]
       exact add_le_add (mul_le_mul_of_nonneg_right hqε hN) le_rfl
 
-run_cmd recordBoundary "ACTUAL_HAAR_AFFINE_MEANS_AND_FTC"
 
 private abbrev Iso := E ≃ₗᵢ[ℝ] E
 private abbrev cn : Fin 4 := 3
@@ -861,6 +854,5 @@ let E4 := S4StereographicMetric.E4;
   rw [← hYeq]
   exact hEnd
 
-run_cmd recordBoundary "SAME_UNIT_BALL_GLOBAL_W2P_AND_L2_REMAINDER"
 
 end KnotHolonomy.ProofExecution20261113.OriginalHomogeneousNeumannHasItsActualGlobalW2pEstimate

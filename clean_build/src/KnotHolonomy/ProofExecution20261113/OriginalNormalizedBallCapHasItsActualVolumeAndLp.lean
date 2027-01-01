@@ -32,7 +32,7 @@ open private splitCoordinates from
 open private collar_continuous from
   KnotHolonomy.ProofExecution20261113.OriginalNormalZeroBallJetsHaveTheirActualFlatCapRows
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxRecDepth 4096
 set_option maxHeartbeats 3500000
 set_option synthInstance.maxHeartbeats 150000

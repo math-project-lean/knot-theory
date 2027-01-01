@@ -1,7 +1,6 @@
 import KnotHolonomy.ProofContracts20261013.ClassicalTaskContracts
 import KnotHolonomy.Handoff20261011.ActualTargetBirthInputs
 import KnotHolonomy.Handoff20261011.ActualTargetBirthAbelianChamber
-import KnotHolonomy.Family.PresentationAbelianization
 import Mathlib.Algebra.Algebra.Tower
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib.Analysis.Complex.Exponential

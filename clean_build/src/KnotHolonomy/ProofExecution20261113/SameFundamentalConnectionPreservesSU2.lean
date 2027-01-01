@@ -23,20 +23,6 @@ universe u v
 open Set Filter Manifold Bundle
 open scoped Topology Manifold ContDiff Matrix.Norms.Operator InnerProductSpace Matrix
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B554:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_450261a0f819_B554_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B554" then
-    IO.FS.withFile "B554_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev Model := EuclideanSpace ℝ (Fin 4)
 private abbrev Fiber := EuclideanSpace ℂ (Fin 2)
@@ -127,7 +113,6 @@ private theorem traceZeroDet (C : Mat) (hC : Matrix.trace C = 0) (s t ds dt : Fi
         (detPair (action C s) t + detPair s (action C t)) := by abel
     _ = _ := by rw [hTrace, hC, zero_mul, add_zero]
 
-run_cmd recordBoundary "SPECIAL_UNITARY_AND_LIE_ALGEBRA_IDENTITIES"
 
 private theorem derivativeInChart {X : Type u} [TopologicalSpace X] [ChartedSpace Model X]
     (x : X) {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -208,7 +193,6 @@ private theorem chartPairDerivative {X : Type u} [TopologicalSpace X]
     simp only [chartBack, detPair]
     ring
 
-run_cmd recordBoundary "REAL_CHART_PRODUCT_AND_DETERMINANT_DERIVATIVES"
 
 set_option linter.unusedTactic false in
 theorem same_fundamental_connection_preserves_hermitian_and_determinant :
@@ -301,8 +285,6 @@ theorem same_fundamental_connection_preserves_hermitian_and_determinant :
       fun y => detPair (s y) (t y) := by
     filter_upwards [(Z.isOpen_baseSet i).mem_nhds hx] with y hy
     exact (readDet y hy (σ y) (τ y)).symm
-  run_tac do
-    liftM (recordBoundary "SAME_SU2_GERMS")
   obtain ⟨hInnerDeriv, hDetDeriv⟩ := chartPairDerivative s t x hs ht _ _ eInner eDet u
   let ds : F := mfderiv I 𝓘(ℝ, F) s x u
   let dt : F := mfderiv I 𝓘(ℝ, F) t x u
@@ -331,6 +313,5 @@ theorem same_fundamental_connection_preserves_hermitian_and_determinant :
           detPair (read x (σ x)) (read x (A τ x u)) = _
         rw [readDet x hx, readDet x hx]
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.SameFundamentalConnectionPreservesSU2

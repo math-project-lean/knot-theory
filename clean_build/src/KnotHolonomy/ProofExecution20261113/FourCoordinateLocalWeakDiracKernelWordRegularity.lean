@@ -13,7 +13,7 @@ open scoped _root_.Topology MeasureTheory ContDiff ENNReal BigOperators InnerPro
 open scoped BoundedContinuousFunction NNReal Pointwise
 
 set_option autoImplicit false
-set_option Elab.async false
+set_option Elab.async true
 set_option debug.skipKernelTC false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
@@ -28,20 +28,6 @@ private abbrev Word := List (Fin 4)
 private abbrev WordTable := Word → Field
 private abbrev volume4 : Measure E4 := volume
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B420:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_c1fe939d7b65_B420_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B420" then
-    IO.FS.withFile "B420_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev direction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 4) (f : E4 → F) (x : E4) : F := fderiv ℝ f x (basis i)
@@ -140,7 +126,6 @@ private theorem larger_cutoff {c : E4} {R : ℝ} (hR : 0 < R) {K : Set E4}
     have hxq : dist x c ≤ dist q c := isMaxOn_iff.mp hmax x (Set.mem_insert_of_mem c hx)
     exact Metric.mem_closedBall.mpr (hxq.trans hqf.le)
 
-run_cmd recordBoundary "LARGER_ORIGINAL_BALL_CUTOFF_READY"
 
 private theorem cutoff_equation {U : Set E4} {A : Fin 4 → E4 → Operator} {B : E4 → Operator}
     (hA : ∀ i, ContDiff ℝ ∞ (A i)) (hB : ContDiff ℝ ∞ B) {u : Field}
@@ -186,7 +171,6 @@ private abbrev CutoffRegularity (u : Field) (χ : E4 → ℝ) (r : ℕ) : Prop :
     (∀ w, w.length ≤ r → MemLp (Vword w) 2 volume4 ∧ Function.support (Vword w) ⊆ tsupport χ) ∧
     (∀ w i, w.length < r → WeakDirection i (Vword w) (Vword (i :: w)))
 
-run_cmd recordBoundary "ORIGINAL_ZERO_SOURCE_CUTOFF_EQUATION_READY"
 
 theorem original_local_weak_dirac_kernel_cutoff_all_l2_orders :
   let C := EuclideanSpace ℂ (Fin 2 × Fin 2);
@@ -255,6 +239,5 @@ theorem original_local_weak_dirac_kernel_cutoff_all_l2_orders :
       exact ⟨Vword, hVzero, hVdata, fun w i hw => hVEdges w i (Nat.le_of_lt_succ hw)⟩
   exact build r χ hχ hχC hχU
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateLocalWeakDiracKernelWordRegularity

@@ -27,23 +27,6 @@ open scoped ContDiff
 open scoped MeasureTheory
 open scoped Topology
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let stamp ← IO.monoMsNow
-  let message := s!"B294:{stage}:NOT_PASS {stamp}"
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_4de94cd9dd84_B294_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B294" then
-    IO.FS.withFile "B294_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  let out ← IO.getStderr
-  out.putStrLn message
-  out.flush
-
-run_cmd recordBoundary "BEGIN"
 
 private abbrev regularized (ε : ℝ) (x : E4) : ℝ :=
   -(1 / (4 * Real.pi ^ 2)) * (‖x‖ ^ 2 + ε ^ 2)⁻¹
@@ -99,7 +82,6 @@ private theorem regularized_green {φ : E4 → ℝ} (hφ : ContDiff ℝ ∞ φ)
       apply integral_congr_ae
       exact Eventually.of_forall fun x => congrArg (fun a : ℝ => φ x * a) (hTrace x).2
 
-run_cmd recordBoundary "ACTUAL_REGULARIZED_GREEN_IDENTITY_END"
 
 private theorem density_test_scaling (φ : E4 → ℝ) (ε : ℝ) (hε : 0 < ε) :
     (∫ x : E4, φ x * density ε x) = ∫ y : E4, φ (ε • y) * densityOne y := by
@@ -125,7 +107,6 @@ private theorem density_test_scaling (φ : E4 → ℝ) (ε : ℝ) (hε : 0 < ε)
         rw [smul_smul, inv_mul_cancel₀ hε.ne', one_smul]
       simp only [H, hy]
 
-run_cmd recordBoundary "ACTUAL_DENSITY_DILATION_AND_DIMENSION_END"
 
 private theorem density_test_limit {φ : E4 → ℝ}
     (hφ : Continuous φ) (hSupport : HasCompactSupport φ) :
@@ -174,7 +155,6 @@ private theorem density_test_limit {φ : E4 → ℝ}
   filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ)) (s := Ioi (0 : ℝ))] with ε hε
   exact (density_test_scaling φ ε hε).symm
 
-run_cmd recordBoundary "ACTUAL_ONE_SIDED_MASS_ONE_LIMIT_END"
 
 theorem original_newton_potential_is_fundamental_solution :
     ∀ φ : E4 → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -197,7 +177,5 @@ theorem original_newton_potential_is_fundamental_solution :
     exact (regularized_green hφ hSupport ε hε).symm
   exact tendsto_nhds_unique hNewton.2.2 ((density_test_limit hφ.continuous hSupport).congr' hSame)
 
-run_cmd recordBoundary "ACTUAL_ORIGINAL_NEWTON_FUNDAMENTAL_IDENTITY_END"
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.FourCoordinateNewtonDistribution

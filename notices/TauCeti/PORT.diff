@@ -1,0 +1,397 @@
+--- a/TauCeti/Algebra/Group/Subgroup/Centralizer.lean
++++ b/TauCeti/Algebra/Group/Subgroup/Centralizer.lean
+@@ -89,7 +89,7 @@
+ 
+ namespace Subgroup
+ 
+-variable {G : Type*} [Group G] [HasUniqueRoots G] (x : G)
++variable {G : Type*} [Group G] [IsMulTorsionFree G] (x : G)
+ 
+ /-- Taking a nonzero integer power does not change the centralizer of an element in a group
+ with unique roots. -/
+--- a/TauCeti/Algebra/Group/Torsion.lean
++++ b/TauCeti/Algebra/Group/Torsion.lean
+@@ -7,7 +7,8 @@
+ 
+ public import Mathlib.Algebra.Group.Monoid
+ public import Mathlib.Algebra.Group.Defs
+-import Mathlib.Algebra.Group.Torsion
++public import Mathlib.Algebra.Group.Torsion
++public import Mathlib.Algebra.Group.Commute.Defs
+ import Mathlib.Algebra.Group.Conj
+ import Mathlib.Tactic.Group
+ 
+@@ -21,7 +22,7 @@
+ 
+ namespace Commute
+ 
+-variable {G : Type*} [Group G] [HasUniqueRoots G] {x y : G}
++variable {G : Type*} [Group G] [IsMulTorsionFree G] {x y : G}
+ 
+ /-- In a group with unique roots, an element commutes with a nonzero integer power of `x`
+ exactly when it commutes with `x`. -/
+--- a/TauCeti/Algebra/Homology/HomologicalComplex/Basic.lean
++++ b/TauCeti/Algebra/Homology/HomologicalComplex/Basic.lean
+@@ -77,7 +77,8 @@
+ /-- Degreewise recursion for the powers of a chain endomorphism. -/
+ lemma pow_f_succ (m : ℕ) (i : ι) :
+     (End.of s ^ (m + 1)).asHom.f i = (End.of s ^ m).asHom.f i ≫ s.f i := by
+-  rw [pow_succ', End.mul_asHom, comp_f]
++  rw [pow_succ']
++  rfl
+ 
+ /-- Homological complexes have the coproducts that the underlying category has. They are
+ computed degreewise. -/
+--- a/TauCeti/Algebra/Homology/Homotopy.lean
++++ b/TauCeti/Algebra/Homology/Homotopy.lean
+@@ -215,8 +215,8 @@
+       rw [← Preadditive.comp_add, hsum, Preadditive.comp_sub, Category.comp_id,
+         HomologicalComplex.pow_f_succ]
+     rw [hdn, hpv, ← Finset.sum_add_distrib, Finset.sum_congr rfl hstep,
+-      Finset.sum_range_sub' (fun k ↦ (End.of s ^ k).asHom.f i) m, pow_zero, End.one_asHom,
+-      HomologicalComplex.id_f]
++      Finset.sum_range_sub' (fun k ↦ (End.of s ^ k).asHom.f i) m, pow_zero]
++    change 𝟙 (K.X i) = 𝟙 (K.X i) - (End.of s ^ m).asHom.f i + (End.of s ^ m).asHom.f i
+     abel
+ 
+ @[simp]
+@@ -364,7 +364,7 @@
+   -- The cocycle of `Cocycle.fromSingleMk` is the zero-cochain of `χ`.
+   have h : (Cocycle.fromSingleMk _ (add_zero p) (p + 1) rfl hf : Cochain _ _ 0) =
+       Cochain.ofHom χ :=
+-    (Cochain.fromSingleEquiv (add_zero p)).injective (by simp [Cochain.fromSingleEquiv_apply])
++    (Cochain.fromSingleEquiv (add_zero p)).injective (by simp [Cochain.fromSingleEquiv])
+   rw [h]
+   exact ⟨fun ⟨ho⟩ ↦ ⟨Cochain.ofHomotopy ho, by simp [δ_ofHomotopy]⟩,
+     fun ⟨z, hz⟩ ↦ ⟨(Cochain.equivHomotopy _ _).symm ⟨z, by simpa using hz.symm⟩⟩⟩
+--- a/TauCeti/AlgebraicTopology/FundamentalGroup/BasepointChange.lean
++++ b/TauCeti/AlgebraicTopology/FundamentalGroup/BasepointChange.lean
+@@ -103,8 +103,8 @@
+   have hconj : (End.of (Path.Homotopic.Quotient.trans γq
+       (Path.Homotopic.Quotient.trans g.asHom γq.symm)) : FundamentalGroup X x₀) =
+         α.symm.conj g := by
+-    ext
+-    rw [CategoryTheory.Iso.conj_apply_asHom, CategoryTheory.Iso.symm_inv,
++    apply CategoryTheory.End.ext
++    rw [CategoryTheory.Iso.conj_apply, CategoryTheory.Iso.symm_inv,
+       CategoryTheory.Iso.symm_hom, hα_hom, hα_inv]
+     simp only [FundamentalGroupoid.comp_eq]
+   rw [hconj]
+@@ -143,8 +143,8 @@
+   -- Mathlib defines the transport as `α.conj`; the groupoid arrow and path quotient are
+   -- definitionally the same type (`FundamentalGroupoid.Hom` is a path quotient).
+   change α.conj g = .of (γq.symm.trans (g.asHom.trans γq))
+-  ext
+-  rw [CategoryTheory.Iso.conj_apply_asHom]
++  apply CategoryTheory.End.ext
++  rw [CategoryTheory.Iso.conj_apply]
+   rfl
+ 
+ open CategoryTheory in
+@@ -204,7 +204,7 @@
+   -- definition, so the image of the basepoint-change isomorphism is the one along the image path.
+   have hα : (FundamentalGroupoid.map f).mapIso ((Groupoid.isoEquivHom _ _).symm ⟦γ⟧) =
+       (Groupoid.isoEquivHom _ _).symm ⟦γ.map f.continuous⟧ := Iso.ext rfl
+-  ext
++  apply CategoryTheory.End.ext
+   refine (Functor.map_conj (FundamentalGroupoid.map f) _ g).trans ?_
+   rw [hα]
+   -- Mathlib defines basepoint change as `Iso.conj` and `FundamentalGroup.map` as
+@@ -256,8 +256,8 @@
+       α.hom ≫ (FundamentalGroupoid.map f₁).map g.asHom := by
+     have h := (FundamentalGroupoidFunctor.homotopicMapsNatIso H).naturality g.asHom
+     rwa [FundamentalGroupoidFunctor.homotopicMapsNatIso_app] at h
+-  ext
+-  exact (Iso.conj_apply_asHom α _).trans
++  apply CategoryTheory.End.ext
++  exact (Iso.conj_apply α _).trans
+     ((congrArg (α.inv ≫ ·) h).trans (Iso.inv_hom_id_assoc α _))
+ 
+ /-- **Basepoint change through a homotopy right inverse.** If `s` is a right inverse of `f` up to
+@@ -306,7 +306,8 @@
+         fundamentalGroupMulEquivOfPath_symm, MulEquiv.symm_apply_apply]
+     _ = φ (c * map f w b * c⁻¹) := by
+       rw [fundamentalGroupMulEquivOfPath_eq_conj, fromPath_mk_out, ← hφ]
+-      simp
++      change φ c * φ (map f w b) * (φ c)⁻¹ = φ (c * map f w b * c⁻¹)
++      simp only [map_mul, map_inv]
+     _ = φ a := by rw [h₁]
+ 
+ /-- Changing basepoint along a path induces an equivalence between conjugacy classes in the two
+--- a/TauCeti/AlgebraicTopology/FundamentalGroup/Basic.lean
++++ b/TauCeti/AlgebraicTopology/FundamentalGroup/Basic.lean
+@@ -77,8 +77,8 @@
+ @[simp]
+ theorem map_id {X : Type*} [TopologicalSpace X] (x : X) :
+     map (ContinuousMap.id X) x = MonoidHom.id _ := by
+-  ext ⟨p⟩ : 1
+-  -- Mapping a representative path by the identity preserves the path and its endpoints.
++  ext p : 1
++  -- Induct directly on the pinned path-quotient representation.
+   induction p using Path.Homotopic.Quotient.ind
+   rfl
+ 
+@@ -153,8 +153,7 @@
+   subst h
+   rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl,
+     FundamentalGroup.one_def, ← Path.Homotopic.Quotient.mk_map]
+-  exact ⟨fun h => Quotient.exact (congrArg CategoryTheory.End.asHom h),
+-    fun h => congrArg CategoryTheory.End.of (Quotient.sound h)⟩
++  exact ⟨fun h => Quotient.exact h, fun h => Quotient.sound h⟩
+ 
+ /-- If `g ∘ f` is the identity, then the induced map of `g` undoes the induced map of `f`. -/
+ theorem mapOfEq_mapOfEq_of_comp_eq_id (g : C(Y, X)) (f : C(X, Y)) (hf : f x = y) (hg : g y = x)
+@@ -198,7 +197,7 @@
+         Path.Homotopic.Quotient.mk_refl]
+     exact (FundamentalGroupoid.fromPath_eq_iff_homotopic _ _).mp (congrArg End.asHom h_map)
+   · intro h
+-    ext ⟨p⟩ : 1
++    ext p : 1
+     obtain ⟨γ, rfl⟩ := Quotient.exists_rep p
+     have hnull : _root_.FundamentalGroup.fromPath ⟦γ.map f.continuous⟧ =
+         _root_.FundamentalGroup.fromPath ⟦Path.refl (f base)⟧ :=
+--- a/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/One/Basic.lean
++++ b/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/One/Basic.lean
+@@ -334,13 +334,9 @@
+   map_one' := congrArg Multiplicative.ofAdd (loopClass_refl x)
+   map_mul' := by
+     rintro ⟨p⟩ ⟨q⟩
+-    induction p using Path.Homotopic.Quotient.ind with | mk p =>
+-    induction q using Path.Homotopic.Quotient.ind with | mk q =>
+     -- `Quotient.lift` computes on the classes of `q.trans p`, `p` and `q`.
+     change Multiplicative.ofAdd (loopClass (q.trans p)) = _
+     rw [loopClass_trans, add_comm, ofAdd_add]
+-    -- `Quotient.lift` computes on the classes `⟦p⟧` and `⟦q⟧`.
+-    rfl
+ 
+ @[simp]
+ lemma hurewicz₁_mk {x : X} (γ : Path x x) :
+@@ -668,7 +664,6 @@
+     inverse₁ x (hurewiczAb x a) = a := by
+   induction a using Additive.rec with | ofMul a =>
+   induction a using Quot.ind with | mk p =>
+-  obtain ⟨p⟩ := p
+   induction p using Path.Homotopic.Quotient.ind with | mk γ =>
+   rw [Abelianization.mk_eq_of]
+   exact (congrArg (inverse₁ x) (hurewiczAb_ofMul_of_mk x γ)).trans (inverse₁_loopClass x γ)
+--- a/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/One/Naturality.lean
++++ b/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/One/Naturality.lean
+@@ -92,7 +92,6 @@
+         (FundamentalGroup.map f.hom x) a.toMul))) := by
+   induction a using Additive.rec with | ofMul a =>
+   induction a using Quot.ind with | mk p =>
+-  obtain ⟨p⟩ := p
+   induction p using Path.Homotopic.Quotient.ind with | mk γ =>
+   rw [Abelianization.mk_eq_of, toMul_ofMul, Abelianization.map_of,
+     FundamentalGroup.map_fromPath f.hom x γ, hurewiczAb_ofMul_of_mk,
+@@ -127,7 +126,6 @@
+ theorem hurewicz₁_fundamentalGroupMulEquivOfPath {x x' : X} (p : Path x x')
+     (a : FundamentalGroup X x) :
+     hurewicz₁ X x' (FundamentalGroup.fundamentalGroupMulEquivOfPath p a) = hurewicz₁ X x a := by
+-  obtain ⟨a⟩ := a
+   induction a using Path.Homotopic.Quotient.ind with | mk γ =>
+   rw [FundamentalGroup.fundamentalGroupMulEquivOfPath_apply]
+   dsimp only
+--- a/TauCeti/AlgebraicTopology/SimplicialSet/TopAdj.lean
++++ b/TauCeti/AlgebraicTopology/SimplicialSet/TopAdj.lean
+@@ -127,8 +127,9 @@
+     (TopCat.toSSet.obj X).δ i (simplex₁ g) = TopCat.toSSetObj₀Equiv.symm (g t) := by
+   apply (X.toSSetObjEquiv _).injective
+   ext w
+-  rw [TopCat.toSSetObjEquiv_δ_apply, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply,
+-    ContinuousMap.coe_ofClass, ht, TopCat.toSSetObj₀Equiv_symm_apply, Equiv.apply_symm_apply]
++  rw [TopCat.toSSetObjEquiv_δ_apply, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply]
++  change g (StdSimplex.homeomorphI (StdSimplex.map i.succAbove w)) = _
++  rw [ht, TopCat.toSSetObj₀Equiv_symm_apply, Equiv.apply_symm_apply]
+   -- The right-hand side is the constant map at `g t`, written as a structure.
+   rfl
+ 
+@@ -170,21 +171,23 @@
+ 
+ lemma path₁_apply (s : (TopCat.toSSet.obj X) _⦋1⦌) (t : I) :
+     path₁ s t = X.toSSetObjEquiv _ s (StdSimplex.homeomorphI.symm t) := by
+-  rw [path₁, ← Path.coe_toContinuousMap, ContinuousMap.comp_apply, ContinuousMap.coe_ofClass]
++  rfl
+ 
+ /-- The first vertex of the singular `1`-simplex of a map from the unit interval is its value
+ at `0`. -/
+ @[simp]
+ lemma source₁_simplex₁ (g : C(I, X)) : source₁ (simplex₁ g) = g 0 := by
+-  rw [source₁, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply, ContinuousMap.coe_ofClass,
+-    StdSimplex.homeomorphI_single_zero]
++  rw [source₁, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply]
++  change g (StdSimplex.homeomorphI (StdSimplex.single 0)) = g 0
++  rw [StdSimplex.homeomorphI_single_zero]
+ 
+ /-- The last vertex of the singular `1`-simplex of a map from the unit interval is its value
+ at `1`. -/
+ @[simp]
+ lemma target₁_simplex₁ (g : C(I, X)) : target₁ (simplex₁ g) = g 1 := by
+-  rw [target₁, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply, ContinuousMap.coe_ofClass,
+-    StdSimplex.homeomorphI_single_one]
++  rw [target₁, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply]
++  change g (StdSimplex.homeomorphI (StdSimplex.single 1)) = g 1
++  rw [StdSimplex.homeomorphI_single_one]
+ 
+ @[simp]
+ lemma simplex₁_path₁ (s : (TopCat.toSSet.obj X) _⦋1⦌) :
+--- a/TauCeti/AlgebraicTopology/Sphere/Zero.lean
++++ b/TauCeti/AlgebraicTopology/Sphere/Zero.lean
+@@ -48,7 +48,17 @@
+   simp only [mem_sphere_zero_iff_norm, Set.mem_insert_iff, Set.mem_singleton_iff]
+   constructor
+   · intro hx
+-    exact eq_or_eq_neg_of_norm_eq_of_finrank_eq_one h (hx.trans hp'.symm)
++    -- Explicit port: inline the same pinned FiniteDimension proof, whose
++    -- new helper is absent from the existing qualified dependency family.
++    have hn : ‖x‖ = ‖p‖ := hx.trans hp'.symm
++    by_cases hp0 : p = 0
++    · left
++      simpa [hp0] using hn
++    obtain ⟨c, rfl⟩ := exists_smul_eq_of_finrank_eq_one h hp0 x
++    have hc : |c| = 1 := by
++      simpa [norm_smul, Real.norm_eq_abs, norm_ne_zero_iff.mpr hp0] using hn
++    rcases (abs_eq (by positivity : (0 : ℝ) ≤ 1)).mp hc with hc | hc <;>
++      simp [hc]
+   · rintro (rfl | rfl) <;> simpa using hp'
+ 
+ /-- Every sphere in a one-dimensional real normed space is finite. -/
+--- a/TauCeti/AlgebraicTopology/UniversalCover/Basic.lean
++++ b/TauCeti/AlgebraicTopology/UniversalCover/Basic.lean
+@@ -178,7 +178,9 @@
+     have h : x = x₀ := hx
+     subst x
+     rfl
+-  right_inv g := by cases g; rfl
++  right_inv g := by
++    change FundamentalGroup.fromPath g.toPath = g
++    rfl
+ 
+ /-- The inverse fibre bijection represents a loop class by that same class in the cover. -/
+ @[simp]
+--- a/TauCeti/CategoryTheory/Limits/Shapes/Products.lean
++++ b/TauCeti/CategoryTheory/Limits/Shapes/Products.lean
+@@ -11,7 +11,7 @@
+ public import Mathlib.Algebra.Group.End
+ public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
+ public import Mathlib.Data.Int.Interval
+-public import Mathlib.Order.SuccPred.Int
++public import Mathlib.Data.Int.SuccPred
+ 
+ /-!
+ # Split maps between (co)products, and cokernels of maps between coproducts
+--- a/TauCeti/Data/Setoid/Basic.lean
++++ b/TauCeti/Data/Setoid/Basic.lean
+@@ -6,7 +6,7 @@
+ module
+ 
+ public import Mathlib.Basic.Rel
+-public import Mathlib.Order.Setoid.Basic
++public import Mathlib.Data.Setoid.Basic
+ 
+ /-!
+ # Setoid helpers
+--- a/TauCeti/Geometry/Manifold/MFDeriv/Chart/Basic.lean
++++ b/TauCeti/Geometry/Manifold/MFDeriv/Chart/Basic.lean
+@@ -629,7 +629,7 @@
+       (extChartAt I y y) := by
+   have h := (contMDiffAt_iff.mp hf).2
+   rw [I.range_eq_univ, contDiffWithinAt_univ] at h
+-  exact h.hasStrictFDerivAt_fderiv one_ne_zero
++  exact ContDiffAt.hasStrictFDerivAt h one_ne_zero
+ 
+ end RCLikeCharts
+ 
+--- a/TauCeti/LinearAlgebra/End/LocallyNilpotent.lean
++++ b/TauCeti/LinearAlgebra/End/LocallyNilpotent.lean
+@@ -92,13 +92,13 @@
+   refine ⟨(injective_iff_map_eq_zero (1 + f)).2 fun x hx ↦ ?_, fun y ↦ ?_⟩
+   · obtain ⟨n, hn⟩ := hf x
+     have h := LinearMap.congr_fun (geom_sum_mul_neg (-f) n) x
+-    rw [sub_neg_eq_add, _root_.mul_apply_eq_comp, hx, map_zero, LinearMap.sub_apply,
+-      _root_.one_apply_eq_self, hneg n x hn, sub_zero] at h
++    rw [sub_neg_eq_add, Module.End.mul_apply, hx, map_zero, LinearMap.sub_apply,
++      Module.End.one_apply, hneg n x hn, sub_zero] at h
+     exact h.symm
+   · obtain ⟨n, hn⟩ := hf y
+     refine ⟨(∑ i ∈ Finset.range n, (-f) ^ i) y, ?_⟩
+     have h := LinearMap.congr_fun (mul_neg_geom_sum (-f) n) y
+-    rwa [sub_neg_eq_add, _root_.mul_apply_eq_comp, LinearMap.sub_apply, _root_.one_apply_eq_self,
++    rwa [sub_neg_eq_add, Module.End.mul_apply, LinearMap.sub_apply, Module.End.one_apply,
+       hneg n y hn, sub_zero] at h
+ 
+ /-- If `f` is the identity up to a map lowering an exhaustive increasing filtration `p` with
+@@ -115,7 +115,7 @@
+       rw [hx, map_zero]
+     | succ n ih =>
+       intro x hx
+-      rw [pow_succ, mul_apply_eq_comp, LinearMap.sub_apply, one_apply_eq_self]
++      rw [pow_succ, Module.End.mul_apply, LinearMap.sub_apply, Module.End.one_apply]
+       exact ih _ (hf n x hx)
+   have h := (f - 1).isUnit_one_add_of_forall_exists_pow_apply_eq_zero fun x ↦
+     (hp x).imp fun n ↦ hnil n x
+@@ -139,17 +139,17 @@
+     induction i with
+     | zero => simpa using hx
+     | succ i ih =>
+-      rw [pow_succ', _root_.mul_apply_eq_comp, LinearMap.neg_apply]
++      rw [pow_succ', Module.End.mul_apply, LinearMap.neg_apply]
+       simpa only [add_zero] using neg_mem (hf.map_mem ih)
+   set y := (∑ i ∈ Finset.range n, (-f) ^ i) x with hy_def
+   have hy : (1 + f) y = x := by
+     have h := LinearMap.congr_fun (mul_neg_geom_sum (-f) n) x
+-    rwa [sub_neg_eq_add, _root_.mul_apply_eq_comp, LinearMap.sub_apply, _root_.one_apply_eq_self,
+-      neg_pow, _root_.mul_apply_eq_comp, hn, map_zero, sub_zero] at h
++    rwa [sub_neg_eq_add, Module.End.mul_apply, LinearMap.sub_apply, Module.End.one_apply,
++      neg_pow, Module.End.mul_apply, hn, map_zero, sub_zero] at h
+   have hinv : Ring.inverse (1 + f) x = y := by
+-    rw [← hy, ← _root_.mul_apply_eq_comp,
++    rw [← hy, ← Module.End.mul_apply,
+       Ring.inverse_mul_cancel _ (Module.End.isUnit_one_add_of_forall_exists_pow_apply_eq_zero f
+-        hnil), _root_.one_apply_eq_self]
++        hnil), Module.End.one_apply]
+   rw [hinv, add_zero, hy_def, LinearMap.sum_apply]
+   exact Submodule.sum_mem _ fun i _ ↦ hpow i
+ 
+@@ -194,7 +194,7 @@
+         rw [← Finsupp.smul_single_one]
+         exact N.smul_mem _ (ih j (hf i j hj))
+       obtain ⟨k, hk⟩ := (hN _).1 hfi
+-      exact (hN _).2 ⟨k + 1, by rw [pow_succ, _root_.mul_apply_eq_comp, hk]⟩
++      exact (hN _).2 ⟨k + 1, by rw [pow_succ, Module.End.mul_apply, hk]⟩
+   have hx : x ∈ N := by
+     induction x using Finsupp.induction_linear with
+     | zero => exact N.zero_mem
+@@ -255,8 +255,8 @@
+       · simp at hw
+       · simp only [List.concat_eq_append, List.length_append, List.length_singleton,
+           Nat.add_right_cancel_iff] at hw
+-        simpa [_root_.mul_apply_eq_comp] using h i w hw
+-    · simpa [_root_.mul_apply_eq_comp] using h (w ++ [i]) (by simp [hw])
++        simpa [Module.End.mul_apply] using h i w hw
++    · simpa [Module.End.mul_apply] using h (w ++ [i]) (by simp [hw])
+ 
+ /-- A vector killed by all composites of length `d` is killed by all longer composites. -/
+ theorem monotone_wordKer : Monotone (wordKer f) := by
+--- a/TauCeti/LinearAlgebra/Orientation/Basis.lean
++++ b/TauCeti/LinearAlgebra/Orientation/Basis.lean
+@@ -108,7 +108,7 @@
+   have hpos := signBasis_mul_det_mul_pos b₀.orientation b₀ b
+   rw [signBasis_orientation, Units.val_one, Int.cast_one, one_mul] at hpos
+   have hf : f b = f b₀ * b₀.det b := by
+-    simpa only [_root_.smul_apply, smul_eq_mul] using
++    simpa only [AlternatingMap.smul_apply, smul_eq_mul] using
+       congrArg (fun g : E [⋀^ι]→ₗ[R] R ↦ g b) (f.eq_smul_basis_det b₀)
+   have habs : |b₀.det b| = b₀.det b * (signBasis b₀.orientation b : R) := by
+     rw [← abs_of_pos hpos, abs_mul]
+--- a/TauCeti/Topology/Category/TopPair/ContinuousLinearEquiv.lean
++++ b/TauCeti/Topology/Category/TopPair/ContinuousLinearEquiv.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import Mathlib.Topology.Algebra.Module.Equiv.Basic
++public import Mathlib.Topology.Algebra.Module.Equiv
+ public import TauCeti.Topology.Category.TopPair
+ 
+ /-!

@@ -1,5 +1,4 @@
 import KnotHolonomy.ProofExecution20261113.S4LocalTwistedCharts
-import KnotHolonomy.ProofExecution20261113.S4NativeClifford
 import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 

@@ -1,6 +1,5 @@
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherRealizations
 import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherCommutation
-import KnotHolonomy.ProofExecution20261113.OriginalASDRegularSourcePRO002HigherWeightOperators
 
 noncomputable section
 open Set Function Filter MeasureTheory Manifold Bundle

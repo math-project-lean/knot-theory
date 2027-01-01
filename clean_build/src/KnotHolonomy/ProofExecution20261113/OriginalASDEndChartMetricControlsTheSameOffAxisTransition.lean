@@ -18,18 +18,6 @@ namespace KnotHolonomy.ProofExecution20261113.OriginalASDEndChartMetricControlsT
 
 open _root_.Topology
 open KnotHolonomy.ProofExecution20261113.OriginalASDDataToCoulombQuotient
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B1294:{stage}:TIMING_ONLY {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_04eb9ea34c17_B1294_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 set_option linter.unusedVariables false in
 private def literalOriginalJudgment : Prop :=
@@ -52,7 +40,6 @@ let Bil := V →L[ℝ] V →L[ℝ] ℝ;
           lo ≤ |LinearMap.det (fderiv ℝ (fun y : V => σ y) x).toLinearMap| ∧
           |LinearMap.det (fderiv ℝ (fun y : V => σ y) x).toLinearMap| ≤ hi
 
-run_cmd recordBoundary "LITERAL_PRODUCTION_TYPE_ELABORATED"
 
 
 private abbrev E4 := Model 4
@@ -123,7 +110,6 @@ private theorem quadratic_controls_opNorm (D : E4 →L[ℝ] E4) {m M : ℝ}
   rw [mul_pow, Real.sq_sqrt (div_nonneg hM.le hm.le), div_mul_eq_mul_div]
   exact (le_div_iff₀ hm).mpr (by simpa only [mul_comm (‖D v‖^2) m] using h v)
 
-run_cmd recordBoundary "COMPACT_UNIT_SPHERE_AND_EXACT_QUADRATIC_COMPARISONS"
 
 private abbrev chartD (e : OpenPartialHomeomorph E4 E4) (x : E4) :=
   fderiv ℝ (fun y : E4 => e y) x
@@ -172,7 +158,6 @@ private theorem determinant_lower_from_inverse {D L : E4 →L[ℝ] E4}
     _ ≤ M * |LinearMap.det D.toLinearMap| := mul_le_mul_of_nonneg_right hL (abs_nonneg _)
     _ = _ := mul_comm _ _
 
-run_cmd recordBoundary "LITERAL_INVERSE_CHAIN_AND_SAME_DETERMINANT_INTERVAL"
 
 set_option linter.style.haveILetI false in
 set_option linter.unusedTactic false in
@@ -226,7 +211,6 @@ theorem the_same_end_metric_identity_controls_the_original_chart_jacobian_unifor
       _ ≤ _ := (hhBounds _ hY v).2
   exact ⟨hForward,hBackward,determinant_lower_from_inverse hLeft hhi' (hDet I hBackward),hDet D hForward⟩
 
-run_cmd recordBoundary "SOURCE_EOF"
 #print axioms the_same_end_metric_identity_controls_the_original_chart_jacobian_uniformly
 
 end KnotHolonomy.ProofExecution20261113.OriginalASDEndChartMetricControlsTheSameOffAxisTransition

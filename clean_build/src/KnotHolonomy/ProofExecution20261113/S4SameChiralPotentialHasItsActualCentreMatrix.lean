@@ -23,24 +23,6 @@ namespace KnotHolonomy.ProofExecution20261113.S4SameChiralPotentialHasItsActualC
 
 universe u
 
-private def recordBoundary (stage : String) : IO Unit := do
-  let message := s!"B746:{stage}:NOT_PASS {← IO.monoMsNow}"
-  let stderr ← IO.getStderr
-  stderr.putStrLn message
-  stderr.flush
-  let cwd ← IO.Process.getCurrentDir
-  if cwd.fileName == some "s" then
-    IO.FS.withFile ".lake/build/log_2b57431a00b9_B746_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else if (cwd.parent.bind (fun p => p.fileName)) == some "B746" then
-    IO.FS.withFile "B746_RESIDENT_BOUNDARIES.log" .append fun out => do
-      out.putStrLn message
-      out.flush
-  else
-    pure ()
-
-run_cmd recordBoundary "IMPORTS_READY"
 
 private theorem columns_span
     {ι V : Type*} [Fintype ι] [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -142,7 +124,6 @@ private theorem two_sub_three {X : Type*} [AddCommGroup X] [Module ℂ X] (z w :
   rw [show (3 : ℂ) = 2 + 1 by norm_num, add_smul, one_smul]
   abel
 
-run_cmd recordBoundary "FINITE_UNITARY_BLOCK_AND_MATRIX_READBACK_ALGEBRA"
 
 set_option linter.unusedTactic false in
 set_option linter.style.haveILetI false in
@@ -279,7 +260,6 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
       rT (TensorProduct.map (Matrix.toEuclideanLin S) (Matrix.toEuclideanLin M) v) =
         Matrix.toEuclideanLin (Matrix.kronecker S M) (rT v) :=
     hKroneckerRaw S M v
-  run_tac do liftM (recordBoundary "SAME_CHIRAL_COLUMN_RECOVERY_AND_AMBIENT_TENSOR_MAP")
 
   let Q (i k j l : Fin 4) : W := Matrix.kronecker (Cmat i * Cmat j) (F k l)
   let weight (i k j l : Fin 4) : ℝ := gi i k (0,y) * gi j l (0,y)
@@ -315,7 +295,6 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
       Matrix.toEuclideanLin (Q i k j l) (rT (eM x (unM x w)))
     rw [hReadM, hMinus]
     exact hKronecker (Cmat i * Cmat j) (F k l) (eM x (unM x w))
-  run_tac do liftM (recordBoundary "SAME_TWO_CLIFFORD_AND_GAUGE_MATRIX_ACTIONS")
 
   have hPotPair (z w : C) :
       J (Vpot (Xi (WithLp.toLp 2 (z,w)))) =
@@ -333,7 +312,6 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
   have hCenter := S4SameNormalCenterIdentityHeatTrace.same_normal_center_has_its_original_identity_heat_trace
     E A b c y N hN
   have hOrdered : potMatrix = (3 : ℂ) • (1 : W) + ordered := hCenter.2.2.2.2.2.1
-  run_tac do liftM (recordBoundary "EXACT_B732_NORMAL_CENTRE_AND_ORDERED_CARTAN_CONTRACTION")
   refine ⟨hRead, hOrdered, ?_⟩
   rw [hU₁]
   calc
@@ -342,6 +320,5 @@ let unM := fun (p : S4StereographicMetric.S4) (z : C) => ∑ j : B, z j • cm p
       rw [hRead, hOrdered]
       exact two_sub_three (1 : W) ordered
 
-run_cmd recordBoundary "SOURCE_EOF"
 
 end KnotHolonomy.ProofExecution20261113.S4SameChiralPotentialHasItsActualCentreMatrix

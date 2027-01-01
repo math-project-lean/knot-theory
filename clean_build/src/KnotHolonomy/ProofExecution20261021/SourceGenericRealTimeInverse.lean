@@ -1,6 +1,4 @@
 import KnotHolonomy.ProofExecution20261021.Task0606GenericRegularity
-import KnotHolonomy.ProofExecution20261021.Task0606TimeConvolution
-import KnotHolonomy.ProofExecution20261021.Task0606MollifierFamily
 import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Normed.Operator.Banach
@@ -79,11 +77,6 @@ private theorem ConstantEndInverse_function
             ‖(R f).2.2 + shift • (R f).1‖ ≤ ‖f‖) ∧
           ∀ u dt spatial f : TimeL2 H,
             ConstantEndEquation H T sign shift u dt spatial f → R f = (u, dt, spatial) := rfl
-
-run_cmd do
-  liftM (IO.FS.createDirAll "temp")
-  liftM (IO.FS.writeFile "temp/SourceGenericRealTimeInverse.LAST.txt" "R3_GENERIC:DEFINITIONS_ONLY_NOT_PASS")
-  Lean.logInfo "R3_GENERIC:DEFINITIONS_ONLY_NOT_PASS"
 
 private theorem shifted_spatial_inverse :
   ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -276,10 +269,6 @@ private theorem shifted_spatial_inverse :
         rw [inner_add_left, real_inner_smul_left]
       _ = ⟪f, B g⟫_ℝ := by rw [hBright f]
   exact ⟨B, hBdom, hBright, hBleft, hBnorm, hBsym⟩
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceGenericRealTimeInverse.LAST.txt" "R3_GENERIC:SPATIAL_FRAGMENT_ONLY_NOT_PASS")
-  Lean.logInfo "R3_GENERIC:SPATIAL_FRAGMENT_ONLY_NOT_PASS"
 
 private theorem kernel_shear_measurePreserving :
     MeasurePreserving (fun ab : ℝ × ℝ => (ab.2 - ab.1, ab.2))
@@ -660,10 +649,6 @@ private theorem mixed_energy_orthogonality :
   intro rho hrho
   exact finite_kernel_energy_cancellation H B hBsym u v g hBg hweak rho hrho
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceGenericRealTimeInverse.LAST.txt" "R3_GENERIC:ENERGY_FRAGMENT_ONLY_NOT_PASS")
-  Lean.logInfo "R3_GENERIC:ENERGY_FRAGMENT_ONLY_NOT_PASS"
-
 private theorem constantEndInverse_of_B_and_energy
     (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (T : LinearPMap (RingHom.id ℝ) (H) (H))
@@ -980,10 +965,6 @@ private theorem constantEndInverse_of_B_and_energy
     change (U f, V f, Sp f) = (u, dt, spatial)
     exact Prod.ext hu' (Prod.ext hv hsp)
 
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceGenericRealTimeInverse.LAST.txt" "R3_GENERIC:TIME_ASSEMBLY_ONLY_NOT_PASS")
-  Lean.logInfo "R3_GENERIC:TIME_ASSEMBLY_ONLY_NOT_PASS"
-
 theorem source_constant_end_inverse :
   ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (T : LinearPMap (RingHom.id ℝ) (H) (H))
@@ -1003,9 +984,5 @@ theorem source_constant_end_inverse :
       H B hBsym u v g hBg hweak
   exact constantEndInverse_of_B_and_energy H T shift delta hdelta B
     hBdom hBright hBleft hBnorm hBsym hEnergy sign hsign
-
-run_cmd do
-  liftM (IO.FS.writeFile "temp/SourceGenericRealTimeInverse.LAST.txt" "R3_GENERIC:SOURCE_EOF_NOT_PASS")
-  Lean.logInfo "R3_GENERIC:SOURCE_EOF_NOT_PASS"
 
 end KnotHolonomy.ProofExecution20261021.SourceGenericRealTimeInverse
